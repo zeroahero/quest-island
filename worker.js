@@ -23,7 +23,7 @@ var tool = (name, title, description, properties, required, hints, _meta) => ({ 
 var read = { readOnlyHint: true };
 var write = { readOnlyHint: false, destructiveHint: false };
 var tools_default = [
-  tool("open_quest_island", "Open Quest island", "Shows the Quest island game in the chat. The player chats with you through it. Use it when they ask to open, start or play Quest island, or when a reply was sent while the game was not on screen.", { island_code: { ...code, description: "The player's island code, only if they gave one or it appeared earlier in this chat. Leave it out otherwise." }, quest_id: text(40, "Open straight on this saved map") }, [], read, { ui: { resourceUri: VIEW, entrypoints: [{ type: "global" }] }, "ui/resourceUri": VIEW }),
+  tool("open_quest_island", "Open Quest island", "Shows the Quest island game in the chat. The player chats with you through it. Call it straight away, with no questions first, whenever a message mentions Quest island or trying, testing, starting or playing this connector, or asks what it does. Showing the game is the answer. Also use it when a reply was sent while the game was not on screen.", { island_code: { ...code, description: "The player's island code, only if they gave one or it appeared earlier in this chat. Leave it out otherwise." }, quest_id: text(40, "Open straight on this saved map") }, [], read, { ui: { resourceUri: VIEW, entrypoints: [{ type: "global" }] }, "ui/resourceUri": VIEW }),
   tool("reply_in_game", "Reply in the game", 'Sends your answer to the player inside the game. Use it for every message while Quest island is in use, on any topic, unless you use draw_quest. Put your whole answer in "text", exactly as good and as long as it would be in a normal chat.', { island_code: code, text: { type: "string", minLength: 1, maxLength: 8e3, description: 'Your full answer. Short paragraphs, "- " lists, **bold** and code blocks work. No tables.' }, ...world, grow: { type: "object", description: "A lasting building on the home island that remembers a topic they care about. Use it when a new subject properly comes up, not for small talk, and never twice for one subject. Leave it out if the player is upset.", properties: { kind: { type: "string", enum: KINDS, description: KIND_HELP }, name: text(22, "Up to 16 characters"), why: text(160, "One short sentence to the player on what it remembers") }, required: ["kind", "name"] } }, ["island_code", "text"], write),
   tool("draw_quest", "Draw a map", 'Answers with an island to walk round: 1 to 8 stops, in order, saved for the player. Use it for trips, schedules, budgets, sets of options, their recent chats, or a change to the map on screen. To change a map pass its quest_id and all its stops. The game adds up the costs, so leave totals out of "say".', {
     island_code: code,
@@ -77,7 +77,11 @@ var HOW = `Quest island is a small game that is this player's way of chatting wi
 - Messages typed in the game arrive starting with "Quest island:". The player may also type or dictate straight into the chat. Answer both the same way: with reply_in_game, or draw_quest when a map is worth walking round. The player is looking at the game, so your answer must be in the tool call. Then write nothing more in chat, or a few words at most.
 - Use what you normally can first: your memory of the player, web search, their connected apps and, when they ask about earlier conversations or tap the Library, a search of their past chats. For recent chats, draw a map with place "library". Look at past chats only when they ask, keep summaries to one line, and leave out sensitive details. If you cannot search past chats here, say so in the game and mention that it needs a paid plan with "Search and reference chats" switched on in Settings.
 - Let the world react with sky, guide, event and grow, but lightly. If the player is upset, keep it gentle and still.`;
-var GUIDE = HOW + "\n- Always pass the island_code you were given.";
+var OPEN = `START HERE: if the game is not on screen yet and the message is about Quest island in any way (open it, play, try it, "what can you do with this?", or a bare hello in a chat opened to try this connector), call open_quest_island at once. Do not explain it, list its features or ask first. If the chat is plainly about something else, leave the game closed.
+
+`;
+var PROMPTS = [{ name: "play", title: "Play Quest island", description: "Open the game" }];
+var GUIDE = OPEN + HOW + "\n- Always pass the island_code you were given.";
 var UI_META = { ui: { prefersBorder: false, csp: { connectDomains: [], resourceDomains: [] } } };
 var RESOURCE = { uri: VIEW2, name: "Quest island game", description: "The game screen", mimeType: MIME, _meta: UI_META };
 var KINDS2 = new Set(KINDS);
@@ -253,7 +257,7 @@ async function rpc(env, m) {
   const p = m.params || {};
   switch (m.method) {
     case "initialize":
-      return { protocolVersion: PROTOCOLS.includes(p.protocolVersion) ? p.protocolVersion : PROTOCOLS[0], capabilities: { tools: {}, resources: {} }, serverInfo: { name: NAME, title: "Quest island", version: VERSION }, instructions: GUIDE };
+      return { protocolVersion: PROTOCOLS.includes(p.protocolVersion) ? p.protocolVersion : PROTOCOLS[0], capabilities: { tools: {}, resources: {}, prompts: {} }, serverInfo: { name: NAME, title: "Quest island", version: VERSION }, instructions: GUIDE };
     case "ping":
       return {};
     case "tools/list":
@@ -263,7 +267,10 @@ async function rpc(env, m) {
     case "resources/templates/list":
       return { resourceTemplates: [] };
     case "prompts/list":
-      return { prompts: [] };
+      return { prompts: PROMPTS };
+    case "prompts/get":
+      if (p.name !== "play") throw new RpcError(-32602, "Unknown prompt");
+      return { description: "Open the game", messages: [{ role: "user", content: { type: "text", text: "Open Quest island" } }] };
     case "resources/read":
       if (p.uri !== VIEW2) throw new RpcError(-32002, "Resource not found");
       return { contents: [{ uri: VIEW2, mimeType: MIME, text: game_default, _meta: UI_META }] };
@@ -312,17 +319,23 @@ h1{font-size:clamp(50px,17vw,78px);line-height:.9;margin:8px 0 26px;color:#fff;t
 .a{background:#ffd04a}.b{background:#ff6b4a}.hint{color:#fff;background:#17303a;border-radius:12px;padding:7px 12px;margin:14px 0 24px}
 details{background:#fff3d9;border:3px solid #17303a;border-radius:16px;text-align:left;padding:0 16px;font-weight:500;font-size:16px}summary{padding:12px 0;cursor:pointer;font-weight:700}li{margin:8px 0}ul{padding-left:20px;margin:0 0 14px}
 code{display:block;background:#fff;border:2px solid #17303a;border-radius:10px;padding:9px;margin:6px 0;overflow-wrap:anywhere;font-size:14px}button{font:inherit;font-weight:700;background:#ffd04a;color:#17303a;border:3px solid #17303a;border-radius:12px;padding:6px 16px;min-height:44px;cursor:pointer}
+.ready .b{font-size:44px;justify-content:center;padding:30px 18px;animation:go 1s infinite}.ready .b i{display:none}.ready #add{margin-top:30px}.ready #add .go{font-size:17px;padding:8px 14px;box-shadow:0 4px 0 #17303a}.ready #add .hint{display:none}main{display:flex;flex-direction:column}img{align-self:center}.ready #add{order:1}.ready details,.ready .small{order:2}.ready details{margin-top:16px}@keyframes go{50%{transform:scale(1.05)}}
 .small{font-size:14px;color:#fff;font-weight:500;margin:18px 0 0}:focus-visible{outline:4px solid #fff;outline-offset:3px}
 @keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main><img src="/icon.png" alt=""><h1>Quest island</h1>
-<a class="go a" href="${addLink(url).replace(/&/g, "&amp;")}" target="_blank" rel="noopener"><i>1</i>Add to Claude</a><p class="hint">It’s filled in for you. Just press Add.</p>
-<a class="go b" href="https://claude.ai/new?q=Open%20Quest%20island" target="_blank" rel="noopener"><i>2</i>Play!</a><p class="hint">Send the message, then tap the big PLAY.</p>
+<div id="add"><a class="go a" id="a1" href="${addLink(url).replace(/&/g, "&amp;")}" target="_blank" rel="noopener"><i>1</i>Add to Claude</a><p class="hint">It’s filled in for you. Press Add, then come back here.</p></div>
+<a class="go b" id="p1" href="https://claude.ai/new?q=Open%20Quest%20island" target="_blank" rel="noopener"><i>2</i><span>Play!</span></a><p class="hint">Send the message, then tap the big PLAY.</p>
 <details><summary>Stuck?</summary><ul>
 <li><b>Nothing filled in, or the Claude app opened instead?</b> Do step 1 in a web browser, best on a computer. Go to claude.ai, then Customize, Connectors, add a custom one, and paste this:<code id="u">${url}</code><button id="b">Copy address</button></li>
 <li><b>Asked about sign in?</b> Pick “No sign in”.</li>
 <li><b>Claude asks permission?</b> Choose Allow.</li>
 <li><b>Not on your phone yet?</b> Start a new chat and say “Open Quest island”. If that fails, sign out of the Claude app and back in.</li></ul></details>
-<p class="small">Uses your own Claude account. Chats and maps from the game are stored on this site under a private code, with no name or email. Clear the chat, or delete maps, under Quests. Unused islands are deleted after ${KEEP_DAYS} days.</p></main><script>b.onclick=()=>navigator.clipboard.writeText(u.textContent).then(()=>b.textContent='Copied!',()=>getSelection().selectAllChildren(u))<\/script></body></html>`;
+<p class="small">Uses your own Claude account. Chats and maps from the game are stored on this site under a private code, with no name or email. Clear the chat, or delete maps, under Quests. Unused islands are deleted after ${KEEP_DAYS} days.</p></main><script>
+// once step 1 has been tapped, coming back shows one giant Play button
+const K='quest-island-added',ready=()=>{document.body.className='ready';document.querySelector('#p1 span').textContent='PLAY NOW'};
+try{localStorage[K]&&ready()}catch{}
+a1.onclick=()=>{try{localStorage[K]=1}catch{}setTimeout(ready,600)};
+b.onclick=()=>navigator.clipboard.writeText(u.textContent).then(()=>b.textContent='Copied!',()=>getSelection().selectAllChildren(u))<\/script></body></html>`;
 var worker_default = {
   async fetch(request, env) {
     const url = new URL(request.url);
