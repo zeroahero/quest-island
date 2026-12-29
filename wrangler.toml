@@ -1,0 +1,12 @@
+name = "quest-island"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Each island code gets its own small store. Works on Cloudflare's free plan.
+[[durable_objects.bindings]]
+name = "ISLAND"
+class_name = "Island"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Island"]

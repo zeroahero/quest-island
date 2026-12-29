@@ -1,0 +1,37 @@
+# Quest island for phones
+
+This puts Quest island at a web address. People add that address to Claude once, then chat through the game in the Claude app on their phone. Each person uses their own Claude account. It works on the web and in Claude Desktop too.
+
+You need free GitHub and Cloudflare accounts. You do this part once.
+
+## Part 1: put it online
+
+1. Unzip this folder on a computer.
+2. Go to github.com and sign in. Choose **+**, then **New repository**. Name it `quest-island`, choose **Private** and create it.
+3. Choose **uploading an existing file**. Drag in the five files from this folder, not the folder itself. Choose **Commit changes**.
+4. Go to dash.cloudflare.com and sign in. Open **Workers & Pages**, then **Create application**, then **GitHub**. Connect GitHub if asked and pick `quest-island`.
+5. Keep the name `quest-island`. If it asks for a deploy command, use `npx wrangler deploy`. Choose **Save and Deploy**.
+6. When it finishes, open the address it shows, such as `https://quest-island.yourname.workers.dev`. You should see the Quest island page.
+
+Later, to update it, upload the new files to the same repository. Cloudflare puts them online by itself.
+
+## Part 2: try it on your own phone first
+
+Follow the steps on your Quest island page. If a message sent from the game gets no answer, check the chat for an **Allow** button.
+
+## Part 3: send it to someone
+
+Send them your web address. The page shows them what to do.
+
+## Good to know
+
+- **Allow button.** Claude may ask before it passes on each message typed in the game. Typing or dictating straight into Claude's own message box avoids that, and the answer still appears in the game.
+- **Past chats.** The Library asks Claude to look through the person's own past chats. That needs a paid Claude plan with "Search and reference chats" switched on.
+- **What you store.** Messages typed in the game, Claude's answers, maps and one-line summaries of any past chats brought into the Library. They sit in your Cloudflare account under each player's private island code. The Library map is dropped after 7 days, and an island not used for 90 days is deleted.
+- **Before you open it to the public,** add your own privacy notice. You are responsible for what people type into it.
+- **Island codes.** Anyone with a player's code can read and change that island.
+- **To take it offline,** delete the `quest-island` Worker in Cloudflare. That deletes the saved islands too.
+
+## Files
+
+`worker.js` is the server and the game. `wrangler.toml` holds the Cloudflare settings. `package.json` names the upload tool. `LICENSES.txt` credits the open-source parts.

@@ -1,0 +1,4 @@
+Bundled open-source parts
+
+Poppins font: Copyright 2020 The Poppins Project Authors, SIL Open Font License 1.1 (https://openfontlicense.org)
+Model Context Protocol TypeScript SDK and MCP Apps SDK: MIT or Apache-2.0 (https://github.com/modelcontextprotocol)
