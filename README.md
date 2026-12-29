@@ -15,13 +15,15 @@ You need free GitHub and Cloudflare accounts. You do this part once.
 
 Later, to update it, upload the new files to the same repository. Cloudflare puts them online by itself.
 
-## Part 2: try it on your own phone first
+## Part 2: play
 
-Follow the steps on your Quest island page. If a message sent from the game gets no answer, check the chat for an **Allow** button.
+Open your web address and tap the two buttons: **Add to Claude**, then **Play!** On a phone, tap the big **PLAY** to fill the screen.
+
+Do the first button in a web browser. After that it works in the Claude app too.
 
 ## Part 3: send it to someone
 
-Send them your web address. The page shows them what to do.
+Send them your web address. It is the same two buttons for them.
 
 ## Good to know
 
