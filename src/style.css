@@ -63,8 +63,8 @@ main{display:grid;min-height:0;grid-template-rows:minmax(0,1fr) auto}
 /* a small cheer for trying: the mugs meet, the lamp warms and the cat looks up */
 .warm,.chink,.awake,.peek{opacity:0}.look{transform-box:fill-box;transform-origin:50% 100%}
 .cheer .cup{animation:clinkl 2s .25s both cubic-bezier(.4,0,.3,1)}.cheer .cup.r{animation-name:clinkr}
-@keyframes clinkl{0%,100%{transform:none}28%{transform:translate(64px,-40px)}42%{transform:translate(90px,-42px)}50%{transform:translate(84px,-42px)}66%{transform:translate(77px,-44px)}}
-@keyframes clinkr{0%,100%{transform:none}28%{transform:translate(-64px,-46px)}42%{transform:translate(-90px,-48px)}50%{transform:translate(-84px,-48px)}66%{transform:translate(-77px,-50px)}}
+@keyframes clinkl{0%,100%{transform:none}28%{transform:translate(-6px,-26px)}42%{transform:translate(-10px,-30px)}50%{transform:translate(-5px,-30px)}66%{transform:translate(0,-32px)}}
+@keyframes clinkr{0%,100%{transform:none}28%{transform:translate(-6px,-48px)}42%{transform:translate(4px,-52px)}50%{transform:translate(-1px,-52px)}66%{transform:translate(-6px,-54px)}}
 .cheer .chink{animation:chink .6s 1.05s both}@keyframes chink{0%,100%{opacity:0}25%,60%{opacity:1}}
 .cheer .warm{animation:warm 4.6s .9s both ease-in-out}@keyframes warm{0%,100%{opacity:0}25%,60%{opacity:.75}}
 .cheer .look{animation:look 3.6s 1.2s both ease-in-out}@keyframes look{0%,100%{transform:none}15%,80%{transform:translateY(-9px) rotate(5deg)}}
@@ -88,6 +88,8 @@ dialog .sheet h2{font-size:31px}dialog .sheet+.sheet{margin-top:12px}
 /* the wall runs right up behind the header, and the topic's name hangs on it like a door sign. --hd is where the header ends */
 .talk header,.talk main{grid-column:1}.talk header{grid-row:1;align-self:start;padding-top:calc(10px + var(--st,0px))}.talk main{grid-row:1/-1}
 .talk header h1,.talk.dark header h1{flex:0 1 auto;margin-right:auto;padding:5px 12px 6px;border:2.6px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);font-size:15px}.wide.talk header h1{margin-left:max(0px,calc(50vw - var(--aw)/2 - 54px))}
+/* in a few topics the crisis number hangs under the sign from the start */
+#ring{position:absolute;left:62px;top:calc(var(--st,0px) + 39px);padding:2px 9px 3px;border:2px solid var(--ink);border-radius:9px;background:var(--paper);color:var(--ink);font-size:12.5px;line-height:1.25;white-space:nowrap}#ring::after{content:"";position:absolute;inset:-6px -4px -14px}.talk header:has(#ring:not([hidden])) h1{align-self:flex-start;margin-top:-5px}@media(max-width:379px){#ring{left:60px;font-size:11.5px;padding:2px 6px 3px}}.wide.talk #ring{left:calc(62px + max(0px,50vw - var(--aw)/2 - 54px))}
 .room:not(.hub) #scene{touch-action:pan-y}
 .talk #art{margin:0;transform:none;translate:0;inset:var(--at,0px) auto 0 50%;margin-left:calc(var(--aw,0px)*-.5)}
 .talk #bubble{top:auto;bottom:calc(100% - var(--by) + 2px);min-height:0}.talk #bubble span,.talk #bubble.long span{max-height:calc(var(--by) - var(--hd) - 56px)}.talk #bubble.long{bottom:calc(100% - var(--by) - 24px)}.talk #bubble.long span{max-height:calc(var(--by) - var(--hd) - 30px)}
@@ -117,7 +119,7 @@ dialog .sheet h2{font-size:31px}dialog .sheet+.sheet{margin-top:12px}
 .sos #bubble,.sos #bubble.long{top:calc(var(--hd,0px) + 6px);bottom:auto}.sos #bubble::after{display:none}.sos #bubble span,.sos #bubble.long span{max-height:104px;font-size:15.5px}.talk.sos #panel{width:min(620px,100%);max-height:calc(100% - var(--sb,0px) - var(--hd,0px) - var(--bh,148px))}
 @media(max-height:640px){.sos .row{flex-wrap:nowrap;gap:7px}.sos .row .b{padding:6px 10px;font-size:14.5px}.sos .card{padding:9px 13px;gap:4px;font-size:14px}.sos .big{font-size:19px}.sos #bubble span{max-height:84px!important;font-size:14px!important;line-height:1.35}.talk.sos #panel{max-height:calc(100% - var(--sb,0px) - var(--hd,0px) - var(--bh,122px));padding:4px 12px 5px}}
 html:not(.keys) .wide.talk.sos #bubble{top:calc(var(--hd,0px) + 52px)}
-@media(max-height:430px){.sos .card{padding:6px 12px;gap:2px;font-size:13px;line-height:1.3}.sos .big{font-size:17px}.sos #panel{gap:5px!important;padding:2px 12px 3px!important}.sos .row .b{min-height:44px}
+@media(max-height:430px){.sos .kept{display:none}.sos .card{padding:4px 12px;gap:2px;font-size:13px;line-height:1.3}.sos .big{font-size:17px;line-height:1.15}.sos #panel{gap:5px!important;padding:2px 12px 3px!important}.sos .row .b{min-height:44px}
  /* so little room: the name sits beside the words, so both buttons still fit under the number */
  .sos #bubble,.sos #bubble.long{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;min-height:0!important;padding:4px 12px!important}.sos #bubble b{display:grid;justify-items:center;gap:3px;font-size:13px;line-height:1.2}.sos #bubble .pips{display:none}.sos #bubble span,.sos #bubble.long span{max-height:36px!important;font-size:13.5px!important;line-height:1.3;text-align:left}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}

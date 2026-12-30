@@ -7,9 +7,11 @@ let now=null,trip=null,size='';
 const sized=()=>innerWidth+'x'+innerHeight;
 // where the room is on the screen
 const place=svg=>{const m=svg.getScreenCTM();return {w:innerWidth,h:innerHeight,k:m.a,ox:m.e,oy:m.f,head:0,all:innerHeight}};
+// the books on the desk are painted, not drawn as shapes, and a new desk is painted a moment later: so its copy is taken twice
+const copy=c=>{const n=c.cloneNode(true);if(c.nodeName!=='CANVAS')return n;n.removeAttribute('id');const ink=()=>{if(!c.width||!c.isConnected)return;n.width=c.width;n.height=c.height;n.style.cssText=c.style.cssText;n.getContext('2d').drawImage(c,0,0)};ink();requestAnimationFrame(()=>requestAnimationFrame(ink));return n};
 // a copy of the talk picture, just where it is, frame and all
 const picture=()=>{const a=art(),r=a.getBoundingClientRect(),s=getComputedStyle(a),e=document.createElement('div'),f=document.createElement('div'),b=parseFloat(s.borderTopWidth);e.className='far-side';f.className='frame';
- f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border:${s.borderTopWidth} ${s.borderTopStyle} ${s.borderTopColor};border-radius:${s.borderTopLeftRadius}`;f.append(a.querySelector('svg').cloneNode(true));e.append(f);
+ f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border:${s.borderTopWidth} ${s.borderTopStyle} ${s.borderTopColor};border-radius:${s.borderTopLeftRadius}`;f.append(...[...a.children].filter(c=>c.id!=='fly').map(copy));e.append(f);
  // on a big screen the picture has a frame, with sky round it. Through the doorway there is only more room; the frame comes in as you arrive
  if(b){const w=document.createElement('div'),R=r.width,H=r.height,q=(parseFloat(s.borderTopLeftRadius)||0)-1,x=r.left+1,y=r.top+1,W=R-2,h=H-2;w.className='sky';w.style.clipPath=`path(evenodd,"M0 0H${innerWidth}V${innerHeight}H0ZM${x+q} ${y}h${W-2*q}a${q} ${q} 0 0 1 ${q} ${q}v${h-2*q}a${q} ${q} 0 0 1 ${-q} ${q}h${2*q-W}a${q} ${q} 0 0 1 ${-q} ${-q}v${2*q-h}a${q} ${q} 0 0 1 ${q} ${-q}Z")`;const l=f.cloneNode();l.className='rim';const g=document.createElement('div');g.className='edge';g.append(w,l);e.append(g)}f.style.borderColor='transparent';return e};
 // the same room, drawn to fill the screen, so people can walk anywhere in it

@@ -165,7 +165,7 @@ return Object.assign((room,talk,o)=>{
   else{const d=out(part(t,0,.07)),w=part(t,.04,.19);if(w>0)stride(1-w*w);else dy=-high*d;a1=a2=1}
   const mv=(x,y,q)=>x||y||q!==1||sway?`translate(${x.toFixed(1)} ${y.toFixed(1)})${sway?` rotate(${sway.toFixed(2)} 215 566)`:''}${q!==1?` translate(0 ${(566*(1-q)).toFixed(2)}) scale(1 ${q.toFixed(4)})`:''}`:'',lift=mv(dx,Math.min(0,dy),1);
   if(TK.low)TK.low.setAttribute('visibility',dy<-1?'visible':'hidden');tr(TK.who,mv(dx,dy,sq));tr(TK.arms,lift);
-  const mug=(e,u,x,y,d)=>{const fall=part(u,0,.5),b=part(u,.5,1);tr(e,u>=1?'':`translate(${x} ${(y-d*(1-fall*fall)).toFixed(1)}) scale(${(1+.1*hump(b)).toFixed(3)} ${(1-.13*hump(b)+.0).toFixed(3)}) translate(${-x} ${-y})`);O(e,part(u,0,.2))};mug(TK.m1,a1,108,606,52);mug(TK.m2,a2,322,612,46)};
+  const mug=(e,u,x,y,d)=>{const fall=part(u,0,.5),b=part(u,.5,1);tr(e,u>=1?'':`translate(${x} ${(y-d*(1-fall*fall)).toFixed(1)}) scale(${(1+.1*hump(b)).toFixed(3)} ${(1-.13*hump(b)+.0).toFixed(3)}) translate(${-x} ${-y})`);O(e,part(u,0,.2))};mug(TK.m1,a1,436,588,52);mug(TK.m2,a2,394,612,46)};
 
  // ---------- playing it ----------
  const sounds=T=>T.dir==='in'?[[.01,'creak'],[T.h0+T.Th*.45,'step'],[T.h0+T.Th*.75,'step'],[T.zoom,'whoosh'],[T.sit+T.sl*.35+.1,'mug'],[T.sit+T.sl*.6+.1,'mug']]:[[.01,'whoosh'],[T.y0+T.Ty*.5,'step'],[T.ey,'land']];

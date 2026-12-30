@@ -28,4 +28,5 @@ mirror:`<g transform="translate(0 -1) rotate(12)"><path d="M0 -16V-2" stroke-wid
 moon:`<circle cy="-24" r="22" fill="#ffe58f" opacity=".32" stroke="none"/><path d="M6 -43A17 17 0 1 0 15 -15A14 14 0 0 1 6 -43Z" fill="#ffe58f"/><path d="M-7 -31h.1M-4 -20h.1" stroke="#e0b94f" stroke-width="4.500"/><path d="M-13 -5H13L10 1H-10Z" fill="${WOOD}"/><path d="M2 -9v4"/>`
 };
 window.Keepsake=name=>`<g ${ST}>${DRAW[name]||''}</g>`;
+Keepsake.draw=DRAW;                                    // keeps-more.js adds the things for Work, Health and Money
 })();
