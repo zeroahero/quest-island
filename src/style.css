@@ -163,3 +163,5 @@ html:not(.keys) .wide.talk.sos #bubble{top:calc(var(--hd,0px) + 52px)}
 .tiny body:not(.talk) #panel{padding:2px 12px 7px;gap:2px;min-height:0}.tiny .hub #panel{min-height:86px}.tiny .dots button{height:28px}.tiny .hub:not(.mine) #panel .foot{display:none}.tiny .b.go.big{min-height:46px;padding:7px 34px}
 #play{display:none}.poster #play{display:block;position:fixed;z-index:8;left:50%;bottom:22px;transform:translateX(-50%);font-size:24px;padding:14px 40px;border-radius:20px}.poster header,.poster #panel,.poster #bubble{display:none}.poster body{grid-template-rows:1fr}.poster main{grid-template-rows:1fr;grid-template-columns:1fr}.poster .room #art{top:14px;bottom:80px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.was{display:none}.new{transform:none}}
+/* the only thing to do when Claude can’t be reached: easy to see and to hit */
+#th .t[data-a="again"]{min-height:48px;font-size:17px;font-weight:700;padding:10px 26px}
