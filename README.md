@@ -17,6 +17,10 @@ There is one place to type: Claude's own text box. Things you might say float up
 - **Sticky notes and a candle** come out once you have said a few things: one small step for the wall, or something to burn or float away. What you let go of is never saved.
 - **The little door, top left,** or a swipe to the right: the way back. If you leave without the ribbon, your page waits on the table.
 
+Words arrive a letter at a time (tap the speech bubble to finish them at once). While you wait, the character listens, writes your words down and thinks, and you can see each step. With sound on they read their lines out loud using the device's own voice, or murmur softly where the device can't. The help screens with phone numbers appear at once and are never read out.
+
+A line at the top points up to Claude's own bar, asking the player to allow permissions. Only the player can do that, so the game can't have a button for it. Tap the line to hide it for good.
+
 ## Play
 
 Open the web address and tap the two buttons: **Add to Claude**, then **Open it**. If Claude asks permission, allow it. If you had Quest island, skip the first button and say "Open The little room" in a new chat. If that fails, go to Customize, Connectors, Quest island in Claude and choose **Refresh tools list**.

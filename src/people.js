@@ -41,7 +41,7 @@ const person=(o,m)=>{
 <g ${HEAD}>${nod}<path d="M101 122C90 116 88 146 104 150M199 122C210 116 212 146 196 150" fill="${s}"/>${o.lobe||''}
 <path d="${face}" fill="${s}"/><g clip-path="url(#${id})" stroke="none"><path d="M176 60C190 110 188 160 160 204H210V60Z" fill="${sh}" opacity=".55"/><ellipse cx="117" cy="157" rx="13" ry="8" fill="#e8674f" opacity="${blush}"/><ellipse cx="183" cy="157" rx="13" ry="8" fill="#e8674f" opacity="${blush}"/>${o.mark||''}</g>
 <path d="M151 134Q156 150 153 155Q149 159 144 156" fill="none" stroke-width="2.8"/>
-${o.beard||''}${mouth(o,m)}${o.tache?`<g transform="translate(0 ${m==='smile'?-3:0})">${o.tache}</g>`:''}
+${o.beard||''}<g class="mouth">${mouth(o,m)}</g>${o.tache?`<g transform="translate(0 ${m==='smile'?-3:0})">${o.tache}</g>`:''}
 <g ${EYES}>${eye(o,m,126,-1)}${eye(o,m,174,1)}</g>${o.front||''}${brow(o,m,126,-1)}${brow(o,m,174,1)}${o.acc||''}</g></g></g>`};
 
 const hoop=(c,r)=>[99,201].map(x=>`<circle cx="${x}" cy="${152+r}" r="${r}" fill="none" stroke-width="7"/><circle cx="${x}" cy="${152+r}" r="${r}" fill="none" stroke="${c}" stroke-width="3.6"/>`).join('');
@@ -103,7 +103,7 @@ const robot=m=>{
  return `<g ${OUT} stroke-width="4"><rect x="134" y="186" width="32" height="40" fill="#b9b4c2"/><rect x="66" y="220" width="168" height="160" rx="46" fill="#f07a5a"/><path d="M206 224C222 262 222 300 216 340H232V262Q230 232 206 224Z" fill="#0002" stroke="none"/><g fill="#ffd04a" stroke-width="3"><circle cx="138" cy="262" r="6"/><circle cx="162" cy="262" r="6" fill="#8ff0dc"/></g>
 <g ${HEAD}><g transform="translate(0 ${m==='write'?6:0})"><path d="M150 56V34"/><circle cx="150" cy="26" r="${m==='listen'?12:10}" fill="${m==='smile'||m==='listen'?'#fff0a8':'#ffd04a'}"/><path d="M74 112h-7q-7 0 -7 9v16q0 9 7 9h7zM226 112h7q7 0 7 9v16q0 9 -7 9h-7z" fill="#b9b4c2"/><rect x="74" y="56" width="152" height="142" rx="50" fill="#fff"/><clipPath id="${id}"><rect x="75.5" y="57.5" width="149" height="139" rx="49"/></clipPath><path d="M196 50Q211 78 211 106V148Q211 176 196 204H240V50Z" fill="#d9d3e6" stroke="none" clip-path="url(#${id})"/><rect x="92" y="88" width="116" height="72" rx="32" fill="${INK}" stroke="none"/>
 <g ${EYES} fill="${g}" stroke="none">${pair(eyes,m==='smile'?125:124)}</g><g fill="none" stroke="#ffd04a" stroke-width="5"><circle cx="126" cy="124" r="21"/><circle cx="174" cy="124" r="21"/><path d="M147 122h6"/></g>
-${brow?`<g fill="none" stroke-width="5">${pair(`<path d="${brow}"/>`,m==='listen'?79:75)}</g>`:''}${m==='smile'?'<path d="M134 171Q150 176 166 171Q164 188 150 188T134 171Z" fill="#74283a" stroke-width="3"/><g fill="#ff9f8a" stroke="none"><ellipse cx="108" cy="172" rx="10" ry="6"/><ellipse cx="192" cy="172" rx="10" ry="6"/></g>':`<path d="${lips}" fill="none"/>`}</g></g></g>`};
+${brow?`<g fill="none" stroke-width="5">${pair(`<path d="${brow}"/>`,m==='listen'?79:75)}</g>`:''}<g class="mouth">${m==='smile'?'<path d="M134 171Q150 176 166 171Q164 188 150 188T134 171Z" fill="#74283a" stroke-width="3"/><g fill="#ff9f8a" stroke="none"><ellipse cx="108" cy="172" rx="10" ry="6"/><ellipse cx="192" cy="172" rx="10" ry="6"/></g>':`<path d="${lips}" fill="none"/>`}</g></g></g></g>`};
 
 window.Portrait=(id,mood='calm')=>{const m=BROW[mood]?mood:'calm';return CAST[id]?person(CAST[id],m):robot(m)};
 Portrait.look={robot:{metal:1}};
