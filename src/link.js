@@ -24,7 +24,7 @@ L.send=async(text,where,extra)=>{touched=Date.now();try{const quiet=caps().updat
 const fit=m=>{const c=app.getHostContext()||{},i=c.safeAreaInsets||{},d=document.documentElement;mode=m||c.displayMode||mode;L.big=mode==='fullscreen';
  const phone=L.big&&touch.matches&&i.top>0,can=(c.availableDisplayModes||[]).includes('fullscreen');L.below=phone;
  tallest=Math.max(tallest,innerHeight);const kb=touch.matches&&document.activeElement?.id==='mine'&&innerHeight<tallest-140;d.classList.toggle('kb',kb);
- d.style.setProperty('--st',(i.top||0)+'px');d.style.setProperty('--sb',(kb?0:phone?Math.max(96,(i.bottom||0)+22):i.bottom||0)+'px');
+ d.style.setProperty('--st',(i.top||0)+'px');d.style.setProperty('--sb',(kb?0:phone?Math.max(142,(i.bottom||0)+22):i.bottom||0)+'px');
  L.poster=!L.big&&touch.matches&&can&&!stay;d.classList.toggle('poster',L.poster);document.getElementById('full').hidden=L.big||!can;
  if(!L.big)app.sendSizeChanged({height:Math.min(L.poster?440:700,c.containerDimensions?.maxHeight||700)}).catch?.(()=>{});h.fit()};L.refit=()=>fit(mode);
 L.full=async()=>{let m;try{m=await app.requestDisplayMode({mode:'fullscreen'})}catch{}if(m?.mode!=='fullscreen')stay=true;fit(m?.mode)};

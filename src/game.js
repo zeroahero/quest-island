@@ -56,7 +56,7 @@ let drawn='';const panel=()=>{let h='';const typed=$('mine')&&drawn===talk?.phas
  if(view==='roof')h=`<p class="lead">You found the roof. Tap the stars to join them up.</p><div class="row">${btn('stars','Clear the sky')}${btn('back','Climb back down','b go')}</div>`;
  if(view==='talk')h=talkPanel();
  $('panel').innerHTML=h;if(typed&&$('mine'))$('mine').value=typed;$('panel').scrollTop=0;const l=$('panel').querySelector('.log');if(l)l.scrollTop=9e9;
- $('title').textContent=view==='mine'?'My room':view==='roof'?'The roof':view==='talk'&&P(at).q?P(P(at).up).name+', '+P(at).name:placeName();
+ $('title').textContent=view==='mine'?'My room':view==='roof'?'The roof':view==='talk'&&P(at).q?P(at).name:placeName();
  $('back').hidden=view==='room'&&at==='hall';bell()};
 const draw=()=>{art();panel();welcome();if(talk)keepLive();else if(Link.on&&S.live?.code===Link.code)S.live=null;save();share()};
 const talkPanel=()=>{const p=P(at),k=talk.phase,w=who(at),n=w==='robot'?'the robot':nm(w),log=`<div class="log">${talk.log.map(l=>`<p class="${l[0]}">${esc(l[1])}</p>`).join('')}</div>`;
@@ -87,8 +87,11 @@ const go=async id=>{const p=P(id);if(busy)return;
  if(calm){enter();busy=false;return show(true)}
  const n=S.walks++,quick=walked.has(id);walked.add(id);
  try{await Travel.go({room:from,id,trick:n,quick,fx:Sound.fx,swap:()=>{enter();draw()}})}catch(e){console.error(e);if(at!==id)enter();draw()}
- busy=false;speak(line,who(at),true);welcome();if(talk)share()};
+ busy=false;landed=performance.now();speak(line,who(at),true);welcome();if(talk)share()};
 const walked=new Set();
+/* a tap that hurried the walk along must not also press whatever is waiting in the next room */
+let pressed=0,landed=0;document.addEventListener('pointerdown',e=>{pressed=e.timeStamp},true);
+document.addEventListener('click',e=>{if(e.isTrusted&&e.detail&&pressed<landed+250){e.preventDefault();e.stopPropagation()}},true);
 const room=async(id,t)=>{const from=at;opened='';at=id;view='room';talk=null;tea=false;clearInterval(quietT);quietT=0;$('over').innerHTML='';speak(t||hello1(),who(id));if(calm||!P(id).doors?.includes(from))return show();draw();busy=true;try{await Travel.back(id,from)}finally{busy=false;welcome(260)}};
 /* swiping sideways */
 const land=i=>{opened='';if(i)S.env=SPOTS[i];view=i?'room':'mine';at='hall';if(i)speak(hello1(),who(at));else speak(S.keeps.length?`This one’s all yours. ${S.keeps.length} of 16 keepsakes so far.`:'This one’s all yours. It fills up as you go.','robot');draw()};
@@ -121,7 +124,7 @@ const step=t=>{let g=mine();t=say(t);if(!g){g={at,who:who(at),said:[],t:talk.pag
 const leave=()=>{const p=P(at),to=p.q?p.up:at;gift=talk.gift||'';let t='Come back any time.';if(S.talks>=2&&!S.roof){S.roof=true;t='Did you hear that? Something just dropped down in the front hall.'}room(to,t)};
 const quiet=()=>{talk.phase='quiet';talk.mood='calm';let n=0;clearInterval(quietT);const tick=()=>{n++;const e=$('breathe');if(e)e.textContent=n%10<4?'Breathe in':'Breathe out';if(n>=60)enough()};quietT=setInterval(tick,1000);draw()};
 const enough=()=>{if(!quietT)return;clearInterval(quietT);quietT=0;$('over').innerHTML='';talk.mood='smile';talk.phase=P(at).q||talk.saved?'end':'open';tell('That was nice. We don’t always have to talk.');draw()};
-const letGo=async how=>{const v=$('mine').value.trim();if(!v)return $('mine').focus();busy=true;$('panel').innerHTML='<p class="lead">Watch it go.</p>';$('bubble').hidden=true;const o=$('over');
+const letGo=async how=>{const v=$('mine').value.trim();if(!v)return $('mine').focus();busy=true;talk.mood='calm';art();$('panel').innerHTML='<p class="lead">Watch it go.</p>';$('bubble').hidden=true;const o=$('over');
  if(how==='burn'){Sound.fx('fire');o.innerHTML=`<div class="dim"></div><div class="note burn"></div>`+(calm?'':[...Array(16)].map((_,i)=>`<i class="spark" style="left:${38+Math.random()*24}%;top:52%;--x:${(Math.random()*120-60)|0}px;animation-delay:${i*.13}s"></i>`).join(''));o.querySelector('.note').textContent=v;await wait(2800)}
  else{Sound.fx('water');o.innerHTML=`<div class="river"></div><div class="water"></div><svg class="boat" viewBox="0 0 120 80"><path d="M60 6L88 46H32Z" fill="#fff" ${ST}/><path d="M60 6V46" ${ST}/><path d="M6 44H114L92 74H28Z" fill="#fffaf0" ${ST}/><path d="M6 44L60 58L114 44" fill="none" ${ST}/></svg>`;await wait(4100)}
  o.innerHTML='';busy=false;talk.phase='end';talk.mood='smile';tell('Gone. It isn’t saved anywhere, not even here.');draw()};

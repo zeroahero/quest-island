@@ -41,7 +41,7 @@ const go=async o=>{
    over.after(near);over.style.clipPath=`path(evenodd,"M-20 -20H${innerWidth+20}V${innerHeight+20}H-20ZM${poly.map(p=>p.join(' ')).join('L')}Z")`;
    over.style.transformOrigin=near.style.transformOrigin=`${c[0]}px ${c[1]}px`;art.style.transformOrigin='0 0';
    const t={duration:ms,fill:'both'},zoom=frames(16,e=>({transform:`scale(${exp(1,Z,e)})`}));
-   anims=[over.animate(zoom,t),near.animate(zoom,t),near.animate([{opacity:1},{opacity:0,offset:.5},{opacity:0}],t),art.animate(frames(16,e=>{const s=exp(s0,1,e);return {transform:css(s,(s-s0)/(1-s0||1))}}),t)];
+   anims=[over.animate(zoom,t),near.animate(zoom,t),near.animate([{opacity:1},{opacity:1,offset:.42},{opacity:0,offset:.62},{opacity:0}],t),art.animate(frames(16,e=>{const s=exp(s0,1,e);return {transform:css(s,(s-s0)/(1-s0||1))}}),t)];
    await Promise.all(anims.map(a=>a.finished.catch(()=>{})));near.remove();anims[3].cancel();art.style.transformOrigin='';
   }
  }finally{walk?.skip();over.remove();document.body.classList.remove('going');now=null}};
