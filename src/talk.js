@@ -5,7 +5,7 @@ let uid=0;
 const S=`stroke="${INK}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"`;
 const at=(x,y,b,k=1)=>`<g transform="translate(${x} ${y})${k===1?'':` scale(${k})`}">${b}</g>`;
 const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-const band=(y,h,f)=>`<rect x="-210" y="${y}" width="850" height="${h}" fill="${f}" stroke="none"/>`;
+const band=(y,h,f)=>`<rect x="-420" y="${y}" width="1270" height="${h}" fill="${f}" stroke="none"/>`;
 const rule=(y,w=3.6)=>`<path d="M-210 ${y}H640" stroke-width="${w}"/>`;
 
 // ---------- the view outside ----------
@@ -78,20 +78,20 @@ const sofa=(c)=>`<path d="M-215 680V${LEDGE+16}q0 -18 18 -18H627q18 0 18 18V680Z
 const SET={
  hall:{wall:'#cdbbec',lamp:'dome',table:'#b77a4e',cat:1,
   back:o=>`${win(92,214,246,LEDGE-216,o,{arch:1,bars:[3,.5]})}${hook(38,300,'#4fa79b')}${frame(396,330,'hills')}`,
-  ledge:c=>`${band(LEDGE,190,'#a992d4')}${times(9,i=>`<rect x="${-196+i*92}" y="508" width="70" height="130" rx="4" fill="#b7a2de" stroke-width="2.6"/>`)}<path d="M-210 ${LEDGE}H640v13H-210Z" fill="#fff3e0"/>`,front:()=>plant(100,LEDGE,'#4c8fd6',.72)},
+  ledge:c=>`${band(LEDGE,190,'#a992d4')}${times(9,i=>`<rect x="${-196+i*92}" y="508" width="70" height="130" rx="4" fill="#b7a2de" stroke-width="2.6"/>`)}<path d="M-420 ${LEDGE}H850v13H-420Z" fill="#fff3e0"/>`,front:()=>plant(100,LEDGE,'#4c8fd6',.72)},
  garden:{wall:'#cfeadb',lamp:'dome',table:'#b98a52',lampC:'#e8674f',cat:1,
   back:()=>`<path d="M-210 330${times(17,()=>'q25 -34 50 0')}V500H-210Z" fill="#79b56c"/><path d="M-210 400${times(17,()=>'q25 -26 50 0')}V500H-210Z" fill="#5f9f5c"/>`,string:[242,9],
-  ledge:()=>`${band(LEDGE,190,'#c98f6f')}${times(9,i=>`<rect x="${-204+i*96}" y="506" width="84" height="26" rx="4" fill="#d9a583" stroke-width="2.6"/>`)}<path d="M-210 ${LEDGE}H640v13H-210Z" fill="#fff3e0"/>`,front:()=>sunflower(52,LEDGE)+plant(108,LEDGE,'#e8674f',.72)},
+  ledge:()=>`${band(LEDGE,190,'#c98f6f')}${times(9,i=>`<rect x="${-204+i*96}" y="506" width="84" height="26" rx="4" fill="#d9a583" stroke-width="2.6"/>`)}<path d="M-420 ${LEDGE}H850v13H-420Z" fill="#fff3e0"/>`,front:()=>sunflower(52,LEDGE)+plant(108,LEDGE,'#e8674f',.72)},
  rel:{wall:'#f0a58c',lamp:'dome',table:'#a9653f',cat:1,lampC:'#fff3e0',
   back:o=>`${win(12,284,118,170,o,{bars:[1,.45]})}${frame(382,336,'shape','#ffd04a')}${frame(394,406,'pair','#fff8e8',0,56,50)}`,string:[246,12],
   ledge:()=>sofa('#8b5a9e'),front:()=>''},
  family:{wall:'#f8dfb4',lamp:'dome',table:'#c98a55',lampC:'#e8674f',
   back:(o,v)=>`${band(410,72,'#d5ebdf')}<path d="M-210 410H640M-210 444H640${times(26,i=>`M${-196+i*33} 410v34M${-180+i*33} 444v34`)}" stroke="#a9cbbb" stroke-width="2.4"/>${rule(410,2.6)}${win(288,274,128,150,o,{bars:[1,.4]})}<path d="M282 272h140v34q-12 9 -23.3 0t-23.3 0t-23.3 0t-23.3 0t-23.3 0t-23.4 0z" fill="${v.cloth||'#e8674f'}"/>`,
-  ledge:c=>`${band(LEDGE,190,mix(c,-.32))}${times(8,i=>`<rect x="${-204+i*106}" y="506" width="94" height="130" rx="4" fill="${mix(c,-.22)}" stroke-width="2.6"/>`)}<path d="M-210 ${LEDGE}H640v14H-210Z" fill="#fff8e8"/>`,
+  ledge:c=>`${band(LEDGE,190,mix(c,-.32))}${times(8,i=>`<rect x="${-204+i*106}" y="506" width="94" height="130" rx="4" fill="${mix(c,-.22)}" stroke-width="2.6"/>`)}<path d="M-420 ${LEDGE}H850v14H-420Z" fill="#fff8e8"/>`,
   own:o=>`${shelf(66,352,120)}${jar(24,352,'#e8674f')}${jar(52,352,'#f0b93a')}${plate(82,352,'#8fc0e0')}${cup(110,352,'#58b37c')}`,front:()=>kettle(98,LEDGE)},
  dating:{wall:'#55669f',lamp:'dome',table:'#8a5638',
   back:(o,v)=>`${(v.glass||[[-386,386],[22,386],[430,386]]).map(([x,w])=>win(x,214,w,LEDGE-220,o,{bars:[1,.44],town:1,frame:v.frame||'#8a5638'})).join('')}${SKY[o.time].dark?`<g class="bokeh" stroke="none" fill="#ffd98a" opacity=".5">${v.glass?'':'<circle cx="66" cy="336" r="15"/><circle cx="104" cy="368" r="9"/><circle cx="52" cy="408" r="8" fill="#ff9f8a"/>'}<circle cx="352" cy="330" r="12"/><circle cx="380" cy="376" r="17"/><circle cx="324" cy="400" r="8" fill="#ff9f8a"/></g>`:''}`,
-  ledge:c=>`${band(LEDGE,190,mix(c,-.35))}${times(16,i=>`<path d="M${-190+i*54} 494V660" stroke="${mix(c,-.5)}"/>`)}<path d="M-210 ${LEDGE}H640v13H-210Z" fill="#a9653f"/>`,
+  ledge:c=>`${band(LEDGE,190,mix(c,-.35))}${times(16,i=>`<path d="M${-190+i*54} 494V660" stroke="${mix(c,-.5)}"/>`)}<path d="M-420 ${LEDGE}H850v13H-420Z" fill="#a9653f"/>`,
   own:()=>'',front:()=>vase(98,LEDGE,'#e8674f')},
  partner:{wall:'#a9c9e6',lamp:'floor',table:'#c98a55',cat:1,lampC:'#fff3e0',
   back:(o,v)=>`${win(298,268,122,186,o,{bars:[1,.42]})}<rect x="-14" y="236" width="140" height="270" fill="#a9653f"/><path d="M-6 246H118V322H-6ZM-6 332H118V404H-6ZM-6 414H118V480H-6Z" fill="#7c4a33" stroke-width="2.6"/>${v.shelves||books(0,322,[[12,54,'#e8674f'],[10,48,'#f0b93a'],[14,60,'#4c8fd6'],[11,50,'#fff3e0']])+plant(88,322,'#fff3e0',.7)+at(24,378,pic.pair,1.5)+books(58,404,[[13,54,'#58b37c'],[11,46,'#a8568c'],[13,58,'#5d6fc0'],[11,50,'#ffd04a']])+books(0,480,[[14,48,'#3fa7a0'],[12,52,'#fff3e0'],[14,44,'#e8674f']])}`,
@@ -100,7 +100,7 @@ const SET={
   back:(o,v)=>{const c=v.cloth||'#f7e4ea',m=SKY[o.time].dark,fold=mix(c,-.16),drape=(x,k)=>`<g transform="translate(${x} 0) scale(${k} 1)"><path d="M-46 210H42C44 300 34 400 44 520H-46Z" fill="${c}"/><path d="M-26 216C-24 320 -32 410 -26 516M-4 216C0 320 -8 410 -2 516M20 216C24 320 12 410 20 516" fill="none" stroke="${fold}" stroke-width="4.5"/></g>`;
    return `${win(48,217,334,309,o,{bars:[0,-1]})}${o.wet?'':`<g stroke="none"><circle cx="114" cy="284" r="34" fill="#fff6d8" opacity="${m?.22:.12}"/><circle cx="114" cy="284" r="21" fill="#fff6d8" opacity="${m?1:.7}"/><g fill="#e6d6b0" opacity="${m?1:.45}"><circle cx="107" cy="278" r="4.5"/><circle cx="120" cy="290" r="3.4"/><circle cx="119" cy="275" r="2.2"/></g></g>`}
 <path d="M56 424H374M56 ${LEDGE}H374${times(15,i=>`M${72+i*20} 424V${LEDGE}`)}" fill="none" stroke-width="4"/><path d="M56 421H374" stroke-width="10"/><path d="M58 421H372" stroke="#fff3e0" stroke-width="4"/>${drape(42,1)}${drape(388,-1)}<path d="M-210 206H640" stroke-width="9"/><path d="M-210 206H640" stroke="#ffd04a" stroke-width="3.6"/>`},
-  ledge:c=>`${band(LEDGE,190,mix(c,-.3))}<path d="M-210 ${LEDGE}H640v14H-210Z" fill="#fff3e0"/>`,front:()=>plant(94,LEDGE,'#a8568c',.7)}};
+  ledge:c=>`${band(LEDGE,190,mix(c,-.3))}<path d="M-420 ${LEDGE}H850v14H-420Z" fill="#fff3e0"/>`,front:()=>plant(94,LEDGE,'#a8568c',.7)}};
 
 // ---------- what makes each last room its own ----------
 // wall: tint; own: replaces the setting's wall things; more: added in front of the ledge; table: something from TABLE
@@ -138,7 +138,7 @@ const steam=x=>`<g class="steam" fill="none" opacity=".9">${[[INK+'66',8],['#fff
 const mug=(x,y,c,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-1:1} 1)"><ellipse cy="1" rx="21" ry="5" fill="#0003" stroke="none"/><path d="M16 -28q14 0 11 12q-3 7 -12 5" fill="none" stroke-width="8"/><path d="M16 -28q14 0 11 12q-3 7 -12 5" fill="none" stroke="${c}" stroke-width="2.4"/><path d="M-17 -34H17V-14Q15 0 0 0T-17 -14Z" fill="${c}"/><path d="M9 -31H15V-14Q13 -5 6 -3Q10 -12 9 -31Z" fill="#0002" stroke="none"/><ellipse cy="-34" rx="17" ry="4.6" fill="${mix(c,-.12)}"/><ellipse cy="-33.5" rx="12.5" ry="2.6" fill="#8a5638" stroke="none"/></g>`;
 
 // ---------- the person's arms, their notebook and the pen ----------
-const arms=(who,cover,write)=>{
+const arms=(who,cover,write,bare)=>{
  const k=Portrait.look[who]||Portrait.look.robot,flip=b=>`<g transform="translate(430 0) scale(-1 1)">${b}</g>`;
  const arm=k.metal?'<g fill="none"><path d="M124 512C92 530 84 560 98 582Q104 592 158 592" stroke-width="25"/><path d="M124 512C92 530 84 560 98 582Q104 592 158 592" stroke="#b9b4c2" stroke-width="18"/><path d="M90 548l19 5M104 578l-7 17M126 582v19" stroke-width="2.6"/></g><path d="M106 494Q132 482 140 500Q142 522 120 532Q100 528 106 494Z" fill="#f07a5a"/>'
   :`<path d="M88 570L112 566L166 581V602L108 603Q82 600 88 570Z" fill="${k.bare?k.skin:k.sleeve}"/>${k.bare?'':`<path d="M152 577L167 580V603L152 603Z" fill="${k.cuff||mix(k.sleeve,-.18)}"/>`}
@@ -148,24 +148,46 @@ const arms=(who,cover,write)=>{
  const holds=k.metal?'<circle cx="164" cy="592" r="11" fill="#8d86a0"/><path d="M166 582Q184 574 192 584T178 602L166 602Z" fill="#d9d5e0"/><path d="M191 588l-12 1" fill="none" stroke-width="2.4"/>'
   :`<path d="M163 581C174 572 189 576 193 585C196 595 188 603 178 603L163 602Z" fill="${k.skin}"/><path d="M193 587q-7 -3 -12 1M191 594q-6 -2 -11 1" fill="none" stroke-width="2.2"/>`;
  const lines=write?'M160 584h34M158 592h38M157 600h20M226 584h26M226 592h16':'M160 584h30M158 592h38M226 584h28';
+ if(bare)return arm+hand+flip(arm+hand);
  return `<path d="M150 572H280L291 615H139Z" fill="${cover}"/><path d="M156 570H274L283 609H147Z" fill="#fffaf0" stroke-width="2.6"/><path d="M215 570V609" stroke-width="2.6"/><path d="${lines}" stroke="#a79fb8" stroke-width="2.4" fill="none"/>${[0,1,2,3].map(i=>`<path d="M210 ${576+i*9}h10" stroke-width="4.4"/>`).join('')}
 ${arm}${hand}${flip(arm)}<g class="pen" style="transform-origin:320px 594px">${`<g transform="translate(${write?-6:0} 0)"><path d="M234 603L262 560" stroke-width="10"/><path d="M237 598L262 560" stroke="#ffd04a" stroke-width="4.6"/>${flip(holds)}</g>`}</g>`};
 
+// ---------- what builds up as you talk ----------
+// each stirs now and then (data-w), so you notice it without a label
+const stir=(k,b)=>`<g data-w="${k}">${b}</g>`;
+// saved talks stand on the ledge behind the host, one spine each: [colour, height]
+const SHELF=[-34,LEDGE];
+const shelfOf=l=>!l?.length?'':tap('shelf','Your saved talks',SHELF[0]-8,SHELF[1]-74,112,80,`<ellipse cx="${SHELF[0]+l.length*6.5+6}" cy="${SHELF[1]+3}" rx="${l.length*6.5+16}" ry="4" fill="#0002" stroke="none"/><path d="M${SHELF[0]-7} ${SHELF[1]}v-30h6v24h8v6z" fill="#a9653f"/>`+stir('shelf',l.map(([c,h],i)=>`<rect x="${SHELF[0]+i*13}" y="${SHELF[1]-h}" width="13" height="${h}" rx="1.500" fill="${c}"/><path d="M${SHELF[0]+i*13+3.500} ${SHELF[1]-h+9}h6M${SHELF[0]+i*13+3.500} ${SHELF[1]-h+14}h6" stroke="#fff8e8" stroke-width="2"/>`).join(''))+`<path d="M${SHELF[0]+l.length*13+7} ${SHELF[1]}v-30h-6v24h-8v6z" fill="#a9653f"/>`);
+const table=(k,cover)=>(k.ribbon?tap('save','Save this talk: they put it on the shelf',216,600,68,72,stir('save',`<path d="M241 604H259V646L250 637L241 646Z" fill="${cover==='#e8674f'?'#ffd04a':'#e8674f'}"/>`)):'')
+ +(k.note?`<ellipse class="glow" cx="215" cy="586" rx="76" ry="32" fill="#ffe27a" stroke="none"/>`+tap('note','Read what they wrote',150,544,130,62,stir('note','<path d="M178 600L190 556H240L252 600Z" fill="#fffaf0"/><path d="M190 556L215 582L240 556" fill="#fff"/><circle cx="215" cy="580" r="6" fill="#e8674f"/>')):k.page?tap('note','Read your page so far',150,560,130,46,''):'')
+ +(k.loose?tap('loose','Your page from last time',72,614,86,64,stir('loose',`${k.loose>1?'<path d="M92 624L148 630L144 660L84 654Z" fill="#f3ead6"/>':''}<path d="M88 626L146 622L152 654L86 658Z" fill="#fffaf0"/><path d="M97 634l38 -2.600M97 642l42 -3M98 650l24 -1.700" stroke="#8d86a0" stroke-width="2.200"/>`)):'')
+ +(k.pad?tap('pad','Sticky notes: one small step',366,556,76,72,`<g class="${k.pad===2?'bring':''}">${stir('pad','<g transform="translate(402 620)"><path d="M-30 -6L-22 -34H28L32 -6Z" fill="#e6b93a"/><path d="M-30 -10L-22 -38H28L32 -10Z" fill="#ffe27a"/><path d="M-14 -29h30M-16 -21h20" stroke-width="2"/><path d="M8 -12L34 -44" stroke-width="8"/><path d="M11 -15L34 -44" stroke="#e8674f" stroke-width="3.500"/></g>')}</g>`):'')
+ +(k.candle?tap('candle','The candle: let something go',-50,538,70,82,`<g class="${k.candle===2?'bring':''}">${stir('candle',`<circle cx="-18" cy="556" r="26" fill="#ffd98a" opacity=".3" stroke="none"/><g transform="translate(-16 612) scale(1.55)">${Keepsake('candle')}</g>`)}</g>`):'');
+// the book closes, stands up and finds its place between the others
+const book=async(svg,n,c,ms)=>{const main=svg.querySelector(':scope>g'),person=svg.querySelector('.person'),g=document.createElementNS('http://www.w3.org/2000/svg','g');main.append(g);const done=a=>a.finished.catch(()=>{});
+ g.innerHTML=`<g transform="translate(215 593)"><path d="M-65 -21H65L76 22H-76Z" fill="#fffaf0"/><path d="M0 -21H-65L-76 22H0Z" fill="${c}"/><path class="lid" d="M0 -21H65L76 22H0Z" fill="${mix(c,-.12)}"/></g>`;
+ await done(g.querySelector('.lid').animate([{transform:'scaleX(1)'},{transform:'scaleX(-1)'}],{duration:ms*.45,easing:'ease-in',fill:'forwards'}));
+ g.innerHTML=`<g><path d="M-30 -40H24q6 0 6 6V34q0 6 -6 6H-30Z" fill="${c}"/><path d="M-21 -40V40" /><path d="M-10 -22h28M-10 -11h18" stroke="#fff8e8" stroke-width="4"/></g>`;
+ const x=SHELF[0]+n*13+6.500,y=SHELF[1]-29;
+ person.animate([{transform:'translate(53px,222px) scale(1.08)'},{transform:'translate(30px,232px) scale(1.08) rotate(-4deg)',offset:.6},{transform:'translate(53px,222px) scale(1.08)'}],{duration:ms*1.3,easing:'ease-in-out'});
+ await done(g.firstChild.animate([{transform:'translate(200px,590px) scale(1.25,.6)'},{transform:'translate(196px,520px) scale(1.15)',offset:.28},{transform:`translate(${x+34}px,${y-34}px) scale(.8)`,offset:.72},{transform:`translate(${x}px,${y}px) scale(.216,.72)`}],{duration:ms,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}))};
+
 window.TalkScene=(id,o={})=>{
- const place=PLACES[id]||PLACES.hall,setId=SET[o.set]?o.set:SET[id]?id:SET[place.up]?place.up:'hall',set=SET[setId],v=ROOM[id]||{};
+ const k=o.desk||{},place=PLACES[id]||PLACES.hall,setId=SET[o.set]?o.set:SET[id]?id:SET[place.up]?place.up:'hall',set=SET[setId],v=ROOM[id]||{};
  o={who:place.who||(PLACES[place.up]||{}).who||'robot',mood:'calm',time:'day',season:'summer',lamp:true,tea:false,...o,wet:!!place.wet};
  const sky=SKY[o.time]||SKY.day,wall=v.wall||set.wall,wood=set.table,g='tl'+(++uid),lit=o.lamp,cover=place.color||'#4c8fd6';
  const keep=place.keep&&typeof Keepsake==='function'?at(98,LEDGE+2,Keepsake(place.keep)):'';
- const shade=(k)=>`<rect x="-210" y="0" width="850" height="700" fill="#17133d" opacity="${k}" stroke="none" pointer-events="none"/>`;
+ const shade=(k)=>`<rect x="-420" y="-600" width="1270" height="2200" fill="#17133d" opacity="${k}" stroke="none" pointer-events="none"/>`;
  const own=v.own||set.own,string=v.string||set.string;
- const glow=k=>`<rect x="-210" y="0" width="850" height="700" fill="url(#${g})" opacity="${k}" stroke="none" pointer-events="none"/>`;
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${o.wide?'-172 130 774 515':'0 100 430 545'}" preserveAspectRatio="xMidYMax slice" role="group" aria-label="${esc(place.name)}" data-place="${esc(id)}"><defs><radialGradient id="${g}" gradientUnits="userSpaceOnUse" cx="${LX}" cy="${LY}" r="330"><stop offset="0" stop-color="#ffd98a" stop-opacity="${sky.dark?.72:.42}"/><stop offset=".16" stop-color="#ffcf7a" stop-opacity="${sky.dark?.34:.14}"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient></defs><g ${S}>
-${band(0,700,wall)}${set.back(o,v)}${own?own(o):''}
+ const glow=k=>`<rect x="-420" y="-600" width="1270" height="2200" fill="url(#${g})" opacity="${k}" stroke="none" pointer-events="none"/>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${o.box||'0 100 430 545'}" preserveAspectRatio="xMidYMax slice" role="group" aria-label="${esc(place.name)}" data-place="${esc(id)}"><defs><radialGradient id="${g}" gradientUnits="userSpaceOnUse" cx="${LX}" cy="${LY}" r="330"><stop offset="0" stop-color="#ffd98a" stop-opacity="${sky.dark?.72:.42}"/><stop offset=".16" stop-color="#ffcf7a" stop-opacity="${sky.dark?.34:.14}"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient></defs><g ${S}>
+${band(-600,1300,wall)}${set.back(o,v)}${own?own(o):''}
 ${set.ledge(wall,v)}${rule(LEDGE)}${v.more?v.more(o):''}${sky.dark?shade(lit?.2:.36):''}${string?bulbs(...string,9,sky.dark||lit):''}${v.lights?v.lights(sky.dark||lit):''}${lit?glow(1):''}
-${set.lamp==='floor'?POLE:''}${keep||set.front(o)}${set.cat?tap('cat','Stroke the cat',282,LEDGE-42,72,46,`<g transform="translate(317 ${LEDGE+1}) scale(-.94 .94)">${CAT}</g>`):''}
+${set.lamp==='floor'?POLE:''}${keep||set.front(o)}${shelfOf(k.books)}${k.sticky?tap('sticky','Your small step',116,228,68,68,`<g transform="translate(150 262) rotate(-5)"><path d="M-24 -22H24V20H-24Z" fill="#ffe27a"/><path d="M-14 -7h28M-14 2h23M-14 11h14" stroke-width="2.2"/><circle cy="-17" r="4" fill="#e8674f" stroke-width="2"/></g>`):''}${set.cat?tap('cat','Stroke the cat',282,LEDGE-42,72,46,`<g transform="translate(317 ${LEDGE+1}) scale(-.94 .94)">${CAT}</g>`):''}
 <g class="person" transform="translate(53 222) scale(1.08)">${Portrait(o.who,o.mood)}</g>
-${band(566,140,wood)}${rule(566)}<path d="M-210 571H640" stroke="${mix(wood,.3)}" stroke-width="4"/>${band(622,90,mix(wood,-.26))}${rule(622)}
-${v.table?at(42,611,TABLE[v.table]):''}${arms(o.who,cover,o.mood==='write')}
-${mug(108,606,'#ffffff',1)}${o.tea?steam(108):''}${tap('tea',o.tea?'Your mug, steaming':'Your mug',300,568,54,50,mug(322,612,'#e8674f'))}${o.tea?steam(322):''}
+${band(566,1000,wood)}${rule(566)}<path d="M-210 571H640" stroke="${mix(wood,.3)}" stroke-width="4"/><path d="M-210 662q280 14 420 0t430 6M-210 738q200 -12 400 2t450 -4M-210 836q260 14 460 0t390 4" fill="none" stroke="${mix(wood,-.16)}" stroke-width="3"/>
+${v.table?at(42,611,TABLE[v.table]):''}${arms(o.who,cover,o.mood==='write',k.closed)}
+${table(k,cover)}${mug(108,606,'#ffffff',1)}${o.tea?steam(108):''}${tap('tea','Your mug. Take a quiet minute',294,554,68,72,stir('tea',mug(322,612,'#e8674f')))}${o.tea?steam(322):''}
 ${sky.dark?shade(lit?.07:.24):''}${lit?glow(.28):''}${lamp(set.lamp,lit,set.lampC)}</g></svg>`};
+window.TalkScene.shelve=book;
 })();

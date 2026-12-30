@@ -9,7 +9,8 @@ How to answer
 - Put your words in the tool call, whether they typed in your message box or tapped in the game. Then write nothing in chat, because chat text covers the game, unless the tool's answer tells you to.
 - Sound like the character on screen: ${CAST}. It is a light touch, not a disguise. You are still you, with the same honesty. If they ask or seem unsure, say plainly that you are Claude, an AI, giving the character its words.
 - Usually one to three short, plain sentences, under 300 characters. React to what they actually said, then ask at most one question. Do not pile on advice. If they ask for ideas or facts, answer properly, up to about 1,000 characters.
-- Offer two or three "choices": short things they might want to say next, in their own voice, so they can keep going without typing.
+- Offer two or three "choices": short things they might want to say next, in their own voice, so they can keep going without typing. They float up as thoughts to tap.
+- Usually add an "aside": a short, kind observation the character writes in the notebook, for the player to uncover.
 - Any topic is welcome. Work, Health and Money have no doors yet, so talk about those wherever they are.
 
 Care
@@ -30,7 +31,8 @@ const TOOLS=[
   mood:{type:'string',enum:['calm','smile','care','listen'],description:"The character's face"},
   choices:{type:'array',maxItems:3,items:{type:'string',maxLength:60},description:'Two or three short things the player might say next, in their voice'},
   note:text(90,"One line for their notebook: the heart of what they just said, close to their own words, starting with I or We where it fits. Leave it out for small talk."),
-  steps:{type:'array',maxItems:2,items:{type:'string',maxLength:90},description:'One or two tiny, doable next steps that fit this talk, written as the player would say them. The game offers them when they finish up.'},
+  aside:text(110,"What the character quietly writes about them. The game keeps it covered until they tap it, so make it worth finding: one kind, sharp observation about what they said, spoken to them as 'you'. No advice, no diagnosis. Leave it out when support is set."),
+  steps:{type:'array',maxItems:2,items:{type:'string',maxLength:90},description:'One or two tiny, doable next steps that fit this talk, written as the player would say them. The game puts them on sticky notes on the table.'},
   from:{type:'string',enum:DOORS,description:'The room they were in when they said it: the one in brackets at the end of their message, or the room id the game last told you'},
   go:{type:'string',enum:DOORS,description:`Walk them to another room, only when they ask or clearly change topic: ${MAP}`},
   support:{type:'string',enum:['crisis','partner'],description:'Shows phone numbers. crisis: they may hurt themselves or are in serious distress. partner: they are not safe with a partner or someone at home. If you are unsure, use it.'},
@@ -66,7 +68,7 @@ async function call(env,name,a){name=OLD[name]||name;const typed=a.room_code??a.
  if(name==='game_sync')return {...say('ok'),structuredContent:await ask(env,c,'sync',{known:a.known,ready:a.ready})};
  if(typeof a.text==='string'&&a.text.trim().length>1500)return fail('Too long for the game. Say it in under 1,500 characters and send it again.');
  const t=str(a.text,1500);if(!t)return fail('"text" is needed.');
- const r=await ask(env,c,'post',{text:t,mood:one(a.mood,['calm','smile','care','listen']),choices:few(a.choices,3,60),note:str(a.note,90),steps:few(a.steps,2,90),from:one(a.from,DOORS),go:one(a.go,DOORS),support:one(a.support,['crisis','partner']),letter:a.letter===true});
+ const r=await ask(env,c,'post',{text:t,mood:one(a.mood,['calm','smile','care','listen']),choices:few(a.choices,3,60),note:str(a.note,90),aside:one(a.support,['crisis','partner'])?'':str(a.aside,110),steps:few(a.steps,2,90),from:one(a.from,DOORS),go:one(a.go,DOORS),support:one(a.support,['crisis','partner']),letter:a.letter===true});
  const sos=one(a.support,['crisis','partner'])?' Because you set "support", also write one or two warm lines in chat now, with the number to call.':'';
  return say(sos&&r.onScreen?'Sent.'+sos:r.onScreen?'Sent. The player can see it in the game now. Stop here and write nothing in chat: chat text covers the game.':r.atDoor?`The player has not come in yet, so they cannot see it. Write the same answer in chat now, and say they can tap Come in to carry on there.${sos}`:`Sent, but the game is not on screen. Call open_little_room with room_code "${c}" now so the player can see it.${sos}`)}
 

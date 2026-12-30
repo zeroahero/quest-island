@@ -21,7 +21,9 @@ L.send=async(text,where,extra)=>{touched=Date.now();try{const quiet=caps().updat
  const r=await app.sendMessage({role:'user',content:[{type:'text',text:`${t}\n(The little room: ${where}${quiet?'':`. room_code ${L.code}. ${extra}`})`}]});clearTimeout(timer);poll();return !r?.isError}catch{return false}};
 
 /* the size of the game inside Claude, and the parts Claude's own buttons cover */
-const fit=m=>{const c=app.getHostContext()||{},i=c.safeAreaInsets||{},d=document.documentElement;mode=m||c.displayMode||mode;L.big=mode==='fullscreen';
+const fit=m=>{const c=app.getHostContext()||{},i=c.safeAreaInsets||{},d=document.documentElement,v=c.styles?.variables||{};d.classList.toggle('cdark',c.theme==='dark');
+ for(const [k,n] of [['--c-bg','--color-background-primary'],['--c-ink','--color-text-primary'],['--c-line','--color-border-primary']])typeof v[n]==='string'?d.style.setProperty(k,v[n]):d.style.removeProperty(k);
+mode=m||c.displayMode||mode;L.big=mode==='fullscreen';
  const phone=L.big&&touch.matches&&i.top>0,can=(c.availableDisplayModes||[]).includes('fullscreen');L.below=phone;
  tallest=Math.max(tallest,innerHeight);const kb=touch.matches&&document.activeElement?.id==='mine'&&innerHeight<tallest-140;d.classList.toggle('kb',kb);
  d.style.setProperty('--st',(i.top||0)+'px');d.style.setProperty('--sb',(kb?0:phone?Math.max(142,(i.bottom||0)+22):i.bottom||0)+'px');

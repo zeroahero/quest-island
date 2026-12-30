@@ -25,9 +25,7 @@ main{display:grid;min-height:0;grid-template-rows:minmax(0,1fr) auto}
 #bubble.say{animation:say .3s both cubic-bezier(.3,1.5,.5,1)}@keyframes say{0%{transform:translateX(-50%) scale(.9);opacity:0}}
 #panel{padding:8px 14px 12px;display:grid;gap:9px;align-content:start;max-height:54vh;overflow:auto;position:relative;z-index:4}
 .row{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
-.pick{width:100%;text-align:center;padding:10px 14px;border-radius:15px;background:var(--paper);font-weight:600;font-size:16px}
 .foot{margin:0;text-align:center;font-size:14px;font-weight:600;color:var(--soft)}
-.log{display:none}
 /* places side by side */
 .hub #scene{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.hub #art{transform:translateX(var(--x,0px))}
 #sides{display:contents}.pane{position:absolute;top:96px;bottom:2px;left:0;right:0;transform-origin:50% 60%;transform:translateX(calc(var(--d)*var(--step) + var(--x,0px)))}.pane>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -43,7 +41,6 @@ main{display:grid;min-height:0;grid-template-rows:minmax(0,1fr) auto}
 .card{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:13px 15px;display:grid;gap:9px}
 .card p{margin:0}.big{font-size:22px;font-weight:700;line-height:1.25}
 textarea,input[type=text]{width:100%;border:3px solid var(--ink);border-radius:13px;background:#fff;padding:10px 12px;font-size:16px}textarea{min-height:84px;resize:none}
-.ends{display:grid;grid-template-columns:1fr 1fr;gap:9px}.ends .b{min-height:58px;background:var(--paper)}
 .sheet{position:relative;background:var(--paper) repeating-linear-gradient(transparent 0 31px,#d5e2f2 31px 33px) 0 14px;border:3px solid var(--ink);border-radius:12px;padding:10px 16px 14px 34px;box-shadow:inset 24px 0 0 -2px #fffaf0,inset 26px 0 0 -2px #f2b3a8}
 .sheet h2{margin:0;font:700 31px/33px Caveat,cursive}.sheet p{margin:0;font:700 24px/33px Caveat,cursive;color:#33415f}.sheet small{display:block;font-size:14px;line-height:33px;font-weight:600;color:var(--soft)}
 .sw{width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);padding:0}.sw[aria-pressed=true]{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ink)}
@@ -61,7 +58,7 @@ textarea,input[type=text]{width:100%;border:3px solid var(--ink);border-radius:1
 .flake,.petal,.leaf,.firefly,.shine,.steam,.rain{animation:shimmer 3.4s infinite ease-in-out}.petal,.leaf{animation-duration:5s}.steam{animation-duration:2.6s}@keyframes shimmer{50%{opacity:.35}}
 /* a quiet minute, and letting go */
 #over{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none;overflow:hidden}
-.quiet #bubble{display:none}.quiet #over{background:#1b164026}
+.quiet #bubble{visibility:hidden}
 .dim,.river{position:absolute;inset:0;background:#1b1640a6;animation:in .5s both}.river{background:linear-gradient(#f7b38f,#f6dcea 58%)}@keyframes in{0%{opacity:0}}
 .breath{width:64px;height:64px;margin:20px auto 14px;border-radius:50%;background:radial-gradient(#ffe9a8,#ffd04acc 55%,#ffd04a00 72%);animation:breath 10s infinite ease-in-out}@keyframes breath{0%,100%{transform:scale(.75)}40%{transform:scale(1.55)}}
 .note{position:relative;top:27%;width:200px;min-height:130px;max-height:210px;overflow:hidden;padding:14px;background:var(--paper);border:3px solid var(--ink);border-radius:6px;font:700 22px/26px Caveat,cursive;overflow-wrap:anywhere}
@@ -80,10 +77,48 @@ dialog .sheet h2{font-size:31px}dialog .sheet+.sheet{margin-top:12px}
 .cover b{background:var(--paper);border:2.5px solid var(--ink);border-radius:5px;padding:4px 2px;font-size:13px;line-height:1.2;text-align:center;overflow-wrap:break-word}
 .faces{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.faces button{padding:0 0 8px;border:3px solid var(--ink);border-radius:15px;background:#fff;overflow:hidden;font-weight:700;font-size:15px}.faces svg{display:block;width:100%;background:#cdbbec;border-bottom:3px solid var(--ink);margin-bottom:5px}.faces small{display:block;font-size:13.5px;font-weight:500;line-height:1.2;padding:0 4px}.faces [aria-pressed=true]{background:var(--gold)}
 #panel{width:min(620px,100%);margin:0 auto}
-@media(min-width:680px){.talk #art,.roof #scene{width:min(900px,calc(100% - 28px));margin:0 auto 6px;overflow:hidden;border:3px solid var(--ink);border-radius:22px}}
-@media(min-width:680px){.talk #scene{container-type:size}.talk #art{width:min(900px,calc(100% - 28px),130cqh)}}
-.talk #panel{min-height:200px;align-content:center}
-.talk #scene{display:grid;grid-template-rows:auto minmax(0,1fr)}.talk #bubble{position:relative;left:0;top:0;transform:none;margin:4px auto 16px;min-height:0;animation:none}.talk #art{position:relative;grid-row:2}.talk #bubble.long span{max-height:23vh}
-.short .room #art,.short .mine #art,.short .pane{top:80px}.short #bubble{min-height:58px;font-size:16px;padding:6px 14px 8px}.short #bubble.long{font-size:15px}.short .talk #bubble{margin-bottom:9px}.short .talk #panel{min-height:0}.short .pick{padding:6px 12px;min-height:44px;font-size:15.5px}.short #panel{gap:6px;padding:4px 12px 8px}.short .hub #panel{min-height:140px}
-#play{display:none}.kb #scene{display:none}.kb main{grid-template-rows:minmax(0,1fr)}.kb #panel{max-height:none;align-content:start}.kb textarea{min-height:62px}.poster #play{display:block;position:fixed;z-index:8;left:50%;bottom:22px;transform:translateX(-50%);font-size:24px;padding:14px 40px;border-radius:20px}.poster header,.poster #panel,.poster #bubble{display:none}.poster body{grid-template-rows:1fr}.poster main{grid-template-rows:1fr;grid-template-columns:1fr}.poster .room #art{top:14px;bottom:80px}
+@media(min-width:680px){.talk #art,.roof #scene{overflow:hidden;border:3px solid var(--ink);border-radius:22px}.roof #scene{width:min(900px,calc(100% - 28px));margin:0 auto 6px}}
+/* ---- the talk: one steady picture, right down behind Claude's text box ---- */
+.talk{padding-bottom:0}.talk main{position:relative;grid-template-rows:minmax(0,1fr);touch-action:pan-y}.room:not(.hub) #scene{touch-action:pan-y}
+.talk #art{left:50%;right:auto;margin:0;transform:none;translate:0;inset:0 auto 0 50%;margin-left:calc(var(--aw,0px)*-.5)}
+.talk #bubble{top:auto;bottom:calc(100% - var(--by) + 2px);min-height:0}.talk #bubble span,.talk #bubble.long span{max-height:calc(var(--by) - 56px)}.talk #bubble.long{bottom:calc(100% - var(--by) - 24px)}.talk #bubble.long span{max-height:calc(var(--by) - 30px)}
+.talk #panel{position:absolute;left:0;right:0;width:min(620px,100%,var(--aw,100%));bottom:var(--sb,0px);max-height:calc(100% - var(--sb,0px) - 120px);padding:0 12px 6px;gap:6px;pointer-events:none;overflow:visible}.talk #panel>*{pointer-events:auto}.talk #panel:has(.card){overflow:auto;padding:8px 14px 12px}
+/* thoughts look like Claude's text box, because that is where they come from */
+:root{--cb:var(--c-bg,#fff);--ci:var(--c-ink,#1f1e1d);--cl:var(--c-line,#1f1e1d2e);--cs:light}.cdark{--cb:var(--c-bg,#30302e);--ci:var(--c-ink,#faf9f5);--cl:var(--c-line,#faf9f540);--cs:dark}
+.t,#tail i,#tail button,#tail span,.chip{color-scheme:var(--cs);background:linear-gradient(var(--cb),var(--cb)),#fff;color:var(--ci);border:1px solid var(--cl);box-shadow:0 4px 18px #0000002e}.cdark :is(.t,#tail i,#tail button,#tail span,.chip){background:linear-gradient(var(--cb),var(--cb)),#30302e}
+#panel #th{position:relative;pointer-events:none}
+.t{position:absolute;bottom:calc(var(--r)*58px + 4px);left:3%;max-width:min(86%,350px);min-height:46px;padding:7px 18px;border-radius:23px;font:500 16px/1.25 system-ui,sans-serif;text-align:left;pointer-events:auto;animation:lift .7s both cubic-bezier(.25,1.2,.4,1),drift 4.6s .7s infinite ease-in-out;transform-origin:50% 100%}
+.t[data-r="1"]{left:auto;right:3%}.t[data-r="2"]{left:9%}
+.t>i{position:absolute;bottom:-9px;left:38px;width:12px;height:12px;border-radius:50%;background:inherit;border:1px solid var(--cl)}.t[data-r="1"]>i{left:auto;right:38px}
+.t:active{scale:.96}.t.gone{animation:lose .42s both;pointer-events:none}
+@keyframes lift{0%{transform:translateY(calc(var(--r)*58px + 60px)) scale(.15);opacity:0}30%{opacity:1}}@keyframes drift{50%{transform:translate(3px,-5px)}}@keyframes lose{100%{transform:translateY(-26px) scale(.9);opacity:0}}
+#tail{position:relative;height:34px;display:grid;place-items:center}
+#tail i{position:absolute;bottom:-8px;left:calc(50% + (var(--n) - 1)*13px);width:calc(8px + var(--n)*3px);height:calc(8px + var(--n)*3px);border-radius:50%;animation:bub 2.7s calc(var(--n)*.9s) infinite ease-out;opacity:0}
+@keyframes bub{0%{transform:translateY(12px) scale(.4);opacity:0}25%{opacity:1}100%{transform:translate(calc((var(--n) - 1)*16px),-40px);opacity:0}}
+#tail:has(button) i:nth-child(1){left:calc(50% - 116px)}#tail:has(button) i:nth-child(2){left:calc(50% + 104px)}#tail:has(button) i:nth-child(3){left:calc(50% + 122px)}
+#tail button,#tail span{position:relative;z-index:1;display:flex;align-items:center;gap:8px;min-height:32px;padding:3px 14px;border-radius:17px;font:500 14.5px/1.2 system-ui,sans-serif}#tail button::after{content:"";position:absolute;inset:-7px 0}#tail svg{color:#d97757;animation:dip 1.6s infinite ease-in-out}@keyframes dip{50%{transform:translateY(3px)}}
+#tail.down button{animation:plunge .8s ease-in-out}@keyframes plunge{45%{transform:translateY(16px) scale(.94)}}
+.hearing .t{opacity:.35;transition:opacity .4s}.hearing #tail i{animation-duration:1.2s}.hearing .head{animation:none;transform:rotate(-3.5deg)}
+.chip{justify-self:center;display:grid;gap:8px;justify-items:center;max-width:340px;padding:9px 16px;border-radius:20px;font:500 15px/1.3 system-ui,sans-serif;text-align:center}.chip .b{min-height:44px}
+#panel #th.still{display:flex;flex-direction:column;align-items:center;gap:8px}.still .t{position:static}.still .t>i{display:none}
+.sos #bubble,.sos #bubble.long{top:6px;bottom:auto}.sos #bubble::after{display:none}.sos #bubble span,.sos #bubble.long span{max-height:104px;font-size:15.5px}.talk.sos #panel{width:min(620px,100%);max-height:calc(100% - var(--sb,0px) - 148px)}
+@media(max-height:640px){.sos .row{flex-wrap:nowrap;gap:7px}.sos .row .b{padding:6px 10px;font-size:14.5px}.sos .card{padding:9px 13px;gap:4px;font-size:14px}.sos .big{font-size:19px}.sos #bubble span{max-height:84px!important;font-size:14px!important;line-height:1.35}.talk.sos #panel{max-height:calc(100% - var(--sb,0px) - 122px);padding:4px 12px 5px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+/* the corner door */
+#back{flex:none;width:44px;height:52px;margin:-2px 2px -4px 0;padding:0;border:0;background:none}#back>svg{display:block;overflow:visible}#back>svg>svg{pointer-events:none}
+.leaf0{transform-origin:7px 0;transform:perspective(120px) rotateY(calc(-34deg - var(--open,0)*50deg));transition:transform .3s}#back:hover .leaf0{transform:perspective(120px) rotateY(-52deg)}#back.op .leaf0{transform:perspective(120px) rotateY(-84deg)}
+/* the table */
+.glow{animation:glow 1.8s infinite ease-in-out}@keyframes glow{0%,100%{opacity:.25}50%{opacity:.8}}
+[data-w]{transform-box:fill-box;transform-origin:50% 100%}[data-w=save]{transform-origin:50% 0}.bring{animation:bring .6s both cubic-bezier(.3,1.3,.5,1)}@keyframes bring{0%{transform:translate(var(--bx,60px),-60px);opacity:0}}
+.lid{transform-box:fill-box;transform-origin:0 50%}
+.left{position:fixed;z-index:4;overflow:hidden;border-radius:16px;pointer-events:none}.left>svg{width:100%;height:100%}
+/* things picked up from it */
+#lid{position:absolute;inset:0;z-index:7;padding:12px 16px calc(var(--sb,0px) + 12px);display:grid;align-content:center;justify-items:center;gap:14px;background:#1b1640a6;overflow:auto;animation:in .25s both;border-radius:0}#lid .lead{color:#fff}
+.pg{width:min(440px,100%);padding:0;border:0;background:none;text-align:left;display:grid;gap:14px;animation:pickup .4s both cubic-bezier(.3,1.3,.5,1)}@keyframes pickup{0%{transform:translateY(150px) scale(.4) rotate(-5deg);opacity:0}}
+.sheet .aside{color:#b5402a}.tool{display:flex;align-items:center;gap:10px;min-width:92px;min-height:72px;justify-content:center;padding:6px 16px;border:0;border-radius:20px;background:#fffaf0;font-weight:700;font-size:15px;box-shadow:0 5px 0 #0004}.tool:active{transform:translateY(4px);box-shadow:none}.tool:has(svg[width="54"]) svg{animation:flick .5s infinite alternate ease-in-out;transform-origin:50% 100%}@keyframes flick{to{transform:scale(1.06,.95) rotate(2deg)}}.tool:has(svg[width="70"]) svg{animation:bob 2.2s infinite ease-in-out}@keyframes bob{50%{transform:translateY(-4px) rotate(4deg)}}
+.notes{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}.sticky{width:148px;min-height:138px;padding:14px 12px;border:0;background:#ffe27a;box-shadow:0 7px 12px #0005;font:700 21px/24px Caveat,cursive;text-align:center;display:grid;place-items:center;rotate:-3deg;animation:pickup .4s both cubic-bezier(.3,1.3,.5,1)}.sticky:nth-child(2){rotate:2.5deg;background:#ffc9a8;animation-delay:.07s}.sticky.own{rotate:-1deg;background:#c5ecd0;animation-delay:.14s;gap:0;padding:8px}.sticky textarea{border:0;background:none;padding:6px;min-height:76px;font:700 21px/24px Caveat,cursive;text-align:center}.sticky.own button{border:0;background:none;min-width:48px;min-height:44px;padding:0}
+.slip{width:min(340px,100%);padding:10px;background:var(--paper);rotate:-1.5deg;box-shadow:0 9px 16px #0006;animation:pickup .4s both cubic-bezier(.3,1.3,.5,1)}.slip textarea{border:0;background:none;min-height:120px;font:700 25px/30px Caveat,cursive}.kb .slip textarea{min-height:84px}
+.hush{width:100%;height:100%;border:0;background:none;display:grid;place-items:center;align-content:center;gap:30px}#lid.quiet{background:#1b1640b8}.hush{padding-top:34%}main:has(#lid:not([hidden])) :is(#panel,#bubble){visibility:hidden}.hush .breath{display:block}
+.short .room #art,.short .mine #art,.short .pane{top:80px}.short #bubble{min-height:58px;font-size:16px;padding:6px 14px 8px}.short #bubble.long{font-size:15px}.short #panel{gap:6px;padding:4px 12px 8px}.short .hub #panel{min-height:140px}
+#play{display:none}.poster #play{display:block;position:fixed;z-index:8;left:50%;bottom:22px;transform:translateX(-50%);font-size:24px;padding:14px 40px;border-radius:20px}.poster header,.poster #panel,.poster #bubble{display:none}.poster body{grid-template-rows:1fr}.poster main{grid-template-rows:1fr;grid-template-columns:1fr}.poster .room #art{top:14px;bottom:80px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.note.burn,.boat{opacity:0}}

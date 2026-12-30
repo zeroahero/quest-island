@@ -6,14 +6,25 @@ Swipe sideways to change where you are: your own room, the front hall, Bea's kit
 
 It took the place of Quest island, at the same address. The old game is in this repository's history, at commit `d088751`.
 
+## The talk
+
+There is one place to type: Claude's own text box. Things you might say float up out of it as thoughts, and you tap one to say it. Everything else is on the table or in the room:
+
+- **The mug:** a quiet minute.
+- **The glowing note:** what the character wrote about what you said. Tap to uncover it.
+- **The ribbon:** keep this talk. They write it down, close the book and put it on the shelf, and the talk goes on.
+- **The shelf:** your saved talks.
+- **Sticky notes and a candle** come out once you have said a few things: one small step for the wall, or something to burn or float away. What you let go of is never saved.
+- **The little door, top left,** or a swipe to the right: the way back. If you leave without the ribbon, your page waits on the table.
+
 ## Play
 
 Open the web address and tap the two buttons: **Add to Claude**, then **Open it**. If Claude asks permission, allow it. If you had Quest island, skip the first button and say "Open The little room" in a new chat. If that fails, go to Customize, Connectors, Quest island in Claude and choose **Refresh tools list**.
 
 ## Good to know
 
-- **Fewer permission questions.** Typing in Claude's own message box needs no permission for the message. Lines tapped in the game send a message for the player, so Claude may ask each time.
-- **What is kept.** Notebooks, keepsakes and settings stay in the player's browser or app. Claude is shown what they tap in a talk and that topic's notebook, or the whole week's notes if they ask for a longer letter. Claude's answers, with a one-line note of what the player said, wait on the server under a private code and are deleted about an hour after the last one. The talk itself is an ordinary Claude chat, so it stays in the player's Claude history.
+- **Fewer permission questions.** Typing in Claude's own message box needs no permission for the message. Thoughts tapped in the game send a message for the player, so Claude may ask each time.
+- **What is kept.** Notebooks, keepsakes and settings stay in the player's browser or app. Claude is shown what they tap in a talk and that topic's notebook, or the whole week's notes if they ask for a longer letter. Claude's answers, with a one-line note of what the player said and the character's line about it, wait on the server under a private code and are deleted about an hour after the last one. The talk itself is an ordinary Claude chat, so it stays in the player's Claude history.
 - **Care.** It is for adults. The characters are not therapists and never claim to be. If someone may be in danger, the game shows phone numbers and leaves that line out of the notebook.
 - **Before you open it to the public,** add your own privacy notice, with who runs the site and how to reach them.
 

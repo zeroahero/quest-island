@@ -47,8 +47,12 @@ const go=async o=>{
  }finally{walk?.skip();over.remove();document.body.classList.remove('going');now=null}};
 
 // stepping back out: the camera pulls back through the door it went in by
-const back=async(room,id)=>{const s=live(),g=s?.querySelector(`[data-door="${id}"]`),d=Doors.at(room,id);if(!g||!d)return;
- const c=pt(ctm(s),d.mid),r=box().getBoundingClientRect();Doors.swing(g,Doors.WIDE,0);box().style.transformOrigin=`${c[0]-r.left}px ${c[1]-r.top}px`;
- const a=box().animate(frames(12,e=>({transform:`scale(${exp(7,1,e)})`})),{duration:340});setTimeout(()=>Doors.swing(g,Doors.OPEN,280),190);
+const back=async(room,id,was,wr)=>{const s=live(),g=s?.querySelector(`[data-door="${id}"]`),d=Doors.at(room,id);if(!g||!d)return;
+ const c=pt(ctm(s),d.mid),r=box().getBoundingClientRect();Doors.swing(g,Doors.WIDE,0);
+ // the room just left shrinks into the doorway
+ let left;if(was&&wr){left=document.createElement('div');left.className='left';left.style.cssText=`left:${wr.left}px;top:${wr.top}px;width:${wr.width}px;height:${wr.height}px`;left.append(was);document.body.append(left);const mx=wr.left+wr.width/2,my=wr.top+wr.height/2;
+  left.animate(frames(12,e=>{const z=exp(1,1/7,e);return {transform:`translate(${(c[0]-mx)*(1-(z-1/7)/(6/7))}px,${(c[1]-my)*(1-(z-1/7)/(6/7))}px) scale(${z})`,opacity:e<.7?1:1-(e-.7)/.3}}),{duration:420,fill:'forwards'}).finished.catch(()=>{}).then(()=>left.remove())}
+ box().style.transformOrigin=`${c[0]-r.left}px ${c[1]-r.top}px`;
+ const a=box().animate(frames(12,e=>({transform:`scale(${exp(7,1,e)})`})),{duration:420});setTimeout(()=>Doors.swing(g,Doors.OPEN,280),300);
  await a.finished.catch(()=>{});box().style.transformOrigin=''};
 return {go,back,skip:()=>now?.()}})();

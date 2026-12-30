@@ -84,7 +84,7 @@ const host=(who,book)=>{
  const [legs,shoe]=LEGS[who]||LEGS.mara,robot=who==='robot',id='sit'+uid,bust=typeof Portrait==='function'?Portrait(who,'calm'):'';
  const low=robot?`<g fill="none" stroke="${INK}" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 0l-16 12v28M10 2l-10 18v26" stroke-width="8"/><path d="M-30 40h8M-4 46h9" stroke-width="9"/></g>`
   :`<g ${ST}><path d="M-14 0l-14 14v26h15v-20l14 -10zM6 2l-8 18v27h15v-22l12 -14z" fill="${legs}"/><path d="M-30 40h17v7h-23q0 -5 6 -7zM-4 47h17v7h-23q0 -5 6 -7z" fill="${shoe}"/></g>`;
- return `<g data-host role="button" tabindex="0" aria-label="Say hello to ${esc(PEOPLE[who]?.name||who)}"><clipPath id="${id}"><path d="M0 -40H300V322H0Z"/></clipPath>${at(2.9,2.6,1.1,`<g transform="translate(0 -4)">${low}<g transform="scale(${robot?.33:.35}) translate(-150 -320)"><g clip-path="url(#${id})">${bust}</g></g></g>`)}
+ return `<g data-host role="button" tabindex="0" aria-label="Say hello to ${esc(PEOPLE[who]?.name||who)}"><clipPath id="${id}"><path d="M0 -40H300V268Q284 316 214 322H92Q16 316 0 268Z"/></clipPath>${at(2.9,2.6,1.1,`<g transform="translate(0 -4)">${low}<g transform="scale(${robot?.33:.35}) translate(-150 -320)"><g clip-path="url(#${id})">${bust}<path d="M0 268Q16 316 92 322H214Q284 316 300 268" fill="none" stroke="${INK}" stroke-width="15"/></g></g></g>`)}
   <g transform="translate(187 420) rotate(-8)" ${ST}><rect width="50" height="29" rx="3" fill="${book}"/><path d="M4 3h42v22H4z" fill="#fffaf0" stroke-width="1.8"/><path d="M25 3v22M9 10h11M9 16h9M30 10h11" stroke-width="1.8"/></g></g>`};
 const you=`<g ${ST}><path d="M-27 6C-30 -36 -16 -46 0 -46S30 -36 27 6Z" fill="#ffd04a"/><path d="M-18 -66C-20 -88 -10 -98 2 -98S23 -88 21 -66C20 -50 12 -44 1 -44S-17 -50 -18 -66Z" fill="#5a3426"/></g>`;
 const FUR='#9a94b5';
@@ -141,17 +141,17 @@ const WALLS={
 const leafy=(d,l)=>each(34,i=>{const x=8+(i*53)%204,y=-10-(i*37)%200;return `<path d="M${x-9} ${y}q4 -11 9 -3q6 -8 10 3" fill="none" stroke="${i%3?d:l}" stroke-width="3.4" stroke-linecap="round"/>`})+each(9,i=>{const x=12+(i*71)%196,y=-24-(i*59)%176;return `<circle cx="${x}" cy="${y}" r="4.4" fill="${['#ffc4da','#fffaf0','#ffd04a'][i%3]}" stroke="${INK}" stroke-width="1.500"/>`});
 const post=(o,x,y,z,b)=>o.letter?touch('letter','A letter for you',...P(x,y,z-.2),put(P(x,y,z),`<g transform="translate(0 2) rotate(-6)" ${ST}><path d="M-17 -25H17V0H-17Z" fill="#fffaf0"/><path d="M-17 -25L0 -10L17 -25" fill="none"/><circle cy="-10" r="4" fill="#e8674f" stroke-width="2"/></g>`)):at(x,y,z,b);
 // ---------- what makes each room its own place ----------
-const SPOTS=[P(.55,5.35),P(5.5,.55),P(5.5,3.7),P(5.55,5.3)];     // where keepsakes stand, one for each last door
+const SPOTS=[P(2.75,5.7),P(4.2,5.7),P(5.55,3.6),P(5.65,5.5)];     // where keepsakes stand, one for each last door
 const LOOK={
- hall:{wall:'#cdbbec',floor:'#e2ad7c',pattern:WALLS.dado,rug:['#f3d9ef','#d9a9d2'],chair:'#7c5cbf',sofa:'#4fa79b',book:'#4c8fd6',lamp:on=>tableLamp(5.4,4.4,.8,on),cat:()=>cat(P(5.45,.75)),
+ hall:{wall:'#cdbbec',floor:'#e2ad7c',pattern:WALLS.dado,rug:['#f3d9ef','#d9a9d2'],chair:'#7c5cbf',sofa:'#4fa79b',book:'#4c8fd6',lamp:on=>tableLamp(5.4,4.4,.8,on),cat:()=>cat(P(5.5,2.75)),
   side:o=>sideTable(4.75,1.65,.95,'#d99a62')+post(o,5.15,2.05,.95,mug()),
   front:()=>sideTable(5,4,.8,'#d99a62')},
- kitchen:{wall:'#a9d3e6',floor:'#fdf6e6',tile:'#8fb9d6',pattern:WALLS.tiles,rug:['#ffd9cf','#e8674f'],chair:'#e8a13f',sofa:'#d9604a',book:'#58b37c',lamp:potRack,cat:()=>cat(P(5.45,.75)),
+ kitchen:{wall:'#a9d3e6',floor:'#fdf6e6',tile:'#8fb9d6',pattern:WALLS.tiles,rug:['#ffd9cf','#e8674f'],chair:'#e8a13f',sofa:'#d9604a',book:'#58b37c',lamp:potRack,cat:()=>cat(P(5.75,3.05)),
   side:o=>stove()+sideTable(5,4,.8,'#c98a4f')+post(o,5.4,4.4,.8,mug('#ffd04a'))},
  garden:{wall:'#79b56c',floor:'#b5d97f',pattern:leafy,rug:['#fff3dc','#e8674f'],chair:'#b98a52',sofa:'#4f8f88',book:'#f0b93a',lamp:floorLamp,top:bulbs,cat:()=>cat(P(5.5,5.4)),
-  side:o=>at(5.35,.8,0,pot('#4f9a6b','#e8674f',1))+at(4.75,1.9,0,pot('#6bb37c','#ffd04a',.8))+at(5.5,2.5,0,pot('#3f8f68','#fffaf0',.75))+sideTable(5,4,.8,'#c98a4f')+post(o,5.4,4.4,.8,mug('#fff'))},
+  side:o=>at(4.3,1.35,0,pot('#4f9a6b','#e8674f',1))+at(4.75,1.9,0,pot('#6bb37c','#ffd04a',.8))+at(5.5,2.5,0,pot('#3f8f68','#fffaf0',.75))+sideTable(5,4,.8,'#c98a4f')+post(o,5.4,4.4,.8,mug('#fff'))},
  rel:{wall:'#f0a58c',floor:'#c98256',pattern:WALLS.dado,rug:['#ffe3cf','#e8a98f'],chair:'#b5483f',sofa:'#8b5a9e',book:'#e8674f',lamp:floorLamp,top:bulbs,cat:()=>cat(P(5.45,4.4)),
-  side:()=>at(5.45,.7,0,pot('#4f9a6b','#fffaf0',1))+sideTable(4.8,1.75,.8,'#a9653f')+at(5.2,2.15,.8,mug('#ffd04a'))},
+  side:()=>at(4.05,1.3,0,pot('#4f9a6b','#fffaf0',1))+sideTable(4.8,1.75,.8,'#a9653f')+at(5.2,2.15,.8,mug('#ffd04a'))},
  family:{wall:'#a9d8bd',floor:'#fbf1dc',tile:'#e9b48a',pattern:WALLS.tiles,rug:['#ffe08a','#e8674f'],chair:'#d9604a',sofa:'#c98a4f',book:'#58b37c',lamp:potRack,side:stove},
  dating:{wall:'#4f62a3',floor:'#e9e2ee',tile:'#8d86ad',pattern:WALLS.bricks,rug:['#2f3d74','#7f8fd0'],chair:'#8a4a3a',sofa:'#b5483f',book:'#5d6fc0',lamp:cafeLamps,side:cafeTable},
  partner:{wall:'#f1c27a',floor:'#b9703f',pattern:WALLS.stripes,rug:['#fff0cf','#d98a4f'],chair:'#4f7f7a',sofa:'#c9604a',book:'#f0b93a',lamp:floorLamp,side:shelves,sofaCat:1},
@@ -199,8 +199,8 @@ window.Room=(id,opts={})=>{
   const mates=PLACES[id].doors.map(d=>PLACES[d].keep),keep=i=>L.side&&o.keeps.includes(mates[i])?`<g data-keep="${mates[i]}">${put(SPOTS[i],Keepsake(mates[i]))}</g>`:'';
   // the doors in the corner are drawn last, so they swing out in front of the others
   body='<g class="far">'+shell(L.wall,L.floor,L.tile,L.pattern)+(L.behind?.()||'')+(L.top?.(on)||'')+trim+[0,3,1,2].map(i=>door(PLACES[id].doors[i],i,o.lit[PLACES[id].doors[i]],o.open?OPEN:0)).join('')+PLACES[id].doors.map(sign).join('')
-   +(id==='hall'&&(o.scene||id)===id&&o.roof?ladder():'')+corner+(corner?warm(lamp):'')+rug(...L.rug)+keep(1)+'</g><g class="near">'+chair(L.chair,host(o.who,L.book))
-   +(L.chairCat?cat(P(4.05,2.7,1.45)):'')+L.side(o)+keep(0)+sofa(L.sofa)+(L.sofaCat?cat(P(4.5,5,1.25)):'')+keep(2)+(L.front?L.front()+lamp[0]+warm(lamp):'')+(L.cat?.()||'')+keep(3)+(L.end?.()||'')+'</g>'}
+   +(id==='hall'&&(o.scene||id)===id&&o.roof?ladder():'')+corner+(corner?warm(lamp):'')+rug(...L.rug)+'</g><g class="near">'+chair(L.chair,host(o.who,L.book))
+   +(L.chairCat?cat(P(4.05,2.7,1.45)):'')+L.side(o)+sofa(L.sofa)+(L.sofaCat?cat(P(4.5,5,1.25)):'')+keep(2)+(L.front?L.front()+lamp[0]+warm(lamp):'')+(L.cat?.()||'')+(L.end?.()||'')+keep(0)+keep(1)+keep(3)+'</g>'}
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 158 414 496"><defs><radialGradient id="glow${uid}"><stop offset="0" stop-color="#ffe08a" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc56b" stop-opacity=".38"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></radialGradient></defs>
  <ellipse cx="215" cy="634" rx="172" ry="18" fill="${dark?'#0d0f2b':INK}" opacity="${dark?.4:.17}"/>${body}</svg>`};
 
