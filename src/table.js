@@ -21,11 +21,11 @@ const refresh=()=>{if(laid)Read.then(()=>{if(spread)flat();Desk.renew(views());h
 
 /* ---- fingers ---- */
 const hit=(z,name,fn,min=44)=>{const b=document.createElement('button'),w=Math.max(min,z.r-z.x),t=Math.max(min,z.b-z.y);b.className='hit';b.setAttribute('aria-label',name);b.style.cssText=`left:${(z.x+z.r)/2-w/2}px;top:${z.up?z.b-t:z.y}px;width:${w}px;height:${t}px`;b.onclick=e=>{e.stopPropagation();if(!h.busy())fn()};return b};
-const hits=()=>{const el=$('hits');if(!laid||h.help()){el.replaceChildren();signs='';return}if(Read.on||spread){if(Read.on){el.replaceChildren();signs=''}return}const z=Desk.zones(),o=[],k=Desk.V.k,add=(z,n,f)=>o.push([z,n,f]);
+const hits=()=>{const el=$('hits');if(!laid){el.replaceChildren();signs='';return}if(Read.on||spread){if(Read.on){el.replaceChildren();signs=''}return}const z=Desk.zones(),o=[],k=Desk.V.k,add=(z,n,f)=>o.push([z,n,f]);
  if(z.pile.length){const t=z.pile.at(-1),all={x:Math.min(...z.pile.map(p=>p.x)),r:Math.max(...z.pile.map(p=>p.r)),y:t.y,b:Math.max(...z.pile.map(p=>p.b))},cut=Math.max(t.b-6*k,t.y+44);if(z.pile.length>1||z.shelf)add({...all,y:Math.min(cut,all.b-26),b:Math.max(all.b,cut+34)},'All the books',()=>gather());add({...all,b:cut},'Open '+label(t.id),()=>open(t.id))}
  z.front.forEach(f=>add(f,'Open '+label(f.id),()=>open(f.id)));if(z.shelf)add({...z.shelf,up:1},'The books on the shelf',()=>gather());
  const key=o.map(([z,n])=>[n,...['x','y','r','b'].map(q=>Math.round(z[q]/3))].join()).join('|');if(key!==signs){signs=key;el.replaceChildren(...o.map(a=>hit(...a)))}};
-const open=id=>{if(h.help()||Read.on||Read.busy)return;peek++;$('peek').hidden=true;Desk.still();const go=()=>Desk.books[id]&&Read.open(id);Desk.busy?Desk.finish().then(go):go()};
+const open=id=>{if(Read.on||Read.busy)return;peek++;$('peek').hidden=true;Desk.still();const go=()=>Desk.books[id]&&Read.open(id);Desk.busy?Desk.finish().then(go):go()};
 
 /* everyone at once: the pile and the shelf spread out as covers. A lot of books come a page at a time */
 const pause=p=>document.body.classList.toggle('paused',p);
@@ -41,13 +41,13 @@ const gather=async(shut,from=0)=>{if(shut&&!spread)return;if(spread){const s=spr
 
 /* ---- what Claude wrote ---- */
 /* a tap says at once who it is about, so the hand is already moving while they think */
-const reach=(ids,n=0)=>{if(ids.length)near=ids;if(laid&&!Read.on&&!h.help()&&ids.length)Desk.fetch(ids,n)};
+const reach=(ids,n=0)=>{if(ids.length)near=ids;if(laid&&!Read.on&&ids.length)Desk.fetch(ids,n)};
 /* an answer came with lines for the books. still: a serious one, kept with nothing moving */
 const take=(ev,still)=>{if(ev.ids.length)near=ev.ids;for(const id in ev.lines)if(!still)S().people[id]&&Books.lines(S().people[id]).filter(x=>x.at===ev.at).forEach(x=>fresh.add(x.i));if(!laid)return;
- steps=steps.then(()=>new Promise(r=>Read.then(r))).then(async()=>{const me=laid;if(spread)flat();await Desk.finish();if(me!==laid)return;const v=views();for(const id in v){const l=v[id].look;if(shown[id]!=null&&shown[id]!==l)Book.forget(id);shown[id]=l}Desk.renew(v,still||calm?[]:ev.born);if(still||h.help())return hits();
-  if(ev.born.length&&!calm){h.fx('page');await Desk.arrive(ev.born.filter(i=>v[i]).slice(0,3));Desk.renew(views())}if(me!==laid||h.help())return;const n=Object.values(ev.lines).reduce((a,b)=>a+b,0);await Desk.fetch(ev.ids,n?Math.min(5,2+n):0);if(ev.fixed.length&&me===laid)await amend(ev.fixed.at(-1));hits()}).catch(e=>console.error(e))};
+ steps=steps.then(()=>new Promise(r=>Read.then(r))).then(async()=>{const me=laid;if(spread)flat();await Desk.finish();if(me!==laid)return;const v=views();for(const id in v){const l=v[id].look;if(shown[id]!=null&&shown[id]!==l)Book.forget(id);shown[id]=l}Desk.renew(v,still||calm?[]:ev.born);if(still)return hits();
+  if(ev.born.length&&!calm){h.fx('page');await Desk.arrive(ev.born.filter(i=>v[i]).slice(0,3));Desk.renew(views())}if(me!==laid)return;const n=Object.values(ev.lines).reduce((a,b)=>a+b,0);await Desk.fetch(ev.ids,n?Math.min(5,2+n):0);if(ev.fixed.length&&me===laid)await amend(ev.fixed.at(-1));hits()}).catch(e=>console.error(e))};
 /* the old line is crossed out and the new one written under it, where it can be seen */
-const amend=async({id,was,now})=>{const b=Desk.books[id];if(!b||Read.on||h.help())return;const me=++peek,p=$('peek'),F=h.frame();p.style.setProperty('--c',b.cover[0]);p.innerHTML=`<p><span class="o">${esc(was)}</span></p><p class="n"><span>${esc(now)}</span></p>`;p.style.top=F.by+(600-228)*F.k+(F.H<450?-34:14)+'px';p.hidden=false;h.fx('strike');const s=p.querySelector('.o'),n=p.querySelector('.n span');
+const amend=async({id,was,now})=>{const b=Desk.books[id];if(!b||Read.on)return;const me=++peek,p=$('peek'),F=h.frame();p.style.setProperty('--c',b.cover[0]);p.innerHTML=`<p><span class="o">${esc(was)}</span></p><p class="n"><span>${esc(now)}</span></p>`;p.style.top=F.by+(600-228)*F.k+(F.H<450?-34:14)+'px';p.hidden=false;h.fx('strike');const s=p.querySelector('.o'),n=p.querySelector('.n span');
  const box=s.getBoundingClientRect(),st=[...s.getClientRects()].map((r,i)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg'),w=r.width;e.setAttribute('class','st');e.setAttribute('viewBox',`0 0 ${w} 20`);e.style.cssText=`width:${w}px;top:${r.top-box.top+4}px;left:${r.left-box.left}px`;e.innerHTML=`<path pathLength="1" d="M-2 11Q${w*.3} 6 ${w*.55} 11T${w+3} 8${i?'':`M${w*.9} 13Q${w*.5} 15 ${w*.1} 12`}"/>`;return e});s.append(...st);
  if(!calm){p.animate([{transform:'translate(-50%,-26px) scale(.35,.2)',opacity:0},{transform:'translate(-50%,0) scale(1)',opacity:1}],{duration:300,easing:'cubic-bezier(.2,1.2,.4,1)'});st.forEach((e,i)=>e.firstChild.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:520,delay:330+i*300,fill:'backwards',easing:'ease-in-out'}));n.animate([{clipPath:'inset(-20% 100% -20% 0)'},{clipPath:'inset(-20% -3% -20% 0)'}],{duration:800,delay:950+st.length*100,fill:'backwards',easing:'linear'})}
  p.onclick=()=>{p.hidden=true;open(id)};await new Promise(r=>setTimeout(r,3900));if(me!==peek)return;if(!p.hidden&&!calm)await p.animate([{transform:'translate(-50%,0)',opacity:1},{transform:'translate(-50%,-24px) scale(.35,.2)',opacity:0}],{duration:240,easing:'ease-in'}).finished.catch(()=>{});if(me===peek)p.hidden=true};

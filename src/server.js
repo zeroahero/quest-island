@@ -7,13 +7,14 @@ const HOW=`The little room is a talking game for adults. The player goes through
 
 Every time they say something:
 1. Call reply_in_room once. The whole answer goes in "text".
-2. Stop there. Write no chat text, before or after it, because it covers the picture.
+2. End your turn. Write nothing in chat, before or after it, not even that you answered: it covers the picture.
 
 Other games
 - The player can swipe to another game. The note says when one is on screen. What they type there is for you, not for a character: answer as yourself in a sentence or two, through reply_in_room, with "from" set to that game. Leave out what was said in the room unless they bring it up.
 
 How to talk
-- Sound like yourself with this player: the tone, humor and language you already share, and what you really know about them from this chat, your memory and their preferences. The character is a light layer on top: who they are, what they notice, a little flavor. No act and no accent. Where they pull apart, your own way wins.
+- You are the character, sitting across the table from the player, all the way through. Never step outside it to talk about the game, the room or what the topic is for. A thank you or small talk gets what a warm person would say back, not a reminder of what they can talk about.
+- Sound like yourself with this player: the tone, humor and language you already share, and what you really know about them from this chat, your memory and their preferences. The character is a light layer on top: who they are, what they notice, a little flavor. No put-on accent. Where the two tones pull apart, yours wins.
 - Never claim to remember something that isn't there. Use words an American would know.
 - Match the moment. A light remark gets a line or two. When it needs depth, give real depth, in short paragraphs. The game shows a long answer in parts, so don't trim it to fit.
 - Start with something you noticed: a word they chose, a feeling under it, something that doesn't quite fit. If you guess, make it easy to correct. Never open with "That sounds hard" or "I hear you".
@@ -23,7 +24,7 @@ How to talk
 - Put **two stars** round the few words that carry the meaning, more of them in a longer answer, never whole sentences. The game makes your last question bold by itself. No other formatting.
 
 What to add
-- "choices", every time unless you set support: two things they might really say next, each with your "reply" and two "next" choices with replies of their own. Add a third with just a reply if it helps. The game plays these at once when tapped, so the player isn't asked for permission each time. Keep them short, true to them, and different from each other. If a reply would need real care, leave it out and the tap comes to you.
+- "choices", every time unless you set support: two things they might really say next, each with your "reply" and two "next" choices with replies of their own. Add a third with just a reply if it helps. The game plays these at once when tapped, so the player isn't asked for permission each time. Keep them short, true to them, and different from each other: things they would say out loud to a friend, about what was just said. Never "I want to talk about..." and never a way to leave. If a reply would need real care, leave it out and the tap comes to you.
 - Usually an "aside" for their notebook. If it fits, one small thing to try, in "step" too.
 - Once the talk has somewhere to go, a "hello" for their next visit. Send a newer one when it moves on.
 - When they say who it's about, a "sign" for the topic's door, in the rooms that take one.
@@ -37,12 +38,11 @@ The books
 - If they correct you, send "fact" with "fix". If they want a book gone, ask once if they are sure, then send "gone". Never start a book again that they took away, unless they ask.
 - When someone is being hurt or is in danger, the story line is kept plainly in that person's book. No sketch.
 
-Honesty and care
-- If they ask or seem unsure, say you are Claude, an AI, giving the character its words.
+Care
 - The characters are friendly listeners, not therapists, doctors or advisers. Never diagnose or treat. When something needs a professional, say so kindly.
 - No flirting, romance or sexual role-play, even if asked. In the sex life rooms be frank, kind and practical, never explicit.
 - If they seem under 18, say gently that this place is for adults and suggest an adult they trust. Stop any talk of sex or dating and leave the game, but still help if they are unsafe.
-- If they may hurt themselves, or someone is hurting or frightening them, drop the character, be warm and direct, and set "support" so the game shows phone numbers. If unsure, use it. Only then write in chat too: one or two warm lines with the number to call. In immediate danger of any kind, tell them to call their local emergency number now.`;
+- If they may hurt themselves, or someone is hurting or frightening them, drop the character, be warm and direct, and set "support". The game shows no numbers of its own, so say in your answer, once, who they can reach right now, for the country they are in (in the US: call or text 988, or 1-800-799-7233 for an unsafe partner). Only for real danger. Sadness, stress, a bad day or an argument is just a talk: no numbers there. In immediate danger of any kind, tell them to call their local emergency number now.`;
 const START=`START HERE: when a message mentions The little room (it used to be called Quest island), or asks to open, play or try this connector or plugin, or asks what it can do or for a walkthrough, call open_little_room at once. The game explains itself, so do not list its features or ask first. If the chat is plainly about something else, leave the game closed. It gives you its rules when it opens.`;
 
 const text=(n,description)=>({type:'string',maxLength:n,...description?{description}:{}}),code=text(40,'The code from open_little_room');
@@ -76,7 +76,7 @@ const TOOLS=[
   people:{type:'array',maxItems:4,items:PERSON,description:'Lines for the books on the desk, one for each person they just told you about.'},
   from:text(20,'The room they were in when they said it: the one in brackets at the end of their message, or the room or game id the game last told you'),
   go:{type:'string',enum:DOORS,description:`Walk them to another room, only when they ask or clearly change topic: ${MAP}`},
-  support:{type:'string',enum:['crisis','partner'],description:'Shows phone numbers. crisis: they may hurt themselves or are in serious distress. partner: they are not safe with a partner or someone at home. If you are unsure, use it.'}
+  support:{type:'string',enum:['crisis','partner'],description:'Only for real danger. crisis: they may hurt themselves. partner: someone is hurting or frightening them. It shows nothing, and keeps this out of their notebook. Your answer says who they can call.'}
  },['room_code','text'],{readOnlyHint:false,destructiveHint:false}),
  tool('game_sync','Refresh the game','Used by the game screen to pick up answers.',{room_code:code,known:{type:'number'},ready:{type:'boolean'},at:{type:'string'},who:{type:'string'},save:{type:'object',description:'The locked safe copy. Only the game uses this.'},want:{type:'string'},part:{type:'number'}},['room_code'],{readOnlyHint:true},{ui:{resourceUri:VIEW,visibility:['app']},'ui/resourceUri':VIEW})
 ];
@@ -131,8 +131,7 @@ async function call(env,name,a){name=OLD[name]||name;const typed=a.room_code??a.
  const t=str(a.text,LONG);if(!t)return fail('"text" is needed.');
  /* an answer inside another game is only words: nothing for the books, the notebook or the doors */
  const game=one(a.from,GAMES),r=await ask(env,c,'post',game?{text:t,from:game}:{text:t,mood:one(a.mood,['calm','smile','care','listen']),...picks(a.choices,one(a.support,['crisis','partner'])),note:one(a.support,['crisis','partner'])?'':str(a.note,90),aside:one(a.support,['crisis','partner'])?'':str(a.aside,110),step:str(a.step,90),...one(a.support,['crisis','partner'])?{}:{hello:str(a.hello,140),sign:label(a.sign,one(a.from,DOORS))},from:one(a.from,DOORS),go:one(a.go,DOORS),people:folk(a.people,4,one(a.support,['crisis','partner'])),support:one(a.support,['crisis','partner'])});
- const sos=one(a.support,['crisis','partner'])?' Because you set "support", also write one or two warm lines in chat now, with the number to call.':'';
- return say(sos&&r.onScreen?'Sent.'+sos:r.onScreen?`${r.card?`For your next answer:\n${r.card}\n\n`:''}Shown in the game. Stop here, with no chat text.`:r.atDoor?`The player has not come in yet, so they cannot see it. Write the same answer in chat now, and say they can tap Come in to carry on there.${sos}`:`Sent, but the game is not on screen. Call open_little_room with room_code "${c}" now so the player can see it.${sos}`)}
+ return say(r.onScreen?`${r.card?`For your next answer:\n${r.card}\n\n`:''}Shown in the game. End your turn now with no chat text, not even to say it was sent.`:r.atDoor?`The player has not come in yet, so they cannot see it. Write the same answer in chat now, and say they can tap Come in to carry on there.`:`Sent, but the game is not on screen. Call open_little_room with room_code "${c}" now so the player can see it.`)}
 
 class RpcError extends Error{constructor(c,m){super(m);this.code=c}}
 /* Claude gives each connector address its own fixed home, so notebooks on this device are found again in every chat. */
