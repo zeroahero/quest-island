@@ -4,7 +4,7 @@ const Book=(()=>{
 const SE=.42,CE=.907,BW=88,BL=128,RAD=Math.PI/180,LINE=INK;
 const thick=b=>15+Math.min(12,b.n*.9),isYou=b=>b.id==='me';
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);return c};
-const fit=(g,t,max,size,face='700 {}px Caveat')=>{let s=size;do{g.font=face.replace('{}',s);if(g.measureText(t).width<=max)break;s-=1}while(s>7);return s};
+const fit=(g,t,max,size,face='700 {}px Caveat,sans-serif')=>{let s=size;do{g.font=face.replace('{}',s);if(g.measureText(t).width<=max)break;s-=1}while(s>7);return s};
 const blob=(g,pts,c,lw,line=LINE)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();if(c){g.fillStyle=c;g.fill()}if(lw){g.lineWidth=lw;g.strokeStyle=line;g.lineJoin='round';g.stroke()}};
 const label=(g,x,y,w,h,seed,c='#fff8e6',lw=1.4)=>{const r=Ink.rng(seed),j=()=>(r()-.5)*1.8;blob(g,[[x+j(),y+j()],[x+w/2,y+j()*.6],[x+w+j(),y+j()],[x+w+j()*.5,y+h/2],[x+w+j(),y+h+j()],[x+w/2,y+h+j()*.6],[x+j(),y+h+j()],[x+j()*.5,y+h/2]],c,lw)};
 
@@ -19,14 +19,14 @@ const cloth=(g,b,W,H)=>{const[c,pat]=b.cover,r=Ink.rng(b.id+pat),hi=mix(c,.17),l
  const w=Math.min(1,b.n/9);if(b.n>2&&!isYou(b)){g.fillStyle=mix(c,.5);for(const[x,y,sx,sy]of[[W,0,-1,1],[W,H,-1,-1]]){g.globalAlpha=.75;g.beginPath();g.moveTo(x,y);g.lineTo(x+sx*(4+9*w),y);g.quadraticCurveTo(x+sx*4*w,y+sy*4*w,x,y+sy*(4+9*w));g.fill()}g.globalAlpha=.5*w;g.strokeStyle=mix(c,.45);g.lineWidth=1.2;g.beginPath();g.moveTo(15,H*.1);g.quadraticCurveTo(18,H*.5,14,H*.93);g.stroke();g.globalAlpha=1}};
 const portraits={};
 /* the painted face, once, big enough to be looked at closely */
-const face=b=>{const k=b.id+'|'+b.look;if(portraits[k])return portraits[k];const c=mk(480,510),g=c.getContext('2d'),s=isYou(b)?null:Compose.portrait(b.look,b.id,1.05);g.scale(3,3);if(s){s.wash(g);const t=mk(480,510),h=t.getContext('2d');h.scale(3,3);s.ink(h,1/0);g.setTransform(1,0,0,1,0,0);g.drawImage(t,0,0)}return portraits[k]=c};
+const face=b=>{const k=b.id+'|'+b.look;if(portraits[k])return portraits[k];const c=mk(480,510),g=c.getContext('2d'),s=isYou(b)?null:Compose.portrait(b.look,b.id,1.35);g.scale(3,3);if(s){s.wash(g);const t=mk(480,510),h=t.getContext('2d');h.scale(3,3);s.ink(h,1/0);g.setTransform(1,0,0,1,0,0);/* the paint leaves the brush thin: the ink goes on at full strength */g.globalAlpha=1;g.drawImage(t,0,0)}return portraits[k]=c};
 const pane=g=>{const G=g.createRadialGradient(0,0,4,0,0,36);G.addColorStop(0,'#ffd97acc');G.addColorStop(1,'#ffd97a00');g.fillStyle=G;g.fillRect(-40,-40,80,80);g.fillStyle='#ffe08a';g.strokeStyle='#fff3cf';g.lineWidth=2.4;g.beginPath();g.moveTo(-15,20);g.lineTo(-15,-8);g.quadraticCurveTo(-14,-23,0,-24);g.quadraticCurveTo(14,-23,15,-8);g.lineTo(15,20);g.closePath();g.fill();g.stroke();g.lineWidth=1.7;g.beginPath();g.moveTo(0,-24);g.lineTo(0,20);g.moveTo(-15,-3);g.lineTo(15,-3);g.stroke();g.fillStyle='#a5455a';g.beginPath();g.moveTo(-14,19);g.lineTo(-13,-9);g.quadraticCurveTo(-6,4,-10,19);g.fill();g.beginPath();g.moveTo(14,19);g.lineTo(13,-9);g.quadraticCurveTo(6,4,10,19);g.fill();g.strokeStyle='#fff3cf';g.lineWidth=2.6;g.beginPath();g.moveTo(-20,21.5);g.lineTo(20,21.5);g.stroke();};
 const covers={};
 const plate=(W,H)=>Math.min(70*W/BW,H*.85-30*W/BW);
 /* on a cover that is wider than it is tall the face gets smaller, so nobody loses the top of their head */
 const faceW=(pw,ph)=>Math.min(pw,ph*1.1/1.0625);
 /* a long name is cut to its first part on the tag, unless that says nothing: "Uncle Raymond" becomes "Raymond" */
-const tag=n=>{if(n.length<=11)return n;const w=n.split(/[ ]+/).filter(x=>!/^(uncle|aunt|auntie|mr|mrs|ms|miss|dr|granny|grandma|grandpa|the|old)\.?$/i.test(x))[0]||n;return w.length>13?w.slice(0,12)+'…':w};
+const tag=n=>{if(n.length<=11)return n;const w=n.split(/[ ]+/).filter(x=>!/^(uncle|aunt|auntie|mr|mrs|ms|miss|dr|granny|grandma|grandpa|the|old)\.?$/i.test(x))[0]||n;if(w.length<=13)return w;const h=w.split(/[-–]/)[0];return h.length>2&&h.length<=13?h:w.slice(0,11)+'…'};
 const paint=(g,b,W,H,o={})=>{cloth(g,b,W,H);const cx=(W+9.5)/2,k=W/BW,nm=tag(b.name);
  if(isYou(b)){g.strokeStyle='#e9bd57';g.lineWidth=1.5;g.strokeRect(15,6,W-21,H-12);g.lineWidth=.8;g.strokeRect(17.5,8.5,W-26,H-17);
   /* no face: a lit window, from outside, at night */
@@ -34,7 +34,7 @@ const paint=(g,b,W,H,o={})=>{cloth(g,b,W,H);const cx=(W+9.5)/2,k=W/BW,nm=tag(b.n
   fit(g,nm,W*.6,27*k);g.fillStyle='#ffdf8e';g.textAlign='center';g.textBaseline='middle';g.fillText(nm,cx,H*.81);return}
  const pw=62*k,ph=plate(W,H),py=H*.075;label(g,cx-pw/2,py,pw,ph,b.id+'p','#fff8e6');
  g.save();g.beginPath();g.rect(cx-pw/2+1.5,py+1.5,pw-3,ph-2.6);g.clip();
- const fw=faceW(pw,ph),F=[cx-fw*.5,py+ph-fw*1.0625,fw,fw*1.0625];if(o.face)o.face(g,...F);else g.drawImage(face(b),...F);g.restore();
+ const fw=faceW(pw,ph),F=[cx-fw*.5,py+ph-fw*1.0625,fw,fw*1.0625];g.imageSmoothingQuality='high';if(o.face)o.face(g,...F);else g.drawImage(face(b),...F);g.restore();
  g.lineWidth=1.4;const lh=25*k,ly=H-lh-H*.075;label(g,cx-32*k,ly,64*k,lh,b.id+'n');
  const s=fit(g,nm,58*k,26*k);g.save();g.fillStyle=LINE;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(nm).width;
  if(o.name!=null){g.beginPath();g.rect(cx-tw/2-2,ly,(tw+4)*o.name,lh);g.clip()}g.fillText(nm,cx,ly+lh*.52);g.restore();return{x:cx-tw/2+tw*(o.name??1),y:ly+lh*.62}};
@@ -67,7 +67,7 @@ const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],flatp=v=>[v[0],v[2]*S
 const axes=p=>{const f=p.pitch*RAD,y=p.yaw*RAD,c=Math.cos(y),s=Math.sin(y),R=([X,Y,Z])=>[X*c+Z*s,Y,-X*s+Z*c];return[R([1,0,0]),R([0,-Math.sin(f),Math.cos(f)]),R([0,Math.cos(f),Math.sin(f)])]};
 /* the face stays the right way up for whoever is looking, however the book is lying */
 const emblem=(g,b,p,k)=>{const t=p.yaw*RAD*(1-Math.min(1,p.pitch/65)),c=Math.cos(t),s=Math.sin(t),top=add(k.O,k.N,k.T),A=add(k.A.map(x=>x*c),k.B,s),B=add(k.B.map(x=>x*c),k.A,-s),W=k.w,H=k.l,m=W/BW,cx=(W+9.5)/2,you=isYou(b),pw=62*m,ph=plate(W,H),py=H*.075,cy=you?H*.4:py+ph/2,P=(u,v)=>{const q=flatp(add(add(top,k.A,u),k.B,v));return[k.o[0]+q[0]*k.o[2],k.o[1]+q[1]*k.o[2]]},o=P(cx,cy),a=flatp(A),d=flatp(B),z=k.o[2]*m;g.save();if(!you){const x0=cx-pw/2+1.6,x1=cx+pw/2-1.6,y0=py+1.6,y1=py+ph-1.6;g.beginPath();[[x0,y0],[x1,y0],[x1,y1],[x0,y1]].forEach(([u,v],i)=>{const q=P(u,v);i?g.lineTo(...q):g.moveTo(...q)});g.clip()}
- g.transform(a[0]*z,a[1]*z,d[0]*z,d[1]*z,o[0],o[1]);if(you)pane(g);else{const f=faceW(62,ph/m)+8*Math.abs(s);g.drawImage(face(b),-f/2,ph/m/2-3.6*Math.abs(s)-f*1.0625,f,f*1.0625)}g.restore()};
+ g.transform(a[0]*z,a[1]*z,d[0]*z,d[1]*z,o[0],o[1]);/* thin ink lines vanish in a quick resize */g.imageSmoothingQuality='high';if(you)pane(g);else{const f=faceW(62,ph/m)+8*Math.abs(s);g.drawImage(face(b),-f/2,ph/m/2-3.6*Math.abs(s)-f*1.0625,f,f*1.0625)}g.restore()};
 const quad=(g,o,P,U,V,look,lw)=>{const a=flatp(P),u=flatp(U),v=flatp(V),q=[a,[a[0]+u[0],a[1]+u[1]],[a[0]+u[0]+v[0],a[1]+u[1]+v[1]],[a[0]+v[0],a[1]+v[1]]].map(([x,y])=>[o[0]+x*o[2],o[1]+y*o[2]]);
  if(look.fill)blob(g,q,look.fill);
  for(const[t,al]of look.tex||[])if(al>0){g.save();g.globalAlpha*=al;g.transform((q[1][0]-q[0][0])/t.width,(q[1][1]-q[0][1])/t.width,(q[3][0]-q[0][0])/t.height,(q[3][1]-q[0][1])/t.height,q[0][0],q[0][1]);g.drawImage(t,0,0);g.restore()}
@@ -100,5 +100,5 @@ const draw=(g,b,p)=>{const k=body(b,p),lw=(p.lw||3),c=b.cover[0],edge=mix(c,-.12
 const flipped=P=>{if(!P.f){P.f=mk(P.l.width,P.l.height);const g=P.f.getContext('2d');g.translate(P.f.width,0);g.scale(-1,1);g.drawImage(P.l,0,0)}return P.f};
 const forget=id=>{delete pages[id];for(const o of [covers,spines])for(const k in o)if(!id||k.startsWith(id+','))delete o[k];for(const k in portraits)if(!id||k.startsWith(id+'|'))delete portraits[k];if(!id)for(const k in pages)delete pages[k]};
 /* standing on the shelf behind: just the spine, upright */
-const upright=(g,b,x,y,lw=2.6)=>{const w=thick(b)*.74,h=70+(Ink.hash(b.id)%14),s=spine(b);g.save();g.translate(x+w,y-h);g.rotate(Math.PI/2);g.drawImage(s,0,0,h,w);g.restore();blob(g,[[x,y-h],[x+w,y-h],[x+w,y],[x,y]],null,lw);return w};
+const upright=(g,b,x,y,lw=2.6)=>{const w=thick(b)*.74,h=70+(Ink.hash(b.id)%14),s=spine(b);g.save();g.imageSmoothingQuality='high';g.translate(x+w,y-h);g.rotate(Math.PI/2);g.drawImage(s,0,0,h,w);g.restore();blob(g,[[x,y-h],[x+w,y-h],[x+w,y],[x,y]],null,lw);return w};
 return{live,BW,BL,SE,CE,thick,draw,shade,point,leafEdge,cover,spine,paint,face,page,turn,write,nib,forget,upright,mk,blob,rows:LV.length,flat:b=>thick(b)*CE}})();
