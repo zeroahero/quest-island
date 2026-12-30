@@ -88,6 +88,11 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, or `tests/boo
 - In a talk the wall runs up behind the header, and the topic's name hangs on it like a sign.
 - On a very small phone (`tiny` in `src/style.css`) the header is one line, so the room gets the space.
   Signs grow until they can be read.
+- The last door, into a talk, is walked through together: both get up, the character first, the player
+  behind, then they sit down. Back out the same way. All other doors keep the flips (`walk.js`, `travel.js`).
+  The player's face is never shown. A tap, a key, an answer from Claude, a new screen size or putting the
+  phone away ends the walk at once (`Stroll.skip()`), so nothing ever waits for it. With less movement
+  asked for, or the keyboard up, it is a simple fade. Whoever waited in the hall walks you straight in.
 - Books: one for each person, stacked on every host's desk, the player's own at the bottom. A new one slips in quietly. The
   host reaches for whoever is being talked about: at once after a tap, when the answer arrives after typing.
 - Claude writes every line in the books (`people` in `src/server.js`). A correction crosses the old line out. A torn line or a
@@ -127,6 +132,10 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, or `tests/boo
   (`src/index.html`), the start page (`src/server.js`) and README.md.
 
 ## Good to know
+- The walk knows no room by name. `Room` in `src/rooms.js` puts the furniture in groups (`data-p`: corner,
+  seat, mid, side, sofa, rest) and the walk uses those, so a new room works by itself if it keeps them.
+- The people are drawn in `src/people.js` (Painted look). `src/walkers.js` draws the same people standing,
+  from every side. A new person needs an entry in `CAST` and one in `WEAR` in `src/walkers.js`.
 - Plain JavaScript, with nothing to install for the game itself.
 - The rooms, shelf things and talk pictures for Work, Health and Money are in `rooms-more.js`,
   `keeps-more.js` and `talk-more.js`. Give a new room its own light, furniture, wall and window, not new colours only.

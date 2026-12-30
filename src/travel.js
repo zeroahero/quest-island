@@ -33,7 +33,7 @@ const go=async o=>{
   g.querySelector('.inside').innerHTML=`<rect x="-200" y="0" width="900" height="900" fill="${low}"/><g transform="matrix(${[N.a,N.b,N.c,N.d,N.e,N.f]})">${next.innerHTML}</g>`;
    const layer=document.createElementNS('http://www.w3.org/2000/svg','g');old.append(layer);
   await new Promise(done=>{let was=false;const go=()=>{if(!was){was=true;done()}};
-   walk=window.Walk?Walk(layer,{seat:[152.6,517],foot:d.foot,side:d.side,hole:d.hole,trick:o.trick,quick:o.quick,fx:o.fx,open:()=>{o.fx('door');Doors.swing(g,Doors.WIDE,hurry?0:260)},through:go}):null;
+   walk=window.Walk?Walk(layer,{seat:[136,505],foot:d.foot,side:d.side,hole:d.hole,trick:o.trick,quick:o.quick,fx:o.fx,open:()=>{o.fx('door');Doors.swing(g,Doors.WIDE,hurry?0:260)},through:go}):null;
    if(!walk){Doors.swing(g,Doors.WIDE,260);setTimeout(go,300)}else walk.done.then(go,go);if(hurry)walk?.skip()});
   if(!hurry){
    const Z=fill(poly,c),near=over.cloneNode(true),ms=o.quick?330:430;
