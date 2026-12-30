@@ -28,8 +28,12 @@ const far=()=>innerHeight;
 /* on a very small phone there is little to see beside the names, so they don't wait for a tap */
 const small=()=>innerHeight-px('--sb')<560;
 const sliding=()=>!!(near||y);
+/* nothing in the room moves by itself while the slides do, or while another game is on screen. The animations are told one by one: a rule in the style sheet
+   would have the phone look at every leaf in the room again, twice for each swipe */
+let hushed='',asleep=[];const hush=()=>{const now=html.classList.contains('fd-away')?'away':html.classList.contains('fd-go')?'go':'';if(now===hushed)return;hushed=now;
+ if(now){const l=document.body.getAnimations({subtree:true}).filter(a=>a.animationName&&a.playState==='running');l.forEach(a=>a.pause());asleep.push(...l)}else{for(const a of asleep.splice(0))if(a.playState==='paused')a.play()}};
 const draw=()=>{const go=sliding();html.classList.toggle('fd-move',go);html.classList.toggle('fd-go',go&&(dragging||!!glide));html.classList.toggle('fd-bar',p>0);for(const [i,e] of overs.entries()){const on=i===at?p>0||!!glide:i===near?.i;e.hidden=!on;e.inert=i!==at||p<.5;if(!go)e.style.transform=slides[i].style.transform=''}
- for(const [e,s] of spots(y,p))Object.assign(e.style,s);for(const i of Object.keys(live))live[i].shell.classList.toggle('named',+i!==at||p>0);steps.hidden=p<.5||finger.matches};
+ for(const [e,s] of spots(y,p))Object.assign(e.style,s);for(const i of Object.keys(live))live[i].shell.classList.toggle('named',+i!==at||p>0);steps.hidden=p<.5||finger.matches;hush()};
 /* the neighbour comes in from where the finger is going. The lower one always lies on top, like the next card in a pile */
 const beside=d=>{if(near?.d===d)return;if(near&&near.i!==at)away(near.i);near=null;if(!d)return;const i=other(at,d);if(i===at)return;near={i,d};const e=slides[i];if(GAMES[i].home)html.classList.remove('fd-away');else e.hidden=false;slides[at].style.zIndex=d>0?10:11;e.style.zIndex=d>0?11:10;fetchPack(i).catch(()=>{})};
 const away=i=>{if(GAMES[i].home)html.classList.add('fd-away');else slides[i].hidden=true;if(!GAMES[i].home)slides[i].style.transform='';};
@@ -37,12 +41,12 @@ const stopGlide=()=>{if(!glide)return false;const g=glide,k=g.l[0]?.effect.getCo
 /* slides to where they should end up, starting at the speed the finger had. It can be caught at any time */
 const glideTo=(y1,p1,v,done)=>{stopGlide();dragging=false;const y0=y,p0=p,gap=Math.max(Math.abs(y1-y0),Math.abs(p1-p0)*PULL);if(gap<1||calm.matches){y=y1;p=p1;draw();return done?.()}
  const ms=v?Math.max(190,Math.min(430,4.1*gap/Math.abs(v))):Math.min(400,230+gap*.3),a=spots(y0,p0),b=spots(y1,p1),l=a.map(([e,s],i)=>e.animate([s,b[i][1]],{duration:ms,easing:'cubic-bezier(.22,.9,.3,1)',fill:'both'}));
- const g=glide={l,y0,y1,p0,p1};if(sliding()){html.classList.add('fd-move','fd-go')}html.classList.toggle('fd-bar',p1>0);overs[at].hidden=false;
+ const g=glide={l,y0,y1,p0,p1};if(sliding()){html.classList.add('fd-move','fd-go');hush()}html.classList.toggle('fd-bar',p1>0);overs[at].hidden=false;
  const end=()=>{if(glide!==g)return;glide=null;y=y1;p=p1;if(done)done();draw();l.forEach(a=>a.cancel())};l[0].onfinish=end;g.t=setTimeout(end,ms+400)};
 
 /* ---- Moving between games ---- */
 const commit=i=>{/* i is the one on screen now, even if it is still sliding in */const was=at;if(i===was)return;at=i;clearTimeout(restT);
- if(GAMES[was].home){html.inert=false;document.body.inert=true;room.pause()}else quiet(was);if(GAMES[i].home)document.body.inert=false;typed=0;since=Date.now();label()};
+ if(GAMES[was].home){html.inert=false;room.pause()}else quiet(was);typed=0;since=Date.now();label()};
 /* it has come to rest: now it may start */
 const settle=()=>{beside(0);slides.forEach((_,i)=>{if(i!==at)away(i)});const talk=GAMES[at].home&&room.talking();const g=GAMES[at];y=0;html.classList.toggle('fd-away',!g.home);if(document.activeElement&&document.activeElement!==document.body&&!over().contains(document.activeElement))document.activeElement.blur?.();
  if(g.home){room.resume(loud);/* in a front room the bar stays until they do something. In a talk it only looks in */clearTimeout(hideT);if(talk)linger(room.grave()?1:1700);else if(small())linger(LINGER)}else{cover(at,true);clearTimeout(restT);restT=setTimeout(()=>wake(at),120)}

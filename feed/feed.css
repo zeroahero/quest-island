@@ -1,6 +1,6 @@
 /* the feed. --st and --sb are the parts of the screen Claude's own buttons cover (src/link.js) */
 /* behind everything, so nothing can ever flash white */html.fd{background:var(--sky,#17111f)}html.fd-move body{position:relative;will-change:transform}
-html.fd-away body{visibility:hidden}html.fd-away body *,html.fd-go body *{animation-play-state:paused!important}
+/* hidden is enough: what is hidden can't be tapped, reached with the keyboard or read out either */html.fd-away body{visibility:hidden}
 html.fd-move.fd-away body{visibility:hidden}
 .fd-slide{position:fixed;inset:0;z-index:10;overflow:hidden;background:var(--col);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;color-scheme:light}
 .fd-move .fd-slide{will-change:transform}

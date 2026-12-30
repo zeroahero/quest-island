@@ -148,6 +148,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - The big play button belongs to a game's first scene only. A game they have begun waits just as they left it, with "Keep playing".
 - Behind everything is the sky color (`--sky`), so nothing can flash white. The names hide while a room changes (`going`).
 - Each game is one folder in `games/`, found by its `game.json`. See `games/README.md`. Never keep a list of games elsewhere.
+- The room's animations are paused one by one while the slides move (`hush` in `feed/feed.js`). No style rule for everything in the room there: it makes the phone look at all of it again.
 - Only the game on screen runs. One sound switch for all. Other games load only when somebody goes to them.
 - In another game Claude answers as itself (`from` is the game's id), in that game's bubble. An answer meant for the room waits there.
 - A swipe to another game ends a walk and closes an open book first (`leave` in `src/game.js`), so nothing runs on behind it.
