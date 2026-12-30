@@ -19,7 +19,7 @@ Read README.md first for how it plays. This file is how to work on it.
 5. After pushing `main`, check that the Cloudflare build passed. It sometimes shows
    a failure and then passes on its own a few seconds later, so look twice.
 
-Add a test for each new feature or fixed bug, in `tests/game.mjs`.
+Add a test for each new feature or fixed bug, in `tests/game.mjs`, or `tests/books.mjs` for the books and the safe copy.
 
 ## Decisions already made. Do not undo them without asking
 - One place to type: Claude's own text box. No text box in the game.
@@ -76,6 +76,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
   with `person` in `src/words.js`, and never Partner, Sex life, Health or Money. At Work, only My boss
   and Co-workers. The server and the game both check.
 - What is said in the Sex life, Health and Money rooms is not carried into other rooms (`wing` in `src/game.js`).
+  Lines in people's books remember that room (`r`), and are no hint or loose end elsewhere. The open book shows all.
 - My room has space for sixteen notebooks. After that, topics from one room share a notebook (`books`).
   No page is ever lost.
 - Small rewards have no words, points or streaks: the rain eases with the mood (`light`), and
@@ -87,6 +88,15 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
 - In a talk the wall runs up behind the header, and the topic's name hangs on it like a sign.
 - On a very small phone (`tiny` in `src/style.css`) the header is one line, so the room gets the space.
   Signs grow until they can be read.
+- Books: one for each person, stacked on every host's desk, the player's own at the bottom. A new one slips in quietly. The
+  host reaches for whoever is being talked about: at once after a tap, when the answer arrives after typing.
+- Claude writes every line in the books (`people` in `src/server.js`). A correction crosses the old line out. A torn line or a
+  book taken away never comes back by itself: `cut` and `gone` in `src/books.js` remember, and Claude is told.
+- The open book never covers the host's mouth. An answer that arrives while a book is open waits, with a small note.
+- Memory start: the first time only, light things only, never after "Empty everything". `meet` in `src/game.js` checks again.
+- Never in the books: scores, streaks, reminders, badges. The voice of a line leans to the player's own Claude.
+- Saving is on the device first, then a locked copy on our server (`src/safe.js`, `src/homes.js`). No sign-in.
+  `plus` in a home is kept free for a supporter's mark later.
 - Swiping sideways moves between places. Up and down is kept free for other games later.
 - Removed on purpose: keepsakes, weekly letter, roof, character stories, candle, notepad,
   sticky notes, ribbon, envelope, quiet minute, paper slip, changing the host.
@@ -97,7 +107,9 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
   `sos` also have the quiet "Need a person now?" line at the top.
 - Help numbers show at once, are easy to reach, and are never read out loud. This includes
   when the keyboard is up.
-- If someone may be in danger, what they said is not kept in the notebook. No hello, name on a door or
+- If someone may be in danger, what they said is not kept in the topic's notebook. It is kept in the book of the person it is
+  about (the owner's choice), plainly: no sketch, no opening line, nothing moving. `keptLine` in `src/game.js` is the only place
+  that says what was kept, and it must be true. No hello, name on a door or
   person waiting comes from that talk, and the rain never brightens while numbers show.
 - Tearing out a page takes its hello and its name on the door with it.
 - Serious words always go to Claude, never to a reply written ahead.
@@ -105,6 +117,11 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
 - Players' notebooks survive every update. They live on the player's device under
   `little-room-1`. If the saved format changes, `load()` in `src/game.js` must still read
   the old one. The "old" test checks this.
+- The main key is never shown to Claude, put in the chat or sent to the server. Only `game_sync`, which Claude can't use, carries
+  the safe copy.
+- Putting two devices together must give the same result in any order and when repeated, and never lose a line. The "join" test
+  checks this. Lines have ids: don't match them by their words.
+- The hourly clean-up of answers (`sweep` in `src/homes.js`) must never delete a home.
 - Never get around Claude's permission questions in a hidden way.
 - If what is stored or shown to Claude changes, update the privacy wording in the welcome
   (`src/index.html`), the start page (`src/server.js`) and README.md.
@@ -115,6 +132,8 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
   `keeps-more.js` and `talk-more.js`. Give a new room its own light, furniture, wall and window, not new colours only.
 - Words are in `src/words.js`. Claude's rules are `HOW` in `src/server.js`, sent once when the
   game opens. Keep the rules short. The whole answer belongs in the game, because words in the chat cover the picture.
+- New host pictures need `.notebook` and `.front` (with `.arms` inside) in `src/talk.js`, and a line in `Portrait.look` with the
+  colors of the skin and sleeves: the reaching arm is drawn from those.
 - Claude only gets the card for the character (`PEOPLE`) and topic (`TOPICS`) on screen, both
   in `src/words.js`. `about()` in `src/game.js` puts them in the quiet note. Don't send all of
   them at once. Charlie is written without he or she.
