@@ -3,4 +3,18 @@
 .stroll .far-side,.stroll .beside,.together,.together div,.together svg{position:absolute;inset:0;width:100%;height:100%}.far-side,.together svg{transform-origin:0 0}
 .frame,.rim{position:absolute;box-sizing:border-box}.frame>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.frame>canvas{position:absolute;top:0}.edge,.edge .sky{position:absolute;inset:0}.edge .sky{background:linear-gradient(var(--top),var(--low))}
 .together{display:none;z-index:1}.together.on{display:block}.together svg{overflow:visible;display:block}.together .near{isolation:isolate}.together .slab{transition:none}clipPath,clipPath *{visibility:visible}
-.stroll .beside{z-index:2}
+.stroll .beside{z-index:2}.stroll .hold{position:absolute;inset:0;z-index:2;background:linear-gradient(var(--top),var(--low))}.hold svg{position:absolute;inset:0;width:100%;height:100%}.hold *{animation:none!important}
+/* the walk is laid out before it is seen */
+.stroll.wait .together{display:block;opacity:.01}
+/* going from room to room (travel.js). Each room is one flat picture that is painted once and then only moved: that is what will-change asks for */
+.trip,.left{position:fixed;inset:0;overflow:hidden;pointer-events:none}.trip{z-index:4;pointer-events:auto;touch-action:none;will-change:transform,opacity}.trip *{pointer-events:none}.leap{position:absolute;inset:0;overflow:hidden;will-change:transform}
+.left>div{position:absolute;will-change:transform}.left svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sky{position:absolute;background:linear-gradient(var(--top),var(--low))}
+#art.held{will-change:transform,opacity}.trip *,.left *,#art.held *{animation:none!important}
+/* a finger is pulling: only the pictures move. The two numbers go to what moves and no further, or every leaf and eye would be looked at again for each step */
+.pulled :is(#art,.pane){will-change:transform,translate}@property --x{syntax:'<length>';inherits:false;initial-value:0px}@property --open{syntax:'<number>';inherits:false;initial-value:0}#art,#sides,.pane{--x:inherit}#back>svg,.leaf0{--open:inherit}
+.going:not(.talk) #panel{visibility:hidden;opacity:0;transition:none}#panel{transition:opacity .18s}
+/* a room waiting out of sight at the side, and the one behind the corner door, don't need to move */
+body:not(.roomy) .pane *,#back>svg>svg *{animation:none!important}
+/* if the phone ever falls behind with painting, what shows is sky, never white */
+body{background-color:var(--low,#e6f4f6)}

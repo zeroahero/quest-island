@@ -74,13 +74,13 @@ const dress=()=>{const v=view;document.body.className=[v,time(),time()==='night'
 const stage=()=>{dress();F=frame();const c=document.body.classList;c.toggle('tight',F.tight);c.toggle('wide',F.wide);for(const [k,n] of [['--by',F.by],['--hd',F.top],['--at',F.over]])$('scene').parentElement.style.setProperty(k,n+'px')};
 const art=()=>{const v=view;if(v==='talk')stage();else{dress();drawn=roomK()}
  $('art').innerHTML=v==='mine'?Room('mine',roomO()):v==='room'?Room(at,roomO()):TalkScene(at,{set:at==='hall'?HUBS[S.env].set:'',who:who(at),mood:talk.mood,time:time(),season:seasonNow(),lamp:lamp(),box:F.box});$('art').style.width=v==='talk'?F.W+'px':'';document.body.style.setProperty('--aw',v==='talk'?F.W+'px':'100vw');if(v==='talk')Table.mount(who(at),talk.visit);else Table.off();sky();
- sides();corner();
+ Travel.later(sides,corner);
  if(talk&&['busy','wait'].includes(talk.phase))mull();else if(Think.on&&Think.kind!=='quiet')Think.stop();
  if(Think.on)strike(Think.pose);
  ending()};
 /* how light the talk feels, from 0 to 1. The rain on the window follows it slowly */
 let under=null;const shown01=()=>parseFloat(getComputedStyle($('scene')).getPropertyValue('--light'))||0;
-const sky=()=>{const e=$('scene');if(talk!==under){under=talk;e.classList.remove('cheer');e.classList.add('now');e.style.setProperty('--light',talk?.light||0);void shown01();e.classList.remove('now')}else if(talk)e.style.setProperty('--light',talk.light)};
+const sky=()=>{const e=$('scene');if(talk!==under){under=talk;e.classList.remove('cheer');const l=''+(talk?.light||0);if(e.style.getPropertyValue('--light')!==l){e.classList.add('now');e.style.setProperty('--light',l);void shown01();e.classList.remove('now')}}else if(talk)e.style.setProperty('--light',talk.light)};
 const lighten=m=>{if(talk)talk.light=Math.min(1,Math.max(0,talk.light+({smile:.3,calm:.15,care:-.1}[m]||0)))};
 let cheers=0;const cheer=()=>{if(calm)return;const c=$('scene').classList;clearTimeout(cheers);c.remove('cheer');void $('scene').offsetWidth;c.add('cheer');setTimeout(()=>{if(c.contains('cheer'))Sound.fx('clink')},1050);cheers=setTimeout(()=>c.remove('cheer'),5600)};
 /* words arrive a letter at a time, with a breath after each sentence. The room for them is there from the start, so nothing jumps */
@@ -215,26 +215,28 @@ const go=async(id,via)=>{const p=P(id),host=who(at),two=!!(p.q||via);if(busy)ret
  busy=true;clearTimeout(welcome.t);if(Table.on||Table.spread)Table.snap();const from=at,enter=()=>{opened='';at=id;two?sit():(view='room',talk=null,speak(p.say,who(id)))};
  if(calm||two&&(host!==who(id)||!Stroll.ok())){enter();busy=false;speak(line,who(at),true);return show(true)}
  Ambient.go(front(id),!!two);const n=S.walks++,quick=walked.has(id);walked.add(id);
- const size=sizeNow(),swap=()=>{enter();draw()};
- try{await(two?Stroll.go({id:via||id,who:host,long:!quick,fx:Sound.fx,swap}):Travel.go({room:from,id,trick:n,quick,fx:Sound.fx,swap}))}catch(e){console.error(e);if(at!==id)enter();draw()}
+ const size=sizeNow(),ready=()=>Travel.softly(draw);
+ try{await(two?Stroll.go({id:via||id,who:host,long:!quick,fx:Sound.fx,enter,draw:ready}):Travel.go({room:from,id,trick:n,quick,fx:Sound.fx,enter,ready:prepare,draw}))}catch(e){console.error(e);if(at!==id)enter();draw()}
  busy=false;landed=performance.now();if(size!==sizeNow()){art();panel()}speak(line,who(at),true);welcome();if(talk)share()};
+/* the next room is made one frame before it is drawn */
+const prepare=()=>{dress();panel();Travel.keep(at,roomO())};
 const sizeNow=()=>innerWidth+'x'+innerHeight;
 const walked=new Set();
 /* a tap that hurried the walk along must not also press whatever is waiting in the next room, and nor must the second half of a
    double tap. Any other tap counts from the moment you arrive */
 let pressed=0,before=0,landed=0;document.addEventListener('pointerdown',e=>{before=pressed;pressed=e.timeStamp},true);
 document.addEventListener('click',e=>{if(e.isTrusted&&e.detail&&(pressed<landed||before&&before<landed&&pressed-before<300)){e.preventDefault();e.stopPropagation()}},true);
-const room=async(id,t)=>{if(talk&&mine())guest=null;const from=at,sat=view==='talk',two=sat&&P(from).q&&who(from)===who(id)&&Stroll.ok(),pic=two&&Stroll.picture(),size=sizeNow(),was=sat||P(at).up?$('art').firstElementChild:null,walk=!calm&&P(id).doors?.includes(from);if(walk)busy=true;opened='';at=id;view='room';talk=null;speak(t||hello1(),who(id));if(!walk)return show(false,sat);const a=was?.getBoundingClientRect();draw();busy=true;document.body.classList.add('going');try{await(two?Stroll.back({id:from,who:who(id),from:pic,fx:Sound.fx}):Travel.back(id,from,was,a))}catch(e){console.error(e)}finally{busy=false;landed=performance.now();document.body.classList.remove('going');if(size!==sizeNow()){art();panel()}speak(line,who(id),true);welcome(260)}};
+const room=async(id,t)=>{if(talk&&mine())guest=null;const from=at,sat=view==='talk',two=sat&&P(from).q&&who(from)===who(id)&&Stroll.ok(),pic=two&&Stroll.picture(),size=sizeNow(),was=sat||P(at).up?$('art').firstElementChild:null,walk=!calm&&P(id).doors?.includes(from);if(walk)busy=true;opened='';at=id;view='room';talk=null;speak(t||hello1(),who(id));if(!walk)return show(false,sat);const a=was?.getBoundingClientRect();if(!two&&!was)Travel.softly(draw);document.body.classList.add('going');try{await(two?Stroll.back({id:from,who:who(id),from:pic,fx:Sound.fx,draw:()=>Travel.softly(draw)}):was&&Travel.back({room:id,id:from,was,at:a,ready:prepare,draw}))}catch(e){console.error(e)}finally{busy=false;landed=performance.now();document.body.classList.remove('going');if(size!==sizeNow()){art();panel()}speak(line,who(id),true);welcome(260)}};
 /* swiping sideways */
 const land=i=>{opened='';if(i)S.env=SPOTS[i];view=i?'room':'mine';at='hall';if(i)speak(hello1(),who(at));else notice(S.pages.length?'This one’s all yours. Tap a notebook to look back.':'This one’s all yours. Your notebooks will live here.');draw()};
-const setX=x=>$('scene').style.setProperty('--x',x+'px');
+const setX=x=>{$('scene').style.setProperty('--x',x+'px');$('scene').classList.toggle('pulled',!!x)};
 const slide=async(to,x=0)=>{const i=spot(),d=Math.sign(to-i);if(busy||!hub())return;S.nudged=true;
  const small=document.body.classList.contains('roomy'),side=$('sides').querySelector(`[data-d="${d}"]`),t={duration:calm?1:260,easing:'cubic-bezier(.2,.75,.3,1)',fill:'forwards'},look=(px,k)=>({transform:`translateX(${px}px) scale(${small?1-.2*k:1})`,opacity:small?1-.5*k:1});
  if(!d||!side){const a=[$('art'),...$('sides').children].map(e=>{const n=+e.dataset.d||0;return e.animate([look(n*stepW+x,n?1:0),look(n*stepW,n?1:0)],t)});setX(0);await Promise.all(a.map(z=>z.finished));a.forEach(z=>z.cancel());return}
  busy=true;Sound.fx('whoosh');Ambient.go(SPOTS[to],false);$('bubble').style.opacity=0;
  if(Math.abs(to-i)>1)side.innerHTML=pane(to);
  const a=[$('art').animate([look(x,0),look(-d*stepW,1)],t),side.animate([look(d*stepW+x,1),look(0,0)],t)],o=$('sides').querySelector(`[data-d="${-d}"]`);if(o)a.push(o.animate([look(-d*stepW+x,1),{...look(-2*d*stepW,1),opacity:0}],t));
- await Promise.all(a.map(z=>z.finished));setX(0);busy=false;land(to);a[0].cancel();$('bubble').style.opacity=''};
+ await Promise.all(a.map(z=>z.finished));setX(0);busy=false;Travel.softly(()=>land(to));a[0].cancel();$('bubble').style.opacity=''};
 const back=()=>{if(busy)return;if(Table.on||Table.spread)return Table.close();const b=$('back');b.classList.add('op');setTimeout(()=>b.classList.remove('op'),700);
  if(view==='talk'){keepIt();return leave()}if(view==='mine')return slide(SPOTS.indexOf(S.env));if(view!=='room')return room('hall');room(P(at).up||'hall')};
 
@@ -317,7 +319,7 @@ $('art').addEventListener('click',e=>poke(e.target));
  $('art').addEventListener('pointerover',e=>{const g=e.target.closest('[data-door]');if(e.pointerType==='mouse'&&g&&!busy&&!g.contains(e.relatedTarget)&&!P(g.dataset.door).soon)opened&&Doors.swing(g,Doors.WIDE,180)});
  $('art').addEventListener('pointerout',e=>{const g=e.target.closest('[data-door]');if(e.pointerType==='mouse'&&g&&!busy&&!g.contains(e.relatedTarget)&&!P(g.dataset.door).soon)opened&&Doors.swing(g,Doors.OPEN,200)})}
 /* anywhere else, dragging to the right goes back through the corner door */
-{let p=null;const m=document.querySelector('main'),set=x=>{$('art').style.translate=x?x+'px':'';$('back').style.setProperty('--open',Math.min(1,x/110))},home=()=>{const x=parseFloat($('art').style.translate)||0;set(0);$('back').style.removeProperty('--open');if(x&&!calm)$('art').animate([{translate:x+'px'},{translate:'0px'}],{duration:200,easing:'ease-out'})};
+{let p=null;const m=document.querySelector('main'),set=x=>{$('art').style.translate=x?x+'px':'';$('scene').classList.toggle('pulled',!!x);$('back').style.setProperty('--open',Math.min(1,x/110))},home=()=>{const x=parseFloat($('art').style.translate)||0;set(0);$('back').style.removeProperty('--open');if(x&&!calm)$('art').animate([{translate:x+'px'},{translate:'0px'}],{duration:200,easing:'ease-out'})};
  m.addEventListener('pointerdown',e=>{p=e.pointerType!=='mouse'&&e.isPrimary&&!busy&&!hub()&&!Table.on&&!Table.spread&&!e.target.closest('.t,.b,#bubble.parts')?{x:e.clientX,y:e.clientY,t:e.timeStamp,id:e.pointerId,on:false}:null});
  m.addEventListener('pointermove',e=>{if(!p||e.pointerId!==p.id)return;const x=e.clientX-p.x,y=e.clientY-p.y;if(!p.on){if(Math.abs(y)>12&&Math.abs(y)>Math.abs(x)||x<-12)return p=null;if(x<12)return;p.on=true;try{m.setPointerCapture(p.id)}catch{}}set(Math.max(0,x)*.6)});
  const end=e=>{if(!p||e.pointerId!==p.id)return;const q=p,x=e.clientX-q.x;p=null;if(!q.on)return;stop=e.timeStamp;home();if(e.type==='pointerup'&&(x>90||x>36&&x/(e.timeStamp-q.t)>.5))back()};let stop=0;
@@ -416,7 +418,7 @@ const remem=id=>{const g=P(id).q&&S.pages.findLast(p=>p.at===id);if(g)S.mem[id]=
 /* which message is this an answer to? Claude names the room; otherwise the one we are waiting for, or the latest */
 const source=m=>{const l=S.sent.filter(x=>!x.done);return m.from&&l.findLast(x=>x.at===m.from)||l.find(x=>x.id===asked)||l.findLast(x=>Date.now()-x.t<3e5)};
 /* an answer never waits for a walk */
-const pump=()=>{if(mail.length&&Stroll.busy){Stroll.skip();return setTimeout(pump)}if(!mail.length||held())return;looked=0;$('ans').hidden=true;if(Table.spread)Table.snap();clearTimeout(poke2);Think.stop();const m=mail.shift(),text=clean(m.text);if(!text)return pump();
+const pump=()=>{if(mail.length&&(Stroll.busy||Travel.busy)){Stroll.skip();Travel.skip();return setTimeout(pump)}if(!mail.length||held())return;looked=0;$('ans').hidden=true;if(Table.spread)Table.snap();clearTimeout(poke2);Think.stop();const m=mail.shift(),text=clean(m.text);if(!text)return pump();
  if(S.skip){const s=S.skip;if(--s.n<1||Date.now()>s.till)S.skip=null;save();if(Date.now()<s.till)return}
  const e=source(m),waited=!!e;if(e)e.done=true;clearTimeout(poke1);asked=0;S.allowed=true;if(!Link.keys)unhear();
  if($('card').open)$('card').close();

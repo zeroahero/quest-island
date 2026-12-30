@@ -118,6 +118,9 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   The player's face is never shown. A tap, a key, an answer from Claude, a new screen size or putting the
   phone away ends the walk at once (`Stroll.skip()`), so nothing ever waits for it. With less movement
   asked for, or the keyboard up, it is a simple fade. Whoever waited in the hall walks you straight in.
+- Room to room (`travel.js`): never more than two rooms on screen, each one flat picture that is only moved, grown and faded. The old wall
+  has a real hole where the doorway is. Work is spread over frames (`turn`), and what can wait waits until the camera lands (`later`).
+  A tap, a key or an answer from Claude ends it at once. The "dive", "dives" and "hurry" tests check it, white pictures included.
 - Books: one for each person, stacked on every host's desk, the player's own at the bottom. A new one slips in quietly. The
   host reaches for whoever is being talked about: at once after a tap, when the answer arrives after typing.
 - Claude writes every line in the books (`people` in `src/server.js`): who, what happened, what lasts, what to draw, what was

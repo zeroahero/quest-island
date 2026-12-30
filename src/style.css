@@ -42,7 +42,7 @@ main{display:grid;min-height:0;grid-template-rows:minmax(0,1fr) auto}
 .hub #panel{min-height:160px}
 .dots{display:flex;justify-content:center;align-items:center}.dots button{width:38px;height:32px;border:0;background:none;padding:0;display:grid;place-items:center;color:var(--ink);opacity:.45}.dots i{width:11px;height:11px;border-radius:50%;background:currentColor;transition:width .2s}.dots [aria-current]{opacity:1}.dots [aria-current] i{width:26px;border-radius:8px}body.dark .dots button{color:#fff}
 .b.go.big{font-size:18px;min-height:52px;padding:10px 34px;border-radius:17px}
-.trip{position:fixed;inset:0;z-index:4;overflow:hidden;touch-action:none}.trip *{pointer-events:none}.going #bubble,.going header h1{visibility:hidden}
+.going #bubble,.going header h1{visibility:hidden}
 #sound{padding:6px 11px;line-height:0}#sound.off .on,#sound:not(.off) .no{display:none}
 .card{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:13px 15px;display:grid;gap:9px}
 .card p{margin:0}.big{font-size:22px;font-weight:700;line-height:1.25}
@@ -136,7 +136,6 @@ dialog .sheet h2{font-size:31px}dialog .sheet+.sheet{margin-top:12px}
 /* the corner door */
 #back{flex:none;width:44px;height:52px;margin:-2px 2px -4px 0;padding:0;border:0;background:none}#back>svg{display:block;overflow:visible}#back>svg>svg{pointer-events:none}
 .leaf0{transform-origin:7px 0;transform:perspective(120px) rotateY(calc(-34deg - var(--open,0)*50deg));transition:transform .3s}#back:hover .leaf0{transform:perspective(120px) rotateY(-52deg)}#back.op .leaf0{transform:perspective(120px) rotateY(-84deg)}
-.left{position:fixed;inset:0;z-index:4;pointer-events:none;background:linear-gradient(var(--top),var(--low))}.left>div{position:absolute}.left svg{width:100%;height:100%;overflow:visible}
 .sheet .aside{color:#b5402a}@keyframes bob{50%{transform:translateY(-4px) rotate(4deg)}}
 .short .room #art,.short .mine #art,.short .pane{top:80px}.short #bubble{min-height:58px;font-size:16px;padding:6px 14px 8px}.short #bubble.long{font-size:15px}.short #panel{gap:6px;padding:4px 12px 8px}.short .hub #panel{min-height:140px}
 /* a very small phone: one line at the top, and the room gets the rest */
