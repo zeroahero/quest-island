@@ -27,9 +27,14 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - Sound is the only button at the top. No menu. It is on by default in every game and heard from the first tap. Turned off, the device
   remembers (`mute`, kept by `feed/feed.js`, not in the locked copy). The welcome has one button.
 - Few buttons. Things on screen should explain themselves.
-- No help pop-ups and no background sound. The owner removed them all: the help cards, the "Need a person now?" line, "Talk to a
-  real person" in My room, the crisis number on the welcome card and the room noises. Don't bring them back without asking. Kept on
+- No help pop-ups. The owner removed them all: the help cards, the "Need a person now?" line, "Talk to a
+  real person" in My room, the crisis number on the welcome card. Don't bring them back without asking. Kept on
   purpose: the crisis number under "How it works and privacy" and on the start page.
+- Room sounds: the owner took the old room noises out, then asked for room sounds back on 30 Dec 2026, one for each place
+  (`src/ambient.js`). Front hall a warm hum, My room a slow piano, Bea's kitchen a simmering pan, Wren's garden crickets,
+  Relationships a fire, Work far-off talk and typing, Health water, Money rain on the shop. Deeper rooms and talks keep their
+  place's sound: softer in a talk, softer still under a voice. Off with the one sound button, in other games and when the phone is away.
+  No recordings, nothing that loops where you could notice, all equally loud (`LEVEL`), and little below 200 Hz, which phones can't play.
 - Serious talks are kept like any other (the owner's choice: "that's the point of the game"). In the notebook and the books, with a
   sketch, a hello, a name on the door, someone waiting. No special handling and no rules to Claude about danger, therapy,
   doctors, romance, sex or age: Claude decides for itself. Old marks in saves (`hush`, `hard`, `quiet`) are read and kept, but do

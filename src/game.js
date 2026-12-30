@@ -155,7 +155,9 @@ const bell=()=>{$('sound').classList.toggle('off',!Sound.on);$('sound').setAttri
 /* a new device has the books now. Only worth a word if it wasn't the player */
 const NEWS=()=>Safe.news?`<p class="foot">Your books were opened on another device on ${new Date(Safe.news.t).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}. Was that you?</p><div class="row">${btn('wasme','Yes, that was me')}${btn('lockup','No, lock them')}</div>`:'';
 const has1=()=>Object.values(S.people).some(p=>p.id!=='me'||p.name||p.own.length);
-const panel=()=>{let h='';if(view==='talk')talkPanel();else $('panel').dataset.k='';
+/* every place has its own quiet sound, and the rooms and talks behind its door keep it (ambient.js) */
+const front=id=>{while(P(id).up&&P(id).up!=='hall')id=P(id).up;return id==='hall'?S.env:id},air=()=>Ambient.go(view==='mine'?'mine':front(at),view==='talk');
+const panel=()=>{let h='';air();if(view==='talk')talkPanel();else $('panel').dataset.k='';
  if(view==='room'){
   h=(at==='hall'?dots():'')+`<div class="row">${btn('talk','Sit and talk','b go big')}</div>`+foot(at==='hall'&&!S.pages.length?'Tap a door, or swipe to look around.':'')}
  if(view==='mine')h=dots()+(S.pages.length?'':`<p class="foot">When you talk about something, it gets its own notebook here.${has1()||!Link.on||S.wiped?'':' Had some before? Open the game in an earlier chat and they come back.'}</p>`)+NEWS()+(S.pages.length||S.them||has1()?'<button class="foot plain" data-a="empty"><u>Empty everything</u></button>':'');
@@ -212,7 +214,7 @@ const go=async(id,via)=>{const p=P(id),host=who(at),two=!!(p.q||via);if(busy)ret
  if(p.soon){const d=$('art').querySelector(`[data-door="${id}"]`);notice(`${p.name} isn’t open yet.`);if(d){Sound.fx('knock');if(!calm)Doors.rattle(d)}return}
  busy=true;clearTimeout(welcome.t);if(Table.on||Table.spread)Table.snap();const from=at,enter=()=>{opened='';at=id;two?sit():(view='room',talk=null,speak(p.say,who(id)))};
  if(calm||two&&(host!==who(id)||!Stroll.ok())){enter();busy=false;speak(line,who(at),true);return show(true)}
- const n=S.walks++,quick=walked.has(id);walked.add(id);
+ Ambient.go(front(id),!!two);const n=S.walks++,quick=walked.has(id);walked.add(id);
  const size=sizeNow(),swap=()=>{enter();draw()};
  try{await(two?Stroll.go({id:via||id,who:host,long:!quick,fx:Sound.fx,swap}):Travel.go({room:from,id,trick:n,quick,fx:Sound.fx,swap}))}catch(e){console.error(e);if(at!==id)enter();draw()}
  busy=false;landed=performance.now();if(size!==sizeNow()){art();panel()}speak(line,who(at),true);welcome();if(talk)share()};
@@ -229,7 +231,7 @@ const setX=x=>$('scene').style.setProperty('--x',x+'px');
 const slide=async(to,x=0)=>{const i=spot(),d=Math.sign(to-i);if(busy||!hub())return;S.nudged=true;
  const small=document.body.classList.contains('roomy'),side=$('sides').querySelector(`[data-d="${d}"]`),t={duration:calm?1:260,easing:'cubic-bezier(.2,.75,.3,1)',fill:'forwards'},look=(px,k)=>({transform:`translateX(${px}px) scale(${small?1-.2*k:1})`,opacity:small?1-.5*k:1});
  if(!d||!side){const a=[$('art'),...$('sides').children].map(e=>{const n=+e.dataset.d||0;return e.animate([look(n*stepW+x,n?1:0),look(n*stepW,n?1:0)],t)});setX(0);await Promise.all(a.map(z=>z.finished));a.forEach(z=>z.cancel());return}
- busy=true;Sound.fx('whoosh');$('bubble').style.opacity=0;
+ busy=true;Sound.fx('whoosh');Ambient.go(SPOTS[to],false);$('bubble').style.opacity=0;
  if(Math.abs(to-i)>1)side.innerHTML=pane(to);
  const a=[$('art').animate([look(x,0),look(-d*stepW,1)],t),side.animate([look(d*stepW+x,1),look(0,0)],t)],o=$('sides').querySelector(`[data-d="${-d}"]`);if(o)a.push(o.animate([look(-d*stepW+x,1),{...look(-2*d*stepW,1),opacity:0}],t));
  await Promise.all(a.map(z=>z.finished));setX(0);busy=false;land(to);a[0].cancel();$('bubble').style.opacity=''};

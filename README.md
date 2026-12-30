@@ -40,7 +40,7 @@ The game saves on the device first, then sends a locked copy to its own server a
 
 The game says "partner" until you use a word yourself, like "my wife", and then uses yours.
 
-The only button at the top is the sound. It is on from the start and is heard from your first tap. Turn it off and it stays off in every game on that device. With it on, the characters read their lines out loud using the device's own voice, or murmur where the device can't, and small things you touch make a sound. There is no background sound.
+The only button at the top is the sound. It is on from the start and is heard from your first tap. Turn it off and it stays off in every game on that device. With it on, the characters read their lines out loud using the device's own voice, or murmur where the device can't, and small things you touch make a sound. Each place also has its own quiet sound: a warm hum in the front hall, a slow piano in My room, a pan simmering in Bea's kitchen, crickets in Wren's garden, a fire in Relationships, far-off talk and typing at Work, water in Health and rain on the shop in Money. The rooms and talks behind a door keep that door's sound. It is softer in a talk, softer still while a line is read out, and stops in other games or when the phone is put away.
 
 The game never puts up phone numbers by itself. Claude can say who to reach in its own words. The numbers are under "How it works and privacy" in the welcome, and on the start page.
 
@@ -103,7 +103,8 @@ Edit the files in `src/`, run `node build.mjs`, and commit `worker.js` too. Clou
 | `src/stroll.js`, `together.js`, `walkers.js`, `stroll.css` | The two of you walking in to talk, and back out: how it fits the game, the walk itself, and the people who walk |
 | `src/walk.js` | The flips and other ways to reach a door |
 | `src/travel.js` | The camera going through a door, and back |
-| `src/sound.js` | The sounds |
+| `src/sound.js` | The sounds of things, and the voices |
+| `src/ambient.js` | The quiet sound of each place |
 | `feed/` | Swiping between games, the names over the picture, favorites and pausing |
 | `games/` | One folder for each game. The little room's own files stay in `src/` |
 | `shared/` | What every game plugs into |
