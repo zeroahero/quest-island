@@ -10,7 +10,7 @@ export const findGames=dirs=>dirs.flatMap(d=>readdirSync(d,{withFileTypes:true})
  for(const k of ['id','name','order','peek'])if(!g[k])throw Error(`games/${x.name}/game.json needs "${k}"`);if(!/^[a-z][a-z0-9-]*$/.test(g.id))throw Error(`games/${x.name}: the id can only have small letters, numbers and dashes`);
  if(!g.home&&!(g.page&&g.style&&g.scripts?.length&&g.card))throw Error(`games/${x.name}/game.json needs "page", "style", "scripts" and "card"`);return {...g,at}})).sort((a,b)=>a.order-b.order);
 /* one game as one function that is handed its own window, document, clock and so on (shared/plug.js) */
-const GIVEN='window,globalThis,self,document,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval,addEventListener,removeEventListener,localStorage,AudioContext,webkitAudioContext,requestIdleCallback';
+const GIVEN='window,globalThis,self,document,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval,addEventListener,removeEventListener,localStorage,AudioContext,webkitAudioContext,requestIdleCallback,matchMedia,ResizeObserver';
 const wrap=g=>{const r=n=>readFileSync(new URL(n,g.at),'utf8'),files=g.scripts.map(n=>[n,safe(r(n),g.id+'/'+n)]),names=new Set();
  const body=files.map(([n,s])=>{const mine=[...s.matchAll(/^var ([A-Z]\w*)\s*=/gm)].map(m=>m[1]),said=[...s.matchAll(/window\.([A-Z]\w*)\s*=(?!=)/g)].map(m=>m[1]);said.forEach(x=>names.add(x));
   return `/* ${n} */\n${s}\n;${mine.map(x=>`window.${x}=${x};`).join('')}${said.map(x=>`${x}=window.${x};`).join('')}`}).join('\n');

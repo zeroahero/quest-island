@@ -28,7 +28,10 @@ const open=(id,pack,box,host)=>{
  const face=(t,own)=>{const kept=new Map();return new Proxy(own,{has:()=>true,get:(o,k)=>{if(k in o)return o[k];const v=t[k];if(typeof v!=='function'||/^[A-Z]/.test(String(k)))return v;if(!kept.has(k))kept.set(k,v.bind(t));return kept.get(k)},set:(o,k,v)=>{o[k]=v;return true}})};
  const d=face(doc,Object.create({get hidden(){return paused||doc.hidden},get activeElement(){return root.activeElement||shell},get body(){return shell}},{}));
  Object.assign(d,{getElementById:k=>root.getElementById(k),querySelector:k=>root.querySelector(k),querySelectorAll:k=>root.querySelectorAll(k),addEventListener:de.add,removeEventListener:de.remove});
- const w=face(real,{document:d,performance:{now},requestAnimationFrame:raf,cancelAnimationFrame:unraf,setTimeout:later(false),setInterval:later(true),clearTimeout:never,clearInterval:never,addEventListener:we.add,removeEventListener:we.remove,localStorage:store,AudioContext:Song,webkitAudioContext:Song,requestIdleCallback:undefined});
+ const w=face(real,{document:d,performance:{now},requestAnimationFrame:raf,cancelAnimationFrame:unraf,setTimeout:later(false),setInterval:later(true),clearTimeout:never,clearInterval:never,addEventListener:we.add,removeEventListener:we.remove,localStorage:store,AudioContext:Song,webkitAudioContext:Song,requestIdleCallback:undefined,
+  /* these would keep the whole game in memory after it is taken out */
+  matchMedia:q=>{const m=real.matchMedia(q),add=m.addEventListener?.bind(m);if(add)m.addEventListener=(k,f,o)=>add(k,f,{...typeof o==='object'?o:{},signal:gone.signal});gone.signal.addEventListener('abort',()=>{m.onchange=null});return m},
+  ResizeObserver:real.ResizeObserver&&class extends real.ResizeObserver{constructor(f){super(f);gone.signal.addEventListener('abort',()=>this.disconnect())}}});
  w.window=w.self=w.globalThis=w;
 
  const tell=(k,...a)=>{try{return game?.[k]?.(...a)}catch(e){console.error(e)}};

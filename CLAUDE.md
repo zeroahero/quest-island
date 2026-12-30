@@ -19,7 +19,7 @@ Read README.md first for how it plays. This file is how to work on it.
 5. After pushing `main`, check that the Cloudflare build passed. It sometimes shows
    a failure and then passes on its own a few seconds later, so look twice.
 
-Add a test for each new feature or fixed bug, in `tests/game.mjs`.
+Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/feed.mjs` (swiping) or a game's own `test.mjs`.
 
 ## Decisions already made. Do not undo them without asking
 - One place to type: Claude's own text box. No text box in the game.
@@ -50,7 +50,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
   `src/game.js`), then rise one at a time: one beat after a short one, up to three after a
   long one. "or say it your own way" comes last, in bold. They are gone while the player types.
 - If there are more suggestions than fit, they take turns. Scrolling up and down over them
-  shows the earlier ones. Up and down anywhere else stays free for other games later.
+  shows the earlier ones. Up and down anywhere else moves between games.
 - The ending question is always bold (`rich` in `src/words.js`). Claude also marks
   the words that carry the meaning with **two stars**, shown in bold italics, several across a longer answer. With the keyboard up, the question stays in view.
 - While waiting, a light moment shows only "Bea is thinking" (or whoever it is). A deep one gets a
@@ -83,7 +83,16 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
 - In a talk the wall runs up behind the header, and the topic's name hangs on it like a sign.
 - On a very small phone (`tiny` in `src/style.css`) the header is one line, so the room gets the space.
   Signs grow until they can be read.
-- Swiping sideways moves between places. Up and down is kept free for other games later.
+- Swiping sideways moves between places. Up and down moves between games, talks included.
+- The feed (`feed/`): still screens move with a flick anywhere. During play only a swipe up from the strip above
+  Claude's box is ours, and it calls the bar. While the bar is out a flick anywhere changes games. A drag in play always aims.
+  Earlier suggestions and lists scroll first. In the room a long pull from the strip is a normal swipe.
+- The bar never covers anything: the game gets a little smaller above it. It goes when play starts.
+- Each game is one folder in `games/`, found by its `game.json`. See `games/README.md`. Never keep a list of games elsewhere.
+- Only the game on screen runs. One sound switch for all. Other games load only when somebody goes to them.
+- In another game Claude answers as itself (`from` is the game's id), in that game's bubble. An answer meant for the room waits there.
+- Phone numbers stay on screen across games until closed, and nothing plays under them.
+- Snipe comes from a private repository: ask before it goes anywhere public, `worker.js` included.
 - Removed on purpose: keepsakes, weekly letter, roof, character stories, candle, notepad,
   sticky notes, ribbon, envelope, quiet minute, paper slip, changing the host.
 

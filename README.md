@@ -2,7 +2,7 @@
 
 A cosy talking game you play inside Claude. You tap through doors to a topic, sit down with a character, and talk. The doors and the questions on them are ready-made. Everything a character answers comes from Claude, on the player's own account, with whatever it already knows about them. The character is a light layer on top.
 
-Swipe sideways to change where you are: your own room, the front hall, Bea's kitchen or Wren's garden. Each has its own host and the same four doors. The doors that are ready swing open after the hello. The ones marked Soon stay shut and dim. Pick one and the others slam shut while you flip through it. Up and down is left free, for moving between games later.
+Swipe sideways to change where you are: your own room, the front hall, Bea's kitchen or Wren's garden. Each has its own host and the same four doors. The doors that are ready swing open after the hello. The ones marked Soon stay shut and dim. Pick one and the others slam shut while you flip through it. Up and down moves to other games.
 
 It took the place of Quest island, at the same address. The old game is in this repository's history, at commit `d088751`.
 
@@ -30,6 +30,16 @@ The only button at the top is the sound. With it on, the characters read their l
 
 A line at the top points up to Claude's own bar and asks the player to allow permissions. Only the player can do that. The line goes away for good when Claude's first answer reaches the game.
 
+## Other games
+
+Swipe up or down and the next game fills the screen, like in a video feed. For now there are two: the little room and Snipe the Animals. A talk waits exactly as it was left.
+
+A small bar at the bottom has home, a heart for the game on screen, and favorites. It goes away when play starts. To bring it back, swipe up from just above Claude's box, or tap the small line there. While the bar is out, a flick anywhere changes games. In Snipe, drags anywhere else aim. On a computer, use the wheel, Page Up and Page Down, or the arrows at the side.
+
+Only the game on screen runs. Another game loads the first time somebody goes to it, and asks for nothing. What the player types to Claude in Snipe is answered there, by their own Claude and not by a character. If phone numbers are showing, they stay on screen until they are closed, whichever game is open.
+
+To add a game, see `games/README.md`.
+
 ## What Claude is told
 
 The rules for how to talk are sent once, when the game opens. They ask Claude to sound like itself with this player. After that a quiet note carries only what matters now: a card for the character on screen, a card for the topic, and the talk so far. It changes when the player moves. The card also goes back with the first answer in each room, in case the note gets lost.
@@ -52,7 +62,7 @@ Open the web address and tap the two buttons: **Add to Claude**, then **Open it*
 
 ## Good to know
 
-- **What is kept.** Notebooks and settings stay in the player's browser or app. Claude is shown what they tap and what is said in a talk, that topic's notebook, sometimes one line from an earlier talk, the time of day, whether they have been here before, and what they talked about last. Claude's answers, with a one-line note of what the player said, the character's line about it, things the player might say next, a hello for the next visit and sometimes a name for a door, wait on the server under a private code and are deleted about an hour after the last one. The talk itself is an ordinary Claude chat, so it stays in the player's Claude history. A door that has learned a name shows it to anyone looking at the screen.
+- **What is kept.** Notebooks and settings stay in the player's browser or app. Claude is shown what they tap and what is said in a talk, that topic's notebook, sometimes one line from an earlier talk, the time of day, whether they have been here before, and what they talked about last. In another game it is shown which game is open and how it is going. Favorites and what they win there stay on the device. Claude's answers, with a one-line note of what the player said, the character's line about it, things the player might say next, a hello for the next visit and sometimes a name for a door, wait on the server under a private code and are deleted about an hour after the last one. The talk itself is an ordinary Claude chat, so it stays in the player's Claude history. A door that has learned a name shows it to anyone looking at the screen.
 - **The welcome.** The first card is short: what this is, the crisis number, one line about privacy and the two "I'm 18 or over" buttons. The full details are one tap away, under "How it works and privacy".
 - **Care.** It is for adults. The characters are not therapists and never claim to be. If someone may be in danger, the game shows phone numbers and leaves that line out of the notebook. Nothing from a talk like that becomes a hello or a name on a door, and nobody waits in the hall because of it.
 - **Before you open it to the public,** add your own privacy notice, with who runs the site and how to reach them.
@@ -72,10 +82,13 @@ Edit the files in `src/`, run `node build.mjs`, and commit `worker.js` too. Clou
 | `src/walk.js` | The flips and other ways to reach a door |
 | `src/travel.js` | The camera going through a door, and back |
 | `src/sound.js` | The sounds |
+| `feed/` | Swiping between games, the bar, favorites and pausing |
+| `games/` | One folder for each game. The little room's own files stay in `src/` |
+| `shared/` | What every game plugs into |
 | `tests/` | Checks that play the game in a pretend Claude app |
 
 ## Test it
 
-Build first, then run `npm test`. It plays the finished `worker.js` in a browser, on a pretend phone, and takes about ten minutes. To run one check, use its name: `node tests/game.mjs claude`. Pictures go in a `little-room-pictures` folder in your computer's temporary files.
+Build first, then run `npm test`. It plays the finished `worker.js` in a browser, on a pretend phone, and takes about fifteen minutes. To run one check, use its name: `node tests/game.mjs claude`, or `node tests/feed.mjs title` for swiping. `N=50` before it swipes fifty times. Pictures go in a `little-room-pictures` folder in your computer's temporary files.
 
 The tests need Playwright, which isn't installed with the project: `npm install --no-save playwright`, then `npx playwright install chromium`. They can't show how the real Claude app behaves, so try big changes on a phone too.

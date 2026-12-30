@@ -190,6 +190,11 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -----------------------------------------------------------
+games/snipe/engine/three.min.js
+three.js, MIT License. The full text is in games/snipe/licences/three-LICENSE.txt
+https://github.com/mrdoob/three.js
+
+-----------------------------------------------------------
 src/mcp-app.js
 Model Context Protocol TypeScript SDK and MCP Apps SDK: MIT or Apache License 2.0
 https://github.com/modelcontextprotocol
