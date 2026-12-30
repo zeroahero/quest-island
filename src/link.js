@@ -12,6 +12,8 @@ const poll=async()=>{if(polling||!L.code)return;polling=true;clearTimeout(timer)
  try{if(!document.hidden){const r=await app.callServerTool({name:'game_sync',arguments:{room_code:c,island_code:c,known,ready:h.here(),...h.spot()}});
   if(c===L.code&&!r.isError){lost=0;const m=(r.structuredContent?.mail||[]).filter(x=>x&&x.id>known&&typeof x.text==='string');if(m.length){known=Math.max(...m.map(x=>x.id));keep();touched=Date.now();h.mail(m)}}}}catch{if(++lost===4)h.lost()}
  polling=false;timer=setTimeout(poll,every())};
+/* the safe copy goes the same way, but only between the game and its server. Claude isn't part of it */
+L.save=async(save,c)=>{try{const r=await app.callServerTool({name:'game_sync',arguments:{room_code:c,save}});return r?.isError?null:r?.structuredContent?.save||null}catch{return null}};L.codes=()=>seen().map(x=>x.code);
 L.poll=()=>{eager=Date.now()+18e4;clearTimeout(timer);timer=setTimeout(poll,1200)};
 const begin=(code,since,first)=>{const s=seen().find(x=>x.code===code);L.code=code;known=s?+s.known||0:since;L.on=true;told='';eager=Date.now()+18e4;keep();h.ready(code,s?null:first);poll()};
 

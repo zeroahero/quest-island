@@ -75,8 +75,8 @@ main{display:grid;min-height:0;grid-template-rows:minmax(0,1fr) auto}
 /* a small cheer for trying: the mugs meet, the lamp warms and the cat looks up */
 .warm,.chink,.awake,.peek{opacity:0}.look{transform-box:fill-box;transform-origin:50% 100%}
 .cheer .cup{animation:clinkl 2s .25s both cubic-bezier(.4,0,.3,1)}.cheer .cup.r{animation-name:clinkr}
-@keyframes clinkl{0%,100%{transform:none}28%{transform:translate(64px,-40px)}42%{transform:translate(90px,-42px)}50%{transform:translate(84px,-42px)}66%{transform:translate(77px,-44px)}}
-@keyframes clinkr{0%,100%{transform:none}28%{transform:translate(-64px,-46px)}42%{transform:translate(-90px,-48px)}50%{transform:translate(-84px,-48px)}66%{transform:translate(-77px,-50px)}}
+@keyframes clinkl{0%,100%{transform:none}28%{transform:translate(-6px,-26px)}42%{transform:translate(-10px,-30px)}50%{transform:translate(-5px,-30px)}66%{transform:translate(0,-32px)}}
+@keyframes clinkr{0%,100%{transform:none}28%{transform:translate(-6px,-48px)}42%{transform:translate(4px,-52px)}50%{transform:translate(-1px,-52px)}66%{transform:translate(-6px,-54px)}}
 .cheer .chink{animation:chink .6s 1.05s both}@keyframes chink{0%,100%{opacity:0}25%,60%{opacity:1}}
 .cheer .warm{animation:warm 4.6s .9s both ease-in-out}@keyframes warm{0%,100%{opacity:0}25%,60%{opacity:.75}}
 .cheer .look{animation:look 3.6s 1.2s both ease-in-out}@keyframes look{0%,100%{transform:none}15%,80%{transform:translateY(-9px) rotate(5deg)}}

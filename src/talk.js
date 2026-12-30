@@ -151,7 +151,7 @@ const arms=(who,cover,write)=>{
  const holds=k.metal?'<circle cx="164" cy="592" r="11" fill="#8d86a0"/><path d="M166 582Q184 574 192 584T178 602L166 602Z" fill="#d9d5e0"/><path d="M191 588l-12 1" fill="none" stroke-width="2.4"/>'
   :`<path d="M163 581C174 572 189 576 193 585C196 595 188 603 178 603L163 602Z" fill="${k.skin}"/><path d="M193 587q-7 -3 -12 1M191 594q-6 -2 -11 1" fill="none" stroke-width="2.2"/>`;
  const lines=write?'M160 584h34M158 592h38M157 600h20M226 584h26M226 592h16':'M160 584h30M158 592h38M226 584h28';
- return `<path d="M150 572H280L291 615H139Z" fill="${cover}"/><path d="M156 570H274L283 609H147Z" fill="#fffaf0" stroke-width="2.6"/><path d="M215 570V609" stroke-width="2.6"/><path d="${lines}" stroke="#a79fb8" stroke-width="2.4" fill="none"/>${[0,1,2,3].map(i=>`<path d="M210 ${576+i*9}h10" stroke-width="4.4"/>`).join('')}
+ return `<g class="notebook"><path d="M150 572H280L291 615H139Z" fill="${cover}"/><path d="M156 570H274L283 609H147Z" fill="#fffaf0" stroke-width="2.6"/><path d="M215 570V609" stroke-width="2.6"/><path d="${lines}" stroke="#a79fb8" stroke-width="2.4" fill="none"/>${[0,1,2,3].map(i=>`<path d="M210 ${576+i*9}h10" stroke-width="4.4"/>`).join('')}</g>
 ${arm}${hand}<g class="rest">${flip(arm)}</g><g class="pen" style="transform-origin:320px 594px">${`<g transform="translate(${write?-6:0} 0)"><path d="M234 603L262 560" stroke-width="10"/><path d="M237 598L262 560" stroke="#ffd04a" stroke-width="4.6"/>${flip(holds)}</g>`}</g>`};
 
 // The other arm, up off the table with the elbow leaning on it. One for each place the hand can go: hidden until a pose asks for it (see [data-pose] in style.css)
@@ -179,7 +179,7 @@ ${set.lamp==='floor'?POLE:''}${keep||set.front(o)}${set.cat?tap('cat','Stroke th
 <g class="person" transform="translate(53 222) scale(1.08)">${Portrait(o.who,o.mood)}</g>
 ${set.cat?'':at(398,566,PEEK)}
 ${band(566,1000,wood)}${rule(566)}<path d="M-210 571H640" stroke="${mix(wood,.3)}" stroke-width="4"/><path d="M-210 662q280 14 420 0t430 6M-210 738q200 -12 400 2t450 -4M-210 836q260 14 460 0t390 4" fill="none" stroke="${mix(wood,-.16)}" stroke-width="3"/>
-${v.table?at(42,611,TABLE[v.table]):''}${arms(o.who,cover,o.mood==='write')}<path class="struck" d="M156 592q22 -5 42 1" stroke="#2b2238" stroke-width="3" fill="none"/>${raised(o.who)}
-<g class="cup l">${mug(108,606,'#ffffff',1)}${steam(108)}</g><g class="cup r">${mug(322,612,'#e8674f')}${steam(322)}</g><path class="chink" d="M215 520v-15M197 526l-9 -11M233 526l9 -11" stroke="#ffd04a" stroke-width="5" fill="none"/>
-${sky.dark?shade(lit?.07:.24):''}${lit?glow(.28)+`<g class="warm">${glow(1)}</g>`:''}${lamp(set.lamp,lit,set.lampC)}</g></svg>`};
+${v.table?at(500,611,TABLE[v.table]):''}<g class="front"><g class="arms">${arms(o.who,cover,o.mood==='write')}<path class="struck" d="M156 592q22 -5 42 1" stroke="#2b2238" stroke-width="3" fill="none"/>${raised(o.who)}</g>
+<g class="cup l">${mug(436,588,'#ffffff')}${steam(436)}</g><g class="cup r">${mug(394,612,'#e8674f',1)}${steam(394)}</g><path class="chink" d="M415 532v-15M397 538l-9 -11M433 538l9 -11" stroke="#ffd04a" stroke-width="5" fill="none"/>
+${sky.dark?shade(lit?.07:.24):''}${lit?glow(.28)+`<g class="warm">${glow(1)}</g>`:''}${lamp(set.lamp,lit,set.lampC)}</g></g></svg>`};
 })();
