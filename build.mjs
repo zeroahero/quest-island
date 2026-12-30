@@ -38,8 +38,6 @@ export const build=({more=[],all=false}={})=>{
  s=put(s,'__PACKS__',JSON.stringify(packs));
  s=put(s,'__TALKS__',JSON.stringify(open.filter(p=>p.q).map(p=>p.id)));
  s=put(s,'__SIGNS__',JSON.stringify(open.filter(p=>p.person&&!['partner','sex'].includes(p.up)).map(p=>p.id)));
- /* each room once, with its topics in brackets, so the list stays short with 64 of them */
- const named=p=>`${p.id}=${p.name}`;s=put(s,'__MAP__',JSON.stringify(open.filter(p=>!p.q).map(p=>{const t=p.doors.map(d=>L[d]).filter(d=>d.q&&!d.soon);return named(p)+(t.length?` (${t.map(named).join(', ')})`:'')}).join('; ')));
  s=put(s,'__ICON__',JSON.stringify(readFileSync(new URL('icon.png',src)).toString('base64')));
  s=put(s,'__GAME__',JSON.stringify(page));
  return {worker:'// Made by build.mjs from src/, feed/, shared/ and games/. Change the files there, not this one.\n'+s,page,packs,list}};

@@ -36,6 +36,10 @@ const kin=is=>{const w=String(is).toLowerCase().split(/[^\p{L}-]+/u);if(w.includ
 const names=p=>[p.name,...p.also].filter(Boolean),unmy=t=>t.replace(/^(my|your|our|the) (?=\S)/i,''),called=(p,t)=>{const x=plain(unmy(String(t)));return !!x&&names(p).some(n=>plain(n)===x||KEY[plain(n)]&&KEY[plain(n)]===KEY[x])};
 /* one person or none: when two could be meant it is never guessed */
 const find=(S,name,is='')=>{const l=Object.values(S.people).filter(p=>p.id!==ME&&called(p,name)),k=is&&kin(is);if(!l.length)return null;const same=k?l.filter(p=>!p.is||kin(p.is)===k):l;return same.length===1?same[0]:same.length?false:null};
+/* "my mom" and "Linda, your mom" are one book, as long as there is only one it could be. A new name for someone called just Mom is remembered */
+const ONLY='mom dad husband wife partner boyfriend girlfriend boss'.split(' '),NEAR=[...ONLY,'brother','sister','son','daughter'],word=n=>KEY[plain(unmy(n))];
+const same=(S,name,is='')=>{const p=find(S,name,is);if(p!==null)return p;const k=word(name)||is&&kin(is);if(!NEAR.includes(k)||is&&kin(is)!==k)return null;const l=Object.values(S.people).filter(p=>p.id!==ME&&(kin(p.is)===k||!p.is&&word(p.name)===k));
+ if(l.length>1&&word(name))return false;return l.length===1&&(word(name)||ONLY.includes(k)&&names(l[0]).every(word))?l[0]:null};
 const real=(S,id)=>{for(let i=0;i<6&&!own(S.people,id);i++){const g=own(S.gone,id)&&S.gone[id].to;if(!g)return null;id=g}return own(S.people,id)?S.people[id]:null};
 /* names in the player's own words, seen by the game itself: at most two. "my brother" counts when there is only one brother */
 const spot=(S,text)=>{const low=' '+String(text).toLowerCase().replace(/[’']s\b/g,'').replace(/[^\p{L}\p{N}’' -]+/gu,' ').replace(/\s+/g,' ')+' ',hit=[];
@@ -62,7 +66,7 @@ const apply=(S,list,{now=Date.now(),first=false,seed='',wing=''}={})=>{/* a slow
   if(e.who===ME||e.who==='you')p=me(S);
   else{if(e.who)p=ID.test(e.who)?real(S,e.who):find(S,txt(e.who,24),is)||null;
    if(!p&&e.who&&ID.test(e.who)&&own(S.gone,e.who)&&!e.back)continue;
-   if(!p&&name){p=find(S,name,is);if(p===false)continue}}
+   if(!p&&name){p=same(S,name,is);if(p===false)continue;if(p&&!called(p,name)&&!word(name))p.also=[name,...p.also].slice(0,6)}}
   if(e.gone){if(p&&p.id!==ME){out.gone.push(p.id);remove(S,p.id,now)}else if(p)wipeMine(S,now);continue}
   if(!p){if(!name)continue;const g=Object.entries(S.gone).filter(([,g])=>!g.to&&g.n&&plain(g.n)===plain(name)&&(!is||!g.is||kin(g.is)===kin(is)));
    if(g.length){if(!e.back)continue;g.forEach(([,g])=>{g.n='';g.t=Math.max(now,g.t+1)})}
@@ -126,20 +130,24 @@ const fits=(at,p)=>{for(let k=at;k;k=typeof PLACES==='object'&&PLACES[k]?.up)if(
 const order=(S,at)=>Object.values(S.people).filter(p=>p.id!==ME).sort((a,b)=>fits(at,a)-fits(at,b)||a.at-b.at||(a.id<b.id?-1:1)).map(p=>p.id);
 const ago=(t,now)=>{const d=Math.floor((now-t)/DAY);return d<1?'today':d<2?'yesterday':d<21?d+' days ago':d<60?Math.round(d/7)+' weeks ago':Math.round(d/30)+' months ago'};
 const clip=(t,n)=>t.length>n?t.slice(0,n-1).trimEnd()+'…':t,date=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
-const file=(p,now)=>{const mine=p.id===ME,l=(t,a)=>a.length?`${t}: ${a.join(' | ')}`:'';return [`${p.id} ${mine?p.name||'the player':p.name}`,p.look&&'looks: '+p.look,l('knows',p.facts.map(x=>x.t)),l('so far',p.story.slice(-8).map(x=>`${date(x.at)}: ${x.t}`)),l('kept',p.own.slice(-8).map(x=>`${x.k}: ${x.t}`)),l('loose ends',p.loose.map(x=>x.t))].filter(Boolean).join('\n  ')};
-const note=(S,{front=[],at='',bring='',torn=[],wing='',now=Date.now()}={})=>{const okay=x=>!x.r||x.r===wing,all=order(S,at).reverse().map(i=>S.people[i]),open=front.map(i=>S.people[i]).filter(p=>p&&(p.id!==ME||p.own.length)),recent=[...all].sort((a,b)=>b.at-a.at).slice(0,40),hint=new Set(all.filter(p=>!front.includes(p.id)).slice(0,6)),gone=Object.values(S.gone).filter(g=>g.n).slice(-20),L=[],mine=S.people[ME];
- L.push(all.length?`Their books, one for each person (id, name, who they are to the player):`:'There are no books on the desk yet.');
- for(const p of all)if(recent.includes(p)){const last=hint.has(p)&&(p.story.findLast(okay)||p.facts.findLast(okay));L.push(`${p.id} ${p.name}${p.also.length?` (also ${p.also.join(', ')})`:''}${p.is?', '+p.is:''}, ${ago(p.at,now)}${last?`. ${clip(last.t,70)}`:''}`)}
+const file=(p,now,okay)=>{const mine=p.id===ME,l=(t,a)=>a.length?`${t}: ${a.join(' | ')}`:'';return [mine?p.name||'the player':p.name,p.look&&'looks: '+p.look,l('knows',p.facts.filter(okay).map(x=>x.t)),l('so far',p.story.filter(okay).slice(-8).map(x=>`${date(x.at)}: ${x.t}`)),l('kept',p.own.filter(okay).slice(-8).map(x=>`${x.k}: ${x.t}`)),l('loose ends',p.loose.filter(okay).map(x=>x.t))].filter(Boolean).join('\n  ')};
+/* r marks a line from the sex life, health or money rooms. Everyone may know it. Only in the front hall, where others may see the screen, is it left out */
+const note=(S,{front=[],at='',bring='',torn=[],now=Date.now()}={})=>{const okay=x=>at!=='hall'||!x.r,all=order(S,at).reverse().map(i=>S.people[i]),open=front.map(i=>S.people[i]).filter(p=>p&&(p.id!==ME||p.own.length)),recent=[...all].sort((a,b)=>b.at-a.at).slice(0,40),hint=new Set(all.filter(p=>!front.includes(p.id)).slice(0,6)),gone=Object.values(S.gone).filter(g=>g.n).slice(-20),L=[],mine=S.people[ME];
+ L.push(all.length?'Their books:':'There are no books on the desk yet.');
+ for(const p of all)if(recent.includes(p)){const last=hint.has(p)&&(p.story.findLast(okay)||p.facts.findLast(okay));L.push(`${p.name}${p.also.length?` (also ${p.also.join(', ')})`:''}${p.is?', '+p.is:''}, ${ago(p.at,now)}${last?`. ${clip(last.t,70)}`:''}`)}
  if(all.length>40)L.push(`and ${all.length-40} more, not listed`);if(all.length>=MAX.people)L.push('The desk is full. No new books unless they take one away.');
  if(mine?.name)L.push(`The player’s name is ${mine.name}.`);
- if(open.length)L.push('Open in front of you:',...open.map(p=>file(p,now)));
+ if(open.length)L.push('Open in front of you:',...open.map(p=>file(p,now,okay)));
  if(bring)L.push(`If it fits, you could bring this up yourself: ${bring}`);
- if(gone.length)L.push(`Books they took away for good. Never start these again: ${gone.map(g=>g.n+(g.is?` (${g.is})`:'')).join(', ')}.`);
+ if(gone.length)L.push(`Books they took away, so leave them be: ${gone.map(g=>g.n+(g.is?` (${g.is})`:'')).join(', ')}.`);
  if(torn.length)L.push(`They just tore this out. Don’t bring it up or write it again: ${torn.map(t=>`“${clip(t,90)}”`).join(' ')}`);
  return L.join('\n')};
+/* the name for a door: the one person this answer is about, if they belong in this room */
+const sign=(S,at,list)=>{const l=arr(list).map(obj).filter(e=>e.who!==ME&&!e.gone&&(e.name||e.who)).map(e=>e.who&&real(S,e.who)||same(S,txt(e.name,24),txt(e.is,40))||{name:unmy(txt(e.name,24)),also:[],is:txt(e.is,40)}),p=l[0];
+ return p&&l.every(q=>q.name===p.name)&&(fits(at,p)||['friends','fresh','workmates'].includes(at)&&!own(KIN,kin(p.is).replace(/^in-law.*/,'mom')))?p.name:''};
 /* one loose end from somebody who belongs in this room, for the character to bring up */
-const bring=(S,at,wing='')=>{const okay=x=>!x.r||x.r===wing,l=order(S,at).reverse().map(i=>S.people[i]).filter(p=>p.loose.some(okay)&&(fits(at,p)||at==='hall'));return l[0]?`${l[0].name}: ${l[0].loose.findLast(okay).t}`:''};
+const bring=(S,at)=>{const okay=x=>at!=='hall'||!x.r,l=order(S,at).reverse().map(i=>S.people[i]).filter(p=>p.loose.some(okay)&&(fits(at,p)||at==='hall'));return l[0]?`${l[0].name}: ${l[0].loose.findLast(okay).t}`:''};
 /* a sketch needs a little more than the look when the relation already says it */
-const HERS='mom sister daughter wife girlfriend grandma aunt niece'.split(' '),looks=p=>p.look&&(HERS.includes(kin(p.is).replace('in-law ',''))||HERS.includes(KEY[plain(p.name)])||/ex-(wife|girlfriend)/i.test(p.is))?p.look+', woman':p.look;
+const HERS='mom sister daughter wife girlfriend grandma aunt niece'.split(' '),LOOK=/\b(hair(ed)?|curls?|curly|beard|m(o)?ustache|glasses|bald(ing)?|freckles?|tall|skinny|hijab|turban|ponytail|braids|afro|elderly|\d{1,2}[- ]years?[- ]old|(is|turned|aged) \d\d(?!:| ?(min|hour|day|week|month|feet|foot|mile|percent|%)))\b/i,seen=p=>p.look||p.facts.map(x=>x.t).filter(t=>LOOK.test(t)).slice(-3).join(', '),looks=p=>seen(p)&&(HERS.includes(kin(p.is).replace('in-law ',''))||HERS.includes(KEY[plain(p.name)])||/ex-(wife|girlfriend)/i.test(p.is))?seen(p)+', woman':seen(p);
 const lines=p=>LISTS.flatMap(k=>p[k]);
-return {ME,MAX,KINDS,lines,looks,load,loadGone,clean,bare,me,find,real,spot,kin,apply,remove,cutLine,mend,blend,join,newest,slide,order,note,file,bring,fits,names,plain,print,rand,coverFor,put:write}})();
+return {ME,MAX,KINDS,lines,looks,load,loadGone,clean,bare,me,find,real,spot,kin,apply,remove,cutLine,mend,blend,join,newest,slide,order,note,file,bring,sign,same,fits,names,plain,print,rand,coverFor,put:write}})();
