@@ -6,7 +6,7 @@ const S=`stroke="${INK}" stroke-width="3.2" stroke-linejoin="round" stroke-linec
 const at=(x,y,b,k=1)=>`<g transform="translate(${x} ${y})${k===1?'':` scale(${k})`}">${b}</g>`;
 const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const band=(y,h,f)=>`<rect x="-420" y="${y}" width="1270" height="${h}" fill="${f}" stroke="none"/>`;
-const rule=(y,w=3.6)=>`<path d="M-210 ${y}H640" stroke-width="${w}"/>`;
+const rule=(y,w=3.6)=>`<path d="M-420 ${y}H850" stroke-width="${w}"/>`;
 
 // ---------- the view outside ----------
 const TREES={winter:'#e9eff8',spring:'#f3b6c6',summer:'#5fa868',autumn:'#df8f48'};
@@ -45,7 +45,7 @@ const cup=(x,y,c)=>at(x,y,`<path d="M-9 -16H9V-4q0 4 -5 4h-8q-5 0 -5 -4z" fill="
 const plate=(x,y,c)=>at(x,y-15,`<circle r="15" fill="#fff"/><circle r="8" fill="${c}" stroke-width="2"/>`);
 const books=(x,y,a)=>{let p=x,o='';a.forEach(([w,h,c])=>{o+=`<rect x="${p}" y="${y-h}" width="${w}" height="${h}" rx="1.5" fill="${c}" stroke-width="2.6"/>`;p+=w});return o};
 const bunting=(x,y,w,n)=>`<path d="M${x} ${y}Q${x+w/2} ${y+26} ${x+w} ${y}" fill="none" stroke-width="2.4"/>${times(n,i=>{const t=(i+.5)/n,a=x+w*t,b=y+52*t*(1-t);return `<path d="M${a-10} ${b-1}h20l-10 19z" fill="${['#e8674f','#ffd04a','#4c8fd6','#58b37c'][i%4]}" stroke-width="2.4"/>`})}`;
-const bulbs=(y,sag,n,lit)=>`<path d="M-200 ${y}Q-90 ${y+sag*2} 5 ${y}Q215 ${y+sag*2} 425 ${y}Q520 ${y+sag*2} 630 ${y}" fill="none" stroke-width="2.4"/>${times(n,i=>{const t=(i+.5)/n,a=5+420*t,b=y+sag*4*t*(1-t);return `${lit?`<circle cx="${a}" cy="${b+8}" r="15" fill="#ffd98a" opacity=".32" stroke="none"/>`:''}<circle cx="${a}" cy="${b+8}" r="6" fill="${lit?'#ffe9a8':'#fff3d6'}" stroke-width="2.4"/>`})}`;
+const bulbs=(y,sag,n,lit)=>`<path d="M-620 ${y}Q-410 ${y+sag*2} -200 ${y}Q-90 ${y+sag*2} 5 ${y}Q215 ${y+sag*2} 425 ${y}Q520 ${y+sag*2} 630 ${y}Q840 ${y+sag*2} 1050 ${y}" fill="none" stroke-width="2.4"/>${times(n,i=>{const t=(i+.5)/n,a=5+420*t,b=y+sag*4*t*(1-t);return `${lit?`<circle cx="${a}" cy="${b+8}" r="15" fill="#ffd98a" opacity=".32" stroke="none"/>`:''}<circle cx="${a}" cy="${b+8}" r="6" fill="${lit?'#ffe9a8':'#fff3d6'}" stroke-width="2.4"/>`})}`;
 const chairs=x=>at(x,486,'<g fill="none" stroke-width="13"><path d="M-22 -6H22M-19 -6V-60M19 -6V-60M-19 -36H19M-19 -6V34M19 -6V34"/></g><g fill="none" stroke="#a9653f" stroke-width="6.5"><path d="M-22 -6H22M-19 -6V-60M19 -6V-60M-19 -36H19M-19 -6V34M19 -6V34"/></g>');
 const hook=(x,y,c)=>at(x,y,`<path d="M0 0q14 2 18 20l8 78q-26 10 -52 0l8 -78q4 -18 18 -20z" fill="${c}"/><path d="M0 4v96M-14 30l-3 50M14 30l3 50" fill="none" stroke-width="2.4"/><circle cy="-3" r="5.5" fill="#ffd04a"/>`);
 const hat=(x,y)=>at(x,y,'<ellipse rx="29" ry="8" fill="#eac36e"/><path d="M-17 -2q-2 -25 17 -25t17 25q-17 7 -34 0z" fill="#f3d488"/><path d="M-17 -7q17 7 34 0v5q-17 7 -34 0z" fill="#a8568c" stroke-width="2.2"/>');
@@ -75,24 +75,24 @@ const TABLE={
 
 // ---------- the six settings: wall, behind (drawn on it), ledge (the band under the sill) ----------
 const LEDGE=478;
-const sofa=(c)=>`<path d="M-215 680V${LEDGE+16}q0 -18 18 -18H627q18 0 18 18V680Z" fill="${c}"/><path d="M-200 ${LEDGE+12}H630" stroke="${mix(c,.25)}" stroke-width="4"/><path d="M60 ${LEDGE+4}V600M370 ${LEDGE+4}V600M-160 ${LEDGE+4}V600M560 ${LEDGE+4}V600" stroke-width="2.6"/>`;
+const sofa=(c)=>`<path d="M-440 680V${LEDGE+16}q0 -18 18 -18H852q18 0 18 18V680Z" fill="${c}"/><path d="M-425 ${LEDGE+12}H855" stroke="${mix(c,.25)}" stroke-width="4"/><path d="M60 ${LEDGE+4}V600M370 ${LEDGE+4}V600M-160 ${LEDGE+4}V600M560 ${LEDGE+4}V600M-380 ${LEDGE+4}V600M780 ${LEDGE+4}V600" stroke-width="2.6"/>`;
 const SET={
  hall:{wall:'#cdbbec',lamp:'dome',table:'#b77a4e',cat:1,
   back:o=>`${win(92,214,246,LEDGE-216,o,{arch:1,bars:[3,.5]})}${hook(38,300,'#4fa79b')}${frame(396,330,'hills')}`,
-  ledge:c=>`${band(LEDGE,190,'#a992d4')}${times(9,i=>`<rect x="${-196+i*92}" y="508" width="70" height="130" rx="4" fill="#b7a2de" stroke-width="2.6"/>`)}<path d="M-420 ${LEDGE}H850v13H-420Z" fill="#fff3e0"/>`,front:()=>plant(100,LEDGE,'#4c8fd6',.72)},
+  ledge:c=>`${band(LEDGE,190,'#a992d4')}${times(15,i=>`<rect x="${-472+i*92}" y="508" width="70" height="130" rx="4" fill="#b7a2de" stroke-width="2.6"/>`)}<path d="M-420 ${LEDGE}H850v13H-420Z" fill="#fff3e0"/>`,front:()=>plant(100,LEDGE,'#4c8fd6',.72)},
  garden:{wall:'#cfeadb',lamp:'dome',table:'#b98a52',lampC:'#e8674f',cat:1,
-  back:()=>`<path d="M-210 330${times(17,()=>'q25 -34 50 0')}V500H-210Z" fill="#79b56c"/><path d="M-210 400${times(17,()=>'q25 -26 50 0')}V500H-210Z" fill="#5f9f5c"/>`,string:[242,9],
-  ledge:()=>`${band(LEDGE,190,'#c98f6f')}${times(9,i=>`<rect x="${-204+i*96}" y="506" width="84" height="26" rx="4" fill="#d9a583" stroke-width="2.6"/>`)}<path d="M-420 ${LEDGE}H850v13H-420Z" fill="#fff3e0"/>`,front:()=>sunflower(52,LEDGE)+plant(108,LEDGE,'#e8674f',.72)},
+  back:()=>`<path d="M-460 330${times(27,()=>'q25 -34 50 0')}V500H-460Z" fill="#79b56c"/><path d="M-460 400${times(27,()=>'q25 -26 50 0')}V500H-460Z" fill="#5f9f5c"/>`,string:[242,9],
+  ledge:()=>`${band(LEDGE,190,'#c98f6f')}${times(15,i=>`<rect x="${-492+i*96}" y="506" width="84" height="26" rx="4" fill="#d9a583" stroke-width="2.6"/>`)}<path d="M-420 ${LEDGE}H850v13H-420Z" fill="#fff3e0"/>`,front:()=>sunflower(52,LEDGE)+plant(108,LEDGE,'#e8674f',.72)},
  rel:{wall:'#f0a58c',lamp:'dome',table:'#a9653f',cat:1,lampC:'#fff3e0',
   back:o=>`${win(12,284,118,170,o,{bars:[1,.45]})}${frame(382,336,'shape','#ffd04a')}${frame(394,406,'pair','#fff8e8',0,56,50)}`,string:[246,12],
   ledge:()=>sofa('#8b5a9e'),front:()=>''},
  family:{wall:'#f8dfb4',lamp:'dome',table:'#c98a55',lampC:'#e8674f',
-  back:(o,v)=>`${band(410,72,'#d5ebdf')}<path d="M-210 410H640M-210 444H640${times(26,i=>`M${-196+i*33} 410v34M${-180+i*33} 444v34`)}" stroke="#a9cbbb" stroke-width="2.4"/>${rule(410,2.6)}${win(288,274,128,150,o,{bars:[1,.4]})}<path d="M282 272h140v34q-12 9 -23.3 0t-23.3 0t-23.3 0t-23.3 0t-23.3 0t-23.4 0z" fill="${v.cloth||'#e8674f'}"/>`,
-  ledge:c=>`${band(LEDGE,190,mix(c,-.32))}${times(8,i=>`<rect x="${-204+i*106}" y="506" width="94" height="130" rx="4" fill="${mix(c,-.22)}" stroke-width="2.6"/>`)}<path d="M-420 ${LEDGE}H850v14H-420Z" fill="#fff8e8"/>`,
+  back:(o,v)=>`${band(410,72,'#d5ebdf')}<path d="M-420 410H850M-420 444H850${times(40,i=>`M${-427+i*33} 410v34M${-411+i*33} 444v34`)}" stroke="#a9cbbb" stroke-width="2.4"/>${rule(410,2.6)}${win(288,274,128,150,o,{bars:[1,.4]})}<path d="M282 272h140v34q-12 9 -23.3 0t-23.3 0t-23.3 0t-23.3 0t-23.3 0t-23.4 0z" fill="${v.cloth||'#e8674f'}"/>`,
+  ledge:c=>`${band(LEDGE,190,mix(c,-.32))}${times(13,i=>`<rect x="${-522+i*106}" y="506" width="94" height="130" rx="4" fill="${mix(c,-.22)}" stroke-width="2.6"/>`)}<path d="M-420 ${LEDGE}H850v14H-420Z" fill="#fff8e8"/>`,
   own:o=>`${shelf(66,352,120)}${jar(24,352,'#e8674f')}${jar(52,352,'#f0b93a')}${plate(82,352,'#8fc0e0')}${cup(110,352,'#58b37c')}`,front:()=>kettle(98,LEDGE)},
  dating:{wall:'#55669f',lamp:'dome',table:'#8a5638',
   back:(o,v)=>`${(v.glass||[[-386,386],[22,386],[430,386]]).map(([x,w])=>win(x,214,w,LEDGE-220,o,{bars:[1,.44],town:1,frame:v.frame||'#8a5638'})).join('')}${SKY[o.time].dark?`<g class="bokeh" stroke="none" fill="#ffd98a" opacity=".5">${v.glass?'':'<circle cx="66" cy="336" r="15"/><circle cx="104" cy="368" r="9"/><circle cx="52" cy="408" r="8" fill="#ff9f8a"/>'}<circle cx="352" cy="330" r="12"/><circle cx="380" cy="376" r="17"/><circle cx="324" cy="400" r="8" fill="#ff9f8a"/></g>`:''}`,
-  ledge:c=>`${band(LEDGE,190,mix(c,-.35))}${times(16,i=>`<path d="M${-190+i*54} 494V660" stroke="${mix(c,-.5)}"/>`)}<path d="M-420 ${LEDGE}H850v13H-420Z" fill="#a9653f"/>`,
+  ledge:c=>`${band(LEDGE,190,mix(c,-.35))}${times(24,i=>`<path d="M${-406+i*54} 494V660" stroke="${mix(c,-.5)}"/>`)}<path d="M-420 ${LEDGE}H850v13H-420Z" fill="#a9653f"/>`,
   own:()=>'',front:()=>vase(98,LEDGE,'#e8674f')},
  partner:{wall:'#a9c9e6',lamp:'floor',table:'#c98a55',cat:1,lampC:'#fff3e0',
   back:(o,v)=>`${win(298,268,122,186,o,{bars:[1,.42]})}<rect x="-14" y="236" width="140" height="270" fill="#a9653f"/><path d="M-6 246H118V322H-6ZM-6 332H118V404H-6ZM-6 414H118V480H-6Z" fill="#7c4a33" stroke-width="2.6"/>${v.shelves||books(0,322,[[12,54,'#e8674f'],[10,48,'#f0b93a'],[14,60,'#4c8fd6'],[11,50,'#fff3e0']])+plant(88,322,'#fff3e0',.7)+at(24,378,pic.pair,1.5)+books(58,404,[[13,54,'#58b37c'],[11,46,'#a8568c'],[13,58,'#5d6fc0'],[11,50,'#ffd04a']])+books(0,480,[[14,48,'#3fa7a0'],[12,52,'#fff3e0'],[14,44,'#e8674f']])}`,
@@ -100,7 +100,7 @@ const SET={
  sex:{wall:'#d08aa6',lamp:'paper',table:'#a9653f',cat:1,
   back:(o,v)=>{const c=v.cloth||'#f7e4ea',m=SKY[o.time].dark,fold=mix(c,-.16),drape=(x,k)=>`<g transform="translate(${x} 0) scale(${k} 1)"><path d="M-46 210H42C44 300 34 400 44 520H-46Z" fill="${c}"/><path d="M-26 216C-24 320 -32 410 -26 516M-4 216C0 320 -8 410 -2 516M20 216C24 320 12 410 20 516" fill="none" stroke="${fold}" stroke-width="4.5"/></g>`;
    return `${win(48,217,334,309,o,{bars:[0,-1]})}${o.wet?'':`<g stroke="none"><circle cx="114" cy="284" r="34" fill="#fff6d8" opacity="${m?.22:.12}"/><circle cx="114" cy="284" r="21" fill="#fff6d8" opacity="${m?1:.7}"/><g fill="#e6d6b0" opacity="${m?1:.45}"><circle cx="107" cy="278" r="4.5"/><circle cx="120" cy="290" r="3.4"/><circle cx="119" cy="275" r="2.2"/></g></g>`}
-<path d="M56 424H374M56 ${LEDGE}H374${times(15,i=>`M${72+i*20} 424V${LEDGE}`)}" fill="none" stroke-width="4"/><path d="M56 421H374" stroke-width="10"/><path d="M58 421H372" stroke="#fff3e0" stroke-width="4"/>${drape(42,1)}${drape(388,-1)}<path d="M-210 206H640" stroke-width="9"/><path d="M-210 206H640" stroke="#ffd04a" stroke-width="3.6"/>`},
+<path d="M56 424H374M56 ${LEDGE}H374${times(15,i=>`M${72+i*20} 424V${LEDGE}`)}" fill="none" stroke-width="4"/><path d="M56 421H374" stroke-width="10"/><path d="M58 421H372" stroke="#fff3e0" stroke-width="4"/>${drape(42,1)}${drape(388,-1)}<path d="M-420 206H850" stroke-width="9"/><path d="M-420 206H850" stroke="#ffd04a" stroke-width="3.6"/>`},
   ledge:c=>`${band(LEDGE,190,mix(c,-.3))}<path d="M-420 ${LEDGE}H850v14H-420Z" fill="#fff3e0"/>`,front:()=>plant(94,LEDGE,'#a8568c',.7)}};
 
 // ---------- what makes each last room its own ----------
@@ -156,7 +156,7 @@ ${set.ledge(wall,v)}${rule(LEDGE)}${v.more?v.more(o):''}${sky.dark?shade(lit?.2:
 ${set.lamp==='floor'?POLE:''}${keep||set.front(o)}${set.cat?tap('cat','Stroke the cat',282,LEDGE-42,72,46,`<g transform="translate(317 ${LEDGE+1}) scale(-.94 .94)">${CAT}</g>`):''}
 <g class="person" transform="translate(53 222) scale(1.08)">${Portrait(o.who,o.mood)}</g>
 ${set.cat?'':at(398,566,PEEK)}
-${band(566,1000,wood)}${rule(566)}<path d="M-210 571H640" stroke="${mix(wood,.3)}" stroke-width="4"/><path d="M-210 662q280 14 420 0t430 6M-210 738q200 -12 400 2t450 -4M-210 836q260 14 460 0t390 4" fill="none" stroke="${mix(wood,-.16)}" stroke-width="3"/>
+${band(566,1000,wood)}${rule(566)}<path d="M-420 571H850" stroke="${mix(wood,.3)}" stroke-width="4"/><path d="M-420 655q105 12 210 7q280 14 420 0t430 6t210 -3M-420 744q105 -2 210 -6q200 -12 400 2t450 -4t210 4M-420 830q105 -2 210 6q260 14 460 0t390 4t210 -2" fill="none" stroke="${mix(wood,-.16)}" stroke-width="3"/>
 ${v.table?at(500,611,TABLE[v.table]):''}<g class="front">${Portrait.arms(o.who,cover,o.mood)}
 <g class="cup l">${mug(436,588,'#ffffff')}${steam(436)}</g><g class="cup r">${mug(394,612,'#e8674f',1)}${steam(394)}</g><path class="chink" d="M415 532v-15M397 538l-9 -11M433 538l9 -11" stroke="#ffd04a" stroke-width="5" fill="none"/>
 ${sky.dark?shade(lit?.07:.24):''}${lit?glow(.28)+`<g class="warm">${glow(1)}</g>`:''}${lamp(set.lamp,lit,set.lampC)}</g></g></svg>`};
