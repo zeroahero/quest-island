@@ -1,0 +1,1 @@
+import {readFileSync} from 'node:fs';const ev=JSON.parse(readFileSync(process.argv[2]));const a=ev.find(e=>e.name==='begin'&&/user_timing/.test(e.cat)).ts;for(const e of ev)if(e.name==='UpdateLayoutTree'&&e.dur>8000&&e.ts>=a)console.log(Math.round((e.ts-a)/1000),Math.round(e.dur/1000)+'ms',e.args.elementCount??JSON.stringify(e.args).slice(0,200));
