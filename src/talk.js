@@ -79,6 +79,9 @@ const SET={
  hall:{wall:'#cdbbec',lamp:'dome',table:'#b77a4e',cat:1,
   back:o=>`${win(92,214,246,LEDGE-216,o,{arch:1,bars:[3,.5]})}${hook(38,300,'#4fa79b')}${frame(396,330,'hills')}`,
   ledge:c=>`${band(LEDGE,190,'#a992d4')}${times(9,i=>`<rect x="${-196+i*92}" y="508" width="70" height="130" rx="4" fill="#b7a2de" stroke-width="2.6"/>`)}<path d="M-210 ${LEDGE}H640v13H-210Z" fill="#fff3e0"/>`,front:()=>plant(100,LEDGE,'#4c8fd6',.72)},
+ garden:{wall:'#cfeadb',lamp:'dome',table:'#b98a52',lampC:'#e8674f',cat:1,
+  back:()=>`<path d="M-210 330${times(17,()=>'q25 -34 50 0')}V500H-210Z" fill="#79b56c"/><path d="M-210 400${times(17,()=>'q25 -26 50 0')}V500H-210Z" fill="#5f9f5c"/>`,string:[242,9],
+  ledge:()=>`${band(LEDGE,190,'#c98f6f')}${times(9,i=>`<rect x="${-204+i*96}" y="506" width="84" height="26" rx="4" fill="#d9a583" stroke-width="2.6"/>`)}<path d="M-210 ${LEDGE}H640v13H-210Z" fill="#fff3e0"/>`,front:()=>sunflower(52,LEDGE)+plant(108,LEDGE,'#e8674f',.72)},
  rel:{wall:'#f0a58c',lamp:'dome',table:'#a9653f',cat:1,lampC:'#fff3e0',
   back:o=>`${win(12,284,118,170,o,{bars:[1,.45]})}${frame(382,336,'shape','#ffd04a')}${frame(394,406,'pair','#fff8e8',0,56,50)}`,string:[246,12],
   ledge:()=>sofa('#8b5a9e'),front:()=>''},
@@ -149,7 +152,7 @@ const arms=(who,cover,write)=>{
 ${arm}${hand}${flip(arm)}<g class="pen" style="transform-origin:320px 594px">${`<g transform="translate(${write?-6:0} 0)"><path d="M234 603L262 560" stroke-width="10"/><path d="M237 598L262 560" stroke="#ffd04a" stroke-width="4.6"/>${flip(holds)}</g>`}</g>`};
 
 window.TalkScene=(id,o={})=>{
- const place=PLACES[id]||PLACES.hall,setId=SET[id]?id:SET[place.up]?place.up:'hall',set=SET[setId],v=ROOM[id]||{};
+ const place=PLACES[id]||PLACES.hall,setId=SET[o.set]?o.set:SET[id]?id:SET[place.up]?place.up:'hall',set=SET[setId],v=ROOM[id]||{};
  o={who:place.who||(PLACES[place.up]||{}).who||'robot',mood:'calm',time:'day',season:'summer',lamp:true,tea:false,...o,wet:!!place.wet};
  const sky=SKY[o.time]||SKY.day,wall=v.wall||set.wall,wood=set.table,g='tl'+(++uid),lit=o.lamp,cover=place.color||'#4c8fd6';
  const keep=place.keep&&typeof Keepsake==='function'?at(98,LEDGE+2,Keepsake(place.keep)):'';

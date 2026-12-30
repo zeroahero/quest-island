@@ -1,5 +1,5 @@
 // The rooms you walk through, the doors between them, and the hidden roof.
-// Exposes Room(id, options), DoorPoint(roomId, placeId) and Roof(options).
+// Exposes Room(id, options), Doors (where each door is, and how it swings) and Roof(options).
 (()=>{
 // ---------- a tiny isometric kit: x runs along the right wall, y along the left wall, z is up ----------
 const C=.866,S=.5,U=36,OX=215,OY=400,WALL=6.1;
@@ -35,29 +35,56 @@ const middle=i=>{const [w,v]=SLOT[i],p=w==='L'?P(0,v):P(v,0);return [p[0]+DW/2*C
 // one line if short, otherwise the two-line split with the shortest longest line
 const split=t=>{const w=t.split(' ');if(w.length<2||t.length<9)return [t];
  return w.slice(1).map((_,i)=>[w.slice(0,i+1).join(' '),w.slice(i+1).join(' ')]).sort((a,b)=>Math.max(...a.map(l=>l.length))-Math.max(...b.map(l=>l.length)))[0]};
-const sign=(name,i)=>{
- const [mx,my]=middle(i),L=split(name),h=L.length*19+12,w=Math.max(58,...L.map(l=>l.length*9.3+18));
+// names hang in front of every door, so an open one never hides them
+const sign=(id,i)=>{
+ const {name,soon}=PLACES[id],[mx,my]=middle(i),L=split(name),h=L.length*19+12+(soon?14:0),w=Math.max(58,...L.map(l=>l.length*9.3+18));
  const lo=[10,10,219,10][i]+w/2,hi=[420,211,420,420][i]-w/2,x=Math.min(hi,Math.max(lo,mx));   // stay on the page and off the neighbour
- return `<g transform="translate(${x} ${my-DH-10-h})"><path d="M-20 ${h}v9M20 ${h}v9" ${ST}/><rect x="${-w/2}" width="${w}" height="${h}" rx="9" fill="#fffaf0" ${ST}/>${L.map((l,j)=>`<text y="${22+j*19}" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">${esc(l)}</text>`).join('')}</g>`};
-const door=(id,i,lit)=>{
- const pl=PLACES[id],col=shade(pl.soon?mix(pl.color,.42):pl.color),[w,v]=SLOT[i],[mx,my]=middle(i),g=`door${uid}_${i}`;
- const reveal=`<radialGradient id="${g}" cx=".5" cy=".62" r=".75"><stop offset="0" stop-color="#fff1b8"/><stop offset=".35" stop-color="${mix(pl.color,.35)}"/><stop offset="1" stop-color="${mix(pl.color,-.72)}"/></radialGradient>
-  <rect y="${-DH}" width="${DW}" height="${DH}" fill="url(#${g})"/><path d="M0 0L22 -26H60L${DW} 0Z" fill="#fff1b8" opacity=".55"/><path d="M22 -26V${-DH+18}H60V-26" fill="none" stroke="${INK}" stroke-opacity=".35" stroke-width="2"/><path d="M41 ${-DH}V-112" stroke="${INK}" stroke-width="2.4"/><path d="M30 -100q2 -13 11 -13t11 13z" fill="#ffd04a" ${ST}/>`;
- const panel=`<g class="panel"><rect y="${-DH}" width="${DW}" height="${DH}" fill="${col}" ${ST}/><rect y="${-DH}" width="14" height="${DH}" fill="${INK}" opacity=".2"/>
-  <rect x="26" y="${-DH+22}" width="36" height="46" rx="4" fill="${lit?'#ffe58f':mix(col,dusk?-.3:.3)}" ${ST}/><path d="M44 ${-DH+22}v46M26 ${-DH+45}h36" stroke="${INK}" stroke-width="2.2"/>
-  <path d="M27 -62H61V-14H27Z" fill="none" stroke="${mix(col,-.2)}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="${DW-11}" cy="-70" r="5.5" fill="#ffd04a" ${ST}/></g>`;
- const rings=each(8,k=>{const d=`d="M-6 ${-DH+14+k*17.4}h15"`;return `<path ${d} stroke="${INK}" stroke-width="6.4" stroke-linecap="round"/><path ${d} stroke="#efeaf7" stroke-width="2.6" stroke-linecap="round"/>`});
- const b=`<path d="M-5 0V${-DH-5}H${DW+5}V0" fill="${shade('#fff8e8')}" ${ST}/>${reveal}${panel}${rings}`;
- const soon=pl.soon?`<g transform="translate(${mx} ${my-64}) rotate(-5)"><rect x="-26" y="-12" width="52" height="24" rx="7" fill="#fffaf0" ${ST}/><text y="5" text-anchor="middle" font-size="15" font-weight="700" fill="${INK}">Soon</text></g>`:'';
- return `<g data-door="${id}" role="button" tabindex="0" aria-label="${esc(pl.name)}${pl.soon?', opening soon':''}">${w==='L'?onL(v,0,b):onR(v,0,b)}${lit?glow(mx-2,my-104,34,.5):''}${soon}${sign(pl.name,i)}</g>`};
+ return `<g data-sign="${id}" transform="translate(${x} ${my-DH-19-h})"><path d="M-20 ${h}v12M20 ${h}v12" ${ST}/><rect x="${-w/2}" width="${w}" height="${h}" rx="9" fill="#fffaf0" ${ST}/>${L.map((l,j)=>`<text y="${22+j*19}" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">${esc(l)}</text>`).join('')}${soon?`<text y="${h-8}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#a3432f">Soon</text>`:''}</g>`};
+// A door hangs in a deep frame. a runs along the wall from the hinge, o comes out into the room, z is up.
+const W=DW/U,H=DH/U,DEEP=.4,OPEN=2.08,WIDE=2.3,thin=b=>b.replaceAll('stroke-width="2.6"','stroke-width="1.9"');
+const q=(i,a,o,z)=>{const [w,v]=SLOT[i];return w==='L'?P(o,v-a,z):P(v+W-a,o,z)};
+const quad=(i,l)=>l.map(p=>q(i,...p)).join(' ');
+const bar=(i,a,b,o,z,h,f,from=0)=>{const [w,v]=SLOT[i];return thin(w==='L'?box(from,v-b,z,o,b-a,h,f):box(v+W-b,from,z,b-a,o,h,f))};
+const hole=i=>quad(i,[[0,0,0],[W,0,0],[W,0,H],[0,0,H]]);
+// where the leaf's parts are when it has swung t radians out into the room
+const leafAt=(i,t)=>{const k=Math.min(1,t/.2),c=Math.cos(t),n=Math.sin(t),back=-.2*(1-k),T=.2*k;
+ const f=(a,z)=>q(i,a*c,a*n+back,z),b=(a,z)=>q(i,a*c+T*n,a*n+back-T*c,z),o=f(0,0),e=f(W,0);
+ return {m:`matrix(${(e[0]-o[0])/DW} ${(e[1]-o[1])/DW} 0 1 ${o})`,top:[f(0,H),f(W,H),b(W,H),b(0,H)].join(' '),edge:t>.78?[f(W,0),f(W,H),b(W,H),b(W,0)].join(' '):'',dim:Math.min(.34,.3*n*n+(t>1.57?.06:0))}};
+const door=(id,i,lit,t)=>{
+ const pl=PLACES[id],base=pl.soon?mix(pl.color,.42):pl.color,col=shade(base),wood=shade('#fff3dc'),[w]=SLOT[i],[mx,my]=middle(i),g=`door${uid}_${i}`,L=leafAt(i,t),clip=`url(#${g}c)`;
+ const hi=mix(col,.38),lo=mix(col,-.34),deep=pl.soon?mix(pl.color,-.5):pl.color;
+ // a raised panel: light catches the top and hinge side, shadow falls on the other two
+ const raised=(x,y,a,b)=>`<rect x="${x}" y="${y}" width="${a}" height="${b}" rx="2" fill="${mix(col,.1)}"/><path d="M${x} ${y+b}V${y}H${x+a}" fill="none" stroke="${hi}" stroke-width="3"/><path d="M${x} ${y+b}H${x+a}V${y}" fill="none" stroke="${lo}" stroke-width="3"/>`;
+ const face=`<rect y="${-DH}" width="${DW}" height="${DH}" fill="url(#${g}f)" ${ST}/><path d="M3 -3V${-DH+3}H${DW-3}" fill="none" stroke="${hi}" stroke-width="2.4"/>
+  <rect x="14" y="${-DH+14}" width="54" height="52" rx="5" fill="${lo}"/><rect x="18" y="${-DH+18}" width="46" height="44" rx="3" fill="${lit?'#ffe58f':dusk?mix(col,-.3):'#d8effa'}" stroke="${INK}" stroke-width="2"/><path d="M22 ${-DH+50}L46 ${-DH+20}M32 ${-DH+58}L60 ${-DH+24}" stroke="#fff" stroke-width="4" opacity=".55"/><path d="M41 ${-DH+18}v44M18 ${-DH+40}h46" stroke="${INK}" stroke-width="2.2"/>
+  ${raised(14,-70,24,56)}${raised(44,-70,24,56)}${[-DH+16,-26].map(y=>`<rect x="-3" y="${y}" width="9" height="15" rx="2" fill="#d9a441" stroke="${INK}" stroke-width="1.8"/>`).join('')}
+  <rect x="${DW-13}" y="-88" width="9" height="24" rx="4" fill="#d9a441" stroke="${INK}" stroke-width="1.6"/><circle cx="${DW-8.5}" cy="-76" r="6" fill="#ffd04a" ${ST}/><circle cx="${DW-10.5}" cy="-78" r="1.8" fill="#fff"/><rect class="dim" y="${-DH}" width="${DW}" height="${DH}" fill="${INK}" opacity="${L.dim}"/>`;
+ const leaf=`<g class="slab" data-t="${t}" data-clip="${clip}" ${t<.02?`clip-path="${clip}"`:''}><polygon class="top" points="${L.top}" fill="${mix(col,.45)}" ${ST}/><polygon class="edge" points="${L.edge}" fill="${lo}" ${ST}/><g class="face" transform="${L.m}">${face}</g></g>`;
+ const ends=[q(i,0,0,0),q(i,W,0,0)];
+ const defs=`<defs><clipPath id="${g}c"><polygon points="${hole(i)}"/></clipPath><linearGradient id="${g}f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mix(col,.16)}"/><stop offset="1" stop-color="${mix(col,-.12)}"/></linearGradient><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(deep,-.6)}"/><stop offset=".55" stop-color="${mix(deep,-.1)}"/><stop offset="1" stop-color="#ffe9a8"/></linearGradient><linearGradient id="${g}s" gradientUnits="userSpaceOnUse" x1="${mx}" y1="${my}" x2="${mx+(w==='L'?38:-38)}" y2="${my+30}"><stop offset="0" stop-color="#fff1b8" stop-opacity=".95"/><stop offset="1" stop-color="#fff1b8" stop-opacity="0"/></linearGradient></defs>`;
+ const cast=`<polygon points="${quad(i,[[-.42,0,0],[W+.5,0,0],[W+.5,0,H+.3],[-.42,0,H+.3]])}" fill="${INK}" opacity=".13"/>`;
+ const inside=`<g clip-path="url(#${g}c)"><g class="inside"><polygon points="${hole(i)}" fill="url(#${g})"/></g><polygon points="${quad(i,[[W,0,0],[W,-DEEP,0],[W,-DEEP,H],[W,0,H]])}" fill="${mix(wood,-.3)}" stroke="${INK}" stroke-width="1.8"/><polygon points="${quad(i,[[0,0,0],[W,0,0],[W,-DEEP,0],[0,-DEEP,0]])}" fill="${mix(wood,-.12)}" stroke="${INK}" stroke-width="1.8"/></g>`;
+ const frame=bar(i,W,W+.2,.17,0,H,wood)+bar(i,-.2,0,.17,0,H,wood)+bar(i,-.3,W+.3,.26,H,.24,wood);
+ const spill=`<polygon class="spill" opacity="${t?1:0}" points="${quad(i,[[.15,.1,0],[W,.1,0],[W+.35,1.5,0],[.7,1.5,0]])}" fill="url(#${g}s)" fill-opacity="${(dusk?.95:.75)*(pl.soon?.35:1)}"/>`;
+ return `<g data-door="${id}" data-i="${i}" role="button" tabindex="0" aria-label="${esc(pl.name)}${pl.soon?', opening soon':''}">${defs}${cast}${spill}${inside}${bar(i,-.12,W+.12,.3,0,.09,mix(wood,-.1))}${frame}${lit?glow(mx-2,my-104,34,.5):''}${leaf}</g>`};
+const setDoor=(g,t)=>{const l=g.querySelector(':scope>.slab'),L=leafAt(+g.dataset.i,t),s=(k,a,v)=>l.querySelector(k).setAttribute(a,v);l.dataset.t=t;if(t<.02)l.setAttribute('clip-path',l.dataset.clip);else l.removeAttribute('clip-path');g.querySelector(':scope>.spill').setAttribute('opacity',Math.min(1,t/1.4));s('.top','points',L.top);s('.edge','points',L.edge);s('.face','transform',L.m);s('.dim','opacity',L.dim)};
+// swing a door to an angle; a little overshoot gives it weight
+const swing=(g,to,ms=260)=>{const from=+g.querySelector(':scope>.slab').dataset.t,t0=performance.now(),id=g.swing=(g.swing||0)+1;
+ if(!ms)return setDoor(g,to);
+ const step=()=>{if(g.swing!==id||!g.isConnected)return;const p=Math.min(1,(performance.now()-t0)/ms),e=1+2.1*(p-1)**3+1.1*(p-1)**2;setDoor(g,Math.max(0,from+(to-from)*e));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+// bang it shut: slow to leave, fast at the end, and the frame shakes
+const slam=(g,ms=150)=>{const from=+g.querySelector(':scope>.slab').dataset.t,t0=performance.now(),id=g.swing=(g.swing||0)+1;
+ return new Promise(done=>{const step=()=>{if(g.swing!==id||!g.isConnected)return done();const p=Math.min(1,(performance.now()-t0)/ms);setDoor(g,from*(1-p*p));if(p<1)return requestAnimationFrame(step);
+  g.animate([0,-2.5,2,-1.2,0].map(x=>({transform:`translate(${x}px,${Math.abs(x)*.4}px)`})),{duration:190});done()};requestAnimationFrame(step)})};
+window.Doors={swing,slam,OPEN,WIDE,at:(room,id)=>{const i=PLACES[room]?.doors?.indexOf(id)??-1;if(i<0)return null;const [x,y]=middle(i);return {i,side:SLOT[i][0],foot:[x,y],mid:[x,y-DH/2],hole:hole(i)}}};
 
 // ---------- people and animals ----------
-const LEGS={mara:['#3d3558','#7a3a2c'],bea:['#6b4a7a','#3a2a3e'],jules:['#39415f','#8a5638'],ines:['#4a6a5e','#8a4a3a'],cleo:['#2f3d74','#b5483f']};
+const LEGS={wren:['#4f7f5e','#6b4a2a'],mara:['#3d3558','#7a3a2c'],bea:['#6b4a7a','#3a2a3e'],jules:['#39415f','#8a5638'],ines:['#4a6a5e','#8a4a3a'],cleo:['#2f3d74','#b5483f']};
 const host=(who,book)=>{
  const [legs,shoe]=LEGS[who]||LEGS.mara,robot=who==='robot',id='sit'+uid,bust=typeof Portrait==='function'?Portrait(who,'calm'):'';
  const low=robot?`<g fill="none" stroke="${INK}" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 0l-16 12v28M10 2l-10 18v26" stroke-width="8"/><path d="M-30 40h8M-4 46h9" stroke-width="9"/></g>`
   :`<g ${ST}><path d="M-14 0l-14 14v26h15v-20l14 -10zM6 2l-8 18v27h15v-22l12 -14z" fill="${legs}"/><path d="M-30 40h17v7h-23q0 -5 6 -7zM-4 47h17v7h-23q0 -5 6 -7z" fill="${shoe}"/></g>`;
- return `<g data-host role="button" tabindex="0" aria-label="Talk to ${esc(PEOPLE[who]?.name||who)}"><clipPath id="${id}"><path d="M0 -40H300V322H0Z"/></clipPath>${at(2.9,2.6,1.1,`<g transform="translate(0 -4)">${low}<g transform="scale(${robot?.33:.35}) translate(-150 -320)"><g clip-path="url(#${id})">${bust}</g></g></g>`)}
+ return `<g data-host role="button" tabindex="0" aria-label="Say hello to ${esc(PEOPLE[who]?.name||who)}"><clipPath id="${id}"><path d="M0 -40H300V322H0Z"/></clipPath>${at(2.9,2.6,1.1,`<g transform="translate(0 -4)">${low}<g transform="scale(${robot?.33:.35}) translate(-150 -320)"><g clip-path="url(#${id})">${bust}</g></g></g>`)}
   <g transform="translate(187 420) rotate(-8)" ${ST}><rect width="50" height="29" rx="3" fill="${book}"/><path d="M4 3h42v22H4z" fill="#fffaf0" stroke-width="1.8"/><path d="M25 3v22M9 10h11M9 16h9M30 10h11" stroke-width="1.8"/></g></g>`};
 const you=`<g ${ST}><path d="M-27 6C-30 -36 -16 -46 0 -46S30 -36 27 6Z" fill="#ffd04a"/><path d="M-18 -66C-20 -88 -10 -98 2 -98S23 -88 21 -66C20 -50 12 -44 1 -44S-17 -50 -18 -66Z" fill="#5a3426"/></g>`;
 const FUR='#9a94b5';
@@ -67,7 +94,7 @@ const cat=(p,b=catSits)=>touch('cat','The cat',p[0],p[1]+2,put(p,b));
 
 // ---------- furniture ----------
 const chair=(col,person)=>box(1.9,1.6,0,2,.5,2.3,col)+box(1.9,2.1,0,2,1.3,.9,mix(col,.18))+box(1.6,1.6,0,.4,1.8,1.45,col)+person+`<g pointer-events="none">${box(3.85,1.6,0,.4,1.8,1.45,col)}</g>`;
-const sofa=col=>box(2,4.3,0,2.3,1.1,.85,col)+box(1.65,4.3,0,.4,1.5,1.25,mix(col,-.15))+at(3.15,5.15,.9,you)+box(2,5.4,0,2.3,.4,1.5,col)+box(4.3,4.3,0,.4,1.5,1.25,mix(col,-.15));
+const sofa=col=>box(2,4.3,0,2.3,1.1,.85,col)+box(1.65,4.3,0,.4,1.5,1.25,mix(col,-.15))+`<g data-you>${at(3.15,5.15,.9,you)}</g>`+box(2,5.4,0,2.3,.4,1.5,col)+box(4.3,4.3,0,.4,1.5,1.25,mix(col,-.15));
 const rug=(f,l)=>{const [x,y]=P(3.5,3.7);return `<ellipse cx="${x}" cy="${y}" rx="106" ry="58" fill="${shade(f)}" ${ST}/><ellipse cx="${x}" cy="${y}" rx="86" ry="46" fill="none" stroke="${shade(l)}" stroke-width="4"/>`};
 const mug=(f='#fff')=>`<g ${ST}><path d="M9 -13q10 0 7 7q-3 4 -9 2" fill="none"/><path d="M-10 -16H10V-4Q8 3 0 3T-10 -4Z" fill="${f}"/></g>`;
 const pot=(leaf,f,k=1)=>`<g transform="scale(${k})" ${ST}><g fill="${shade(leaf)}"><path d="M0 -14Q-24 -20 -22 -40Q-4 -36 0 -14ZM0 -14Q24 -22 23 -42Q3 -38 0 -14ZM0 -14Q-10 -38 1 -56Q11 -38 0 -14Z"/></g><path d="M-12 -17H12L9 0H-9Z" fill="${shade(f)}"/></g>`;
@@ -111,12 +138,18 @@ const WALLS={
  stripes:(d,l)=>`<path d="${each(12,i=>`M${18*i+9} -218V-1`)}" stroke="${l}" stroke-width="6" opacity=".55"/>`,
  dusk:(d,l)=>`<path d="M1.500 -218H214.500V-120Q108 -165 1.500 -120Z" fill="${d}" opacity=".6"/>`};
 
+const leafy=(d,l)=>each(34,i=>{const x=8+(i*53)%204,y=-10-(i*37)%200;return `<path d="M${x-9} ${y}q4 -11 9 -3q6 -8 10 3" fill="none" stroke="${i%3?d:l}" stroke-width="3.4" stroke-linecap="round"/>`})+each(9,i=>{const x=12+(i*71)%196,y=-24-(i*59)%176;return `<circle cx="${x}" cy="${y}" r="4.4" fill="${['#ffc4da','#fffaf0','#ffd04a'][i%3]}" stroke="${INK}" stroke-width="1.500"/>`});
+const post=(o,x,y,z,b)=>o.letter?touch('letter','A letter for you',...P(x,y,z-.2),put(P(x,y,z),`<g transform="translate(0 2) rotate(-6)" ${ST}><path d="M-17 -25H17V0H-17Z" fill="#fffaf0"/><path d="M-17 -25L0 -10L17 -25" fill="none"/><circle cy="-10" r="4" fill="#e8674f" stroke-width="2"/></g>`)):at(x,y,z,b);
 // ---------- what makes each room its own place ----------
 const SPOTS=[P(.55,5.35),P(5.5,.55),P(5.5,3.7),P(5.55,5.3)];     // where keepsakes stand, one for each last door
 const LOOK={
  hall:{wall:'#cdbbec',floor:'#e2ad7c',pattern:WALLS.dado,rug:['#f3d9ef','#d9a9d2'],chair:'#7c5cbf',sofa:'#4fa79b',book:'#4c8fd6',lamp:on=>tableLamp(5.4,4.4,.8,on),cat:()=>cat(P(5.45,.75)),
-  side:o=>sideTable(4.75,1.65,.95,'#d99a62')+(o.letter?touch('letter','A letter for you',...P(5.1,2.1,.72),put(P(5.15,2.05,.95),`<g transform="translate(0 2) rotate(-6)" ${ST}><path d="M-17 -25H17V0H-17Z" fill="#fffaf0"/><path d="M-17 -25L0 -10L17 -25" fill="none"/><circle cy="-10" r="4" fill="#e8674f" stroke-width="2"/></g>`)):at(5.15,2.05,.95,mug())),
+  side:o=>sideTable(4.75,1.65,.95,'#d99a62')+post(o,5.15,2.05,.95,mug()),
   front:()=>sideTable(5,4,.8,'#d99a62')},
+ kitchen:{wall:'#a9d3e6',floor:'#fdf6e6',tile:'#8fb9d6',pattern:WALLS.tiles,rug:['#ffd9cf','#e8674f'],chair:'#e8a13f',sofa:'#d9604a',book:'#58b37c',lamp:potRack,cat:()=>cat(P(5.45,.75)),
+  side:o=>stove()+sideTable(5,4,.8,'#c98a4f')+post(o,5.4,4.4,.8,mug('#ffd04a'))},
+ garden:{wall:'#79b56c',floor:'#b5d97f',pattern:leafy,rug:['#fff3dc','#e8674f'],chair:'#b98a52',sofa:'#4f8f88',book:'#f0b93a',lamp:floorLamp,top:bulbs,cat:()=>cat(P(5.5,5.4)),
+  side:o=>at(5.35,.8,0,pot('#4f9a6b','#e8674f',1))+at(4.75,1.9,0,pot('#6bb37c','#ffd04a',.8))+at(5.5,2.5,0,pot('#3f8f68','#fffaf0',.75))+sideTable(5,4,.8,'#c98a4f')+post(o,5.4,4.4,.8,mug('#fff'))},
  rel:{wall:'#f0a58c',floor:'#c98256',pattern:WALLS.dado,rug:['#ffe3cf','#e8a98f'],chair:'#b5483f',sofa:'#8b5a9e',book:'#e8674f',lamp:floorLamp,top:bulbs,cat:()=>cat(P(5.45,4.4)),
   side:()=>at(5.45,.7,0,pot('#4f9a6b','#fffaf0',1))+sideTable(4.8,1.75,.8,'#a9653f')+at(5.2,2.15,.8,mug('#ffd04a'))},
  family:{wall:'#a9d8bd',floor:'#fbf1dc',tile:'#e9b48a',pattern:WALLS.tiles,rug:['#ffe08a','#e8674f'],chair:'#d9604a',sofa:'#c98a4f',book:'#58b37c',lamp:potRack,side:stove},
@@ -155,7 +188,7 @@ const mine=(o,on)=>{
 
 window.Room=(id,opts={})=>{
  const o={who:PLACES[id]?.who,time:'day',season:'summer',lit:{},keeps:[],wall:'#cdbbec',lamp:true,...opts},on=o.lamp!==false;
- const dark=o.time==='evening'||o.time==='night',L=LOOK[id];
+ const dark=o.time==='evening'||o.time==='night',L=LOOK[o.scene]||LOOK[id];
  uid++;dusk=dark?(o.time==='night'?.24:.13)+(on?0:.12):0;
  const warm=l=>on?glow(l[1],l[2],dark?112:58,dark?.5:.36):'';
  const trim=season(o.season,dark);                        // behind the signs, so names stay readable
@@ -164,13 +197,13 @@ window.Room=(id,opts={})=>{
  else{
   const lamp=L.lamp(on),corner=L.front?'':lamp[0];       // the hall lamp stands on its own table at the front
   const mates=PLACES[id].doors.map(d=>PLACES[d].keep),keep=i=>L.side&&o.keeps.includes(mates[i])?`<g data-keep="${mates[i]}">${put(SPOTS[i],Keepsake(mates[i]))}</g>`:'';
-  body=shell(L.wall,L.floor,L.tile,L.pattern)+(L.behind?.()||'')+(L.top?.(on)||'')+trim+PLACES[id].doors.map((d,i)=>door(d,i,o.lit[d])).join('')
-   +(id==='hall'&&o.roof?ladder():'')+corner+(corner?warm(lamp):'')+rug(...L.rug)+keep(1)+chair(L.chair,host(o.who,L.book))
-   +(L.chairCat?cat(P(4.05,2.7,1.45)):'')+L.side(o)+keep(0)+sofa(L.sofa)+(L.sofaCat?cat(P(4.5,5,1.25)):'')+keep(2)+(L.front?L.front()+lamp[0]+warm(lamp):'')+(L.cat?.()||'')+keep(3)+(L.end?.()||'')}
+  // the doors in the corner are drawn last, so they swing out in front of the others
+  body='<g class="far">'+shell(L.wall,L.floor,L.tile,L.pattern)+(L.behind?.()||'')+(L.top?.(on)||'')+trim+[0,3,1,2].map(i=>door(PLACES[id].doors[i],i,o.lit[PLACES[id].doors[i]],o.open?OPEN:0)).join('')+PLACES[id].doors.map(sign).join('')
+   +(id==='hall'&&(o.scene||id)===id&&o.roof?ladder():'')+corner+(corner?warm(lamp):'')+rug(...L.rug)+keep(1)+'</g><g class="near">'+chair(L.chair,host(o.who,L.book))
+   +(L.chairCat?cat(P(4.05,2.7,1.45)):'')+L.side(o)+keep(0)+sofa(L.sofa)+(L.sofaCat?cat(P(4.5,5,1.25)):'')+keep(2)+(L.front?L.front()+lamp[0]+warm(lamp):'')+(L.cat?.()||'')+keep(3)+(L.end?.()||'')+'</g>'}
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 158 414 496"><defs><radialGradient id="glow${uid}"><stop offset="0" stop-color="#ffe08a" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc56b" stop-opacity=".38"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></radialGradient></defs>
  <ellipse cx="215" cy="634" rx="172" ry="18" fill="${dark?'#0d0f2b':INK}" opacity="${dark?.4:.17}"/>${body}</svg>`};
 
-window.DoorPoint=(roomId,placeId)=>{const i=PLACES[roomId]?.doors?.indexOf(placeId)??-1;if(i<0)return [215,400];const [x,y]=middle(i);return [x,y-DH/2]};
 
 // ---------- the roof ----------
 // Join 0-4 for a house, 5-9 for a crescent, 10-13 for a kite.

@@ -3,53 +3,62 @@ const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:r
 const wait=ms=>new Promise(r=>setTimeout(r,calm?Math.min(ms,120):ms));
 
 /* ---- what the game remembers, on this device ---- */
-const KEY='little-room-1',fresh=()=>({in:false,them:'',time:'auto',wall:'#cdbbec',lamps:{},swap:{},mem:{},keeps:[],story:{},pages:[],talks:0,roof:false,letterSeen:0,live:null,sent:[],skip:null});
+const KEY='little-room-1',fresh=()=>({in:false,them:'',time:'auto',wall:'#cdbbec',lamps:{},swap:{},env:'hall',walks:0,nudged:false,mem:{},keeps:[],story:{},pages:[],talks:0,roof:false,letterSeen:0,live:null,sent:[],skip:null});
 const has=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k),obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},arr=v=>Array.isArray(v)?v:[],words=l=>arr(l).filter(t=>typeof t==='string');
 const only=(o,f)=>Object.fromEntries(Object.entries(obj(o)).filter(([k,v])=>f(k,v)));
 const load=t=>{const r=obj(JSON.parse(t||'{}')),s={...fresh(),...r};
  s.in=s.in===true;s.roof=s.roof===true;s.them=['boyfriend','girlfriend','husband','wife','partner'].includes(s.them)?s.them:'';s.time=['morning','day','evening','night'].includes(s.time)?s.time:'auto';s.wall=/^#[0-9a-f]{6}$/i.test(s.wall)?s.wall:fresh().wall;
- s.talks=+s.talks||0;s.letterSeen=+s.letterSeen||0;s.lamps=only(s.lamps,(k,v)=>typeof v==='boolean');s.swap=only(s.swap,(k,v)=>has(PLACES,k)&&has(PEOPLE,v));s.story=only(s.story,(k,v)=>has(PEOPLE,k)&&[0,1,2].includes(v));s.mem=only(s.mem,(k,v)=>has(PLACES,k)&&v&&typeof v==='object');
+ s.talks=+s.talks||0;s.walks=+s.walks||0;s.nudged=s.nudged===true;s.env=has(HUBS,s.env)?s.env:'hall';s.letterSeen=+s.letterSeen||0;s.lamps=only(s.lamps,(k,v)=>typeof v==='boolean');s.swap=only(s.swap,(k,v)=>k!=='hall'&&has(PLACES,k)&&has(PEOPLE,v));s.story=only(s.story,(k,v)=>has(PEOPLE,k)&&[0,1,2].includes(v));s.mem=only(s.mem,(k,v)=>has(PLACES,k)&&v&&typeof v==='object');
  s.keeps=arr(s.keeps).filter(k=>Object.values(PLACES).some(p=>p.keep===k));s.pages=arr(s.pages).filter(p=>p&&has(PLACES,p.at)&&has(PEOPLE,p.who)&&Number.isFinite(p.t)&&Array.isArray(p.said)).map(p=>({...p,said:words(p.said)}));
  s.sent=arr(s.sent).filter(x=>x&&has(PLACES,x.at)&&Date.now()-x.t<36e5);const l=obj(s.live),k=obj(l.talk);s.live=has(PLACES,l.at)&&typeof k.phase==='string'?{...l,talk:{...k,said:words(k.said),unsent:words(k.unsent),choices:words(k.choices),steps:words(k.steps),used:arr(k.used),log:arr(k.log).filter(x=>Array.isArray(x)&&typeof x[1]==='string')}}:null;return s};
 let S=fresh();try{S=load(localStorage.getItem(KEY))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 let at='hall',view='room',talk=null,busy=false,tea=false,joined=[],quietT=0,gift='',line='',mail=[],asked=0,hint='',letterDue=false,poke1=0;
 
-const P=id=>PLACES[id],who=id=>S.swap[id]||P(id).who||(P(id).up?who(P(id).up):'robot'),nm=w=>PEOPLE[w].name;
+const P=id=>PLACES[id],who=id=>id==='hall'?HUBS[S.env].who:S.swap[id]||P(id).who||(P(id).up?who(P(id).up):'robot'),nm=w=>PEOPLE[w].name;
 const say=t=>t.replace(/\{p\}/g,S.them||'partner'),time=()=>S.time==='auto'?timeNow():S.time;
 const root=id=>P(id).q?P(id).up:id;                       // the room a last room belongs to
 const lit=()=>{const o={};for(const k in S.mem){let p=k;while(p){o[p]=true;p=P(p).up}}return o};
 const day=t=>new Date(t).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
 const lamp=()=>S.lamps[root(at)]??true;
+/* the places you can swipe between: your own room, then every view of the four doors */
+const SPOTS=['mine',...Object.keys(HUBS)],spot=()=>view==='mine'?0:SPOTS.indexOf(S.env),hub=()=>view==='mine'||view==='room'&&at==='hall';
+const placeName=()=>at==='hall'?HUBS[S.env].name:P(at).name,hello1=()=>at==='hall'?HUBS[S.env].say:P(at).say;
 
 /* ---- drawing the screen ---- */
 const face=(w,mood)=>`<svg viewBox="20 0 260 290" aria-hidden="true">${Portrait(w,mood||'calm')}</svg>`;
-const roomO=()=>({who:who(at),time:time(),season:seasonNow(),lit:lit(),lamp:lamp(),wall:S.wall,letter:S.pages.length>S.letterSeen,roof:S.roof,keeps:view==='mine'?S.keeps:(P(at).doors||[]).map(d=>P(d).keep).filter(k=>k&&S.keeps.includes(k))});
+/* the doors wait for the hello, then fly open one after another */
+let opened='';const spotKey=()=>view==='room'?at+'/'+S.env:'';
+const welcome=(ms=620)=>{const k=spotKey();if(opened!==k)opened='';if(!k||opened||busy||!S.in||Link.poster)return;clearTimeout(welcome.t);
+ welcome.t=setTimeout(()=>{if(busy||opened||k!==spotKey()||Link.poster)return;opened=k;$('art').querySelectorAll('[data-door]').forEach(g=>setTimeout(()=>{if(!busy&&g.isConnected&&opened===k){Sound.fx('creak');Doors.swing(g,Doors.OPEN,calm?0:420)}},calm?0:g.dataset.i*90))},calm?0:ms)};
+const roomO=(v=view,env=S.env)=>({open:!!opened&&opened===spotKey()&&v==='room'&&env===S.env,who:at==='hall'?HUBS[env].who:who(at),scene:v!=='mine'&&at==='hall'?env:'',time:time(),season:seasonNow(),lit:lit(),lamp:lamp(),wall:S.wall,letter:S.pages.length>S.letterSeen,roof:S.roof,keeps:v==='mine'?S.keeps:(P(at).doors||[]).map(d=>P(d).keep).filter(k=>k&&S.keeps.includes(k))});
+const pane=i=>i?Room('hall',roomO('room',SPOTS[i])):Room('mine',roomO('mine'));
+/* the neighbours wait on either side, ready to be swiped in */
+let stepW=0;const sides=()=>{const on=hub(),i=spot(),w=$('scene').clientWidth,h=$('art').clientHeight;stepW=Math.min(w,Math.max(380,h*.835*1.24));$('scene').style.setProperty('--step',stepW+'px');document.body.classList.toggle('roomy',w>stepW+90);
+ $('sides').innerHTML=on?[-1,1].filter(d=>SPOTS[i+d]).map(d=>`<div class="pane" data-d="${d}" style="--d:${d}">${pane(i+d)}</div>`).join(''):'';for(const [k,d] of [['prev',-1],['next',1]]){const n=on&&SPOTS[i+d];$(k).hidden=!n;if(n)$(k).setAttribute('aria-label','Go to '+(n==='mine'?'my room':HUBS[n].name))}};
 let wasWide;const wideNow=()=>$('art').clientWidth>$('art').clientHeight*1.1;
-const art=()=>{const v=view;$('art').innerHTML=v==='mine'?Room('mine',roomO()):v==='roof'?Roof({season:seasonNow()}):v==='room'?Room(at,roomO()):TalkScene(at,{who:who(at),mood:talk.mood,time:time(),season:seasonNow(),lamp:lamp(),tea,wide:wasWide=wideNow()});
+const art=()=>{const v=view;$('art').innerHTML=v==='mine'?Room('mine',roomO()):v==='roof'?Roof({season:seasonNow()}):v==='room'?Room(at,roomO()):TalkScene(at,{set:at==='hall'?HUBS[S.env].set:'',who:who(at),mood:talk.mood,time:time(),season:seasonNow(),lamp:lamp(),tea,wide:wasWide=wideNow()});
  if(gift){$('art').querySelector(`[data-keep="${gift}"]>*`)?.classList.add('gift');gift=''}
  const s=SKY[time()];document.body.style.setProperty('--top',s.top);document.body.style.setProperty('--low',s.low);
- document.body.className=[v,time(),time()==='night'||v==='roof'?'dark':'',talk?'m-'+talk.mood:'',quietT?'quiet':''].join(' ');
+ document.body.className=[v,time(),time()==='night'||v==='roof'?'dark':'',talk?'m-'+talk.mood:'',quietT?'quiet':'',hub()?'hub':'',document.body.classList.contains('going')?'going':''].join(' ');sides();
  if(v==='roof'){document.body.style.setProperty('--top','#141a40');document.body.style.setProperty('--low','#3b3a72')}
  Sound.place(v==='mine'?'mine':v==='roof'?'roof':root(at),v==='talk'&&P(at).wet)};
 const speak=(t,w,raw)=>{line=raw?t:say(t);const b=$('bubble');b.hidden=!t;b.classList.toggle('long',line.length>170);b.innerHTML=(w&&w!=='robot'?`<b>${esc(nm(w))}</b>`:'')+`<span>${esc(line)}</span>`;b.classList.remove('say');void b.offsetWidth;b.classList.add('say')};
 const btn=(a,t,c='b')=>`<button class="${c}" data-a="${a}">${esc(say(t))}</button>`;
 const foot=t=>t?`<p class="foot">${t}</p>`:Link.on||Link.wait?'':'<p class="foot">Not connected to Claude here.</p>';
-const head=()=>{const w=who(at);return `<div class="who">${face(w)}<div><b>${esc(nm(w))}</b>${esc(PEOPLE[w].like)}</div></div>`};
-const under=id=>{while(id){if(id===at)return true;id=P(id).up}return false};
-const notes=()=>{const g=S.pages.findLast(p=>under(p.at));return `<div class="notes"><h3>Your notebook in here</h3>${g?sheet(g):'<div class="sheet"><p>Nothing written yet.</p><p>Pick a door, or just sit down.</p></div>'}</div>`};
+const dots=()=>`<nav class="dots" aria-label="Places">${SPOTS.map((k,i)=>`<button data-a="spot:${i}" aria-label="${esc(i?HUBS[k].name:'My room')}" ${i===spot()?'aria-current="true"':''}>${i?'<i></i>':'<svg width="20" height="19" viewBox="0 0 20 19" aria-hidden="true"><path d="M2 9L10 2L18 9M4.500 8V17H15.500V8" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>'}</button>`).join('')}</nav>`;
 const bell=()=>{$('sound').classList.toggle('off',!Sound.on);$('sound').setAttribute('aria-pressed',Sound.on)};
 let drawn='';const panel=()=>{let h='';const typed=$('mine')&&drawn===talk?.phase?$('mine').value:'';drawn=talk?.phase||'';
- if(view==='room'){const w=who(at),n=w==='robot'?'the robot':nm(w);
-  if(at==='partner'&&!S.them)h=head()+`<p class="lead">First, what do you call them?</p><div class="row">${['boyfriend','girlfriend','husband','wife','partner'].map(t=>btn('them:'+t,t[0].toUpperCase()+t.slice(1))).join('')}</div>`;
-  else h=head()+`<div class="row">${btn('talk',at==='hall'?'Sit and talk':'Talk to '+n,'b go')}${btn('story','What’s new?')}${btn('swap','Swap')}${at==='hall'?btn('mine','My room')+(S.pages.length?btn('letter',S.pages.length>S.letterSeen?'New letter':'Letter'):'')+(S.roof?btn('roof','The roof'):''):''}</div>`+foot(at==='hall'&&!S.pages.length?'Tap Relationships to begin.':'')+notes()}
- if(view==='mine')h=`<p class="lead">Your room</p><div class="row">${['#cdbbec','#f0a58c','#f2cf7e','#9fcfae','#9cc3ea','#4f5688'].map((c,i)=>`<button class="sw" style="background:${c}" data-a="wall:${c}" aria-pressed="${S.wall===c}" aria-label="Wall colour ${['lilac','coral','yellow','green','blue','night blue'][i]}"></button>`).join('')}</div><div class="row">${btn('books','My notebooks')}${btn('back','Back to the hall','b go')}</div>`+foot(S.keeps.length?`${S.keeps.length} of 16 keepsakes on your shelves.`:'Each talk leaves a keepsake on your shelves.');
+ if(view==='room'){
+  if(at==='partner'&&!S.them)h=`<p class="lead">First, what do you call them?</p><div class="row">${['boyfriend','girlfriend','husband','wife','partner'].map(t=>btn('them:'+t,t[0].toUpperCase()+t.slice(1))).join('')}</div>`;
+  else h=(at==='hall'?dots():'')+`<div class="row">${btn('talk','Sit and talk','b go big')}</div>`+foot(at==='hall'&&!S.pages.length?'Tap a door, or swipe to look around.':'')}
+ if(view==='mine')h=dots()+`<div class="row">${['#cdbbec','#f0a58c','#f2cf7e','#9fcfae','#9cc3ea','#4f5688'].map((c,i)=>`<button class="sw" style="background:${c}" data-a="wall:${c}" aria-pressed="${S.wall===c}" aria-label="Wall colour ${['lilac','coral','yellow','green','blue','night blue'][i]}"></button>`).join('')}</div><div class="row">${btn('books','My notebooks')}${S.pages.length?btn('letter',S.pages.length>S.letterSeen?'New letter':'Letter'):''}${S.roof?btn('roof','The roof'):''}</div>`;
  if(view==='roof')h=`<p class="lead">You found the roof. Tap the stars to join them up.</p><div class="row">${btn('stars','Clear the sky')}${btn('back','Climb back down','b go')}</div>`;
  if(view==='talk')h=talkPanel();
  $('panel').innerHTML=h;if(typed&&$('mine'))$('mine').value=typed;$('panel').scrollTop=0;const l=$('panel').querySelector('.log');if(l)l.scrollTop=9e9;
- $('title').textContent=view==='mine'?'My room':view==='roof'?'The roof':view==='talk'&&P(at).q?P(P(at).up).name+', '+P(at).name:P(at).name;
+ $('title').textContent=view==='mine'?'My room':view==='roof'?'The roof':view==='talk'&&P(at).q?P(P(at).up).name+', '+P(at).name:placeName();
  $('back').hidden=view==='room'&&at==='hall';bell()};
-const draw=()=>{art();panel();if(talk)keepLive();else if(Link.on&&S.live?.code===Link.code)S.live=null;save();share()};
+const draw=()=>{art();panel();welcome();if(talk)keepLive();else if(Link.on&&S.live?.code===Link.code)S.live=null;save();share()};
 const talkPanel=()=>{const p=P(at),k=talk.phase,w=who(at),n=w==='robot'?'the robot':nm(w),log=`<div class="log">${talk.log.map(l=>`<p class="${l[0]}">${esc(l[1])}</p>`).join('')}</div>`;
  if(k==='busy')return log+`<p class="lead">${talk.mood==='write'?'Writing it down':'Listening'}</p>`;
  if(k==='wait')return log+`<p class="lead">${esc(cap(n))} is ${talk.mood==='write'?'writing':'listening'}</p>${hint?`<p class="foot">${hint}</p><div class="row">${btn('unwait','Stop waiting')}</div>`:''}`;
@@ -73,12 +82,25 @@ const sheet=(g,tear)=>`<article class="sheet"><h2>${esc(P(g.at).q?P(g.at).name:'
 /* ---- moving around ---- */
 const show=async(fromDoor)=>{draw();if(!calm)await $('art').animate([{transform:`scale(${fromDoor?.86:1.1})`,opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.8,.3,1)'}).finished};
 const go=async id=>{const p=P(id);if(busy)return;
- if(p.soon){const d=$('art').querySelector(`[data-door="${id}"]`);Sound.fx('door');speak(`${p.name} isn’t open yet. We’re starting with Relationships.`,who('hall'));d?.animate([{transform:'none'},{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'none'}],{duration:calm?0:220});return}
- busy=true;const d=$('art').querySelector(`[data-door="${id}"]`);d?.classList.add('open');Sound.fx('door');await wait(330);
- if(!calm){const s=$('art').querySelector('svg'),pt=new DOMPoint(...DoorPoint(at,id)).matrixTransform(s.getScreenCTM()),b=$('art').getBoundingClientRect();$('art').style.transformOrigin=`${pt.x-b.left}px ${pt.y-b.top}px`;await $('art').animate([{transform:'none',opacity:1},{transform:'scale(3.3)',opacity:0}],{duration:400,easing:'cubic-bezier(.5,0,.9,.6)'}).finished;$('art').style.transformOrigin=''}
- at=id;tea=false;p.q?sit():(view='room',talk=null,speak(p.say,who(id)));busy=false;await show(true)};
-const room=(id,t)=>{at=id;view='room';talk=null;tea=false;clearInterval(quietT);quietT=0;$('over').innerHTML='';speak(t||P(id).say,who(id));return show()};
-const back=()=>{if(busy)return;if(view==='talk'){if(talk.phase==='below')return ACT.cancel();if(talk.phase==='quiet')return enough();keepIt();return leave()}if(view!=='room')return room('hall');room(P(at).up||'hall')};
+ if(p.soon){const d=$('art').querySelector(`[data-door="${id}"]`);speak(`${p.name} isn’t open yet. We’re starting with Relationships.`,who('hall'));if(!calm&&d&&opened){Sound.fx('slam');Doors.slam(d);setTimeout(()=>{if(!busy&&d.isConnected&&opened)Doors.swing(d,Doors.OPEN,420)},1100)}return}
+ busy=true;clearTimeout(welcome.t);const from=at,enter=()=>{opened='';at=id;tea=false;p.q?sit():(view='room',talk=null,speak(p.say,who(id)))};
+ if(calm){enter();busy=false;return show(true)}
+ const n=S.walks++,quick=walked.has(id);walked.add(id);
+ try{await Travel.go({room:from,id,trick:n,quick,fx:Sound.fx,swap:()=>{enter();draw()}})}catch(e){console.error(e);if(at!==id)enter();draw()}
+ busy=false;speak(line,who(at),true);welcome();if(talk)share()};
+const walked=new Set();
+const room=async(id,t)=>{const from=at;opened='';at=id;view='room';talk=null;tea=false;clearInterval(quietT);quietT=0;$('over').innerHTML='';speak(t||hello1(),who(id));if(calm||!P(id).doors?.includes(from))return show();draw();busy=true;try{await Travel.back(id,from)}finally{busy=false;welcome(260)}};
+/* swiping sideways */
+const land=i=>{opened='';if(i)S.env=SPOTS[i];view=i?'room':'mine';at='hall';if(i)speak(hello1(),who(at));else speak(S.keeps.length?`This one’s all yours. ${S.keeps.length} of 16 keepsakes so far.`:'This one’s all yours. It fills up as you go.','robot');draw()};
+const setX=x=>$('scene').style.setProperty('--x',x+'px');
+const slide=async(to,x=0)=>{const i=spot(),d=Math.sign(to-i);if(busy||!hub())return;S.nudged=true;
+ const small=document.body.classList.contains('roomy'),side=$('sides').querySelector(`[data-d="${d}"]`),t={duration:calm?1:260,easing:'cubic-bezier(.2,.75,.3,1)',fill:'forwards'},look=(px,k)=>({transform:`translateX(${px}px) scale(${small?1-.2*k:1})`,opacity:small?1-.5*k:1});
+ if(!d||!side){const a=[$('art'),...$('sides').children].map(e=>{const n=+e.dataset.d||0;return e.animate([look(n*stepW+x,n?1:0),look(n*stepW,n?1:0)],t)});setX(0);await Promise.all(a.map(z=>z.finished));a.forEach(z=>z.cancel());return}
+ busy=true;Sound.fx('whoosh');$('bubble').style.opacity=0;
+ if(Math.abs(to-i)>1)side.innerHTML=pane(to);
+ const a=[$('art').animate([look(x,0),look(-d*stepW,1)],t),side.animate([look(d*stepW+x,1),look(0,0)],t)],o=$('sides').querySelector(`[data-d="${-d}"]`);if(o)a.push(o.animate([look(-d*stepW+x,1),{...look(-2*d*stepW,1),opacity:0}],t));
+ await Promise.all(a.map(z=>z.finished));setX(0);busy=false;land(to);a[0].cancel();$('bubble').style.opacity=''};
+const back=()=>{if(busy)return;if(view==='talk'){if(talk.phase==='below')return ACT.cancel();if(talk.phase==='quiet')return enough();keepIt();return leave()}if(view==='mine')return slide(SPOTS.indexOf(S.env));if(view!=='room')return room('hall');room(P(at).up||'hall')};
 
 /* ---- talking ---- */
 const blank=()=>({phase:'ask',mood:'calm',said:[],used:[],log:[],unsent:[],saved:false,kept:0,page:Date.now()});
@@ -111,16 +133,17 @@ const book=id=>{const l=S.pages.filter(p=>p.at===id).reverse();if(!l.length)retu
 const letter=()=>{const l=S.pages.filter(p=>Date.now()-p.t<7*864e5),steps=l.filter(p=>p.step);S.letterSeen=S.pages.length;Sound.fx('page');
  card(`<article class="sheet"><h2>Dear you,</h2>${l.length?`<p>This week you sat down ${l.length===1?'once':l.length+' times'}.</p>${l.slice(-3).map(p=>`<p>With ${p.who==='robot'?'me':esc(nm(p.who))}: ${p.said[0]?`“${esc(p.said[0])}”`:'a small step'}</p>`).join('')}${steps.length?`<p>You’re trying: ${esc(steps.at(-1).step)}.</p>`:''}<p>That took some doing.</p>`:'<p>A quiet week. That’s allowed.</p>'}<p>The robot</p></article>${Link.on&&l.length?'<div class="row" style="margin-top:14px"><button class="b" data-longletter>Ask Claude for a longer one</button></div><p class="foot">This shows Claude all your notes from this week.</p>':''}`);draw()};
 const swap=()=>card(`<h2>Who would you like in here?</h2><div class="faces">${Object.keys(PEOPLE).map(w=>`<button data-swap="${w}" aria-pressed="${who(at)===w}">${face(w,'smile')}${esc(nm(w))}<small>${esc(PEOPLE[w].like)}</small></button>`).join('')}</div>`);
-const menu=()=>card(`<h2>Menu</h2><div class="row" style="justify-content:start"><button class="b" data-books>My notebooks</button><button class="b" data-help>Talk to a real person</button></div><h3>Time of day</h3><div class="row" style="justify-content:start">${[['auto','Follow my clock'],['morning','Morning'],['day','Day'],['evening','Evening'],['night','Night']].map(([k,t])=>`<button class="b ${S.time===k?'go':''}" data-time="${k}" aria-pressed="${S.time===k}">${t}</button>`).join('')}</div>${S.them?`<h3>What you call them</h3><div class="row" style="justify-content:start">${['boyfriend','girlfriend','husband','wife','partner'].map(t=>`<button class="b ${S.them===t?'go':''}" data-them="${t}" aria-pressed="${S.them===t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>`:''}<h3>Start fresh</h3><p>Empties every notebook, shelf and memory on this device. Your Claude chats stay in Claude.</p><button class="b" data-wipe>Empty everything</button>`);
+const menu=()=>card(`<h2>Menu</h2><div class="row" style="justify-content:start"><button class="b" data-books>My notebooks</button><button class="b" data-help>Talk to a real person</button>${view==='room'&&at!=='hall'?'<button class="b" data-who>Change who’s in here</button>':''}</div><h3>Time of day</h3><div class="row" style="justify-content:start">${[['auto','Follow my clock'],['morning','Morning'],['day','Day'],['evening','Evening'],['night','Night']].map(([k,t])=>`<button class="b ${S.time===k?'go':''}" data-time="${k}" aria-pressed="${S.time===k}">${t}</button>`).join('')}</div>${S.them?`<h3>What you call them</h3><div class="row" style="justify-content:start">${['boyfriend','girlfriend','husband','wife','partner'].map(t=>`<button class="b ${S.them===t?'go':''}" data-them="${t}" aria-pressed="${S.them===t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>`:''}<h3>Start fresh</h3><p>Empties every notebook, shelf and memory on this device. Your Claude chats stay in Claude.</p><button class="b" data-wipe>Empty everything</button>`);
 const help=()=>card(`<h2>Talk to a real person</h2><p>Everyone in here is made up. They listen, but they aren’t therapists and can’t treat anything.</p><p class="big">US: call or text 988, any time.</p><p>In danger now? Call 911, or 999 or 112 elsewhere.</p><p>Not safe with a partner? In the US, call 1-800-799-7233 or text START to 88788.</p><p>Outside the US, findahelpline.com lists numbers for your country.</p>`,1);
 
 /* ---- taps ---- */
-const ACT={talk:()=>{sit();show(true)},story:()=>{const w=who(at),i=S.story[w]||0;S.story[w]=Math.min(i+1,2);speak(PEOPLE[w].story[i],w);save()},swap,mine:()=>{view='mine';speak(S.keeps.length?'This one’s all yours.':'This one’s all yours. It fills up as you go.','robot');show(true)},letter,roof:()=>{view='roof';joined=[];speak('');show(true)},books,back,
+const ACT={talk:()=>{sit();show(true)},story:()=>{const w=who(at),i=S.story[w]||0;S.story[w]=Math.min(i+1,2);speak(PEOPLE[w].story[i],w);save()},letter,roof:()=>{view='roof';joined=[];speak('');show(true)},books,back,
  stars:()=>{joined=[];art()},type:()=>{talk.back=talk.phase;talk.phase=Link.on&&Link.below?'below':'type';panel();share();if(talk.phase==='below'){box={at,t:Date.now()};return Link.poll()}$('mine').value=talk.draft||'';$('mine').focus()},cancel:()=>{talk.draft=$('mine')?.value||'';talk.phase=talk.back;panel()},send:()=>{const v=$('mine').value.trim();if(!v)return $('mine').focus();talk.draft='';Link.on?sendTo(v):hear(v,'I’ve written that down, in your words. Claude isn’t connected here, so I can’t answer it.','listen')},think:()=>sendTo('What do you think?',true),unwait:()=>giveUp('Stopped. If the answer landed in the chat instead, you can read it there.'),
  more:()=>{talk.phase=P(at).q?'ask':'open';talk.mood='listen';tell('I’m listening. What else?');draw()},finish:()=>finish(),leave,step:()=>{talk.phase='step';panel()},ownstep:()=>{talk.phase='ownstep';panel();$('mine').focus()},savestep:()=>{const v=$('mine').value.trim();v?step(v):$('mine').focus()},page:()=>{talk.phase='page';Sound.fx('page');panel()},ends:()=>{talk.phase='end';panel()},quiet,enough,letgo:()=>{talk.phase='letgo';panel();$('mine').focus()},burn:()=>letGo('burn'),boat:()=>letGo('boat'),
  lost:()=>hear('I don’t know where to start',at==='hall'?'That’s fine, most people don’t. Which door makes you sigh? Start there.':'That’s fine, most people don’t. Look at the doors. Which one makes you sigh?','smile','open',false)};
 const run=a=>{if(busy)return;const [k,v]=[a.split(':')[0],a.split(':').slice(1).join(':')];
  if(k==='them'){S.them=v;speak(P('partner').say,who(at));draw()}
+ else if(k==='spot')slide(+v)
  else if(k==='wall'){S.wall=v;draw()}
  else if(k==='say'){const x=P(at).a[v];if(x[3]!=='help')talk.used.push(+v);if(x[3]==='help')hear(x[0],x[1],'care','help',false);else hear(x[0],x[1],x[2])}
  else if(k==='step'&&v!=='')step(steps()[v])
@@ -134,10 +157,28 @@ const touch=(k,el)=>{const b=el.getBoundingClientRect(),x=b.left+b.width/2,y=b.t
  if(k==='cat'){heart(x,y);Sound.fx('cat')}
  if(k==='letter')letter();if(k==='ladder')ACT.roof()};
 const poke=t=>{if(busy)return;const f=s=>t.closest(s);let e;
- if(e=f('[data-touch]'))touch(e.dataset.touch,e);else if(e=f('[data-door]'))go(e.dataset.door);else if(e=f('[data-host]'))ACT.talk();
+ if(e=f('[data-touch]'))touch(e.dataset.touch,e);else if(e=f('[data-door]'))go(e.dataset.door);else if(e=f('[data-sign]'))go(e.dataset.sign);else if(e=f('[data-host]'))ACT.story();
  else if(e=f('[data-keep]')){const p=Object.values(PLACES).find(p=>p.keep===e.dataset.keep);speak(`That’s ${p.thing}, from when you talked about ${p.name.toLowerCase()}.`,view==='mine'?'robot':who(at))}
  else if(e=f('[data-star]')){const i=+e.dataset.star;e.classList.add('on');Sound.fx('star');const a=joined.at(-1);if(a!=null&&a!==i){const q=$('art').querySelector(`[data-star="${a}"]`).dataset,p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',`M${q.x} ${q.y}L${e.dataset.x} ${e.dataset.y}`);document.getElementById('starlines').append(p)}joined.push(i)}};
 $('art').addEventListener('click',e=>poke(e.target));
+/* a finger or mouse dragging sideways moves the whole row; up and down is left for the page around the game */
+{let p=null,moved=false;const sc=$('scene'),over=e=>e.target.closest('#bubble,button');
+ sc.addEventListener('pointerdown',e=>{moved=false;if(hub()&&!busy&&e.isPrimary&&!e.button&&!over(e))p={x:e.clientX,y:e.clientY,t:e.timeStamp,id:e.pointerId}});
+ sc.addEventListener('pointermove',e=>{if(!p||e.pointerId!==p.id)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;
+  if(!moved){if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx))return p=null;if(Math.abs(dx)<9)return;moved=true;try{sc.setPointerCapture(p.id)}catch{}}
+  p.d=SPOTS[spot()-Math.sign(dx)]?dx:dx*.25;setX(p.d)});
+ const end=e=>{if(!p||e.pointerId!==p.id)return;const {x,t,d=0}=p,dx=e.clientX-x,fast=Math.abs(dx)/Math.max(1,e.timeStamp-t)>.45;p=null;if(!moved)return;const to=spot()-Math.sign(dx);slide(e.type==='pointerup'&&SPOTS[to]&&(fast&&Math.abs(dx)>24||Math.abs(dx)>stepW*.2)?to:spot(),d)};
+ sc.addEventListener('pointerup',end);sc.addEventListener('pointercancel',end);
+ sc.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+ let rest=0,sum=0,last=0;sc.addEventListener('wheel',e=>{if(!hub()||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const n=e.timeStamp;if(n-last>160)sum=0;last=n;if(busy||n<rest)return;sum+=e.deltaX;if(Math.abs(sum)>50){const to=spot()+Math.sign(sum);sum=0;rest=n+650;if(SPOTS[to])slide(to)}},{passive:false});
+ $('sides').addEventListener('click',e=>{const d=e.target.closest('.pane');if(d)slide(spot()+ +d.dataset.d)});
+ $('prev').addEventListener('click',()=>slide(spot()-1));$('next').addEventListener('click',()=>slide(spot()+1));
+ addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&hub()&&!document.querySelector('dialog[open]')&&!/INPUT|TEXTAREA/.test(e.target.tagName)&&SPOTS[spot()+d]){e.preventDefault();slide(spot()+d)}});
+ /* open doors lean a little further when a mouse is over them */
+ $('art').addEventListener('pointerover',e=>{const g=e.target.closest('[data-door]');if(e.pointerType==='mouse'&&g&&!busy&&!g.contains(e.relatedTarget)&&!P(g.dataset.door).soon)opened&&Doors.swing(g,Doors.WIDE,180)});
+ $('art').addEventListener('pointerout',e=>{const g=e.target.closest('[data-door]');if(e.pointerType==='mouse'&&g&&!busy&&!g.contains(e.relatedTarget)&&!P(g.dataset.door).soon)opened&&Doors.swing(g,Doors.OPEN,200)})}
+/* the first time, the row leans over to show there is more */
+const nudge=()=>{if(S.nudged||calm)return;setTimeout(()=>{if(S.nudged||busy||!S.in||!hub()||$('card').open||Link.poster)return;S.nudged=true;save();const k=[0,-58,-58,0];[$('art'),...$('sides').children].forEach(e=>{const n=+e.dataset.d||0,r=getComputedStyle(e).transform,b=r==='none'?'':r;e.animate(k.map(x=>({transform:`translateX(${x}px) ${b}`})),{duration:1000,easing:'ease-in-out'})})},1500)};
 $('art').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke(e.target)}});
 $('panel').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)run(b.dataset.a)});
 $('panel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')run('savestep')});
@@ -146,21 +187,21 @@ $('sound').addEventListener('click',()=>{Sound.toggle(!Sound.on,view==='mine'?'m
 $('card').addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let b;if(c('[data-longletter]')){$('card').close();return askLetter()}
  if(t===$('card')||c('[data-close]'))return $('card').close();
  if(b=c('[data-swap]')){S.swap[at]=b.dataset.swap;if(P(at).who===b.dataset.swap)delete S.swap[at];$('card').close();speak('Hello. I’ll be in here from now on.',who(at));draw()}
- else if(b=c('[data-book]'))book(b.dataset.book);else if(c('[data-books]'))books();else if(c('[data-help]'))help();
+ else if(b=c('[data-book]'))book(b.dataset.book);else if(c('[data-books]'))books();else if(c('[data-who]'))swap();else if(c('[data-help]'))help();
  else if(b=c('[data-tear]')){const g=S.pages.find(p=>p.t==b.dataset.tear);S.pages=S.pages.filter(p=>p!==g);S.letterSeen=Math.min(S.letterSeen,S.pages.length);remem(g.at);S.sent.forEach(x=>{if(g.said.includes(x.text))x.text=''});if(talk?.page===g.t){const no=t=>!g.said.includes(t);Object.assign(talk,{said:talk.said.filter(no),log:talk.log.filter(x=>no(x[1])),kept:0,saved:false,page:Date.now()});talk.said=[]}if(talk?.phase==='recall'&&g.at===at)sit();Sound.fx('page');draw();book(g.at)}
  else if(b=c('[data-time]')){S.time=b.dataset.time;draw();menu()}else if(b=c('[data-them]')){S.them=b.dataset.them;draw();menu()}
  else if(b=c('[data-wipe]')){if(b.dataset.wipe){const n=S.sent.filter(x=>!x.done&&Date.now()-x.t<3e5).length;S={...fresh(),in:true,skip:n?{n,till:Date.now()+3e5}:null};mail=[];asked=0;letterDue=false;hint='';talk=null;$('card').close();room('hall')}else{b.dataset.wipe=1;b.textContent='Tap again to empty it'}}});
-const enter=loud=>{S.in=true;$('hi').close();if(loud)Sound.toggle(true,'hall');save();panel()};
+const enter=loud=>{S.in=true;$('hi').close();if(loud)Sound.toggle(true,'hall');save();panel();welcome();nudge()};
 $('loud').addEventListener('click',()=>enter(true));$('hush').addEventListener('click',()=>enter(false));$('hi').addEventListener('cancel',e=>e.preventDefault());
 new ResizeObserver(()=>{if(view==='talk'&&wideNow()!==wasWide)art()}).observe($('art'));
-let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(!busy)art()},200);Link.on?Link.refit():short()});
+let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(!busy)art();else Travel.skip()},200);Link.on?Link.refit():short()});
 addEventListener('focusin',()=>setTimeout(()=>Link.on&&Link.refit(),60));addEventListener('focusout',()=>setTimeout(()=>Link.on&&Link.refit(),60));
 const short=()=>{const s=getComputedStyle(document.body);document.documentElement.classList.toggle('short',innerHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom)<700)};
 setInterval(()=>{if(S.time==='auto'&&!busy&&view==='room')art()},6e5);
 
 /* ---- the part where Claude answers ---- */
 const cap=t=>t[0].toUpperCase()+t.slice(1),steps=()=>talk?.steps?.length?talk.steps:P(at).steps||['Get some fresh air today','Tell one person how I really am'];
-const title=()=>P(at).q?P(P(at).up).name+', '+P(at).name:P(at).name,name=()=>who(at)==='robot'?'the robot':nm(who(at));
+const title=()=>P(at).q?P(P(at).up).name+', '+P(at).name:placeName(),name=()=>who(at)==='robot'?'the robot':nm(who(at));
 const past=l=>l.map(p=>`${day(p.t)}, ${P(p.at).name}, with ${nm(p.who)}: ${p.said.map(t=>`"${t}"`).join(' ')}${p.step?` Small step they chose: "${p.step}"${p.tried?' (done)':''}.`:''}`).join('\n');
 const about=()=>{const w=who(at),l=S.pages.filter(p=>p.at===at&&p.t!==talk?.page).slice(-3),show=talk&&!['help','letgo'].includes(talk.phase);
  return `On screen: ${view==='mine'?'their own room':view==='roof'?'the roof':`${title()} (room id ${at})`}. You speak as ${nm(w)} (${PEOPLE[w].like.toLowerCase()}).${S.them?` They call their partner their ${S.them}.`:''}`
@@ -219,12 +260,12 @@ setInterval(pump,400);
 addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{S=load(e.newValue);if(view!=='talk'&&!busy)art()}catch{}});
 
 /* pick a talk back up if the screen was reloaded, or file it if it is an old one */
-const ready=code=>{Link.wait=false;try{resume(code)}catch{S.live=null;at='hall';view='room';talk=null;speak(P(at).say,who(at))}draw()};
+const ready=code=>{Link.wait=false;try{resume(code)}catch{S.live=null;at='hall';view='room';talk=null;speak(hello1(),who(at))}draw()};
 const resume=code=>{const l=S.live;S.live=null;
  if(l&&PLACES[l.at]&&l.talk){if(l.code===code&&Date.now()-l.t<36e5&&view==='room'){at=l.at;view='talk';talk={...blank(),...l.talk};const last=talk.log.findLast(x=>x[0]==='them');speak(last?last[1]:'',who(at),true);
    if(talk.phase==='wait'){const id=asked=S.sent.findLast(x=>!x.done&&!x.letter)?.id||Date.now();poke1=setTimeout(()=>{if(asked===id)giveUp('Nothing came back. Check the chat below, then try again.')},9e4)}}
   else if(view!=='talk'){const was=[at,talk];at=l.at;talk={...blank(),...l.talk};keepIt();[at,talk]=was}}};
-const boot=d=>{if(d?.at&&PLACES[d.at]&&!P(d.at).q)at=d.at;Link.wait=true;short();speak(P(at).say,who(at));draw();hello();
+const boot=d=>{if(d?.at&&PLACES[d.at]&&!P(d.at).q)at=d.at;Link.wait=true;short();speak(hello1(),who(at));draw();hello();
  Link.start({ready,mail:m=>{mail.push(...m);$('play').textContent='See the answer';pump()},waiting:()=>!!asked,here:()=>S.in&&!Link.poster,alone:()=>{Link.wait=false;panel()},lost:()=>{if(view==='room')speak('I can’t reach the server right now. The doors still work.',who(at))},fit:()=>{short();bell();if(!busy)art();hello()}})};
 const hello=()=>{if(!S.in&&!Link.poster&&!$('hi').open)$('hi').showModal();if(Link.poster&&$('hi').open)$('hi').close()};
 $('full').addEventListener('click',()=>Link.full());$('play').addEventListener('click',()=>Link.full());

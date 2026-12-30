@@ -11,6 +11,11 @@ const PEOPLE={
  theo:{name:'Theo',like:'Dry, practical',story:['I’m leaving on time this week. Day one, so far so good.','I left on time twice. Nobody noticed. It was great.','I’ve taken up fishing. No fish so far, which suits me.']},
  wren:{name:'Wren',like:'Patient, hands-on',story:['The beans are up. The slugs know.','Slugs one, beans nil.','I gave the slugs their own patch. We have peace.']},
  odell:{name:'Odell',like:'Plain, never judges',story:['I found a 1962 coin in the till. I’m keeping it.','Someone paid me in buttons today. Good buttons.','The shop cat has more friends than I do.']}};
+// The same four doors, seen from three places. Swipe to move between them.
+const HUBS={
+ hall:{name:'Front hall',who:'robot',say:'Hello. Which door today?'},
+ kitchen:{name:'Bea’s kitchen',who:'bea',set:'family',say:'Kettle’s on, love. Which door today?'},
+ garden:{name:'Wren’s garden',who:'wren',set:'garden',say:'Mind the beans. Which door today?'}};
 const PLACES={
  hall:{name:'Front hall',who:'robot',say:'Hello. Which door today?',doors:['work','health','money','rel']},
  work:{name:'Work',color:'#4c8fd6',soon:1},health:{name:'Health',color:'#58b37c',soon:1},money:{name:'Money',color:'#f0b93a',soon:1},

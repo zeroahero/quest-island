@@ -2,6 +2,8 @@
 
 A cosy talking game you play inside Claude. You tap through doors to a topic, sit down with a character, and talk. The doors and first questions are ready-made. Claude, on the player's own account, answers once they sit and talk.
 
+Swipe sideways to change where you are: your own room, the front hall, Bea's kitchen or Wren's garden. Each has its own host and the same four doors. The doors swing open after the hello. Pick one and the others slam shut while you flip through it. Up and down is left free, for moving between games later.
+
 It took the place of Quest island, at the same address. The old game is in this repository's history, at commit `d088751`.
 
 ## Play
@@ -21,9 +23,11 @@ Edit the files in `src/`, run `node build.mjs`, and commit `worker.js` too. Clou
 
 | File | What it holds |
 | --- | --- |
-| `src/words.js` | Every room, character and ready-made line |
+| `src/words.js` | Every room, character and ready-made line. `HUBS` lists the places you swipe between |
 | `src/game.js` | How the game plays |
 | `src/link.js` | How the game talks to Claude |
 | `src/server.js` | The server, Claude's instructions and the start page |
 | `src/art.js`, `people.js`, `rooms.js`, `keeps.js`, `talk.js` | The drawings |
+| `src/walk.js` | The flips and other ways to reach a door |
+| `src/travel.js` | The camera going through a door, and back |
 | `src/sound.js` | The sounds |
