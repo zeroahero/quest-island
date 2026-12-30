@@ -1,0 +1,40 @@
+// The line between the game and Claude. The game works without it, but nobody answers.
+const Link=(()=>{
+const SEEN='little-room-seen',touch=matchMedia('(pointer:coarse)'),nap=ms=>new Promise(r=>setTimeout(r,ms));
+const L={on:false,code:'',big:false,below:false,tell:async()=>{},send:async()=>false};
+let tallest=0,app,h,known=0,mode='inline',stay=false,timer=0,polling=false,touched=Date.now(),eager=0,told='',lost=0;
+const seen=()=>{try{const l=JSON.parse(localStorage.getItem(SEEN));return Array.isArray(l)?l.filter(x=>x&&typeof x.code==='string'):[]}catch{return []}},keep=()=>{try{localStorage.setItem(SEEN,JSON.stringify([{code:L.code,known},...seen().filter(x=>x.code!==L.code)].slice(0,12)))}catch{}};
+const caps=()=>app.getHostCapabilities()||{};
+
+/* answers wait on the server until the game picks them up */
+const every=()=>{const n=Date.now();return h.waiting()?1500:n<eager?2500:n-touched<18e4?5000:n-touched<18e5?12000:5e4};
+const poll=async()=>{if(polling||!L.code)return;polling=true;clearTimeout(timer);const c=L.code;
+ try{if(!document.hidden){const r=await app.callServerTool({name:'game_sync',arguments:{room_code:c,island_code:c,known,ready:h.here()}});
+  if(c===L.code&&!r.isError){lost=0;const m=(r.structuredContent?.mail||[]).filter(x=>x&&x.id>known&&typeof x.text==='string');if(m.length){known=Math.max(...m.map(x=>x.id));keep();touched=Date.now();h.mail(m)}}}}catch{if(++lost===4)h.lost()}
+ polling=false;timer=setTimeout(poll,every())};
+L.poll=()=>{eager=Date.now()+18e4;clearTimeout(timer);timer=setTimeout(poll,1200)};
+const begin=(code,since)=>{const s=seen().find(x=>x.code===code);L.code=code;known=s?+s.known||0:since;L.on=true;told='';eager=Date.now()+18e4;keep();h.ready(code);poll()};
+
+/* what Claude is told quietly, and what the player says out loud */
+L.tell=async t=>{t=`The little room. room_code: ${L.code}. ${t}`;if(!L.on||t===told||!caps().updateModelContext)return;told=t;try{await app.updateModelContext({content:[{type:'text',text:t}]})}catch{told=''}};
+L.send=async(text,where,extra)=>{touched=Date.now();try{const quiet=caps().updateModelContext,t=text.replace(/\n{4,}/g,'\n\n\n').replace(/[ \t]{65,}/g,' ');
+ const r=await app.sendMessage({role:'user',content:[{type:'text',text:`${t}\n(The little room: ${where}${quiet?'':`. room_code ${L.code}. ${extra}`})`}]});clearTimeout(timer);poll();return !r?.isError}catch{return false}};
+
+/* the size of the game inside Claude, and the parts Claude's own buttons cover */
+const fit=m=>{const c=app.getHostContext()||{},i=c.safeAreaInsets||{},d=document.documentElement;mode=m||c.displayMode||mode;L.big=mode==='fullscreen';
+ const phone=L.big&&touch.matches&&i.top>0,can=(c.availableDisplayModes||[]).includes('fullscreen');L.below=phone;
+ tallest=Math.max(tallest,innerHeight);const kb=touch.matches&&document.activeElement?.id==='mine'&&innerHeight<tallest-140;d.classList.toggle('kb',kb);
+ d.style.setProperty('--st',(i.top||0)+'px');d.style.setProperty('--sb',(kb?0:phone?Math.max(96,(i.bottom||0)+22):i.bottom||0)+'px');
+ L.poster=!L.big&&touch.matches&&can&&!stay;d.classList.toggle('poster',L.poster);document.getElementById('full').hidden=L.big||!can;
+ if(!L.big)app.sendSizeChanged({height:Math.min(L.poster?440:700,c.containerDimensions?.maxHeight||700)}).catch?.(()=>{});h.fit()};L.refit=()=>fit(mode);
+L.full=async()=>{let m;try{m=await app.requestDisplayMode({mode:'fullscreen'})}catch{}if(m?.mode!=='fullscreen')stay=true;fit(m?.mode)};
+
+L.start=async on=>{h=on;if(window.parent===window||!window.McpApp)return h.alone();
+ for(const e of ['pointerdown','keydown'])addEventListener(e,()=>{touched=Date.now()},true);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});addEventListener('blur',()=>{if(L.on)L.poll()});
+ let opened=false;app=new McpApp({name:'The little room',version:'1.0.0'},{availableDisplayModes:['inline','fullscreen']},{autoResize:false});
+ app.addEventListener('toolresult',r=>{const d=r.structuredContent;if(opened)return;if(!d?.code)return h.lost();opened=true;begin(d.code,d.since||0)});
+ app.addEventListener('hostcontextchanged',()=>fit());
+ try{await Promise.race([app.connect(),nap(12000).then(()=>{throw 0})])}catch{return h.alone()}fit();
+ setTimeout(()=>{const s=seen()[0];if(!opened&&s)begin(s.code,0)},8000)};
+return L})();

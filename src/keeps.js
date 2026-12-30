@@ -1,0 +1,31 @@
+// The sixteen little things a finished talk leaves behind.
+// Keepsake(name) gives an SVG <g>: origin at the bottom centre, about 40 wide by 44 tall.
+(()=>{
+const CREAM='#fffaf0',RED='#e8674f',GOLD='#ffd04a',BLUE='#5d6fc0',TEAL='#3fa7a0',WOOD='#b97a4b';
+const DRAW={
+teapot:`<path d="M12 -14q11 -1 9 -12" fill="none" stroke-width="7"/><path d="M12 -14q11 -1 9 -12" fill="none" stroke="${RED}" stroke-width="2.6"/>
+ <path d="M-12 -25q-10 -2 -9 7t10 8" fill="none" stroke-width="3.4"/><path d="M-9 -2h18v3h-18z" fill="${RED}"/>
+ <path d="M-15 -15q0 -14 15 -14t15 14t-15 14t-15 -14z" fill="${RED}"/><path d="M-9 -28q9 -8 18 0z" fill="${CREAM}"/><circle cy="-35" r="3.2" fill="${GOLD}"/><path d="M-8 -14q8 6 16 0" fill="none" stroke="${CREAM}"/>`,
+kite:`<path d="M0 -14q-12 4 -4 8t12 4q4 3 -2 4" fill="none"/><path d="M0 -45L17 -29L0 -13L-17 -29Z" fill="${GOLD}"/><path d="M0 -45L17 -29H0Z" fill="${RED}"/><path d="M0 -13L-17 -29H0Z" fill="${TEAL}"/>
+ <path d="M0 -45V-13M-17 -29H17" stroke-width="2"/><path d="M-10 -10l7 3l-7 4zM4 -10l-7 3l7 4z" fill="${RED}" stroke-width="2"/>`,
+photo:`<path d="M10 -6l8 6" stroke-width="4"/><g transform="rotate(-4)"><path d="M-17 -41H17V0H-17Z" fill="${WOOD}"/><path d="M-12 -36H12V-5H-12Z" fill="#cfeaf5" stroke-width="2"/></g>
+ <path d="M-11 -6q0 -11 6 -11t6 11zM0 -6q0 -9 5.500 -9t5.500 9z" fill="${BLUE}" stroke-width="2"/><circle cx="-5" cy="-21" r="4.500" fill="#dba37a" stroke-width="2"/><circle cx="5.500" cy="-18.500" r="4" fill="#8a5638" stroke-width="2"/>`,
+cards:`<g transform="translate(-3 -2) rotate(-14) scale(.92)"><rect x="-13" y="-36" width="24" height="35" rx="3" fill="${BLUE}"/><path d="M-8 -31h14v25h-14z" fill="none" stroke="#fff" stroke-width="1.8"/></g>
+ <g transform="translate(6 -1) rotate(9) scale(.95)"><rect x="-13" y="-37" width="25" height="36" rx="3" fill="${CREAM}"/><path d="M-.5 -10C-11 -18 -8 -27 -.5 -22C7 -27 10 -18 -.5 -10Z" fill="${RED}" stroke-width="2"/><path d="M-9 -32v4" stroke="${RED}"/></g>`,
+flower:`<path d="M0 -16V-30M0 -20q8 0 9 -6" fill="none" stroke-width="3.400"/><g fill="${RED}" stroke-width="2.200"><circle cy="-42" r="5"/><circle cx="7.500" cy="-36.500" r="5"/><circle cx="4.700" cy="-28.500" r="5"/><circle cx="-4.700" cy="-28.500" r="5"/><circle cx="-7.500" cy="-36.500" r="5"/></g><circle cy="-35" r="4.600" fill="${GOLD}" stroke-width="2.200"/>
+ <path d="M-7 -18H7L5 -13Q12 -9 10 0H-10Q-12 -9 -5 -13Z" fill="#8fd0e8"/><path d="M-6 -5h7" stroke="#fff"/>`,
+umbrella:`<path d="M0 -34V-6q0 6 -5 6t-5 -6" fill="none" stroke-width="3.600"/><path d="M-20 -22Q-18 -42 0 -42T20 -22Q15 -27 10 -22Q5 -27 0 -22Q-5 -27 -10 -22Q-15 -27 -20 -22Z" fill="${RED}"/><path d="M-10 -22Q-8 -36 0 -42Q8 -36 10 -22M0 -42v-3" fill="none" stroke-width="2.200"/>`,
+phone:`<g transform="rotate(6)"><rect x="-12" y="-42" width="24" height="42" rx="5" fill="${TEAL}"/><rect x="-8" y="-36" width="16" height="27" rx="1.500" fill="#4a4560" stroke-width="2"/><path d="M-4 -17l8 -13" stroke="#8d88a6"/><path d="M-2 -4.500h4"/></g>`,
+record:`<circle cx="6" cy="-20" r="15" fill="#3a3346"/><circle cx="6" cy="-20" r="10" fill="none" stroke="#7d7592" stroke-width="1.600"/><circle cx="6" cy="-20" r="5" fill="${RED}" stroke-width="2"/>
+ <path d="M-20 -38H5V0H-20Z" fill="${GOLD}"/><path d="M-20 -13q6 -9 12 -3t13 -5V0H-20Z" fill="${BLUE}" stroke-width="2"/><circle cx="-8" cy="-27" r="5.500" fill="${RED}" stroke-width="2"/>`,
+mugs:`<path d="M12 -29q9 0 7 8q-2 5 -8 4" fill="none"/><path d="M-5 -33H13V-18Q12 -11 4 -11T-5 -18Z" fill="${BLUE}"/><path d="M-13 -17q-8 0 -6 8q2 5 8 3" fill="none"/><path d="M-14 -22H7V-6Q6 1 -3.500 1T-14 -6Z" fill="${GOLD}"/><path d="M-3.500 -8c-6 -4 -4 -8 0 -5c4 -3 6 1 0 5z" fill="${RED}" stroke-width="1.800"/><path d="M0 -38q-4 -4 0 -7M8 -38q-4 -4 0 -7" fill="none" stroke-width="2"/>`,
+candle:`<path d="M0 -25q-8 -8 0 -19q8 11 0 19z" fill="#ffb13b"/><path d="M0 -28q-3 -3 0 -8q3 5 0 8z" fill="#fff3c4" stroke="none"/><path d="M0 -25v4" /><path d="M-7 -21H7V-6H-7Z" fill="${CREAM}"/><path d="M-7 -21q0 9 4 8t3 -4" fill="none" stroke-width="2"/><path d="M12 -6q9 0 7 -5t-8 0" fill="none"/><path d="M-15 -7H15Q13 1 6 1H-6Q-13 1 -15 -7Z" fill="#a8568c"/>`,
+key:`<g transform="translate(0 -1) rotate(14)"><path d="M0 -24V-2M0 -3h9v-5H0M0 -11h7" fill="none" stroke-width="9"/><path d="M0 -24V-2M0 -4h8M0 -10.500h6" fill="none" stroke="${GOLD}" stroke-width="4"/><circle cy="-32" r="8.500" fill="none" stroke-width="9"/><circle cy="-32" r="8.500" fill="none" stroke="${GOLD}" stroke-width="4"/></g>`,
+suitcase:`<path d="M-7 -29v-7q0 -3 3 -3h8q3 0 3 3v7" fill="none" stroke-width="3.400"/><rect x="-20" y="-30" width="40" height="29" rx="5" fill="${WOOD}"/><path d="M-11 -30V-1M11 -30V-1" stroke-width="7"/><path d="M-11 -29V-2M11 -29V-2" stroke="${GOLD}" stroke-width="2.600"/><circle cy="-15" r="5.500" fill="${TEAL}" stroke-width="2"/><path d="M-14 0v1M14 0v1" stroke-width="5"/>`,
+letter:`<g transform="translate(0 -3) rotate(-7)"><path d="M-14 -40H13V-14H-14Z" fill="#fff"/><path d="M-9 -34H8M-9 -28H4" stroke-width="2.200"/><path d="M-20 -25L0 -10L20 -25V1H-20Z" fill="#f7b3ca"/><path d="M-20 1L-5 -13M20 1L5 -13" stroke-width="2.200"/><path d="M0 -4c-8 -5 -5 -11 0 -7c5 -4 8 2 0 7z" fill="${RED}" stroke-width="2"/></g>`,
+compass:`<circle cy="-39" r="4.500" fill="none"/><path d="M-3 -35h6v4h-6z" fill="${GOLD}"/><circle cy="-16" r="16.500" fill="${GOLD}"/><circle cy="-16" r="11.500" fill="${CREAM}" stroke-width="2"/><path d="M6 -25L3 -14L-3 -18Z" fill="${RED}" stroke-width="1.800"/><path d="M-6 -7L-3 -18L3 -14Z" fill="${BLUE}" stroke-width="1.800"/>`,
+mirror:`<g transform="translate(0 -1) rotate(12)"><path d="M0 -16V-2" stroke-width="9.500"/><path d="M0 -16V-2" stroke="#a8568c" stroke-width="4.600"/><ellipse cy="-30" rx="13" ry="15" fill="#a8568c"/><ellipse cy="-30" rx="8.500" ry="10.500" fill="#d6f0f7" stroke-width="2"/><path d="M-4 -28l6 -7M-1 -24l5 -6" stroke="#fff" stroke-width="2.600"/></g>`,
+moon:`<circle cy="-24" r="22" fill="#ffe58f" opacity=".32" stroke="none"/><path d="M6 -43A17 17 0 1 0 15 -15A14 14 0 0 1 6 -43Z" fill="#ffe58f"/><path d="M-7 -31h.1M-4 -20h.1" stroke="#e0b94f" stroke-width="4.500"/><path d="M-13 -5H13L10 1H-10Z" fill="${WOOD}"/><path d="M2 -9v4"/>`
+};
+window.Keepsake=name=>`<g ${ST}>${DRAW[name]||''}</g>`;
+})();

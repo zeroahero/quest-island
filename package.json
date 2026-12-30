@@ -1,6 +1,7 @@
 {
   "name": "quest-island",
   "private": true,
-  "scripts": { "deploy": "wrangler deploy" },
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "deploy": "wrangler deploy" },
   "devDependencies": { "wrangler": "^4" }
 }

@@ -1,0 +1,13 @@
+// Puts everything in src/ into worker.js, the one file that goes online. Run: node build.mjs
+import {readFileSync,writeFileSync} from 'node:fs';import vm from 'node:vm';
+const f=n=>readFileSync(new URL('src/'+n,import.meta.url),'utf8'),put=(s,k,v)=>s.replaceAll(k,()=>v);
+let page=f('index.html').replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,n)=>`<style>\n${f(n)}</style>`).replace(/<script src="([^"]+)"><\/script>/g,(_,n)=>{const s=f(n);if(/<\/script/i.test(s))throw Error(n+' would end the page early');return `<script>\n${s}</script>`});
+if(/ (src|href)="(?!data:)/.test(page.replace(/<script>[\s\S]*?<\/script>/g,'')))throw Error('something is still loaded from outside the page');
+const {P,L}=vm.runInNewContext(f('words.js')+';({P:PEOPLE,L:PLACES})'),open=Object.values(L).filter(p=>!p.soon);
+let s=f('server.js');
+s=put(s,'__CAST__',JSON.stringify(Object.values(P).map(p=>`${p.name} (${p.like.toLowerCase()})`).join(', ')));
+s=put(s,'__DOORS__',JSON.stringify(open.map(p=>p.id)));
+s=put(s,'__MAP__',JSON.stringify(open.map(p=>`${p.id}=${p.q?L[p.up].name+', ':''}${p.name}`).join('; ')));
+s=put(s,'__ICON__',JSON.stringify(readFileSync(new URL('src/icon.png',import.meta.url)).toString('base64')));
+s=put(s,'__GAME__',JSON.stringify(page));
+writeFileSync(new URL('worker.js',import.meta.url),'// Made by build.mjs from src/. Change the files there, not this one.\n'+s);console.log('worker.js',Math.round(s.length/1024)+' KB');
