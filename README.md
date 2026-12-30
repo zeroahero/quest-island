@@ -13,7 +13,7 @@ You need free GitHub and Cloudflare accounts. You do this part once.
 5. Keep the name `quest-island`. If it asks for a deploy command, use `npx wrangler deploy`. Choose **Save and Deploy**.
 6. When it finishes, open the address it shows, such as `https://quest-island.yourname.workers.dev`. You should see the Quest island page.
 
-Later, to update it, upload the new files to the same repository. Cloudflare puts them online by itself.
+Later, to update it, upload the new files to the same repository. Cloudflare puts them online by itself. Only the `main` branch goes live. Use other branches to try things out.
 
 ## Part 2: play
 
