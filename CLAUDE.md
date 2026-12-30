@@ -83,6 +83,11 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
 - In a talk the wall runs up behind the header, and the topic's name hangs on it like a sign.
 - On a very small phone (`tiny` in `src/style.css`) the header is one line, so the room gets the space.
   Signs grow until they can be read.
+- The last door, into a talk, is walked through together: both get up, the character first, the player
+  behind, then they sit down. Back out the same way. All other doors keep the flips (`walk.js`, `travel.js`).
+  The player's face is never shown. A tap, a key, an answer from Claude, a new screen size or putting the
+  phone away ends the walk at once (`Stroll.skip()`), so nothing ever waits for it. With less movement
+  asked for, or the keyboard up, it is a simple fade. Whoever waited in the hall walks you straight in.
 - Swiping sideways moves between places. Up and down is kept free for other games later.
 - Removed on purpose: keepsakes, weekly letter, roof, character stories, candle, notepad,
   sticky notes, ribbon, envelope, quiet minute, paper slip, changing the host.
@@ -103,6 +108,10 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
   (`src/index.html`), the start page (`src/server.js`) and README.md.
 
 ## Good to know
+- The walk knows no room by name. `Room` in `src/rooms.js` puts the furniture in groups (`data-p`: corner,
+  seat, mid, side, sofa, rest) and the walk uses those, so a new room works by itself if it keeps them.
+- The people are drawn in `src/people.js` (Painted look). `src/walkers.js` draws the same people standing,
+  from every side. A new person needs an entry in `CAST` and one in `WEAR` in `src/walkers.js`.
 - Plain JavaScript, with nothing to install for the game itself.
 - Words are in `src/words.js`. Claude's rules are `HOW` in `src/server.js`, sent once when the
   game opens. Keep the rules short. The whole answer belongs in the game, because words in the chat cover the picture.
