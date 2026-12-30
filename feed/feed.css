@@ -22,9 +22,9 @@ html.fd-move.fd-away body{visibility:hidden}
 .fd-dot .fd-col [data-t=home]::after{content:"";position:absolute;right:15px;top:3px;width:11px;height:11px;border-radius:50%;background:#ff5a6e;border:2px solid #fff}
 .fd-over :focus-visible,.fd-faves :focus-visible{outline:3px solid #8fc0ff;outline-offset:-1px;border-radius:14px}
 /* in the front rooms the words have a line of their own under "Sit and talk", and the fade stays down there, so nothing in the room is covered or dimmed */
-.fd .room:not(.talk) #panel,.fd .mine #panel{padding-bottom:54px}.fd .hub #panel{min-height:172px}
+.fd .room:not(.talk) #panel,.fd .mine:not(.talk) #panel{padding-bottom:54px}.fd .hub #panel{min-height:172px}
 [data-of=little-room]::before{height:calc(var(--sb,0px) + 84px)}[data-of=little-room] h2{font-size:clamp(24px,6.6vw,34px)}[data-of=little-room] p{margin-top:2px}
-.fd-bar .room #panel .foot{visibility:hidden}.fd-bar .talk #panel{opacity:0;visibility:hidden}.talk #panel{transition:opacity .2s}
+.fd-bar :is(.room,.mine) #panel .foot{visibility:hidden}.fd-bar .talk #panel{opacity:0;visibility:hidden}.talk #panel{transition:opacity .2s}
 body.going~.fd-over,body.going~.fd-grip{visibility:hidden}
 @media(max-width:379px){.fd-name{right:76px}.fd-name p{font-size:14.2px}}
 @media(max-height:480px){.fd-col span{display:none}.fd-col button{min-height:46px;gap:0}}

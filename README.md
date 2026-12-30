@@ -50,7 +50,7 @@ A line at the top points up to Claude's own bar and asks the player to allow per
 
 Swipe up or down and the next game fills the screen, like in a video feed. For now there are two: the little room and Snipe the Animals. A talk waits exactly as it was left.
 
-A small bar at the bottom has home, a heart for the game on screen, and favorites. It goes away when play starts. To bring it back, swipe up from just above Claude's box, or tap the small line there. While the bar is out, a flick anywhere changes games. In Snipe, drags anywhere else aim. On a computer, use the wheel, Page Up and Page Down, or the arrows at the side.
+Every game fills the whole screen. Its name and one line about it lie over the picture at the bottom left, with Home, Like and Favorites on the right. They fade away when play starts. To bring them back, swipe up from just above Claude's box, or tap the small line there. While they show, a flick anywhere changes games. A game you leave in the middle waits exactly as it was, and "Keep playing" goes on. In Snipe, drags anywhere else aim. On a computer, use the wheel, Page Up and Page Down, or the arrows at the side.
 
 Only the game on screen runs. Another game loads the first time somebody goes to it, and asks for nothing. What the player types to Claude in Snipe is answered there, by their own Claude and not by a character.
 
@@ -104,7 +104,7 @@ Edit the files in `src/`, run `node build.mjs`, and commit `worker.js` too. Clou
 | `src/walk.js` | The flips and other ways to reach a door |
 | `src/travel.js` | The camera going through a door, and back |
 | `src/sound.js` | The sounds |
-| `feed/` | Swiping between games, the bar, favorites and pausing |
+| `feed/` | Swiping between games, the names over the picture, favorites and pausing |
 | `games/` | One folder for each game. The little room's own files stay in `src/` |
 | `shared/` | What every game plugs into |
 | `tests/` | Checks that play the game in a pretend Claude app |

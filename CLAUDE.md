@@ -117,9 +117,14 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   `plus` in a home is kept free for a supporter's mark later.
 - Swiping sideways moves between places. Up and down moves between games, talks included.
 - The feed (`feed/`): still screens move with a flick anywhere. During play only a swipe up from the strip above
-  Claude's box is ours, and it calls the bar. While the bar is out a flick anywhere changes games. A drag in play always aims.
+  Claude's box is ours, and it calls the names. While they are out a flick anywhere changes games. A drag in play always aims.
   Earlier suggestions and lists scroll first. In the room a long pull from the strip is a normal swipe.
-- The bar never covers anything: the game gets a little smaller above it. It goes when play starts.
+- No bar. Every game fills the screen edge to edge, behind Claude's box too. Over it lie "the names": the game's name and `about` line
+  bottom left, and Home, Like and Favorites in a column on the right, white on a soft dark fade. They go when play starts and stay away
+  in a talk. Nothing changes size when they come or go. They never cover doors, signs, faces or buttons (the "full" test checks).
+  Only real things there: no counts, prices, makers or tabs. More buttons go on top of the column.
+- The big play button belongs to a game's first scene only. A game they have begun waits just as they left it, with "Keep playing".
+- Behind everything is the sky color (`--sky`), so nothing can flash white. The names hide while a room changes (`going`).
 - Each game is one folder in `games/`, found by its `game.json`. See `games/README.md`. Never keep a list of games elsewhere.
 - Only the game on screen runs. One sound switch for all. Other games load only when somebody goes to them.
 - In another game Claude answers as itself (`from` is the game's id), in that game's bubble. An answer meant for the room waits there.

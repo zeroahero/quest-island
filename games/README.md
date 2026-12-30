@@ -13,7 +13,7 @@ favorites, the tests and what Claude is told all come from each folder's `game.j
 | Field | What it is |
 | --- | --- |
 | `id` | Small letters, numbers and dashes. Never change it: saves use it |
-| `name`, `about` | The name people see, and one short line about it |
+| `name`, `about` | The name people see, and one short line about it (about 40 letters). Both lie over the picture, bottom left |
 | `order` | Its place in the feed, counting up |
 | `peek` | The picture shown until the game is there |
 | `color` | The color behind the picture |
@@ -29,7 +29,7 @@ The code ends with `window.Game = {…}`. The feed calls:
 | Signal | When |
 | --- | --- |
 | `start(host)` | Once, at the start. Draw the first screen, then call `host.ready()` |
-| `play()` | They tapped the play button |
+| `play()` | They tapped the play button, or "Keep playing" after coming back |
 | `pause()`, `resume()` | It went out of sight, or came back. Clocks, timers, frames and music are stopped for you |
 | `sound(on)` | The one sound switch for all games. On until somebody turns it off |
 | `save()` | Just before every pause. `localStorage` is the game's own drawer |
@@ -43,7 +43,9 @@ The game can call `host.ready()`, `host.share()` (what `tell()` says has changed
 ## Rules
 
 - Nothing from the internet, no `eval`, workers or frames: Claude's app does not allow them.
-- Keep clear of Claude's text box: leave `var(--sb)` free at the bottom, plus 46 px for the swipe that calls the bar, and
-  `var(--st)` at the top.
+- Fill the whole screen with the picture, behind Claude's box too. Only what must be read or tapped keeps clear: leave `var(--sb)`
+  free at the bottom, plus 46 px for the swipe that calls the names, and `var(--st)` at the top.
+- Don't draw your own title or play button: the feed does. While its names show, the game's box has the class `named`. Hide low words
+  then, with `:host(.shell.named)`. Before the first play it has the class `covered`.
 - Don't write lines that pretend to be Claude.
 - Tests of its own go in `test.mjs`. See `games/snipe/test.mjs`.
