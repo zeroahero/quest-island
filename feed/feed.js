@@ -5,8 +5,10 @@ const Feed=(()=>{
 const GAMES=__GAMES__,KEY='little-room-feed',BAR=58,STRIP=46,LINGER=4200,KEEP=75e3;
 const html=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)'),finger=matchMedia('(pointer: coarse)'),home=GAMES.findIndex(g=>g.home),px=k=>parseFloat(html.style.getPropertyValue(k))||0;
 const make=(tag,cls,inner='')=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=inner;return e},esc=t=>String(t).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
-let room=null,at=home,near=null,y=0,p=0,glide=null,dragging=false,hideT=0,loud=false,box={fav:[]},started=false,typed=0,since=0,restT=0;
+let room=null,at=home,near=null,y=0,p=0,glide=null,dragging=false,hideT=0,loud=true,box={fav:[]},started=false,typed=0,since=0,restT=0;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s?.fav))box=s}catch{}const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(box))}catch{}};
+/* one sound switch for every game. On, until somebody turns it off: then this device remembers */
+loud=!box.mute;const setLoud=v=>{loud=!!v;box.mute=!loud;save()};
 const HEART='<svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 21.500C-3 11 4 -1 13 5.500C22 -1 29 11 13 21.500Z"/></svg>';
 
 /* ---- What is on the page ---- */
@@ -73,7 +75,7 @@ const wake=async i=>{const g=GAMES[i];if(at!==i||g.home)return;if(live[i]){clear
  note(i,'<i class="fd-dots"><u></u><u></u><u></u></i>');let pack;try{pack=await fetchPack(i)}catch{if(at===i)note(i,'It couldn’t load just now. Tap to try again.');slides[i].dataset.state='failed';return}
  if(at!==i||live[i])return;if(dragging||glide)return void(restT=setTimeout(()=>wake(i),150));
  let first=true;const shown=()=>{if(!first)return;first=false;slides[i].classList.add('drawn');slides[i].dataset.state='ready';note(i,'');/* a few frames, so it stands there alive behind its name. Then it waits to be played */setTimeout(()=>{if(at===i&&covered(i))live[i]?.pause()},900)};
- try{const l=Plug.open(g.id,pack,slides[i].querySelector('.fd-live'),{ready:shown,share:()=>room.share(),sound:v=>{loud=!!v;live[i]?.game?.sound(loud)},broke:()=>{},touch:finger.matches});live[i]=l;l.shell.classList.toggle('covered',covered(i));if(slides[i].dataset.want){delete slides[i].dataset.want;play()}flush(i)}
+ try{const l=Plug.open(g.id,pack,slides[i].querySelector('.fd-live'),{ready:shown,share:()=>room.share(),sound:v=>{setLoud(v);live[i]?.game?.sound(loud)},broke:()=>{},touch:finger.matches});live[i]=l;l.shell.classList.toggle('covered',covered(i));if(slides[i].dataset.want){delete slides[i].dataset.want;play()}flush(i)}
  catch(e){console.error(e);note(i,'This one can’t run here. Swipe up or down for another.');slides[i].dataset.state='failed'}};
 /* they tapped the cover: this is where play starts, and the bar goes */
 const play=()=>{const i=at,l=live[i];if(GAMES[i].home||glide&&near)return;if(Link.poster)return Link.full();if(!l){if(slides[i].dataset.state==='failed'){delete slides[i].dataset.state;wake(i)}slides[i].dataset.want=1;return}
@@ -107,6 +109,8 @@ const take=list=>list.filter(m=>{const g=GAMES.findIndex(x=>x.id===m.from&&!x.ho
  if(forRoom){if(at!==home)html.classList.add('fd-dot');return true}
  hear(g<0?at:g,m);return false});
 /* they are about to type: Claude hears how the game stands right now */
+/* a browser may have held a game's sound back until a tap */
+for(const k of ['pointerup','click','keydown'])addEventListener(k,e=>{if(e.isTrusted&&loud&&at!==home&&!covered(at))live[at]?.sing()},true);
 addEventListener('blur',()=>{if(at!==home&&started){typed=Date.now();room.share()}});
 
 /* ---- May we? ---- */
@@ -146,4 +150,4 @@ return {get away(){return at!==home},get game(){return GAMES[at].id},get p(){ret
   addEventListener('resize',()=>{if(glide){stopGlide();if(near)land();beside(0);y=0;settle()}draw();setTimeout(()=>live[at]?.game?.size?.(),60)});gripSoon()},
  /* they have just come in: the bar is there for a moment, like in any feed */
  hello(){if(!greeted&&ok()&&at===home&&!p&&!glide&&!dragging){greeted=true;if(!room.talking()&&!room.busy())bar(true,0,true)}},
- loud(v){loud=!!v}}})();
+ get sound(){return loud},loud:setLoud}})();

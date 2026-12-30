@@ -24,7 +24,8 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 
 ## Decisions already made. Do not undo them without asking
 - One place to type: Claude's own text box. No text box in the game.
-- Sound is the only button at the top. No menu.
+- Sound is the only button at the top. No menu. It is on by default in every game and heard from the first tap. Turned off, the device
+  remembers (`mute`, kept by `feed/feed.js`, not in the locked copy). The welcome has one button.
 - Few buttons. Things on screen should explain themselves.
 - No help pop-ups and no background sound. The owner removed them all: the help cards, the "Need a person now?" line and the room
   noises. Don't bring them back without asking. Kept on purpose: "Talk to a real person" in My room and the crisis line in the welcome.

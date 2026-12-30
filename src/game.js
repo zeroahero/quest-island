@@ -94,7 +94,7 @@ const pace=(n,most=38)=>Math.max(8,Math.min(most,5600/n));
 let pen=null,lastBlip=0;
 const lips=()=>$('scene').classList.toggle('talking',!!pen?.on||Voice.on);
 const settle=()=>{lips();$('scene').classList.remove('typing');ending()};
-const aloud=()=>Sound.on&&Voice.can();
+const aloud=()=>Sound.live&&Voice.can();
 /* one stretch of words: written a letter at a time, and read out or murmured if the sound is on */
 const utter=(els,words,w,silent)=>{let blip=Sound.on;pen?.end();pen=null;Voice.stop();$('scene').classList.remove('typing');if(silent)return lips();
  if(aloud()){blip=false;Voice.say(words,w,{fail:()=>{blip=true;lips()},end:lips})}
@@ -344,8 +344,8 @@ $('card').addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let b;
  if(t===$('card')||c('[data-close]'))return $('card').close();
  if(b=c('[data-tear]')){const g=S.pages.find(p=>p.t==b.dataset.tear);if(!g)return;tear(g);draw();book(shelf(g.at))}
  else if(c('[data-wipe]')){const n=S.sent.filter(x=>!x.done&&Date.now()-x.t<3e5).length;S={...fresh(),in:true,met:true,wiped:Date.now(),allowed:S.allowed,skip:n?{n,till:Date.now()+3e5}:null};mail=[];asked=0;talk=null;Safe.wipe(S.wiped);$('card').close();guest=null;notice('All clear. A fresh start.');draw()}});
-const enter=loud=>{S.in=true;$('hi').close();if(loud)Sound.toggle(true);Feed.loud(loud);save();art();panel();speak(line,who(at),true);welcome();nudge();Feed.hello()};
-$('loud').addEventListener('click',()=>enter(true));$('hush').addEventListener('click',()=>enter(false));$('hi').addEventListener('cancel',e=>e.preventDefault());
+const enter=()=>{S.in=true;$('hi').close();save();art();panel();speak(line,who(at),true);welcome();nudge();Feed.hello()};
+$('loud').addEventListener('click',enter);$('hi').addEventListener('cancel',e=>e.preventDefault());
 let sized='';new ResizeObserver(()=>{if(view==='room'&&!busy&&Math.abs(roomK()-drawn)>.02)art();const e=$('scene'),k=e.clientWidth+'x'+e.clientHeight;if(k===sized)return;sized=k;if(view==='talk'&&!busy){art();panel()}ending()}).observe($('scene'));
 let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(busy)Travel.skip();else{art();panel()}ending()},200);Link.on?Link.refit():short()});
 addEventListener('focusin',()=>setTimeout(()=>Link.on&&Link.refit(),60));addEventListener('focusout',()=>setTimeout(()=>Link.on&&Link.refit(),60));
@@ -454,7 +454,7 @@ const HOST={open:()=>S.in&&!$('hi').open,busy:()=>busy,/* a swipe to another gam
  grave:()=>view==='talk'&&(Think.kind==='grave'||talk.said.some(t=>SERIOUS.test(t))),share,
  pause:()=>{Sound.on&&Sound.toggle(false);Voice.stop();pen?.end();unhear()},
  resume:loud=>{if(loud!==Sound.on)Sound.toggle(loud);bell();pump()}};
-const boot=d=>{Safe.init({S:()=>S,call:Link.save,codes:Link.codes,merge,restore,dump:()=>JSON.stringify(S),ask:c=>{claim=c},changed:()=>{if(view==='mine'&&!busy)panel()}});if(d?.at&&PLACES[d.at]&&!P(d.at).q)at=d.at;if(expect()&&!(S.live&&Date.now()-S.live.t<36e5))S.env='hall';Link.wait=true;short();speak(hello1(),who(at));draw();hello();
+const boot=d=>{Sound.toggle(Feed.sound);Safe.init({S:()=>S,call:Link.save,codes:Link.codes,merge,restore,dump:()=>JSON.stringify(S),ask:c=>{claim=c},changed:()=>{if(view==='mine'&&!busy)panel()}});if(d?.at&&PLACES[d.at]&&!P(d.at).q)at=d.at;if(expect()&&!(S.live&&Date.now()-S.live.t<36e5))S.env='hall';Link.wait=true;short();speak(hello1(),who(at));draw();hello();
  Feed.start(HOST);Link.start({ready,mail:m=>{mail.push(...Feed.take(m));$('play').textContent='See the answer';pump()},waiting:()=>!!asked||Feed.asking(),here:()=>S.in&&!Link.poster,spot:()=>Feed.spot()||{at,who:who(at)},alone:()=>{Link.wait=false;panel();Feed.hello()},lost:()=>{if(view==='room')notice('The game can’t reach its server right now. The doors still work.')},fit:()=>{keyed();short();bell();if(!busy)art();ending();hello();Feed.fit()}})};
 const hello=()=>{if(!S.in&&!Link.poster&&!$('hi').open)$('hi').showModal();if(Link.poster&&$('hi').open)$('hi').close()};
 $('full').addEventListener('click',()=>Link.full());$('play').addEventListener('click',()=>Link.full());

@@ -37,6 +37,7 @@ const open=(id,pack,box,host)=>{
  const tell=(k,...a)=>{try{return game?.[k]?.(...a)}catch(e){console.error(e)}};
  const P={get paused(){return paused},get root(){return root},shell,
   pause(){if(paused)return;tell('save');tell('pause');since=performance.now();paused=true;for(const j of frames.values())cancelAnimationFrame(j.r);for(const c of clocks.values()){clearTimeout(c.r);c.left=Math.max(0,c.left-(since-c.from))}for(const s of songs)s.suspend().catch(()=>{});shell.classList.add('still')},
+  sing(){if(!paused)for(const s of songs)if(s.state!=='running')s.resume().catch(()=>{})},
   resume(){if(!paused)return;off+=performance.now()-since;paused=false;for(const k of [...frames.keys()])beat(k);for(const k of [...clocks.keys()])wind(k);for(const s of songs)s.resume().catch(()=>{});shell.classList.remove('still');tell('resume')},
   stop(){P.pause();tell('stop');gone.abort();frames.clear();clocks.clear();for(const s of songs)s.close().catch(()=>{});for(const c of root.querySelectorAll('canvas')){for(const k of ['webgl2','webgl']){const g=c.getContext(k);if(g){g.getExtension('WEBGL_lose_context')?.loseContext();break}}c.width=c.height=1}root.replaceChildren();shell.remove();game=null}};
  let game;try{game=Codes[id](w);P.game=game;if(!game)throw Error(id+' did not say window.Game = {…}');game.start(host)}catch(e){try{P.stop()}catch{}throw e}

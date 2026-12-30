@@ -31,7 +31,7 @@ The code ends with `window.Game = {…}`. The feed calls:
 | `start(host)` | Once, at the start. Draw the first screen, then call `host.ready()` |
 | `play()` | They tapped the play button |
 | `pause()`, `resume()` | It went out of sight, or came back. Clocks, timers, frames and music are stopped for you |
-| `sound(on)` | The one sound switch for all games. Off until somebody turns it on |
+| `sound(on)` | The one sound switch for all games. On until somebody turns it off |
 | `save()` | Just before every pause. `localStorage` is the game's own drawer |
 | `stop()` | It is being taken out. Let go of everything |
 
