@@ -17,7 +17,7 @@ Later, to update it, upload the new files to the same repository. Cloudflare put
 
 ## Part 2: play
 
-Open your web address and tap the two buttons: **Add to Claude**, then **Play!** If Claude asks permission, choose **Always allow**. On a computer the game opens beside the chat where Claude supports it. On a phone, tap the big **PLAY** to fill the screen.
+Open your web address and tap the two buttons: **Add to Claude**, then **Play!** If Claude asks permission, allow it. Then type in Claude's own message box to chat. On a computer the game opens beside the chat where Claude supports it. On a phone, tap the big **PLAY** to fill the screen.
 
 Do the first button in a web browser. After that it works in the Claude app too.
 
@@ -27,10 +27,10 @@ Send them your web address. It is the same two buttons for them.
 
 ## Good to know
 
-- **Always allow.** Claude asks before it passes on a message typed in the game, and can ask again before it answers there. Choose **Always allow** each time it asks, not "Allow once", and it should stop asking. If a phone only offers "Allow once", open claude.ai in a web browser, go to Customize, Connectors, Quest island, and set its tool permissions to **Always allow**. Typing or dictating straight into Claude's own message box also works, and the answer still appears in the game.
+- **Fewer permission questions.** When the game is large, people type in Claude's own message box, which needs no permission for the message. The answer still appears in the game. Buttons tapped in the game send a message for the player, so Claude asks first, and some phones only offer "Allow once". Claude can also ask before it uses the game's answers or maps. For those, people can choose **Always allow**, or set it under Customize, Connectors, Quest island.
 - **One-press shortcut.** On accounts that have it, Quest island is listed on Claude's Artifacts page, where people can open it or pin it to the sidebar. After an update this can take about two hours to appear. To see it sooner, open the connector in Claude and choose **Refresh tools list** from its three-dot menu.
 - **Past chats.** The Library asks Claude to look through the person's own past chats. That needs a paid Claude plan with "Search and reference chats" switched on.
-- **What you store.** Messages typed in the game, Claude's answers, maps and one-line summaries of any past chats brought into the Library. They sit in your Cloudflare account under each player's private island code. The Library map is dropped after 7 days, and an island not used for 90 days is deleted.
+- **What you store.** Messages sent from the game, Claude's answers, maps and one-line summaries of any past chats brought into the Library. They sit in your Cloudflare account under each player's private island code. The Library map is dropped after 7 days, and an island not used for 90 days is deleted.
 - **Before you open it to the public,** add your own privacy notice. You are responsible for what people type into it.
 - **Island codes.** Anyone with a player's code can read and change that island. Claude should open the same island in every chat in the same browser. On another device, the player enters their code. People who share a browser share an island.
 - **To take it offline,** delete the `quest-island` Worker in Cloudflare. That deletes the saved islands too.
