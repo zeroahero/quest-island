@@ -66,8 +66,14 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
 
 ## Good to know
 - Plain JavaScript, with nothing to install for the game itself.
-- Words are in `src/words.js`. Claude's instructions are `HOW` in `src/server.js`. Keep them
-  short, or Claude writes in the chat and covers the picture.
+- Words are in `src/words.js`. Claude's rules are `HOW` in `src/server.js`, sent once when the
+  game opens. Keep them short, or Claude writes in the chat and covers the picture.
+- Claude only gets the card for the character (`PEOPLE`) and topic (`TOPICS`) on screen, both
+  in `src/words.js`. `about()` in `src/game.js` puts them in the quiet note. Don't send all of
+  them at once. Theo and Odell need cards before their rooms open.
+- Answers should notice something first, and most, not all, end with a question. When a talk
+  winds down the character says they're here for the player: never tells them to go, never
+  pushes for more.
 - If the tools in `src/server.js` change, players may need to choose "Refresh tools list"
   in Claude and start a new chat.
 - No `</script` inside any script file. The build stops if it finds one.

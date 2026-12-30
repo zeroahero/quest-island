@@ -3,9 +3,11 @@ import {readFileSync,writeFileSync} from 'node:fs';import vm from 'node:vm';
 const f=n=>readFileSync(new URL('src/'+n,import.meta.url),'utf8'),put=(s,k,v)=>s.replaceAll(k,()=>v);
 let page=f('index.html').replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,n)=>`<style>\n${f(n)}</style>`).replace(/<script src="([^"]+)"><\/script>/g,(_,n)=>{const s=f(n);if(/<\/script/i.test(s))throw Error(n+' would end the page early');return `<script>\n${s}</script>`});
 if(/ (src|href)="(?!data:)/.test(page.replace(/<script>[\s\S]*?<\/script>/g,'')))throw Error('something is still loaded from outside the page');
-const {P,L}=vm.runInNewContext(f('words.js')+';({P:PEOPLE,L:PLACES})'),open=Object.values(L).filter(p=>!p.soon);
+const {P,L,C}=vm.runInNewContext(f('words.js')+';({P:PEOPLE,L:PLACES,C:cards})'),open=Object.values(L).filter(p=>!p.soon);
 let s=f('server.js');
-s=put(s,'__CAST__',JSON.stringify(Object.values(P).map(p=>`${p.name} (${p.like.toLowerCase()})`).join(', ')));
+/* the cards for each room and who can be sitting in it */
+const host=p=>p.who||host(L[p.up]),pairs=open.flatMap(p=>(p.id==='hall'?['robot','bea','wren']:[host(p)]).map(w=>[p.id+'/'+w,C(w,p.id)]));
+s=put(s,'__CARDS__',JSON.stringify(Object.fromEntries(pairs)));
 s=put(s,'__DOORS__',JSON.stringify(open.map(p=>p.id)));
 s=put(s,'__MAP__',JSON.stringify(open.map(p=>`${p.id}=${p.q?L[p.up].name+', ':''}${p.name}`).join('; ')));
 s=put(s,'__ICON__',JSON.stringify(readFileSync(new URL('src/icon.png',import.meta.url)).toString('base64')));

@@ -9,14 +9,14 @@ const caps=()=>app.getHostCapabilities()||{};
 /* answers wait on the server until the game picks them up */
 const every=()=>{const n=Date.now();return h.waiting()?1500:n<eager?2500:n-touched<18e4?5000:n-touched<18e5?12000:5e4};
 const poll=async()=>{if(polling||!L.code)return;polling=true;clearTimeout(timer);const c=L.code;
- try{if(!document.hidden){const r=await app.callServerTool({name:'game_sync',arguments:{room_code:c,island_code:c,known,ready:h.here()}});
+ try{if(!document.hidden){const r=await app.callServerTool({name:'game_sync',arguments:{room_code:c,island_code:c,known,ready:h.here(),...h.spot()}});
   if(c===L.code&&!r.isError){lost=0;const m=(r.structuredContent?.mail||[]).filter(x=>x&&x.id>known&&typeof x.text==='string');if(m.length){known=Math.max(...m.map(x=>x.id));keep();touched=Date.now();h.mail(m)}}}}catch{if(++lost===4)h.lost()}
  polling=false;timer=setTimeout(poll,every())};
 L.poll=()=>{eager=Date.now()+18e4;clearTimeout(timer);timer=setTimeout(poll,1200)};
 const begin=(code,since)=>{const s=seen().find(x=>x.code===code);L.code=code;known=s?+s.known||0:since;L.on=true;told='';eager=Date.now()+18e4;keep();h.ready(code);poll()};
 
 /* what Claude is told quietly, and what the player says out loud */
-L.tell=async t=>{t=`The little room. room_code: ${L.code}. ${t}`;if(!L.on||t===told||!caps().updateModelContext)return;told=t;try{await app.updateModelContext({content:[{type:'text',text:t}]})}catch{told=''}};
+L.tell=async t=>{t=`The little room. room_code: ${L.code}.\n${t}`;if(!L.on||t===told||!caps().updateModelContext)return;told=t;try{await app.updateModelContext({content:[{type:'text',text:t}]})}catch{told=''}};
 L.send=async(text,where,extra)=>{touched=Date.now();try{const quiet=caps().updateModelContext,t=text.replace(/\n{4,}/g,'\n\n\n').replace(/[ \t]{65,}/g,' ');
  const r=await app.sendMessage({role:'user',content:[{type:'text',text:`${t}\n(The little room: ${where}${quiet?'':`. room_code ${L.code}. ${extra}`})`}]});clearTimeout(timer);poll();return !r?.isError}catch{return false}};
 

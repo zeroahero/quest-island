@@ -258,8 +258,9 @@ setInterval(()=>{if(!busy&&view==='room')art()},6e5);
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 const title=()=>P(at).q?P(P(at).up).name+', '+P(at).name:placeName(),name=()=>who(at)==='robot'?'the robot':nm(who(at));
 const past=l=>l.map(p=>`${day(p.t)}, ${P(p.at).name}, with ${nm(p.who)}: ${p.said.slice(-4).map(t=>`"${t}"`).join(' ')}${p.step?` Small step they chose: "${p.step}"${p.tried?' (done)':''}.`:''}`).join('\n');
+const clock=()=>{const h=new Date().getHours();return h<5?'the middle of the night':h<8?'early morning':h<12?'morning':h<17?'afternoon':h<21?'evening':'late evening'};
 const about=()=>{const w=who(at),l=S.pages.filter(p=>p.at===at&&!p.hush&&p.t<(talk?.visit??1/0)).slice(-3),show=talk&&talk.phase!=='help';
- return `On screen: ${view==='mine'?'their own room':`${title()} (room id ${at})`}. You speak as ${nm(w)} (${PEOPLE[w].like.toLowerCase()}).${S.them?` They call their partner their ${S.them}.`:''}`
+ return `${cards(w,at)}${view==='mine'?' They are looking at their notebooks.':''}\nIt is ${clock()}. ${S.pages.some(p=>Date.now()-p.t>108e5)?'They have been here before.':'This looks like their first visit.'}${S.them?` They call their partner their ${S.them}.`:''}`
  +(show&&talk.log.length?`\nThe talk so far, some of it ready-made:\n${talk.log.slice(-10).map(x=>(x[0]==='me'?'Player: ':'You: ')+x[1]).join('\n')}`:'')
  +(talk&&l.length?`\nTheir notebook for this topic, from earlier visits:\n${past(l)}`:'')};
 let sh;const share=()=>{clearTimeout(sh);if(Link.on)sh=setTimeout(()=>Link.tell(about()),350)};
@@ -315,7 +316,7 @@ const resume=code=>{const l=S.live;S.live=null;
    if(talk.phase==='wait'){const id=asked=S.sent.findLast(x=>!x.done)?.id||Date.now();poke1=setTimeout(()=>{if(asked===id)giveUp(LOST)},45e3)}}
   else if(view!=='talk'){const was=[at,talk];at=l.at;talk={...blank(),...l.talk};keepIt();[at,talk]=was}}};
 const boot=d=>{if(d?.at&&PLACES[d.at]&&!P(d.at).q)at=d.at;Link.wait=true;short();speak(hello1(),who(at));draw();hello();
- Link.start({ready,mail:m=>{mail.push(...m);$('play').textContent='See the answer';pump()},waiting:()=>!!asked,here:()=>S.in&&!Link.poster,alone:()=>{Link.wait=false;panel()},lost:()=>{if(view==='room')speak('I can’t reach the server right now. The doors still work.',who(at))},fit:()=>{keyed();short();bell();if(!busy)art();ending();hello()}})};
+ Link.start({ready,mail:m=>{mail.push(...m);$('play').textContent='See the answer';pump()},waiting:()=>!!asked,here:()=>S.in&&!Link.poster,spot:()=>({at,who:who(at)}),alone:()=>{Link.wait=false;panel()},lost:()=>{if(view==='room')speak('I can’t reach the server right now. The doors still work.',who(at))},fit:()=>{keyed();short();bell();if(!busy)art();ending();hello()}})};
 const hello=()=>{if(!S.in&&!Link.poster&&!$('hi').open)$('hi').showModal();if(Link.poster&&$('hi').open)$('hi').close()};
 $('full').addEventListener('click',()=>Link.full());$('play').addEventListener('click',()=>Link.full());
 boot();

@@ -16,6 +16,10 @@ The only button at the top is the sound. With it on, the characters read their l
 
 A line at the top points up to Claude's own bar and asks the player to allow permissions. Only the player can do that. The line goes away for good when Claude's first answer reaches the game.
 
+## What Claude is told
+
+The rules for how to talk are sent once, when the game opens. After that a quiet note carries only what matters now: a card for the character on screen, a card for the topic, and the talk so far. It changes when the player moves. The card also goes back with the first answer in each room, in case the note gets lost.
+
 ## Taps and permission
 
 Claude asks the player before a game may send a message for them, and the game can't switch that off. So most taps send nothing. First questions are ready-made, and for the rest the player's own Claude writes the reply behind each suggestion ahead of time, during the talk. The game plays that reply at once and quietly tells Claude what was said. A tap only sends a message when there is no reply ready, when the words sound serious, or for "What do you think?". Typing in Claude's own box is the player's own message.
@@ -26,7 +30,7 @@ Open the web address and tap the two buttons: **Add to Claude**, then **Open it*
 
 ## Good to know
 
-- **What is kept.** Notebooks and settings stay in the player's browser or app. Claude is shown what they tap in a talk, that topic's notebook and sometimes one line from an earlier talk. Claude's answers, with a one-line note of what the player said and the character's line about it, wait on the server under a private code and are deleted about an hour after the last one. The talk itself is an ordinary Claude chat, so it stays in the player's Claude history.
+- **What is kept.** Notebooks and settings stay in the player's browser or app. Claude is shown what they tap in a talk, that topic's notebook, sometimes one line from an earlier talk, the time of day, and whether they have been here before. Claude's answers, with a one-line note of what the player said and the character's line about it, wait on the server under a private code and are deleted about an hour after the last one. The talk itself is an ordinary Claude chat, so it stays in the player's Claude history.
 - **Care.** It is for adults. The characters are not therapists and never claim to be. If someone may be in danger, the game shows phone numbers and leaves that line out of the notebook.
 - **Before you open it to the public,** add your own privacy notice, with who runs the site and how to reach them.
 
@@ -36,7 +40,7 @@ Edit the files in `src/`, run `node build.mjs`, and commit `worker.js` too. Clou
 
 | File | What it holds |
 | --- | --- |
-| `src/words.js` | Every room, character and ready-made line. `HUBS` lists the places you swipe between |
+| `src/words.js` | Every room, character and ready-made line, and the cards that tell Claude how each character talks and what each topic is about. `HUBS` lists the places you swipe between |
 | `src/game.js` | How the game plays |
 | `src/link.js` | How the game talks to Claude |
 | `src/server.js` | The server, Claude's instructions and the start page |

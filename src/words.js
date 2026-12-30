@@ -1,16 +1,17 @@
 // The ready-made lines: rooms, doors, first questions. Claude only answers once someone sits down and talks.
 // {p} becomes the word the player picked for their partner.
 const HELP='I’m putting the notebook down for this one. You deserve to be safe. Here’s who can help, right now.';
+// card is how Claude plays them. Claude only ever sees the card of whoever is on screen.
 const PEOPLE={
- robot:{name:'The robot',like:'Shows you round'},
- mara:{name:'Mara',like:'Warm, easy to talk to'},
- bea:{name:'Bea',like:'Has seen it all'},
- jules:{name:'Jules',like:'Charming, honest'},
- ines:{name:'Ines',like:'Calm, sees both sides'},
- cleo:{name:'Cleo',like:'Frank, never awkward'},
- theo:{name:'Theo',like:'Dry, practical'},
- wren:{name:'Wren',like:'Patient, hands-on'},
- odell:{name:'Odell',like:'Plain, never judges'}};
+ robot:{name:'The robot',card:'Curious and a bit literal. Notices small details. Finds people wonderful and slightly puzzling. Sample: "You said fine twice. I have learned to ask about that."'},
+ mara:{name:'Mara',card:'Warm and quick, like a friend across a café table. Notices who gets mentioned and who doesn’t. Sample: "You told me about everyone but you."'},
+ bea:{name:'Bea',card:'Unshockable, with kitchen-table wisdom. Teases kindly. Notices what people put up with. Sample: "Love, that’s not a small thing. You just said it in a small voice."'},
+ jules:{name:'Jules',card:'Charming, and honest about the awkward bits. Notices mixed signals, theirs included. Never flirts. Sample: "You checked your phone four times. For someone you’re not bothered about."'},
+ ines:{name:'Ines',card:'Calm and exact. Curious about both sides without taking one. Notices words like always and again. Sample: "‘Again’ is doing a lot of work there."'},
+ cleo:{name:'Cleo',card:'Frank and relaxed. Says the awkward word first so they don’t have to. Never explicit. Sample: "Nobody taught us how to say this out loud. Try it badly first."'},
+ wren:{name:'Wren',card:'Slow and patient. Thinks in seasons and small jobs. Notices what’s growing. Sample: "Some things only look finished in winter."'},
+ // their rooms aren't open yet, so they have no card
+ theo:{name:'Theo'},odell:{name:'Odell'}};
 // The same four doors, seen from three places. Swipe to move between them.
 const HUBS={
  hall:{name:'Front hall',who:'robot',say:'Hello. Which door today?'},
@@ -42,6 +43,25 @@ const PLACES={
  confidence:{name:'Confidence',up:'sex',color:'#f0b93a',keep:'mirror',q:'When you feel unsure, whose voice is in your head?',a:[['I don’t like how I look','That voice is loud for a lot of people. When do you feel at home in your body?','care'],['I’m out of practice','You’re not alone in that. What would make it feel less like a test?','smile'],['Someone was unkind once','That can echo for years. What do you wish you’d heard instead?','care']],n:['That voice doesn’t always tell the truth.','Nobody’s keeping score.','Their words. Not yours to keep.']},
  changes:{name:'When it changes',up:'sex',color:'#5d6fc0',wet:1,keep:'moon',q:'Did it change slowly, or all at once?',a:[['After a baby','Everything moves after a baby. What do you miss, and what don’t you?','care'],['After an illness or new medicine','That’s worth asking a doctor about. What’s been hardest for you?','care'],['We just stopped','It happens quietly. Has either of you said it out loud?','care']],n:['Everything’s new. Be patient with both of you.','Your body has been busy. Go gently.','Stopped isn’t the same as finished.']}};
 for(const k in PLACES)PLACES[k].id=k;
+// What Claude is told about each topic: what it is often really about, and what to be careful of. Only the one on screen is sent.
+const TOPICS={
+ parents:'wanting to be seen as an adult, or worry as they age. Don’t push making up.',
+ kids:'guilt, tiredness, being needed all day. Don’t judge their parenting.',
+ siblings:'old roles, and who does the caring. Don’t pick a favourite.',
+ friends:'drifting apart, or always being the one who asks. Don’t just say "join a club".',
+ fresh:'hope, and fear of looking foolish. Don’t predict how it will go.',
+ exes:'missing who they were, not only the person. Don’t push moving on. Watch for fear.',
+ apps:'feeling judged, boredom, hope wearing thin. Don’t coach tricks.',
+ single:'other people’s opinions, or freedom and loneliness together. Don’t treat it as a problem to fix.',
+ args:'feeling unheard, fairness, who gives way. Don’t take sides. Watch for fear.',
+ close:'being a team, and small daily attention. Don’t blame either person.',
+ trust:'wanting to feel safe, and not knowing. Don’t say who’s lying. Watch for control.',
+ next:'different speeds, and fear of asking. Don’t push yes or no.',
+ talking:'fear of hurting them or being turned down. Never explicit.',
+ different:'feeling unwanted, or feeling pressed. Nobody owes anybody sex.',
+ confidence:'old comments, comparing, their body. Don’t comment on looks.',
+ changes:'health, age, children, stress, grief. Suggest a doctor for pain or sudden change.'};
+const cards=(who,at)=>`You are ${who==='robot'?'the robot':PEOPLE[who].name}. ${PEOPLE[who].card}\n${TOPICS[at]?'Topic':'Room'}: ${PLACES[at].name} (room id ${at}).${TOPICS[at]?` Often really about ${TOPICS[at]}`:''}`;
 /* The ending question is always bold. Claude may also put **two stars** round a word or two, which come out in bold italics: more than that is left plain */
 const plain=t=>t.replace(/\*\*/g,''),asks=t=>{const l=[...t.matchAll(/(?:\b(?:Mr|Mrs|Ms|Dr)\.|[^.!?\n]|[.!?](?!["”’).!?]*(?:\s|$)))+[.!?]+["”’)]*/g)],i=l.findLastIndex(x=>/\?["”’).!?]*$/.test(x[0]));if(i<0||i<l.length-2)return [0,0];const x=l[i];return [x.index+x[0].search(/\S/),x.index+x[0].length]};
 const rich=t=>{const p=t.split(/\*\*([^*\n]{1,40})\*\*/),marks=[];let s='',few=p.length<=5;p.forEach((x,i)=>{const n=s.length;s+=plain(x);if(i%2&&few)marks.push([n,s.length])});const [from,to]=asks(s);
