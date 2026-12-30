@@ -377,9 +377,12 @@ const past=l=>l.map(p=>`${day(p.t)}, ${P(p.at).name}, with ${nm(p.who)}: ${p.sai
 const clock=()=>{const h=new Date().getHours();return h<5?'the middle of the night':h<8?'early morning':h<12?'morning':h<17?'afternoon':h<21?'evening':'late evening'};
 /* Claude has its own long answers in the chat already */
 const brief=t=>t.length>460?t.slice(0,220).trimEnd()+' … '+t.slice(-200).trimStart():t;
+/* Claude's own answers and anything sent to it are in the chat already. What it can't have seen: the first line at the table, and taps the game answered from Claude's prepared replies.
+   heard marks the log at Claude's last answer. The tap being sent right now is in the message itself */
+const unheard=()=>{const l=talk.log.filter(x=>!x[2]);return talk.phase==='wait'&&l.at(-1)?.[0]==='me'?l.slice(0,-1):l},heard=()=>{talk.met=true;talk.log=talk.log.map(x=>[x[0],x[1],1])};
 const about=()=>{const w=who(at),l=S.pages.filter(p=>p.at===at&&!p.hush&&p.t<(talk?.visit??1/0)).slice(-3),show=talk&&talk.phase!=='help';
  return `${cards(w,at)}${view==='mine'?' They are looking at their notebooks.':''}\nIt is ${clock()}. ${S.pages.some(p=>Date.now()-p.t>108e5)||Object.values(S.people).some(p=>p.since&&Date.now()-p.since>108e5)?'They have been here before.':'This looks like their first visit.'}${S.them?` They call their partner their ${S.them}.`:''}${view==='room'&&at==='hall'&&S.env==='hall'&&guest&&guest.at!=='hall'?` You are waiting for them with their notebook: last time they talked about ${P(guest.at).name}. If they carry on with that, set go to ${guest.at}.${shy(guest.at)?' Others may see the screen, so don’t name it before they do.':''}`:''}`
- +(show&&talk.log.length?`\nThe talk so far${talk.log.length>10?', from the last few lines':''}:\n${talk.log.slice(-10).map(x=>(x[0]==='me'?'Player: ':'You: ')+brief(x[1])).join('\n')}`:'')
+ +(show&&unheard().length?`\nSaid since your last answer${talk.met?', with your prepared replies':''}:\n${unheard().map(x=>(x[0]==='me'?'Player: ':'You: ')+brief(x[1])).join('\n')}`:'')
  +(show&&Table.reading?`\nThey have ${Table.reading==='me'?'their own book':S.people[Table.reading]?.name+'’s book'} open and are reading it.`:'')
  +(talk?.phase==='help'?'':'\n'+Books.note(S,{front:view==='talk'?Table.front():[],at,bring:show?talk.bring:'',torn:Table.torn,hush:talk?.hush,wing:wing(at)||''}))
  +(show&&talk.before?`\nFrom an earlier visit, in ${talk.before}. Bring it up only if it fits.`:'')
@@ -444,7 +447,7 @@ const pump=()=>{if(mail.length&&Stroll.busy){Stroll.skip();return setTimeout(pum
   if(note)learn(note);const hi=list([m.hello],140,1)[0],sign=list([m.sign],12,1)[0];if(hi&&!GRIM(hi))talk.hello=clean(hi);if(sign&&NAMED.test(sign)&&!SERIOUS.test(sign)&&tagged(at)&&(!m.from||m.from===at))talk.sign=sign;
   const last=S.sent.findLast(x=>x.done);S.sent=S.sent.filter(x=>!x.done||x===last);
   if(aside)jot(aside);
-  talk.phase='claude';talk.mood=MOODS.includes(m.mood)?m.mood:'care';lighten(talk.mood);Sound.fx('ding');talk.log.push(['them',text]);speak(tidy(m.text),who(at),true)}
+  talk.phase='claude';talk.mood=MOODS.includes(m.mood)?m.mood:'care';lighten(talk.mood);Sound.fx('ding');talk.log.push(['them',text]);heard();speak(tidy(m.text),who(at),true)}
  const yay=talk.cheer;talk.mine=talk.cheer=false;draw();if(help)return;m.people=arr(m.people).filter(e=>Object.keys(obj(e)).length).map(e=>Object.fromEntries(Object.entries(e).filter(([k,v])=>typeof v==='string'||v===true||Array.isArray(v))));if(m.people.length){const sad=x=>heavy(x)||SERIOUS.test(e?.text||'');Table.take(Books.apply(S,m.people,{hard:sad,grim:GRIM,seed:m.id,wing:wing(at)||''}),m.people.some(sad));save();share()}if(yay)cheer()};
 setInterval(pump,400);
 /* the small print, one tap from the welcome */
