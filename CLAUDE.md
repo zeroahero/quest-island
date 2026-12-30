@@ -177,6 +177,13 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - If what is stored or shown to Claude changes, update the privacy wording in the welcome
   (`src/index.html`), the start page (`src/server.js`) and README.md.
 
+## Projects being got ready for the game
+- Each one is on its own branch, `night-N`, in `projects/night-N/`, with a `HANDOFF.md`. It never goes to `main` from there:
+  a finished one is moved into `games/` and joins the feed.
+- This repository can be read by anyone: no passwords, keys or private details, on any branch.
+- Gemini reviews them: the owner types `/gemini-review night-N` in Antigravity, opened on this repository. Claude's side is
+  `.agents/skills/gemini-review/for-claude.md`; its test is `python3 -B .agents/test_gemini_handoff.py`.
+
 ## Good to know
 - The walk knows no room by name. `Room` in `src/rooms.js` puts the furniture in groups (`data-p`: corner,
   seat, mid, side, sofa, rest) and the walk uses those, so a new room works by itself if it keeps them.
