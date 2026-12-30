@@ -253,7 +253,7 @@ const tell=(t,raw)=>{speak(raw?tidy(t):t,who(at),raw);talk.log.push(['them',raw?
 const hear=async c=>{const ids=about1(c.say,c.who);busy=true;talk.log.push(['me',c.say]);talk.said.push(c.say);talk.unsent.push(c.say);learn(c.say);talk.again='';talk.phase='busy';talk.mood='write';draw();Table.reach(ids);await wait(1500);
  talk.mood=c.mood||'care';lighten(talk.mood);talk.phase='claude';talk.choices=c.next||[];busy=false;tell(c.reply,true);if(c.keep&&ids.length===1)keepLine({who:ids[0],story:c.keep});draw()};
 /* whose books does this belong in? A tap says so at once, because Claude marked it or a name is in it. Typed words are only known when the answer comes */
-const about1=(t,w)=>{const p=w&&(Books.real(S,w)||Books.find(S,w));return [...new Set([...w==='me'?['me']:p?[p.id]:[],...Books.spot(S,t)])].slice(0,2)};
+const about1=(t,w)=>{const p=w&&(Books.real(S,w)||Books.same(S,w));return [...new Set([...w==='me'?['me']:p?[p.id]:[],...Books.spot(S,t)])].slice(0,2)};
 /* lines for the books, as Claude wrote them. A line about something grim is kept, but plainly: no sketch, nothing moving */
 const heavy=e=>GRIM([e.story,e.fact,e.loose].join(' ')),keepLine=e=>Table.take(Books.apply(S,[e],{hard:heavy,grim:GRIM,wing:wing(at)||''}),heavy(e));
 /* the host's own line about it goes straight into the notebook */
@@ -427,7 +427,7 @@ const pump=()=>{if(mail.length&&Stroll.busy){Stroll.skip();return setTimeout(pum
  talk.help=!!help;talk.choices=nodes(arr(m.choices).map((c,i)=>({say:c,reply:arr(m.replies)[i],...obj(arr(m.more)[i])})));talk.unsent=[];talk.told=true;talk.again='';const step=list([m.step],90,1)[0];if(step)talk.stepped=step;
  if(help){/* what they said is kept in the person's book, and nowhere else. Never in the player's own */const ev=Books.apply(S,arr(m.people).filter(e=>obj(e).who!=='me'),{hard:true,grim:GRIM,seed:m.id,wing:wing(at)||''});Table.take(ev,true);hushed();talk.phase='claude';talk.mood='care';speak(tidy(m.text),who(at),true)}
  else{const note=list([m.note],90,1)[0];if(!waited)S.typed++;const aside=list([m.aside],110,1)[0];if(!waited&&note){talk.said.push(note);S.sent.push({at,t:Date.now(),text:note,done:true})}else if(waited&&talk.mine&&note&&talk.said.at(-1)?.length>90){talk.said[talk.said.length-1]=note;e.text=note}
-  if(note)learn(note);const hi=list([m.hello],140,1)[0],sign=list([m.sign],12,1)[0];if(hi&&!GRIM(hi))talk.hello=clean(hi);if(sign&&NAMED.test(sign)&&!SERIOUS.test(sign)&&tagged(at)&&(!m.from||m.from===at))talk.sign=sign;
+  if(note)learn(note);const hi=list([m.hello],140,1)[0],about=arr(m.people).filter(obj),sign=list([m.sign||(about.some(x=>heavy(obj(x)))?'':Books.sign(S,at,about))],12,1)[0];if(hi&&!GRIM(hi))talk.hello=clean(hi);if(sign&&NAMED.test(sign)&&!SERIOUS.test(sign)&&tagged(at)&&(!m.from||m.from===at))talk.sign=sign;
   const last=S.sent.findLast(x=>x.done);S.sent=S.sent.filter(x=>!x.done||x===last);
   if(aside)jot(aside);
   talk.phase='claude';talk.mood=MOODS.includes(m.mood)?m.mood:'care';lighten(talk.mood);Sound.fx('ding');talk.log.push(['them',text]);heard();speak(tidy(m.text),who(at),true)}

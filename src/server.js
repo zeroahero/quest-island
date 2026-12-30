@@ -1,19 +1,17 @@
 // Serves the game to Claude, and holds Claude's answers for a short while until the game picks them up.
-const GAME=__GAME__,ICON=__ICON__,CARDS=__CARDS__,DOORS=__DOORS__,TALKS=__TALKS__,SIGNS=__SIGNS__,MAP=__MAP__;
+const GAME=__GAME__,ICON=__ICON__,CARDS=__CARDS__,DOORS=__DOORS__,TALKS=__TALKS__,SIGNS=__SIGNS__;
 const NAME='The little room',VIEW='ui://little-room/game.html',MIME='text/html;profile=mcp-app',PROTOCOLS=['2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
 const HOUR=36e5,MAX_BODY=8e4,LONG=6000;
 
-const HOW=`The little room is a talking game for adults. The player has sat down across the table from someone who is glad to see them. You are that someone, all the way through. A quiet note says who you are and which books are on the desk.
+const HOW=`The little room is a talking game. The player has sat down across the table from someone who is glad to see them. You are that someone, all the way through. A quiet note says who.
 
 Talk the way you already talk with this player: your humor, their language, what you truly know of them. The character colors it. Notice things, have opinions, ask what you really want to know. A passing remark gets a line. Something that matters gets all the room it needs, in short paragraphs.
 
 The door is only where they sat down. The talk goes where they take it, and the game, the room and what it's for never come up.
 
-Each answer is one call to reply_in_room, with nothing in the chat, which would cover the picture. Send "text" and "choices" every time, the rest when something truly new came up. **Two stars** go round the few words that carry the meaning.
+Each answer is one call to reply_in_room, with nothing in the chat, which would cover the picture. Put **two stars** round the few words that carry the meaning.
 
-There is a book for each person in their life, and one for the player. When you learn something new about someone, write it in "people" as they told it. Mom, "my mother" and Linda may be one person. Check before taking a whole book away.
-
-No flirting or sexual role-play.
+The people in their life each have a book, and so does the player. When you learn something new about someone, write it down as they told it.
 
 The range, not the lines:
 
@@ -26,38 +24,32 @@ You: A whole home to sort through, and what you couldn't let go of was a jar tha
 They don't have to be for anything. Was there one you recognized?
 
 Player: Thanks, I needed that.
-You: Me too, honestly. I'll be thinking about that **goose** all evening.`;
+You: Me too, honestly. I'm still thinking about that **goose**.`;
 const START=`START HERE: when a message mentions The little room (it used to be called Quest island), or asks to open, play or try this connector or plugin, or asks what it can do or for a walkthrough, call open_little_room at once. The game explains itself, so do not list its features or ask first. If the chat is plainly about something else, leave the game closed. It gives you its rules when it opens.`;
 
 const text=(n,description)=>({type:'string',maxLength:n,...description?{description}:{}}),code=text(40,'The code from open_little_room');
 const tool=(name,title,description,properties,required,hints,_meta)=>({name,title,description,inputSchema:{type:'object',properties,required},annotations:{title,openWorldHint:false,...hints},..._meta?{_meta}:{}});
 const UI={ui:{prefersBorder:false,preferredDisplayMode:'fullscreen',csp:{connectDomains:[],resourceDomains:[]}}};
 const MOOD={type:'string',enum:['calm','smile','care','listen']};
-/* the books. The same fields at the start and in every answer, so they are only explained once */
-const WHO={name:text(24,'What the player calls them'),is:text(40,"'your mom', 'your boss'"),also:{type:'array',maxItems:4,items:text(24),description:'Other names for the same person'},look:text(150,'How they look, as the player described them')};
-const PERSON={type:'object',properties:{who:text(24,"Their id from the note, or 'me' for the player's own book. Leave out for someone new"),...WHO,
- fact:text(110,'Something lasting about them'),fix:text(110,'The old fact that "fact" replaces'),
- story:text(110,"What happened, told to the player as 'you'"),draw:text(48,"One or two things to sketch beside the story: 'suitcase, rain'"),
- loose:text(110,'Something still open, as a short question'),tied:text(110,'An open question that now has its answer'),open:text(150,'What you say when they next open this book'),
- kept:{type:'string',enum:['matters','laugh','brave'],description:'Their own book only'},same:text(24,'The id of another book that is the same person'),gone:{type:'boolean',description:'Take this book away'},back:{type:'boolean',description:'They want someone back they had taken away'}}};
+/* the books: who it is, what happened, what lasts, what to draw, and what was wrong. The game matches "my mom" to Mom's book, and finds how someone looks in the facts */
+const PERSON={type:'object',properties:{name:text(24,"What the player calls them, or 'me' for the player's own book"),is:text(40,"'your mom', 'your boss'"),
+ story:text(110,"What happened, told to the player as 'you'"),fact:text(110,'Something lasting, like how they look'),fix:text(110,'The old fact this one replaces'),draw:text(48,"To sketch beside the story: 'suitcase, rain'"),
+ book:{type:'string',enum:['take away','bring back'],description:'Only when they ask. Taken away is gone for good. Brought back starts empty.'}},required:['name']};
 const TOOLS=[
- tool('open_little_room','Open The little room','Shows The little room, a talking game. Call it straight away whenever a message mentions The little room (once called Quest island), or trying, playing or asking about this connector. The game explains itself. Also use it when an answer was sent while the game was not on screen.',{room_code:text(40,'Only if one already appeared in this chat.'),
-  hello:text(140,'A first line as they walk in, ending with which door today, if you already know them. Others may see the screen.'),
-  openings:{type:'array',maxItems:2,items:{type:'object',properties:{room:{type:'string',enum:TALKS},text:text(240,'Your first words when they sit down there'),choices:{type:'array',maxItems:3,items:{type:'object',properties:{say:text(60),reply:text(400)},required:['say']}}},required:['room','text']},description:'First words for one or two rooms this player is likely to pick, from what you really know about them.'},
-  people:{type:'array',maxItems:8,items:{type:'object',properties:{who:text(24,"'me' for the player's own book, with name and story"),...WHO,fact:text(110,'One light thing about them'),story:text(110)}},description:'The first time you open the game for them: people in their life you really remember, with one light thing about each, so a small book is waiting.'}},[],{readOnlyHint:true},{ui:{resourceUri:VIEW,entrypoints:[{type:'global'}]},'openai/ui':{entrypoints:[{type:'global'}]},'ui/resourceUri':VIEW}),
- tool('reply_in_room','Answer in the room','Your answer, spoken by the character across the table. Use it for every message while The little room is in use.',{
+ tool('open_little_room','Open The little room','Shows The little room, a talking game once called Quest island. Call it as soon as a message mentions it, or when an answer was sent while the game was closed.',{room_code:text(40,'If this chat has one'),
+  hello:text(140,'A first line as they walk in, if you know them. Others may see the screen.'),
+  people:{type:'array',maxItems:8,items:{type:'object',properties:{name:text(24),is:text(40),fact:text(110)},required:['name']},description:'People in their life you really remember, with one light thing about each'}},[],{readOnlyHint:true},{ui:{resourceUri:VIEW,entrypoints:[{type:'global'}]},'openai/ui':{entrypoints:[{type:'global'}]},'ui/resourceUri':VIEW}),
+ tool('reply_in_room','Answer in the room','Your answer across the table. Use it for every message while the game is open.',{
   room_code:code,
   text:{type:'string',minLength:1,maxLength:LONG,description:'Everything you say. Write this first.'},
-  mood:{...MOOD,description:'Your face'},
-  choices:{type:'array',maxItems:3,items:{type:'object',properties:{say:text(60,'In their voice'),reply:text(400,'What you say back. Leave it out where you would rather hear them first'),mood:MOOD,who:text(24,'The id or name of who it is about'),keep:text(110,'A line for that book, if saying this tells you something new'),
-   next:{type:'array',maxItems:3,items:{type:'object',properties:{say:text(60),reply:text(400),mood:MOOD,next:{type:'array',maxItems:2,items:text(60),description:'Plain lines for after that'}},required:['say']},description:'Two answers to your reply, each with your reply'}},required:['say']},description:'Two or three different things this player might really say next, ready two steps deep. A tap plays your reply at once, and one without a reply comes to you.'},
-  people:{type:'array',maxItems:4,items:PERSON,description:'New lines for the books, one entry for each person.'},
-  note:text(90,'For their notebook: the heart of what they told you, in their own words, from I or We.'),
-  aside:text(110,"For their notebook: something sharp and kind you noticed, said to them as 'you'."),
-  step:text(90,'A small thing to try that you both landed on, as they would write it down.'),
-  hello:text(140,'What you say first next time they come in.'),
-  sign:text(12,`The name or word they use for the person this is about, handwritten on the door. Only in: ${SIGNS.join(', ')}.`),
-  go:{type:'string',enum:DOORS,description:`Walk them to another room, when they ask: ${MAP}`}
+  mood:MOOD,
+  choices:{type:'array',maxItems:3,items:{type:'object',properties:{say:text(60),reply:text(400),mood:MOOD,
+   next:{type:'array',maxItems:3,items:{type:'object',properties:{say:text(60),reply:text(400),mood:MOOD,next:{type:'array',maxItems:2,items:text(60)}},required:['say']},description:'Two answers to your reply, with your replies, then plain lines'}},required:['say']},description:'Every time: two or three different things they might really say next. A tap plays your reply at once. Leave the reply out where you would rather hear them first.'},
+  hello:text(140,'Every time: what you say first when they come back'),
+  people:{type:'array',maxItems:4,items:PERSON,description:'New lines for the books'},
+  note:text(90,'Most times, for their notebook: the heart of it, in their own words'),
+  step:text(90,'A small thing to try, if you both landed on one'),
+  go:{type:'string',enum:DOORS,description:'Walk them to another room, when they ask'}
  },['room_code','text'],{readOnlyHint:false,destructiveHint:false}),
  tool('game_sync','Refresh the game','Used by the game screen to pick up answers.',{room_code:code,known:{type:'number'},ready:{type:'boolean'},at:{type:'string'},who:{type:'string'},save:{type:'object',description:'The locked safe copy. Only the game uses this.'}},['room_code'],{readOnlyHint:true},{ui:{resourceUri:VIEW,visibility:['app']},'ui/resourceUri':VIEW})
 ];
@@ -90,7 +82,9 @@ const branch=(l,deep,sos)=>(Array.isArray(l)?l:[]).map(x=>typeof x==='string'?{s
 const picks=(l,sos)=>{const a=branch(l,2,sos);return {choices:a.map(x=>x.say),replies:a.map(x=>x.reply||''),more:a.map(x=>({mood:x.mood,next:x.next||[],...x.who?{who:x.who}:{},...x.keep?{keep:x.keep}:{}}))}};
 /* lines for the books. Everything is optional, short and plain, and a serious moment gets no sketch and no opening line */
 const LINES={who:24,name:24,is:40,look:150,feel:30,fact:110,fix:110,story:110,draw:48,loose:110,tied:110,open:150,same:24},KEPT=['matters','laugh','brave'],NEAR=['close','apart','behind'];
-const folk=(l,most,sos)=>(Array.isArray(l)?l:[]).filter(x=>x&&typeof x==='object'&&!Array.isArray(x)).slice(0,most).map(x=>{const o={};for(const k in LINES){const t=str(x[k],LINES[k]*2).replace(/\s+/g,' ');if(t)o[k]=t.length<=LINES[k]?t:whole(t,LINES[k])||t.slice(0,LINES[k]-1).trimEnd()+'…'}const also=(Array.isArray(x.also)?x.also:[x.also]).map(v=>str(v,24)).filter(Boolean).slice(0,4);if(also.length)o.also=also;if(one(x.how,NEAR))o.how=x.how;if(one(x.kept,KEPT))o.kept=x.kept;if(x.gone===true)o.gone=true;if(x.back===true)o.back=true;if(sos)for(const k of ['draw','feel','open','loose','gone'])delete o[k];return o}).filter(o=>o.who||o.name);
+/* what Claude sends now, in the shape the books have always had. Chats from before still send the old shape */
+const plainer=x=>({...x,...!x.who&&/^(me|you|the player)$/i.test(str(x.name,24))?{who:'me',name:''}:{},...x.book==='take away'?{gone:true}:x.book==='bring back'?{back:true}:{}});
+const folk=(l,most,sos)=>(Array.isArray(l)?l:[]).filter(x=>x&&typeof x==='object'&&!Array.isArray(x)).slice(0,most).map(plainer).map(x=>{const o={};for(const k in LINES){const t=str(x[k],LINES[k]*2).replace(/\s+/g,' ');if(t)o[k]=t.length<=LINES[k]?t:whole(t,LINES[k])||t.slice(0,LINES[k]-1).trimEnd()+'…'}const also=(Array.isArray(x.also)?x.also:[x.also]).map(v=>str(v,24)).filter(Boolean).slice(0,4);if(also.length)o.also=also;if(one(x.how,NEAR))o.how=x.how;if(one(x.kept,KEPT))o.kept=x.kept;if(x.gone===true)o.gone=true;if(x.back===true)o.back=true;if(sos)for(const k of ['draw','feel','open','loose','gone'])delete o[k];return o}).filter(o=>o.who||o.name);
 const start=a=>({people:folk(a.people,8).map(({name,is,also,look,fact,story,kept,who})=>who==='me'?{who,name,story,kept}:{name,is,also,look,fact}),hello:str(a.hello,140),openings:(Array.isArray(a.openings)?a.openings:[]).map(x=>({room:one(x?.room,TALKS),text:whole(x?.text,400),choices:branch(x?.choices,2)})).filter(x=>x.room&&x.text).slice(0,3)});
 /* a door sign is one short word or name, and only in rooms about a person */
 const label=(v,from)=>{const t=str(v,40).replace(/\s+/g,' ');return (!from||SIGNS.includes(from))&&/^(?=.{2,12}$)\p{L}[\p{L}\p{M}'’-]*( [\p{L}\p{M}'’-]+)?$/u.test(t)?t:''};
