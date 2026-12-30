@@ -100,6 +100,8 @@ dialog .sheet h2{font-size:31px}dialog .sheet+.sheet{margin-top:12px}
 /* the wall runs right up behind the header, and the topic's name hangs on it like a door sign. --hd is where the header ends */
 .talk header,.talk main{grid-column:1}.talk header{grid-row:1;align-self:start;padding-top:calc(10px + var(--st,0px))}.talk main{grid-row:1/-1}
 .talk header h1,.talk.dark header h1{flex:0 1 auto;margin-right:auto;padding:5px 12px 6px;border:2.6px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);font-size:15px}.wide.talk header h1{margin-left:max(0px,calc(50vw - var(--aw)/2 - 54px))}
+/* in a few topics the crisis number hangs under the sign from the start */
+#ring{position:absolute;left:62px;top:calc(var(--st,0px) + 39px);padding:2px 9px 3px;border:2px solid var(--ink);border-radius:9px;background:var(--paper);color:var(--ink);font-size:12.5px;line-height:1.25;white-space:nowrap}#ring::after{content:"";position:absolute;inset:-6px -4px -14px}.talk header:has(#ring:not([hidden])) h1{align-self:flex-start;margin-top:-5px}.wide.talk #ring{left:calc(62px + max(0px,50vw - var(--aw)/2 - 54px))}
 .room:not(.hub) #scene{touch-action:pan-y}
 .talk #art{margin:0;transform:none;translate:0;inset:var(--at,0px) auto 0 50%;margin-left:calc(var(--aw,0px)*-.5)}
 .talk #bubble{top:auto;bottom:calc(100% - var(--by) + 2px);min-height:0}.talk #bubble span,.talk #bubble.long span{max-height:calc(var(--by) - var(--hd) - 56px)}.talk #bubble.long{bottom:calc(100% - var(--by) - 24px)}.talk #bubble.long span{max-height:calc(var(--by) - var(--hd) - 30px)}

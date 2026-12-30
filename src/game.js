@@ -6,7 +6,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,calm?Math.min(ms,120):ms));
 const KEY='little-room-1',MOODS=['calm','smile','care','listen'],TERMS=['boyfriend','girlfriend','husband','wife','partner'],fresh=()=>({in:false,them:'',lamps:{},env:'hall',walks:0,quiet:0,mused:{lines:[],acts:[]},starts:null,nudged:false,mem:{},pages:[],live:null,sent:[],skip:null,typed:0,allowed:false});
 const has=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k),obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},arr=v=>Array.isArray(v)?v:[],words=l=>arr(l).filter(t=>typeof t==='string');
 /* a door's sign is one short word or name, and never on Partner or Sex life or anything under them */
-const NAMED=/^(?=.{2,12}$)\p{L}[\p{L}\p{M}'’-]*( [\p{L}\p{M}'’-]+)?$/u,tagged=id=>has(PLACES,id)&&!!PLACES[id].person&&!shy(id),shy=id=>{for(let p=id;p;p=PLACES[p].up)if(p==='partner'||p==='sex')return true;return false};
+const NAMED=/^(?=.{2,12}$)\p{L}[\p{L}\p{M}'’-]*( [\p{L}\p{M}'’-]+)?$/u,tagged=id=>has(PLACES,id)&&!!PLACES[id].person&&!shy(id),shy=id=>['partner','sex','health','money'].some(k=>under(id,k)),
+ /* is this room behind that door? */under=(id,k)=>{for(let p=id;p;p=PLACES[p].up)if(p===k)return true;return false},
+ /* the sex life, health and money rooms keep what is said in them to themselves */
+ wing=id=>['sex','health','money'].find(k=>under(id,k));
 /* what the player might say next, as Claude wrote it: {say, reply, mood, next}. Two replies deep, then plain words */
 const nodes=(l,deep=3)=>arr(l).map(x=>typeof x==='string'?{say:x}:obj(x)).filter(x=>typeof x.say==='string'&&x.say.trim()).slice(0,3).map(x=>({say:x.say.trim().slice(0,60),...typeof x.reply==='string'&&x.reply.trim()?{reply:x.reply,mood:MOODS.includes(x.mood)?x.mood:'',next:deep>1?nodes(x.next,deep-1):[]}:{}}));
 const only=(o,f)=>Object.fromEntries(Object.entries(obj(o)).filter(([k,v])=>f(k,v)));
@@ -45,7 +48,7 @@ const welcome=(ms=620)=>{const k=spotKey();if(opened!==k)opened='';if(!k||opened
  welcome.t=setTimeout(()=>{if(busy||opened||k!==spotKey()||Link.poster)return;opened=k;$('art').querySelectorAll('[data-door]').forEach(g=>{if(!P(g.dataset.door).soon)setTimeout(()=>{if(!busy&&g.isConnected&&opened===k){Sound.fx('creak');Doors.swing(g,Doors.OPEN,calm?0:420)}},calm?0:g.dataset.i*90)});setTimeout(learnt,calm?0:750)},calm?0:ms)};
 /* the first time a sign has a new name, the printed one turns over */
 const learnt=()=>{if(busy||view!=='room')return;const l=[...$('art').querySelectorAll('[data-sign]')].filter(g=>g.querySelector('.new'));if(!l.length&&!calm)return;l.forEach(g=>g.classList.add('learn'));if(l.length)Sound.fx('scratch');const here=P(at).doors||[];S.pages.forEach(p=>{if(here.includes(p.at))delete p.fresh});save()};
-const roomO=(v=view,env=S.env)=>({open:!!opened&&opened===spotKey()&&v==='room'&&env===S.env,who:at==='hall'?inHall(env):who(at),book:v==='room'&&at==='hall'&&env==='hall'&&guest?P(guest.at).color||'#a58fd0':'',signs:signsNow(),px:roomK(),wide:$('scene').clientWidth/roomK(),scene:v!=='mine'&&at==='hall'?env:'',time:time(),season:seasonNow(),lit:lit(),lamp:lamp(),books:v==='mine'?topics():[]});
+const roomO=(v=view,env=S.env)=>({open:!!opened&&opened===spotKey()&&v==='room'&&env===S.env,who:at==='hall'?inHall(env):who(at),book:v==='room'&&at==='hall'&&env==='hall'&&guest?P(guest.at).color||'#a58fd0':'',signs:signsNow(),px:roomK(),wide:$('scene').clientWidth/roomK(),scene:v!=='mine'&&at==='hall'?env:'',time:time(),season:seasonNow(),lit:lit(),lamp:lamp(),books:v==='mine'?books():[]});
 const roomK=()=>Math.min(($('scene').clientWidth||390)/414,(view==='talk'?496:$('art').clientHeight||496)/496)||1;
 const pane=i=>i?Room('hall',roomO('room',SPOTS[i])):Room('mine',roomO('mine'));
 /* the neighbours wait on either side, ready to be swiped in */
@@ -59,7 +62,9 @@ const frame=()=>{const e=$('scene'),w=e.clientWidth||390,v=k=>parseFloat(documen
  const rows=wide?[3,2].find(n=>fit(n)>=.5)||1:Math.max(1,(tight?2:H>=730?3:H>=535?2:1)-(lend?1:0)),T=Link.keys?8:base+rows*pitch,k=Link.keys?Math.max(talk?.long?.35:Math.min(w,500)/850,(H-B-T)/405):tight?Math.max(.36,(H-B-T)/405):Math.max(.42,Math.min(w/520,(H-B-T)/405)),by=top+B+Math.max(0,H-T-B-405*k)*.6,W=wide?Math.min(w-28,840*k):w,over=wide?top:0,x=215-W/k/2,y=228-(by-over)/k;
  return {k,by,W,x,y,rows,H,top,over,pitch,tight,wide,box:`${x.toFixed(1)} ${y.toFixed(1)} ${(W/k).toFixed(1)} ${((full-over)/k).toFixed(1)}`}};
 /* one notebook for each topic, in the order they were started */
-const shelf=id=>P(id).q?id:'hall',topics=()=>[...new Set(S.pages.map(p=>shelf(p.at)))];
+const shelf=id=>P(id).q?id:'hall',topics=()=>[...new Set(S.pages.map(p=>shelf(p.at)))],
+/* there is space for sixteen. After that, topics from one room share a notebook, starting with the room that has the most */
+ books=()=>{let l=topics();while(l.filter(id=>id!=='hall').length>16){const n={};let k='';for(const id of l)if(P(id).q){const u=P(id).up;n[u]=(n[u]||0)+1;if(!k||n[u]>n[k])k=u}const i=l.findIndex(id=>id===k||P(id).up===k&&P(id).q);l=l.map((id,j)=>j===i?k:id).filter((id,j)=>j===i||!(id===k||P(id).up===k&&P(id).q))}return l};
 const idle=()=>!['busy','wait','help'].includes(talk.phase);
 const dress=()=>{const v=view;document.body.className=[v,time(),time()==='night'?'dark':'',talk?'m-'+talk.mood:'',hub()?'hub':'',talk?.phase==='help'?'sos':'',document.body.classList.contains('going')?'going':''].join(' ');const s=SKY[time()];document.body.style.setProperty('--top',s.top);document.body.style.setProperty('--low',s.low);
  $('allow').hidden=!Link.below||!S.in||S.allowed||talk?.phase==='help';document.documentElement.classList.toggle('asks',!$('allow').hidden)};
@@ -70,7 +75,7 @@ const art=()=>{const v=view;if(v==='talk')stage();else{dress();drawn=roomK()}
  sides();corner();
  if(talk&&['busy','wait'].includes(talk.phase))mull();else if(Think.on&&Think.kind!=='quiet')Think.stop();
  if(Think.on)strike(Think.pose);
- Sound.place(v==='mine'?'mine':root(at),v==='talk'&&raining());ending()};
+ $('ring').hidden=v!=='talk'||!P(at).sos||talk.phase==='help';Sound.place(v==='mine'?'mine':root(at),v==='talk'&&raining());ending()};
 /* how light the talk feels, from 0 to 1. The rain on the window follows it slowly. While phone numbers show it never brightens */
 let under=null;const raining=()=>P(at).wet&&(talk?.light||0)<.6,shown01=()=>parseFloat(getComputedStyle($('scene')).getPropertyValue('--light'))||0;
 const sky=()=>{const e=$('scene');if(talk!==under){under=talk;e.classList.remove('cheer');e.classList.add('now');e.style.setProperty('--light',talk?.light||0);void shown01();e.classList.remove('now')}else if(talk)e.style.setProperty('--light',talk.light)};
@@ -174,8 +179,12 @@ const float=([a,t])=>{const box=$('th');if(!box)return;const all=[...box.querySe
  const b=document.createElement('button');b.className='t';b.dataset.a=a;b.dataset.r=zig++%4;b.innerHTML=`<span>${esc(say(t))}</span><i></i>`;box.append(b);/* only a finger needs the snapping. Left on, it would pull the list back to the last one */box.style.scrollSnapType='none';box.scrollTop=box.scrollHeight;
  if(ghost){ghost.style.top=was.get(old)+box.scrollTop+'px';box.append(ghost);setTimeout(()=>ghost.remove(),450)}
  if(!calm)all.forEach(e=>{const d=e.isConnected?was.get(e)-y(e):0;if(d)e.animate({translate:[`0 ${d}px`,'0 0']},{duration:650,easing:'cubic-bezier(.22,.9,.3,1)'})});edges()};
+const NUMBERS={
+ crisis:'<p class="big">Call or text 988</p><p>US, free, day or night. Elsewhere, findahelpline.com lists numbers for your country. In danger now? Call 911, or 999 or 112.</p>',
+ partner:'<p class="big">Call 1-800-799-7233</p><p class="big">or text START to 88788</p><p>US, free, day or night. Elsewhere, findahelpline.com lists numbers. In danger now? Call 911, or 999 or 112.</p>',
+ gambling:'<p class="big">Call 1-800-697-3738</p><p>1-800-MY-RESET: for gambling. US, free, day or night.</p><p class="big">Or call or text 988</p><p>Elsewhere, findahelpline.com lists numbers. In danger now? Call 911, or 999 or 112.</p>'};
 const talkPanel=()=>{const el=$('panel'),k=talk.phase,w=who(at),n=nm(w),l=thoughts(),key=[k,at,F.rows,talk.log.length,S.typed<3,Link.on,!!Link.keys,l.map(x=>x[1]).join('|')].join('~');if(el.dataset.k===key)return;el.dataset.k=key;clearInterval(beat);
- if(k==='help'){el.innerHTML=`<div class="card">${talk.help==='crisis'?'<p class="big">Call or text 988</p><p>US, free, day or night. Elsewhere, findahelpline.com lists numbers for your country. In danger now? Call 911, or 999 or 112.</p>':'<p class="big">Call 1-800-799-7233</p><p class="big">or text START to 88788</p><p>US, free, day or night. Elsewhere, findahelpline.com lists numbers. In danger now? Call 911, or 999 or 112.</p>'}${talk.help==='crisis'?'':'<p>I haven’t written this one down, in case someone else looks at your phone.'+(talk.told?' Your message is still in the Claude chat, so you may want to delete that chat.':'')+'</p>'}</div><div class="row">${btn('more','I’m OK to keep talking')}${btn('leave','Leave','b go')}</div>`;return}
+ if(k==='help'){el.innerHTML=`<div class="card">${NUMBERS[talk.help]}${talk.help==='crisis'&&P(at).line==='gambling'?'<p>For gambling, 1-800-697-3738 is free too.</p>':''}${talk.help==='crisis'?'':'<p>I haven’t written this one down, in case someone else looks at your phone.'+(talk.told?' Your message is still in the Claude chat, so you may want to delete that chat.':'')+'</p>'}</div><div class="row">${btn('more','I’m OK to keep talking')}${btn('leave','Leave','b go')}</div>`;return}
  if(k==='busy'||k==='wait'){el.innerHTML=`<div id="tail" class="in">${trail}</div>`;return}
  el.innerHTML=`<div id="th" style="--rows:${F.rows};--pitch:${F.pitch}px"></div><div id="tail">${trail}${Link.on?S.typed<3?'<button data-a="below" aria-label="Type or talk in Claude’s text box, just below">or say it your own way<svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M6.500 1.500V13M1.500 8.500L6.500 13.500L11.500 8.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'':Link.wait?'':'<span>Not connected to Claude here</span>'}<span class="heard">${esc(cap(n))} is listening<i class="dot3"><u></u><u></u><u></u></i></span></div>`;
  const box=$('th'),tail=$('tail'),end=performance.now()+3e4+(turn?.L.s.length||0)*90,fits=Math.min(F.rows,l.length);let i=0,own=!tail.querySelector('button'),next=performance.now()+BEAT;zig=0;
@@ -200,7 +209,7 @@ const sheet=g=>`<article class="sheet"><h2>${esc(P(g.at).q?P(g.at).name:'Just ta
 /* ---- moving around ---- */
 const show=async(fromDoor)=>{draw();if(!calm)await $('art').animate([{transform:`scale(${fromDoor?.86:1.1})`,opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.8,.3,1)'}).finished};
 const go=async id=>{const p=P(id);if(busy)return;
- if(p.soon){const d=$('art').querySelector(`[data-door="${id}"]`);notice(`${p.name} isn’t open yet. We’re starting with Relationships.`);if(d){Sound.fx('knock');if(!calm)Doors.rattle(d)}return}
+ if(p.soon){const d=$('art').querySelector(`[data-door="${id}"]`);notice(`${p.name} isn’t open yet.`);if(d){Sound.fx('knock');if(!calm)Doors.rattle(d)}return}
  busy=true;clearTimeout(welcome.t);const from=at,enter=()=>{opened='';at=id;p.q?sit():(view='room',talk=null,speak(p.say,who(id)))};
  if(calm){enter();busy=false;speak(line,who(at),true);return show(true)}
  const n=S.walks++,quick=walked.has(id);walked.add(id);
@@ -226,8 +235,8 @@ const back=()=>{if(busy)return;const b=$('back');b.classList.add('op');setTimeou
 
 /* ---- talking ---- */
 const blank=()=>{const t=Date.now();return {phase:'ask',mood:'calm',said:[],log:[],unsent:[],choices:[],asides:[],again:'',light:0,hello:'',sign:'',page:t,visit:t}};
-/* one line from an earlier talk somewhere else, for Claude to bring up if it fits. Talks that showed phone numbers never are, and the sex life rooms keep theirs to themselves */
-const earlier=()=>{const g=S.pages.findLast(g=>g.at!==at&&!g.hush&&!g.told&&Date.now()-g.t>108e5&&Date.now()-g.t<60*864e5&&(root(g.at)!=='sex'||root(at)==='sex')&&g.said.some(t=>!CHECK.includes(t)));if(!g)return '';g.told=true;const t=g.said.find(t=>!CHECK.includes(t));return `${P(g.at).name}, with ${nm(g.who)}: "${t.length>90?t.slice(0,88).trimEnd()+'…':t}"`};
+/* one line from an earlier talk somewhere else, for Claude to bring up if it fits. Talks that showed phone numbers never are, and the sex life, health and money rooms keep theirs to themselves */
+const earlier=()=>{const g=S.pages.findLast(g=>g.at!==at&&!g.hush&&!g.told&&Date.now()-g.t>108e5&&Date.now()-g.t<60*864e5&&(!wing(g.at)||wing(g.at)===wing(at))&&g.said.some(t=>!CHECK.includes(t)));if(!g)return '';g.told=true;const t=g.said.find(t=>!CHECK.includes(t));return `${P(g.at).name}, with ${nm(g.who)}: "${t.length>90?t.slice(0,88).trimEnd()+'…':t}"`};
 /* coming back to a topic. Claude may have left a hello for this visit, used once */
 const hello2=()=>{const l=S.pages.filter(p=>p.at===at&&p.hello&&!p.hush&&p.who===who(at)),g=l.at(-1);if(!g||g.t>=born&&Date.now()-g.t<36e5)return '';const h=g.t>S.quiet&&Date.now()-g.t<60*DAY&&!GRIM(g.hello)?g.hello:'';l.forEach(p=>delete p.hello);return h};
 /* does the hello ask about the small step? Then the answers are about the step too */
@@ -243,7 +252,7 @@ const tell=(t,raw)=>{speak(raw?tidy(t):t,who(at),raw);talk.log.push(['them',raw?
 const hear=async c=>{busy=true;talk.log.push(['me',c.say]);talk.said.push(c.say);talk.unsent.push(c.say);learn(c.say);talk.again='';talk.phase='busy';talk.mood='write';draw();await wait(1500);
  talk.mood=c.mood||'care';lighten(talk.mood);talk.phase='claude';talk.choices=c.next||[];busy=false;tell(c.reply,true);draw()};
 /* the game's own help: the numbers, at once, with nothing written down */
-const sos=()=>{talk.phase='help';talk.mood='care';hushed();talk.help='partner';talk.told=false;talk.choices=[];speak(HELP,who(at));draw()};
+const sos=()=>{const k=P(at).line||'partner';talk.phase='help';talk.mood='care';hushed();talk.help=k;talk.told=false;talk.choices=[];speak(k==='partner'?HELP:CRISIS,who(at));draw()};
 /* the host's own line about it goes straight into the notebook */
 const jot=t=>{talk.asides=[...talk.asides,say(t)].slice(-5)};
 const CHECK={includes:t=>/^(I tried (it|the small thing)|A bit better$|About the same$)/.test(t)},topic=()=>talk.said.find(t=>!CHECK.includes(t));
@@ -263,7 +272,7 @@ const spotAt=(x,y)=>{const a=$('art').getBoundingClientRect();return [a.left+(x-
 
 /* ---- cards ---- */
 const card=(h,hold)=>{const d=$('card');d.dataset.hold=hold?1:'';d.innerHTML=h+`<div class="row" style="margin-top:14px"><button class="b go" data-close>Close</button></div>`;if(!d.open)d.showModal();d.scrollTop=0};
-const book=id=>{const l=S.pages.filter(p=>shelf(p.at)===id).reverse();if(!l.length)return $('card').close();card(l.map(sheet).join(''))};
+const book=id=>{const l=S.pages.filter(p=>shelf(p.at)===id||id!=='hall'&&P(p.at).q&&P(p.at).up===id).reverse();if(!l.length)return $('card').close();card(l.map(sheet).join(''))};
 const help=()=>card(`<h2>Talk to a real person</h2><p>Everyone in here is made up. They listen, but they aren’t therapists and can’t treat anything.</p><p class="big">US: call or text 988, any time.</p><p>In danger now? Call 911, or 999 or 112 elsewhere.</p><p>Not safe with a partner? In the US, call 1-800-799-7233 or text START to 88788.</p><p>Outside the US, findahelpline.com lists numbers for your country.</p>`,1);
 
 const tear=g=>{S.pages=S.pages.filter(p=>p!==g);/* the name leaves the door, even if an older page has it too */if(g.sign)S.pages.forEach(p=>{if(p.at===g.at&&p.sign===g.sign){delete p.sign;delete p.fresh}});if(guest?.t===g.t)guest=null;remem(g.at);S.sent.forEach(x=>{if(g.said.includes(x.text))x.text=''});Sound.fx('page')};
@@ -314,6 +323,7 @@ $('art').addEventListener('click',e=>poke(e.target));
 /* the first time, the row leans over to show there is more */
 const nudge=()=>{if(S.nudged||calm)return;setTimeout(()=>{if(S.nudged||busy||!S.in||!hub()||$('card').open||Link.poster)return;S.nudged=true;save();const k=[0,-58,-58,0];[$('art'),...$('sides').children].forEach(e=>{const n=+e.dataset.d||0,r=getComputedStyle(e).transform,b=r==='none'?'':r;e.animate(k.map(x=>({transform:`translateX(${x}px) ${b}`})),{duration:1000,easing:'ease-in-out'})})},1500)};
 $('art').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke(e.target)}});
+$('ring').addEventListener('click',()=>help());
 $('panel').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.classList.contains('t')&&!busy){if(b.classList.contains('gone'))return;said(b)}run(b.dataset.a,b.textContent)});
 /* a tapped thought flies over to whoever is listening */
 const said=b=>{if(calm)return;const a=b.getBoundingClientRect(),[x,y]=spotAt(215,430),c=b.cloneNode(true);c.style.cssText=`position:fixed;z-index:9;left:${a.left}px;top:${a.top}px;width:${a.width}px;bottom:auto;right:auto;margin:0;animation:none;pointer-events:none`;document.body.append(c);c.animate([{transform:'none',opacity:1},{opacity:1,offset:.6},{transform:`translate(${x-a.left-a.width/2}px,${y-a.top-a.height/2}px) scale(.3)`,opacity:0}],{duration:520,easing:'cubic-bezier(.5,0,.7,.6)'}).finished.finally(()=>c.remove())};

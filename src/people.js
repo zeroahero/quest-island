@@ -105,6 +105,8 @@ const robot=m=>{
 <g ${EYES} fill="${g}" stroke="none"><g class="pupil" style="--f:1">${pair(eyes,m==='smile'?125:124)}</g></g><g fill="none" stroke="#ffd04a" stroke-width="5"><circle cx="126" cy="124" r="21"/><circle cx="174" cy="124" r="21"/><path d="M147 122h6"/></g>
 ${brow?`<g fill="none" stroke-width="5">${pair(`<path d="${brow}"/>`,m==='listen'?79:75)}</g>`:''}<g class="mouth">${m==='smile'?'<path d="M134 171Q150 176 166 171Q164 188 150 188T134 171Z" fill="#74283a" stroke-width="3"/><g fill="#ff9f8a" stroke="none"><ellipse cx="108" cy="172" rx="10" ry="6"/><ellipse cx="192" cy="172" rx="10" ry="6"/></g>':`<path d="${lips}" fill="none"/>`}</g></g></g></g>`};
 
+/* stand-ins, until these seven have a picture of their own */
+for(const [k,like,top] of [['theo','ines','#3f7f8c'],['kofi','jules','#d9824a'],['yasmin','mara','#4fa79b'],['charlie','wren','#4c6fb8'],['marisol','mara','#58b37c'],['freya','ines','#c94f7c']])CAST[k]={...CAST[like],top};
 window.Portrait=(id,mood='calm')=>{const m=BROW[mood]?mood:'calm';return CAST[id]?person(CAST[id],m):robot(m)};
 Portrait.look={robot:{metal:1}};
 for(const k in CAST)Portrait.look[k]={skin:CAST[k].skin,sleeve:CAST[k].top,bare:!!CAST[k].bare,cuff:CAST[k].cuff};
