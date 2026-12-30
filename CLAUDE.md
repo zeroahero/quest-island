@@ -25,27 +25,41 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
 - One place to type: Claude's own text box. No text box in the game.
 - Sound is the only button at the top. No menu.
 - Few buttons. Things on screen should explain themselves.
-- Suggestions float up as thoughts. Most taps send no message, because each message makes
-  Claude ask the player for permission. The reply to a tap is already in the game:
-  - First suggestions in each topic: written by us in `src/words.js`, the same for everyone.
-  - Suggestions after Claude answers: written by the player's own Claude during the talk.
-    Each one arrives with its reply attached (`choices` in `src/server.js`), and the game
-    shows that reply when it is tapped.
-  - After a ready-made reply, the suggestions must answer the question just asked. For our own
-    replies they are the topic's `f` list in `src/words.js`: one list for each answer in `a`,
-    each item `[tap, reply, face, notebook line]`, and an empty list for a help answer.
-  - After a follow-up, after a reply Claude wrote ahead, or where `f` is missing, they are "What do
-    you think?", "I'm not sure" and "Something else", which brings back the topic's unused answers.
+- Claude does all the talking. No reply from a character is ever written by us. The game is the
+  player's own Claude, so a canned reply would give it away. What is ours in `src/words.js`: door
+  names, the questions on the doors, room hellos, the player's own first lines, help, and the short
+  pause lines in `src/think.js`. The "ours" test checks this.
+- Suggestions float up as thoughts:
+  - First ones in each topic: plain player lines (`a`). A tap goes to Claude. Never add a reply.
+  - After Claude answers: written by Claude with its answer (`choices` in `src/server.js`), each
+    with its reply, two steps deep. The game plays those at once, sends nothing, and tells Claude
+    quietly what was said. When they run out, the tap goes to Claude.
   - If a suggestion has no reply, or the words sound serious, the tap goes to Claude.
+- The character is a light layer on the player's own Claude: its tone, humour, language and what it
+  knows about them come first. Cards say who someone is and what they notice, not how they speak.
+  British charm is fine, but no words an American wouldn't know.
+- Answers match the moment: short for light things, real depth when it is needed. A long answer
+  comes in parts (`fold` and `page` in `src/game.js`), never over the face, never in tiny text,
+  never to scroll. Suggestions wait for the last part. Help numbers show with the first.
+- As the game opens, Claude may add a hello and first words (`hello`, `openings`) in the same call.
+  Nothing private in the hall (`HUSH` in `src/game.js`).
+- When Claude can't be reached, the game says so in its own small print (`notice`), with no name on
+  it, and offers "Try again". Never a stand-in line from a character. A message Claude is still
+  holding is never sent twice.
 - Suggestions wait one beat after the last word is written or read out (`BEAT` in
   `src/game.js`), then rise one at a time: one beat after a short one, up to three after a
   long one. "or say it your own way" comes last, in bold. They are gone while the player types.
 - If there are more suggestions than fit, they take turns. Scrolling up and down over them
   shows the earlier ones. Up and down anywhere else stays free for other games later.
-- The ending question is always bold (`rich` in `src/words.js`). Claude may also pick
-  out a word or two with **two stars**, shown in bold italics. With the keyboard up, the question stays in view.
-- While waiting, show only "Bea is thinking" (or whoever it is). If nothing comes, the talk
-  quietly opens up again.
+- The ending question is always bold (`rich` in `src/words.js`). Claude also marks
+  the words that carry the meaning with **two stars**, shown in bold italics, several across a longer answer. With the keyboard up, the question stays in view.
+- While waiting, a light moment shows only "Bea is thinking" (or whoever it is). A deep one gets a
+  pause that looks real (`src/think.js`): maybe a line, a pencil to the temple, notes, a look up.
+  `depth` in `src/game.js` decides. Serious talks are still and gentle. Lines and starts don't repeat
+  until the rest are used. A finished answer never waits more than about half a second for it, and
+  help never waits. Poses are names (`data-pose` on `#scene`), drawn in `talk.js` and `style.css`.
+- The game never sees Claude's answer being written, only the finished one, so typed words can't get
+  a pause line in time. The host just jots something down, quietly, when the keyboard goes away.
 - The "allow all permissions" line hides itself after Claude's first answer.
 - Every talk saves itself. My room holds only the notebooks, help and "Empty everything".
 - Keep the space above Claude's text box empty. Claude's chat bar can cover it.
@@ -57,7 +71,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
   `src/game.js`), for 60 days. Not after a serious talk. No extra button. Partner and Sex life topics
   are not named out loud there.
 - Claude writes a `hello` for the next visit during the talk. It is used once. Without one, or if
-  it is old, the lines in `AGAIN` take turns.
+  it is old, the character asks the question on the door.
 - Signs learn people: `sign` is one short word or name, handwritten on the topic's door. Only topics
   with `person` in `src/words.js`, and never Partner or Sex life. The server and the game both check.
 - Small rewards have no words, points or streaks: the rain eases with the mood (`light`), and
@@ -91,7 +105,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
 ## Good to know
 - Plain JavaScript, with nothing to install for the game itself.
 - Words are in `src/words.js`. Claude's rules are `HOW` in `src/server.js`, sent once when the
-  game opens. Keep them short, or Claude writes in the chat and covers the picture.
+  game opens. Keep the rules short. The whole answer belongs in the game, because words in the chat cover the picture.
 - Claude only gets the card for the character (`PEOPLE`) and topic (`TOPICS`) on screen, both
   in `src/words.js`. `about()` in `src/game.js` puts them in the quiet note. Don't send all of
   them at once. Quentin, Victor, Yasmin, Freya, Kofi and Charlie need cards before their rooms open.

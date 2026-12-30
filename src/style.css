@@ -21,8 +21,13 @@ main{display:grid;min-height:0;grid-template-rows:minmax(0,1fr) auto}
 #bubble{position:absolute;z-index:3;left:50%;top:6px;transform:translateX(-50%);width:min(360px,calc(100% - 28px));min-height:74px;display:grid;align-content:center;text-align:center;background:#fff;border:3px solid var(--ink);border-radius:21px;padding:9px 16px 10px;font-weight:600;font-size:17px;line-height:1.32}
 #bubble b{display:block;font-size:14.5px;color:#a3432f}
 #bubble span{display:block;max-height:30vh;overflow:auto;white-space:pre-line;overflow-wrap:anywhere}#bubble.long{text-align:left;font-size:15.5px;font-weight:500;width:min(430px,calc(100% - 20px))}#bubble.long b{text-align:center}
-#bubble .says{font-weight:500}.says em{font-style:normal}.says strong{font-weight:700}.says .it{font-style:italic}
-.says{--a:0px;--z:0px}.says:is(.hid,.up){-webkit-mask-image:linear-gradient(#0000,#000 var(--a),#000 calc(100% - var(--z)),#0000);mask-image:linear-gradient(#0000,#000 var(--a),#000 calc(100% - var(--z)),#0000)}.says.hid{--a:26px}.says.up{--z:26px}
+#bubble .says{font-weight:500}
+/* a long answer in parts: dots by the name, and a little stack behind the bubble while there is more */
+.pips{display:inline-flex;gap:4px;margin-left:8px;vertical-align:2px;font-style:normal}.pips:empty{display:none}.pips u{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.3;transition:width .25s,opacity .25s}.pips .at{width:15px;border-radius:4px;opacity:1}
+#bubble.parts{touch-action:pan-y;cursor:pointer;transition:box-shadow .3s}#bubble.on1{box-shadow:5px 5px 0 -2.5px #fff,5px 5px 0 0 var(--ink)}#bubble.on2{box-shadow:5px 5px 0 -2.5px #fff,5px 5px 0 0 var(--ink),10px 10px 0 -5px #fff,10px 10px 0 -2.5px var(--ink)}
+/* the game speaking for itself, in small plain print, so nobody takes it for the character */
+#bubble.notice{background:var(--paper);border-style:dashed;border-width:2.4px;font-size:15px}#bubble.notice .says{font-weight:600;color:var(--soft)}#bubble.notice::after{display:none}.talk #bubble.notice{margin-bottom:14px}
+.says em{font-style:normal}.says .it em{font-style:italic}.says strong{font-weight:700}.says .it{font-style:italic}
 #bubble::after{content:"";position:absolute;left:calc(50% + 2px);bottom:-13px;width:20px;height:20px;background:#fff;border:solid var(--ink);border-width:0 3px 3px 0;transform:skewX(-18deg) rotate(45deg);clip-path:polygon(70% 0,100% 0,100% 100%,0 100%,0 70%)}
 #bubble.say{animation:say .3s both cubic-bezier(.3,1.5,.5,1)}@keyframes say{0%{transform:translateX(-50%) scale(.9);opacity:0}}
 #panel{padding:8px 14px 12px;display:grid;gap:9px;align-content:start;max-height:54vh;overflow:auto;position:relative;z-index:4}
@@ -48,6 +53,19 @@ main{display:grid;min-height:0;grid-template-rows:minmax(0,1fr) auto}
 .head{transition:transform .4s;animation:sway 6s infinite ease-in-out}@keyframes sway{50%{transform:rotate(1.1deg)}}
 .m-listen .head{animation:none;transform:rotate(-3.5deg)}.m-write .head{animation:none;transform:translateY(5px)}.m-smile .head{animation:nod .5s 2}@keyframes nod{50%{transform:translateY(5px)}}
 .m-write .pen{animation:pen .3s infinite alternate ease-in-out}@keyframes pen{to{transform:translate(-9px,4px)}}
+/* thinking before an answer. think.js picks the pose and puts its name on #scene as data-pose; everything a pose looks like is here. In [grave] talks it is all slower and smaller */
+.lift,.struck{visibility:hidden}.pupil{transition:transform .35s;transform:translate(calc(var(--px,0px)*var(--f,1)),var(--py,0px))}
+#scene[data-pose] .head{animation:none;transform:var(--tilt,none);transition:transform .55s cubic-bezier(.3,.9,.4,1)}#scene[data-pose].grave .head{transition-duration:1.1s}
+#scene[data-pose]:not([data-pose="write"],[data-pose="cross-out"]) .pen{animation:none}
+#scene:is([data-pose^="think"],[data-pose="sip"]) :is(.pen,.rest),#scene[data-pose="sip"] .cup.r{visibility:hidden}
+#scene[data-pose="think-temple"] .l-temple,#scene[data-pose="think-chin"] .l-chin,#scene[data-pose="think-lips"] .l-lips,#scene[data-pose="sip"] .l-sip{visibility:visible;animation:elbow .45s both cubic-bezier(.25,1.1,.4,1)}@keyframes elbow{0%{transform:rotate(-34deg) scale(.8)}}
+#scene[data-pose="think-temple"]:not(.grave) .tip{animation:tap 1.7s .7s infinite ease-in-out}#scene[data-pose="think-lips"]:not(.grave) .tip{animation:tap 1.1s .6s infinite ease-in-out}@keyframes tap{0%,24%,48%,100%{transform:none}12%,36%{transform:rotate(5deg)}}
+[data-pose="think-temple"]{--tilt:rotate(4deg) translate(1px,2px);--px:-3px;--py:-3px}[data-pose="think-chin"]{--tilt:rotate(3deg) translateY(4px);--px:-3px;--py:2px}[data-pose="think-lips"]{--tilt:rotate(-3deg);--px:3px;--py:-3px}
+[data-pose="look-away"]{--tilt:rotate(-5deg) translateX(-7px);--px:-5px;--py:-1px}[data-pose="look-up"]{--tilt:translateY(-4px) rotate(-1.5deg);--py:-4px}[data-pose="look-mug"]{--tilt:rotate(6deg) translate(3px,4px);--px:4px;--py:4px}
+[data-pose="look-book"]{--tilt:translateY(7px)}[data-pose="write"]{--tilt:translateY(6px) rotate(1deg)}[data-pose="cross-out"]{--tilt:translateY(6px) rotate(2deg)}[data-pose="sip"]{--tilt:translateY(-1px) rotate(-3deg)}[data-pose="still"]{--tilt:rotate(-2deg)}
+#scene[data-pose="nod"] .head{animation:slownod 1.7s both ease-in-out}@keyframes slownod{30%,70%{transform:translateY(6px)}50%{transform:translateY(1px)}}
+#scene[data-pose="write"] .pen{animation:pen .26s infinite alternate ease-in-out,along 1.9s infinite alternate linear}#scene[data-pose="write"].grave .pen{animation-duration:.42s,3s}@keyframes along{from{translate:-16px -3px}to{translate:10px 0}}
+#scene[data-pose="cross-out"] .pen{animation:strike .28s 3 alternate ease-in-out both}@keyframes strike{from{transform:translate(-22px,2px)}to{transform:translate(8px,-1px)}}#scene[data-pose="cross-out"] .struck{visibility:visible}
 .heart{position:fixed;z-index:9;pointer-events:none;width:24px;animation:rise 1.3s both ease-out}@keyframes rise{0%{transform:translate(-50%,0) scale(.4);opacity:0}25%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),-84px) scale(1);opacity:0}}
 .flake,.petal,.leaf,.firefly,.shine,.steam,.rain{animation:shimmer 3.4s infinite ease-in-out}.petal,.leaf{animation-duration:5s}.steam{animation-duration:2.6s}@keyframes shimmer{50%{opacity:.35}}
 /* the rain on the window eases as the talk gets lighter */
@@ -111,12 +129,15 @@ dialog .sheet h2{font-size:31px}dialog .sheet+.sheet{margin-top:12px}
 .sos #bubble,.sos #bubble.long{top:calc(var(--hd,0px) + 6px);bottom:auto}.sos #bubble::after{display:none}.sos #bubble span,.sos #bubble.long span{max-height:104px;font-size:15.5px}.talk.sos #panel{width:min(620px,100%);max-height:calc(100% - var(--sb,0px) - var(--hd,0px) - var(--bh,148px))}
 @media(max-height:640px){.sos .row{flex-wrap:nowrap;gap:7px}.sos .row .b{padding:6px 10px;font-size:14.5px}.sos .card{padding:9px 13px;gap:4px;font-size:14px}.sos .big{font-size:19px}.sos #bubble span{max-height:84px!important;font-size:14px!important;line-height:1.35}.talk.sos #panel{max-height:calc(100% - var(--sb,0px) - var(--hd,0px) - var(--bh,122px));padding:4px 12px 5px}}
 html:not(.keys) .wide.talk.sos #bubble{top:calc(var(--hd,0px) + 52px)}
-@media(max-height:430px){.sos .card{padding:6px 12px;gap:2px;font-size:13px;line-height:1.3}.sos .big{font-size:17px}.sos #panel{gap:5px!important;padding:2px 12px 3px!important}.sos .row .b{min-height:44px}}
+@media(max-height:430px){.sos .card{padding:6px 12px;gap:2px;font-size:13px;line-height:1.3}.sos .big{font-size:17px}.sos #panel{gap:5px!important;padding:2px 12px 3px!important}.sos .row .b{min-height:44px}
+ /* so little room: the name sits beside the words, so both buttons still fit under the number */
+ .sos #bubble,.sos #bubble.long{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;min-height:0!important;padding:4px 12px!important}.sos #bubble b{display:grid;justify-items:center;gap:3px;font-size:13px;line-height:1.2}.sos #bubble .pips{display:none}.sos #bubble span,.sos #bubble.long span{max-height:36px!important;font-size:13.5px!important;line-height:1.3;text-align:left}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 /* words arriving, and the person who says them */
 .ink{font-style:normal}.ink.off{visibility:hidden}
 .typing #bubble,.talk #bubble:not(.mull){cursor:pointer}.mouth{transform-box:fill-box;transform-origin:50% 40%}.talking .mouth{animation:chat .26s infinite alternate ease-in-out}@keyframes chat{0%{transform:scale(1,.7)}100%{transform:scale(.9,1.55)}}
 #bubble.mull{width:max-content;max-width:calc(100% - 28px);min-height:0;display:flex;align-items:center;gap:9px;padding:9px 17px;border-radius:24px;font-size:15.5px;font-weight:600;color:var(--soft)}#bubble.mull .mt{overflow:visible}
+#bubble.muse{width:max-content;max-width:min(330px,calc(100% - 28px))}#bubble.muse .dot3{display:flex;justify-content:center;margin-top:5px;color:var(--soft)}
 #bubble.mull::after{width:13px;height:13px;border-width:3px;border-radius:50%;bottom:-17px;transform:none;clip-path:none}
 .dot3{display:inline-flex;gap:4px;font-style:normal}.dot3 u{width:7px;height:7px;border-radius:50%;background:currentColor;animation:hop 1.1s infinite ease-in-out}.dot3 u:nth-child(2){animation-delay:.16s}.dot3 u:nth-child(3){animation-delay:.32s}@keyframes hop{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-5px);opacity:1}}
 #tail .heard{display:none}#tail .dot3 u{position:static}#tail span .dot3{all:unset;display:inline-flex;gap:4px}.hearing #tail .heard{display:flex}.hearing #tail>button,.hearing #tail>span:not(.heard){display:none}

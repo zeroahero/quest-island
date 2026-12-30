@@ -13,7 +13,7 @@ const poll=async()=>{if(polling||!L.code)return;polling=true;clearTimeout(timer)
   if(c===L.code&&!r.isError){lost=0;const m=(r.structuredContent?.mail||[]).filter(x=>x&&x.id>known&&typeof x.text==='string');if(m.length){known=Math.max(...m.map(x=>x.id));keep();touched=Date.now();h.mail(m)}}}}catch{if(++lost===4)h.lost()}
  polling=false;timer=setTimeout(poll,every())};
 L.poll=()=>{eager=Date.now()+18e4;clearTimeout(timer);timer=setTimeout(poll,1200)};
-const begin=(code,since)=>{const s=seen().find(x=>x.code===code);L.code=code;known=s?+s.known||0:since;L.on=true;told='';eager=Date.now()+18e4;keep();h.ready(code);poll()};
+const begin=(code,since,first)=>{const s=seen().find(x=>x.code===code);L.code=code;known=s?+s.known||0:since;L.on=true;told='';eager=Date.now()+18e4;keep();h.ready(code,s?null:first);poll()};
 
 /* what Claude is told quietly, and what the player says out loud */
 L.tell=async t=>{t=`The little room. room_code: ${L.code}.\n${t}`;if(!L.on||t===told||!caps().updateModelContext)return;told=t;try{await app.updateModelContext({content:[{type:'text',text:t}]})}catch{told=''}};
@@ -36,7 +36,7 @@ L.start=async on=>{h=on;if(window.parent===window||!window.McpApp)return h.alone
  for(const e of ['pointerdown','keydown'])addEventListener(e,()=>{touched=Date.now()},true);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});addEventListener('blur',()=>{if(L.on)L.poll()});
  let opened=false;app=new McpApp({name:'The little room',version:'1.0.0'},{availableDisplayModes:['inline','fullscreen']},{autoResize:false});
- app.addEventListener('toolresult',r=>{const d=r.structuredContent;if(opened)return;if(!d?.code)return h.lost();opened=true;begin(d.code,d.since||0)});
+ app.addEventListener('toolresult',r=>{const d=r.structuredContent;if(opened)return;if(!d?.code)return h.lost();opened=true;begin(d.code,d.since||0,d)});
  app.addEventListener('hostcontextchanged',()=>fit());
  try{await Promise.race([app.connect(),nap(12000).then(()=>{throw 0})])}catch{return h.alone()}fit();
  setTimeout(()=>{const s=seen()[0];if(!opened&&s)begin(s.code,0)},8000)};
