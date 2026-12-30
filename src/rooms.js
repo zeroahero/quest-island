@@ -38,7 +38,7 @@ const split=t=>{const w=t.split(' ');if(w.length<2||t.length<9)return [t];
 // Names hang in front of every door, so an open one never hides them. On a small screen (px is how big one unit is drawn) they
 // grow until they can be read, and move apart. A door that has learned a name shows it handwritten.
 const signs=(ids,o)=>{
- const K=Math.min(1.75,Math.max(1,12.5/16/(o.px||1))),half=Math.max(205,Math.min(300,(o.wide||0)/2-6)),
+ const K=Math.min(1.95,Math.max(1,12.5/16/(o.px||1))),half=Math.max(205,Math.min(300,(o.wide||0)/2-6)),
  S=ids.map((id,i)=>{const {name,soon}=PLACES[id],my=o.signs?.[id],L=split(name),plate=L.length*19+12+(soon?14:0),pw=Math.max(58,...L.map(l=>l.length*9.3+18)),hand=my&&Math.max(58,[...my.t].length*12.5+22);
   return {id,i,my,soon,L,plate,pw,hand,h:(my&&!my.fresh?33:my?Math.max(33,plate):plate)*K,w:(my&&!my.fresh?hand:my?Math.max(hand,pw):pw)*K,x:middle(i)[0],b:middle(i)[1]-DH-19}});
  const [A,B,C1,D]=S;if(!D)return '';                            // left to right: A B | C D. The outer two hang lower
