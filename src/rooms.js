@@ -45,7 +45,7 @@ const signs=(ids,o)=>{
  B.x=Math.min(B.x,213-B.w/2);C1.x=Math.max(C1.x,217+C1.w/2);
  A.x=Math.max(A.x,215-half+A.w/2);D.x=Math.min(D.x,215+half-D.w/2);
  /* a tall outer sign hangs a little lower, so it clears the inner one without leaving the picture */
- for(const [o,n] of [[A,B],[D,C1]])if(Math.abs(o.x-n.x)<(o.w+n.w)/2+4)o.drop=Math.max(0,Math.min(24,n.b+3-(o.b-o.h)));
+ for(const [o,n] of [[A,B],[D,C1]])if(Math.abs(o.x-n.x)<(o.w+n.w)/2+4)o.drop=Math.max(0,Math.min(26*K*K,n.b+3-(o.b-o.h)));
  A.b+=A.drop||0;D.b+=D.drop||0;
  if(A.b-A.h<B.b+3)A.x=Math.min(A.x,B.x-B.w/2-4-A.w/2);if(D.b-D.h<C1.b+3)D.x=Math.max(D.x,C1.x+C1.w/2+4+D.w/2);
  return S.map(s=>{const m=middle(s.i)[0],c=Math.min(Math.max(m,s.x-s.w/2+20),s.x+s.w/2-20)-s.x,at=(y,b)=>`<g transform="translate(0 ${y}) scale(${K})">${b}</g>`;

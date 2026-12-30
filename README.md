@@ -2,7 +2,7 @@
 
 A cosy talking game you play inside Claude. You tap through doors to a topic, sit down with a character, and talk. The doors and the questions on them are ready-made. Everything a character answers comes from Claude, on the player's own account, with whatever it already knows about them. The character is a light layer on top.
 
-Swipe sideways to change where you are: your own room, the front hall, Bea's kitchen or Wren's garden. Each has its own host and the same four doors. The doors that are ready swing open after the hello. The ones marked Soon stay shut and dim. Pick one and the others slam shut while you flip through it. Up and down is left free, for moving between games later.
+Swipe sideways to change where you are: your own room, the front hall, Bea's kitchen or Wren's garden. Each has its own host and the same four doors. The doors are Work, Health, Money and Relationships, and they swing open after the hello. Pick one and the others slam shut while you flip through it. Behind each are four more doors, and behind each of those four topics: 64 in all. Every room is its own place, from an office after hours to a beach hut. Up and down is left free, for moving between games later.
 
 It took the place of Quest island, at the same address. The old game is in this repository's history, at commit `d088751`.
 
@@ -18,15 +18,17 @@ The first things to say in each topic are ready-made lines for the player, and a
 
 If Claude can't be reached, says no or takes too long, the game says so in its own small print, never as the character, and offers "Try again". A late answer still lands.
 
-Every talk saves itself, one page a visit, in a notebook for that topic. The notebooks stand on the shelf in **My room**, one swipe from the front hall. Tap one to read it or tear out a page. Claude is sometimes told one line from a talk in another room, and may bring it up.
+Every talk saves itself, one page a visit, in a notebook for that topic. The notebooks stand on the shelf in **My room**, one swipe from the front hall. There is space for sixteen. After that, topics from the same room share one, and no page is lost. Tap one to read it or tear out a page. Claude is sometimes told one line from a talk in another room, and may bring it up. Lines from Sex life, Health and Money stay in their own rooms.
 
-When you come back to the game, whoever you talked to last is waiting in the front hall with your notebook. Tap them, or "Sit and talk", to carry on, or pick any door. They wait for about two months, and never after a serious talk. For Partner and Sex life they don't name the topic out loud. Back in a topic, the first words are ones Claude wrote for this visit during the last talk, used once. If there are none, it is the question on the door, and Claude has your notebook for that topic. As the game opens, Claude can also write a first hello for the hall and first words for a room or two, from what it knows about you. The hall is on show to anyone nearby, so a hello that sounds private is not used there.
+When you come back to the game, whoever you talked to last is waiting in the front hall with your notebook. Tap them, or "Sit and talk", to carry on, or pick any door. They wait for about two months, and never after a serious talk. For Partner, Sex life, Health and Money they don't name the topic out loud. Back in a topic, the first words are ones Claude wrote for this visit during the last talk, used once. If there are none, it is the question on the door, and Claude has your notebook for that topic. As the game opens, Claude can also write a first hello for the hall and first words for a room or two, from what it knows about you. The hall is on show to anyone nearby, so a hello that sounds private is not used there.
 
-Three small things answer the talk without words. Where it rains, the rain on the window eases as the talk gets lighter. "I tried it" makes the mugs clink when Claude answers, the lamp glow and the cat look up. And a topic's door can learn who it is about: its sign turns over and says "Mom" or "Sam" by hand. That never happens on Partner or Sex life doors, and tearing out the page takes the name down.
+Three small things answer the talk without words. Where it rains, the rain on the window eases as the talk gets lighter. "I tried it" makes the mugs clink when Claude answers, the lamp glow and the cat look up. And a topic's door can learn who it is about: its sign turns over and says "Mom" or "Sam" by hand. That only happens where a topic is about someone, and never on Partner, Sex life, Health or Money doors, and tearing out the page takes the name down.
 
 Nobody asks what you call your partner. The game says "partner" until you use a word yourself, like "my wife", and then uses yours.
 
 The only button at the top is the sound. With it on, the characters read their lines out loud using the device's own voice, or murmur where the device can't. The help screens with phone numbers appear at once and are never read out.
+
+Some of the heaviest topics have a small line at the top, "Need a person now? Call or text 988", which opens the numbers. A few have a first line that shows them straight away, such as "I've lost more than I can say" in Gambling, which gives the gambling helpline first. What was tapped is not written down and not sent.
 
 A line at the top points up to Claude's own bar and asks the player to allow permissions. Only the player can do that. The line goes away for good when Claude's first answer reaches the game.
 
@@ -68,7 +70,7 @@ Edit the files in `src/`, run `node build.mjs`, and commit `worker.js` too. Clou
 | `src/think.js` | How a character thinks before a deep answer: the poses, the pause lines and how they are mixed |
 | `src/link.js` | How the game talks to Claude |
 | `src/server.js` | The server, Claude's instructions and the start page |
-| `src/art.js`, `people.js`, `rooms.js`, `keeps.js`, `talk.js` | The drawings |
+| `src/art.js`, `people.js`, `rooms.js`, `keeps.js`, `talk.js` | The drawings. The rooms, shelf things and talk pictures for Work, Health and Money are in `rooms-more.js`, `keeps-more.js` and `talk-more.js` |
 | `src/walk.js` | The flips and other ways to reach a door |
 | `src/travel.js` | The camera going through a door, and back |
 | `src/sound.js` | The sounds |

@@ -63,17 +63,21 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
 - The "allow all permissions" line hides itself after Claude's first answer.
 - Every talk saves itself. My room holds only the notebooks, help and "Empty everything".
 - Keep the space above Claude's text box empty. Claude's chat bar can cover it.
-- Doors marked `soon` in `src/words.js` stay shut and dim, and only rattle. Work, Health and Money
-  open together, on the same day. To open one, take `soon` away and give its host a card.
-- Shown names: robot is Pip, mara is Rosa, ines is Hana, theo is Quentin, odell is Victor. The ids
-  never change, because saved notebooks use them.
+- All four front doors are open. A door marked `soon` in `src/words.js` would stay shut and dim, and
+  only rattle. To open one, take `soon` away and give its host a card.
+- Shown names: robot is Pip, mara is Rosa, ines is Hana, theo is Maeve, odell is Victor. kofi, yasmin,
+  charlie, marisol and freya are shown as they are spelled. The ids never change, because saved notebooks use them.
 - Coming back: whoever you talked to last waits in the front hall with the notebook (`expect` in
-  `src/game.js`), for 60 days. Not after a serious talk. No extra button. Partner and Sex life topics
-  are not named out loud there.
+  `src/game.js`), for 60 days. Not after a serious talk. No extra button. Partner, Sex life,
+  Health and Money topics are not named out loud there (`shy` in `src/game.js`).
 - Claude writes a `hello` for the next visit during the talk. It is used once. Without one, or if
   it is old, the character asks the question on the door.
 - Signs learn people: `sign` is one short word or name, handwritten on the topic's door. Only topics
-  with `person` in `src/words.js`, and never Partner or Sex life. The server and the game both check.
+  with `person` in `src/words.js`, and never Partner, Sex life, Health or Money. At Work, only My boss
+  and Co-workers. The server and the game both check.
+- What is said in the Sex life, Health and Money rooms is not carried into other rooms (`wing` in `src/game.js`).
+- My room has space for sixteen notebooks. After that, topics from one room share a notebook (`books`).
+  No page is ever lost.
 - Small rewards have no words, points or streaks: the rain eases with the mood (`light`), and
   "I tried it" gets a clink, a warmer lamp and the cat looking up.
 - Never ask what they call their partner. `learn` picks it up only from the player's own plain words,
@@ -88,6 +92,9 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
   sticky notes, ribbon, envelope, quiet minute, paper slip, changing the host.
 
 ## Must always be true
+- A first line marked `help` in `src/words.js` shows numbers at once. It is not written down, sent or
+  read out. `line` says which: `partner` (when there is no `line`), `crisis` or `gambling`. Topics marked
+  `sos` also have the quiet "Need a person now?" line at the top.
 - Help numbers show at once, are easy to reach, and are never read out loud. This includes
   when the keyboard is up.
 - If someone may be in danger, what they said is not kept in the notebook. No hello, name on a door or
@@ -104,12 +111,13 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
 
 ## Good to know
 - Plain JavaScript, with nothing to install for the game itself.
+- The rooms, shelf things and talk pictures for Work, Health and Money are in `rooms-more.js`,
+  `keeps-more.js` and `talk-more.js`. Give a new room its own light, furniture, wall and window, not new colours only.
 - Words are in `src/words.js`. Claude's rules are `HOW` in `src/server.js`, sent once when the
   game opens. Keep the rules short. The whole answer belongs in the game, because words in the chat cover the picture.
 - Claude only gets the card for the character (`PEOPLE`) and topic (`TOPICS`) on screen, both
   in `src/words.js`. `about()` in `src/game.js` puts them in the quiet note. Don't send all of
-  them at once. Quentin, Victor, Yasmin, Freya, Kofi and Charlie need cards before their rooms open.
-  Charlie is written without he or she.
+  them at once. Charlie is written without he or she.
 - Answers should notice something first, and most, not all, end with a question. When a talk
   winds down the character says they're here for the player: never tells them to go, never
   pushes for more.

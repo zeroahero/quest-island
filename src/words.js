@@ -37,7 +37,7 @@ const PLACES={
  sex:{name:'Sex life',up:'rel',color:'#a8568c',who:'cleo',say:'Nothing shocks me. Where do you want to start?',doors:['talking','different','confidence','changes']},
  workpeople:{name:'People at work',up:'work',color:'#e8674f',who:'theo',say:'It won’t leave this room. Who is it?',doors:['boss','workmates','incharge','newjob']},
  workday:{name:'The day to day',up:'work',color:'#3fa7a0',who:'kofi',say:'Right, an ordinary day. Which bit would you skip?',doors:['toomuch','bored','customers','switchoff']},
- workmove:{name:'Staying or going',up:'work',color:'#f0b93a',who:'theo',say:'No need to decide anything before the tea’s gone. Which way are you leaning?',doors:['quitting','looking','losing','retiring']},
+ workmove:{name:'Staying or going',up:'work',color:'#f0b93a',who:'theo',say:'No rush to decide. Which way are you leaning?',doors:['quitting','looking','losing','retiring']},
  workme:{name:'Me and my work',up:'work',color:'#a8568c',who:'kofi',say:'Forget the job title for a minute. How’s it going for you?',doors:['proud','fraud','unnoticed','ownthing']},
  body:{name:'My body',up:'health',color:'#e8674f',who:'yasmin',say:'Shoes off, if you like. How’s it been treating you?',doors:['moving','food','ageing','hormones']},
  rest:{name:'Sleep and rest',up:'health',color:'#5d6fc0',who:'charlie',say:'No hurry in here. How are the nights?',doors:['cantsleep','tired','break','dreams']},

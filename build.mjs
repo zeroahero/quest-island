@@ -11,7 +11,8 @@ s=put(s,'__CARDS__',JSON.stringify(Object.fromEntries(pairs)));
 s=put(s,'__DOORS__',JSON.stringify(open.map(p=>p.id)));
 s=put(s,'__TALKS__',JSON.stringify(open.filter(p=>p.q).map(p=>p.id)));
 s=put(s,'__SIGNS__',JSON.stringify(open.filter(p=>p.person&&!['partner','sex'].includes(p.up)).map(p=>p.id)));
-s=put(s,'__MAP__',JSON.stringify(open.map(p=>`${p.id}=${p.q?L[p.up].name+', ':''}${p.name}`).join('; ')));
+/* each room once, with its topics in brackets, so the list stays short with 64 of them */
+const named=p=>`${p.id}=${p.name}`;s=put(s,'__MAP__',JSON.stringify(open.filter(p=>!p.q).map(p=>{const t=p.doors.map(d=>L[d]).filter(d=>d.q&&!d.soon);return named(p)+(t.length?` (${t.map(named).join(', ')})`:'')}).join('; ')));
 s=put(s,'__ICON__',JSON.stringify(readFileSync(new URL('src/icon.png',import.meta.url)).toString('base64')));
 s=put(s,'__GAME__',JSON.stringify(page));
 writeFileSync(new URL('worker.js',import.meta.url),'// Made by build.mjs from src/. Change the files there, not this one.\n'+s);console.log('worker.js',Math.round(s.length/1024)+' KB');

@@ -6,10 +6,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,calm?Math.min(ms,120):ms));
 const KEY='little-room-1',MOODS=['calm','smile','care','listen'],TERMS=['boyfriend','girlfriend','husband','wife','partner'],fresh=()=>({in:false,them:'',lamps:{},env:'hall',walks:0,quiet:0,mused:{lines:[],acts:[]},starts:null,nudged:false,mem:{},pages:[],live:null,sent:[],skip:null,typed:0,allowed:false});
 const has=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k),obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},arr=v=>Array.isArray(v)?v:[],words=l=>arr(l).filter(t=>typeof t==='string');
 /* a door's sign is one short word or name, and never on Partner or Sex life or anything under them */
-const NAMED=/^(?=.{2,12}$)\p{L}[\p{L}\p{M}'’-]*( [\p{L}\p{M}'’-]+)?$/u,tagged=id=>has(PLACES,id)&&!!PLACES[id].person&&!shy(id),shy=id=>['partner','sex','health','money'].some(k=>under(id,k)),
- /* is this room behind that door? */under=(id,k)=>{for(let p=id;p;p=PLACES[p].up)if(p===k)return true;return false},
+const NAMED=/^(?=.{2,12}$)\p{L}[\p{L}\p{M}'’-]*( [\p{L}\p{M}'’-]+)?$/u,tagged=id=>has(PLACES,id)&&!!PLACES[id].person&&!shy(id),shy=id=>['partner','sex','health','money'].some(k=>within(id,k)),
+ /* is this room behind that door? */within=(id,k)=>{for(let p=id;p;p=PLACES[p].up)if(p===k)return true;return false},
  /* the sex life, health and money rooms keep what is said in them to themselves */
- wing=id=>['sex','health','money'].find(k=>under(id,k));
+ wing=id=>['sex','health','money'].find(k=>within(id,k));
 /* what the player might say next, as Claude wrote it: {say, reply, mood, next}. Two replies deep, then plain words */
 const nodes=(l,deep=3)=>arr(l).map(x=>typeof x==='string'?{say:x}:obj(x)).filter(x=>typeof x.say==='string'&&x.say.trim()).slice(0,3).map(x=>({say:x.say.trim().slice(0,60),...typeof x.reply==='string'&&x.reply.trim()?{reply:x.reply,mood:MOODS.includes(x.mood)?x.mood:'',next:deep>1?nodes(x.next,deep-1):[]}:{}}));
 const only=(o,f)=>Object.fromEntries(Object.entries(obj(o)).filter(([k,v])=>f(k,v)));
@@ -181,10 +181,10 @@ const float=([a,t])=>{const box=$('th');if(!box)return;const all=[...box.querySe
  if(!calm)all.forEach(e=>{const d=e.isConnected?was.get(e)-y(e):0;if(d)e.animate({translate:[`0 ${d}px`,'0 0']},{duration:650,easing:'cubic-bezier(.22,.9,.3,1)'})});edges()};
 const NUMBERS={
  crisis:'<p class="big">Call or text 988</p><p>US, free, day or night. Elsewhere, findahelpline.com lists numbers for your country. In danger now? Call 911, or 999 or 112.</p>',
- partner:'<p class="big">Call 1-800-799-7233</p><p class="big">or text START to 88788</p><p>US, free, day or night. Elsewhere, findahelpline.com lists numbers. In danger now? Call 911, or 999 or 112.</p>',
- gambling:'<p class="big">Call 1-800-697-3738</p><p>1-800-MY-RESET: for gambling. US, free, day or night.</p><p class="big">Or call or text 988</p><p>Elsewhere, findahelpline.com lists numbers. In danger now? Call 911, or 999 or 112.</p>'};
+ partner:'<p class="big">Call 1-800-799-7233</p><p class="big">or text START to 88788</p><p>US<span class="kept">, free, day or night</span>. Elsewhere: findahelpline.com. In danger now? Call 911, 999 or 112.</p>',
+ gambling:'<p class="big">Call 1-800-697-3738</p><p class="big">or call or text 988</p><p class="kept">The first is 1-800-MY-RESET, for gambling.</p><p>US<span class="kept">, free, day or night</span>. Elsewhere: findahelpline.com. In danger now? Call 911, 999 or 112.</p>'};
 const talkPanel=()=>{const el=$('panel'),k=talk.phase,w=who(at),n=nm(w),l=thoughts(),key=[k,at,F.rows,talk.log.length,S.typed<3,Link.on,!!Link.keys,l.map(x=>x[1]).join('|')].join('~');if(el.dataset.k===key)return;el.dataset.k=key;clearInterval(beat);
- if(k==='help'){el.innerHTML=`<div class="card">${NUMBERS[talk.help]}${talk.help==='crisis'&&P(at).line==='gambling'?'<p>For gambling, 1-800-697-3738 is free too.</p>':''}${talk.help==='crisis'?'':'<p>I haven’t written this one down, in case someone else looks at your phone.'+(talk.told?' Your message is still in the Claude chat, so you may want to delete that chat.':'')+'</p>'}</div><div class="row">${btn('more','I’m OK to keep talking')}${btn('leave','Leave','b go')}</div>`;return}
+ if(k==='help'){el.innerHTML=`<div class="card">${NUMBERS[talk.help]}${talk.help==='crisis'&&P(at).line==='gambling'?'<p>For gambling, 1-800-697-3738 is free too.</p>':''}${talk.help==='crisis'?'':'<p class="kept">I haven’t written this one down, in case someone else looks at your phone.'+(talk.told?' Your message is still in the Claude chat, so you may want to delete that chat.':'')+'</p>'}</div><div class="row">${btn('more','I’m OK to keep talking')}${btn('leave','Leave','b go')}</div>`;return}
  if(k==='busy'||k==='wait'){el.innerHTML=`<div id="tail" class="in">${trail}</div>`;return}
  el.innerHTML=`<div id="th" style="--rows:${F.rows};--pitch:${F.pitch}px"></div><div id="tail">${trail}${Link.on?S.typed<3?'<button data-a="below" aria-label="Type or talk in Claude’s text box, just below">or say it your own way<svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M6.500 1.500V13M1.500 8.500L6.500 13.500L11.500 8.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'':Link.wait?'':'<span>Not connected to Claude here</span>'}<span class="heard">${esc(cap(n))} is listening<i class="dot3"><u></u><u></u><u></u></i></span></div>`;
  const box=$('th'),tail=$('tail'),end=performance.now()+3e4+(turn?.L.s.length||0)*90,fits=Math.min(F.rows,l.length);let i=0,own=!tail.querySelector('button'),next=performance.now()+BEAT;zig=0;
@@ -279,7 +279,7 @@ const tear=g=>{S.pages=S.pages.filter(p=>p!==g);/* the name leaves the door, eve
 const empty=()=>card(`<h2>Empty everything?</h2><p>This clears every notebook and everything the game remembers on this device. Your Claude chats stay in Claude.</p><button class="b" data-wipe>Yes, empty it all</button>`);
 
 /* ---- taps ---- */
-const SERIOUS=/suicid|kill|hurt(ing)? (me|myself)|self.?harm|end (it all|my life)|(hits?|hitting|beats?|chok\w+|threat\w+|rap\w+|forc\w+) (me|us)|want to die|not safe|scared of|afraid of (him|her|them)/i;
+const SERIOUS=/suicid|kill|hurt(ing)? (me|myself)|self.?harm|end (it all|my life)|(hits?|hitting|beats?|chok\w+|threat\w+|rap\w+|forc\w+) (me|us)|want to die|not safe|scared of|afraid of (him|her|them)|better off (dead|without me)|(don.?t|do not) want to (be here|be alive|live|wake up)|no (point|reason)( in| to)? (living|live|going on|go on)/i;
 const ACT={talk:()=>{const g=at==='hall'&&S.env==='hall'&&guest;if(g){if(g.at!=='hall')at=g.at;else S.env=Object.keys(HUBS).find(k=>HUBS[k].who===g.who)||'hall'}sit();show(true)},back,help,empty,think:()=>sendTo(THINK,true),leave,sos,
  again:()=>retry(),tried:t=>{const m=S.mem[at],g=S.pages.findLast(p=>p.at===at&&p.step===m?.step),k=talk,set=v=>{if(m)m.tried=v;if(g)g.tried=v};if(!Link.on)return sendTo(t);set(true);k.cheer=true;sendTo(t).then(()=>{if(k.again){k.cheer=false;set(false);save()}})},
  below:()=>{const t=$('tail');t.classList.remove('down');void t.offsetWidth;t.classList.add('down');notice('Tap Claude’s text box, just below, and type or talk there.',true)},
@@ -361,7 +361,7 @@ const clock=()=>{const h=new Date().getHours();return h<5?'the middle of the nig
 /* Claude has its own long answers in the chat already */
 const brief=t=>t.length>460?t.slice(0,220).trimEnd()+' … '+t.slice(-200).trimStart():t;
 const about=()=>{const w=who(at),l=S.pages.filter(p=>p.at===at&&!p.hush&&p.t<(talk?.visit??1/0)).slice(-3),show=talk&&talk.phase!=='help';
- return `${cards(w,at)}${view==='mine'?' They are looking at their notebooks.':''}\nIt is ${clock()}. ${S.pages.some(p=>Date.now()-p.t>108e5)?'They have been here before.':'This looks like their first visit.'}${S.them?` They call their partner their ${S.them}.`:''}${view==='room'&&at==='hall'&&S.env==='hall'&&guest&&guest.at!=='hall'?` You are waiting for them with their notebook: last time they talked about ${P(guest.at).name}. If they carry on with that, set go to ${guest.at}.`:''}`
+ return `${cards(w,at)}${view==='mine'?' They are looking at their notebooks.':''}\nIt is ${clock()}. ${S.pages.some(p=>Date.now()-p.t>108e5)?'They have been here before.':'This looks like their first visit.'}${S.them?` They call their partner their ${S.them}.`:''}${view==='room'&&at==='hall'&&S.env==='hall'&&guest&&guest.at!=='hall'?` You are waiting for them with their notebook: last time they talked about ${P(guest.at).name}. If they carry on with that, set go to ${guest.at}.${shy(guest.at)?' Others may see the screen, so don’t name it before they do.':''}`:''}`
  +(show&&talk.log.length?`\nThe talk so far${talk.log.length>10?', from the last few lines':''}:\n${talk.log.slice(-10).map(x=>(x[0]==='me'?'Player: ':'You: ')+brief(x[1])).join('\n')}`:'')
  +(show&&talk.before?`\nFrom an earlier visit, in ${talk.before}. Bring it up only if it fits.`:'')
  +(talk&&l.length?`\nTheir notebook for this topic, from earlier visits:\n${past(l)}`:'')};
@@ -431,7 +431,7 @@ addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{S=load(e.n
 
 /* a hello in the front hall is on show for anyone nearby, so nothing private gets through */
 const GRIM=t=>SERIOUS.test(t)||/\b(hits?|hitting|hurts?|hurting|beats?|beating|threat\w*|unsafe|safe|die|dying)\b/i.test(t);
-const HUSH=/\b(sex\w*|affair|cheat\w*|divorc\w*|break.?up|died|death|depress\w*|therap\w*|medic\w*|diagnos\w*|debt|pregnan\w*|drink\w*|fight\w*|ex)\b/i;
+const HUSH=/\b(sex\w*|affair|cheat\w*|divorc\w*|break.?up|died|death|depress\w*|therap\w*|medic\w*|diagnos\w*|debt|pregnan\w*|drink\w*|fight\w*|ex|gambl\w*|cancer|chemo|ill|illness|sick|period|periods|menopause|hospital|grie\w+|funeral|anxi\w*|panic\w*|salary|loan\w*|owe\w*|owing|bankrupt\w*|fired|laid off|redundan\w*)\b/i;
 /* pick a talk back up if the screen was reloaded, or file it if it is an old one */
 const ready=(code,first)=>{Link.wait=false;if(first&&(first.hello||arr(first.openings).length)){const h=clean(first.hello||'');S.starts={code,t:Date.now(),hello:h&&h.length<=140&&!GRIM(h)&&!HUSH.test(h)?h:'',openings:arr(first.openings).filter(x=>has(PLACES,x.room)&&PLACES[x.room].q&&!GRIM(x.text)).map(x=>({...x,choices:nodes(x.choices)}))}}else if(S.starts?.code!==code)S.starts=null;
  try{resume(code)}catch{S.live=null;at='hall';view='room';talk=null;speak(hello1(),who(at))}
