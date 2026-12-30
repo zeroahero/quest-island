@@ -22,7 +22,11 @@ const open=(id,pack,box,host)=>{
  const ears=t=>{const m=new Map(),cap=o=>!!(o===true||o?.capture);return {add:(k,f,o)=>{if(t===real&&k==='load')return void setTimeout(f,0);const w=e=>{if(!paused||k==='visibilitychange')f.handleEvent?f.handleEvent(e):f(e)};m.set(f,[...m.get(f)||[],[k,cap(o),w]]);t.addEventListener(k,w,{...typeof o==='object'?o:{capture:!!o},signal:gone.signal})},
   remove:(k,f,o)=>m.set(f,(m.get(f)||[]).filter(([a,c,w])=>!(a===k&&c===cap(o)&&(t.removeEventListener(k,w,c),1))))}};
  const we=ears(real),de=ears(doc);
- const Audio=real.AudioContext||real.webkitAudioContext,Song=Audio&&class extends Audio{constructor(...a){super(...a);songs.add(this);if(paused)this.suspend()}};
+ const Audio=real.AudioContext||real.webkitAudioContext,
+ /* each song remembers whether the game wants it playing. While the game is paused, or the sound is off for all games, that is only written down */
+  Song=Audio&&class extends Audio{constructor(...a){super(...a);this.want=true;songs.add(this);if(paused)this.rest()}
+   rest(){return super.suspend().catch(()=>{})}wake(){return this.want&&!paused&&host.loud?.()!==false?super.resume().catch(()=>{}):Promise.resolve()}
+   suspend(){this.want=false;return this.rest()}resume(){this.want=true;return this.wake()}};
  /* each game has its own drawer on the device. It can't see or empty anybody else's */
  const pre=`game-${id}:`,store={getItem:k=>localStorage.getItem(pre+k),setItem:(k,v)=>localStorage.setItem(pre+k,v),removeItem:k=>localStorage.removeItem(pre+k),clear:()=>Object.keys(localStorage).filter(k=>k.startsWith(pre)).forEach(k=>localStorage.removeItem(k))};
  const face=(t,own)=>{const kept=new Map();return new Proxy(own,{has:()=>true,get:(o,k)=>{if(k in o)return o[k];const v=t[k];if(typeof v!=='function'||/^[A-Z]/.test(String(k)))return v;if(!kept.has(k))kept.set(k,v.bind(t));return kept.get(k)},set:(o,k,v)=>{o[k]=v;return true}})};
@@ -36,9 +40,9 @@ const open=(id,pack,box,host)=>{
 
  const tell=(k,...a)=>{try{return game?.[k]?.(...a)}catch(e){console.error(e)}};
  const P={get paused(){return paused},get root(){return root},shell,
-  pause(){if(paused)return;tell('save');tell('pause');since=performance.now();paused=true;for(const j of frames.values())cancelAnimationFrame(j.r);for(const c of clocks.values()){clearTimeout(c.r);c.left=Math.max(0,c.left-(since-c.from))}for(const s of songs)s.suspend().catch(()=>{});shell.classList.add('still')},
-  sing(){if(!paused)for(const s of songs)if(s.state!=='running')s.resume().catch(()=>{})},
-  resume(){if(!paused)return;off+=performance.now()-since;paused=false;for(const k of [...frames.keys()])beat(k);for(const k of [...clocks.keys()])wind(k);for(const s of songs)s.resume().catch(()=>{});shell.classList.remove('still');tell('resume')},
+  pause(){if(paused)return;tell('save');tell('pause');since=performance.now();paused=true;for(const j of frames.values())cancelAnimationFrame(j.r);for(const c of clocks.values()){clearTimeout(c.r);c.left=Math.max(0,c.left-(since-c.from))}for(const s of songs)s.rest();shell.classList.add('still')},
+  sing(){if(!paused)for(const s of songs)if(s.state!=='running')s.wake()},
+  resume(){if(!paused)return;off+=performance.now()-since;paused=false;for(const k of [...frames.keys()])beat(k);for(const k of [...clocks.keys()])wind(k);for(const s of songs)s.wake();shell.classList.remove('still');tell('resume')},
   stop(){P.pause();tell('stop');gone.abort();frames.clear();clocks.clear();for(const s of songs)s.close().catch(()=>{});for(const c of root.querySelectorAll('canvas')){for(const k of ['webgl2','webgl']){const g=c.getContext(k);if(g){g.getExtension('WEBGL_lose_context')?.loseContext();break}}c.width=c.height=1}root.replaceChildren();shell.remove();game=null}};
  let game;try{game=Codes[id](w);P.game=game;if(!game)throw Error(id+' did not say window.Game = {…}');game.start(host)}catch(e){try{P.stop()}catch{}throw e}
  return P};

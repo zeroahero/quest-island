@@ -268,7 +268,7 @@ const CHECK={includes:t=>/^(I tried (it|the small thing)|A bit better$|About the
 const mine=()=>S.pages.find(p=>p.t===talk.page);
 /* the player's word for their partner, only ever from their own words and only when it is plain: not an ex, not somebody else's */
 const learn=t=>{if(at==='exes'||SERIOUS.test(t)||/\b(ex|exes|former|late|first|divorc\w*|separated|widow\w*|died|dead|passed away|left me|broke up|used to be)\b/i.test(t))return;
- const l=[...new Set([...t.matchAll(/(\S+\s+)?(?<![“"‘'\p{L}])my\s+(boyfriend|girlfriend|husband|wife|partner)\b(?!\s*[-–]?\s*(?:at work|in crime|to be|in law))/giu)].filter(m=>!/^(not|never|isn.t|wasn.t|aren.t|no|longer|like|call(s|ed)?)\s/i.test(m[1]||'')).map(m=>m[2].toLowerCase()))];
+ const l=[...new Set([...t.matchAll(/(?:(\S+\s+)|^|[^“"‘'\p{L}])my\s+(boyfriend|girlfriend|husband|wife|partner)\b(?!\s*[-–]?\s*(?:at work|in crime|to be|in law))/giu)].filter(m=>!/^(not|never|isn.t|wasn.t|aren.t|no|longer|like|call(s|ed)?)\s/i.test(m[1]||'')).map(m=>m[2].toLowerCase()))];
  if(l.length===1&&(l[0]!=='partner'||!S.them)&&S.them!==l[0]){S.them=l[0];S.themAt=Date.now()}};
 /* every talk saves itself, one page a visit, a line at a time */
 const keepIt=()=>{const p=P(at);let g=mine();if(!talk.said.length&&!g)return;if(!g){g={at,who:who(at),t:talk.page};S.pages.push(g)}

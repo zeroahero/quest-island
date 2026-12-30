@@ -197,6 +197,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - If the tools in `src/server.js` change, players may need to choose "Refresh tools list"
   in Claude and start a new chat.
 - No `</script` inside any script file. The build stops if it finds one.
+- No pattern that looks behind (`(?<=` or `(?<!`) either: iPhones before iOS 16.4 can't read it and the game wouldn't start. The build stops there too.
 - Keep the Cloudflare project name `quest-island` and the class name `Island`. Changing
   them would break the address or the live site.
 - The tests use a pretend Claude app. They cannot show the real permission pop-up, the real
