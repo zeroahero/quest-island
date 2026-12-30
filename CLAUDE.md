@@ -34,6 +34,8 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
   - This goes one step ahead only. After a tapped reply, the topic's own suggestions come
     back until the player types or taps "What do you think?".
   - If a suggestion has no reply, or the words sound serious, the tap goes to Claude.
+- Suggestions wait two or three beats after the last word is written or read out (`BEAT` in
+  `src/game.js`), and are gone while the player is typing.
 - While waiting, show only "Bea is thinking" (or whoever it is). If nothing comes, the talk
   quietly opens up again.
 - The "allow all permissions" line hides itself after Claude's first answer.

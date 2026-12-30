@@ -8,7 +8,7 @@ It took the place of Quest island, at the same address. The old game is in this 
 
 ## The talk
 
-There is one place to type: Claude's own text box. Things you might say float up out of it as thoughts, and you tap one to say it. The character thinks for a moment, then answers a letter at a time (tap the speech bubble to finish at once). If no answer comes back, the talk quietly opens up again.
+There is one place to type: Claude's own text box. Things you might say float up out of it as thoughts, and you tap one to say it. The character thinks for a moment, then answers a letter at a time (tap the speech bubble to finish at once). The thoughts wait two or three beats after the last word before they rise, and they stay away while the player is typing. If no answer comes back, the talk quietly opens up again.
 
 Every talk saves itself, one page a visit, in a notebook for that topic. The notebooks stand on the shelf in **My room**, one swipe from the front hall. Tap one to read it or tear out a page. The characters remember: next time they ask about what you said, or about the small thing you were going to try, and once in a while they bring up a talk from another room.
 

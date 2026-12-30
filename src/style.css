@@ -78,7 +78,7 @@ dialog .sheet h2{font-size:31px}dialog .sheet+.sheet{margin-top:12px}
 #tail:has(button) i:nth-child(1){left:calc(50% - 116px)}#tail:has(button) i:nth-child(2){left:calc(50% + 104px)}#tail:has(button) i:nth-child(3){left:calc(50% + 122px)}
 #tail button,#tail span{position:relative;z-index:1;display:flex;align-items:center;gap:8px;min-height:32px;padding:3px 14px;border-radius:17px;font:500 14.5px/1.2 system-ui,sans-serif}#tail button::after{content:"";position:absolute;inset:-7px 0}#tail svg{color:#d97757;animation:dip 1.6s infinite ease-in-out}@keyframes dip{50%{transform:translateY(3px)}}
 #tail.down button{animation:plunge .8s ease-in-out}@keyframes plunge{45%{transform:translateY(16px) scale(.94)}}
-.hearing .t{opacity:.35;transition:opacity .4s}.hearing #tail i{animation-duration:1.2s}.hearing .head{animation:none;transform:rotate(-3.5deg)}
+#th{transition:opacity .25s,visibility .25s}.hearing #th{opacity:0;visibility:hidden}.hearing #tail i{animation-duration:1.2s}.hearing .head{animation:none;transform:rotate(-3.5deg)}
 #panel #th.still{display:flex;flex-direction:column;align-items:center;gap:8px}.still .t{position:static}.still .t>i{display:none}
 .sos #bubble,.sos #bubble.long{top:6px;bottom:auto}.sos #bubble::after{display:none}.sos #bubble span,.sos #bubble.long span{max-height:104px;font-size:15.5px}.talk.sos #panel{width:min(620px,100%);max-height:calc(100% - var(--sb,0px) - 148px)}
 @media(max-height:640px){.sos .row{flex-wrap:nowrap;gap:7px}.sos .row .b{padding:6px 10px;font-size:14.5px}.sos .card{padding:9px 13px;gap:4px;font-size:14px}.sos .big{font-size:19px}.sos #bubble span{max-height:84px!important;font-size:14px!important;line-height:1.35}.talk.sos #panel{max-height:calc(100% - var(--sb,0px) - 122px);padding:4px 12px 5px}}

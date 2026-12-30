@@ -2,11 +2,11 @@
 // All of them: node tests/run.mjs     Just one: node tests/game.mjs claude
 import {open} from './phone.mjs';import assert from 'node:assert/strict';import {mkdirSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';
 const D=join(tmpdir(),'little-room-pictures')+'/',N=process.argv[2],W=ms=>new Promise(r=>setTimeout(r,ms));
-const until=async(f,m,ms=9000)=>{const t=Date.now();while(Date.now()-t<ms){if(await f())return;await W(120)}throw Error('waited for: '+m)};
+const until=async(f,m,ms=16000)=>{const t=Date.now();while(Date.now()-t<ms){if(await f())return;await W(120)}throw Error('waited for: '+m)};
 mkdirSync(D,{recursive:true});
 let nn=0;const pg=(at,said,x={})=>({at,who:'bea',t:Date.now()-864e5*2+nn++,said,asides:[],...x});
 let x;const shot=k=>x.p.screenshot({path:D+N+'-'+k+'.png'}),live=()=>x.g.evaluate(()=>document.getElementById('live').textContent),vis=s=>x.f.locator(s).isVisible();
-const go=async(...l)=>{for(const d of l)await x.door(d)},tap=async s=>{const l=x.f.locator(s).first();await l.waitFor();await l.tap({force:true})},ths=()=>x.f.locator('#th .t:not(.gone)').allTextContents();
+const go=async(...l)=>{for(const d of l)await x.door(d)},tap=async s=>{const l=x.f.locator(s).first();await l.waitFor({timeout:16000});if(s.startsWith('.t'))await W(800);/* let it finish rising, or the tap misses */await l.tap({force:true})},ths=()=>x.f.locator('#th .t:not(.gone)').allTextContents();
 const mineRoom=async()=>{await tap('[data-a="spot:0"]');await W(900)};
 /* the cases */
 const C={
@@ -44,6 +44,15 @@ const C={
   await mineRoom();await tap('[data-a="help"]');assert.match(await x.f.locator('#card').innerText(),/988/);await shot('card')},
  // phone numbers show with the keyboard up
  async keys(){x=await open({});await tap('[data-a="talk"]');await W(900);await x.p.evaluate(()=>{document.getElementById('f').style.height='500px'});await x.p.setViewportSize({width:390,height:500});await W(900);assert(!(await vis('#panel')));await x.say('Please call 988 now.',{support:'crisis'});await until(()=>vis('#panel .card'),'numbers show with the keyboard up');await shot('sos')},
+ // suggestions wait a beat after the last word, and leave while the player types
+ async beats(){x=await open({});await tap('[data-a="talk"]');await W(900);
+  await x.g.evaluate(()=>{window.T={};setInterval(()=>{const n=performance.now(),w=document.querySelector('.typing'),t=document.querySelector('#th .t');if(w){T.word=n;if(t)T.early=true}else if(t&&T.word)T.first??=n},30)});
+  await x.say('That sounds like a long day, and it makes sense that it came out sideways. It happens to nearly everyone. You were tired, they were loud, and nobody had eaten. What happened just before you shouted, and what did you do after?',{choices:['I was tired','I said sorry'],replies:['a','b'],note:'I shouted'});
+  await until(async()=>(await live()).includes('sideways'),'answer');await x.g.evaluate(()=>{T={word:performance.now()}});await W(1500);await shot('writing');await until(async()=>(await ths()).length>1,'th');await W(700);await shot('after');
+  const t=await x.g.evaluate(()=>T);assert(!t.early,'none while words are written');assert(t.first-t.word>2000&&t.first-t.word<3600,'waits two or three beats: '+(t.first-t.word));
+  const kb=async h=>{await x.p.evaluate(h=>{document.getElementById('f').style.height=h+'px';document.getElementById('c').style.top=(h-86)+'px'},h);await x.p.setViewportSize({width:390,height:h})};
+  await x.g.evaluate(()=>dispatchEvent(new Event('blur')));await W(500);assert(!(await vis('#th')),'gone as soon as they go to the text box');await kb(500);await W(4000);await shot('keys');assert(!(await vis('#th')));assert.equal((await ths()).length,0,'none with the keyboard up');
+  await kb(844);await W(900);assert.equal((await ths()).length,0,'not at once');await until(async()=>(await ths()).length>1&&vis('#th'),'back when the keyboard is down',5000);await shot('down')},
  // the ready-made help for someone not safe with a partner
  async partner(){x=await open({state:{them:'husband'}});await go('rel','partner','trust');await until(async()=>(await ths()).length>1,'th');const all=await x.g.evaluate(()=>PLACES.trust.a.findIndex(a=>a[3]==='help'));if(all>=0){await x.g.evaluate(i=>{const b=document.createElement('button');b.dataset.a='say:'+i;document.getElementById('panel').append(b);b.click()},all)}else{await x.f.locator('#back').tap();await W(2500);const at=await x.g.evaluate(()=>PLACES.partner.doors.find(d=>PLACES[d].a.some(a=>a[3]==='help')));await go(at);await x.g.evaluate(at=>{const b=document.createElement('button');b.dataset.a='say:'+PLACES[at].a.findIndex(a=>a[3]==='help');document.getElementById('panel').append(b);b.click()},at)}
   await until(async()=>vis('#panel .card'),'numbers');assert.match(await x.f.locator('#panel').innerText(),/7233/);assert.equal((await x.S()).pages.length,0,'nothing written');await shot('sos')},

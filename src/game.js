@@ -55,19 +55,18 @@ const ink=(els,ms,tick,done)=>{els=els.filter(Boolean);const l=els.map(e=>{const
   if(!l[i])return end();if(moved){const e=l[i][0],x=e.firstChild;if(e.scrollHeight>e.clientHeight+2)e.scrollTop=Math.max(e.scrollTop,x.offsetTop-e.offsetTop+x.offsetHeight-e.clientHeight+4);tick?.(c)}},28);
  if(calm)end();return {end,get on(){return on}}};
 const pace=(n,most=38)=>Math.max(8,Math.min(most,5600/n));
-let pen=null,after=null,lastBlip=0;
+let pen=null,lastBlip=0;
 const lips=()=>$('scene').classList.toggle('talking',!!pen?.on||Voice.on);
-/* once the words are out, the thoughts may rise */
-const settle=()=>{lips();$('scene').classList.remove('typing');const f=after;after=null;f?.()};
+const settle=()=>{lips();$('scene').classList.remove('typing')};
 const aloud=()=>Sound.on&&Voice.can();
-const speak=(t,w,raw)=>{line=raw?t:say(t);const b=$('bubble'),who1=w||'robot',still=calm||busy||!S.in||Link.poster||talk?.phase==='help';after=null;pen?.end();pen=null;Voice.stop();mulled='';b.hidden=!t;b.className=line.length>170?'long':'';b.innerHTML=(w&&w!=='robot'?`<b>${esc(nm(w))}</b>`:'')+`<span>${esc(line)}</span>`;void b.offsetWidth;b.classList.add('say');lips();$('scene').classList.remove('typing');if(!busy)$('live').textContent=line;
+const speak=(t,w,raw)=>{line=raw?t:say(t);const b=$('bubble'),who1=w||'robot',still=calm||busy||!S.in||Link.poster||talk?.phase==='help';pen?.end();pen=null;Voice.stop();mulled='';b.hidden=!t;b.className=line.length>170?'long':'';b.innerHTML=(w&&w!=='robot'?`<b>${esc(nm(w))}</b>`:'')+`<span>${esc(line)}</span>`;void b.offsetWidth;b.classList.add('say');lips();$('scene').classList.remove('typing');if(!busy)$('live').textContent=line;
  if(!t||busy||!S.in||Link.poster||talk?.phase==='help')return;let blip=Sound.on;
  if(aloud()){blip=false;Voice.say(line,who1,{fail:()=>{blip=true;lips()},end:lips})}
  if(still)return lips();$('scene').classList.add('typing');
  pen=ink([b.querySelector('span')],pace(line.length,Voice.on?52:38),c=>{const n=performance.now();if(blip&&/[a-z0-9]/i.test(c)&&n-lastBlip>85){lastBlip=n;Sound.mutter(Voice.note(who1),c)}},settle);lips()};
 /* while they think, you can see it over their head */
 let mulled='',mullPen=null;
-const mull=()=>{const w=who(at),t=`${cap(w==='robot'?'the robot':nm(w))} is thinking`;if(t===mulled)return;const b=$('bubble');mulled=t;after=null;pen?.end();pen=null;Voice.stop();$('scene').classList.remove('typing','talking');$('live').textContent=t;b.hidden=false;b.className='mull say';b.innerHTML=`<span class="mt">${esc(t)}</span><i class="dot3"><u></u><u></u><u></u></i>`;mullPen=ink([b.firstChild],24)};
+const mull=()=>{const w=who(at),t=`${cap(w==='robot'?'the robot':nm(w))} is thinking`;if(t===mulled)return;const b=$('bubble');mulled=t;pen?.end();pen=null;Voice.stop();$('scene').classList.remove('typing','talking');$('live').textContent=t;b.hidden=false;b.className='mull say';b.innerHTML=`<span class="mt">${esc(t)}</span><i class="dot3"><u></u><u></u><u></u></i>`;mullPen=ink([b.firstChild],24)};
 const btn=(a,t,c='b')=>`<button class="${c}" data-a="${a}">${esc(say(t))}</button>`;
 const foot=t=>t?`<p class="foot">${t}</p>`:Link.on||Link.wait?'':'<p class="foot">Not connected to Claude here.</p>';
 const dots=()=>`<nav class="dots" aria-label="Places">${SPOTS.map((k,i)=>`<button data-a="spot:${i}" aria-label="${esc(i?HUBS[k].name:'My room')}" ${i===spot()?'aria-current="true"':''}>${i?'<i></i>':'<svg width="20" height="19" viewBox="0 0 20 19" aria-hidden="true"><path d="M2 9L10 2L18 9M4.500 8V17H15.500V8" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>'}</button>`).join('')}</nav>`;
@@ -77,7 +76,7 @@ const panel=()=>{let h='';if(view==='talk')talkPanel();else $('panel').dataset.k
   if(at==='partner'&&!S.them)h=`<p class="lead">First, what do you call them?</p><div class="row">${TERMS.map(t=>btn('them:'+t,t[0].toUpperCase()+t.slice(1))).join('')}</div>`;
   else h=(at==='hall'?dots():'')+`<div class="row">${btn('talk','Sit and talk','b go big')}</div>`+foot(at==='hall'&&!S.pages.length?'Tap a door, or swipe to look around.':'')+(at==='partner'?`<button class="foot plain" data-a="them:">You call them your ${S.them}. <u>Change</u></button>`:'')}
  if(view==='mine')h=dots()+(S.pages.length?'':'<p class="foot">When you talk about something, it gets its own notebook here.</p>')+`<div class="row">${btn('help','Talk to a real person')}</div>`+(S.pages.length||S.them?'<button class="foot plain" data-a="empty"><u>Empty everything</u></button>':'');
- if(view!=='talk'){clearInterval(turn);$('panel').innerHTML=h;$('panel').scrollTop=0}
+ if(view!=='talk'){clearInterval(turn);clearInterval(beat);$('panel').innerHTML=h;$('panel').scrollTop=0}
  $('title').textContent=view==='mine'?'My room':view==='talk'&&P(at).q?P(at).name:placeName();
  $('back').hidden=view==='room'&&at==='hall';bell()};
 const draw=()=>{art();panel();welcome();if(talk){if(idle())keepIt();keepLive()}else if(Link.on&&S.live?.code===Link.code)S.live=null;save();share()};
@@ -87,17 +86,20 @@ const thoughts=()=>{const p=P(at),k=talk.phase,think=Link.on&&talk.said.length?[
  if(k==='claude')return talk.choices.length?talk.choices.map((c,i)=>['pick:'+i,c]):[['think','What do you think?'],unsure];
  if(k==='ask')return [...think,...(p.a||[]).map((a,i)=>['say:'+i,a[0]]).filter((_,i)=>!talk.used.includes(i)),...talk.said.length?[unsure]:[]];
  return k==='open'?[...think,...talk.lost?[]:[['lost','I don’t know where to start']],...talk.said.length?[unsure]:[]]:[]};
-let turn=0,spin=0;
+/* a breath after the last word, about two or three beats, before the thoughts rise */
+const BEAT=2600;
+let turn=0,spin=0,beat=0;
 const float=(list,first)=>{const box=$('th');if(!box)return;const row=first===2?'s'+spin:spin%F.rows,[a,t]=list[spin++%list.length];box.querySelectorAll(`[data-r="${row}"]`).forEach(o=>{if(calm||first)return o.remove();o.classList.add('gone');o.tabIndex=-1;setTimeout(()=>o.remove(),450)});
  const b=document.createElement('button');b.className='t';b.dataset.a=a;b.dataset.r=row;b.style.setProperty('--r',row);b.innerHTML=`<span>${esc(say(t))}</span><i></i>`;box.append(b)};
-const talkPanel=()=>{const el=$('panel'),k=talk.phase,w=who(at),n=w==='robot'?'the robot':nm(w),l=thoughts(),key=[k,at,F.rows,talk.log.length,S.typed<3,Link.on,l.map(x=>x[1]).join('|')].join('~');if(el.dataset.k===key)return;el.dataset.k=key;clearInterval(turn);
+const talkPanel=()=>{const el=$('panel'),k=talk.phase,w=who(at),n=w==='robot'?'the robot':nm(w),l=thoughts(),key=[k,at,F.rows,talk.log.length,S.typed<3,Link.on,!!Link.keys,l.map(x=>x[1]).join('|')].join('~');if(el.dataset.k===key)return;el.dataset.k=key;clearInterval(turn);clearInterval(beat);turn=0;
  if(k==='help'){el.innerHTML=`<div class="card">${talk.help==='crisis'?'<p class="big">Call or text 988</p><p>US, free, day or night. Elsewhere, findahelpline.com lists numbers for your country. In danger now? Call 911, or 999 or 112.</p>':'<p class="big">Call 1-800-799-7233</p><p class="big">or text START to 88788</p><p>US, free, day or night. Elsewhere, findahelpline.com lists numbers. In danger now? Call 911, or 999 or 112.</p>'}${talk.help==='crisis'?'':'<p>I haven’t written this one down, in case someone else looks at your phone.'+(talk.told?' Your message is still in the Claude chat, so you may want to delete that chat.':'')+'</p>'}</div><div class="row">${btn('more','I’m OK to keep talking')}${btn('leave','Leave','b go')}</div>`;return}
  if(k==='busy'||k==='wait'){el.innerHTML=`<div id="tail" class="in">${trail}</div>`;return}
  el.innerHTML=`<div id="th" style="height:${F.rows*58}px"></div><div id="tail">${trail}${Link.on?S.typed<3?'<button data-a="below" aria-label="Type or talk in Claude’s text box, just below">or say it your own way<svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M6.500 1.500V13M1.500 8.500L6.500 13.500L11.500 8.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'':Link.wait?'':'<span>Not connected to Claude here</span>'}<span class="heard">${esc(cap(n))} is listening<i class="dot3"><u></u><u></u><u></u></i></span></div>`;
- spin=0;if(calm){$('th').className='still';$('th').style.height='';while(spin<l.length)float(l,2);return}
- const rise=()=>{if(el.dataset.k!==key||turn)return;for(let i=0;i<Math.min(F.rows,l.length);i++)setTimeout(()=>{if(el.dataset.k===key)float(l,1)},120+i*420);
+ spin=0;if(calm){$('th').className='still';$('th').style.height=''}
+ const rise=()=>{if(calm){while(spin<l.length)float(l,2);return}for(let i=0;i<Math.min(F.rows,l.length);i++)setTimeout(()=>{if(el.dataset.k===key)float(l,1)},120+i*420);
  turn=setInterval(()=>{if(l.length>F.rows&&!document.body.classList.contains('hearing')&&!busy&&!document.hidden&&!$('th')?.matches(':hover,:focus-within'))float(l)},3600)};
- turn=0;if(pen?.on){after=rise;setTimeout(()=>{if(after===rise){after=null;rise()}},3600)}else rise()};
+ /* never while words are being written or read out, or while the keyboard is up. A voice that forgets to say it has finished can't hold them back for ever */
+ let quiet=performance.now();const late=quiet+3e4;beat=setInterval(()=>{const n=performance.now();if(el.dataset.k!==key)return clearInterval(beat);if(busy||pen?.on||Link.keys||Voice.on&&n<late)quiet=n;else if(n-quiet>=BEAT){clearInterval(beat);rise()}},100)};
 const trail='<i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i>';
 /* the little door in the corner always shows where it leads */
 const DOOR=()=>view==='talk'?P(at).q?P(at).up:at:view==='mine'?'hall':view!=='room'?'hall':P(at).up||'hall';
@@ -214,8 +216,12 @@ $('art').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preve
 $('panel').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.classList.contains('t')&&!busy){if(b.classList.contains('gone'))return;said(b)}run(b.dataset.a)});
 /* a tapped thought flies over to whoever is listening */
 const said=b=>{if(calm)return;const a=b.getBoundingClientRect(),[x,y]=spotAt(215,430),c=b.cloneNode(true);c.style.cssText=`position:fixed;z-index:9;left:${a.left}px;top:${a.top}px;width:${a.width}px;bottom:auto;right:auto;margin:0;animation:none;pointer-events:none`;document.body.append(c);c.animate([{transform:'none',opacity:1},{opacity:1,offset:.6},{transform:`translate(${x-a.left-a.width/2}px,${y-a.top-a.height/2}px) scale(.3)`,opacity:0}],{duration:520,easing:'cubic-bezier(.5,0,.7,.6)'}).finished.finally(()=>c.remove())};
-/* Claude's text box is outside the game, but we can tell when they go to it: the thoughts hush and the host listens */
-addEventListener('blur',()=>{if(view==='talk'&&Link.on&&idle()){box={at,t:Date.now()};document.body.classList.add('hearing')}});for(const k of ['focus','pointerdown'])addEventListener(k,()=>document.body.classList.remove('hearing'),true);
+/* Claude's text box is outside the game, but we can tell when they go to it: the thoughts leave and the host listens.
+   They come back when the keyboard goes down, when the player comes back to the picture, or on a phone if no keyboard ever came up */
+let ear=0,up=false;const unhear=()=>{clearTimeout(ear);document.body.classList.remove('hearing')};
+addEventListener('blur',()=>{if(view==='talk'&&Link.on&&idle()){box={at,t:Date.now()};document.body.classList.add('hearing');clearTimeout(ear);if(matchMedia('(pointer:coarse)').matches)ear=setTimeout(()=>{if(!Link.keys)unhear()},8e3)}});
+for(const k of ['focus','pointerdown'])addEventListener(k,unhear,true);addEventListener('pointermove',e=>{if(e.pointerType==='mouse')unhear()});
+const keyed=()=>{if(up&&!Link.keys)unhear();up=!!Link.keys};
 $('back').addEventListener('click',back);
 $('sound').addEventListener('click',()=>{Sound.toggle(!Sound.on,view==='mine'?'mine':root(at),view==='talk'&&P(at).wet);if(!Sound.on)Voice.stop();bell()});
 $('bubble').addEventListener('click',()=>pen?.end());
@@ -269,7 +275,7 @@ const forget=e=>{const done=S.sent.findLast(x=>x.done),gone=S.sent.filter(x=>x.t
 const source=m=>{const l=S.sent.filter(x=>!x.done);return m.from&&l.findLast(x=>x.at===m.from)||l.find(x=>x.id===asked)||l.findLast(x=>Date.now()-x.t<3e5)};
 const pump=()=>{if(!mail.length||held())return;const m=mail.shift(),text=clean(m.text),help=['crisis','partner'].includes(m.support)?m.support:'';if(!text)return pump();
  if(S.skip){const s=S.skip;if(--s.n<1||Date.now()>s.till)S.skip=null;save();if(!help&&Date.now()<s.till)return}
- const e=source(m),waited=!!e;if(e)e.done=true;clearTimeout(poke1);asked=0;S.allowed=true;document.body.classList.remove('hearing');
+ const e=source(m),waited=!!e;if(e)e.done=true;clearTimeout(poke1);asked=0;S.allowed=true;if(!Link.keys)unhear();
  if(talk?.phase==='help'&&!help){speak(text,who(at),true);S.sent=[];return save()}
  if($('card').open)$('card').close();
  const want=has(PLACES,m.go)&&!P(m.go).soon?m.go:e?e.at:view!=='talk'&&box&&Date.now()-box.t<3e5?box.at:'',to=want&&want!==at?want:'';box=null;
@@ -292,7 +298,7 @@ const resume=code=>{const l=S.live;S.live=null;
    if(talk.phase==='wait'){const id=asked=S.sent.findLast(x=>!x.done)?.id||Date.now();poke1=setTimeout(()=>{if(asked===id)giveUp(LOST)},45e3)}}
   else if(view!=='talk'){const was=[at,talk];at=l.at;talk={...blank(),...l.talk};keepIt();[at,talk]=was}}};
 const boot=d=>{if(d?.at&&PLACES[d.at]&&!P(d.at).q)at=d.at;Link.wait=true;short();speak(hello1(),who(at));draw();hello();
- Link.start({ready,mail:m=>{mail.push(...m);$('play').textContent='See the answer';pump()},waiting:()=>!!asked,here:()=>S.in&&!Link.poster,alone:()=>{Link.wait=false;panel()},lost:()=>{if(view==='room')speak('I can’t reach the server right now. The doors still work.',who(at))},fit:()=>{short();bell();if(!busy)art();hello()}})};
+ Link.start({ready,mail:m=>{mail.push(...m);$('play').textContent='See the answer';pump()},waiting:()=>!!asked,here:()=>S.in&&!Link.poster,alone:()=>{Link.wait=false;panel()},lost:()=>{if(view==='room')speak('I can’t reach the server right now. The doors still work.',who(at))},fit:()=>{keyed();short();bell();if(!busy)art();hello()}})};
 const hello=()=>{if(!S.in&&!Link.poster&&!$('hi').open)$('hi').showModal();if(Link.poster&&$('hi').open)$('hi').close()};
 $('full').addEventListener('click',()=>Link.full());$('play').addEventListener('click',()=>Link.full());
 boot();
