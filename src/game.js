@@ -218,9 +218,10 @@ const go=async(id,via)=>{const p=P(id),host=who(at),two=!!(p.q||via);if(busy)ret
  busy=false;landed=performance.now();if(size!==sizeNow()){art();panel()}speak(line,who(at),true);welcome();if(talk)share()};
 const sizeNow=()=>innerWidth+'x'+innerHeight;
 const walked=new Set();
-/* a tap that hurried the walk along must not also press whatever is waiting in the next room */
-let pressed=0,landed=0;document.addEventListener('pointerdown',e=>{pressed=e.timeStamp},true);
-document.addEventListener('click',e=>{if(e.isTrusted&&e.detail&&pressed<landed+250){e.preventDefault();e.stopPropagation()}},true);
+/* a tap that hurried the walk along must not also press whatever is waiting in the next room, and nor must the second half of a
+   double tap. Any other tap counts from the moment you arrive */
+let pressed=0,before=0,landed=0;document.addEventListener('pointerdown',e=>{before=pressed;pressed=e.timeStamp},true);
+document.addEventListener('click',e=>{if(e.isTrusted&&e.detail&&(pressed<landed||before&&before<landed&&pressed-before<300)){e.preventDefault();e.stopPropagation()}},true);
 const room=async(id,t)=>{if(talk&&mine())guest=null;const from=at,sat=view==='talk',two=sat&&P(from).q&&who(from)===who(id)&&Stroll.ok(),pic=two&&Stroll.picture(),size=sizeNow(),was=sat||P(at).up?$('art').firstElementChild:null,walk=!calm&&P(id).doors?.includes(from);if(walk)busy=true;opened='';at=id;view='room';talk=null;speak(t||hello1(),who(id));if(!walk)return show(false,sat);const a=was?.getBoundingClientRect();draw();busy=true;document.body.classList.add('going');try{await(two?Stroll.back({id:from,who:who(id),from:pic,fx:Sound.fx}):Travel.back(id,from,was,a))}catch(e){console.error(e)}finally{busy=false;landed=performance.now();document.body.classList.remove('going');if(size!==sizeNow()){art();panel()}speak(line,who(id),true);welcome(260)}};
 /* swiping sideways */
 const land=i=>{opened='';if(i)S.env=SPOTS[i];view=i?'room':'mine';at='hall';if(i)speak(hello1(),who(at));else notice(S.pages.length?'This one’s all yours. Tap a notebook to look back.':'This one’s all yours. Your notebooks will live here.');draw()};
@@ -323,7 +324,10 @@ $('art').addEventListener('click',e=>poke(e.target));
 /* the first time, the row leans over to show there is more */
 const nudge=()=>{if(S.nudged||calm)return;setTimeout(()=>{if(S.nudged||busy||!S.in||!hub()||$('card').open||Link.poster)return;S.nudged=true;save();const k=[0,-58,-58,0];[$('art'),...$('sides').children].forEach(e=>{const n=+e.dataset.d||0,r=getComputedStyle(e).transform,b=r==='none'?'':r;e.animate(k.map(x=>({transform:`translateX(${x}px) ${b}`})),{duration:1000,easing:'ease-in-out'})})},1500)};
 $('art').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke(e.target)}});
-$('panel').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.classList.contains('t')&&!busy){if(b.classList.contains('gone'))return;said(b)}run(b.dataset.a,b.textContent)});
+/* a list long enough to scroll also lies over the desk. A finger between the thoughts is for the book or the lamp behind them, and
+   must not say the nearest thought, which is where a phone moves a tap that lands on nothing. So: what was really under the finger? */
+let behind=null;$('panel').addEventListener('pointerdown',e=>{const l=document.elementsFromPoint(e.clientX,e.clientY);behind=l[0]?.id==='th'?l.find(b=>!$('panel').contains(b))?.closest('.hit,[data-touch]'):null},true);
+$('panel').addEventListener('click',e=>{const u=e.isTrusted&&e.detail?behind:null;behind=null;if(u)return u.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:e.clientX,clientY:e.clientY}));const b=e.target.closest('[data-a]');if(!b)return;if(b.classList.contains('t')&&!busy){if(b.classList.contains('gone'))return;said(b)}run(b.dataset.a,b.textContent)});
 /* a tapped thought flies over to whoever is listening */
 const said=b=>{if(calm)return;const a=b.getBoundingClientRect(),[x,y]=spotAt(215,430),c=b.cloneNode(true);c.style.cssText=`position:fixed;z-index:9;left:${a.left}px;top:${a.top}px;width:${a.width}px;bottom:auto;right:auto;margin:0;animation:none;pointer-events:none`;document.body.append(c);c.animate([{transform:'none',opacity:1},{opacity:1,offset:.6},{transform:`translate(${x-a.left-a.width/2}px,${y-a.top-a.height/2}px) scale(.3)`,opacity:0}],{duration:520,easing:'cubic-bezier(.5,0,.7,.6)'}).finished.finally(()=>c.remove())};
 /* Claude's text box is outside the game, but we can tell when they go to it: the thoughts leave and the host listens.

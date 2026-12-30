@@ -9,7 +9,7 @@ const mum=x=>who('pmum1','Mom','your mom',{look:'sixties, short gray curls, glas
 const people=l=>Object.fromEntries(l.map(p=>[p.id,p])),pg=(at,said,x={})=>({at,who:'bea',t:now-DAY*2+nn++,said,asides:[],...x});
 let x;const all=[],start=async o=>{const y=await open(o);all.push(y);return x=y};
 const live=(o=x)=>o.g.evaluate(()=>document.getElementById('live').textContent),note=(o=x)=>o.p.evaluate(()=>log.filter(m=>m.method==='ui/update-model-context').at(-1)?.params.content[0].text||''),sit=async(...l)=>{for(const d of l.length?l:['rel','family','parents'])await x.door(d);await W(900)};
-const ppl=async(o=x)=>Object.values((await o.S()).people||{}),named=async(n,o=x)=>(await ppl(o)).find(p=>p.name===n),done=(o=x)=>until(()=>o.g.evaluate(()=>!Desk.busy&&!Read.busy),'the desk is still');
+const ppl=async(o=x)=>Object.values((await o.S()).people||{}),named=async(n,o=x)=>(await ppl(o)).find(p=>p.name===n),done=(o=x)=>until(()=>o.g.evaluate(()=>!Stroll.busy&&!Desk.busy&&!Read.busy),'the desk is still');
 const tell=async(text,y={},o=x)=>{await o.say(text,y);const w=text.replace(/\*\*/g,'').slice(0,20);await until(async()=>(await live(o)).includes(w),'answer: '+w)};
 const openBook=async id=>{await x.g.evaluate(id=>Table.open(id),id);await until(()=>x.g.evaluate(()=>!!Read.on&&!Read.busy),'open: '+id)},shut=async()=>{await x.g.evaluate(()=>Table.close());await until(()=>x.g.evaluate(()=>!Read.on&&!Read.busy),'shut')};
 const synced=(o=x)=>until(()=>o.g.evaluate(async()=>{if(!Safe.idle)return false;await Safe.now();return Safe.at>0}),'saved on the server'),pull=o=>until(()=>o.g.evaluate(async()=>{if(!Safe.idle)return false;await Safe.now();return true}),'fetched');
@@ -32,6 +32,11 @@ const C={
    const seen=new Set();for(let i=0;i<8;i++){for(const t of await x.g.evaluate(()=>[...document.querySelectorAll('#bk .lf:not([inert]) .ln span')].map(e=>e.textContent)))seen.add(t);if(await x.g.evaluate(()=>document.getElementById('nx').hidden))break;await x.f.locator('#nx').click();await W(950)}
    for(const t of ['Lives in Ohio','Has a bad knee','She called about the garden','Did you call her back?'])assert(seen.has(t),t+' in '+[...seen]);
    assert.match(await note(),/just reading|Lives in Ohio/);await x.p.keyboard.press('Escape');await until(()=>x.g.evaluate(()=>!Read.on),'shut');assert.equal((await named('Mom')).open,'','the line is said once');assert.deepEqual(x.errs,[]);await x.end()}},
+ // a long list of thoughts lies over the desk on a small phone: a tap between them still opens the book behind, and presses only that
+ async under(){await start({w:360,h:640,state:{people:people([mum()]),met:true}});await sit();await done();let p;
+  /* somewhere on her book with no thought near it, only the see-through list */
+  await until(async()=>p=await x.g.evaluate(()=>{const b=document.querySelector('#hits [aria-label="Open Mom’s book"]').getBoundingClientRect(),th=(x,y)=>document.elementFromPoint(x,y)?.id==='th';for(let y=b.top+2;y<b.bottom;y+=3)for(let x=b.left+2;x<b.right;x+=3)if([-9,0,9].every(q=>th(x+q,y)&&th(x,y+q)))return[x,y]}),'the list is over the book');
+  await x.p.touchscreen.tap(...p);await until(()=>x.g.evaluate(()=>!!Read.on&&!Read.busy),'open',5000);assert.equal(await x.g.evaluate(()=>Read.on.id),'pmum1');assert.equal((await x.sent()).length,0);await shut()},
  // somebody new gets a book, quietly. Mum, "my mother" and Linda are one person
  async mum(){await start({state:{people:{}}});await sit();await tell('Mum sounds tired.',{people:[{name:'Mum',is:'your mum',look:'sixties, gray hair',fact:'Works nights',story:'She fell asleep on the phone',draw:'phone, moon',loose:'Is she resting?'}]});await done();let m=await named('Mum');assert(m);assert.deepEqual(m.story.map(l=>[l.t,l.draw]),[['She fell asleep on the phone','phone, moon']]);
   assert(await x.g.evaluate(id=>Desk.pile.includes(id)||Desk.front.includes(id),m.id),'on the desk');await until(()=>x.g.evaluate(()=>!Table.held),'nothing large in the way');
