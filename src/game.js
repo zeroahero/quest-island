@@ -117,7 +117,7 @@ const page=(i,quick)=>{const T=turn,b=$('bubble'),e=b.querySelector('.says'),n=T
  if(!quick)utter([...e.children],w,T.who,T.mute)};
 const refold=()=>{const T=turn,b=$('bubble'),e=b.querySelector('.says');if(!T||!e||b.classList.contains('mull')||b.classList.contains('muse'))return;const max=view==='talk'?parseFloat(getComputedStyle(e).maxHeight)||1e4:1e4;if(T.key===[b.clientWidth,max,getComputedStyle(e).fontSize].join())return;
  const [a]=T.parts[T.i],last=T.i===T.parts.length-1,young=performance.now()-T.born<700,typing=pen?.on,was=pen;if(pen?.on&&!young){pen=null;was.end()}lay();/* it had all been said: stay at the end, where the question is. If not, carry on from the same place */const end=last&&T.seen&&(a||!typing&&!young);T.seen=false;page(end?1e3:Math.max(0,T.parts.findIndex(p=>p[1]>a)),!young)};
-setInterval(()=>{const T=turn,n=performance.now();if(!T||T.seen||T.idle)return;if(document.hidden||$('card').open){T.due+=120;return}if(pen?.on){T.due=Math.max(T.due,n+700);return}if(Voice.on&&n<T.cap){T.due=n+600;return}if(n>=T.due)page(T.i+1)},120);
+setInterval(()=>{const T=turn,n=performance.now();if(!T||T.seen||T.idle)return;if(document.hidden||Feed.away||$('card').open){T.due+=120;return}if(pen?.on){T.due=Math.max(T.due,n+700);return}if(Voice.on&&n<T.cap){T.due=n+600;return}if(n>=T.due)page(T.i+1)},120);
 const leaf=d=>{const T=turn;if(!T||T.parts.length<2)return;const to=T.i+d;if(to<0||to>=T.parts.length)return;page(to);if(d<0)T.due+=1500};
 const shell=(L,w)=>{const b=$('bubble');b.className=(L.s.length>170?'long':'')+(w?'':' notice');b.innerHTML=(w?`<b>${esc(nm(w))}<i class="pips" aria-hidden="true"></i></b>`:'')+'<span class="says"></span>'};
 /* w is who is speaking. Without one it is the game itself, in small plain print: never a stand-in for a character */
@@ -174,8 +174,9 @@ const float=([a,t])=>{const box=$('th');if(!box)return;const all=[...box.querySe
  const b=document.createElement('button');b.className='t';b.dataset.a=a;b.dataset.r=zig++%4;b.innerHTML=`<span>${esc(say(t))}</span><i></i>`;box.append(b);/* only a finger needs the snapping. Left on, it would pull the list back to the last one */box.style.scrollSnapType='none';box.scrollTop=box.scrollHeight;
  if(ghost){ghost.style.top=was.get(old)+box.scrollTop+'px';box.append(ghost);setTimeout(()=>ghost.remove(),450)}
  if(!calm)all.forEach(e=>{const d=e.isConnected?was.get(e)-y(e):0;if(d)e.animate({translate:[`0 ${d}px`,'0 0']},{duration:650,easing:'cubic-bezier(.22,.9,.3,1)'})});edges()};
+const numbers=(kind,told)=>`<div class="card">${kind==='crisis'?'<p class="big">Call or text 988</p><p>US, free, day or night. Elsewhere, findahelpline.com lists numbers for your country. In danger now? Call 911, or 999 or 112.</p>':'<p class="big">Call 1-800-799-7233</p><p class="big">or text START to 88788</p><p>US, free, day or night. Elsewhere, findahelpline.com lists numbers. In danger now? Call 911, or 999 or 112.</p>'}${kind==='crisis'?'':'<p>I haven’t written this one down, in case someone else looks at your phone.'+(told?' Your message is still in the Claude chat, so you may want to delete that chat.':'')+'</p>'}</div>`;
 const talkPanel=()=>{const el=$('panel'),k=talk.phase,w=who(at),n=nm(w),l=thoughts(),key=[k,at,F.rows,talk.log.length,S.typed<3,Link.on,!!Link.keys,l.map(x=>x[1]).join('|')].join('~');if(el.dataset.k===key)return;el.dataset.k=key;clearInterval(beat);
- if(k==='help'){el.innerHTML=`<div class="card">${talk.help==='crisis'?'<p class="big">Call or text 988</p><p>US, free, day or night. Elsewhere, findahelpline.com lists numbers for your country. In danger now? Call 911, or 999 or 112.</p>':'<p class="big">Call 1-800-799-7233</p><p class="big">or text START to 88788</p><p>US, free, day or night. Elsewhere, findahelpline.com lists numbers. In danger now? Call 911, or 999 or 112.</p>'}${talk.help==='crisis'?'':'<p>I haven’t written this one down, in case someone else looks at your phone.'+(talk.told?' Your message is still in the Claude chat, so you may want to delete that chat.':'')+'</p>'}</div><div class="row">${btn('more','I’m OK to keep talking')}${btn('leave','Leave','b go')}</div>`;return}
+ if(k==='help'){el.innerHTML=`${numbers(talk.help,talk.told)}<div class="row">${btn('more','I’m OK to keep talking')}${btn('leave','Leave','b go')}</div>`;return}
  if(k==='busy'||k==='wait'){el.innerHTML=`<div id="tail" class="in">${trail}</div>`;return}
  el.innerHTML=`<div id="th" style="--rows:${F.rows};--pitch:${F.pitch}px"></div><div id="tail">${trail}${Link.on?S.typed<3?'<button data-a="below" aria-label="Type or talk in Claude’s text box, just below">or say it your own way<svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M6.500 1.500V13M1.500 8.500L6.500 13.500L11.500 8.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'':Link.wait?'':'<span>Not connected to Claude here</span>'}<span class="heard">${esc(cap(n))} is listening<i class="dot3"><u></u><u></u><u></u></i></span></div>`;
  const box=$('th'),tail=$('tail'),end=performance.now()+3e4+(turn?.L.s.length||0)*90,fits=Math.min(F.rows,l.length);let i=0,own=!tail.querySelector('button'),next=performance.now()+BEAT;zig=0;
@@ -185,7 +186,7 @@ const talkPanel=()=>{const el=$('panel'),k=talk.phase,w=who(at),n=nm(w),l=though
  beat=setInterval(()=>{const t=performance.now();if(el.dataset.k!==key)return clearInterval(beat);
   /* never while words are being written or read out, or while the keyboard is up. A voice that forgets to say it has finished can't hold them back for ever */
   if(busy||pen?.on||more()||Link.keys||Voice.on&&t<end){next=t+BEAT;return}
-  if(t<next||document.hidden)return;
+  if(t<next||document.hidden||Feed.away)return;
   if(i<fits){float(l[i]);next=t+read(l[i++][1])}
   else if(!own){own=true;tail.classList.add('own');next=t+BEAT*3}
   else if(l.length<=fits||calm&&i>=l.length)clearInterval(beat);
@@ -267,7 +268,7 @@ const book=id=>{const l=S.pages.filter(p=>shelf(p.at)===id).reverse();if(!l.leng
 const help=()=>card(`<h2>Talk to a real person</h2><p>Everyone in here is made up. They listen, but they aren’t therapists and can’t treat anything.</p><p class="big">US: call or text 988, any time.</p><p>In danger now? Call 911, or 999 or 112 elsewhere.</p><p>Not safe with a partner? In the US, call 1-800-799-7233 or text START to 88788.</p><p>Outside the US, findahelpline.com lists numbers for your country.</p>`,1);
 
 const tear=g=>{S.pages=S.pages.filter(p=>p!==g);/* the name leaves the door, even if an older page has it too */if(g.sign)S.pages.forEach(p=>{if(p.at===g.at&&p.sign===g.sign){delete p.sign;delete p.fresh}});if(guest?.t===g.t)guest=null;remem(g.at);S.sent.forEach(x=>{if(g.said.includes(x.text))x.text=''});Sound.fx('page')};
-const empty=()=>card(`<h2>Empty everything?</h2><p>This clears every notebook and everything the game remembers on this device. Your Claude chats stay in Claude.</p><button class="b" data-wipe>Yes, empty it all</button>`);
+const empty=()=>card(`<h2>Empty everything?</h2><p>This clears every notebook and everything The little room remembers on this device. Other games keep their own progress. Your Claude chats stay in Claude.</p><button class="b" data-wipe>Yes, empty it all</button>`);
 
 /* ---- taps ---- */
 const SERIOUS=/suicid|kill|hurt(ing)? (me|myself)|self.?harm|end (it all|my life)|(hits?|hitting|beats?|chok\w+|threat\w+|rap\w+|forc\w+) (me|us)|want to die|not safe|scared of|afraid of (him|her|them)/i;
@@ -320,12 +321,12 @@ const said=b=>{if(calm)return;const a=b.getBoundingClientRect(),[x,y]=spotAt(215
 /* Claude's text box is outside the game, but we can tell when they go to it: the thoughts leave and the host listens.
    They come back when the keyboard goes down, when the player comes back to the picture, or on a phone if no keyboard ever came up */
 let ear=0,up=false;const unhear=()=>{clearTimeout(ear);document.body.classList.remove('hearing')};
-addEventListener('blur',()=>{if(view==='talk'&&Link.on&&idle()){box={at,t:Date.now()};document.body.classList.add('hearing');clearTimeout(ear);if(matchMedia('(pointer:coarse)').matches)ear=setTimeout(()=>{if(!Link.keys)unhear()},8e3)}});
+addEventListener('blur',()=>{if(view==='talk'&&Link.on&&idle()&&!Feed.away){box={at,t:Date.now()};document.body.classList.add('hearing');clearTimeout(ear);if(matchMedia('(pointer:coarse)').matches)ear=setTimeout(()=>{if(!Link.keys)unhear()},8e3)}});
 for(const k of ['focus','pointerdown'])addEventListener(k,unhear,true);addEventListener('pointermove',e=>{if(e.pointerType==='mouse')unhear()});
 /* The game never sees typed words, only that the keyboard went away. So they may jot something down, quietly, while it finds out if there was anything to answer */
-let rose=0;const keyed=()=>{if(up&&!Link.keys){unhear();if(box&&view==='talk'&&idle()&&performance.now()-rose>1500){Think.remember(S.mused);setTimeout(()=>{if(view==='talk'&&idle()&&!Link.keys&&!Think.on){Think.start('quiet',HOOKS);clearTimeout(poke2);poke2=setTimeout(()=>{if(Think.kind==='quiet')Think.stop()},16e3)}},700)}}if(!up&&Link.keys)rose=performance.now();up=!!Link.keys};
+let rose=0;const keyed=()=>{if(up&&!Link.keys){unhear();if(box&&!Feed.away&&view==='talk'&&idle()&&performance.now()-rose>1500){Think.remember(S.mused);setTimeout(()=>{if(view==='talk'&&idle()&&!Link.keys&&!Think.on){Think.start('quiet',HOOKS);clearTimeout(poke2);poke2=setTimeout(()=>{if(Think.kind==='quiet')Think.stop()},16e3)}},700)}}if(!up&&Link.keys)rose=performance.now();up=!!Link.keys};
 $('back').addEventListener('click',back);
-$('sound').addEventListener('click',()=>{Sound.toggle(!Sound.on,view==='mine'?'mine':root(at),view==='talk'&&P(at).wet);if(!Sound.on)Voice.stop();bell()});
+$('sound').addEventListener('click',()=>{Sound.toggle(!Sound.on,view==='mine'?'mine':root(at),view==='talk'&&P(at).wet);if(!Sound.on)Voice.stop();Feed.loud(Sound.on);bell()});
 {let d=null,slid=0;const b=$('bubble');
  b.addEventListener('pointerdown',e=>{d=e.isPrimary?[e.clientX,e.clientY]:null});
  b.addEventListener('pointerup',e=>{if(!d||!turn||turn.parts.length<2)return;const x=e.clientX-d[0],y=e.clientY-d[1];d=null;if(Math.abs(x)>28&&Math.abs(x)>Math.abs(y)){slid=e.timeStamp;leaf(x<0?1:-1)}});
@@ -335,7 +336,7 @@ $('card').addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let b;
  if(t===$('card')||c('[data-close]'))return $('card').close();
  if(b=c('[data-tear]')){const g=S.pages.find(p=>p.t==b.dataset.tear);if(!g)return;tear(g);draw();book(shelf(g.at))}
  else if(c('[data-wipe]')){const n=S.sent.filter(x=>!x.done&&Date.now()-x.t<3e5).length;S={...fresh(),in:true,allowed:S.allowed,skip:n?{n,till:Date.now()+3e5}:null};mail=[];asked=0;talk=null;$('card').close();guest=null;notice('All clear. A fresh start.');draw()}});
-const enter=loud=>{S.in=true;$('hi').close();if(loud)Sound.toggle(true,'hall');save();art();panel();speak(line,who(at),true);welcome();nudge()};
+const enter=loud=>{S.in=true;$('hi').close();if(loud)Sound.toggle(true,'hall');Feed.loud(loud);save();art();panel();speak(line,who(at),true);welcome();nudge();Feed.hello()};
 $('loud').addEventListener('click',()=>enter(true));$('hush').addEventListener('click',()=>enter(false));$('hi').addEventListener('cancel',e=>e.preventDefault());
 let sized='';new ResizeObserver(()=>{if(view==='room'&&!busy&&Math.abs(roomK()-drawn)>.02)art();const e=$('scene'),k=e.clientWidth+'x'+e.clientHeight;if(k===sized)return;sized=k;if(view==='talk'&&!busy){art();panel()}ending()}).observe($('scene'));
 let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(busy)Travel.skip();else{art();panel()}ending()},200);Link.on?Link.refit():short()});
@@ -355,7 +356,7 @@ const about=()=>{const w=who(at),l=S.pages.filter(p=>p.at===at&&!p.hush&&p.t<(ta
  +(show&&talk.log.length?`\nThe talk so far${talk.log.length>10?', from the last few lines':''}:\n${talk.log.slice(-10).map(x=>(x[0]==='me'?'Player: ':'You: ')+brief(x[1])).join('\n')}`:'')
  +(show&&talk.before?`\nFrom an earlier visit, in ${talk.before}. Bring it up only if it fits.`:'')
  +(talk&&l.length?`\nTheir notebook for this topic, from earlier visits:\n${past(l)}`:'')};
-let sh;const share=()=>{clearTimeout(sh);if(Link.on)sh=setTimeout(()=>Link.tell(about()),350)};
+let sh;const share=()=>{clearTimeout(sh);if(Link.on)sh=setTimeout(()=>Link.tell(Feed.told()||about()),350)};
 const keepLive=()=>{const k=talk.phase;S.live=!Link.on||k==='help'?null:{code:Link.code,at,t:Date.now(),talk:{...talk,log:talk.log.slice(-20),phase:k==='busy'?'claude':k}}};
 
 /* No answer. The game says so plainly, in its own small print, and the same things are there to tap, with "Try again" first. A late answer still lands */
@@ -389,7 +390,7 @@ const tidy=t=>String(t).replace(/__/g,'**').replace(/`/g,'').replace(/^#{1,6}\s+
 const list=(l,n,m)=>(Array.isArray(l)?l:[]).filter(t=>typeof t==='string'&&t.trim()).map(t=>t.trim().slice(0,n)).slice(0,m);
 /* an answer never waits behind the thinking for more than a moment: they look up from the page first. Help never waits at all */
 let looked=0;const lookUp=()=>{if(!Think.on)return false;const n=performance.now();if(!looked){looked=n+Think.finish();setTimeout(pump,looked-n+20)}return n<looked};
-const held=()=>{const now=mail.some(m=>m.support);return !now&&!busy&&lookUp()||busy||$('hi').open||Link.poster||!S.in||!now&&$('card').open&&$('card').dataset.hold};
+const held=()=>{const now=mail.some(m=>m.support);return !now&&Feed.away||!now&&!busy&&lookUp()||busy||$('hi').open||Link.poster||!S.in||!now&&$('card').open&&$('card').dataset.hold};
 /* what a visit leaves behind always comes from the newest page that is still there */
 const remem=id=>{const g=P(id).q&&S.pages.findLast(p=>p.at===id&&!p.hush);if(g)S.mem[id]={said:g.said.find(t=>!CHECK.includes(t))||g.said[0]||'',step:g.step,tried:g.tried,t:g.t};else delete S.mem[id]};
 /* someone may be in danger: forget everything they sent since the last ordinary answer, and the line before it */
@@ -425,13 +426,19 @@ const HUSH=/\b(sex\w*|affair|cheat\w*|divorc\w*|break.?up|died|death|depress\w*|
 /* pick a talk back up if the screen was reloaded, or file it if it is an old one */
 const ready=(code,first)=>{Link.wait=false;if(first&&(first.hello||arr(first.openings).length)){const h=clean(first.hello||'');S.starts={code,t:Date.now(),hello:h&&h.length<=140&&!GRIM(h)&&!HUSH.test(h)?h:'',openings:arr(first.openings).filter(x=>has(PLACES,x.room)&&PLACES[x.room].q&&!GRIM(x.text)).map(x=>({...x,choices:nodes(x.choices)}))}}else if(S.starts?.code!==code)S.starts=null;
  try{resume(code)}catch{S.live=null;at='hall';view='room';talk=null;speak(hello1(),who(at))}
- if((expect()||S.starts?.hello)&&view==='room'&&at==='hall'){if(guest)S.env='hall';speak(hello1(),who(at))}draw()};
+ if((expect()||S.starts?.hello)&&view==='room'&&at==='hall'){if(guest)S.env='hall';speak(hello1(),who(at))}draw();Feed.hello()};
 const resume=code=>{const l=S.live;S.live=null;
  if(l&&PLACES[l.at]&&l.talk){if(l.code===code&&Date.now()-l.t<36e5&&view==='room'){at=l.at;view='talk';talk={...blank(),...l.talk};talk.visit=l.talk.visit||talk.page;if(!['ask','open','claude','wait'].includes(talk.phase))talk.phase=P(at).q?'ask':'open';const last=talk.log.findLast(x=>x[0]==='them');speak(last?last[1]:'',who(at),true);
    if(talk.phase==='wait'){const id=asked=S.sent.findLast(x=>!x.done)?.id||Date.now();over(id,45e3);setTimeout(()=>{if(talk?.phase==='wait')ponder('light')},0)}}
   else if(view!=='talk'){const was=[at,talk];at=l.at;talk={...blank(),...l.talk};keepIt();[at,talk]=was}}};
-const boot=d=>{if(d?.at&&PLACES[d.at]&&!P(d.at).q)at=d.at;if(expect()&&!(S.live&&Date.now()-S.live.t<36e5))S.env='hall';Link.wait=true;short();speak(hello1(),who(at));draw();hello();
- Link.start({ready,mail:m=>{mail.push(...m);$('play').textContent='See the answer';pump()},waiting:()=>!!asked,here:()=>S.in&&!Link.poster,spot:()=>({at,who:who(at)}),alone:()=>{Link.wait=false;panel()},lost:()=>{if(view==='room')notice('The game can’t reach its server right now. The doors still work.')},fit:()=>{keyed();short();bell();if(!busy)art();ending();hello()}})};
+/* what the feed (feed/feed.js) can ask of this room. While another game is on screen it is quiet and still, and an answer waits here for them */
+const HOST={open:()=>S.in&&!$('hi').open,busy:()=>busy,hurry:()=>Travel.skip(),talking:()=>view==='talk',waiting:()=>!!asked||mail.length>0,asking:()=>!!asked,
+ grave:()=>view==='talk'&&(talk.phase==='help'||!!talk.hush||Think.kind==='grave'||talk.said.some(t=>SERIOUS.test(t))),
+ help:()=>view==='talk'&&talk.phase==='help'?numbers(talk.help,talk.told):'',numbers,share,
+ pause:()=>{Sound.on&&Sound.toggle(false);Voice.stop();pen?.end();unhear()},
+ resume:loud=>{if(loud!==Sound.on)Sound.toggle(loud,view==='mine'?'mine':root(at),view==='talk'&&raining());bell();pump()}};
+const boot=d=>{if(d?.at&&PLACES[d.at]&&!P(d.at).q)at=d.at;if(expect()&&!(S.live&&Date.now()-S.live.t<36e5))S.env='hall';Link.wait=true;short();speak(hello1(),who(at));draw();hello();Feed.start(HOST);
+ Link.start({ready,mail:m=>{mail.push(...Feed.take(m));$('play').textContent='See the answer';pump()},waiting:()=>!!asked||Feed.asking(),here:()=>S.in&&!Link.poster,spot:()=>Feed.spot()||{at,who:who(at)},alone:()=>{Link.wait=false;panel();Feed.hello()},lost:()=>{if(view==='room')notice('The game can’t reach its server right now. The doors still work.')},fit:()=>{keyed();short();bell();if(!busy)art();ending();hello();Feed.fit()}})};
 const hello=()=>{if(!S.in&&!Link.poster&&!$('hi').open)$('hi').showModal();if(Link.poster&&$('hi').open)$('hi').close()};
 $('full').addEventListener('click',()=>Link.full());$('play').addEventListener('click',()=>Link.full());
 boot();

@@ -1,5 +1,5 @@
 // Serves the game to Claude, and holds Claude's answers for a short while until the game picks them up.
-const GAME=__GAME__,ICON=__ICON__,CARDS=__CARDS__,DOORS=__DOORS__,TALKS=__TALKS__,SIGNS=__SIGNS__,MAP=__MAP__;
+const GAME=__GAME__,ICON=__ICON__,CARDS=__CARDS__,DOORS=__DOORS__,TALKS=__TALKS__,SIGNS=__SIGNS__,MAP=__MAP__,GAMES=__GAMES__,PACKS=__PACKS__;
 const NAME='The little room',VIEW='ui://little-room/game.html',MIME='text/html;profile=mcp-app',PROTOCOLS=['2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
 const HOUR=36e5,MAX_BODY=6e4,LONG=6000;
 
@@ -8,6 +8,9 @@ const HOW=`The little room is a talking game for adults. The player goes through
 Every time they say something:
 1. Call reply_in_room once. The whole answer goes in "text".
 2. Stop there. Write no chat text, before or after it, because it covers the picture.
+
+Other games
+- The player can swipe to another game. The note says when one is on screen. What they type there is for you, not for a character: answer as yourself in a sentence or two, through reply_in_room, with "from" set to that game. Leave out what was said in the room unless they bring it up. "support" works there too.
 
 How to talk
 - Sound like yourself with this player: the tone, humor and language you already share, and what you really know about them from this chat, your memory and their preferences. The character is a light layer on top: who they are, what they notice, a little flavor. No act and no accent. Where they pull apart, your own way wins.
@@ -52,11 +55,11 @@ const TOOLS=[
   step:text(90,'One tiny, doable thing to try, only if you suggested it in "text", written as the player would say it. The character asks about it next time.'),
   hello:text(140,"The first thing the character says next time they visit: one warm, specific line about something in this talk, like 'Did your mom ever call back?' If you gave them a step, ask about that. Leave it out when support is set."),
   sign:text(12,`A first name or one short word for the person this topic is about, as the player says it, like Mom or Sam. It is handwritten on the topic's door. Only in these rooms: ${SIGNS.join(', ')}. Never in Partner or Sex life rooms, or when support is set.`),
-  from:{type:'string',enum:DOORS,description:'The room they were in when they said it: the one in brackets at the end of their message, or the room id the game last told you'},
+  from:{type:'string',enum:[...DOORS,...GAMES],description:'The room they were in when they said it: the one in brackets at the end of their message, or the room or game id the game last told you'},
   go:{type:'string',enum:DOORS,description:`Walk them to another room, only when they ask or clearly change topic: ${MAP}`},
   support:{type:'string',enum:['crisis','partner'],description:'Shows phone numbers. crisis: they may hurt themselves or are in serious distress. partner: they are not safe with a partner or someone at home. If you are unsure, use it.'}
  },['room_code','text'],{readOnlyHint:false,destructiveHint:false}),
- tool('game_sync','Refresh the game','Used by the game screen to pick up answers.',{room_code:code,known:{type:'number'},ready:{type:'boolean'},at:{type:'string'},who:{type:'string'}},['room_code'],{readOnlyHint:true},{ui:{resourceUri:VIEW,visibility:['app']},'ui/resourceUri':VIEW})
+ tool('game_sync','Refresh the game','Used by the game screen to pick up answers.',{room_code:code,known:{type:'number'},ready:{type:'boolean'},at:{type:'string'},who:{type:'string'},want:{type:'string'},part:{type:'number'}},['room_code'],{readOnlyHint:true},{ui:{resourceUri:VIEW,visibility:['app']},'ui/resourceUri':VIEW})
 ];
 
 /* a private code for each opening, with two check letters */
@@ -94,11 +97,14 @@ async function call(env,name,a){name=OLD[name]||name;const typed=a.room_code??a.
  if(name==='open_little_room'){const room=c||newCode();return {...say(`${HOW}\n\nThe game is on screen. room_code: ${room}. It is private to this player: pass it to reply_in_room, unless the game or a later opening gives a different one. Do not greet them with a tool call. Write only: Tap a door, or type here to talk.`),structuredContent:{code:room,since:c?0:Date.now(),...start(a)}}}
  if(['draw_quest','list_quests','game_save','game_edit'].includes(name))return fail('Quest island is now The little room, a talking game with no maps. Call open_little_room, or open_quest_island if that is the only one you have.');
  if(!['reply_in_room','game_sync'].includes(name))return null;
+ /* a piece of another game, for somebody who swiped to it. The same for everyone, so it needs no code */
+ if(name==='game_sync'&&a.want){const p=Object.hasOwn(PACKS,a.want)&&PACKS[a.want],piece=p&&p.parts[a.part];return typeof piece==='string'?{...say('ok'),structuredContent:{piece,v:p.v,of:p.parts.length}}:fail('No such piece.')}
  if(!c)return fail('A valid room_code is needed. Use the one from open_little_room, or call that first.');
  if(name==='game_sync')return {...say('ok'),structuredContent:await ask(env,c,'sync',{known:a.known,ready:a.ready,spot:one(`${a.at}/${a.who}`,Object.keys(CARDS))})};
  if(typeof a.text==='string'&&a.text.trim().length>LONG)return fail('Too long for the game. Say it in under 6,000 characters and send it again.');
  const t=str(a.text,LONG);if(!t)return fail('"text" is needed.');
- const r=await ask(env,c,'post',{text:t,mood:one(a.mood,['calm','smile','care','listen']),...picks(a.choices,one(a.support,['crisis','partner'])),note:str(a.note,90),aside:one(a.support,['crisis','partner'])?'':str(a.aside,110),step:str(a.step,90),...one(a.support,['crisis','partner'])?{}:{hello:str(a.hello,140),sign:label(a.sign,one(a.from,DOORS))},from:one(a.from,DOORS),go:one(a.go,DOORS),support:one(a.support,['crisis','partner'])});
+ /* an answer inside another game is only words: nothing for the notebook or the doors */
+ const game=one(a.from,GAMES),r=await ask(env,c,'post',game?{text:t,from:game,support:one(a.support,['crisis','partner'])}:{text:t,mood:one(a.mood,['calm','smile','care','listen']),...picks(a.choices,one(a.support,['crisis','partner'])),note:str(a.note,90),aside:one(a.support,['crisis','partner'])?'':str(a.aside,110),step:str(a.step,90),...one(a.support,['crisis','partner'])?{}:{hello:str(a.hello,140),sign:label(a.sign,one(a.from,DOORS))},from:one(a.from,DOORS),go:one(a.go,DOORS),support:one(a.support,['crisis','partner'])});
  const sos=one(a.support,['crisis','partner'])?' Because you set "support", also write one or two warm lines in chat now, with the number to call.':'';
  return say(sos&&r.onScreen?'Sent.'+sos:r.onScreen?`${r.card?`For your next answer:\n${r.card}\n\n`:''}Shown in the game. Stop here, with no chat text.`:r.atDoor?`The player has not come in yet, so they cannot see it. Write the same answer in chat now, and say they can tap Come in to carry on there.${sos}`:`Sent, but the game is not on screen. Call open_little_room with room_code "${c}" now so the player can see it.${sos}`)}
 

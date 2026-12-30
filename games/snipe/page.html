@@ -1,0 +1,21 @@
+<div id="app">
+  <canvas id="world" aria-hidden="true"></canvas><i id="foot" aria-hidden="true"></i>
+  <!-- The part of the screen that no panel covers. app.js keeps it the right size -->
+  <div id="stage" data-now="idle" tabindex="0" role="group" aria-label="The shooting range. Arrow keys aim, hold Space to scope in, let go to shoot, Escape to lower the scope.">
+    <div id="scope"></div><div id="dotty"></div><div id="tag" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="zone" aria-hidden="true"></div><div id="air"><i></i></div><div id="mark"></div><div id="hint"><b></b><span></span></div>
+    <div id="word"><b></b><span></span></div><div id="rare" aria-hidden="true"><p></p><div id="odds"></div><div id="bar"><i></i></div></div><div id="name"><h2></h2><p></p><b></b></div>
+    <div id="tags" aria-hidden="true"></div><div id="yard"><div role="status"><h2></h2><p></p></div><nav><button id="prev" class="chunk" type="button" aria-label="Previous part of the zoo">←</button><button id="leave" class="chunk" type="button">Back to the hunt</button><button id="next" class="chunk" type="button" aria-label="Next part of the zoo">→</button></nav></div>
+    <div id="plate" class="chunk"><b></b><span></span></div><div id="veil"></div><button id="skip" class="chunk" type="button" hidden>Skip</button>
+  </div>
+  <p id="flat" hidden><span>This screen can’t draw 3D games, so the animals can’t come out here. Swipe up or down: The little room works fine.</span></p>
+  <div id="hud">
+    <button id="tune" class="chunk off" type="button" aria-label="Turn the sound on" aria-pressed="false"><svg width="24" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="#17303a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.500v5h3.500L11 17.500V4.500L6.500 8.500z" fill="#17303a"/><path class="loud" d="M14.500 8q2 3 0 6M17.500 5.500q4 5.500 0 11"/><path class="hush" d="M15 8.500l5 5M20 8.500l-5 5"/></svg></button>
+    <button id="log" class="chunk" type="button" aria-label="Your zoo, sound and more"><svg width="24" height="20" viewBox="0 0 24 20" aria-hidden="true"><path d="M3 3h18M3 10h18M3 17h18" stroke="#17303a" stroke-width="3.6" stroke-linecap="round"/></svg></button>
+  </div>
+  <div id="claude" class="chunk" hidden><button id="shut" class="small" type="button" aria-label="Close what Claude said">×</button><div id="talk" tabindex="0" role="log" aria-label="Claude says"><div id="msgs"></div></div>
+    <div id="row"><button id="grow" class="small" type="button" aria-expanded="false" aria-controls="talk">Read more</button></div></div>
+  <div id="logp" role="dialog" aria-modal="true" aria-labelledby="logh" hidden><section class="chunk">
+    <header><h2 id="logh">Your zoo</h2><button id="logx" class="small" type="button">Close</button></header>
+    <p id="tally"></p><button id="walk" class="chunk" type="button">Walk round the zoo</button>
+    <footer><button id="mute" class="small" type="button">Music and sound: on</button><button id="calm" class="small" type="button" aria-pressed="false">Calm mode: off</button></footer></section></div>
+</div>

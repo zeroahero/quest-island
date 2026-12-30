@@ -1,0 +1,13 @@
+{
+  "id": "snipe",
+  "name": "Snipe the Animals",
+  "order": 2,
+  "about": "Aim, let go, and see what hatches",
+  "peek": "peek.jpg",
+  "color": "#1f979c",
+  "heavy": true,
+  "page": "page.html",
+  "style": "style.css",
+  "scripts": ["engine/three.min.js", "engine/clay.js", "engine/cast.js", "engine/forms.js", "engine/herd.js", "engine/herd-wild.js", "engine/herd-majestic.js", "engine/luck.js", "engine/zoo.js", "engine/snipe.js", "engine/noise.js", "app.js"],
+  "card": "Snipe the Animals is a cheerful toy shooting range. A dart hits an animal, it turns into an egg, and a silly rare animal hatches and moves into the player's zoo. Nobody gets hurt. They hold to aim and let go to shoot. The rarities, plainest first, are Common, Uncommon, Rare, Epic, Legendary, Mythic and Impossible. The odds on screen are made up to be flattering: if asked, say so."
+}

@@ -12,6 +12,8 @@ const poll=async()=>{if(polling||!L.code)return;polling=true;clearTimeout(timer)
  try{if(!document.hidden){const r=await app.callServerTool({name:'game_sync',arguments:{room_code:c,island_code:c,known,ready:h.here(),...h.spot()}});
   if(c===L.code&&!r.isError){lost=0;const m=(r.structuredContent?.mail||[]).filter(x=>x&&x.id>known&&typeof x.text==='string');if(m.length){known=Math.max(...m.map(x=>x.id));keep();touched=Date.now();h.mail(m)}}}}catch{if(++lost===4)h.lost()}
  polling=false;timer=setTimeout(poll,every())};
+/* a piece of another game, over the same quiet line the answers come on (feed/feed.js) */
+L.part=async(want,part)=>{const r=await app.callServerTool({name:'game_sync',arguments:{room_code:L.code,want,part}}),d=r.structuredContent;if(r.isError||typeof d?.piece!=='string')throw Error('no piece');return d};
 L.poll=()=>{eager=Date.now()+18e4;clearTimeout(timer);timer=setTimeout(poll,1200)};
 const begin=(code,since,first)=>{const s=seen().find(x=>x.code===code);L.code=code;known=s?+s.known||0:since;L.on=true;told='';eager=Date.now()+18e4;keep();h.ready(code,s?null:first);poll()};
 
@@ -24,7 +26,7 @@ L.send=async(text,where,extra)=>{touched=Date.now();try{const quiet=caps().updat
 const fit=m=>{const c=app.getHostContext()||{},i=c.safeAreaInsets||{},d=document.documentElement,v=c.styles?.variables||{};d.classList.toggle('cdark',c.theme==='dark');
  for(const [k,n] of [['--c-bg','--color-background-primary'],['--c-ink','--color-text-primary'],['--c-line','--color-border-primary']])typeof v[n]==='string'?d.style.setProperty(k,v[n]):d.style.removeProperty(k);
 mode=m||c.displayMode||mode;L.big=mode==='fullscreen';
- const phone=L.big&&touch.matches&&i.top>0,can=(c.availableDisplayModes||[]).includes('fullscreen');L.below=phone;
+ const phone=L.big&&touch.matches&&(i.top>0||L.below)/* a phone on its side has nothing at the top */,can=(c.availableDisplayModes||[]).includes('fullscreen');L.below=phone;
  /* the keyboard is up: the picture shrinks, so only the face and what they say stay */
  if(innerWidth!==wide){wide=innerWidth;tallest=0}tallest=Math.max(tallest,innerHeight);L.keys=phone&&innerHeight<tallest-140;d.classList.toggle('keys',L.keys);
  d.style.setProperty('--st',(i.top||0)+'px');d.style.setProperty('--sb',(phone?Math.max(innerWidth>=600&&innerHeight>=600?206:142,(i.bottom||0)+22):i.bottom||0)+'px');
