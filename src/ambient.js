@@ -138,7 +138,9 @@ const Ambient=(()=>{
  const quiet=sec=>{turn++;clearTimeout(soon);clearInterval(clock);clock=0;[...old,now].forEach(p=>p&&leave(p,sec));now=null;name=''};
  const start=k=>{if(now)leave(now,FADE);name=k;now=new Place(x,to,k);now.run(x.currentTime+1.6);now.fade(how(),FADE);if(!clock)clock=setInterval(()=>now?.run(x.currentTime+1.6),400)};
  /* a few thousandths of a second of work at a time */
- const prep=(k,still,done)=>{const l=NEEDS[k]();let e=null;const step=()=>{if(!still())return;const t=performance.now();do{if(e){if(e.it.next().done){e.it=null;e=null}}else if(l.length){slowly=true;going=null;l.shift()(x);slowly=false;e=going}else return done()}while(performance.now()-t<5);soon=setTimeout(step,10)};step()};
+ /* the first time a place is needed, the work waits until a walk through a door has landed. After that it is kept, and starts on the way */
+ const made=new Set(),moving=()=>document.body.classList.contains('going')||document.documentElement.classList.contains('strolling');
+ const prep=(k,still,done)=>{const l=NEEDS[k]();let e=null;const step=()=>{if(!still())return;if(!made.has(k)&&moving())return soon=setTimeout(step,60);const t=performance.now();do{if(e){if(e.it.next().done){e.it=null;e=null}}else if(l.length){slowly=true;going=null;l.shift()(x);slowly=false;e=going}else{made.add(k);return done()}}while(performance.now()-t<5);soon=setTimeout(step,10)};step()};
  /* a short wait first: somebody swiping past three rooms only hears the one they stop at */
  const tune=(wait=160)=>{if(!x||document.hidden)return;clearTimeout(soon);const me=++turn,k=place;if(k===name)return now.fade(how(),.8);soon=setTimeout(()=>prep(k,()=>me===turn,()=>start(k)),wait)};
  return{SCENES,NEEDS,LEVEL,Place,get playing(){return name},get level(){return now?now.f[1]:0},get busy(){return[now,...old].reduce((a,p)=>a+(p?.live.size||0),0)},
