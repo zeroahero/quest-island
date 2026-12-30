@@ -1,7 +1,5 @@
 // The only fixed words: rooms, doors, their questions, and things a player might say first. Nothing here is a reply. Every reply comes from the player's own Claude.
 // {p} becomes the word the player uses for their partner, once they have used one. Until then it is “partner”.
-const HELP='I’m putting the notebook down for this one. You deserve to be safe. Here’s who can help, right now.';
-const CRISIS='I’m glad you said that. It needs a real person, and there’s one awake now. Here’s who to call.';
 // The ids never change, because saved notebooks use them. Only the names are shown.
 // card is who they are and what they notice. Claude speaks in its own voice, so a card says little about how they talk. Claude only ever sees the card of whoever is on screen.
 const PEOPLE={
@@ -48,8 +46,7 @@ const PLACES={
  moneypeople:{name:'Money and people',up:'money',color:'#a8568c',who:'odell',say:'Money’s simple until there are two of you. Who’s the other one?',doors:['couple','lending','richfriends','inheritance']},
  plans:{name:'Dreams and plans',up:'money',color:'#5d6fc0',who:'freya',say:'Big plans welcome. Silly ones get the good cushion. What’s yours?',doors:['saving','ownhome','later','lottery']},
  // the last rooms: q is the question on the door; a is what the player might say first, in the player's words. A tap on one goes to Claude, so never write an answer here.
- // help is a first line that shows phone numbers at once. line says which: 'crisis' (988), 'gambling', or left out for a partner who isn't safe.
- // sos: the crisis number is one tap away from the moment the door opens.
+ // help is a first line that is serious: it goes to Claude like the others, with a still, gentle pause.
  // person: the door's sign may learn a name, like Mum or Sam. Never on Partner or Sex life
  parents:{name:'Parents',up:'family',color:'#e8674f',person:1,keep:'teapot',q:'Is it one thing they said, or years of things?',a:['They still treat me like a kid','I worry about them getting older','We don’t really talk']},
  kids:{name:'Kids',up:'family',color:'#f0b93a',person:1,keep:'kite',q:'How are they? And how are you?',a:['I lose my temper and feel awful','They don’t tell me things anymore','We’re actually doing well']},
@@ -103,10 +100,10 @@ const PLACES={
  livingwith:{name:'Living with an illness',up:'unwell',color:'#58b37c',keep:'cactus',q:'What do other people not see?',a:['How much planning it takes','The day after a good day','That I’m still funny']},
  seeing:{name:'Seeing the doctor',up:'unwell',color:'#3fa7a0',keep:'stethoscope',q:'What do you want to ask, but never do?',a:['“Is this serious?”','“Could you say that again?”','I keep putting off going']},
  // Health: what’s on my mind
- worry:{name:'Worrying',up:'mind',color:'#5d6fc0',sos:1,keep:'wool',q:'Which worry turned up first today?',a:['Something I might’ve forgotten','Someone I love','All of them at once']},
- low:{name:'Feeling low',up:'mind',color:'#4c8fd6',wet:1,sos:1,keep:'lantern',q:'Is today worse than usual, or about the same?',a:['Worse than usual','About the same'],help:'I don’t see the point of anything',line:'crisis'},
- habits:{name:'Drinking and habits',up:'mind',color:'#e8674f',keep:'pebbles',q:'When do you want it most?',a:['At the end of the day','When I’m bored or alone'],help:'I can’t stop on my own',line:'crisis'},
- grief:{name:'Losing someone',up:'mind',color:'#7d8796',wet:1,sos:1,keep:'hat',q:'Who were they? And what did they call you?',a:['My mom or dad','The love of my life','I can’t talk about it yet']},
+ worry:{name:'Worrying',up:'mind',color:'#5d6fc0',keep:'wool',q:'Which worry turned up first today?',a:['Something I might’ve forgotten','Someone I love','All of them at once']},
+ low:{name:'Feeling low',up:'mind',color:'#4c8fd6',wet:1,keep:'lantern',q:'Is today worse than usual, or about the same?',a:['Worse than usual','About the same'],help:'I don’t see the point of anything'},
+ habits:{name:'Drinking and habits',up:'mind',color:'#e8674f',keep:'pebbles',q:'When do you want it most?',a:['At the end of the day','When I’m bored or alone'],help:'I can’t stop on my own'},
+ grief:{name:'Losing someone',up:'mind',color:'#7d8796',wet:1,keep:'hat',q:'Who were they? And what did they call you?',a:['My mom or dad','The love of my life','I can’t talk about it yet']},
  // Money: getting by
  bills:{name:'Bills and rent',up:'gettingby',color:'#e8674f',keep:'bills',q:'Which one do you leave unopened?',a:['The heating bill','The rent. I might lose my home','None. I open them all']},
  debt:{name:'Owing money',up:'gettingby',color:'#7d8796',wet:1,keep:'backpack',q:'Who knows about it, besides you?',a:['Nobody','My other half knows some of it','Everyone. I gave up hiding it']},
@@ -116,7 +113,7 @@ const PLACES={
  treats:{name:'Treating myself',up:'spending',color:'#a8568c',keep:'cake',q:'What was it? And was it worth it?',a:['Every penny','I felt guilty by the bus stop','I haven’t had one in ages']},
  buying:{name:'Buying too much',up:'spending',color:'#f0b93a',keep:'bags',q:'What’s still sitting in its bag?',a:['More than one thing','I can’t remember what I ordered','Nothing. It all goes back']},
  scared:{name:'Scared to spend',up:'spending',color:'#5d6fc0',keep:'sock',q:'What would you buy if nobody saw the receipt?',a:['A real vacation','Shoes that keep the rain out','Nothing. I’d still feel sick']},
- gambling:{name:'Gambling',up:'spending',color:'#7d8796',keep:'anchor',q:'What’s a win like? And the day after?',a:['Like everything lifts','I’ve stopped, and I miss it'],help:'I’ve lost more than I can say',line:'gambling'},
+ gambling:{name:'Gambling',up:'spending',color:'#7d8796',keep:'anchor',q:'What’s a win like? And the day after?',a:['Like everything lifts','I’ve stopped, and I miss it'],help:'I’ve lost more than I can say'},
  // Money: money and people
  couple:{name:'Money as a couple',up:'moneypeople',color:'#e8674f',keep:'scales',q:'Who pays, who decides, and who minds?',a:['I pay, they decide','We split it down the middle'],help:'They control all of it'},
  lending:{name:'Lending to family',up:'moneypeople',color:'#58b37c',keep:'wallet',q:'Did you say yes before you’d thought about it?',a:['Yes, as always','I said no, and I feel awful','They never paid me back']},
@@ -156,14 +153,14 @@ const TOPICS={
  switchoff:'fear of letting people down, or not knowing who they are without it. Don’t lecture about phones.',
  quitting:'wanting to be valued, or permission to want something else. Don’t push staying or going.',
  looking:'rejection, money fear, feeling invisible. Don’t rewrite their résumé unless they ask.',
- losing:'shame, shock, losing people and a routine as well as pay. No silver linings. If they sound hopeless, show the help numbers.',
+ losing:'shame, shock, losing people and a routine as well as pay. No silver linings. If they sound hopeless, say where to get real help.',
  retiring:'being needed, and who they are without work. Don’t assume it’s sad, or that it’s bliss.',
  proud:'wanting one person to be glad for them. Be glad, and curious about the detail. Don’t hunt for a problem.',
  fraud:'fear of being found out, often in people who care about doing it well. Don’t argue them out of it with praise.',
  unnoticed:'doing the invisible jobs, and wanting a thank you. Don’t tell them to boast.',
  ownthing:'hope, and fear of being laughed at. Don’t judge the idea, promise it’ll work or give money advice.',
  moving:'missing play and freedom, or shame left over from school. No targets, weight or fitness advice.',
- food:'comfort, company, control. No diets, weights, numbers or good and bad foods. If they are starving, bingeing or making themselves sick, kindly suggest a doctor and show the help numbers.',
+ food:'comfort, company, control. No diets, weights, numbers or good and bad foods. If they are starving, bingeing or making themselves sick, kindly suggest a doctor and say where to get real help.',
  ageing:'being overlooked, or a new freedom. Don’t flatter, and don’t say it’s only a number.',
  hormones:'not being believed. Not everyone who has them is a woman. Suggest a doctor for bad pain, heavy bleeding or anything new. No treatment advice.',
  cantsleep:'things left unsaid in the daytime. No list of sleep tips unless they ask. Suggest a doctor if it’s gone on for weeks.',
@@ -171,22 +168,22 @@ const TOPICS={
  break:'guilt about stopping. Don’t turn rest into another task.',
  dreams:'fun, or someone they miss. Never say what a dream means. Ask what they make of it.',
  waiting:'not being able to do anything. Never guess the results, or say it’ll be fine. Distraction is welcome.',
- diagnosis:'fear, anger, protecting other people. No “stay positive”. Treatment questions go back to their doctor. If they sound hopeless, show the help numbers.',
+ diagnosis:'fear, anger, protecting other people. No “stay positive”. Treatment questions go back to their doctor. If they sound hopeless, say where to get real help.',
  livingwith:'effort nobody sees, and wanting to be treated as themselves. No advice on medicine or treatment. Suggest a doctor if it’s getting worse.',
  seeing:'fear of being a nuisance, scolded or not believed. Always encourage going. For chest pain, trouble breathing or a sudden bad symptom, tell them to call their emergency number now.',
  worry:'wanting to keep people safe, or be ready for anything. Don’t tell them not to worry. Suggest a doctor if it stops them living normally.',
- low:'being worn out from hiding it. Go gently and don’t cheer them up. Suggest a doctor if it’s most days. If they seem hopeless, a burden or in danger, show the help numbers at once.',
- habits:'wanting quiet, comfort or company. No shame, no counting. Suddenly stopping heavy drinking or some drugs can be dangerous: say to see a doctor first. If they feel unsafe, show the help numbers.',
- grief:'love with nowhere to go. No hurry, no stages, no “better place”. Welcome funny memories. If they don’t want to go on, show the help numbers.',
+ low:'being worn out from hiding it. Go gently and don’t cheer them up. Suggest a doctor if it’s most days. If they seem hopeless, a burden or in danger, say plainly where to get real help.',
+ habits:'wanting quiet, comfort or company. No shame, no counting. Suddenly stopping heavy drinking or some drugs can be dangerous: say to see a doctor first. If they feel unsafe, say where to get real help.',
+ grief:'love with nowhere to go. No hurry, no stages, no “better place”. Welcome funny memories. If they don’t want to go on, say where to get real help.',
  bills:'dread, and shame about dreading it. If they could lose their home, point to a free local advice service soon. No budgeting lecture.',
- debt:'shame and secrecy. Point to free debt advice, never a loan. If they feel trapped or someone is threatening them, show the help numbers.',
+ debt:'shame and secrecy. Point to free debt advice, never a loan. If they feel trapped or someone is threatening them, say where to get real help.',
  notenough:'tiredness from constantly adding up, and missing out. Don’t suggest cutting back or a second job.',
  askinghelp:'pride, and fear of pity. Don’t say everyone needs help sometimes.',
  treats:'permission to enjoy something. Enjoy it with them. Don’t mention saving.',
  buying:'a lift on a bad day, or hoping to be someone new. No scolding. If it’s causing debt or feels out of control, mention free debt advice or a doctor.',
  scared:'an old fright about money. Don’t push them to spend, or tell them they can afford it.',
- gambling:'escape, hope, chasing what’s lost. Never tips, odds or “just one more”. Mention a gambling helpline. If they sound desperate, show the help numbers at once.',
- couple:'fairness, freedom and being trusted. Don’t take sides. If a partner controls all the money or they feel afraid, show the help numbers.',
+ gambling:'escape, hope, chasing what’s lost. Never tips, odds or “just one more”. Mention a gambling helpline. If they sound desperate, say plainly where to get real help.',
+ couple:'fairness, freedom and being trusted. Don’t take sides. If a partner controls all the money or they feel afraid, say where to get real help.',
  lending:'love and guilt mixed up with money. Don’t say who deserves it.',
  richfriends:'fear of being left out, or pitied. Don’t make the friends snobs.',
  inheritance:'grief, and who was loved. Don’t take sides. No legal or tax advice.',

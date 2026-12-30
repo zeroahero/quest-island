@@ -25,9 +25,15 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, or `tests/boo
 - One place to type: Claude's own text box. No text box in the game.
 - Sound is the only button at the top. No menu.
 - Few buttons. Things on screen should explain themselves.
+- No help pop-ups and no background sound. The owner removed them all: the help cards, the "Need a person now?" line and the room
+  noises. Don't bring them back without asking. If someone is in real danger, Claude says who to call, once, in its own words.
+  Kept on purpose: "Talk to a real person" in My room and the crisis line in the welcome.
+- Claude stays the character all the way through, with nothing in the chat. The rules say nothing about Claude being an AI, on
+  purpose (the owner's choice): Claude already knows to be honest about it. No reminders, and never a rule to deny it. What
+  players read (welcome, privacy, start page) does say it.
 - Claude does all the talking. No reply from a character is ever written by us. The game is the
   player's own Claude, so a canned reply would give it away. What is ours in `src/words.js`: door
-  names, the questions on the doors, room hellos, the player's own first lines, help, and the short
+  names, the questions on the doors, room hellos, the player's own first lines, and the short
   pause lines in `src/think.js`. The "ours" test checks this.
 - Suggestions float up as thoughts:
   - First ones in each topic: plain player lines (`a`). A tap goes to Claude. Never add a reply.
@@ -40,7 +46,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, or `tests/boo
   British charm is fine, but no words an American wouldn't know.
 - Answers match the moment: short for light things, real depth when it is needed. A long answer
   comes in parts (`fold` and `page` in `src/game.js`), never over the face, never in tiny text,
-  never to scroll. Suggestions wait for the last part. Help numbers show with the first.
+  never to scroll. Suggestions wait for the last part.
 - As the game opens, Claude may add a hello and first words (`hello`, `openings`) in the same call.
   Nothing private in the hall (`HUSH` in `src/game.js`).
 - When Claude can't be reached, the game says so in its own small print (`notice`), with no name on
@@ -56,8 +62,8 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, or `tests/boo
 - While waiting, a light moment shows only "Bea is thinking" (or whoever it is). A deep one gets a
   pause that looks real (`src/think.js`): maybe a line, a pencil to the temple, notes, a look up.
   `depth` in `src/game.js` decides. Serious talks are still and gentle. Lines and starts don't repeat
-  until the rest are used. A finished answer never waits more than about half a second for it, and
-  help never waits. Poses are names (`data-pose` on `#scene`), drawn in `talk.js` and `style.css`.
+  until the rest are used. A finished answer never waits more than about half a second for it.
+  Poses are names (`data-pose` on `#scene`), drawn in `talk.js` and `style.css`.
 - The game never sees Claude's answer being written, only the finished one, so typed words can't get
   a pause line in time. The host just jots something down, quietly, when the keyboard goes away.
 - The "allow all permissions" line hides itself after Claude's first answer.
@@ -107,15 +113,12 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, or `tests/boo
   sticky notes, ribbon, envelope, quiet minute, paper slip, changing the host.
 
 ## Must always be true
-- A first line marked `help` in `src/words.js` shows numbers at once. It is not written down, sent or
-  read out. `line` says which: `partner` (when there is no `line`), `crisis` or `gambling`. Topics marked
-  `sos` also have the quiet "Need a person now?" line at the top.
-- Help numbers show at once, are easy to reach, and are never read out loud. This includes
-  when the keyboard is up.
+- A first line marked `help` in `src/words.js` is serious: it goes to Claude, with the still pause.
+- `support` from Claude is a silent signal. It shows nothing. That answer is not read out loud, and "What do you think?" does
+  not float up after it. The rules in `src/server.js` must keep telling Claude to say who to call when the danger is real.
 - If someone may be in danger, what they said is not kept in the topic's notebook. It is kept in the book of the person it is
-  about (the owner's choice), plainly: no sketch, no opening line, nothing moving. `keptLine` in `src/game.js` is the only place
-  that says what was kept, and it must be true. No hello, name on a door or
-  person waiting comes from that talk, and the rain never brightens while numbers show.
+  about (the owner's choice), plainly: no sketch, no opening line, nothing moving. No hello, name on a door or
+  person waiting comes from that talk, and the rain never brightens after it.
 - Tearing out a page takes its hello and its name on the door with it.
 - Serious words always go to Claude, never to a reply written ahead.
 - The characters are not therapists. The game is for adults. No flirting or explicit content.
