@@ -44,3 +44,10 @@ Edit the files in `src/`, run `node build.mjs`, and commit `worker.js` too. Clou
 | `src/walk.js` | The flips and other ways to reach a door |
 | `src/travel.js` | The camera going through a door, and back |
 | `src/sound.js` | The sounds |
+| `tests/` | Checks that play the game in a pretend Claude app |
+
+## Test it
+
+Build first, then run `npm test`. It plays the finished `worker.js` in a browser, on a pretend phone, and takes about a minute. To run one check, use its name: `node tests/game.mjs claude`. Pictures go in a `little-room-pictures` folder in your computer's temporary files.
+
+The tests need Playwright, which isn't installed with the project: `npm install --no-save playwright`, then `npx playwright install chromium`. They can't show how the real Claude app behaves, so try big changes on a phone too.
