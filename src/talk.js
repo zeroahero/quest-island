@@ -127,12 +127,13 @@ const ROOM={
 const tap=(name,label,x,y,w,h,b)=>`<g data-touch="${name}" role="button" tabindex="0" aria-label="${label}" style="cursor:pointer">${b}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" stroke="none"/></g>`;
 const LX=326,LY=272; // the lamp's bulb
 const POLE=`<path d="M${LX} ${LY}V${LEDGE}" stroke-width="9"/><path d="M${LX} ${LY}V${LEDGE-2}" stroke="#ffd04a" stroke-width="3.4"/>`; // the floor lamp stands behind the sofa
+const LAMPS={}; // more kinds, from talk-more.js
 const lamp=(kind,on,c='#ffd04a')=>{
  const f=on?mix(c,.12):mix(c,-.34),bulb=on?'#fffbe0':'#8d8799';
  const b={
   dome:`<path d="M${LX} 60V244" stroke-width="3.6"/><path d="M${LX-11} ${LY}a11 10 0 0 0 22 0z" fill="${bulb}" stroke-width="2.6"/><path d="M${LX-28} ${LY}Q${LX-25} ${LY-31} ${LX} ${LY-33}Q${LX+25} ${LY-31} ${LX+28} ${LY}Z" fill="${f}"/>`,
   paper:`<path d="M${LX} 60V240" stroke-width="3.6"/><ellipse cx="${LX}" cy="${LY-8}" rx="27" ry="24" fill="${on?'#fff0b8':'#a99fae'}"/><path d="M${LX-25} ${LY-16}q25 8 50 0M${LX-26} ${LY-3}q26 8 52 0" fill="none" stroke="${on?'#e6bd62':'#7d7387'}" stroke-width="2.4"/>`,
-  floor:`<path d="M${LX-27} ${LY+4}L${LX-16} ${LY-34}H${LX+16}L${LX+27} ${LY+4}Z" fill="${f}"/>${on?'':`<path d="M${LX+8} ${LY+4}v18" stroke-width="2.4"/>`}`}[kind];
+  floor:`<path d="M${LX-27} ${LY+4}L${LX-16} ${LY-34}H${LX+16}L${LX+27} ${LY+4}Z" fill="${f}"/>${on?'':`<path d="M${LX+8} ${LY+4}v18" stroke-width="2.4"/>`}`}[kind]||LAMPS[kind](f,bulb,on,LX,LY);
  return tap('lamp',on?'Turn the lamp off':'Turn the lamp on',LX-30,LY-38,60,60,b)};
 const CAT=`<path d="M22 -6q16 0 14 -11q-1 -5 -6 -3" fill="none" stroke-width="11"/><path d="M22 -6q16 0 14 -11q-1 -5 -6 -3" fill="none" stroke="#e39a4c" stroke-width="5"/><g class="breathe"><path d="M-24 0Q-30 -30 4 -30Q32 -28 29 0Z" fill="#e39a4c"/><path d="M6 -29l-1 9M15 -27l-2 9M23 -21l-4 7" stroke="#b9692c" stroke-width="3.4" fill="none"/></g><g class="look"><path d="M-33 -11L-34 -29L-24 -23H-14L-4 -29L-5 -11Q-7 1 -19 1T-33 -11Z" fill="#e39a4c"/><path d="M-27 -4q8 -7 16 0q-2 5 -8 5t-8 -5z" fill="#fff3e0" stroke="none"/><path class="shut" d="M-29 -11q3 3 6 0M-15 -11q3 3 6 0" fill="none" stroke-width="2.2"/><g class="awake" stroke="none"><circle cx="-26" cy="-12" r="3.6" fill="#2b2238"/><circle cx="-12" cy="-12" r="3.6" fill="#2b2238"/><circle cx="-25" cy="-13.4" r="1.2" fill="#fff"/><circle cx="-11" cy="-13.4" r="1.2" fill="#fff"/></g><path d="M-19 -6v2" fill="none" stroke-width="2.2"/></g>`;
 // where no cat lives on the sill, one has been under the table all along
@@ -140,30 +141,7 @@ const PEEK=`<g class="peek" pointer-events="none"><path d="M-25 4V-36L-13 -26H13
 const steam=x=>`<g class="steam" fill="none" opacity=".9">${[[INK+'66',8],['#fff',4.2]].map(([c,w])=>`<path d="M${x-7} 564q-7 -8 0 -16t0 -16M${x+7} 566q-7 -8 0 -16t0 -16" stroke="${c}" stroke-width="${w}"/>`).join('')}</g>`;
 const mug=(x,y,c,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-1:1} 1)"><ellipse cy="1" rx="21" ry="5" fill="#0003" stroke="none"/><path d="M16 -28q14 0 11 12q-3 7 -12 5" fill="none" stroke-width="8"/><path d="M16 -28q14 0 11 12q-3 7 -12 5" fill="none" stroke="${c}" stroke-width="2.4"/><path d="M-17 -34H17V-14Q15 0 0 0T-17 -14Z" fill="${c}"/><path d="M9 -31H15V-14Q13 -5 6 -3Q10 -12 9 -31Z" fill="#0002" stroke="none"/><ellipse cy="-34" rx="17" ry="4.6" fill="${mix(c,-.12)}"/><ellipse cy="-33.5" rx="12.5" ry="2.6" fill="#8a5638" stroke="none"/></g>`;
 
-// ---------- the person's arms, their notebook and the pen ----------
-const arms=(who,cover,write)=>{
- const k=Portrait.look[who]||Portrait.look.robot,flip=b=>`<g transform="translate(430 0) scale(-1 1)">${b}</g>`;
- const arm=k.metal?'<g fill="none"><path d="M124 512C92 530 84 560 98 582Q104 592 158 592" stroke-width="25"/><path d="M124 512C92 530 84 560 98 582Q104 592 158 592" stroke="#b9b4c2" stroke-width="18"/><path d="M90 548l19 5M104 578l-7 17M126 582v19" stroke-width="2.6"/></g><path d="M106 494Q132 482 140 500Q142 522 120 532Q100 528 106 494Z" fill="#f07a5a"/>'
-  :`<path d="M88 570L112 566L166 581V602L108 603Q82 600 88 570Z" fill="${k.bare?k.skin:k.sleeve}"/>${k.bare?'':`<path d="M152 577L167 580V603L152 603Z" fill="${k.cuff||mix(k.sleeve,-.18)}"/>`}
-<path d="M137 489C104 500 70 552 78 582C84 600 108 602 ${k.bare?'122 590':'124 586'}C122 566 130 542 142 526Z" fill="${k.sleeve}" stroke="none"/><path d="M137 489C104 500 70 552 78 582C84 600 108 602 ${k.bare?'122 590Q124 578 120 566C124 552 132 538 140 526':'114 599'}" fill="none"/>${k.bare?`<path d="M85 591Q106 594 118 574" fill="none" stroke-width="2.4"/>`:'<path d="M122 580C122 562 130 542 142 526" fill="none"/>'}`;
- const hand=k.metal?'<circle cx="164" cy="592" r="11" fill="#8d86a0"/><path d="M168 583Q184 574 194 583L189 589Q180 585 174 591Q182 598 190 594L194 601Q182 609 168 601Z" fill="#d9d5e0"/>'
-  :`<path d="M163 582C174 574 190 577 197 587C201 596 193 603 182 603L163 602Z" fill="${k.skin}"/><path d="M197 588l-13 -1M197 595l-13 0M171 580q8 -4 13 2" fill="none" stroke-width="2.2"/>`;
- const holds=k.metal?'<circle cx="164" cy="592" r="11" fill="#8d86a0"/><path d="M166 582Q184 574 192 584T178 602L166 602Z" fill="#d9d5e0"/><path d="M191 588l-12 1" fill="none" stroke-width="2.4"/>'
-  :`<path d="M163 581C174 572 189 576 193 585C196 595 188 603 178 603L163 602Z" fill="${k.skin}"/><path d="M193 587q-7 -3 -12 1M191 594q-6 -2 -11 1" fill="none" stroke-width="2.2"/>`;
- const lines=write?'M160 584h34M158 592h38M157 600h20M226 584h26M226 592h16':'M160 584h30M158 592h38M226 584h28';
- return `<path d="M150 572H280L291 615H139Z" fill="${cover}"/><path d="M156 570H274L283 609H147Z" fill="#fffaf0" stroke-width="2.6"/><path d="M215 570V609" stroke-width="2.6"/><path d="${lines}" stroke="#a79fb8" stroke-width="2.4" fill="none"/>${[0,1,2,3].map(i=>`<path d="M210 ${576+i*9}h10" stroke-width="4.4"/>`).join('')}
-${arm}${hand}<g class="rest">${flip(arm)}</g><g class="pen" style="transform-origin:320px 594px">${`<g transform="translate(${write?-6:0} 0)"><path d="M234 603L262 560" stroke-width="10"/><path d="M237 598L262 560" stroke="#ffd04a" stroke-width="4.6"/>${flip(holds)}</g>`}</g>`};
-
-// The other arm, up off the table with the elbow leaning on it. One for each place the hand can go: hidden until a pose asks for it (see [data-pose] in style.css)
-const raised=who=>{
- const k=Portrait.look[who]||Portrait.look.robot,skin=k.metal?'#d9d5e0':k.skin,sleeve=k.metal?'#b9b4c2':k.sleeve,cuff=k.metal?'#8d86a0':k.bare?k.skin:k.cuff||mix(k.sleeve,-.18);
- const tube=(d,c,w)=>`<path d="${d}" fill="none" stroke-width="${w+6.4}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
- const one=(name,x,y,tip,held)=>{const ex=352,ey=572,t=Math.hypot(x-ex,y-ey),wx=x+(ex-x)/t*17,wy=y+(ey-y)/t*17,cx=x+(ex-x)/t*31,cy=y+(ey-y)/t*31;
-  return `<g class="lift l-${name}" style="transform-origin:${ex}px ${ey}px">${tube(`M302 506Q344 520 ${ex} ${ey}`,sleeve,27)}${k.bare?tube(`M${ex} ${ey}L${wx} ${wy}`,skin,21):tube(`M${ex} ${ey}L${wx} ${wy}`,sleeve,25)}<path d="M${ex-3} ${ey-26}Q${ex} ${ey-14} ${ex-2} ${ey-2}" fill="none" stroke="${sleeve}" stroke-width="24"/>${k.bare?'':tube(`M${cx} ${cy}L${wx} ${wy}`,cuff,23)}
-<g class="tip" style="transform-origin:${x}px ${y}px">${held}<path d="M${x-13} ${y+7}C${x-18} ${y-7} ${x-9} ${y-16} ${x+2} ${y-15}C${x+14} ${y-14} ${x+17} ${y-2} ${x+13} ${y+9}C${x+8} ${y+17} ${x-8} ${y+17} ${x-13} ${y+7}Z" fill="${skin}"/><path d="M${x-14} ${y-4}q9 -3 15 1M${x-15} ${y+3}q8 -2 14 1" fill="none" stroke-width="2.2"/></g></g>`};
- const pencil=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" stroke-width="10"/><path d="M${a} ${b}L${c} ${d}" stroke="#ffd04a" stroke-width="4.6"/>`;
- return one('temple',296,386,0,pencil(276,342,304,408))+one('chin',256,446,0,pencil(250,462,274,404))+one('lips',268,452,0,pencil(231,414,282,466))+one('sip',250,414,0,`<g transform="rotate(-16 226 424)">${mug(224,438,'#e8674f',1)}</g>`)};
-
+window.TalkKit={SET,ROOM,TABLE,LAMPS,LEDGE,view,falling,win,at,times,band,rule,pic,frame,paper,clock,plant,hanging,shelf,jar,cup,plate,books,bunting,vase,lantern,sunflower,boxes,hat,sofa,mug}; // talk-more.js builds on these
 window.TalkScene=(id,o={})=>{
  const place=PLACES[id]||PLACES.hall,setId=SET[o.set]?o.set:SET[id]?id:SET[place.up]?place.up:'hall',set=SET[setId],v=ROOM[id]||{};
  o={who:place.who||(PLACES[place.up]||{}).who||'robot',mood:'calm',time:'day',season:'summer',lamp:true,...o,wet:!!place.wet};
@@ -179,7 +157,7 @@ ${set.lamp==='floor'?POLE:''}${keep||set.front(o)}${set.cat?tap('cat','Stroke th
 <g class="person" transform="translate(53 222) scale(1.08)">${Portrait(o.who,o.mood)}</g>
 ${set.cat?'':at(398,566,PEEK)}
 ${band(566,1000,wood)}${rule(566)}<path d="M-210 571H640" stroke="${mix(wood,.3)}" stroke-width="4"/><path d="M-210 662q280 14 420 0t430 6M-210 738q200 -12 400 2t450 -4M-210 836q260 14 460 0t390 4" fill="none" stroke="${mix(wood,-.16)}" stroke-width="3"/>
-${v.table?at(42,611,TABLE[v.table]):''}${arms(o.who,cover,o.mood==='write')}<path class="struck" d="M156 592q22 -5 42 1" stroke="#2b2238" stroke-width="3" fill="none"/>${raised(o.who)}
-<g class="cup l">${mug(108,606,'#ffffff',1)}${steam(108)}</g><g class="cup r">${mug(322,612,'#e8674f')}${steam(322)}</g><path class="chink" d="M215 520v-15M197 526l-9 -11M233 526l9 -11" stroke="#ffd04a" stroke-width="5" fill="none"/>
-${sky.dark?shade(lit?.07:.24):''}${lit?glow(.28)+`<g class="warm">${glow(1)}</g>`:''}${lamp(set.lamp,lit,set.lampC)}</g></svg>`};
+${v.table?at(500,611,TABLE[v.table]):''}<g class="front">${Portrait.arms(o.who,cover,o.mood)}
+<g class="cup l">${mug(436,588,'#ffffff')}${steam(436)}</g><g class="cup r">${mug(394,612,'#e8674f',1)}${steam(394)}</g><path class="chink" d="M415 532v-15M397 538l-9 -11M433 538l9 -11" stroke="#ffd04a" stroke-width="5" fill="none"/>
+${sky.dark?shade(lit?.07:.24):''}${lit?glow(.28)+`<g class="warm">${glow(1)}</g>`:''}${lamp(set.lamp,lit,set.lampC)}</g></g></svg>`};
 })();

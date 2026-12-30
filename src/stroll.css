@@ -1,0 +1,6 @@
+/* the two of you, walking in to talk and back out (stroll.js, together.js) */
+.stroll{position:fixed;inset:0;z-index:4;overflow:hidden;touch-action:none;background:linear-gradient(var(--top),var(--low))}.stroll *{pointer-events:none}.strolling :is(#art,#sides){visibility:hidden}
+.stroll .far-side,.stroll .beside,.together,.together div,.together svg{position:absolute;inset:0;width:100%;height:100%}.far-side,.together svg{transform-origin:0 0}
+.frame,.rim{position:absolute;box-sizing:border-box}.frame>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.frame>canvas{position:absolute;top:0}.edge,.edge .sky{position:absolute;inset:0}.edge .sky{background:linear-gradient(var(--top),var(--low))}
+.together{display:none;z-index:1}.together.on{display:block}.together svg{overflow:visible;display:block}.together .near{isolation:isolate}.together .slab{transition:none}clipPath,clipPath *{visibility:visible}
+.stroll .beside{z-index:2}

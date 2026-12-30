@@ -2,7 +2,9 @@
 
 A cosy talking game you play inside Claude. You tap through doors to a topic, sit down with a character, and talk. The doors and the questions on them are ready-made. Everything a character answers comes from Claude, on the player's own account, with whatever it already knows about them. The character is a light layer on top.
 
-Swipe sideways to change where you are: your own room, the front hall, Bea's kitchen or Wren's garden. Each has its own host and the same four doors. The doors that are ready swing open after the hello. The ones marked Soon stay shut and dim. Pick one and the others slam shut while you flip through it. Up and down moves to other games.
+At the last door, you and the character both get up and walk in together, then sit down to talk. Going back, you walk out the same way. A tap hurries it.
+
+Swipe sideways to change where you are: your own room, the front hall, Bea's kitchen or Wren's garden. Each has its own host and the same four doors. The doors are Work, Health, Money and Relationships, and they swing open after the hello. Pick one and the others slam shut while you flip through it. Behind each are four more doors, and behind each of those four topics: 64 in all. Every room is its own place, from an office after hours to a beach hut. Up and down moves to other games.
 
 It took the place of Quest island, at the same address. The old game is in this repository's history, at commit `d088751`.
 
@@ -18,15 +20,29 @@ The first things to say in each topic are ready-made lines for the player, and a
 
 If Claude can't be reached, says no or takes too long, the game says so in its own small print, never as the character, and offers "Try again". A late answer still lands.
 
-Every talk saves itself, one page a visit, in a notebook for that topic. The notebooks stand on the shelf in **My room**, one swipe from the front hall. Tap one to read it or tear out a page. Claude is sometimes told one line from a talk in another room, and may bring it up.
+Every talk saves itself, one page a visit, in a notebook for that topic. The notebooks stand on the shelf in **My room**, one swipe from the front hall. There is space for sixteen. After that, topics from the same room share one, and no page is lost. Tap one to read it or tear out a page. Claude is sometimes told one line from a talk in another room, and may bring it up. Lines from Sex life, Health and Money stay in their own rooms.
 
-When you come back to the game, whoever you talked to last is waiting in the front hall with your notebook. Tap them, or "Sit and talk", to carry on, or pick any door. They wait for about two months, and never after a serious talk. For Partner and Sex life they don't name the topic out loud. Back in a topic, the first words are ones Claude wrote for this visit during the last talk, used once. If there are none, it is the question on the door, and Claude has your notebook for that topic. As the game opens, Claude can also write a first hello for the hall and first words for a room or two, from what it knows about you. The hall is on show to anyone nearby, so a hello that sounds private is not used there.
+When you come back to the game, whoever you talked to last is waiting in the front hall with your notebook. Tap them, or "Sit and talk", to carry on, or pick any door. They wait for about two months, and never after a serious talk. For Partner, Sex life, Health and Money they don't name the topic out loud. Back in a topic, the first words are ones Claude wrote for this visit during the last talk, used once. If there are none, it is the question on the door, and Claude has your notebook for that topic. As the game opens, Claude can also write a first hello for the hall and first words for a room or two, from what it knows about you. The hall is on show to anyone nearby, so a hello that sounds private is not used there.
 
-Three small things answer the talk without words. Where it rains, the rain on the window eases as the talk gets lighter. "I tried it" makes the mugs clink when Claude answers, the lamp glow and the cat look up. And a topic's door can learn who it is about: its sign turns over and says "Mom" or "Sam" by hand. That never happens on Partner or Sex life doors, and tearing out the page takes the name down.
+Three small things answer the talk without words. Where it rains, the rain on the window eases as the talk gets lighter. "I tried it" makes the mugs clink when Claude answers, the lamp glow and the cat look up. And a topic's door can learn who it is about: its sign turns over and says "Mom" or "Sam" by hand. That only happens where a topic is about someone, and never on Partner, Sex life, Health or Money doors, and tearing out the page takes the name down.
+
+## The books
+
+On every desk is a stack of small books, one for each person in your life, and at the bottom one for you. A book appears quietly the first time you mention someone. The cover, the portrait and the sketches come from what you say. When you talk about someone, the character reaches for their book, opens it and writes. Two people, two books. Claude writes every line: facts, what happened and when, and loose ends, which stick out as ribbons.
+
+Tap a book to open it, and the character says where you left off, in words Claude wrote last time. Tap the corner or swipe to turn a page. Pull a line to the right to tear it out, and tap the scrap to tape it back. Tap the edge of the stack, or the shelf, to see everyone at once. If something is wrong, say so: the old line is crossed out and stays, with the new one below. To take a whole book away, tell the character, who checks once. That person's book doesn't come back unless you ask.
+
+The first time the game opens, Claude can start small books for people it already remembers. It keeps to light things. With nothing to remember, the desk has only your own book.
+
+## The safe copy
+
+The game saves on the device first, then sends a locked copy to its own server a few seconds later. There is no account and no extra question from Claude. Open the game in any earlier chat on a new phone, and it asks if the books are yours before bringing them back. Two devices are put together line by line, and a tear, a book taken away or "Empty everything" counts on both. Two people sharing a phone can keep their books apart. If the books open on a new device, My room says so once and offers to lock them.
 
 Nobody asks what you call your partner. The game says "partner" until you use a word yourself, like "my wife", and then uses yours.
 
 The only button at the top is the sound. With it on, the characters read their lines out loud using the device's own voice, or murmur where the device can't. The help screens with phone numbers appear at once and are never read out.
+
+Some of the heaviest topics have a small line at the top, "Need a person now? Call or text 988", which opens the numbers. A few have a first line that shows them straight away, such as "I've lost more than I can say" in Gambling, which gives the gambling helpline first. What was tapped is not written down and not sent.
 
 A line at the top points up to Claude's own bar and asks the player to allow permissions. Only the player can do that. The line goes away for good when Claude's first answer reaches the game.
 
@@ -36,13 +52,13 @@ Swipe up or down and the next game fills the screen, like in a video feed. For n
 
 A small bar at the bottom has home, a heart for the game on screen, and favorites. It goes away when play starts. To bring it back, swipe up from just above Claude's box, or tap the small line there. While the bar is out, a flick anywhere changes games. In Snipe, drags anywhere else aim. On a computer, use the wheel, Page Up and Page Down, or the arrows at the side.
 
-Only the game on screen runs. Another game loads the first time somebody goes to it, and asks for nothing. What the player types to Claude in Snipe is answered there, by their own Claude and not by a character. If phone numbers are showing, they stay on screen until they are closed, whichever game is open.
+Only the game on screen runs. Another game loads the first time somebody goes to it, and asks for nothing. What the player types to Claude in Snipe is answered there, by their own Claude and not by a character.
 
 To add a game, see `games/README.md`.
 
 ## What Claude is told
 
-The rules for how to talk are sent once, when the game opens. They ask Claude to sound like itself with this player. After that a quiet note carries only what matters now: a card for the character on screen, a card for the topic, and the talk so far. It changes when the player moves. The card also goes back with the first answer in each room, in case the note gets lost.
+The rules for how to talk are sent once, when the game opens. They ask Claude to sound like itself with this player. After that a quiet note carries only what matters now: a card for the character on screen, a card for the topic, the talk so far, one short line for each person with a book, and the whole book of whoever is being talked about. It also names people whose books were taken away, so they are not started again. It changes when the player moves. The card also goes back with the first answer in each room, in case the note gets lost.
 
 ## Taps and permission
 
@@ -62,9 +78,9 @@ Open the web address and tap the two buttons: **Add to Claude**, then **Open it*
 
 ## Good to know
 
-- **What is kept.** Notebooks and settings stay in the player's browser or app. Claude is shown what they tap and what is said in a talk, that topic's notebook, sometimes one line from an earlier talk, the time of day, whether they have been here before, and what they talked about last. In another game it is shown which game is open and how it is going. Favorites and what they win there stay on the device. Claude's answers, with a one-line note of what the player said, the character's line about it, things the player might say next, a hello for the next visit and sometimes a name for a door, wait on the server under a private code and are deleted about an hour after the last one. The talk itself is an ordinary Claude chat, so it stays in the player's Claude history. A door that has learned a name shows it to anyone looking at the screen.
+- **What is kept.** (Draft wording, for the owner to check.) Books, notebooks and settings are saved in the player's browser or app, with a locked copy on the server. The key is made on the device and never shown to Claude. The server stores the locked copy, a scrambled door token and a list of device numbers with dates. Each chat's room code opens the key, so **anyone who gets a chat the player played in, a shared one for example, could open the books**. The game limits new devices to a few a day, tells the player, and lets them lock everyone else out. The lock protects what is stored. Someone running the server could still catch a room code as it passes through. If every device and every chat is lost, so are the books. A copy is deleted after two years without a visit, and at once with "Empty everything". Claude is shown what they tap and what is said in a talk, that topic's notebook, a list of the people with books, what is in the books being talked about, sometimes one line from an earlier talk, the time of day, whether they have been here before, and what they talked about last. In another game it is shown which game is open and how it is going. Favorites and what they win there stay on the device. Claude's answers, with a one-line note of what the player said, the character's line about it, things the player might say next, lines for the books, a hello for the next visit and sometimes a name for a door, wait on the server under a private code and are deleted about an hour after the last one. The talk itself is an ordinary Claude chat, so it stays in the player's Claude history. A door that has learned a name shows it to anyone looking at the screen.
 - **The welcome.** The first card is short: what this is, the crisis number, one line about privacy and the two "I'm 18 or over" buttons. The full details are one tap away, under "How it works and privacy".
-- **Care.** It is for adults. The characters are not therapists and never claim to be. If someone may be in danger, the game shows phone numbers and leaves that line out of the notebook. Nothing from a talk like that becomes a hello or a name on a door, and nobody waits in the hall because of it.
+- **Care.** It is for adults. The characters are not therapists and never claim to be. If someone may be in danger, the game shows phone numbers and leaves that line out of the topic's notebook. It can be kept, plainly and with no sketch, in the book of the person it is about. The help card says so and offers to take it out. It only says nothing was written down when that is true. Nothing from a talk like that becomes a hello or a name on a door, and nobody waits in the hall because of it.
 - **Before you open it to the public,** add your own privacy notice, with who runs the site and how to reach them.
 
 ## Change it
@@ -76,9 +92,15 @@ Edit the files in `src/`, run `node build.mjs`, and commit `worker.js` too. Clou
 | `src/words.js` | Every room, the question on its door, first things a player might say, and the cards that tell Claude who each character is and what each topic is about. No answers. `HUBS` lists the places you swipe between |
 | `src/game.js` | How the game plays |
 | `src/think.js` | How a character thinks before a deep answer: the poses, the pause lines and how they are mixed |
+| `src/books.js` | The books as plain data: who is meant, how Claude's lines go in, how two devices become one, what Claude is told |
+| `src/table.js`, `desk.js`, `read.js`, `book.js` | The stack on the desk and the reaching hands, one open book, and how a book looks |
+| `src/ink.js`, `pieces.js`, `pieces2.js`, `faces.js`, `compose.js` | The pen and wash sketches: the pen, 170 small drawings, portraits, and how they are put together |
+| `src/safe.js`, `homes.js` | The safe copy: the part in the game, and the part on the server |
 | `src/link.js` | How the game talks to Claude |
 | `src/server.js` | The server, Claude's instructions and the start page |
-| `src/art.js`, `people.js`, `rooms.js`, `keeps.js`, `talk.js` | The drawings |
+| `src/art.js`, `people.js`, `rooms.js`, `keeps.js`, `talk.js` | The drawings. The rooms, shelf things and talk pictures for Work, Health and Money are in `rooms-more.js`, `keeps-more.js` and `talk-more.js` |
+| `src/people.css` | How the people look and move on the page |
+| `src/stroll.js`, `together.js`, `walkers.js`, `stroll.css` | The two of you walking in to talk, and back out: how it fits the game, the walk itself, and the people who walk |
 | `src/walk.js` | The flips and other ways to reach a door |
 | `src/travel.js` | The camera going through a door, and back |
 | `src/sound.js` | The sounds |
@@ -89,6 +111,6 @@ Edit the files in `src/`, run `node build.mjs`, and commit `worker.js` too. Clou
 
 ## Test it
 
-Build first, then run `npm test`. It plays the finished `worker.js` in a browser, on a pretend phone, and takes about fifteen minutes. To run one check, use its name: `node tests/game.mjs claude`, or `node tests/feed.mjs title` for swiping. `N=50` before it swipes fifty times. Pictures go in a `little-room-pictures` folder in your computer's temporary files.
+Build first, then run `npm test`. It plays the finished `worker.js` in a browser, on a pretend phone, and takes about twenty minutes. To run one check, use its name: `node tests/game.mjs claude`, `node tests/books.mjs restore` for the books and the safe copy, or `node tests/feed.mjs title` for swiping. `N=50` before it swipes fifty times. Pictures go in a `little-room-pictures` folder in your computer's temporary files.
 
 The tests need Playwright, which isn't installed with the project: `npm install --no-save playwright`, then `npx playwright install chromium`. They can't show how the real Claude app behaves, so try big changes on a phone too.

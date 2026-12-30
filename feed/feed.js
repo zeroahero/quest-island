@@ -5,7 +5,7 @@ const Feed=(()=>{
 const GAMES=__GAMES__,KEY='little-room-feed',BAR=58,STRIP=46,LINGER=4200,KEEP=75e3;
 const html=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)'),finger=matchMedia('(pointer: coarse)'),home=GAMES.findIndex(g=>g.home),px=k=>parseFloat(html.style.getPropertyValue(k))||0;
 const make=(tag,cls,inner='')=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=inner;return e},esc=t=>String(t).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
-let room=null,at=home,near=null,y=0,p=0,glide=null,dragging=false,hideT=0,loud=false,box={fav:[]},started=false,sosUp=false,typed=0,since=0,restT=0;
+let room=null,at=home,near=null,y=0,p=0,glide=null,dragging=false,hideT=0,loud=false,box={fav:[]},started=false,typed=0,since=0,restT=0;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s?.fav))box=s}catch{}const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(box))}catch{}};
 const HEART='<svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 21.500C-3 11 4 -1 13 5.500C22 -1 29 11 13 21.500Z"/></svg>';
 
@@ -16,7 +16,6 @@ const tabs=make('nav','fd-tabs',`<button data-t="home" aria-label="${esc(GAMES[h
 const steps=make('div','fd-steps','<button data-s="-1" aria-label="Previous game">▲</button><button data-s="1" aria-label="Next game">▼</button>');
 const grip=make('button','fd-grip','<i></i>');grip.setAttribute('aria-label','More games');
 const faves=make('section','fd-faves');faves.hidden=true;faves.setAttribute('role','dialog');faves.setAttribute('aria-label','Favorites');
-const sos=make('section','fd-sos');sos.hidden=true;sos.setAttribute('role','alertdialog');sos.setAttribute('aria-label','Phone numbers');
 const nameOf=i=>GAMES[i].name,other=(i,d)=>(i+d+GAMES.length)%GAMES.length;
 
 /* ---- Where everything is ---- */
@@ -44,10 +43,10 @@ const commit=i=>{/* i is the one on screen now, even if it is still sliding in *
 const settle=()=>{beside(0);slides.forEach((_,i)=>{if(i!==at)away(i)});const talk=GAMES[at].home&&room.talking();const g=GAMES[at];y=0;html.classList.toggle('fd-away',!g.home);if(document.activeElement&&document.activeElement!==document.body&&!tabs.contains(document.activeElement))document.activeElement.blur?.();
  if(g.home){room.resume(loud);/* in a front room the bar stays until they do something. In a talk it only looks in */clearTimeout(hideT);if(talk)linger(room.grave()?1:1700);else if(small())linger(LINGER)}else{cover(at,true);clearTimeout(restT);restT=setTimeout(()=>wake(at),120)}
  dot();room.share();gripSoon()};
-const step=d=>{if(!ok())return;if(glide&&near)land();stopGlide();shutFaves();freeze();clearTimeout(hideT);beside(d);if(!near)return;const i=near.i;numbers();glideTo(-d*far(1),1,0,()=>{commit(i);settle()})};
+const step=d=>{if(!ok())return;if(glide&&near)land();stopGlide();shutFaves();freeze();clearTimeout(hideT);beside(d);if(!near)return;const i=near.i;glideTo(-d*far(1),1,0,()=>{commit(i);settle()})};
 /* a glide that is nearly there counts as there, so the next flick starts from the new game */
 const land=()=>{stopGlide();if(!near||Math.abs(y)<far(p)*.5)return;const {i,d}=near,D=far(p);y+=d*D;const was=at;commit(i);near={i:was,d:-d};slides[at].style.zIndex=d>0?11:10;slides[was].style.zIndex=d>0?10:11;draw()};
-const goTo=i=>{shutFaves();if(i===at)return bar(false);const d=i>at?1:-1;stopGlide();freeze();beside(0);clearTimeout(hideT);near={i,d};if(GAMES[i].home)html.classList.remove('fd-away');else slides[i].hidden=false;slides[at].style.zIndex=d>0?10:11;slides[i].style.zIndex=d>0?11:10;numbers();glideTo(-d*far(1),1,0,()=>{commit(i);settle()})};
+const goTo=i=>{shutFaves();if(i===at)return bar(false);const d=i>at?1:-1;stopGlide();freeze();beside(0);clearTimeout(hideT);near={i,d};if(GAMES[i].home)html.classList.remove('fd-away');else slides[i].hidden=false;slides[at].style.zIndex=d>0?10:11;slides[i].style.zIndex=d>0?11:10;glideTo(-d*far(1),1,0,()=>{commit(i);settle()})};
 /* the bar. It goes away by itself, or as soon as they play */
 const linger=ms=>{clearTimeout(hideT);hideT=setTimeout(()=>{if(!faves.hidden||tabs.contains(document.activeElement)&&document.activeElement.matches(':focus-visible'))return linger(1500);bar(false)},ms)};
 let greeted=false;const bar=(on,v=0,stay)=>{clearTimeout(hideT);if(on){freeze();label();glideTo(0,1,v,()=>{beside(0);if(!stay||small())linger(LINGER);gripSoon()})}else{shutFaves();glideTo(0,0,v,()=>{beside(0);if(!GAMES[at].home&&!covered(at))unfreeze();gripSoon()})}};
@@ -68,8 +67,8 @@ const note=(i,t)=>{slides[i].querySelector('span').innerHTML=t};
 const put=i=>{const l=live[i];if(!l)return;clearTimeout(l.bye);delete live[i];slides[i].classList.remove('drawn');l.stop()};
 /* out of sight: frozen at once, and taken out completely after a while. Two heavy games are never kept together */
 const quiet=i=>{const l=live[i];if(!l)return;l.pause();clearTimeout(l.bye);l.bye=setTimeout(()=>{if(at!==i)put(i)},KEEP)};
-const freeze=()=>{if(live[at]&&!GAMES[at].home)live[at].pause();for(const [i,l] of Object.entries(live))if(+i!==at)l.pause()},unfreeze=()=>{if(sosUp||document.hidden||Link.keys||Link.poster)return;live[at]?.resume()};
-const wake=async i=>{const g=GAMES[i];if(at!==i||g.home)return;if(sosUp)return;if(live[i]){clearTimeout(live[i].bye);/* they left before it had drawn anything: it goes on from there */if(!slides[i].classList.contains('drawn'))live[i].resume();flush(i);return}
+const freeze=()=>{if(live[at]&&!GAMES[at].home)live[at].pause();for(const [i,l] of Object.entries(live))if(+i!==at)l.pause()},unfreeze=()=>{if(document.hidden||Link.keys||Link.poster)return;live[at]?.resume()};
+const wake=async i=>{const g=GAMES[i];if(at!==i||g.home)return;if(live[i]){clearTimeout(live[i].bye);/* they left before it had drawn anything: it goes on from there */if(!slides[i].classList.contains('drawn'))live[i].resume();flush(i);return}
  if(g.heavy)for(const k of Object.keys(live))if(GAMES[k].heavy)put(+k);
  note(i,'<i class="fd-dots"><u></u><u></u><u></u></i>');let pack;try{pack=await fetchPack(i)}catch{if(at===i)note(i,'It couldn’t load just now. Tap to try again.');slides[i].dataset.state='failed';return}
  if(at!==i||live[i])return;if(dragging||glide)return void(restT=setTimeout(()=>wake(i),150));
@@ -94,33 +93,26 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||p<.5
 faves.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goTo(+b.dataset.go)});
 steps.addEventListener('click',e=>{const b=e.target.closest('button');if(b)step(+b.dataset.s)});
 grip.addEventListener('click',()=>ok()&&bar(!p));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&p&&!sosUp){e.preventDefault();e.stopPropagation();faves.hidden?bar(false):shutFaves()}},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&p){e.preventDefault();e.stopPropagation();faves.hidden?bar(false):shutFaves()}},true);
 /* a small soft line, only while nobody is busy playing */
 let gripT=0;const gripSoon=()=>{clearTimeout(gripT);grip.classList.remove('on');gripT=setTimeout(()=>{const ready=ok()&&!p&&!glide&&!dragging&&!(at===home&&(room.grave()||room.busy()));grip.classList.toggle('on',ready);grip.tabIndex=ready?0:-1;if(!ready)gripSoon()},at===home?900:1900)};
 addEventListener('pointerdown',e=>{if(!e.composedPath().includes(grip))gripSoon()},true);
 
-/* ---- Phone numbers. They stay until they are closed, whichever game is on screen, and nothing plays under them ---- */
-const showSos=(nums,text='',leaving)=>{sosUp=true;freeze();if(!GAMES[at].home)cover(at,true);sos.innerHTML=`<div>${text?`<p class="say">${esc(text)}</p>`:''}${nums}<button class="b go">Close</button></div>`;sos.hidden=false;sos.querySelector('button').onclick=()=>{sosUp=false;sos.hidden=true;gripSoon();if(at!==home)wake(at)};if(p&&!leaving)bar(false);sos.querySelector('button').focus({preventScroll:true});gripSoon()};
-/* the numbers were up in the room when they swiped away: they come along */
-const numbers=()=>{if(at===home&&room.help()&&!sosUp)showSos(room.help(),'',true)};
-
 /* ---- Claude's answers: which game are they for? ---- */
 const late={},hear=(i,m)=>{const l=live[i];if(!l||at!==i)return void(late[GAMES[i].id]=m);cover(i,false);l.game.play?.();l.game.hear?.({text:String(m.text)});if(p)bar(false)};
 const flush=i=>{const m=late[GAMES[i].id];if(m&&live[i]){delete late[GAMES[i].id];hear(i,m)}};
-const take=list=>list.filter(m=>{const g=GAMES.findIndex(x=>x.id===m.from&&!x.home),help=['crisis','partner'].includes(m.support);
+const take=list=>list.filter(m=>{const g=GAMES.findIndex(x=>x.id===m.from&&!x.home);
  /* the room asked, or its name is on it and nothing was typed over here: it waits in the room */
  const forRoom=g<0&&(at===home||(m.from?room.asking()||!typed:room.asking()));
- if(forRoom){if(at!==home){if(help)showSos(room.numbers(m.support),plainText(m.text));else html.classList.add('fd-dot')}return true}
- if(help){showSos(room.numbers(m.support),plainText(m.text));return false}
+ if(forRoom){if(at!==home)html.classList.add('fd-dot');return true}
  hear(g<0?at:g,m);return false});
-const plainText=t=>String(t).replace(/[*_`#]{1,3}/g,'').trim().slice(0,900);
 /* they are about to type: Claude hears how the game stands right now */
 addEventListener('blur',()=>{if(at!==home&&started){typed=Date.now();room.share()}});
 
 /* ---- May we? ---- */
-const ok=()=>started&&room.open()&&!sosUp&&!Link.keys&&!Link.poster&&!document.querySelector('dialog[open]')&&!document.hidden;
+const ok=()=>started&&room.open()&&!Link.keys&&!Link.poster&&!document.querySelector('dialog[open]')&&!document.hidden;
 const inside=(e,n)=>e.composedPath().includes(n);
-const mode=e=>{if(!ok()||inside(e,faves)||inside(e,sos))return 'off';if(!(Link.big||parent===window))return 'off';
+const mode=e=>{if(!ok()||inside(e,faves))return 'off';if(!(Link.big||parent===window))return 'off';
  if(inside(e,tabs)||inside(e,grip)||glide||y)return 'still';
  const H=innerHeight,sb=px('--sb'),low=e.clientY>H-sb-STRIP;if(at===home){if(inside(e,document.querySelector('#th.more')||0))return p?'still':'keep';return low&&!p?'pull':'still'}
  if(covered(at)||live[at]?.game?.still?.()&&!p)return 'still';if(!live[at])return 'still';if(p)return 'bar';return low?'edge':'play'};
@@ -136,7 +128,7 @@ const swipes={mode,wheel:()=>Link.big||parent===window,moving:()=>!!(glide||drag
  drop(d,v,tapped){dragging=false;const D=far(1),n=near;
   if(tapped)v=0;/* a clear push, or a quick flick, goes on. Pulling back at the end changes your mind */
   const dir=-Math.sign(y),back=v&&Math.sign(v)===dir&&Math.abs(v)>.15,go=n&&!back&&(Math.abs(y)>54||Math.abs(v)>.2&&Math.abs(y)>8);
-  if(go){const i=n.i;numbers();glideTo(-n.d*D,1,v,()=>{commit(i);settle()})}else{const h=at===home;glideTo(0,fromP&&h?1:covered(at)&&!h?1:0,0,()=>{beside(0);if(!h&&!covered(at)&&!p)unfreeze();if(h&&!p)room.share();if(p&&h)linger(LINGER);if(!h&&covered(at))clearTimeout(restT),restT=setTimeout(()=>wake(at),120);gripSoon()})}},
+  if(go){const i=n.i;glideTo(-n.d*D,1,v,()=>{commit(i);settle()})}else{const h=at===home;glideTo(0,fromP&&h?1:covered(at)&&!h?1:0,0,()=>{beside(0);if(!h&&!covered(at)&&!p)unfreeze();if(h&&!p)room.share();if(p&&h)linger(LINGER);if(!h&&covered(at))clearTimeout(restT),restT=setTimeout(()=>wake(at),120);gripSoon()})}},
  pull(d,k,v=0){if(k==='start'){if(at!==home)room.share();stopGlide();dragging=true;freeze();label();clearTimeout(hideT)}if(k==='end'){dragging=false;return bar(d>18||v>.25,0)}p=Math.max(0,Math.min(1,d/BAR));draw()}};
 
 return {get away(){return at!==home},get game(){return GAMES[at].id},get p(){return p},get y(){return y},get moving(){return !!(glide||dragging)},live:i=>live[GAMES.findIndex(g=>g.id===i)],GAMES,
@@ -147,7 +139,7 @@ return {get away(){return at!==home},get game(){return GAMES[at].id},get p(){ret
  asking:()=>at!==home&&typed&&Date.now()-typed<12e4,
  /* the size changed, or the keyboard came or went */
  fit(){if(!started)return;const stuck=Link.keys||Link.poster;if(!stuck)Feed.hello();if(stuck){if(p||glide||y)barNow();if(at!==home){freeze();if(Link.poster)cover(at,true)}}else if(at!==home&&!covered(at)&&!p&&!glide&&!dragging)unfreeze();if(!glide&&!dragging)draw();live[at]?.game?.size?.();gripSoon()},
- start(r){room=r;for(const e of [...slides.filter(s=>s!==document.body),steps,grip,tabs,faves,sos])html.append(e);html.classList.add('fd');started=true;Swipe(swipes);label();draw();
+ start(r){room=r;for(const e of [...slides.filter(s=>s!==document.body),steps,grip,tabs,faves])html.append(e);html.classList.add('fd');started=true;Swipe(swipes);label();draw();
   /* a tap in the room while the bar is out: the room is full size again before it hears about it */
   document.body.addEventListener('click',()=>{if(at===home&&(p||glide))barNow()},true);
   document.addEventListener('visibilitychange',()=>{if(at===home)return;if(document.hidden){freeze();clearTimeout(live[at]?.bye);const i=at;if(live[i])live[i].bye=setTimeout(()=>{if(document.hidden){cover(i,true);put(i)}},KEEP)}else{clearTimeout(live[at]?.bye);if(!live[at])wake(at);else if(!covered(at)&&!p)unfreeze()}});

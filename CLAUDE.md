@@ -19,7 +19,8 @@ Read README.md first for how it plays. This file is how to work on it.
 5. After pushing `main`, check that the Cloudflare build passed. It sometimes shows
    a failure and then passes on its own a few seconds later, so look twice.
 
-Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/feed.mjs` (swiping) or a game's own `test.mjs`.
+Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.mjs` for the books and the safe copy,
+`tests/feed.mjs` for swiping, or a game's own `test.mjs`.
 
 ## Decisions already made. Do not undo them without asking
 - One place to type: Claude's own text box. No text box in the game.
@@ -63,17 +64,22 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/feed.m
 - The "allow all permissions" line hides itself after Claude's first answer.
 - Every talk saves itself. My room holds only the notebooks, help and "Empty everything".
 - Keep the space above Claude's text box empty. Claude's chat bar can cover it.
-- Doors marked `soon` in `src/words.js` stay shut and dim, and only rattle. Work, Health and Money
-  open together, on the same day. To open one, take `soon` away and give its host a card.
-- Shown names: robot is Pip, mara is Rosa, ines is Hana, theo is Quentin, odell is Victor. The ids
-  never change, because saved notebooks use them.
+- All four front doors are open. A door marked `soon` in `src/words.js` would stay shut and dim, and
+  only rattle. To open one, take `soon` away and give its host a card.
+- Shown names: robot is Pip, mara is Rosa, ines is Hana, theo is Maeve, odell is Victor. kofi, yasmin,
+  charlie, marisol and freya are shown as they are spelled. The ids never change, because saved notebooks use them.
 - Coming back: whoever you talked to last waits in the front hall with the notebook (`expect` in
-  `src/game.js`), for 60 days. Not after a serious talk. No extra button. Partner and Sex life topics
-  are not named out loud there.
+  `src/game.js`), for 60 days. Not after a serious talk. No extra button. Partner, Sex life,
+  Health and Money topics are not named out loud there (`shy` in `src/game.js`).
 - Claude writes a `hello` for the next visit during the talk. It is used once. Without one, or if
   it is old, the character asks the question on the door.
 - Signs learn people: `sign` is one short word or name, handwritten on the topic's door. Only topics
-  with `person` in `src/words.js`, and never Partner or Sex life. The server and the game both check.
+  with `person` in `src/words.js`, and never Partner, Sex life, Health or Money. At Work, only My boss
+  and Co-workers. The server and the game both check.
+- What is said in the Sex life, Health and Money rooms is not carried into other rooms (`wing` in `src/game.js`).
+  Lines in people's books remember that room (`r`), and are no hint or loose end elsewhere. The open book shows all.
+- My room has space for sixteen notebooks. After that, topics from one room share a notebook (`books`).
+  No page is ever lost.
 - Small rewards have no words, points or streaks: the rain eases with the mood (`light`), and
   "I tried it" gets a clink, a warmer lamp and the cat looking up.
 - Never ask what they call their partner. `learn` picks it up only from the player's own plain words,
@@ -83,6 +89,20 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/feed.m
 - In a talk the wall runs up behind the header, and the topic's name hangs on it like a sign.
 - On a very small phone (`tiny` in `src/style.css`) the header is one line, so the room gets the space.
   Signs grow until they can be read.
+- The last door, into a talk, is walked through together: both get up, the character first, the player
+  behind, then they sit down. Back out the same way. All other doors keep the flips (`walk.js`, `travel.js`).
+  The player's face is never shown. A tap, a key, an answer from Claude, a new screen size or putting the
+  phone away ends the walk at once (`Stroll.skip()`), so nothing ever waits for it. With less movement
+  asked for, or the keyboard up, it is a simple fade. Whoever waited in the hall walks you straight in.
+- Books: one for each person, stacked on every host's desk, the player's own at the bottom. A new one slips in quietly. The
+  host reaches for whoever is being talked about: at once after a tap, when the answer arrives after typing.
+- Claude writes every line in the books (`people` in `src/server.js`). A correction crosses the old line out. A torn line or a
+  book taken away never comes back by itself: `cut` and `gone` in `src/books.js` remember, and Claude is told.
+- The open book never covers the host's mouth. An answer that arrives while a book is open waits, with a small note.
+- Memory start: the first time only, light things only, never after "Empty everything". `meet` in `src/game.js` checks again.
+- Never in the books: scores, streaks, reminders, badges. The voice of a line leans to the player's own Claude.
+- Saving is on the device first, then a locked copy on our server (`src/safe.js`, `src/homes.js`). No sign-in.
+  `plus` in a home is kept free for a supporter's mark later.
 - Swiping sideways moves between places. Up and down moves between games, talks included.
 - The feed (`feed/`): still screens move with a flick anywhere. During play only a swipe up from the strip above
   Claude's box is ours, and it calls the bar. While the bar is out a flick anywhere changes games. A drag in play always aims.
@@ -91,15 +111,19 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/feed.m
 - Each game is one folder in `games/`, found by its `game.json`. See `games/README.md`. Never keep a list of games elsewhere.
 - Only the game on screen runs. One sound switch for all. Other games load only when somebody goes to them.
 - In another game Claude answers as itself (`from` is the game's id), in that game's bubble. An answer meant for the room waits there.
-- Phone numbers stay on screen across games until closed, and nothing plays under them.
-- Snipe comes from a private repository: ask before it goes anywhere public, `worker.js` included.
+- Snipe may be public. Nothing else from the place it came from may.
 - Removed on purpose: keepsakes, weekly letter, roof, character stories, candle, notepad,
   sticky notes, ribbon, envelope, quiet minute, paper slip, changing the host.
 
 ## Must always be true
+- A first line marked `help` in `src/words.js` shows numbers at once. It is not written down, sent or
+  read out. `line` says which: `partner` (when there is no `line`), `crisis` or `gambling`. Topics marked
+  `sos` also have the quiet "Need a person now?" line at the top.
 - Help numbers show at once, are easy to reach, and are never read out loud. This includes
   when the keyboard is up.
-- If someone may be in danger, what they said is not kept in the notebook. No hello, name on a door or
+- If someone may be in danger, what they said is not kept in the topic's notebook. It is kept in the book of the person it is
+  about (the owner's choice), plainly: no sketch, no opening line, nothing moving. `keptLine` in `src/game.js` is the only place
+  that says what was kept, and it must be true. No hello, name on a door or
   person waiting comes from that talk, and the rain never brightens while numbers show.
 - Tearing out a page takes its hello and its name on the door with it.
 - Serious words always go to Claude, never to a reply written ahead.
@@ -107,18 +131,30 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/feed.m
 - Players' notebooks survive every update. They live on the player's device under
   `little-room-1`. If the saved format changes, `load()` in `src/game.js` must still read
   the old one. The "old" test checks this.
+- The main key is never shown to Claude, put in the chat or sent to the server. Only `game_sync`, which Claude can't use, carries
+  the safe copy.
+- Putting two devices together must give the same result in any order and when repeated, and never lose a line. The "join" test
+  checks this. Lines have ids: don't match them by their words.
+- The hourly clean-up of answers (`sweep` in `src/homes.js`) must never delete a home.
 - Never get around Claude's permission questions in a hidden way.
 - If what is stored or shown to Claude changes, update the privacy wording in the welcome
   (`src/index.html`), the start page (`src/server.js`) and README.md.
 
 ## Good to know
+- The walk knows no room by name. `Room` in `src/rooms.js` puts the furniture in groups (`data-p`: corner,
+  seat, mid, side, sofa, rest) and the walk uses those, so a new room works by itself if it keeps them.
+- The people are drawn in `src/people.js` (Painted look). `src/walkers.js` draws the same people standing,
+  from every side. A new person needs an entry in `CAST` and one in `WEAR` in `src/walkers.js`.
 - Plain JavaScript, with nothing to install for the game itself.
+- The rooms, shelf things and talk pictures for Work, Health and Money are in `rooms-more.js`,
+  `keeps-more.js` and `talk-more.js`. Give a new room its own light, furniture, wall and window, not new colours only.
 - Words are in `src/words.js`. Claude's rules are `HOW` in `src/server.js`, sent once when the
   game opens. Keep the rules short. The whole answer belongs in the game, because words in the chat cover the picture.
+- New host pictures need `.notebook` and `.front` (with `.arms` inside) in `src/talk.js`, and a line in `Portrait.look` with the
+  colors of the skin and sleeves: the reaching arm is drawn from those.
 - Claude only gets the card for the character (`PEOPLE`) and topic (`TOPICS`) on screen, both
   in `src/words.js`. `about()` in `src/game.js` puts them in the quiet note. Don't send all of
-  them at once. Quentin, Victor, Yasmin, Freya, Kofi and Charlie need cards before their rooms open.
-  Charlie is written without he or she.
+  them at once. Charlie is written without he or she.
 - Answers should notice something first, and most, not all, end with a question. When a talk
   winds down the character says they're here for the player: never tells them to go, never
   pushes for more.

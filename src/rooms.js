@@ -44,12 +44,15 @@ const signs=(ids,o)=>{
  const [A,B,C1,D]=S;if(!D)return '';                            // left to right: A B | C D. The outer two hang lower
  B.x=Math.min(B.x,213-B.w/2);C1.x=Math.max(C1.x,217+C1.w/2);
  A.x=Math.max(A.x,215-half+A.w/2);D.x=Math.min(D.x,215+half-D.w/2);
+ /* a tall outer sign hangs a little lower, so it clears the inner one without leaving the picture */
+ for(const [o,n] of [[A,B],[D,C1]])if(Math.abs(o.x-n.x)<(o.w+n.w)/2+4)o.drop=Math.max(0,Math.min(26*K*K,n.b+3-(o.b-o.h)));
+ A.b+=A.drop||0;D.b+=D.drop||0;
  if(A.b-A.h<B.b+3)A.x=Math.min(A.x,B.x-B.w/2-4-A.w/2);if(D.b-D.h<C1.b+3)D.x=Math.max(D.x,C1.x+C1.w/2+4+D.w/2);
  return S.map(s=>{const m=middle(s.i)[0],c=Math.min(Math.max(m,s.x-s.w/2+20),s.x+s.w/2-20)-s.x,at=(y,b)=>`<g transform="translate(0 ${y}) scale(${K})">${b}</g>`;
   const card=(w,h,b)=>`<rect x="${-w/2}" width="${w}" height="${h}" rx="9" fill="${s.soon?'#d9d2df':'#fffaf0'}" ${ST}/>${b}`;
   const print=()=>card(s.pw,s.plate,s.L.map((l,j)=>`<text y="${22+j*19}" text-anchor="middle" font-size="16" font-weight="700" fill="${s.soon?'#5a4f70':INK}">${esc(l)}</text>`).join('')+(s.soon?`<text y="${s.plate-8}" text-anchor="middle" font-size="13" font-weight="600" fill="#8a3a2a">Soon</text>`:''));
   const write=()=>card(s.hand,33,`<text class="hand" y="24" text-anchor="middle" font-size="27" font-weight="700" fill="#33415f">${esc(s.my.t)}</text>`);
-  return `<g data-sign="${s.id}" transform="translate(${s.x} ${s.b})"><path d="M${c-15} 0v12M${c+15} 0v12" ${ST}/>${!s.my?at(-s.h,print()):s.my.fresh?`<g class="was">${at(-s.plate*K,print())}</g><g class="new">${at(-33*K,write())}</g>`:at(-s.h,write())}</g>`}).join('')};
+  return `<g data-sign="${s.id}" transform="translate(${s.x} ${s.b})"><path d="M${c-15} 0v${Math.max(4,12-(s.drop||0))}M${c+15} 0v${Math.max(4,12-(s.drop||0))}" ${ST}/>${!s.my?at(-s.h,print()):s.my.fresh?`<g class="was">${at(-s.plate*K,print())}</g><g class="new">${at(-33*K,write())}</g>`:at(-s.h,write())}</g>`}).join('')};
 // A door hangs in a deep frame. a runs along the wall from the hinge, o comes out into the room, z is up.
 const W=DW/U,H=DH/U,DEEP=.4,OPEN=2.08,WIDE=2.3,thin=b=>b.replaceAll('stroke-width="2.6"','stroke-width="1.9"');
 const q=(i,a,o,z)=>{const [w,v]=SLOT[i];return w==='L'?P(o,v-a,z):P(v+W-a,o,z)};
@@ -88,16 +91,12 @@ const swing=(g,to,ms=260)=>{const from=+g.querySelector(':scope>.slab').dataset.
 const slam=(g,ms=150)=>{const from=+g.querySelector(':scope>.slab').dataset.t,t0=performance.now(),id=g.swing=(g.swing||0)+1;
  return new Promise(done=>{const step=()=>{if(g.swing!==id||!g.isConnected)return done();const p=Math.min(1,(performance.now()-t0)/ms);setDoor(g,from*(1-p*p));if(p<1)return requestAnimationFrame(step);
   g.animate([0,-2.5,2,-1.2,0].map(x=>({transform:`translate(${x}px,${Math.abs(x)*.4}px)`})),{duration:190});done()};requestAnimationFrame(step)})};
-window.Doors={swing,slam,rattle,OPEN,WIDE,at:(room,id)=>{const i=PLACES[room]?.doors?.indexOf(id)??-1;if(i<0)return null;const [x,y]=middle(i);return {i,side:SLOT[i][0],foot:[x,y],mid:[x,y-DH/2],hole:hole(i)}}};
+window.Doors={set:setDoor,swing,slam,rattle,OPEN,WIDE,at:(room,id)=>{const i=PLACES[room]?.doors?.indexOf(id)??-1;if(i<0)return null;const [x,y]=middle(i);return {i,side:SLOT[i][0],foot:[x,y],mid:[x,y-DH/2],hole:hole(i)}}};
 
 // ---------- people and animals ----------
-const LEGS={wren:['#4f7f5e','#6b4a2a'],mara:['#3d3558','#7a3a2c'],bea:['#6b4a7a','#3a2a3e'],jules:['#39415f','#8a5638'],ines:['#4a6a5e','#8a4a3a'],cleo:['#2f3d74','#b5483f']};
-const host=(who,book)=>{
- const [legs,shoe]=LEGS[who]||LEGS.mara,robot=who==='robot',id='sit'+uid,bust=typeof Portrait==='function'?Portrait(who,'calm'):'';
- const low=robot?`<g fill="none" stroke="${INK}" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 0l-16 12v28M10 2l-10 18v26" stroke-width="8"/><path d="M-30 40h8M-4 46h9" stroke-width="9"/></g>`
-  :`<g ${ST}><path d="M-14 0l-14 14v26h15v-20l14 -10zM6 2l-8 18v27h15v-22l12 -14z" fill="${legs}"/><path d="M-30 40h17v7h-23q0 -5 6 -7zM-4 47h17v7h-23q0 -5 6 -7z" fill="${shoe}"/></g>`;
- return `<g data-host role="button" tabindex="0" aria-label="Sit and talk with ${esc(PEOPLE[who]?.name||who)}"><clipPath id="${id}"><path d="M0 -40H300V268Q284 316 214 322H92Q16 316 0 268Z"/></clipPath>${at(2.9,2.6,1.1,`<g transform="translate(0 -4)">${low}<g transform="scale(${robot?.33:.35}) translate(-150 -320)"><g clip-path="url(#${id})">${bust}<path d="M0 268Q16 316 92 322H214Q284 316 300 268" fill="none" stroke="${INK}" stroke-width="15"/></g></g></g>`)}
-  <g transform="translate(187 420) rotate(-8)" ${ST}><rect width="50" height="29" rx="3" fill="${book}"/><path d="M4 3h42v22H4z" fill="#fffaf0" stroke-width="1.8"/><path d="M25 3v22M9 10h11M9 16h9M30 10h11" stroke-width="1.8"/></g></g>`};
+let hand='';                                                                  // the arm that pats the seat is drawn with the sofa, not with the chair
+const host=(who,book,waits)=>{const s=Portrait.sit(who,{book,pose:waits?'wait':'pat'});hand=s.arm&&`<g pointer-events="none">${at(2.9,2.6,1.02,s.arm)}</g>`;
+ return `<g data-host data-cover="${book}" role="button" tabindex="0" aria-label="Sit and talk with ${esc(PEOPLE[who]?.name||who)}">${at(2.9,2.6,1.02,s.body)}</g>`};
 const you=`<g ${ST}><path d="M-27 6C-30 -36 -16 -46 0 -46S30 -36 27 6Z" fill="#ffd04a"/><path d="M-18 -66C-20 -88 -10 -98 2 -98S23 -88 21 -66C20 -50 12 -44 1 -44S-17 -50 -18 -66Z" fill="#5a3426"/></g>`;
 const FUR='#9a94b5';
 const catSits=`<g ${ST}><path class="tail" d="M10 -4q12 1 9 -11" fill="none" stroke-width="8"/><path d="M10 -4q12 1 9 -11" fill="none" stroke="${FUR}" stroke-width="3.4"/><path d="M-11 0Q-13 -18 0 -20T11 0Z" fill="${FUR}"/><path d="M-4 0q-2 -11 4 -11t4 11z" fill="#fff" stroke-width="1.8"/><path d="M-12 -24L-12 -38L-5 -33H5L12 -38V-24Q10 -15 0 -15T-12 -24Z" fill="${FUR}"/><path d="M-6 -26h.1M6 -26h.1" stroke-width="4.4"/><path d="M-2 -21.500L0 -20L2 -21.500" fill="none" stroke-width="2"/></g>`;
@@ -106,7 +105,13 @@ const cat=(p,b=catSits)=>touch('cat','The cat',p[0],p[1]+2,put(p,b));
 
 // ---------- furniture ----------
 const chair=(col,person)=>box(1.9,1.6,0,2,.5,2.3,col)+box(1.9,2.1,0,2,1.3,.9,mix(col,.18))+box(1.6,1.6,0,.4,1.8,1.45,col)+person+`<g pointer-events="none">${box(3.85,1.6,0,.4,1.8,1.45,col)}</g>`;
-const sofa=col=>box(2,4.3,0,2.3,1.1,.85,col)+box(1.65,4.3,0,.4,1.5,1.25,mix(col,-.15))+`<g data-you>${at(3.15,5.15,.9,you)}</g>`+box(2,5.4,0,2.3,.4,1.5,col)+box(4.3,4.3,0,.4,1.5,1.25,mix(col,-.15));
+// the seat: your cushion, and the free one that gives way when it is patted
+const pad=c=>{const q=(...a)=>P(...a).map(n=>n.toFixed(1)).join(' '),z=.85,[x,y]=P(3.5,4.64,z+.26),X=x.toFixed(1),Y=y.toFixed(1),
+  cush=(a,b,k)=>`<g${k?' class="plump"':''} style="transform-origin:${P((a+b)/2,5.2,z).map(n=>n.toFixed(1)+'px').join(' ')}"><path d="M${q(a,5.5,z)}L${q(a,4.34,z+.2)}Q${q(a,4.28,z+.3)} ${q(a+.1,4.28,z+.3)}Q${q((a+b)/2,4.26,z+.38)} ${q(b-.08,4.28,z+.3)}Q${q(b,4.28,z+.28)} ${q(b,4.4,z+.28)}L${q(b,5.5,z+.28)}Z" fill="${shade(c)}"/><path d="M${q(a+.2,4.46,z+.3)}Q${q((a+b)/2,4.42,z+.36)} ${q(b-.2,4.46,z+.3)}" fill="none" stroke="${shade(mix(c,.4))}" stroke-width="2.6"/></g>`;
+ return `<g class="pad" ${ST}>${cush(2.04,3.1)}${cush(3.1,4.28,1)}<g class="flat"><ellipse cx="${X}" cy="${Y}" rx="12.5" ry="6" fill="${shade(mix(c,-.32))}" stroke="none"/></g><path class="puff" style="transform-origin:${X}px ${Y}px" d="M${x-15} ${y-4}l-6 -4M${x+13} ${y-7}l5 -5M${x+17} ${y}l7 -1M${x+13} ${y+6}l5 4" fill="none" stroke-width="3"/></g>`};
+const sofa=col=>box(2,4.3,0,2.3,1.1,.85,col)+box(1.65,4.3,0,.4,1.5,1.25,mix(col,-.15))+pad(mix(col,.12))+hand+`<g data-you>${at(2.62,5.15,.92,Walker.seated())}</g>`+box(2,5.4,0,2.3,.4,1.5,col)+box(4.3,4.3,0,.4,1.5,1.25,mix(col,-.15));
+// the furniture in named groups, so the walk (together.js) can put people behind it and in front of it. Any room gets this by itself
+const pc=(n,b)=>b?`<g data-p="${n}">${b}</g>`:'';
 const rug=(f,l)=>{const [x,y]=P(3.5,3.7);return `<ellipse cx="${x}" cy="${y}" rx="106" ry="58" fill="${shade(f)}" ${ST}/><ellipse cx="${x}" cy="${y}" rx="86" ry="46" fill="none" stroke="${shade(l)}" stroke-width="4"/>`};
 const mug=(f='#fff')=>`<g ${ST}><path d="M9 -13q10 0 7 7q-3 4 -9 2" fill="none"/><path d="M-10 -16H10V-4Q8 3 0 3T-10 -4Z" fill="${f}"/></g>`;
 const pot=(leaf,f,k=1)=>`<g transform="scale(${k})" ${ST}><g fill="${shade(leaf)}"><path d="M0 -14Q-24 -20 -22 -40Q-4 -36 0 -14ZM0 -14Q24 -22 23 -42Q3 -38 0 -14ZM0 -14Q-10 -38 1 -56Q11 -38 0 -14Z"/></g><path d="M-12 -17H12L9 0H-9Z" fill="${shade(f)}"/></g>`;
@@ -186,7 +191,7 @@ const mine=(o,on)=>{
  const spots=[];for(const z of [4.45,2.8])for(const w of [0,1])for(const k of w?[1.35,2.6,3.85,5.1]:[5.1,3.85,2.6,1.35])spots.push([w,k,z]);
  const board=(z,w)=>w?box(.5,0,z-.14,5.3,.6,.14,'#c98a4f'):box(0,.5,z-.14,.6,5.3,.14,'#c98a4f');
  const note=(id,i)=>{const [w,k,z]=spots[i],q=PLACES[id],p=(a,h,o=0)=>w?P(k+a,.3+o,z+h):P(.3+o,k+a,z+h),c=q.color||'#a58fd0',f=(a,b,d,e,col)=>`<path d="M${p(a,d)}L${p(b,d)}L${p(b,e)}L${p(a,e)}Z" fill="${col}" ${ST}/>`,m=p(0,.3,.02);
-  return `<g data-book="${id}" role="button" tabindex="0" aria-label="${esc(q.q?q.name:'Just talking')} notebook"><path d="M${p(-.47,1.33)}L${p(-.47,1.33,-.22)}L${p(.47,1.33,-.22)}L${p(.47,1.33)}Z" fill="#fffaf0" ${ST}/>${f(-.47,.47,0,1.33,c)}${f(-.47,-.32,0,1.33,mix(c,-.2))}<g transform="translate(${m}) skewY(${w?30:-30}) scale(.62)">${q.keep?`<circle cy="-21" r="25" fill="#fffaf0" opacity=".9"/>${Keepsake(q.keep)}`:''}</g></g>`};
+  return `<g data-book="${id}" role="button" tabindex="0" aria-label="${esc(q.name)} notebook"><path d="M${p(-.47,1.33)}L${p(-.47,1.33,-.22)}L${p(.47,1.33,-.22)}L${p(.47,1.33)}Z" fill="#fffaf0" ${ST}/>${f(-.47,.47,0,1.33,c)}${f(-.47,-.32,0,1.33,mix(c,-.2))}<g transform="translate(${m}) skewY(${w?30:-30}) scale(.62)"><circle cy="-21" r="25" fill="#fffaf0" opacity=".9"/>${Keepsake(q.keep||PLACES[q.doors[0]].keep)}</g></g>`};
  const row=z=>[0,1].map(w=>board(z,w)).join('')+o.books.filter(id=>id!=='hall').map((id,i)=>spots[i][2]===z?note(id,i):'').join('');
  const lamp=tableLamp(5.35,.8,.85,on),rugAt=`cx="186" cy="534"`;
  const bed=box(2.3,.25,0,2.2,.3,1.75,'#a9714b')+box(2.3,.55,0,2.2,3,.7,'#fff3dc')+box(2.55,.7,.7,1.7,.7,.28,'#ffffff')+box(2.3,1.6,.7,2.2,1.95,.22,'#7fb6e8')+box(2.3,1.6,.92,2.2,.4,.06,'#fff3dc')+box(2.3,3.55,0,2.2,.18,1.05,'#a9714b');
@@ -206,10 +211,11 @@ window.Room=(id,opts={})=>{
   const some=PLACES[id].doors.some(d=>PLACES[d].soon),lamp=L.lamp(on),corner=L.front?'':lamp[0];       // the hall lamp stands on its own table at the front
   // the doors in the corner are drawn last, so they swing out in front of the others
   body='<g class="far">'+shell(L.wall,L.floor,L.tile,L.pattern)+(L.behind?.()||'')+(L.top?.(on)||'')+trim+[0,3,1,2].map(i=>door(PLACES[id].doors[i],i,o.lit[PLACES[id].doors[i]],o.open&&!PLACES[PLACES[id].doors[i]].soon?OPEN:0,o.open&&some&&!PLACES[PLACES[id].doors[i]].soon,o.signs?.[PLACES[id].doors[i]])).join('')+signs(PLACES[id].doors,o)
-   +corner+(corner?warm(lamp):'')+rug(...L.rug)+'</g><g class="near">'+chair(L.chair,host(o.who,o.book||L.book))
-   +(L.chairCat?cat(P(4.05,2.7,1.45)):'')+L.side(o)+sofa(L.sofa)+(L.sofaCat?cat(P(4.5,5,1.25)):'')+(L.front?L.front()+lamp[0]+warm(lamp):'')+(L.cat?.()||'')+(L.end?.()||'')+'</g>'}
+   +pc('corner',corner&&corner+warm(lamp))+rug(...L.rug)+'</g><g class="near">'+pc('seat',(L.seat||chair)(L.chair,host(o.who,o.book||L.book,!!o.book)))
+   +pc('mid',L.chairCat?cat(P(4.05,2.7,1.45)):'')+pc('side',L.side(o))+pc('sofa',sofa(L.sofa))+pc('rest',(L.sofaCat?cat(P(4.5,5,1.25)):'')+(L.front?L.front()+lamp[0]+warm(lamp):'')+(L.cat?.()||'')+(L.end?.()||''))+'</g>'}
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 158 414 496"><defs><radialGradient id="glow${uid}"><stop offset="0" stop-color="#ffe08a" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc56b" stop-opacity=".38"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></radialGradient></defs>
  <ellipse cx="215" cy="634" rx="172" ry="18" fill="${dark?'#0d0f2b':INK}" opacity="${dark?.4:.17}"/>${body}</svg>`};
 
-
+/* the same tools, for the rooms in rooms-more.js */
+Room.kit={LOOK,WALLS,P,C,S,poly,box,at,onL,onR,put,each,glow,touch,shade,pot,mug,flame,bulb,bulbs,cat,catSleeps,shadeLamp,floorLamp,tableLamp,sideTable,night:()=>dusk>0};
 })();

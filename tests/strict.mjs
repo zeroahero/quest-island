@@ -25,7 +25,7 @@ const i=document.createElement('iframe');i.setAttribute('sandbox','allow-scripts
 addEventListener('message',e=>{if(e.source===parent)i.contentWindow.postMessage(e.data,'*');else if(e.source===i.contentWindow)parent.postMessage(e.data,'*')});
 i.contentDocument.open();i.contentDocument.write(decodeURIComponent(escape(atob(PAGE))));i.contentDocument.close();</script>`;
 export const open=async({w=390,h=844,desk=false,dark=false,inline=false,state={},more={},page,worker,top,bottom,ctx={},args=[],slow=0,hour=19}={})=>{
- const W=worker||(await import('../worker.js')),st=new Map(),room=new W.Island({storage:{get:async k=>st.get(k),put:async(k,v)=>st.set(k,v),setAlarm:async()=>{},deleteAll:async()=>st.clear()}}),env={ISLAND:{idFromName:c=>c,get:()=>({fetch:(u,o)=>room.fetch(new Request(u,o))})}};
+ const W=worker||(await import('../worker.js')),rooms=new Map(),room=c=>{if(!rooms.has(c)){const st=new Map();rooms.set(c,new W.Island({storage:{get:async k=>st.get(k),put:async(k,v)=>st.set(k,v),setAlarm:async()=>{},deleteAlarm:async()=>{},deleteAll:async()=>st.clear()}}))}return rooms.get(c)},env={ISLAND:{idFromName:c=>c,get:c=>({fetch:(u,o)=>room(c).fetch(new Request(u,o))})}};
  const rpc=async(method,params)=>(await(await W.default.fetch(new Request('https://x.example/mcp',{method:'POST',body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})}),env)).json()).result;
  const html=page||(await rpc('resources/read',{uri:(await rpc('resources/list',{})).resources[0].uri})).contents[0].text,opened=(await rpc('tools/call',{name:'open_little_room',arguments:{}})).structuredContent,strange=[];
  /* it goes over as plain letters, so nothing in the page can end the sandbox's own script */

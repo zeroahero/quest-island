@@ -28,7 +28,7 @@ export const build=({more=[],all=false}={})=>{
  if(all)page=page.replace('<script>',()=>`<script>window.PACKS=${JSON.stringify(packs)}</script><script>`);
  if(/ (src|href)="(?!data:)/.test(page.replace(/<script>[\s\S]*?<\/script>/g,'')))throw Error('something is still loaded from outside the page');
  const {P,L,C}=vm.runInNewContext(f('words.js')+';({P:PEOPLE,L:PLACES,C:cards})'),open=Object.values(L).filter(p=>!p.soon);
- let s=f('server.js');
+ let s=f('homes.js')+f('server.js');
  /* the cards for each room and who can be sitting in it. Anyone may be waiting in the front hall. Every other game has one card too */
  const host=p=>p.who||host(L[p.up]),pairs=open.flatMap(p=>(p.id==='hall'?[...new Set(['robot','bea','wren',...open.map(host)])]:[host(p)]).map(w=>[p.id+'/'+w,C(w,p.id)]));
  const others=games.filter(g=>!g.home);
@@ -38,7 +38,8 @@ export const build=({more=[],all=false}={})=>{
  s=put(s,'__PACKS__',JSON.stringify(packs));
  s=put(s,'__TALKS__',JSON.stringify(open.filter(p=>p.q).map(p=>p.id)));
  s=put(s,'__SIGNS__',JSON.stringify(open.filter(p=>p.person&&!['partner','sex'].includes(p.up)).map(p=>p.id)));
- s=put(s,'__MAP__',JSON.stringify(open.map(p=>`${p.id}=${p.q?L[p.up].name+', ':''}${p.name}`).join('; ')));
+ /* each room once, with its topics in brackets, so the list stays short with 64 of them */
+ const named=p=>`${p.id}=${p.name}`;s=put(s,'__MAP__',JSON.stringify(open.filter(p=>!p.q).map(p=>{const t=p.doors.map(d=>L[d]).filter(d=>d.q&&!d.soon);return named(p)+(t.length?` (${t.map(named).join(', ')})`:'')}).join('; ')));
  s=put(s,'__ICON__',JSON.stringify(readFileSync(new URL('icon.png',src)).toString('base64')));
  s=put(s,'__GAME__',JSON.stringify(page));
  return {worker:'// Made by build.mjs from src/, feed/, shared/ and games/. Change the files there, not this one.\n'+s,page,packs,list}};
