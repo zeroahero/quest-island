@@ -127,12 +127,13 @@ const ROOM={
 const tap=(name,label,x,y,w,h,b)=>`<g data-touch="${name}" role="button" tabindex="0" aria-label="${label}" style="cursor:pointer">${b}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" stroke="none"/></g>`;
 const LX=326,LY=272; // the lamp's bulb
 const POLE=`<path d="M${LX} ${LY}V${LEDGE}" stroke-width="9"/><path d="M${LX} ${LY}V${LEDGE-2}" stroke="#ffd04a" stroke-width="3.4"/>`; // the floor lamp stands behind the sofa
+const LAMPS={}; // more kinds, from talk-more.js
 const lamp=(kind,on,c='#ffd04a')=>{
  const f=on?mix(c,.12):mix(c,-.34),bulb=on?'#fffbe0':'#8d8799';
  const b={
   dome:`<path d="M${LX} 60V244" stroke-width="3.6"/><path d="M${LX-11} ${LY}a11 10 0 0 0 22 0z" fill="${bulb}" stroke-width="2.6"/><path d="M${LX-28} ${LY}Q${LX-25} ${LY-31} ${LX} ${LY-33}Q${LX+25} ${LY-31} ${LX+28} ${LY}Z" fill="${f}"/>`,
   paper:`<path d="M${LX} 60V240" stroke-width="3.6"/><ellipse cx="${LX}" cy="${LY-8}" rx="27" ry="24" fill="${on?'#fff0b8':'#a99fae'}"/><path d="M${LX-25} ${LY-16}q25 8 50 0M${LX-26} ${LY-3}q26 8 52 0" fill="none" stroke="${on?'#e6bd62':'#7d7387'}" stroke-width="2.4"/>`,
-  floor:`<path d="M${LX-27} ${LY+4}L${LX-16} ${LY-34}H${LX+16}L${LX+27} ${LY+4}Z" fill="${f}"/>${on?'':`<path d="M${LX+8} ${LY+4}v18" stroke-width="2.4"/>`}`}[kind];
+  floor:`<path d="M${LX-27} ${LY+4}L${LX-16} ${LY-34}H${LX+16}L${LX+27} ${LY+4}Z" fill="${f}"/>${on?'':`<path d="M${LX+8} ${LY+4}v18" stroke-width="2.4"/>`}`}[kind]||LAMPS[kind](f,bulb,on,LX,LY);
  return tap('lamp',on?'Turn the lamp off':'Turn the lamp on',LX-30,LY-38,60,60,b)};
 const CAT=`<path d="M22 -6q16 0 14 -11q-1 -5 -6 -3" fill="none" stroke-width="11"/><path d="M22 -6q16 0 14 -11q-1 -5 -6 -3" fill="none" stroke="#e39a4c" stroke-width="5"/><g class="breathe"><path d="M-24 0Q-30 -30 4 -30Q32 -28 29 0Z" fill="#e39a4c"/><path d="M6 -29l-1 9M15 -27l-2 9M23 -21l-4 7" stroke="#b9692c" stroke-width="3.4" fill="none"/></g><g class="look"><path d="M-33 -11L-34 -29L-24 -23H-14L-4 -29L-5 -11Q-7 1 -19 1T-33 -11Z" fill="#e39a4c"/><path d="M-27 -4q8 -7 16 0q-2 5 -8 5t-8 -5z" fill="#fff3e0" stroke="none"/><path class="shut" d="M-29 -11q3 3 6 0M-15 -11q3 3 6 0" fill="none" stroke-width="2.2"/><g class="awake" stroke="none"><circle cx="-26" cy="-12" r="3.6" fill="#2b2238"/><circle cx="-12" cy="-12" r="3.6" fill="#2b2238"/><circle cx="-25" cy="-13.4" r="1.2" fill="#fff"/><circle cx="-11" cy="-13.4" r="1.2" fill="#fff"/></g><path d="M-19 -6v2" fill="none" stroke-width="2.2"/></g>`;
 // where no cat lives on the sill, one has been under the table all along
@@ -164,6 +165,7 @@ const raised=who=>{
  const pencil=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" stroke-width="10"/><path d="M${a} ${b}L${c} ${d}" stroke="#ffd04a" stroke-width="4.6"/>`;
  return one('temple',296,386,0,pencil(276,342,304,408))+one('chin',256,446,0,pencil(250,462,274,404))+one('lips',268,452,0,pencil(231,414,282,466))+one('sip',250,414,0,`<g transform="rotate(-16 226 424)">${mug(224,438,'#e8674f',1)}</g>`)};
 
+window.TalkKit={SET,ROOM,TABLE,LAMPS,LEDGE,view,falling,win,at,times,band,rule,pic,frame,paper,clock,plant,hanging,shelf,jar,cup,plate,books,bunting,vase,lantern,sunflower,boxes,hat,sofa,mug}; // talk-more.js builds on these
 window.TalkScene=(id,o={})=>{
  const place=PLACES[id]||PLACES.hall,setId=SET[o.set]?o.set:SET[id]?id:SET[place.up]?place.up:'hall',set=SET[setId],v=ROOM[id]||{};
  o={who:place.who||(PLACES[place.up]||{}).who||'robot',mood:'calm',time:'day',season:'summer',lamp:true,...o,wet:!!place.wet};
