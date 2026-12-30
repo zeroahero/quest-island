@@ -42,9 +42,9 @@ const gather=async(shut,from=0)=>{if(shut&&!spread)return;if(spread){const s=spr
 /* ---- what Claude wrote ---- */
 /* a tap says at once who it is about, so the hand is already moving while they think */
 const reach=(ids,n=0)=>{if(ids.length)near=ids;if(laid&&!Read.on&&ids.length)Desk.fetch(ids,n)};
-/* an answer came with lines for the books. still: a serious one, kept with nothing moving */
-const take=(ev,still)=>{if(ev.ids.length)near=ev.ids;for(const id in ev.lines)if(!still)S().people[id]&&Books.lines(S().people[id]).filter(x=>x.at===ev.at).forEach(x=>fresh.add(x.i));if(!laid)return;
- steps=steps.then(()=>new Promise(r=>Read.then(r))).then(async()=>{const me=laid;if(spread)flat();await Desk.finish();if(me!==laid)return;const v=views();for(const id in v){const l=v[id].look;if(shown[id]!=null&&shown[id]!==l)Book.forget(id);shown[id]=l}Desk.renew(v,still||calm?[]:ev.born);if(still)return hits();
+/* an answer came with lines for the books */
+const take=ev=>{if(ev.ids.length)near=ev.ids;for(const id in ev.lines)S().people[id]&&Books.lines(S().people[id]).filter(x=>x.at===ev.at).forEach(x=>fresh.add(x.i));if(!laid)return;
+ steps=steps.then(()=>new Promise(r=>Read.then(r))).then(async()=>{const me=laid;if(spread)flat();await Desk.finish();if(me!==laid)return;const v=views();for(const id in v){const l=v[id].look;if(shown[id]!=null&&shown[id]!==l)Book.forget(id);shown[id]=l}Desk.renew(v,calm?[]:ev.born);
   if(ev.born.length&&!calm){h.fx('page');await Desk.arrive(ev.born.filter(i=>v[i]).slice(0,3));Desk.renew(views())}if(me!==laid)return;const n=Object.values(ev.lines).reduce((a,b)=>a+b,0);await Desk.fetch(ev.ids,n?Math.min(5,2+n):0);if(ev.fixed.length&&me===laid)await amend(ev.fixed.at(-1));hits()}).catch(e=>console.error(e))};
 /* the old line is crossed out and the new one written under it, where it can be seen */
 const amend=async({id,was,now})=>{const b=Desk.books[id];if(!b||Read.on)return;const me=++peek,p=$('peek'),F=h.frame();p.style.setProperty('--c',b.cover[0]);p.innerHTML=`<p><span class="o">${esc(was)}</span></p><p class="n"><span>${esc(now)}</span></p>`;p.style.top=F.by+(600-228)*F.k+(F.H<450?-34:14)+'px';p.hidden=false;h.fx('strike');const s=p.querySelector('.o'),n=p.querySelector('.n span');
