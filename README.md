@@ -18,7 +18,7 @@ A line at the top points up to Claude's own bar and asks the player to allow per
 
 ## Taps and permission
 
-Claude asks the player before a game may send a message for them, and the game can't switch that off. So most taps send nothing. First questions are ready-made, and for the rest Claude writes the reply behind each suggestion ahead of time. The game plays that reply at once and quietly tells Claude what was said. A tap only sends a message when there is no reply ready, when the words sound serious, or for "What do you think?". Typing in Claude's own box is the player's own message.
+Claude asks the player before a game may send a message for them, and the game can't switch that off. So most taps send nothing. First questions are ready-made, and for the rest the player's own Claude writes the reply behind each suggestion ahead of time, during the talk. The game plays that reply at once and quietly tells Claude what was said. A tap only sends a message when there is no reply ready, when the words sound serious, or for "What do you think?". Typing in Claude's own box is the player's own message.
 
 ## Play
 

@@ -26,7 +26,14 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
 - Sound is the only button at the top. No menu.
 - Few buttons. Things on screen should explain themselves.
 - Suggestions float up as thoughts. Most taps send no message, because each message makes
-  Claude ask the player for permission. Claude writes those replies ahead of time.
+  Claude ask the player for permission. The reply to a tap is already in the game:
+  - First suggestions in each topic: written by us in `src/words.js`, the same for everyone.
+  - Suggestions after Claude answers: written by the player's own Claude during the talk.
+    Each one arrives with its reply attached (`choices` in `src/server.js`), and the game
+    shows that reply when it is tapped.
+  - This goes one step ahead only. After a tapped reply, the topic's own suggestions come
+    back until the player types or taps "What do you think?".
+  - If a suggestion has no reply, or the words sound serious, the tap goes to Claude.
 - While waiting, show only "Bea is thinking" (or whoever it is). If nothing comes, the talk
   quietly opens up again.
 - The "allow all permissions" line hides itself after Claude's first answer.
