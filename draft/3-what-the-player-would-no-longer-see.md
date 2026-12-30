@@ -1,6 +1,6 @@
 # What the player would no longer see
 
-Nothing here is live yet. Books and notebooks already saved keep everything they have.
+This is live now. Books and notebooks already saved keep everything they have.
 
 ## Gone, as you chose
 

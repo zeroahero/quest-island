@@ -1,15 +1,15 @@
 # Everything Claude is told: 579 words
 
-Nothing here is live yet.
+This is live now.
 
-| Part | Words in the new version | Words live now |
+| Part | Words in the new version | Words before |
 | --- | --- | --- |
 | The rules | 324 | 805 |
 | What each part of opening the game is for | 65 | 295 |
 | What each part of an answer is for | 190 | 805 |
 | **Total** | **579** | **1,905** |
 
-Live was 2,120 words before the last changes.
+A little earlier it was 2,120 words.
 
 ## 1. The rules (324 words)
 
