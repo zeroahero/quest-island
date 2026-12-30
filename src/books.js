@@ -1,7 +1,7 @@
 // The books about people: what is in them, how Claude's lines get in, and how two devices' books become one.
 // Only plain data here. No drawing (book.js, desk.js, read.js) and no saving (safe.js).
 //   person: {id, name, is, also, look, feel, how, open, openAt, facts, story, loose, own, cut, cover, n, since, at, up}
-//   line:   {i, t, at}  and sometimes was (a crossed-out fact), draw and feel (its sketch), hard (serious: never a sketch), k (own book)
+//   line:   {i, t, at}  and sometimes was (a crossed-out fact), draw and feel (its sketch), hard (from before: a line kept without a sketch. Still read, never made), k (own book)
 // Every line has its own id, so two devices can add lines at once and a torn line can be told apart from a new one.
 const Books=(()=>{
 const ME='me',DAY=864e5,MAX={people:60,facts:14,story:80,loose:6,own:60,cut:240,gone:80},LISTS=['facts','story','loose','own'],KINDS=['matters','laugh','brave'],HOW=['close','apart','behind'],WINGS=['sex','health','money'];/* r on a line: it was said in one of these rooms, so it is no hint or loose end anywhere else. An open book still shows it all */
@@ -61,8 +61,8 @@ const write=(p,k,t,now,x={},seed='')=>{const h=print(t);if(!t||LISTS.some(q=>p[q
  /* full: the oldest goes, but a story keeps its very first line */
  while(p[k].length>MAX[k])p[k].splice(k==='story'?1:0,1);return o};
 /* entries as the server cleaned them. out tells the desk what to do: whose books, what is new, what was crossed out */
-const apply=(S,list,{now=Date.now(),hard:grave=false,first=false,grim=()=>false,seed='',wing=''}={})=>{const put=(p,k,t,now,x)=>write(p,k,t,now,{...x,r:wing},seed);const out={ids:[],born:[],fixed:[],lines:{},gone:[],full:false,at:now};
- for(const e of arr(list).map(obj)){let p=null,x=0;const hard=typeof grave==='function'?!!grave(e):grave,name=unmy(txt(e.name,24)),is=txt(e.is,40);
+const apply=(S,list,{now=Date.now(),first=false,seed='',wing=''}={})=>{const put=(p,k,t,now,x)=>write(p,k,t,now,{...x,r:wing},seed);const out={ids:[],born:[],fixed:[],lines:{},gone:[],full:false,at:now};
+ for(const e of arr(list).map(obj)){let p=null,x=0;const name=unmy(txt(e.name,24)),is=txt(e.is,40);
   if(e.who===ME||e.who==='you')p=me(S);
   else{if(e.who)p=ID.test(e.who)?real(S,e.who):find(S,txt(e.who,24),is)||null;
    if(!p&&e.who&&ID.test(e.who)&&own(S.gone,e.who)&&!e.back)continue;
@@ -76,17 +76,17 @@ const apply=(S,list,{now=Date.now(),hard:grave=false,first=false,grim=()=>false,
   if(p.id===ME&&name)p.name=name;
   if(is&&p.id!==ME)p.is=is;for(const a of [e.also].flat()){const n=txt(a,24);if(n&&n!==p.name&&!p.also.includes(n))p.also=[...p.also,n].slice(-6)}
   if(e.same&&p.id!==ME){const q=real(S,String(e.same));if(q&&q!==p&&q.id!==ME)p=blend(S,p,q,now)}
-  const look=txt(e.look,150);if(look&&(look.length>=p.look.length*.6||e.fix))p.look=look;if(!hard){const f=txt(e.feel,40);if(f)p.feel=f}if(HOW.includes(e.how))p.how=e.how;
-  const mine=p.id===ME,pic=hard?{hard:true}:{draw:e.draw,feel:e.feel},fact=line(e.fact),story=line(e.story);
+  const look=txt(e.look,150);if(look&&(look.length>=p.look.length*.6||e.fix))p.look=look;const f=txt(e.feel,40);if(f)p.feel=f;if(HOW.includes(e.how))p.how=e.how;
+  const mine=p.id===ME,pic={draw:e.draw,feel:e.feel},fact=line(e.fact),story=line(e.story);
   if(mine){const k=KINDS.includes(e.kept)?e.kept:'matters';if(story&&put(p,'own',story,now,{...pic,k}))x++;if(fact&&put(p,'own',fact,now,{k:story?'matters':k,...story?{}:pic}))x++}
   else{const t=fact||'',i=e.fix?like(p.facts,line(e.fix)):-1;
    if(t&&i>=0&&plain(p.facts[i].t)!==plain(t)){const f=p.facts[i];f.was=f.t;f.t=t;f.at=now;if(wing)f.r=wing;out.fixed.push({id:p.id,was:f.was,now:t});x++}
    else if(t&&put(p,'facts',t,now))x++;
    if(story&&put(p,'story',story,now,pic))x++;
    if(e.tied){const j=like(p.loose,line(e.tied));if(j>=0)cutLine(p,'loose',p.loose[j].i,now)}
-   if(!hard&&put(p,'loose',line(e.loose),now))x++}
-  /* the line for when the book is opened. A serious talk leaves none, and takes the old one away */
-  const open=line(e.open,150);if(hard){p.open='';p.openAt=now}else if(open&&!grim(open)){p.open=open;p.openAt=now}
+   if(put(p,'loose',line(e.loose),now))x++}
+  /* the line for when the book is opened. */
+  const open=line(e.open,150);if(open){p.open=open;p.openAt=now}
   p.at=p.up=now;p.n=Math.min(999,p.n+1);if(!first)out.lines[p.id]=(out.lines[p.id]||0)+x;if(!out.ids.includes(p.id))out.ids.push(p.id)}
  out.ids=out.ids.filter(i=>own(S.people,i)).slice(0,2);return out};
 const remove=(S,id,now=Date.now())=>{const p=S.people[id];if(!p||id===ME)return;S.gone[id]={n:p.name,is:p.is,t:now};delete S.people[id];const l=Object.keys(S.gone);if(l.length>MAX.gone)delete S.gone[l[0]]};
@@ -122,14 +122,14 @@ const fits=(at,p)=>{for(let k=at;k;k=typeof PLACES==='object'&&PLACES[k]?.up)if(
 const order=(S,at)=>Object.values(S.people).filter(p=>p.id!==ME).sort((a,b)=>fits(at,a)-fits(at,b)||a.at-b.at||(a.id<b.id?-1:1)).map(p=>p.id);
 const ago=(t,now)=>{const d=Math.floor((now-t)/DAY);return d<1?'today':d<2?'yesterday':d<21?d+' days ago':d<60?Math.round(d/7)+' weeks ago':Math.round(d/30)+' months ago'};
 const clip=(t,n)=>t.length>n?t.slice(0,n-1).trimEnd()+'…':t,date=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
-const file=(p,now)=>{const mine=p.id===ME,l=(t,a)=>a.length?`${t}: ${a.join(' | ')}`:'';return [mine?p.name||'the player':p.name,p.look&&'looks: '+p.look,l('knows',p.facts.map(x=>x.t)),l('so far',p.story.slice(-8).map(x=>`${date(x.at)}: ${x.t}${x.hard?' (serious)':''}`)),l('kept',p.own.slice(-8).map(x=>`${x.k}: ${x.t}`)),l('loose ends',p.loose.map(x=>x.t))].filter(Boolean).join('\n  ')};
-const note=(S,{front=[],at='',bring='',torn=[],hush=false,wing='',now=Date.now()}={})=>{const okay=x=>!x.r||x.r===wing,all=order(S,at).reverse().map(i=>S.people[i]),open=front.map(i=>S.people[i]).filter(p=>p&&(p.id!==ME||p.own.length)),recent=[...all].sort((a,b)=>b.at-a.at).slice(0,40),hint=new Set(all.filter(p=>!front.includes(p.id)).slice(0,6)),gone=Object.values(S.gone).filter(g=>g.n).slice(-20),L=[],mine=S.people[ME];
+const file=(p,now)=>{const mine=p.id===ME,l=(t,a)=>a.length?`${t}: ${a.join(' | ')}`:'';return [mine?p.name||'the player':p.name,p.look&&'looks: '+p.look,l('knows',p.facts.map(x=>x.t)),l('so far',p.story.slice(-8).map(x=>`${date(x.at)}: ${x.t}`)),l('kept',p.own.slice(-8).map(x=>`${x.k}: ${x.t}`)),l('loose ends',p.loose.map(x=>x.t))].filter(Boolean).join('\n  ')};
+const note=(S,{front=[],at='',bring='',torn=[],wing='',now=Date.now()}={})=>{const okay=x=>!x.r||x.r===wing,all=order(S,at).reverse().map(i=>S.people[i]),open=front.map(i=>S.people[i]).filter(p=>p&&(p.id!==ME||p.own.length)),recent=[...all].sort((a,b)=>b.at-a.at).slice(0,40),hint=new Set(all.filter(p=>!front.includes(p.id)).slice(0,6)),gone=Object.values(S.gone).filter(g=>g.n).slice(-20),L=[],mine=S.people[ME];
  L.push(all.length?'Their books:':'There are no books on the desk yet.');
- for(const p of all)if(recent.includes(p)){const last=hint.has(p)&&!hush&&(p.story.findLast(x=>!x.hard&&okay(x))||p.facts.findLast(okay));L.push(`${p.name}${p.also.length?` (also ${p.also.join(', ')})`:''}${p.is?', '+p.is:''}, ${ago(p.at,now)}${last?`. ${clip(last.t,70)}`:''}`)}
+ for(const p of all)if(recent.includes(p)){const last=hint.has(p)&&(p.story.findLast(okay)||p.facts.findLast(okay));L.push(`${p.name}${p.also.length?` (also ${p.also.join(', ')})`:''}${p.is?', '+p.is:''}, ${ago(p.at,now)}${last?`. ${clip(last.t,70)}`:''}`)}
  if(all.length>40)L.push(`and ${all.length-40} more, not listed`);if(all.length>=MAX.people)L.push('The desk is full. No new books unless they take one away.');
  if(mine?.name)L.push(`The player’s name is ${mine.name}.`);
  if(open.length)L.push('Open in front of you:',...open.map(p=>file(p,now)));
- if(bring&&!hush)L.push(`If it fits, you could bring this up yourself: ${bring}`);
+ if(bring)L.push(`If it fits, you could bring this up yourself: ${bring}`);
  if(gone.length)L.push(`Books they took away, so leave them be: ${gone.map(g=>g.n+(g.is?` (${g.is})`:'')).join(', ')}.`);
  if(torn.length)L.push(`They just tore this out. Don’t bring it up or write it again: ${torn.map(t=>`“${clip(t,90)}”`).join(' ')}`);
  return L.join('\n')};
@@ -137,7 +137,7 @@ const note=(S,{front=[],at='',bring='',torn=[],hush=false,wing='',now=Date.now()
 const sign=(S,at,list)=>{const l=arr(list).map(obj).filter(e=>e.who!==ME&&!e.gone&&(e.name||e.who)).map(e=>e.who&&real(S,e.who)||same(S,txt(e.name,24),txt(e.is,40))||{name:unmy(txt(e.name,24)),also:[],is:txt(e.is,40)}),p=l[0];
  return p&&l.every(q=>q.name===p.name)&&(fits(at,p)||['friends','fresh','workmates'].includes(at)&&!own(KIN,kin(p.is).replace(/^in-law.*/,'mom')))?p.name:''};
 /* one loose end from somebody who belongs in this room, for the character to bring up */
-const bring=(S,at,wing='')=>{const okay=x=>!x.r||x.r===wing,l=order(S,at).reverse().map(i=>S.people[i]).filter(p=>p.loose.some(okay)&&(fits(at,p)||at==='hall')&&!p.story.at(-1)?.hard);return l[0]?`${l[0].name}: ${l[0].loose.findLast(okay).t}`:''};
+const bring=(S,at,wing='')=>{const okay=x=>!x.r||x.r===wing,l=order(S,at).reverse().map(i=>S.people[i]).filter(p=>p.loose.some(okay)&&(fits(at,p)||at==='hall'));return l[0]?`${l[0].name}: ${l[0].loose.findLast(okay).t}`:''};
 /* a sketch needs a little more than the look when the relation already says it */
 const HERS='mom sister daughter wife girlfriend grandma aunt niece'.split(' '),LOOK=/\b(hair(ed)?|curls?|curly|beard|m(o)?ustache|glasses|bald(ing)?|freckles?|tall|skinny|hijab|turban|ponytail|braids|afro|elderly|\d{1,2}[- ]years?[- ]old|(is|turned|aged) \d\d(?!:| ?(min|hour|day|week|month|feet|foot|mile|percent|%)))\b/i,seen=p=>p.look||p.facts.map(x=>x.t).filter(t=>LOOK.test(t)).slice(-3).join(', '),looks=p=>seen(p)&&(HERS.includes(kin(p.is).replace('in-law ',''))||HERS.includes(KEY[plain(p.name)])||/ex-(wife|girlfriend)/i.test(p.is))?seen(p)+', woman':seen(p);
 const lines=p=>LISTS.flatMap(k=>p[k]);

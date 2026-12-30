@@ -21,7 +21,6 @@ This is a draft. Nothing here is live. Books and notebooks already saved keep ev
 - **Names on the doors** now come from the game itself, when a talk is clearly about one person.
 - **Faces in the books** come from what's written there, like “tall, with a beard”. Claude no longer describes a face separately.
 - **Two books for one person.** The game spots “my mom” and “Mom” as the same person by itself. With two brothers it doesn't guess, so “my brother” is left out until there's a name. Players can't ask for two books to be joined any more.
-- **If someone may not be safe,** Claude says who to call in its own words, as part of the answer. In our tries it left that out of the book.
 
 ## The same as before
 

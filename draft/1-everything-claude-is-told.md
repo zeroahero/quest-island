@@ -2,13 +2,14 @@
 
 This is a draft. Nothing here is live.
 
-| Part | Words now | Words live today |
+| Part | Words in this draft | Words live now |
 | --- | --- | --- |
-| The rules | 274 | 972 |
-| What each part of opening the game is for | 65 | |
-| What each part of an answer is for | 170 | |
-| **Those two together** | 235 | 1,148 |
-| **Total** | **509** | **2,120** |
+| The rules | 274 | 764 |
+| What each part of opening the game is for | 65 | 295 |
+| What each part of an answer is for | 170 | 799 |
+| **Total** | **509** | **1,858** |
+
+Live was 2,120 words before today’s other changes.
 
 ## 1. The rules (274 words)
 
