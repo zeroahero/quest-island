@@ -35,6 +35,9 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - Claude stays the character all the way through, with nothing in the chat. The rules say nothing about Claude being an AI, on
   purpose (the owner's choice): Claude already knows to be honest about it. No reminders, and never a rule to deny it. What
   players read (welcome, privacy, start page) does say it.
+- The rules for Claude are short, on purpose. `HOW` and every description it reads stay under 600 words together (the "server"
+  test counts them). Before adding a rule, try code, or an example in `HOW`. Nothing in them names flirting or goodnight: being
+  this person all the way through, and the last example, cover both.
 - Claude does all the talking. No reply from a character is ever written by us. The game is the
   player's own Claude, so a canned reply would give it away. What is ours in `src/words.js`: door
   names, the questions on the doors, room hellos, the player's own first lines, and the short
@@ -51,7 +54,8 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - Answers match the moment: short for light things, real depth when it is needed. A long answer
   comes in parts (`fold` and `page` in `src/game.js`), never over the face, never in tiny text,
   never to scroll. Suggestions wait for the last part.
-- As the game opens, Claude may add a hello and first words (`hello`, `openings`) in the same call.
+- As the game opens, Claude may add a hello (`hello`) in the same call. First words for a room (`openings`) are no longer asked
+  for. An old chat may still send them, and they work.
   Nothing private in the hall (`HUSH` in `src/game.js`).
 - When Claude can't be reached, the game says so in its own small print (`notice`), with no name on
   it, and offers "Try again". Never a stand-in line from a character. A message Claude is still
@@ -82,7 +86,8 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   Health and Money topics are not named out loud there (`shy` in `src/game.js`).
 - Claude writes a `hello` for the next visit during the talk. It is used once. Without one, or if
   it is old, the character asks the question on the door.
-- Signs learn people: `sign` is one short word or name, handwritten on the topic's door. Only topics
+- Signs learn people: one short word or name, handwritten on the topic's door. The game works it out from whose book was
+  written in (`sign` in `src/books.js`). An old chat may still send one. Only topics
   with `person` in `src/words.js`, and never Partner, Sex life, Health or Money. At Work, only My boss
   and Co-workers. The server and the game both check.
 - What is said in the Sex life, Health and Money rooms is not carried into other rooms (`wing` in `src/game.js`).
@@ -105,8 +110,12 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   asked for, or the keyboard up, it is a simple fade. Whoever waited in the hall walks you straight in.
 - Books: one for each person, stacked on every host's desk, the player's own at the bottom. A new one slips in quietly. The
   host reaches for whoever is being talked about: at once after a tap, when the answer arrives after typing.
-- Claude writes every line in the books (`people` in `src/server.js`). A correction crosses the old line out. A torn line or a
-  book taken away never comes back by itself: `cut` and `gone` in `src/books.js` remember, and Claude is told.
+- Claude writes every line in the books (`people` in `src/server.js`): who, what happened, what lasts, what to draw, what was
+  wrong. The game does the rest: it finds the right book (`same` in `src/books.js`) and takes the face from the facts. With two
+  brothers it never guesses. Loose ends, a line for opening the book, and the picture of the two together are no longer asked
+  for, but books that have them still load, show and sync. A correction crosses the old line out. A torn line or a
+  book taken away never comes back by itself: `cut` and `gone` in `src/books.js` remember, and Claude is told. The character
+  checks once before a book goes.
 - On a very small phone the thoughts take turns in one row, so they don't lie over the books or hands. All the covers together lie
   from the chin down, never over the face.
 - The open book never covers the host's mouth. An answer that arrives while a book is open waits, with a small note.
@@ -162,10 +171,9 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   reach and write are the same painted ones: `Portrait.limbs` gives the pieces and `src/desk.js` moves them.
 - Claude only gets the card for the character (`PEOPLE`) and topic (`TOPICS`) on screen, both
   in `src/words.js`. `about()` in `src/game.js` puts them in the quiet note. Don't send all of
-  them at once. Charlie is written without he or she.
-- Answers should notice something first, and most, not all, end with a question. When a talk
-  winds down the character says they're here for the player: never tells them to go, never
-  pushes for more.
+  them at once. The note repeats nothing Claude has seen: only the first line at the table, and taps answered ahead (`unheard`). Charlie is written without he or she.
+- Answers notice things, have opinions, and ask what they really want to know. A talk lasts as long as the player likes. That is
+  all the rules say about it.
 - If the tools in `src/server.js` change, players may need to choose "Refresh tools list"
   in Claude and start a new chat.
 - No `</script` inside any script file. The build stops if it finds one.

@@ -254,7 +254,7 @@ const tell=(t,raw)=>{speak(raw?tidy(t):t,who(at),raw);talk.log.push(['them',raw?
 const hear=async c=>{const ids=about1(c.say,c.who);busy=true;talk.log.push(['me',c.say]);talk.said.push(c.say);talk.unsent.push(c.say);learn(c.say);talk.again='';talk.phase='busy';talk.mood='write';draw();Table.reach(ids);await wait(1500);
  talk.mood=c.mood||'care';lighten(talk.mood);talk.phase='claude';talk.choices=c.next||[];busy=false;tell(c.reply,true);if(c.keep&&ids.length===1)keepLine({who:ids[0],story:c.keep});draw()};
 /* whose books does this belong in? A tap says so at once, because Claude marked it or a name is in it. Typed words are only known when the answer comes */
-const about1=(t,w)=>{const p=w&&(Books.real(S,w)||Books.find(S,w));return [...new Set([...w==='me'?['me']:p?[p.id]:[],...Books.spot(S,t)])].slice(0,2)};
+const about1=(t,w)=>{const p=w&&(Books.real(S,w)||Books.same(S,w));return [...new Set([...w==='me'?['me']:p?[p.id]:[],...Books.spot(S,t)])].slice(0,2)};
 /* lines for the books, as Claude wrote them */
 const keepLine=e=>Table.take(Books.apply(S,[e],{wing:wing(at)||''}));
 /* the host's own line about it goes straight into the notebook */
@@ -359,9 +359,12 @@ const past=l=>l.map(p=>`${day(p.t)}, ${P(p.at).name}, with ${nm(p.who)}: ${p.sai
 const clock=()=>{const h=new Date().getHours();return h<5?'the middle of the night':h<8?'early morning':h<12?'morning':h<17?'afternoon':h<21?'evening':'late evening'};
 /* Claude has its own long answers in the chat already */
 const brief=t=>t.length>460?t.slice(0,220).trimEnd()+' … '+t.slice(-200).trimStart():t;
+/* Claude's own answers and anything sent to it are in the chat already. What it can't have seen: the first line at the table, and taps the game answered from Claude's prepared replies.
+   heard marks the log at Claude's last answer. The tap being sent right now is in the message itself */
+const unheard=()=>{const l=talk.log.filter(x=>!x[2]);return talk.phase==='wait'&&l.at(-1)?.[0]==='me'?l.slice(0,-1):l},heard=()=>{talk.met=true;talk.log=talk.log.map(x=>[x[0],x[1],1])};
 const about=()=>{const w=who(at),l=S.pages.filter(p=>p.at===at&&p.t<(talk?.visit??1/0)).slice(-3),show=!!talk;
  return `${cards(w,at)}${view==='mine'?' They are looking at their notebooks.':''}\nIt is ${clock()}. ${S.pages.some(p=>Date.now()-p.t>108e5)||Object.values(S.people).some(p=>p.since&&Date.now()-p.since>108e5)?'They have been here before.':'This looks like their first visit.'}${S.them?` They call their partner their ${S.them}.`:''}${view==='room'&&at==='hall'&&S.env==='hall'&&guest&&guest.at!=='hall'?` You are waiting for them with their notebook: last time they talked about ${P(guest.at).name}. If they carry on with that, set go to ${guest.at}.${shy(guest.at)?' Others may see the screen, so don’t name it before they do.':''}`:''}`
- +(show&&talk.log.length?`\nThe talk so far${talk.log.length>10?', from the last few lines':''}:\n${talk.log.slice(-10).map(x=>(x[0]==='me'?'Player: ':'You: ')+brief(x[1])).join('\n')}`:'')
+ +(show&&unheard().length?`\nSaid since your last answer${talk.met?', with your prepared replies':''}:\n${unheard().map(x=>(x[0]==='me'?'Player: ':'You: ')+brief(x[1])).join('\n')}`:'')
  +(show&&Table.reading?`\nThey have ${Table.reading==='me'?'their own book':S.people[Table.reading]?.name+'’s book'} open and are reading it.`:'')
  +'\n'+Books.note(S,{front:view==='talk'?Table.front():[],at,bring:show?talk.bring:'',torn:Table.torn,wing:wing(at)||''})
  +(show&&talk.before?`\nFrom an earlier visit, in ${talk.before}. Bring it up only if it fits.`:'')
@@ -416,10 +419,10 @@ const pump=()=>{if(mail.length&&Stroll.busy){Stroll.skip();return setTimeout(pum
  if(to||view!=='talk'){if(talk)keepIt();if(to)at=to;else if(view==='mine')at='hall';view='talk';talk=blank();$('art').getAnimations().forEach(a=>a.cancel());$('art').animate([{opacity:0},{opacity:1}],calm?0:350);if(to)Sound.fx('door')}
  talk.choices=nodes(arr(m.choices).map((c,i)=>({say:c,reply:arr(m.replies)[i],...obj(arr(m.more)[i])})));talk.unsent=[];talk.told=true;talk.again='';const step=list([m.step],90,1)[0];if(step)talk.stepped=step;
  const note=list([m.note],90,1)[0];if(!waited)S.typed++;const aside=list([m.aside],110,1)[0];if(!waited&&note){talk.said.push(note);S.sent.push({at,t:Date.now(),text:note,done:true})}else if(waited&&talk.mine&&note&&talk.said.at(-1)?.length>90){talk.said[talk.said.length-1]=note;e.text=note}
-  if(note)learn(note);const hi=list([m.hello],140,1)[0],sign=list([m.sign],12,1)[0];if(hi)talk.hello=clean(hi);if(sign&&NAMED.test(sign)&&!SERIOUS.test(sign)&&tagged(at)&&(!m.from||m.from===at))talk.sign=sign;
+  if(note)learn(note);const hi=list([m.hello],140,1)[0],sign=list([m.sign||Books.sign(S,at,arr(m.people).filter(obj))],12,1)[0];if(hi)talk.hello=clean(hi);if(sign&&NAMED.test(sign)&&!SERIOUS.test(sign)&&tagged(at)&&(!m.from||m.from===at))talk.sign=sign;
   const last=S.sent.findLast(x=>x.done);S.sent=S.sent.filter(x=>!x.done||x===last);
   if(aside)jot(aside);
-  talk.phase='claude';talk.mood=MOODS.includes(m.mood)?m.mood:'care';lighten(talk.mood);Sound.fx('ding');talk.log.push(['them',text]);speak(tidy(m.text),who(at),true);
+  talk.phase='claude';talk.mood=MOODS.includes(m.mood)?m.mood:'care';lighten(talk.mood);Sound.fx('ding');talk.log.push(['them',text]);heard();speak(tidy(m.text),who(at),true);
  const yay=talk.cheer;talk.mine=talk.cheer=false;draw();m.people=arr(m.people).filter(e=>Object.keys(obj(e)).length).map(e=>Object.fromEntries(Object.entries(e).filter(([k,v])=>typeof v==='string'||v===true||Array.isArray(v))));if(m.people.length){Table.take(Books.apply(S,m.people,{seed:m.id,wing:wing(at)||''}));save();share()}if(yay)cheer()};
 setInterval(pump,400);
 /* the small print, one tap from the welcome */
