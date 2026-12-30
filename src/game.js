@@ -8,7 +8,7 @@ const has=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k),obj=v=>v&&typeof v==='o
 /* a door's sign is one short word or name, and never on Partner or Sex life or anything under them */
 const NAMED=/^(?=.{2,12}$)\p{L}[\p{L}\p{M}'’-]*( [\p{L}\p{M}'’-]+)?$/u,tagged=id=>has(PLACES,id)&&!!PLACES[id].person&&!shy(id),shy=id=>['partner','sex','health','money'].some(k=>within(id,k)),
  /* is this room behind that door? */within=(id,k)=>{for(let p=id;p;p=PLACES[p].up)if(p===k)return true;return false},
- /* the sex life, health and money rooms keep what is said in them to themselves */
+ /* the mark on a line said in the sex life, health or money rooms, so the front hall can leave it out */
  wing=id=>['sex','health','money'].find(k=>within(id,k));
 /* what the player might say next, as Claude wrote it: {say, reply, mood, next}. Two replies deep, then plain words. who and keep: whose book it belongs in, and the line for it */
 const nodes=(l,deep=3)=>arr(l).map(x=>typeof x==='string'?{say:x}:obj(x)).filter(x=>typeof x.say==='string'&&x.say.trim()).slice(0,3).map(x=>({say:x.say.trim().slice(0,60),...typeof x.reply==='string'&&x.reply.trim()?{reply:x.reply,mood:MOODS.includes(x.mood)?x.mood:'',next:deep>1?nodes(x.next,deep-1):[]}:{},...typeof x.who==='string'&&x.who.trim()?{who:x.who.trim().slice(0,24)}:{},...typeof x.keep==='string'&&x.keep.trim()?{keep:x.keep.trim().slice(0,110)}:{}}));
@@ -158,7 +158,7 @@ const has1=()=>Object.values(S.people).some(p=>p.id!=='me'||p.name||p.own.length
 const panel=()=>{let h='';if(view==='talk')talkPanel();else $('panel').dataset.k='';
  if(view==='room'){
   h=(at==='hall'?dots():'')+`<div class="row">${btn('talk','Sit and talk','b go big')}</div>`+foot(at==='hall'&&!S.pages.length?'Tap a door, or swipe to look around.':'')}
- if(view==='mine')h=dots()+(S.pages.length?'':`<p class="foot">When you talk about something, it gets its own notebook here.${has1()||!Link.on||S.wiped?'':' Had some before? Open the game in an earlier chat and they come back.'}</p>`)+NEWS()+`<div class="row">${btn('help','Talk to a real person')}</div>`+(S.pages.length||S.them||has1()?'<button class="foot plain" data-a="empty"><u>Empty everything</u></button>':'');
+ if(view==='mine')h=dots()+(S.pages.length?'':`<p class="foot">When you talk about something, it gets its own notebook here.${has1()||!Link.on||S.wiped?'':' Had some before? Open the game in an earlier chat and they come back.'}</p>`)+NEWS()+(S.pages.length||S.them||has1()?'<button class="foot plain" data-a="empty"><u>Empty everything</u></button>':'');
  if(view!=='talk'){clearInterval(beat);$('panel').innerHTML=h;$('panel').scrollTop=0}
  $('title').textContent=view==='mine'?'My room':view==='talk'&&P(at).q?P(at).name:placeName();
  $('back').hidden=view==='room'&&at==='hall';bell()};
@@ -237,14 +237,14 @@ const back=()=>{if(busy)return;if(Table.on||Table.spread)return Table.close();co
 
 /* ---- talking ---- */
 const blank=()=>{const t=Date.now();return {phase:'ask',mood:'calm',said:[],log:[],unsent:[],choices:[],asides:[],again:'',light:0,hello:'',sign:'',page:t,visit:t}};
-/* one line from an earlier talk somewhere else, for Claude to bring up if it fits. The sex life, health and money rooms keep theirs to themselves */
-const earlier=()=>{const g=S.pages.findLast(g=>g.at!==at&&!g.told&&Date.now()-g.t>108e5&&Date.now()-g.t<60*864e5&&(!wing(g.at)||wing(g.at)===wing(at))&&g.said.some(t=>!CHECK.includes(t)));if(!g)return '';g.told=true;const t=g.said.find(t=>!CHECK.includes(t));return `${P(g.at).name}, with ${nm(g.who)}: "${t.length>90?t.slice(0,88).trimEnd()+'…':t}"`};
+/* one line from an earlier talk somewhere else, for Claude to bring up if it fits. Anyone may know anything, but the front hall is on show, so nothing private there */
+const earlier=()=>{const g=S.pages.findLast(g=>g.at!==at&&!g.told&&Date.now()-g.t>108e5&&Date.now()-g.t<60*864e5&&!(at==='hall'&&shy(g.at))&&g.said.some(t=>!CHECK.includes(t)));if(!g)return '';g.told=true;const t=g.said.find(t=>!CHECK.includes(t));return `${P(g.at).name}, with ${nm(g.who)}: "${t.length>90?t.slice(0,88).trimEnd()+'…':t}"`};
 /* coming back to a topic. Claude may have left a hello for this visit, used once */
 const hello2=()=>{const l=S.pages.filter(p=>p.at===at&&p.hello&&p.who===who(at)),g=l.at(-1);if(!g||g.t>=born&&Date.now()-g.t<36e5)return '';const h=Date.now()-g.t<60*DAY?g.hello:'';l.forEach(p=>delete p.hello);return h};
 /* does the hello ask about the small step? Then the answers are about the step too */
 const akin=(a,b)=>{const w=t=>t.toLowerCase().match(/\p{L}{4,}/gu)||[],l=w(a);return w(b).some(x=>l.includes(x))};
 /* The first words: Claude's hello from last time, or what it wrote as the game opened, or else the question on the door */
-const sit=()=>{view='talk';const p=P(at),m=p.q&&S.mem[at],h=hello2(),o=S.starts?.openings.find(x=>x.room===at);talk=blank();talk.phase=p.q?'ask':'open';talk.before=earlier();talk.bring=Math.random()<.6?Books.bring(S,at,wing(at)||''):'';
+const sit=()=>{view='talk';const p=P(at),m=p.q&&S.mem[at],h=hello2(),o=S.starts?.openings.find(x=>x.room===at);talk=blank();talk.phase=p.q?'ask':'open';talk.before=earlier();talk.bring=Math.random()<.6?Books.bring(S,at):'';
  if(h){talk.back=true;talk.about=!!m?.step&&!m.tried&&akin(h,m.step);return tell(h)}
  if(o){S.starts.openings=S.starts.openings.filter(x=>x!==o);talk.choices=o.choices;return tell(o.text,true)}
  tell(p.q||OPEN)};
@@ -274,20 +274,19 @@ const spotAt=(x,y)=>{const a=$('art').getBoundingClientRect();return [a.left+(x-
 /* ---- cards ---- */
 const card=(h,hold)=>{const d=$('card');d.dataset.hold=hold?1:'';d.innerHTML=h+`<div class="row" style="margin-top:14px"><button class="b go" data-close>Close</button></div>`;if(!d.open)d.showModal();d.scrollTop=0};
 const book=id=>{const l=S.pages.filter(p=>shelf(p.at)===id||id!=='hall'&&P(p.at).q&&P(p.at).up===id).reverse();if(!l.length)return $('card').close();card(l.map(sheet).join(''))};
-const help=()=>card(`<h2>Talk to a real person</h2><p>Everyone in here is made up. They listen, but they aren’t therapists and can’t treat anything.</p><p class="big">US: call or text 988, any time.</p><p>In danger now? Call 911, or 999 or 112 elsewhere.</p><p>Not safe with a partner? In the US, call 1-800-799-7233 or text START to 88788.</p><p>Outside the US, findahelpline.com lists numbers for your country.</p>`,1);
 
 const tear=g=>{S.torn[g.t]=Date.now();S.pages=S.pages.filter(p=>p!==g);/* the name leaves the door, even if an older page has it too */if(g.sign)S.pages.forEach(p=>{if(p.at===g.at&&p.sign===g.sign){delete p.sign;delete p.fresh}});if(guest?.t===g.t)guest=null;remem(g.at);S.sent.forEach(x=>{if(g.said.includes(x.text))x.text=''});Sound.fx('page')};
 const empty=()=>card(`<h2>Empty everything?</h2><p>This clears every book and notebook, here and in the locked copy on the server. Your other devices empty too, the next time they open. Other games keep their own progress. Your Claude chats stay in Claude.</p><button class="b" data-wipe>Yes, empty it all</button>`);
 
 /* ---- taps ---- */
 const SERIOUS=/suicid|kill|hurt(ing)? (me|myself)|self.?harm|end (it all|my life)|(hits?|hitting|beats?|chok\w+|threat\w+|rap\w+|forc\w+) (me|us)|want to die|not safe|scared of|afraid of (him|her|them)|better off (dead|without me)|(don.?t|do not) want to (be here|be alive|live|wake up)|no (point|reason)( in| to)? (living|live|going on|go on)/i;
-const ACT={wasme:()=>{Safe.calm();draw()},lockup:async()=>{notice('One moment.');let ok=false;try{ok=await Safe.shut()}catch{}notice(ok?'Locked. Only this device can open your books now, and this chat.':'That didn’t work. Check your connection and try again.');draw()},talk:()=>{const g=at==='hall'&&S.env==='hall'&&guest;if(g){if(g.at!=='hall'){let d=g.at;while(P(d).up!=='hall')d=P(d).up;return go(g.at,d)} S.env=Object.keys(HUBS).find(k=>HUBS[k].who===g.who)||'hall'}sit();show(true)},back,help,empty,think:()=>sendTo(THINK,true),leave,
+const ACT={wasme:()=>{Safe.calm();draw()},lockup:async()=>{notice('One moment.');let ok=false;try{ok=await Safe.shut()}catch{}notice(ok?'Locked. Only this device can open your books now, and this chat.':'That didn’t work. Check your connection and try again.');draw()},talk:()=>{const g=at==='hall'&&S.env==='hall'&&guest;if(g){if(g.at!=='hall'){let d=g.at;while(P(d).up!=='hall')d=P(d).up;return go(g.at,d)} S.env=Object.keys(HUBS).find(k=>HUBS[k].who===g.who)||'hall'}sit();show(true)},back,empty,think:()=>sendTo(THINK,true),leave,
  again:()=>retry(),tried:t=>{const m=S.mem[at],g=S.pages.findLast(p=>p.at===at&&p.step===m?.step),k=talk,set=v=>{if(m)m.tried=v;if(g)g.tried=v};if(!Link.on)return sendTo(t);set(true);k.cheer=true;sendTo(t).then(()=>{if(k.again){k.cheer=false;set(false);save()}})},
  below:()=>{const t=$('tail');t.classList.remove('down');void t.offsetWidth;t.classList.add('down');notice('Tap Claude’s text box, just below, and type or talk there.',true)}};
 const run=(a,t)=>{if(busy)return;const [k,v]=[a.split(':')[0],a.split(':').slice(1).join(':')];
  if(k==='spot')slide(+v)
-/* Claude wrote the answer to each suggestion ahead of time, so a tap plays it at once and sends nothing. Without one, or for anything serious, Claude is asked */
- else if(k==='pick'){const c=talk.choices[v];if(!c)return;return c.reply&&!SERIOUS.test(c.say)?hear(c):sendTo(c.say,false,c.who)}
+/* Claude wrote the answer to each suggestion ahead of time, so a tap plays it at once and sends nothing. Without one, Claude is asked */
+ else if(k==='pick'){const c=talk.choices[v];if(!c)return;return c.reply?hear(c):sendTo(c.say,false,c.who)}
  else if(k==='go')sendTo(t,v[0]==='n')
  else ACT[k]?.(t)};
 const heart=(x,y)=>{for(let i=0;i<3;i++){const h=document.createElement('div');h.className='heart';h.style.cssText=`left:${x}px;top:${y-14}px;--x:${(i-1)*26}px;animation-delay:${i*.16}s`;h.innerHTML=`<svg viewBox="0 0 24 22"><path d="M12 20C-4 9 4 -2 12 5C20 -2 28 9 12 20Z" fill="#e8674f" stroke="${INK}" stroke-width="2"/></svg>`;document.body.append(h);setTimeout(()=>h.remove(),1900)}};
@@ -366,7 +365,7 @@ const about=()=>{const w=who(at),l=S.pages.filter(p=>p.at===at&&p.t<(talk?.visit
  return `${cards(w,at)}${view==='mine'?' They are looking at their notebooks.':''}\nIt is ${clock()}. ${S.pages.some(p=>Date.now()-p.t>108e5)||Object.values(S.people).some(p=>p.since&&Date.now()-p.since>108e5)?'They have been here before.':'This looks like their first visit.'}${S.them?` They call their partner their ${S.them}.`:''}${view==='room'&&at==='hall'&&S.env==='hall'&&guest&&guest.at!=='hall'?` You are waiting for them with their notebook: last time they talked about ${P(guest.at).name}. If they carry on with that, set go to ${guest.at}.${shy(guest.at)?' Others may see the screen, so don’t name it before they do.':''}`:''}`
  +(show&&unheard().length?`\nSaid since your last answer${talk.met?', with your prepared replies':''}:\n${unheard().map(x=>(x[0]==='me'?'Player: ':'You: ')+brief(x[1])).join('\n')}`:'')
  +(show&&Table.reading?`\nThey have ${Table.reading==='me'?'their own book':S.people[Table.reading]?.name+'’s book'} open and are reading it.`:'')
- +'\n'+Books.note(S,{front:view==='talk'?Table.front():[],at,bring:show?talk.bring:'',torn:Table.torn,wing:wing(at)||''})
+ +'\n'+Books.note(S,{front:view==='talk'?Table.front():[],at,bring:show?talk.bring:'',torn:Table.torn})
  +(show&&talk.before?`\nFrom an earlier visit, in ${talk.before}. Bring it up only if it fits.`:'')
  +(talk&&l.length?`\nTheir notebook for this topic, from earlier visits:\n${past(l)}`:'')};
 let sh;const share=()=>{clearTimeout(sh);if(Link.on)sh=setTimeout(()=>Link.tell(Feed.told()||about()),350)};

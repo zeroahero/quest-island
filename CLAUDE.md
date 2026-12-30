@@ -26,8 +26,9 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - One place to type: Claude's own text box. No text box in the game.
 - Sound is the only button at the top. No menu.
 - Few buttons. Things on screen should explain themselves.
-- No help pop-ups and no background sound. The owner removed them all: the help cards, the "Need a person now?" line and the room
-  noises. Don't bring them back without asking. Kept on purpose: "Talk to a real person" in My room and the crisis line in the welcome.
+- No help pop-ups and no background sound. The owner removed them all: the help cards, the "Need a person now?" line, "Talk to a
+  real person" in My room, the crisis number on the welcome card and the room noises. Don't bring them back without asking. Kept on
+  purpose: the crisis number under "How it works and privacy" and on the start page.
 - Serious talks are kept like any other (the owner's choice: "that's the point of the game"). In the notebook and the books, with a
   sketch, a hello, a name on the door, someone waiting. No special handling and no rules to Claude about danger, therapy,
   doctors, romance, sex or age: Claude decides for itself. Old marks in saves (`hush`, `hard`, `quiet`) are read and kept, but do
@@ -47,7 +48,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   - After Claude answers: written by Claude with its answer (`choices` in `src/server.js`), each
     with its reply, two steps deep. The game plays those at once, sends nothing, and tells Claude
     quietly what was said. When they run out, the tap goes to Claude.
-  - If a suggestion has no reply, or the words sound serious, the tap goes to Claude.
+  - If Claude left the reply out, the tap goes to Claude. Nothing else decides it: serious words with a reply play at once too.
 - The character is a light layer on the player's own Claude: its tone, humour, language and what it
   knows about them come first. Cards say who someone is and what they notice, not how they speak.
   British charm is fine, but no words an American wouldn't know.
@@ -75,7 +76,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - The game never sees Claude's answer being written, only the finished one, so typed words can't get
   a pause line in time. The host just jots something down, quietly, when the keyboard goes away.
 - The "allow all permissions" line hides itself after Claude's first answer.
-- Every talk saves itself. My room holds only the notebooks, help and "Empty everything".
+- Every talk saves itself. My room holds only the notebooks and "Empty everything".
 - Keep the space above Claude's text box empty. Claude's chat bar can cover it.
 - All four front doors are open. A door marked `soon` in `src/words.js` would stay shut and dim, and
   only rattle. To open one, take `soon` away and give its host a card.
@@ -90,16 +91,17 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   written in (`sign` in `src/books.js`). An old chat may still send one. Only topics
   with `person` in `src/words.js`, and never Partner, Sex life, Health or Money. At Work, only My boss
   and Co-workers. The server and the game both check.
-- What is said in the Sex life, Health and Money rooms is not carried into other rooms (`wing` in `src/game.js`).
-  Lines in people's books remember that room (`r`), and are no hint or loose end elsewhere. The open book shows all.
+- Every character may know everything, whatever room it was said in. Only the front hall is careful, because others may see the
+  screen: what Claude is told there leaves out lines from the Sex life, Health and Money rooms (marked `r` in the books, by
+  `wing` in `src/game.js`) and earlier talks behind the four private doors (`shy`).
 - My room has space for sixteen notebooks. After that, topics from one room share a notebook (`books`).
   No page is ever lost.
 - Small rewards have no words, points or streaks: the rain eases with the mood (`light`), and
   "I tried it" gets a clink, a warmer lamp and the cat looking up.
-- Never ask what they call their partner. `learn` picks it up only from the player's own plain words,
+- `learn` picks up what they call their partner only from the player's own plain words,
   not from "my ex-husband" or "my brother's wife".
-- The welcome is one short card that fits a small phone without scrolling: age, crisis number, one line
-  about privacy. Everything else is one tap away, in `<template id="small">` in `src/index.html`.
+- The welcome is one short card that fits a small phone without scrolling: age, that everyone is Claude, an AI, not a therapist,
+  and one line about privacy. Everything else is one tap away, in `<template id="small">` in `src/index.html`.
 - In a talk the wall runs up behind the header, and the topic's name hangs on it like a sign.
 - On a very small phone (`tiny` in `src/style.css`) the header is one line, so the room gets the space.
   Signs grow until they can be read.
@@ -137,9 +139,8 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   sticky notes, ribbon, envelope, quiet minute, paper slip, changing the host.
 
 ## Must always be true
-- A first line marked `help` in `src/words.js` is serious: it goes to Claude, with the still pause.
+- A first line marked `help` in `src/words.js` goes to Claude, with the still pause.
 - Tearing out a page takes its hello and its name on the door with it.
-- Serious words always go to Claude, never to a reply written ahead.
 - What players read says the game is for adults, and that the characters are not therapists. The "I'm 18 or over" buttons stay.
 - The privacy wording says serious things are kept too, on the device and in the locked copy, until torn out.
 - Players' notebooks survive every update. They live on the player's device under
