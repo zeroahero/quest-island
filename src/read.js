@@ -6,7 +6,7 @@ const $=i=>document.getElementById(i),day=t=>new Date(t).toLocaleDateString(unde
 let h={},on=null,busy=false,cur=0,leaves=[],scrap=null,R={},after=[];
 const X='<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M14.500 13.800Q22 21 30.500 30.200M30 14Q23 21.500 14 30.800" fill="none" stroke="#2f2540" stroke-width="3" stroke-linecap="round"/></svg>';
 const ln=(k,x,c='')=>`<div class="ln ${c}" tabindex="0" role="listitem" data-k="${k}:${esc(x.i)}"><span>${esc(x.t)}</span></div>`;
-/* one person's pages, as blocks that can be measured and shared out. A serious line has no sketch, only its date and words */
+/* one person's pages, as blocks that can be measured and shared out. A line with no sketch has only its date and words */
 const blocks=b=>{const o=[],B=(h,x={})=>o.push({h,...x}),art=(k,h,mk)=>({sk:{k:b.id+k,h,mk}}),pic=(x,h,W)=>!x.hard&&(x.draw||x.feel)?art('l'+x.i,h,(w,q)=>Compose.scene({draw:x.draw,feel:x.feel},{W,H:W*q/w,seed:b.id+x.i})):{},head=(n,is,x)=>B(`<div class="who">${is===null?'':'<i class="pic" data-face></i>'}<div><h2>${esc(n)}</h2>${is?`<p class="is">${esc(is)}</p>`:''}</div></div>`,{first:1,...x});
  if(b.id==='me'){head(b.name,null,art('home',.5,(w,q)=>Compose.scene({draw:'house',feel:'night'},{W:240,H:240*q/w,seed:'me'})));
   if(!b.own.length)B('<p class="print">This book is yours. What matters to you goes in here as you talk.</p>');
