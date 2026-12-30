@@ -43,10 +43,10 @@ const commit=i=>{/* i is the one on screen now, even if it is still sliding in *
 const settle=()=>{beside(0);slides.forEach((_,i)=>{if(i!==at)away(i)});const talk=GAMES[at].home&&room.talking();const g=GAMES[at];y=0;html.classList.toggle('fd-away',!g.home);if(document.activeElement&&document.activeElement!==document.body&&!tabs.contains(document.activeElement))document.activeElement.blur?.();
  if(g.home){room.resume(loud);/* in a front room the bar stays until they do something. In a talk it only looks in */clearTimeout(hideT);if(talk)linger(room.grave()?1:1700);else if(small())linger(LINGER)}else{cover(at,true);clearTimeout(restT);restT=setTimeout(()=>wake(at),120)}
  dot();room.share();gripSoon()};
-const step=d=>{if(!ok())return;if(glide&&near)land();stopGlide();shutFaves();freeze();clearTimeout(hideT);beside(d);if(!near)return;const i=near.i;glideTo(-d*far(1),1,0,()=>{commit(i);settle()})};
+const step=d=>{if(!ok())return;if(glide&&near)land();stopGlide();shutFaves();if(at===home)room.leave();freeze();clearTimeout(hideT);beside(d);if(!near)return;const i=near.i;glideTo(-d*far(1),1,0,()=>{commit(i);settle()})};
 /* a glide that is nearly there counts as there, so the next flick starts from the new game */
 const land=()=>{stopGlide();if(!near||Math.abs(y)<far(p)*.5)return;const {i,d}=near,D=far(p);y+=d*D;const was=at;commit(i);near={i:was,d:-d};slides[at].style.zIndex=d>0?11:10;slides[was].style.zIndex=d>0?10:11;draw()};
-const goTo=i=>{shutFaves();if(i===at)return bar(false);const d=i>at?1:-1;stopGlide();freeze();beside(0);clearTimeout(hideT);near={i,d};if(GAMES[i].home)html.classList.remove('fd-away');else slides[i].hidden=false;slides[at].style.zIndex=d>0?10:11;slides[i].style.zIndex=d>0?11:10;glideTo(-d*far(1),1,0,()=>{commit(i);settle()})};
+const goTo=i=>{shutFaves();if(i===at)return bar(false);const d=i>at?1:-1;if(at===home)room.leave();stopGlide();freeze();beside(0);clearTimeout(hideT);near={i,d};if(GAMES[i].home)html.classList.remove('fd-away');else slides[i].hidden=false;slides[at].style.zIndex=d>0?10:11;slides[i].style.zIndex=d>0?11:10;glideTo(-d*far(1),1,0,()=>{commit(i);settle()})};
 /* the bar. It goes away by itself, or as soon as they play */
 const linger=ms=>{clearTimeout(hideT);hideT=setTimeout(()=>{if(!faves.hidden||tabs.contains(document.activeElement)&&document.activeElement.matches(':focus-visible'))return linger(1500);bar(false)},ms)};
 let greeted=false;const bar=(on,v=0,stay)=>{clearTimeout(hideT);if(on){freeze();label();glideTo(0,1,v,()=>{beside(0);if(!stay||small())linger(LINGER);gripSoon()})}else{shutFaves();glideTo(0,0,v,()=>{beside(0);if(!GAMES[at].home&&!covered(at))unfreeze();gripSoon()})}};
@@ -123,7 +123,7 @@ const swipes={mode,wheel:()=>Link.big||parent===window,moving:()=>!!(glide||drag
  side(){if(at===home&&p)bar(false)},
  /* caught in the middle of a slide: it stops under the finger and goes on from there */
  hold(){if(!glide)return false;const was=!!near;land();if(!was&&!near)return false;dragging=true;from=y;fromP=p;clearTimeout(hideT);draw();return true},
- move(d,start){if(start){if(at===home&&room.busy())room.hurry();stopGlide();dragging=true;from=0;fromP=p;clearTimeout(hideT);freeze();shutFaves();label()}
+ move(d,start){if(start){if(at===home)room.leave();stopGlide();dragging=true;from=0;fromP=p;clearTimeout(hideT);freeze();shutFaves();label()}
   y=from+d;const s=Math.sign(y);beside(s?-s:near?.d||0);p=Math.max(fromP,Math.min(1,Math.abs(y)/90));if(!near)y*=.25;draw()},
  drop(d,v,tapped){dragging=false;const D=far(1),n=near;
   if(tapped)v=0;/* a clear push, or a quick flick, goes on. Pulling back at the end changes your mind */

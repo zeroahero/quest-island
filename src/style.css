@@ -77,6 +77,7 @@ main{display:grid;min-height:0;grid-template-rows:minmax(0,1fr) auto}
 /* cards that open over the page */
 dialog{inset:var(--st,0px) 0 var(--sb,0px);width:min(560px,calc(100% - 26px));max-height:calc(94% - var(--st,0px) - var(--sb,0px));overflow:auto;border:3px solid var(--ink);border-radius:22px;background:var(--paper);color:var(--ink);padding:18px}
 #card>.row:last-child{position:sticky;bottom:-18px;margin:14px -18px -18px!important;padding:9px 18px 14px;background:linear-gradient(transparent,var(--paper) 9px)}
+@media(max-height:660px){#hi{padding-top:13px;max-height:calc(98% - var(--st,0px) - var(--sb,0px))}#hi p{margin:5px 0}}
 #hi .plain{min-height:44px;padding:0;color:inherit;font:inherit;font-weight:700}#hi>.row{position:sticky;bottom:-18px;margin:10px -18px -18px!important;padding:12px 18px 16px;background:linear-gradient(transparent,var(--paper) 12px)}#hi .foot{text-align:left;font-weight:500}
 dialog::backdrop{background:#2b2238b3}
 dialog h2{margin:0 0 6px;font-size:23px;line-height:1.15}dialog h3{margin:16px 0 7px;font-size:16px}dialog p{margin:7px 0}

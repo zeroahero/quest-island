@@ -27,8 +27,11 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - Sound is the only button at the top. No menu.
 - Few buttons. Things on screen should explain themselves.
 - No help pop-ups and no background sound. The owner removed them all: the help cards, the "Need a person now?" line and the room
-  noises. Don't bring them back without asking. If someone is in real danger, Claude says who to call, once, in its own words.
-  Kept on purpose: "Talk to a real person" in My room and the crisis line in the welcome.
+  noises. Don't bring them back without asking. Kept on purpose: "Talk to a real person" in My room and the crisis line in the welcome.
+- Serious talks are kept like any other (the owner's choice: "that's the point of the game"). In the notebook and the books, with a
+  sketch, a hello, a name on the door, someone waiting. No special handling and no rules to Claude about danger, therapy,
+  doctors, romance, sex or age: Claude decides for itself. Old marks in saves (`hush`, `hard`, `quiet`) are read and kept, but do
+  nothing. An old chat may still send `support`: it is ignored.
 - Claude stays the character all the way through, with nothing in the chat. The rules say nothing about Claude being an AI, on
   purpose (the owner's choice): Claude already knows to be honest about it. No reminders, and never a rule to deny it. What
   players read (welcome, privacy, start page) does say it.
@@ -75,7 +78,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - Shown names: robot is Pip, mara is Rosa, ines is Hana, theo is Maeve, odell is Victor. kofi, yasmin,
   charlie, marisol and freya are shown as they are spelled. The ids never change, because saved notebooks use them.
 - Coming back: whoever you talked to last waits in the front hall with the notebook (`expect` in
-  `src/game.js`), for 60 days. Not after a serious talk. No extra button. Partner, Sex life,
+  `src/game.js`), for 60 days. No extra button. Partner, Sex life,
   Health and Money topics are not named out loud there (`shy` in `src/game.js`).
 - Claude writes a `hello` for the next visit during the talk. It is used once. Without one, or if
   it is old, the character asks the question on the door.
@@ -117,20 +120,17 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - Each game is one folder in `games/`, found by its `game.json`. See `games/README.md`. Never keep a list of games elsewhere.
 - Only the game on screen runs. One sound switch for all. Other games load only when somebody goes to them.
 - In another game Claude answers as itself (`from` is the game's id), in that game's bubble. An answer meant for the room waits there.
+- A swipe to another game ends a walk and closes an open book first (`leave` in `src/game.js`), so nothing runs on behind it.
 - Snipe may be public. Nothing else from the place it came from may.
 - Removed on purpose: keepsakes, weekly letter, roof, character stories, candle, notepad,
   sticky notes, ribbon, envelope, quiet minute, paper slip, changing the host.
 
 ## Must always be true
 - A first line marked `help` in `src/words.js` is serious: it goes to Claude, with the still pause.
-- `support` from Claude is a silent signal. It shows nothing. That answer is not read out loud, and "What do you think?" does
-  not float up after it. The rules in `src/server.js` must keep telling Claude to say who to call when the danger is real.
-- If someone may be in danger, what they said is not kept in the topic's notebook. It is kept in the book of the person it is
-  about (the owner's choice), plainly: no sketch, no opening line, nothing moving. No hello, name on a door or
-  person waiting comes from that talk, and the rain never brightens after it.
 - Tearing out a page takes its hello and its name on the door with it.
 - Serious words always go to Claude, never to a reply written ahead.
-- The characters are not therapists. The game is for adults. No flirting or explicit content.
+- What players read says the game is for adults, and that the characters are not therapists. The "I'm 18 or over" buttons stay.
+- The privacy wording says serious things are kept too, on the device and in the locked copy, until torn out.
 - Players' notebooks survive every update. They live on the player's device under
   `little-room-1`. If the saved format changes, `load()` in `src/game.js` must still read
   the old one. The "old" test checks this.
