@@ -121,6 +121,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   The books on the desk are painted ahead of time in a room (`Table.warm`), or a few thousandths of a second at a time on the way (`Desk`), never all at once.
 - Room to room (`travel.js`): never more than two rooms on screen, each one flat picture that is only moved, grown and faded. The old wall
   has a real hole where the doorway is. Work is spread over frames (`turn`), and what can wait waits until the camera lands (`later`).
+  Going back, the old room only steps back a little until the next one is ready, so it is never small and alone in the sky.
   A tap, a key or an answer from Claude ends it at once. The "dive", "dives" and "hurry" tests check it, white pictures included.
 - Books: one for each person, stacked on every host's desk, the player's own at the bottom. A new one slips in quietly. The
   host reaches for whoever is being talked about: at once after a tap, when the answer arrives after typing.

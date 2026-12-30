@@ -72,21 +72,21 @@ const go=async o=>{
     if(walk)walk.done.then(done,done);else{wide();setTimeout(done,300)}if(hurry)walk?.skip()})}
   stage.remove();
   if(!hurry){const t={duration:o.quick?330:430,fill:'both'},s=e=>exp(s0,1,e);
-   await play([over.animate(frames(16,e=>({transform:cam.near(s(e)),opacity:1-clamp((e-.42)/.32)})),t),art.animate(frames(16,e=>({transform:cam.far(s(e))})),t)])}
+   await play([over.animate(frames(16,e=>({transform:cam.near(s(e)),opacity:1-clamp((e-.54)/.36)})),t),art.animate(frames(16,e=>({transform:cam.far(s(e))})),t)])}
  }finally{walk?.skip();over.remove();art.getAnimations().forEach(a=>a.cancel());art.style.transform='';now=null;document.body.classList.remove('going');tail=()=>{tail=null;rest()};const f=tail;requestAnimationFrame(()=>setTimeout(()=>tail===f&&f()))}};
 
 // o: room, id (the door just come out of), was (the picture of the room just left), at (where that is on the screen: a finger may have pulled it aside), ready() and draw()
 const back=async o=>{
- begin();const t0=performance.now();const art=box(),left=document.createElement('div'),pic=document.createElement('div'),wr=o.at,d=Doors.at(o.room,o.id);let way,sky,g;
+ begin();const art=box(),left=document.createElement('div'),pic=document.createElement('div'),wr=o.at,d=Doors.at(o.room,o.id);let way,sky,g;
  try{
   still(o.was);art.getAnimations().forEach(a=>a.cancel());left.className='left';pic.style.cssText=`left:${wr.left}px;top:${wr.top}px;width:${wr.width}px;height:${wr.height}px`;pic.append(o.was);left.append(pic);art.replaceChildren();art.before(left);document.getElementById('sides').replaceChildren();art.classList.add('held');
   await turn();o.ready();
   /* where the new room will be: the picture is 414 by 496 and sits in the middle */
-  const a=art.getBoundingClientRect(),k=Math.min(a.width/414,a.height/496),M=new DOMMatrix([k,0,0,k,a.left+(a.width-414*k)/2-8*k,a.top+(a.height-496*k)/2-158*k]),c=pt(M,d.mid),poly=corners(d,M),m=[wr.left+wr.width/2,wr.top+wr.height/2],s0=tiny(poly,wr.width,wr.height),cam=camera(s0,m,c),/* a slow phone gets a little longer, so the next room is painted before the old one is small and alone. The speed is never changed on the way: that would be a jolt */long=440+Math.min(200,Math.max(0,performance.now()-t0-50)),t={duration:long,fill:'both'},s=e=>exp(1,s0,e);
-  /* as good as invisible, but the phone paints it: all of it, at its normal size, before it is shown close up */art.style.opacity=.01;const away=hurry?null:pic.animate(frames(16,e=>({transform:cam.far(s(e))})),t);
+  const a=art.getBoundingClientRect(),k=Math.min(a.width/414,a.height/496),M=new DOMMatrix([k,0,0,k,a.left+(a.width-414*k)/2-8*k,a.top+(a.height-496*k)/2-158*k]),c=pt(M,d.mid),poly=corners(d,M),m=[wr.left+wr.width/2,wr.top+wr.height/2],s0=tiny(poly,wr.width,wr.height),cam=camera(s0,m,c),/* until the next room is ready the old one only steps back a little: small and alone in the sky it would not read as a doorway */less=e=>exp(1,Math.max(.7,s0),e);
+  /* as good as invisible, but the phone paints it: all of it, at its normal size, before it is shown close up */art.style.opacity=.01;const away=hurry?null:pic.animate(frames(16,e=>({transform:cam.far(less(e))})),{duration:520,fill:'both'});
   await turn();o.draw();const svg=live();g=svg.querySelector(`[data-door="${o.id}"]`);way=pierce(svg,g,d);way.see(1);Doors.swing(g,Doors.WIDE,0);sky=backdrop(poly,`left:${-a.left}px;top:${-a.top}px;width:${innerWidth}px;height:${innerHeight}px`);art.prepend(sky);
-  if(!hurry){await turn();const p=clamp((away.currentTime||0)/long),q=Math.max(.24,p);/* on a slow phone the room can be late: then it comes in a little later, never all at once */
-   art.style.transformOrigin=`${c[0]-a.left}px ${c[1]-a.top}px`;const b=art.animate(frames(16,e=>({transform:cam.near(s(e))})),t),f=art.animate([{opacity:.01},{opacity:1}],{duration:Math.max(120,long*(.6-q)),delay:Math.max(0,q-p)*long,fill:'both'});b.currentTime=away.currentTime;await play([away,b,f])}
+  if(!hurry){await turn();if(!hurry){/* and from there both go together, in one move that is already on its way when it starts */const s1=less(ease(clamp((away.currentTime||0)/520))),step=f=>[...Array(17)].map((_,i)=>({transform:f(exp(s1,s0,.3*i/16+.7*ease(i/16)))})),t={duration:380,fill:'both'};
+   art.style.transformOrigin=`${c[0]-a.left}px ${c[1]-a.top}px`;await play([pic.animate(step(cam.far),t),art.animate(step(cam.near),t),art.animate([{opacity:.01},{opacity:1}],{duration:150,fill:'both'})]);away.cancel()}}
  }finally{
   art.getAnimations().forEach(a=>a.cancel());art.style.opacity='';art.style.transform='';now=null;document.body.classList.remove('going');
   const end=tail=()=>{if(tail!==end)return;tail=null;left.remove();sky?.remove();way?.mend();rest()};
