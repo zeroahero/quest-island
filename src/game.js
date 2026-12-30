@@ -134,8 +134,8 @@ const mull=()=>{const w=who(at),t=`${nm(w)} is thinking`;if(t===mulled)return;co
 /* or they say so. Not kept anywhere: it is only the sound of somebody thinking */
 const muse=t=>{if(talk?.phase!=='wait')return;const b=$('bubble'),w=who(at);mull();b.className='muse say';b.innerHTML=`<b>${esc(nm(w))}</b><span class="says"><em>${esc(t)}</em></span><i class="dot3"><u></u><u></u><u></u></i>`;$('live').textContent=`${nm(w)} is thinking. ${t}`;utter([b.querySelector('em')],t,w)};
 /* what they do while they think. The names of the poses are in think.js */
-const LOOKS={write:'write','cross-out':'write','look-book':'write',sip:'write',nod:'calm',still:'care'};let nib=0;
-const strike=p=>{const e=$('scene');clearInterval(nib);if(!p||view!=='talk')return delete e.dataset.pose;const g=e.querySelector('#art .person');if(g)g.innerHTML=Portrait(who(at),Think.kind==='grave'&&p!=='write'?'care':LOOKS[p]||'listen');e.dataset.pose=p;e.classList.toggle('grave',Think.kind==='grave');
+let nib=0;
+const strike=p=>{const e=$('scene');clearInterval(nib);if(!p||view!=='talk')return Portrait.pose(e,0,'');e.classList.toggle('grave',Think.kind==='grave');Portrait.pose(e,who(at),p);
  if(p==='write'||p==='cross-out'){Sound.fx(p==='write'?'pencil':'strike');if(p==='write')nib=setInterval(()=>{if(Math.random()<.8)Sound.fx('pencil')},330)}};
 const HOOKS={pose:strike,say:muse};
 /* how much thought does this need? Known the moment a tap goes to Claude: from the words, the topic and how the talk has been */
