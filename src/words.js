@@ -106,7 +106,7 @@ const PLACES={
  worry:{name:'Worrying',up:'mind',color:'#5d6fc0',sos:1,keep:'wool',q:'Which worry turned up first today?',a:['Something I might’ve forgotten','Someone I love','All of them at once']},
  low:{name:'Feeling low',up:'mind',color:'#4c8fd6',wet:1,sos:1,keep:'lantern',q:'Is today worse than usual, or about the same?',a:['Worse than usual','About the same'],help:'I don’t see the point of anything',line:'crisis'},
  habits:{name:'Drinking and habits',up:'mind',color:'#e8674f',keep:'pebbles',q:'When do you want it most?',a:['At the end of the day','When I’m bored or alone'],help:'I can’t stop on my own',line:'crisis'},
- grief:{name:'Losing someone',up:'mind',color:'#7d8796',wet:1,sos:1,keep:'hat',q:'Who were they? And what did they call you?',a:['My mum or dad','The love of my life','I can’t talk about it yet']},
+ grief:{name:'Losing someone',up:'mind',color:'#7d8796',wet:1,sos:1,keep:'hat',q:'Who were they? And what did they call you?',a:['My mom or dad','The love of my life','I can’t talk about it yet']},
  // Money: getting by
  bills:{name:'Bills and rent',up:'gettingby',color:'#e8674f',keep:'bills',q:'Which one do you leave unopened?',a:['The heating bill','The rent. I might lose my home','None. I open them all']},
  debt:{name:'Owing money',up:'gettingby',color:'#7d8796',wet:1,keep:'backpack',q:'Who knows about it, besides you?',a:['Nobody','My other half knows some of it','Everyone. I gave up hiding it']},
@@ -126,7 +126,7 @@ const PLACES={
  saving:{name:'Saving for something',up:'plans',color:'#f0b93a',keep:'piggy',q:'What’s it for? And how close are you?',a:['I’m nearly there!','A trip I’ve wanted for years','I keep having to dip into it']},
  ownhome:{name:'A place of my own',up:'plans',color:'#e8674f',keep:'birdhouse',q:'What does the front door look like?',a:['Bright yellow','It’s a long way off','I don’t mind, if it’s mine']},
  later:{name:'Enough for later',up:'plans',color:'#3fa7a0',keep:'acorns',q:'What does “enough” look like to you?',a:['Not having to check','I’ve no idea, and it scares me','A garden and nobody rushing me']},
- lottery:{name:'If I won the lottery',up:'plans',color:'#a8568c',keep:'yacht',q:'Who would you tell first?',a:['Nobody. Not a soul','My mum','My boss, on the way out']}};
+ lottery:{name:'If I won the lottery',up:'plans',color:'#a8568c',keep:'yacht',q:'Who would you tell first?',a:['Nobody. Not a soul','My mom','My boss, on the way out']}};
 for(const k in PLACES)PLACES[k].id=k;
 // What Claude is told about each topic: what it is often really about, and what to be careful of. Only the one on screen is sent.
 const TOPICS={
