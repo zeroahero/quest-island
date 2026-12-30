@@ -70,8 +70,7 @@ let after = 0, skipped = false; // a flick that lands just as the show ends by i
 function phase(was) { if (was === 'show' && hunt.phase !== 'show') { if (!skipped) after = clock + .45; skipped = false; const c = hunt.prize; if (c && c !== caughtOne) { caughtOne = c; host.share(); } } }
 function noScene() { if (flat) return; flat = true; $('world').hidden = stage.hidden = $('hud').hidden = true; $('flat').hidden = false; host.ready(); }
 
-/* ---- The part of the screen that is free. The world fills the screen, the panels lie on top, and the camera frames everything for what is left. ----
-   Measured without the size of the box on screen, because the feed makes the whole game a little smaller while its bar shows. */
+/* ---- The part of the screen that is free. The world fills the screen, the panels lie on top, and the camera frames everything for what is left. ---- */
 function layout() {
   const W = app.clientWidth, H = app.clientHeight, foot = parseFloat(getComputedStyle($('foot')).height) || 0; if (!W || !H) return;
   $('grow').hidden = !app.classList.contains('tall') && $('talk').scrollHeight <= $('talk').clientHeight + 4;

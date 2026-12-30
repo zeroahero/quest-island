@@ -2,14 +2,16 @@
 //   three pages on three addresses: Claude, its sandbox, and inside that the game, written in with document.write
 //   the sandbox's content rules are sent as a real header: no network, no eval, no blobs, no workers, no frames, no files from anywhere
 //   only allow-scripts and allow-same-origin. No pointer lock, pop-ups or downloads
+//   pill: true is the phone where Claude shows only a small "Ask Claude" there, and its own buttons lie over the top of the game
 //   the chat box lies over the bottom, with the safe area sent as Claude sends it. The keyboard really makes the frame smaller
 // Calls go to the real worker.js with a real mailbox. claude(text, more) is Claude answering through its tool, as itself.
 // Touches are real touches from the browser's own input line, not made-up events. open({page}) can test a page other than the built one.
 import http from 'node:http';import {createRequire} from 'node:module';
 const {chromium}=createRequire(import.meta.url)('playwright');const wait=ms=>new Promise(r=>setTimeout(r,ms));
 export const RULES="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'";
+const PILL='<style>#c{left:50%!important;right:auto!important;width:134px;margin-left:-67px;height:47px!important;bottom:calc(18px + var(--kb,0px))!important;background:#1f1f1e!important;color:#eee!important;display:grid;place-items:center;font-size:15px;padding:0!important}.q{position:fixed;top:44px;height:44px;border-radius:32px;background:#1f1f1e;color:#eee;display:grid;place-items:center}</style><div class=q style="left:16px;width:44px">✕</div><div class=q style="left:102px;right:102px;height:60px">Open The little room</div><div class=q style="right:16px;width:44px">⋮</div><div id=c>Ask Claude</div><div id=k></div>';
 const outer=(box,o)=>`<!DOCTYPE html><meta name=viewport content="width=device-width,initial-scale=1"><style>body{margin:0;background:#262624;overflow:hidden;font:16px system-ui}#f{position:absolute;left:0;top:0;width:100%;height:${o.inline?440:o.h}px;border:0}#c{position:fixed;left:10px;right:10px;bottom:calc(12px + var(--kb,0px));height:${o.desk?52:116}px;border-radius:26px;background:${o.dark?'#30302e':'#fff'};color:#999;padding:16px 18px;box-sizing:border-box;box-shadow:0 2px 14px #0003}#k{position:fixed;left:0;right:0;bottom:0;height:0;background:#cfd2d8}</style>
-<iframe id=f sandbox="allow-scripts allow-same-origin allow-forms" src="${box}/sandbox"></iframe>${o.desk?'':'<div id=c>Reply to Claude</div><div id=k></div>'}<script>
+<iframe id=f sandbox="allow-scripts allow-same-origin allow-forms" src="${box}/sandbox"></iframe>${o.pill?PILL:o.desk?'':'<div id=c>Reply to Claude</div><div id=k></div>'}<script>
 window.log=[];window.ctx=${JSON.stringify({theme:o.dark?'dark':'light',displayMode:o.desk||o.inline?'inline':'fullscreen',availableDisplayModes:['inline','fullscreen'],...o.desk||o.inline?{}:{safeAreaInsets:{top:o.top??54,bottom:o.bottom??20,left:0,right:0}},containerDimensions:{maxHeight:o.desk?700:o.h}})};
 const to=m=>f.contentWindow.postMessage(m,'*');window.allow=1;
 onmessage=async e=>{const m=e.data;if(!m||m.jsonrpc!=='2.0'||e.source!==f.contentWindow)return;log.push(m);const r=x=>to({jsonrpc:'2.0',id:m.id,result:x});
@@ -24,7 +26,7 @@ const sandbox=`<!DOCTYPE html><style>html,body{margin:0;height:100%;overflow:hid
 const i=document.createElement('iframe');i.setAttribute('sandbox','allow-scripts allow-same-origin');document.body.append(i);
 addEventListener('message',e=>{if(e.source===parent)i.contentWindow.postMessage(e.data,'*');else if(e.source===i.contentWindow)parent.postMessage(e.data,'*')});
 i.contentDocument.open();i.contentDocument.write(decodeURIComponent(escape(atob(PAGE))));i.contentDocument.close();</script>`;
-export const open=async({w=390,h=844,desk=false,dark=false,inline=false,state={},more={},page,worker,top,bottom,ctx={},args=[],slow=0,hour=19}={})=>{
+export const open=async({w=390,h=844,pill=false,desk=false,dark=false,inline=false,state={},more={},page,worker,top,bottom,ctx={},args=[],slow=0,hour=19}={})=>{
  const W=worker||(await import('../worker.js')),rooms=new Map(),room=c=>{if(!rooms.has(c)){const st=new Map();rooms.set(c,new W.Island({storage:{get:async k=>st.get(k),put:async(k,v)=>st.set(k,v),delete:async k=>{for(const x of [k].flat())st.delete(x)},list:async({prefix=''}={})=>new Map([...st].filter(([k])=>k.startsWith(prefix))),setAlarm:async()=>{},deleteAlarm:async()=>{},deleteAll:async()=>st.clear()}}))}return rooms.get(c)},env={ISLAND:{idFromName:c=>c,get:c=>({fetch:(u,o)=>room(c).fetch(new Request(u,o))})}};
  const rpc=async(method,params)=>(await(await W.default.fetch(new Request('https://x.example/mcp',{method:'POST',body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})}),env)).json()).result;
  const html=page||(await rpc('resources/read',{uri:(await rpc('resources/list',{})).resources[0].uri})).contents[0].text,opened=(await rpc('tools/call',{name:'open_little_room',arguments:{}})).structuredContent,strange=[];
@@ -32,7 +34,7 @@ export const open=async({w=390,h=844,desk=false,dark=false,inline=false,state={}
  const inner=sandbox.replace('PAGE',()=>JSON.stringify(Buffer.from(html).toString('base64')));
  const B=http.createServer((q,r)=>{if(q.url!=='/sandbox'){strange.push(q.url);r.statusCode=404;return r.end()}r.setHeader('content-type','text/html; charset=utf-8');r.setHeader('content-security-policy',RULES);r.setHeader('permissions-policy','camera=(), microphone=(), geolocation=()');r.end(inner)}).listen(0);
  const A=http.createServer(async(q,r)=>{if(q.url==='/rpc'){let b='';for await(const c of q)b+=c;if(slow)await wait(slow);r.setHeader('content-type','application/json');return r.end(JSON.stringify(await rpc('tools/call',JSON.parse(b))))}
-  r.setHeader('content-type','text/html; charset=utf-8');r.end(outer('http://localhost:'+B.address().port,{w,h,desk,dark,inline,top,bottom}).replace('OPENED',()=>JSON.stringify(opened)))}).listen(0);
+  r.setHeader('content-type','text/html; charset=utf-8');r.end(outer('http://localhost:'+B.address().port,{w,h,desk,dark,inline,pill,top:top??(pill?104:undefined),bottom}).replace('OPENED',()=>JSON.stringify(opened)))}).listen(0);
  const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist',...args]}),c=await b.newContext({viewport:{width:w,height:h},...desk?{}:{hasTouch:true,isMobile:true},...ctx}),p=await c.newPage();p.setDefaultTimeout(5000);
  const errs=[],refused=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{const t=m.text();if(/Content Security Policy|Refused|violates/i.test(t))refused.push(t);else if(m.type()==='error')errs.push(t)});
  await p.addInitScript(([s,hour])=>{const g=Date.prototype.getHours;Date.prototype.getHours=function(){return Date.now()-this<6e4?hour:g.call(this)};try{for(const [k,v] of Object.entries(s))localStorage[k]??=v}catch{}},[{'little-room-1':JSON.stringify({in:true,nudged:true,...state}),...more},hour]);
