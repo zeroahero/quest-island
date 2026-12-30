@@ -141,19 +141,22 @@ const back=()=>{if(busy)return;if(lid)return closeLid(1);const b=$('back');b.cla
 
 /* ---- talking ---- */
 const blank=()=>{const t=Date.now();return {phase:'ask',mood:'calm',said:[],used:[],log:[],unsent:[],choices:[],asides:[],shown:{},covered:false,n:0,kept:0,page:t,visit:t}};
+/* one line from an earlier talk somewhere else, brought up once. Talks that showed phone numbers never are, and the sex life rooms keep theirs to themselves */
+const earlier=()=>{const g=S.pages.findLast(g=>g.at!==at&&!g.hush&&!g.told&&Date.now()-g.t>108e5&&Date.now()-g.t<60*864e5&&(root(g.at)!=='sex'||root(at)==='sex')&&g.said.some(t=>!CHECK.includes(t)));if(!g)return '';g.told=true;const t=g.said.find(t=>!CHECK.includes(t));return `You told ${g.who===who(at)?'me':g.who==='robot'?'the robot':nm(g.who)} “${t.length>90?t.slice(0,88).trimEnd()+'…':t}”.`};
 const sit=()=>{view='talk';const p=P(at),m=S.mem[at];talk=blank();
- if(!p.q){talk.phase='open';tell('You don’t need a door to talk. What’s going on?');return}
- if(m&&(m.said||m.step&&!m.tried)){talk.phase='recall';talk.step=!m.tried&&m.step;tell(talk.step?`Good to see you. You were going to try this: “${m.step}”. How did it go?`:`Good to see you. Last time you said “${m.said}”. How is it now?`)}else tell(p.q)};
+ if(!p.q){const e=earlier();talk.phase=e?'recall':'open';tell(e?`Good to see you. ${e} How is that now?`:'You don’t need a door to talk. What’s going on?');return}
+ if(m&&(m.said||m.step&&!m.tried)){talk.phase='recall';talk.step=!m.tried&&m.step;tell(talk.step?`Good to see you. You were going to try this: “${m.step}”. How did it go?`:`Good to see you. Last time you said “${m.said}”. How is it now?`)}else{const e=earlier();tell(e?`${e} I hope that’s a bit lighter now. So, ${p.name.toLowerCase()}. ${p.q}`:p.q)}};
 const tell=t=>{speak(t,who(at));talk.log.push(['them',say(t)])};
 const hear=async(mine,re,mood,next,keep=true,aside='')=>{busy=true;next??=P(at).q?'ask':'open';if(next!=='help')talk.log.push(['me',mine]);scrap=inked='';if(keep){scrap=mine.slice(0,170);talk.said.push(mine);talk.unsent.push(mine);talk.n++}talk.covered=false;
  talk.phase='busy';talk.mood='listen';draw();await wait(850);if(keep){talk.mood='write';Sound.fx('page');draw();await wait(1250)}
- talk.mood=mood||'care';talk.phase=next;scrap='';busy=false;if(aside)jot(aside);if(next==='help'){talk.help='partner';talk.told=false;speak(re,who(at))}else tell(re);draw()};
+ talk.mood=mood||'care';talk.phase=next;scrap='';busy=false;if(aside)jot(aside);if(next==='help'){hushed();talk.help='partner';talk.told=false;speak(re,who(at))}else tell(re);draw()};
 /* the host's own line about it, face down until it is tapped */
 const jot=t=>{talk.asides=[...talk.asides,say(t)].slice(-3);talk.covered=true};
 const CHECK=['I tried it','A bit better','About the same'],topic=()=>talk.said.find(t=>!CHECK.includes(t));
 const mine=()=>S.pages.find(p=>p.t===talk.page);
-const keepIt=()=>{const p=P(at);if(talk.said.length<=talk.kept)return;const asides=talk.asides;talk.kept=talk.said.length;const old=mine();if(old){old.said=talk.said.slice(-4);old.asides=asides;if(p.q&&S.mem[at]&&topic())S.mem[at].said=topic();return}{S.pages.push({at,who:who(at),said:talk.said.slice(-4),asides,t:talk.page,loose:true});S.talks++;
-  if(p.q){const said=topic();if(said||!S.mem[at])S.mem[at]={said:said||talk.said[0],t:Date.now(),...talk.stepped?{step:talk.stepped,tried:false}:{}};if(!S.keeps.includes(p.keep)){S.keeps.push(p.keep);talk.gift=p.keep}}}};
+const hushed=()=>{talk.hush=true;const g=mine();if(g)g.hush=true;if(P(at).q)remem(at)};
+const keepIt=()=>{const p=P(at);if(talk.said.length<=talk.kept)return;const asides=talk.asides;talk.kept=talk.said.length;const old=mine();if(old){old.said=talk.said.slice(-4);old.asides=asides;if(p.q&&!talk.hush&&S.mem[at]&&topic())S.mem[at].said=topic();return}{S.pages.push({at,who:who(at),said:talk.said.slice(-4),asides,t:talk.page,loose:true,...talk.hush?{hush:true}:{}});S.talks++;
+  if(p.q){const said=topic();if(!talk.hush&&(said||!S.mem[at]))S.mem[at]={said:said||talk.said[0],t:Date.now(),...talk.stepped?{step:talk.stepped,tried:false}:{}};if(!S.keeps.includes(p.keep)){S.keeps.push(p.keep);talk.gift=p.keep}}}};
 /* the ribbon: they finish the line, close the book and put it on the shelf. Then a clean page, and the talk goes on */
 const shelve=async()=>{if(!idle()||!talk.said.length&&!mine())return;busy=true;closeLid();keepIt();const g=mine(),n=kept().length;$('panel').dataset.k='';clearInterval(turn);$('panel').innerHTML='';$('bubble').hidden=true;talk.covered=false;talk.mood='write';Sound.fx('page');art();await wait(1000);
  talk.mood='smile';talk.closed=true;art();if(!calm&&g)await TalkScene.shelve($('art').firstElementChild,Math.min(n,6),COLOR(at),1500);if(g)delete g.loose;Sound.fx('gift');
@@ -190,7 +193,7 @@ const card=(h,hold)=>{const d=$('card');d.dataset.hold=hold?1:'';d.innerHTML=h+`
 const letterIn=()=>{const l=[...$('card').querySelectorAll('.sheet p')],p=ink(l,pace(l.reduce((n,e)=>n+e.textContent.length,0),24));$('card').querySelector('.sheet').addEventListener('click',p.end)};
 const books=()=>{const g={};S.pages.forEach(p=>(g[p.at]??=[]).push(p));const k=Object.keys(g);card(`<h2>My notebooks</h2>${k.length?`<p>Kept on this device.</p><div class="books">${k.map(id=>`<button class="cover" data-book="${id}" style="background:${P(id).color||'#cdbbec'}"><b>${esc(P(id).q?P(id).name:'Just talking')}</b>${g[id].length} ${g[id].length===1?'page':'pages'}</button>`).join('')}</div>`:'<p>Nothing here yet. Each topic you talk about gets its own notebook.</p>'}`)};
 const book=id=>{const l=S.pages.filter(p=>p.at===id).reverse();if(!l.length)return books();card(l.map(p=>sheet(p,1)).join('')+`<div class="row" style="margin-top:12px"><button class="b" data-books>All notebooks</button></div>`)};
-const letter=()=>{const l=S.pages.filter(p=>Date.now()-p.t<7*864e5),steps=l.filter(p=>p.step);S.letterSeen=S.pages.length;Sound.fx('page');
+const letter=()=>{const l=S.pages.filter(p=>!p.hush&&Date.now()-p.t<7*864e5),steps=l.filter(p=>p.step);S.letterSeen=S.pages.length;Sound.fx('page');
  card(`<article class="sheet"><h2>Dear you,</h2>${l.length?`<p>This week you sat down ${l.length===1?'once':l.length+' times'}.</p>${l.slice(-3).map(p=>`<p>With ${p.who==='robot'?'me':esc(nm(p.who))}: ${p.said[0]?`“${esc(p.said[0])}”`:'a small step'}</p>`).join('')}${steps.length?`<p>You’re trying: ${esc(steps.at(-1).step)}.</p>`:''}<p>That took some doing.</p>`:'<p>A quiet week. That’s allowed.</p>'}<p>The robot</p></article>${Link.on&&l.length?'<div class="row" style="margin-top:14px"><button class="b" data-longletter>Ask Claude for a longer one</button></div><p class="foot">This shows Claude all your notes from this week.</p>':''}`);letterIn();draw()};
 const swap=()=>card(`<h2>Who would you like in here?</h2><div class="faces">${Object.keys(PEOPLE).map(w=>`<button data-swap="${w}" aria-pressed="${who(at)===w}">${face(w,'smile')}${esc(nm(w))}<small>${esc(PEOPLE[w].like)}</small></button>`).join('')}</div>`);
 const menu=()=>card(`<h2>Menu</h2><div class="row" style="justify-content:start"><button class="b" data-books>My notebooks</button><button class="b" data-help>Talk to a real person</button>${view==='room'&&at!=='hall'?'<button class="b" data-who>Change who’s in here</button>':''}</div><h3>Time of day</h3><div class="row" style="justify-content:start">${[['auto','Follow my clock'],['morning','Morning'],['day','Day'],['evening','Evening'],['night','Night']].map(([k,t])=>`<button class="b ${S.time===k?'go':''}" data-time="${k}" aria-pressed="${S.time===k}">${t}</button>`).join('')}</div><h3>When they talk, with sound on</h3><div class="row" style="justify-content:start">${[['aloud','Out loud'],['murmur','Soft murmur'],['silent','No voices']].filter(([k])=>k!=='aloud'||Voice.can()).map(([k,t])=>{const on=S.voice===k||k==='murmur'&&S.voice==='aloud'&&!Voice.can();return `<button class="b ${on?'go':''}" data-voice="${k}" aria-pressed="${on}">${t}</button>`}).join('')}</div>${Voice.can()?'':'<p class="foot" style="text-align:left">This device can’t read out loud here, so they murmur.</p>'}${S.them?`<h3>What you call them</h3><div class="row" style="justify-content:start">${['boyfriend','girlfriend','husband','wife','partner'].map(t=>`<button class="b ${S.them===t?'go':''}" data-them="${t}" aria-pressed="${S.them===t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>`:''}<h3>Start fresh</h3><p>Empties every notebook, shelf and memory on this device. Your Claude chats stay in Claude.</p><button class="b" data-wipe>Empty everything</button>`);
@@ -214,6 +217,7 @@ const run=a=>{if(busy)return;const [k,v]=[a.split(':')[0],a.split(':').slice(1).
  else if(k==='step'){$('lid').querySelector(`[data-a="step:${v}"]`)?.classList.add('picked');step(steps()[v])}
  else if(k==='my')sendTo(v)
  else if(k==='pick')sendTo(talk.choices[v])
+ else if(k==='r'&&!P(at).q){if(v==='else'){talk.phase='open';tell('Of course. What’s going on?');draw()}else hear(v==='better'?'A bit better':'About the same',v==='better'?'I’m glad. What changed?':'Thanks for telling me. What’s the hardest part today?',v==='better'?'smile':'care','open',false)}
  else if(k==='r'){const m=S.mem[at];if(v==='else'||!m){if(!P(at).q)return;talk.phase='ask';tell(P(at).q);draw()}else if(v==='tried'){m.tried=true;talk.stepped='';const g=S.pages.findLast(p=>p.at===at&&p.step===m.step);if(g)g.tried=true;hear('I tried it','Good for you. What happened?','smile')}else hear({notyet:'Not yet',better:'A bit better',same:'About the same'}[v],{notyet:'That’s fine, it’ll keep. What’s on your mind today?',better:'I’m glad. What changed?',same:'Thanks for coming back to it. What’s the hardest part today?'}[v],v==='same'?'care':'smile','ask',v!=='notyet')}
  else ACT[k]?.()};
 const heart=(x,y)=>{for(let i=0;i<3;i++){const h=document.createElement('div');h.className='heart';h.style.cssText=`left:${x}px;top:${y-14}px;--x:${(i-1)*26}px;animation-delay:${i*.16}s`;h.innerHTML=`<svg viewBox="0 0 24 22"><path d="M12 20C-4 9 4 -2 12 5C20 -2 28 9 12 20Z" fill="#e8674f" stroke="${INK}" stroke-width="2"/></svg>`;document.body.append(h);setTimeout(()=>h.remove(),1900)}};
@@ -285,13 +289,13 @@ setInterval(()=>{if(S.time==='auto'&&!busy&&view==='room')art()},6e5);
 const cap=t=>t[0].toUpperCase()+t.slice(1),steps=()=>talk?.steps?.length?talk.steps:P(at).steps||['Get some fresh air today','Tell one person how I really am'];
 const title=()=>P(at).q?P(P(at).up).name+', '+P(at).name:placeName(),name=()=>who(at)==='robot'?'the robot':nm(who(at));
 const past=l=>l.map(p=>`${day(p.t)}, ${P(p.at).name}, with ${nm(p.who)}: ${p.said.map(t=>`"${t}"`).join(' ')}${p.step?` Small step they chose: "${p.step}"${p.tried?' (done)':''}.`:''}`).join('\n');
-const about=()=>{const w=who(at),l=S.pages.filter(p=>p.at===at&&p.t<(talk?.visit??1/0)).slice(-3),show=talk&&talk.phase!=='help';
+const about=()=>{const w=who(at),l=S.pages.filter(p=>p.at===at&&!p.hush&&p.t<(talk?.visit??1/0)).slice(-3),show=talk&&talk.phase!=='help';
  return `On screen: ${view==='mine'?'their own room':view==='roof'?'the roof':`${title()} (room id ${at})`}. You speak as ${nm(w)} (${PEOPLE[w].like.toLowerCase()}).${S.them?` They call their partner their ${S.them}.`:''}`
  +(show&&talk.log.length?`\nThe talk so far, some of it ready-made:\n${talk.log.slice(-10).map(x=>(x[0]==='me'?'Player: ':'You: ')+x[1]).join('\n')}`:'')
  +(talk&&l.length?`\nTheir notebook for this topic, from earlier visits:\n${past(l)}`:'')
  +(letterDue&&!talk?`\nThey asked for a letter about their week. Set letter to true. Their notes from this week:\n${past(week())}`:'')};
 let sh;const share=()=>{clearTimeout(sh);if(Link.on)sh=setTimeout(()=>Link.tell(about()),350)};
-const week=()=>S.pages.filter(p=>Date.now()-p.t<7*864e5);
+const week=()=>S.pages.filter(p=>!p.hush&&Date.now()-p.t<7*864e5);
 const keepLive=()=>{const k=talk.phase;S.live=!Link.on||k==='help'?null:{code:Link.code,at,t:Date.now(),talk:{...talk,closed:false,log:talk.log.slice(-20),phase:k==='busy'?(P(at).q?'ask':'open'):k}}};
 
 const giveUp=t=>{asked=0;scrap='';clearTimeout(poke1);hint='';if(letterDue){letterDue=false;if(view!=='talk')speak('The letter didn’t arrive. You can ask for it again.',who(at))}if(!talk||talk.phase!=='wait')return;talk.choices=[];talk.phase='claude';talk.mood='care';talk.sorry=t;tell('No answer yet. We can try that again, or just sit.');draw()};
@@ -316,7 +320,7 @@ const clean=t=>String(t).replace(/\*\*|__|`/g,'').replace(/^#{1,6}\s+/gm,'').rep
 const list=(l,n,m)=>(Array.isArray(l)?l:[]).filter(t=>typeof t==='string'&&t.trim()).map(t=>t.trim().slice(0,n)).slice(0,m);
 const held=()=>{const now=mail.some(m=>m.support);return busy||$('hi').open||Link.poster||!S.in||(!now&&($('card').open&&$('card').dataset.hold||$('mine')?.value.trim()))};
 /* what a visit leaves behind always comes from the newest page that is still there */
-const remem=id=>{const g=P(id).q&&S.pages.findLast(p=>p.at===id);if(g)S.mem[id]={said:g.said.find(t=>!CHECK.includes(t))||g.said[0]||'',step:g.step,tried:g.tried,t:g.t};else delete S.mem[id]};
+const remem=id=>{const g=P(id).q&&S.pages.findLast(p=>p.at===id&&!p.hush);if(g)S.mem[id]={said:g.said.find(t=>!CHECK.includes(t))||g.said[0]||'',step:g.step,tried:g.tried,t:g.t};else delete S.mem[id]};
 /* someone may be in danger: forget everything they sent since the last ordinary answer, and the line before it */
 const forget=e=>{const done=S.sent.findLast(x=>x.done),gone=S.sent.filter(x=>x.text&&(!x.done||x===done||x===e)).map(x=>x.text),no=t=>!gone.includes(t);
  if(talk){talk.said=talk.said.filter(no);talk.unsent=talk.unsent.filter(no);talk.log=talk.log.filter(x=>no(x[1]));talk.asides=[];talk.covered=false}
@@ -334,7 +338,7 @@ const pump=()=>{if(!mail.length||held())return;const m=mail.shift(),text=clean(m
  if(help)forget(e);
  if(to||view!=='talk'){if(talk)keepIt();if(to)at=to;else if(view==='roof'||view==='mine')at='hall';view='talk';tea=false;talk=blank();$('art').getAnimations().forEach(a=>a.cancel());$('art').animate([{opacity:0},{opacity:1}],calm?0:350);if(to)Sound.fx('door')}
  talk.sorry='';talk.choices=list(m.choices,60,3);talk.unsent=[];talk.told=true;const s=list(m.steps,90,2);if(s.length)talk.steps=s;
- if(help){talk.help=help;talk.phase='help';talk.mood='care';speak(text,who(at),true)}
+ if(help){hushed();talk.help=help;talk.phase='help';talk.mood='care';speak(text,who(at),true)}
  else{const note=list([m.note],90,1)[0];if(!waited&&!m.letter){S.typed++;talk.n++}const aside=list([m.aside],110,1)[0];if(!waited&&note){talk.said.push(note);S.sent.push({at,t:Date.now(),text:note,done:true})}else if(waited&&talk.mine&&note&&talk.said.at(-1)?.length>90){talk.said[talk.said.length-1]=note;e.text=note}
   const last=S.sent.findLast(x=>x.done);S.sent=S.sent.filter(x=>!x.done||x===last);
   if(aside)jot(aside);else talk.covered=false;
