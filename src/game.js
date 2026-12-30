@@ -185,8 +185,8 @@ const float=([a,t])=>{const box=$('th');if(!box)return;const all=[...box.querySe
  if(!calm)all.forEach(e=>{const d=e.isConnected?was.get(e)-y(e):0;if(d)e.animate({translate:[`0 ${d}px`,'0 0']},{duration:650,easing:'cubic-bezier(.22,.9,.3,1)'})});edges()};
 const NUMBERS={
  crisis:'<p class="big">Call or text 988</p><p>US, free, day or night. Elsewhere, findahelpline.com lists numbers for your country. In danger now? Call 911, or 999 or 112.</p>',
- partner:'<p class="big">Call 1-800-799-7233</p><p class="big">or text START to 88788</p><p>US<span class="kept">, free, day or night</span>. Elsewhere: findahelpline.com. In danger now? Call 911, 999 or 112.</p>',
- gambling:'<p class="big">Call 1-800-697-3738</p><p class="big">or call or text 988</p><p class="kept">The first is 1-800-MY-RESET, for gambling.</p><p>US<span class="kept">, free, day or night</span>. Elsewhere: findahelpline.com. In danger now? Call 911, 999 or 112.</p>'};
+ partner:'<p class="big">Call 1-800-799-7233</p><p class="big">or text START to 88788</p><p>US<span class="extra">, free, day or night</span>. Elsewhere: findahelpline.com. In danger now? Call 911, 999 or 112.</p>',
+ gambling:'<p class="big">Call 1-800-697-3738</p><p class="big">or call or text 988</p><p class="extra">The first is 1-800-MY-RESET, for gambling.</p><p>US<span class="extra">, free, day or night</span>. Elsewhere: findahelpline.com. In danger now? Call 911, 999 or 112.</p>'};
 /* the one place that says what was kept. "I haven't written this down" is only said when this talk left nothing behind: no book, no notebook, so nothing in the safe copy either */
 const keptHere=()=>Object.values(S.people).filter(p=>Books.lines(p).some(x=>x.at>=talk.visit&&(x.hard||arr(talk.kept).includes(x.at)))).map(p=>p.name||'your own'),
  keptLine=()=>{const l=keptHere();if(l.length)return `What you said is in ${esc(l.slice(0,2).join(' and '))}’s book. <button class="plain" data-a="unkeep"><u>Take it out</u></button> if someone else may look at your phone.`;if(talk.took)return 'It’s out of the book.';
