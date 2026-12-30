@@ -394,7 +394,7 @@ Portrait.sit=(who,{pose='pat',book='#4c8fd6'}={})=>{
 const LEN=150;
 const mugIn=c=>`<g class="held"><g transform="translate(-24 230) scale(.926)"><path d="M16 -28q14 0 11 12q-3 7 -12 5" stroke-width="8"/><path d="M16 -28q14 0 11 12q-3 7 -12 5" stroke="${c}" stroke-width="2.4"/><path d="M-17 -34H17V-14Q15 0 0 0T-17 -14Z" fill="${c}"/><path d="M9 -31H15V-14Q13 -5 6 -3Q10 -12 9 -31Z" fill="#0002" stroke="none"/><ellipse cy="-34" rx="17" ry="4.600" fill="${bl(c,'#1d1230',.12)}"/></g></g>`;
 const PENCIL=`<path d="M-9,177 L15,268" stroke-width="6.6"/><path d="M-7.500,183 L13,261" stroke="#e9b23c" stroke-width="4"/><path d="M-8.600,183 L11.800,260" stroke="#ffe08a" stroke-width="1.300"/><path d="M-9,177 L-7.600,182.500" stroke="#f08a86" stroke-width="4.200"/>`;
-const thinkArms=(who,cover)=>{
+const thinkArms=(who,cover,parts)=>{
  const o=CAST[who]||{},bot=!CAST[who],c=bot?'#a79fb4':o.arm,skin=bot?'#e3dfe9':o.skin,t=tones(skin),man=o.man===1,w=man?1.12:.97,{fin,ln}=fins(t);NAIL=o.nails||'';
  const e=man?26:24.5,r=man?15.5:13.5,k=man?12.5:11;
  const side=(d,sh)=>`<path d="${d}" stroke="${bl(bl(sh,'#170c22',.6),INK,.75)}" stroke-width="2.4"/>`;
@@ -422,6 +422,7 @@ const thinkArms=(who,cover)=>{
  const flat=bot?M(`<circle cx="-56" cy="346" r="11.500" fill="#756c86"/><path d="M-50,336C-38,328 -26,327 -17,333C-14,337 -18,341 -23,340C-31,338 -38,341 -42,345Z" ${claw}/><path d="M-46,344C-32,338 -14,340 -7,347C-5,352 -10,355 -15,353C-24,349 -34,351 -44,354Z" ${claw}/><path d="M-50,352C-40,350 -28,353 -23,358C-22,362 -28,363 -32,362C-40,360 -46,361 -52,360Z" fill="#b5acc2"/>`)
   :R(M(`${fin('M-46,333 C-36,325 -25,325 -17,330',9,[-17.5,329,20])}${fin('M-36,335 C-23,331 -10,335 -3,341',9,[-4,339.6,32])}${fin('M-36,340 C-21,337 -6,341 1,347',9.6,[0,345.6,34])}${fin('M-38,346 C-23,344 -11,347 -4,352.5',9.2,[-5,351.2,32])}${o.ring?`<path d="M-23.500,342q2.600,4 .6,8.600" transform="rotate(14 -22 346)" stroke="${INK}" stroke-width="4"/><path d="M-23.500,342q2.600,4 .6,8.600" transform="rotate(14 -22 346)" stroke="${o.ring}" stroke-width="2.200"/>`:''}${fin('M-42,352 C-30,350.5 -20,353 -14,357',8.4,[-15,356,28])}<path d="M-64,337 C-52,330 -42,329.5 -34,331 C-28,336 -29,352 -38,356.5 C-48,358.5 -56,357.5 -64,355.5Z" fill="${t.s}" stroke="none"/><path d="M-64,351.5 C-50,353 -42,352 -34,348 L-37,357 C-48,359 -56,358 -62,356Z" fill="${t.sh}" opacity=".75" stroke="none"/><path d="M-62,336.5 C-54,331.5 -48,330 -43,330 M-40,356.5 C-48,358.5 -56,357.5 -62,355.5" stroke="${ln}" stroke-width="1.9"/><path d="M-35,335.5 q-3,1.5 -4,3.6 M-34,341.5 q-3,1.5 -4,3.5 M-36,348 q-3,1 -4,3" stroke="${t.dp}" stroke-width="1.3" opacity=".8"/>${veins?`<path d="M-56,340 C-50,338 -44,339 -40,341M-56,346 C-50,344 -45,345 -41,347" stroke="${t.dp}" stroke-width="1" opacity=".5"/>`:''}`),56,347);
  const band=o.watch||o.bracelet?`<path d="M${-r-1},126H${r+1}" stroke="${INK}" stroke-width="${o.watch?11:6}"/><path d="M${-r},126H${r}" stroke="${o.watch||o.bracelet}" stroke-width="${o.watch?7:3}"/>${o.watch?`<ellipse cx="2" cy="126" rx="7" ry="8" fill="#fffaf0" stroke-width="2"/>`:''}`:'';
+ if(parts)return {up:upper,fore,foreL:fore+band,flat,pen:penHand}; // desk.js moves these same pieces when the hands reach for a book or write in one
  // joints: .fa turns at the elbow, .fs makes the forearm longer or shorter, .hp carries the hand
  const limb=(cls,a,b,extra='')=>`<g class="${cls}"><g class="up">${upper}</g><g transform="translate(116 335)"><g class="fa"><g class="fs">${fore}${extra}</g><g class="hp"><g class="h1"><g transform="translate(-60 -346)">${a}</g></g><g class="h2"><g transform="translate(-36 -236)">${b}</g></g></g></g></g></g>`;
  const L=o.left;
@@ -438,7 +439,7 @@ Portrait.pose=(el,who,p)=>{if(!p)return easy(el,()=>{delete el.dataset.pose});co
  easy(el,()=>{el.dataset.pose=p})};
 
 const MOODS={calm:1,smile:1,care:1,listen:1,write:1,think:1};
-Portrait.arms=(who,cover='#4c8fd6',m,bare)=>bare?arms(who,cover,m):`<g class="arms" data-cover="${cover}">${arms(who,cover,m)}</g>`;Portrait.look={robot:{metal:1}};
+Portrait.arms=(who,cover='#4c8fd6',m,bare)=>bare?arms(who,cover,m):`<g class="arms" data-cover="${cover}">${arms(who,cover,m)}</g>`;Portrait.look={robot:{id:'robot'}};Portrait.limbs=who=>thinkArms(who,'',1);
 Portrait.kit={CAST,bl,tones,item};
-for(const k in CAST){const o=CAST[k];Portrait.look[k]={skin:o.skin,sleeve:o.arm,bare:!!o.bare,cuff:o.cuff}}
+for(const k in CAST)Portrait.look[k]={id:k}
 })();

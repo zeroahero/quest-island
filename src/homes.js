@@ -12,10 +12,14 @@ const meter=most=>{let t=0,n=0;return()=>{const now=Date.now();if(now-t>6e4){t=n
 const roomOps={
  async find(s){const p=await s.get('home');if(p&&Date.now()-p.at>30*DAY1)await s.put('home',{...p,at:Date.now()});return {to:p||null}},
  async link(s,a){const was=await s.get('home');if(was&&was.home!==a.home&&!a.proof)return {taken:true};await s.put('home',{home:a.home,wrap:a.wrap,at:Date.now()});if(!(await s.get('mail'))?.length)await s.setAlarm(Date.now()+YEARS);return {ok:true}},
+ /* emptied: the answers from before that go too */
+ async forget(s,a){const l=await s.get('mail');if(l?.length)await s.put('mail',l.filter(m=>m.id>a.at));return {ok:true}},
  async unlink(s,a){const was=await s.get('home');if(was?.home===a.home)await s.delete('home');return {ok:true}}};
 /* an hour after the last answer the mail goes. A pointer stays, for two years after the last time that chat was opened */
 const sweep=async s=>{const p=await s.get('home'),h=await s.get('meta');if(h)return h.at+YEARS<=Date.now()?s.deleteAll():s.setAlarm(h.at+YEARS);if(!p||p.at+YEARS<=Date.now())return s.deleteAll();if(await s.get('mail'))await s.put('home',{...p,at:Date.now()});await s.delete('mail');await s.setAlarm(Date.now()+YEARS)};
 
+/* a clock that is wrong by more than a minute is put right with ours. top is the newest thing the device had seen, which goes too */
+const when=(a,now)=>{const n=v=>Number.isFinite(v)&&v>0?v:0,at=n(a.at)||now,c=n(a.now);return Math.min(Math.max(c&&Math.abs(now-c)>6e4?at-c+now:at,n(a.top)),now+YEARS)};
 /* what a home does. Everything but "about" needs the right door token */
 const shape=m=>({v:m.v,n:m.n,wiped:m.wiped,...m.moved?{moved:m.moved}:{},...m.closed?{closed:true}:{},plus:m.plus});
 /* the token is worked out before anything is read: from then on, nothing else can slip in between */
@@ -29,12 +33,14 @@ async function homeOp(s,op,a){const door=op==='about'?'':await scramble(a.door);
  const devs=m.devs.map(d=>({i:d.i,t:d.t}));
  if(op==='get'){if(now-m.at>30*DAY1){m.at=now;await s.put('meta',m);await s.setAlarm(now+YEARS)}const i=Math.max(0,a.i|0);if(a.have===m.v&&!i)return {...shape(m),same:true,devs};return {...shape(m),devs,data:i<m.n?await s.get(`c:${m.id}:${i}`)||'':''}}
  if(op==='put'){if(a.base!==m.v)return {clash:true,v:m.v};
-  await s.put(`c:${a.id}:${a.i}`,a.data);if(a.i<a.n-1)return {part:true,v:m.v};
+  /* pieces of a save that was broken off go when the next one starts, or after a day if this home never got a whole one */
+  if(!a.i&&a.n>1){const l=[...(await s.list({prefix:'c:'})).keys()].filter(k=>!k.startsWith(`c:${m.id}:`));if(l.length)await s.delete(l.slice(0,100))}
+  await s.put(`c:${a.id}:${a.i}`,a.data);if(a.i<a.n-1){if(!m.v)await s.setAlarm(now+DAY1);return {part:true,v:m.v}}
   const all=await s.list({prefix:'c:'}),mine=[...all.keys()].filter(k=>k.startsWith(`c:${a.id}:`));if(mine.length!==a.n)return {clash:true,v:m.v};
   Object.assign(m,{v:m.v+1,id:a.id,n:a.n,at:now});await s.put('meta',m);const old=[...all.keys()].filter(k=>!mine.includes(k));for(let i=0;i<old.length;i+=100)await s.delete(old.slice(i,i+100));await s.setAlarm(now+YEARS);return {ok:true,v:m.v,devs}}
  /* emptied, moved or closed: the locked copy goes, and only a date (or the new address, locked) is left so other devices know */
  const clear=async x=>{const all=[...(await s.list({prefix:'c:'})).keys()];for(let i=0;i<all.length;i+=100)await s.delete(all.slice(i,i+100));Object.assign(m,{v:m.v+1,n:0,id:'',at:now},x);await s.put('meta',m);await s.setAlarm(now+YEARS);return {ok:true,v:m.v}};
- if(op==='wipe')return clear({wiped:Math.max(m.wiped,Math.min(+a.at||now,now+3e5))});
+ if(op==='wipe'){const at=when(a,now);return {...await clear({wiped:Math.max(m.wiped,at)}),at}}
  if(op==='move')return clear({moved:a.to});
  if(op==='close')return clear({closed:true,devs:[]});
  return {no:true}}
@@ -49,7 +55,7 @@ async function keepSafe(env,c,v){const a=v&&typeof v==='object'?v:{},op=a.op,hom
  const dev=isB64(a.dev,8,24)?a.dev:'';if(!dev)return {bad:true};
  if(op==='get')return to(at(home),'home:get',{door,dev,have:Number.isInteger(a.have)?a.have:-1,i:Number.isInteger(a.i)?a.i:0});
  if(op==='put'){const {i,n,id,base}=a;if(![i,n,base].every(Number.isInteger)||n<1||n>PARTS||i<0||i>=n||base<0||!isB64(id,6,20)||!isB64(a.data,1,PART))return {bad:true};return to(at(home),'home:put',{door,dev,i,n,id,base,data:a.data})}
- if(op==='wipe')return to(at(home),'home:wipe',{door,dev,at:a.at});
+ if(op==='wipe'){const r=await to(at(home),'home:wipe',{door,dev,at:a.at,now:a.now,top:a.top});if(r.ok)await to(room,'home-forget',{at:Math.min(r.at,Date.now())});return r}
  if(op==='move')return isB64(a.to,60,120)?to(at(home),'home:move',{door,dev,to:a.to}):{bad:true};
  if(op==='close')return to(at(home),'home:close',{door,dev});
  return {bad:true}}

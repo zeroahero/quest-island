@@ -2,7 +2,7 @@
 const Desk=(()=>{
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let books={},g,cv,V={x:0,y:0,k:1,h:600},dpr=1,pile=[],shelf=[],front=[],air=[],pose={},want=null,busy=null,last=0,raf=0,awake=0,lit=0,night=0,ver=0,rush=1,side=0,f,fv,flown=0;
-const L={x:128,y:592,a:0},R={x:240,y:594,up:0},W={ids:[],i:0,t:0,n:0,on:0,gap:0},SK={skin:'#f0c4a4',sleeve:'#4f9a78',cuff:'#3f7b60'},HOME={L:[192,592],R:[234,603]};
+const L={x:128,y:592,a:0},R={x:240,y:594,up:0},W={ids:[],i:0,t:0,n:0,on:0,gap:0},HOME={L:[192,592],R:[234,603]};
 const lerp=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?2*t*t:1-(2-2*t)**2/2,out=t=>1-(1-t)**3,back=t=>1+2.2*(t-1)**3+1.2*(t-1)**2,r0=(id,k,m)=>((Ink.hash(id+k)%1000)/500-1)*m;
 const jobs=new Set(),tw=(ms,f,e=io)=>new Promise(r=>{const j={t:0,ms:calm?1:ms*rush,f:t=>f(e(t)),r};jobs.add(j);wake()});
 const edge=()=>[V.x,V.x+V.w],stackX=()=>Math.max(6,edge()[0]+74),room=5;
@@ -58,14 +58,31 @@ const arrive=async(ids)=>{const v=ver,ok=()=>v===ver;while(busy)await busy;if(!o
   busy=(async()=>{pile.push(id);const z=rest(pile.length-1);set(id,{...z,x:edge()[0]-90,y:z.y-6,yaw:104});air=[id];const a={...pose[id]};await tw(420,t=>{pose[id].x=lerp(a.x,z.x,t);pose[id].yaw=lerp(a.yaw,z.yaw,t);pose[id].y=lerp(a.y,z.y,t*t*t)},out);if(!ok())return;air=[];if(pile.length>room)shelf.unshift(pile.splice(pile.findIndex(i=>i!=='me'),1)[0])})();coming=1;await busy;coming=0;if(!ok())return;busy=null}};
 
 // ---- the hands ----
-const HAND=new Path2D('M163 582C174 574 190 577 197 587C201 596 193 603 182 603L163 602Z'),HL=new Path2D('M197 588l-13 -1M197 595l-13 0M171 580q8 -4 13 2'),HOLD=new Path2D('M163 581C174 572 189 576 193 585C196 595 188 603 178 603L163 602Z'),HOL=new Path2D('M193 587q-7 -3 -12 1M191 594q-6 -2 -11 1');
-const tube=(S,wr,bend)=>{const dx=wr[0]-S[0],dy=wr[1]-S[1],d=Math.hypot(dx,dy)||1,l1=Math.max(66,d*.54),l2=Math.max(60,d*.5),a=Math.atan2(dy,dx),c=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d)))),E=[S[0]+Math.cos(a+c*bend)*l1,Math.max(S[1]+20,Math.min(588,S[1]+Math.sin(a+c*bend)*l1))];E[0]=bend>0?Math.max(58,E[0]):Math.min(374,E[0]);
- const P=[];for(let i=0;i<=30;i++){const t=i/30,u=1-t,x=u*u*u*S[0]+3*u*u*t*lerp(S[0],E[0],1.02)+3*u*t*t*lerp(wr[0],E[0],.92)+t*t*t*wr[0],y=u*u*u*S[1]+3*u*u*t*lerp(S[1],E[1],1.02)+3*u*t*t*lerp(wr[1],E[1],.92)+t*t*t*wr[1];P.push([x,y,lerp(23,12.5,Math.min(1,t*1.1))])}
- const run=(c,o,from)=>{g.strokeStyle=c;g.lineCap='round';for(let i=from;i<P.length-1;i++){g.lineWidth=(P[i][2]+o)*2;g.beginPath();g.moveTo(P[i][0],P[i][1]);g.lineTo(P[i+1][0],P[i+1][1]);g.stroke()}};
- run(INK,1.6,4);if(SK.metal){run('#b9b4c2',-1.6,0);g.strokeStyle=INK;g.lineWidth=2.6;for(const i of[11,18,24]){const[x,y]=P[i],[u,v]=P[i+1],h=Math.hypot(u-x,v-y)||1,nx=-(v-y)/h*P[i][2],ny=(u-x)/h*P[i][2];g.beginPath();g.moveTo(x-nx,y-ny);g.lineTo(x+nx,y+ny);g.stroke()}}else{run(SK.sleeve,-1.6,0);if(SK.bare)run(SK.skin,-1.6,16)}const z=P[30],y=P[27];return Math.atan2(z[1]-y[1],z[0]-y[0])};
-const mitt=(x,y,a,path,line,flip)=>{g.save();g.translate(x,y);g.rotate(a);g.scale(1,flip?-1:1);g.translate(-163,-592);if(SK.bare){g.fillStyle=SK.skin;g.fill(path);g.lineWidth=3.2;g.strokeStyle=INK;g.stroke(path);g.fillRect(146,581,20,20);g.lineWidth=2.2;g.stroke(line);return g.restore()}g.fillStyle=SK.metal?'#8d86a0':SK.cuff||mix(SK.sleeve,-.18);g.strokeStyle=INK;g.lineWidth=3.2;g.lineJoin='round';g.beginPath();g.rect(152,578,13,26);g.fill();g.stroke();g.fillStyle=SK.skin;g.fill(path);g.stroke(path);g.lineWidth=2.2;g.stroke(line);g.restore()};
-const hands=()=>{if(armed<=.01)return;g.save();g.globalAlpha=armed;const a=L.a*RAD0,wx=L.x-Math.cos(a)*29,wy=L.y-Math.sin(a)*29*.75;const far=L.a>90;tube([118,508],[wx-Math.cos(a)*8,wy-Math.sin(a)*6],1);mitt(wx,wy,a,L.a<40?HOLD:HAND,L.a<40?HOL:HL,far);
- g.save();g.translate(R.x,R.y);const w=[34,-11];g.restore();const wr=[R.x+w[0],R.y+w[1]];tube([312,508],[wr[0]+8,wr[1]],-1);g.strokeStyle=INK;g.lineCap='round';g.lineWidth=10;g.beginPath();g.moveTo(R.x,R.y);g.lineTo(R.x+28,R.y-43);g.stroke();g.strokeStyle='#ffd04a';g.lineWidth=4.6;g.beginPath();g.moveTo(R.x+3,R.y-5);g.lineTo(R.x+28,R.y-43);g.stroke();mitt(wr[0],wr[1],Math.PI,HOLD,HOL,1);g.restore()};
+/* the same painted arms as in the picture (Portrait.limbs), each piece painted once and then only moved. Everything is in the space of the
+   right arm: the shoulder, the elbow where it lies on the table, the wrist. The left arm is the same, turned over */
+const FINE=3,SHO=[92,256],ELB=[116,335],WR=[60,346],BOX={up:[56,222,110,160],fore:[-42,-42,84,206],foreL:[-42,-42,84,206],flat:[-18,300,112,84],pen:[-18,288,112,96]};let limbs=null,whose='';
+/* paints a piece of the picture on a canvas: groups, paths, circles, ellipses, straight gradients and clips are all the arms are made of */
+const paint=(c,el,st)=>{const at=n=>el.getAttribute(n),v={...st};for(const n of['fill','stroke','stroke-width'])if(at(n)!==null)v[n]=at(n);
+ if(/^(defs|linearGradient|clipPath)$/.test(el.tagName))return;c.save();const m=el.transform?.baseVal.consolidate()?.matrix;if(m)c.transform(m.a,m.b,m.c,m.d,m.e,m.f);if(at('opacity'))c.globalAlpha*=+at('opacity');
+ const by=u=>el.ownerSVGElement.getElementById(u.slice(5,-1)),clip=at('clip-path');if(clip)c.clip(new Path2D(by(clip).firstElementChild.getAttribute('d')));
+ if(el.tagName==='g')for(const k of el.children)paint(c,k,v);
+ else{let d;if(el.tagName==='path')d=new Path2D(at('d'));else{d=new Path2D();const rx=+(at('rx')||at('r')),ry=+(at('ry')||at('r'));d.ellipse(+at('cx')||0,+at('cy')||0,rx,ry,0,0,7)}
+  const ink=u=>{if(!u.startsWith('url'))return u;const q=by(u),b=el.getBBox(),n=(k,z)=>+(q.getAttribute(k)??z),l=c.createLinearGradient(b.x+b.width*n('x1',0),b.y+b.height*n('y1',0),b.x+b.width*n('x2',1),b.y+b.height*n('y2',0));for(const o of q.children)l.addColorStop(+o.getAttribute('offset'),mist(o.getAttribute('stop-color'),o.getAttribute('stop-opacity')));return l};
+  if(v.fill!=='none'){c.fillStyle=ink(v.fill);c.fill(d)}if(v.stroke!=='none'){c.strokeStyle=ink(v.stroke);c.lineWidth=+v['stroke-width'];c.stroke(d)}}
+ c.restore()};
+const mist=(h,o)=>o===null?h:h+Math.round(o*255).toString(16).padStart(2,'0');
+const look=o=>{const id=o?.id||'robot';if(id===whose)return;const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),parts=Portrait.limbs(id);svg.setAttribute('style','position:fixed;left:0;top:0;width:1px;height:1px;visibility:hidden');document.body.append(svg);limbs={};
+ for(const k in BOX){const[x,y,w,h]=BOX[k],c=document.createElement('canvas'),q=c.getContext('2d');svg.innerHTML='<g>'+parts[k]+'</g>';c.width=w*FINE;c.height=h*FINE;q.scale(FINE,FINE);q.translate(-x,-y);q.lineCap=q.lineJoin='round';paint(q,svg.firstElementChild,{fill:'none',stroke:INK,'stroke-width':'2.4'});limbs[k]=c}
+ svg.remove();whose=id;wake()};
+const piece=k=>{const[x,y,w,h]=BOX[k];g.drawImage(limbs[k],x,y,w,h)};
+/* wx, wy: the wrist. turn: how far the hand has turned from pointing inwards. away: 0 to 1, the forearm swings out past the elbow */
+const arm=(side,wx,wy,turn,away,hand)=>{g.save();g.translate(215,222);g.scale(1.08*side,1.08);const x=(wx-215)/1.08*side,y=(wy-222)/1.08;
+ const ex=lerp(Math.min(168,Math.max(ELB[0],x+46)),Math.max(94,Math.min(ELB[0],x-46)),away),near=Math.max(0,1-Math.abs(ex-x)/46),ey=ELB[1]-near*26,len=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]),dir=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]),E=[ex,ey];
+ g.save();g.translate(...SHO);g.rotate(dir(SHO,E));g.scale(len(SHO,E)/len(SHO,ELB),1);g.rotate(-dir(SHO,ELB));g.translate(-SHO[0],-SHO[1]);piece('up');g.restore();
+ g.save();g.translate(ex,ey);g.rotate(dir(E,[x,y])-Math.PI/2);g.scale(1,Math.max(.12,len(E,[x,y])/150));piece(side<0?'foreL':'fore');g.restore();
+ g.translate(x,y);g.rotate(turn);g.translate(-WR[0],-WR[1]);piece(hand);g.restore()};
+const hands=()=>{if(armed<=.01||!limbs)return;g.save();g.globalAlpha=armed;const a=L.a*RAD0,t=Math.min(1,Math.max(0,(L.a-20)/140));
+ arm(-1,L.x-Math.cos(a)*46,L.y-Math.sin(a)*20,-a,io(t),'flat');arm(1,R.x+60.5,R.y-11.9,0,0,'pen');g.restore()};
 const RAD0=Math.PI/180;
 /* only as many as there is room for beside them. The rest are there when the books are spread out */
 const onShelf=()=>{const most=Math.min(edge()[1]-12,520)-338,l=[];let w=0;for(const i of shelf){w+=Book.thick(books[i])*.74;if(w>most)break;l.push(i)}return l};
@@ -90,6 +107,6 @@ const wake=()=>{if(!cv)return;awake=performance.now()+400;if(!raf){last=performa
 const view=(v,w,h,o)=>{V=v;night=o.night;side=Math.round(o.side||0);dpr=Math.min(2.5,devicePixelRatio||1);if(!cv){cv=document.getElementById('desk');g=cv.getContext('2d');fv=document.getElementById('fly');f=fv.getContext('2d')}for(const c of[cv,fv]){c.width=Math.round((w+side*2)*dpr);c.height=Math.round(h*dpr);c.style.width=w+side*2+'px';c.style.left=-side+'px';c.style.height=h+'px'}if(!busy){pile.forEach((id,i)=>pose[id]&&!hide.has(id)&&!flying.includes(id)&&Object.assign(pose[id],rest(i)));if(front.length&&!flying.length){front.forEach((id,i)=>hide.has(id)||set(id,slot(front,i)))}}wake()};
 /* where things are, for fingers: boxes in picture pixels */
 const box=pts=>{const x=pts.map(p=>(p[0]-V.x)*V.k),y=pts.map(p=>(p[1]-V.y)*V.k);return{x:Math.min(...x),y:Math.min(...y),r:Math.max(...x),b:Math.max(...y)}};
-const outline=(id,p=pose[id])=>{const b=books[id],a=[];for(const u of p.open?[-1,1]:[0,1])for(const v of[0,1])for(const n of[0,1])a.push(Book.point(b,p,u,v,n));return box(a)};
+const outline=(id,p=pose[id])=>{/* just arrived from another device: it has no place yet, so it lies where it will */p||=front.includes(id)?slot(front,front.indexOf(id)):rest(Math.max(0,pile.indexOf(id)));const b=books[id],a=[];for(const u of p.open?[-1,1]:[0,1])for(const v of[0,1])for(const n of[0,1])a.push(Book.point(b,p,u,v,n));return box(a)};
 const zones=()=>({pile:pile.length?pile.map(id=>({id,...outline(id)})):[],front:front.map(id=>({id,...outline(id)})),shelf:shelf.length?box([[shelfX(),395],[shelfX()+onShelf().reduce((a,i)=>a+Book.thick(books[i])*.74,0),478]]):null});
-return{put,renew,still,look:o=>{Object.assign(SK,{metal:0,bare:0,cuff:'',skin:'#f0c4a4',sleeve:'#4f9a78'},o);if(SK.metal){SK.skin='#d9d5e0';SK.bare=0}wake()},fetch,arrive,scribble,view,zones,wake,tw,set,get pose(){return pose},get V(){return V},get pile(){return pile},get shelf(){return shelf},get front(){return front},get busy(){return busy},hide,rest,slot,fly:l=>{flying=l;Desk.onfly?.(l.length>0);wake()},get books(){return books},lerp,io,out,back,outline,finish:()=>busy||Promise.resolve(),W,settle:()=>{pile.forEach((id,i)=>set(id,rest(i)))}}})();
+return{put,renew,still,look,fetch,arrive,scribble,view,zones,wake,tw,set,get pose(){return pose},get V(){return V},get pile(){return pile},get shelf(){return shelf},get front(){return front},get busy(){return busy},hide,rest,slot,fly:l=>{flying=l;Desk.onfly?.(l.length>0);wake()},get books(){return books},lerp,io,out,back,outline,finish:()=>busy||Promise.resolve(),W,settle:()=>{pile.forEach((id,i)=>set(id,rest(i)))}}})();

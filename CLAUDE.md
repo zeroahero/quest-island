@@ -107,6 +107,8 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   host reaches for whoever is being talked about: at once after a tap, when the answer arrives after typing.
 - Claude writes every line in the books (`people` in `src/server.js`). A correction crosses the old line out. A torn line or a
   book taken away never comes back by itself: `cut` and `gone` in `src/books.js` remember, and Claude is told.
+- On a very small phone the thoughts take turns in one row, so they don't lie over the books or hands. All the covers together lie
+  from the chin down, never over the face.
 - The open book never covers the host's mouth. An answer that arrives while a book is open waits, with a small note.
 - Memory start: the first time only, light things only, never after "Empty everything". `meet` in `src/game.js` checks again.
 - Never in the books: scores, streaks, reminders, badges. The voice of a line leans to the player's own Claude.
@@ -138,6 +140,9 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   the safe copy.
 - Putting two devices together must give the same result in any order and when repeated, and never lose a line. The "join" test
   checks this. Lines have ids: don't match them by their words.
+- An answer leaves the server about half a minute after the game says it has it; what nobody picked up goes after an hour.
+- Dates in the books always move forward, even when a device's clock is wrong (`Books.newest`, `Books.slide`). A change is never
+  older than what it changes.
 - The hourly clean-up of answers (`sweep` in `src/homes.js`) must never delete a home.
 - Never get around Claude's permission questions in a hidden way.
 - If what is stored or shown to Claude changes, update the privacy wording in the welcome
@@ -153,8 +158,8 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   `keeps-more.js` and `talk-more.js`. Give a new room its own light, furniture, wall and window, not new colours only.
 - Words are in `src/words.js`. Claude's rules are `HOW` in `src/server.js`, sent once when the
   game opens. Keep the rules short. The whole answer belongs in the game, because words in the chat cover the picture.
-- New host pictures need `.notebook` and `.front` (with `.arms` inside) in `src/talk.js`, and a line in `Portrait.look` with the
-  colors of the skin and sleeves: the reaching arm is drawn from those.
+- New host pictures need `.notebook` and `.front` (with `.arms` inside) in `src/talk.js`. The arms that
+  reach and write are the same painted ones: `Portrait.limbs` gives the pieces and `src/desk.js` moves them.
 - Claude only gets the card for the character (`PEOPLE`) and topic (`TOPICS`) on screen, both
   in `src/words.js`. `about()` in `src/game.js` puts them in the quiet note. Don't send all of
   them at once. Charlie is written without he or she.
