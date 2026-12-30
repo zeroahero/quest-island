@@ -118,6 +118,13 @@ const C={
   let slow=0;for(let i=0;i<7;i++)if((await w.save(c,{op:'get',...me,dev:'newdevice'+i})).slow)slow++;assert(slow>=2,'a few new phones a day');await w.pass(1);
   let n=0;for(let i=0;i<30;i++)if((await w.save(c,{op:'find'})).slow)n++;assert(n>=9,'so many a minute: '+n);
   await w.pass(24*731);assert.equal(w.homes().length,0,'two years without a visit');w.still()},
+ /* Back, pressed again and again with a book open: the book shuts first, then they walk out, and nothing of it is left in the room or the next time */
+ async walkbook(){await start({state:{walks:3,people:people([mum()])}});await sit();const out=()=>x.g.evaluate(()=>new Promise(r=>{const l=[],t0=performance.now(),b=document.getElementById('back');(function step(){if(!l.length&&!Stroll.trip)b.click();if(Stroll.trip)l.push({bk:!document.getElementById('bk').hidden,on:!!Read.on,spread:!!Table.spread,reading:document.body.classList.contains('reading'),arms:document.querySelectorAll('.stroll canvas').length});if(l.length&&!Stroll.trip||performance.now()-t0>12000)return r(l);setTimeout(step,40)})()}));
+  for(const how of ['book','spread']){if(how==='book')await openBook('pmum1');else{await x.g.evaluate(()=>{Table.gather()});await until(()=>x.g.evaluate(()=>!!Table.spread),'the books are spread out')}
+   const l=await out();assert(l.length>3,'they walked: '+how+' '+l.length);assert(l.every(s=>!s.bk&&!s.on&&!s.spread&&!s.reading),'no book is open on the way: '+how+' '+JSON.stringify(l.find(s=>s.bk||s.on||s.spread||s.reading)));assert(l.some(s=>s.arms),'the desk comes along');
+   await W(400);assert.equal(await x.f.locator('#title').innerText(),'Family and friends');assert.equal(await x.g.evaluate(()=>[document.querySelector('.stroll'),document.querySelector('.strip'),document.body.matches('.reading,.going'),Read.on].filter(Boolean).length),0,'nothing is left behind');
+   await x.door('parents');await until(()=>x.g.evaluate(()=>!Stroll.trip&&document.body.classList.contains('talk')),'back in the talk');await done()}
+  await openBook('pmum1');await shut()},
 };
 if(!Object.hasOwn(C,N||'')){console.log(Object.keys(C).join(' '));process.exit(N?1:0)}
 const st=Date.now();let bad=0;try{await C[N]();for(const y of all)assert.deepEqual(y.errs,[]);console.log('ok  ',N,Date.now()-st)}catch(e){bad=1;console.log('FAIL',N,e.stack.slice(0,900));await x?.p.screenshot({path:D+N+'-fail.png'}).catch(()=>{})}for(const y of all)await y.end().catch(()=>{});process.exit(bad);
