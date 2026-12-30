@@ -35,11 +35,21 @@ const middle=i=>{const [w,v]=SLOT[i],p=w==='L'?P(0,v):P(v,0);return [p[0]+DW/2*C
 // one line if short, otherwise the two-line split with the shortest longest line
 const split=t=>{const w=t.split(' ');if(w.length<2||t.length<9)return [t];
  return w.slice(1).map((_,i)=>[w.slice(0,i+1).join(' '),w.slice(i+1).join(' ')]).sort((a,b)=>Math.max(...a.map(l=>l.length))-Math.max(...b.map(l=>l.length)))[0]};
-// names hang in front of every door, so an open one never hides them
-const sign=(id,i)=>{
- const {name,soon}=PLACES[id],[mx,my]=middle(i),L=split(name),h=L.length*19+12+(soon?14:0),w=Math.max(58,...L.map(l=>l.length*9.3+18));
- const lo=[10,10,219,10][i]+w/2,hi=[420,211,420,420][i]-w/2,x=Math.min(hi,Math.max(lo,mx));   // stay on the page and off the neighbour
- return `<g data-sign="${id}" transform="translate(${x} ${my-DH-19-h})"><path d="M-20 ${h}v12M20 ${h}v12" ${ST}/><rect x="${-w/2}" width="${w}" height="${h}" rx="9" fill="#fffaf0" ${ST}/>${L.map((l,j)=>`<text y="${22+j*19}" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">${esc(l)}</text>`).join('')}${soon?`<text y="${h-8}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#a3432f">Soon</text>`:''}</g>`};
+// Names hang in front of every door, so an open one never hides them. On a small screen (px is how big one unit is drawn) they
+// grow until they can be read, and move apart. A door that has learned a name shows it handwritten.
+const signs=(ids,o)=>{
+ const K=Math.min(1.75,Math.max(1,12.5/16/(o.px||1))),half=Math.max(205,Math.min(300,(o.wide||0)/2-6)),
+ S=ids.map((id,i)=>{const {name,soon}=PLACES[id],my=o.signs?.[id],L=split(name),plate=L.length*19+12+(soon?14:0),pw=Math.max(58,...L.map(l=>l.length*9.3+18)),hand=my&&Math.max(58,[...my.t].length*12.5+22);
+  return {id,i,my,soon,L,plate,pw,hand,h:(my&&!my.fresh?33:my?Math.max(33,plate):plate)*K,w:(my&&!my.fresh?hand:my?Math.max(hand,pw):pw)*K,x:middle(i)[0],b:middle(i)[1]-DH-19}});
+ const [A,B,C1,D]=S;if(!D)return '';                            // left to right: A B | C D. The outer two hang lower
+ B.x=Math.min(B.x,213-B.w/2);C1.x=Math.max(C1.x,217+C1.w/2);
+ A.x=Math.max(A.x,215-half+A.w/2);D.x=Math.min(D.x,215+half-D.w/2);
+ if(A.b-A.h<B.b+3)A.x=Math.min(A.x,B.x-B.w/2-4-A.w/2);if(D.b-D.h<C1.b+3)D.x=Math.max(D.x,C1.x+C1.w/2+4+D.w/2);
+ return S.map(s=>{const m=middle(s.i)[0],c=Math.min(Math.max(m,s.x-s.w/2+20),s.x+s.w/2-20)-s.x,at=(y,b)=>`<g transform="translate(0 ${y}) scale(${K})">${b}</g>`;
+  const card=(w,h,b)=>`<rect x="${-w/2}" width="${w}" height="${h}" rx="9" fill="${s.soon?'#d9d2df':'#fffaf0'}" ${ST}/>${b}`;
+  const print=()=>card(s.pw,s.plate,s.L.map((l,j)=>`<text y="${22+j*19}" text-anchor="middle" font-size="16" font-weight="700" fill="${s.soon?'#5a4f70':INK}">${esc(l)}</text>`).join('')+(s.soon?`<text y="${s.plate-8}" text-anchor="middle" font-size="13" font-weight="600" fill="#8a3a2a">Soon</text>`:''));
+  const write=()=>card(s.hand,33,`<text class="hand" y="24" text-anchor="middle" font-size="27" font-weight="700" fill="#33415f">${esc(s.my.t)}</text>`);
+  return `<g data-sign="${s.id}" transform="translate(${s.x} ${s.b})"><path d="M${c-15} 0v12M${c+15} 0v12" ${ST}/>${!s.my?at(-s.h,print()):s.my.fresh?`<g class="was">${at(-s.plate*K,print())}</g><g class="new">${at(-33*K,write())}</g>`:at(-s.h,write())}</g>`}).join('')};
 // A door hangs in a deep frame. a runs along the wall from the hinge, o comes out into the room, z is up.
 const W=DW/U,H=DH/U,DEEP=.4,OPEN=2.08,WIDE=2.3,thin=b=>b.replaceAll('stroke-width="2.6"','stroke-width="1.9"');
 const q=(i,a,o,z)=>{const [w,v]=SLOT[i];return w==='L'?P(o,v-a,z):P(v+W-a,o,z)};
@@ -50,13 +60,13 @@ const hole=i=>quad(i,[[0,0,0],[W,0,0],[W,0,H],[0,0,H]]);
 const leafAt=(i,t)=>{const k=Math.min(1,t/.2),c=Math.cos(t),n=Math.sin(t),back=-.2*(1-k),T=.2*k;
  const f=(a,z)=>q(i,a*c,a*n+back,z),b=(a,z)=>q(i,a*c+T*n,a*n+back-T*c,z),o=f(0,0),e=f(W,0);
  return {m:`matrix(${(e[0]-o[0])/DW} ${(e[1]-o[1])/DW} 0 1 ${o})`,top:[f(0,H),f(W,H),b(W,H),b(0,H)].join(' '),edge:t>.78?[f(W,0),f(W,H),b(W,H),b(W,0)].join(' '):'',dim:Math.min(.34,.3*n*n+(t>1.57?.06:0))}};
-const door=(id,i,lit,t)=>{
- const pl=PLACES[id],base=pl.soon?mix(pl.color,.42):pl.color,col=shade(base),wood=shade('#fff3dc'),[w]=SLOT[i],[mx,my]=middle(i),g=`door${uid}_${i}`,L=leafAt(i,t),clip=`url(#${g}c)`;
+const door=(id,i,lit,t,halo,sign)=>{
+ const pl=PLACES[id],base=pl.soon?blend(mix(pl.color,-.25),'#77718c',.5):pl.color,col=shade(base),wood=shade('#fff3dc'),[w]=SLOT[i],[mx,my]=middle(i),g=`door${uid}_${i}`,L=leafAt(i,t),clip=`url(#${g}c)`;
  const hi=mix(col,.38),lo=mix(col,-.34),deep=pl.soon?mix(pl.color,-.5):pl.color;
  // a raised panel: light catches the top and hinge side, shadow falls on the other two
  const raised=(x,y,a,b)=>`<rect x="${x}" y="${y}" width="${a}" height="${b}" rx="2" fill="${mix(col,.1)}"/><path d="M${x} ${y+b}V${y}H${x+a}" fill="none" stroke="${hi}" stroke-width="3"/><path d="M${x} ${y+b}H${x+a}V${y}" fill="none" stroke="${lo}" stroke-width="3"/>`;
  const face=`<rect y="${-DH}" width="${DW}" height="${DH}" fill="url(#${g}f)" ${ST}/><path d="M3 -3V${-DH+3}H${DW-3}" fill="none" stroke="${hi}" stroke-width="2.4"/>
-  <rect x="14" y="${-DH+14}" width="54" height="52" rx="5" fill="${lo}"/><rect x="18" y="${-DH+18}" width="46" height="44" rx="3" fill="${lit?'#ffe58f':dusk?mix(col,-.3):'#d8effa'}" stroke="${INK}" stroke-width="2"/><path d="M22 ${-DH+50}L46 ${-DH+20}M32 ${-DH+58}L60 ${-DH+24}" stroke="#fff" stroke-width="4" opacity=".55"/><path d="M41 ${-DH+18}v44M18 ${-DH+40}h46" stroke="${INK}" stroke-width="2.2"/>
+  <rect x="14" y="${-DH+14}" width="54" height="52" rx="5" fill="${lo}"/><rect x="18" y="${-DH+18}" width="46" height="44" rx="3" fill="${pl.soon?mix(col,-.35):lit?'#ffe58f':dusk?mix(col,-.3):'#d8effa'}" stroke="${INK}" stroke-width="2"/><path d="M22 ${-DH+50}L46 ${-DH+20}M32 ${-DH+58}L60 ${-DH+24}" stroke="#fff" stroke-width="4" opacity="${pl.soon?.12:.55}"/><path d="M41 ${-DH+18}v44M18 ${-DH+40}h46" stroke="${INK}" stroke-width="2.2"/>
   ${raised(14,-70,24,56)}${raised(44,-70,24,56)}${[-DH+16,-26].map(y=>`<rect x="-3" y="${y}" width="9" height="15" rx="2" fill="#d9a441" stroke="${INK}" stroke-width="1.8"/>`).join('')}
   <rect x="${DW-13}" y="-88" width="9" height="24" rx="4" fill="#d9a441" stroke="${INK}" stroke-width="1.6"/><circle cx="${DW-8.5}" cy="-76" r="6" fill="#ffd04a" ${ST}/><circle cx="${DW-10.5}" cy="-78" r="1.8" fill="#fff"/><rect class="dim" y="${-DH}" width="${DW}" height="${DH}" fill="${INK}" opacity="${L.dim}"/>`;
  const leaf=`<g class="slab" data-t="${t}" data-clip="${clip}" ${t<.02?`clip-path="${clip}"`:''}><polygon class="top" points="${L.top}" fill="${mix(col,.45)}" ${ST}/><polygon class="edge" points="${L.edge}" fill="${lo}" ${ST}/><g class="face" transform="${L.m}">${face}</g></g>`;
@@ -65,8 +75,10 @@ const door=(id,i,lit,t)=>{
  const cast=`<polygon points="${quad(i,[[-.42,0,0],[W+.5,0,0],[W+.5,0,H+.3],[-.42,0,H+.3]])}" fill="${INK}" opacity=".13"/>`;
  const inside=`<g clip-path="url(#${g}c)"><g class="inside"><polygon points="${hole(i)}" fill="url(#${g})"/></g><polygon points="${quad(i,[[W,0,0],[W,-DEEP,0],[W,-DEEP,H],[W,0,H]])}" fill="${mix(wood,-.3)}" stroke="${INK}" stroke-width="1.8"/><polygon points="${quad(i,[[0,0,0],[W,0,0],[W,-DEEP,0],[0,-DEEP,0]])}" fill="${mix(wood,-.12)}" stroke="${INK}" stroke-width="1.8"/></g>`;
  const frame=bar(i,W,W+.2,.17,0,H,wood)+bar(i,-.2,0,.17,0,H,wood)+bar(i,-.3,W+.3,.26,H,.24,wood);
- const spill=`<polygon class="spill" opacity="${t?1:0}" points="${quad(i,[[.15,.1,0],[W,.1,0],[W+.35,1.5,0],[.7,1.5,0]])}" fill="url(#${g}s)" fill-opacity="${(dusk?.95:.75)*(pl.soon?.35:1)}"/>`;
- return `<g data-door="${id}" data-i="${i}" role="button" tabindex="0" aria-label="${esc(pl.name)}${pl.soon?', opening soon':''}">${defs}${cast}${spill}${inside}${bar(i,-.12,W+.12,.3,0,.09,mix(wood,-.1))}${frame}${lit?glow(mx-2,my-104,34,.5):''}${leaf}</g>`};
+ const spill=`<polygon class="spill" opacity="${t?1:0}" points="${quad(i,[[.15,.1,0],[W,.1,0],[W+.35,1.5,0],[.7,1.5,0]])}" fill="url(#${g}s)" fill-opacity="${(dusk?.95:.75)}"/>`;
+ return `<g data-door="${id}" data-i="${i}" role="button" tabindex="0" aria-label="${esc(pl.name)}${sign?', '+esc(sign.t):''}${pl.soon?', opening soon':''}">${defs}${cast}${spill}${inside}${bar(i,-.12,W+.12,.3,0,.09,mix(wood,-.1))}${frame}${lit?glow(mx-2,my-104,34,.5):''}${halo?glow(mx,my-70,96,.5):''}${leaf}</g>`};
+/* a door that isn't open yet only rattles */
+const rattle=g=>g.animate([0,-2,2,-1.6,1.2,0].map(x=>({transform:`translate(${x}px,0)`})),{duration:300});
 const setDoor=(g,t)=>{const l=g.querySelector(':scope>.slab'),L=leafAt(+g.dataset.i,t),s=(k,a,v)=>l.querySelector(k).setAttribute(a,v);l.dataset.t=t;if(t<.02)l.setAttribute('clip-path',l.dataset.clip);else l.removeAttribute('clip-path');g.querySelector(':scope>.spill').setAttribute('opacity',Math.min(1,t/1.4));s('.top','points',L.top);s('.edge','points',L.edge);s('.face','transform',L.m);s('.dim','opacity',L.dim)};
 // swing a door to an angle; a little overshoot gives it weight
 const swing=(g,to,ms=260)=>{const from=+g.querySelector(':scope>.slab').dataset.t,t0=performance.now(),id=g.swing=(g.swing||0)+1;
@@ -76,7 +88,7 @@ const swing=(g,to,ms=260)=>{const from=+g.querySelector(':scope>.slab').dataset.
 const slam=(g,ms=150)=>{const from=+g.querySelector(':scope>.slab').dataset.t,t0=performance.now(),id=g.swing=(g.swing||0)+1;
  return new Promise(done=>{const step=()=>{if(g.swing!==id||!g.isConnected)return done();const p=Math.min(1,(performance.now()-t0)/ms);setDoor(g,from*(1-p*p));if(p<1)return requestAnimationFrame(step);
   g.animate([0,-2.5,2,-1.2,0].map(x=>({transform:`translate(${x}px,${Math.abs(x)*.4}px)`})),{duration:190});done()};requestAnimationFrame(step)})};
-window.Doors={swing,slam,OPEN,WIDE,at:(room,id)=>{const i=PLACES[room]?.doors?.indexOf(id)??-1;if(i<0)return null;const [x,y]=middle(i);return {i,side:SLOT[i][0],foot:[x,y],mid:[x,y-DH/2],hole:hole(i)}}};
+window.Doors={swing,slam,rattle,OPEN,WIDE,at:(room,id)=>{const i=PLACES[room]?.doors?.indexOf(id)??-1;if(i<0)return null;const [x,y]=middle(i);return {i,side:SLOT[i][0],foot:[x,y],mid:[x,y-DH/2],hole:hole(i)}}};
 
 // ---------- people and animals ----------
 const LEGS={wren:['#4f7f5e','#6b4a2a'],mara:['#3d3558','#7a3a2c'],bea:['#6b4a7a','#3a2a3e'],jules:['#39415f','#8a5638'],ines:['#4a6a5e','#8a4a3a'],cleo:['#2f3d74','#b5483f']};
@@ -191,10 +203,10 @@ window.Room=(id,opts={})=>{
  let body;
  if(!L){const m=mine(o,on);body=shell('#cdbbec','#d9a06a')+trim+m.body+warm(m.lamp)}
  else{
-  const lamp=L.lamp(on),corner=L.front?'':lamp[0];       // the hall lamp stands on its own table at the front
+  const some=PLACES[id].doors.some(d=>PLACES[d].soon),lamp=L.lamp(on),corner=L.front?'':lamp[0];       // the hall lamp stands on its own table at the front
   // the doors in the corner are drawn last, so they swing out in front of the others
-  body='<g class="far">'+shell(L.wall,L.floor,L.tile,L.pattern)+(L.behind?.()||'')+(L.top?.(on)||'')+trim+[0,3,1,2].map(i=>door(PLACES[id].doors[i],i,o.lit[PLACES[id].doors[i]],o.open?OPEN:0)).join('')+PLACES[id].doors.map(sign).join('')
-   +corner+(corner?warm(lamp):'')+rug(...L.rug)+'</g><g class="near">'+chair(L.chair,host(o.who,L.book))
+  body='<g class="far">'+shell(L.wall,L.floor,L.tile,L.pattern)+(L.behind?.()||'')+(L.top?.(on)||'')+trim+[0,3,1,2].map(i=>door(PLACES[id].doors[i],i,o.lit[PLACES[id].doors[i]],o.open&&!PLACES[PLACES[id].doors[i]].soon?OPEN:0,o.open&&some&&!PLACES[PLACES[id].doors[i]].soon,o.signs?.[PLACES[id].doors[i]])).join('')+signs(PLACES[id].doors,o)
+   +corner+(corner?warm(lamp):'')+rug(...L.rug)+'</g><g class="near">'+chair(L.chair,host(o.who,o.book||L.book))
    +(L.chairCat?cat(P(4.05,2.7,1.45)):'')+L.side(o)+sofa(L.sofa)+(L.sofaCat?cat(P(4.5,5,1.25)):'')+(L.front?L.front()+lamp[0]+warm(lamp):'')+(L.cat?.()||'')+(L.end?.()||'')+'</g>'}
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 158 414 496"><defs><radialGradient id="glow${uid}"><stop offset="0" stop-color="#ffe08a" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc56b" stop-opacity=".38"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></radialGradient></defs>
  <ellipse cx="215" cy="634" rx="172" ry="18" fill="${dark?'#0d0f2b':INK}" opacity="${dark?.4:.17}"/>${body}</svg>`};

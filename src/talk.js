@@ -12,19 +12,20 @@ const rule=(y,w=3.6)=>`<path d="M-210 ${y}H640" stroke-width="${w}"/>`;
 const TREES={winter:'#e9eff8',spring:'#f3b6c6',summer:'#5fa868',autumn:'#df8f48'};
 const falling=(x,y,w,h,o)=>{
  const spot=i=>[Math.round(x+(i+1)*.7549%1*w),Math.round(y+(i+1)*.5698%1*h)],n=Math.round(w*h/3400)+5;
- if(o.wet)return `<g class="rain" stroke="#b4cdf5" stroke-width="2.6" opacity=".8">${times(n*2,i=>{const [a,b]=spot(i);return `<path d="M${a} ${b}l-5 17"/>`})}</g>`;
+ /* rain in two halves: as the talk gets lighter the first half thins out, then the second */
+ if(o.wet)return [0,1].map(k=>`<g class="fall f${k}"><g class="rain" stroke="#b4cdf5" stroke-width="2.6" opacity=".8">${times(n,i=>{const [a,b]=spot(i*2+k);return `<path d="M${a} ${b}l-5 17"/>`})}</g></g>`).join('');
  const draw={winter:(a,b,i)=>`<circle cx="${a}" cy="${b}" r="${i%3?2.4:3.6}" fill="#fff"/>`,
   spring:(a,b,i)=>`<ellipse cx="${a}" cy="${b}" rx="4" ry="2.4" fill="#ffc9d6" transform="rotate(${i*50} ${a} ${b})"/>`,
   autumn:(a,b,i)=>`<path d="M${a} ${b}q6 -7 12 0q-6 6 -12 0z" fill="${i%2?'#e8743b':'#f0b93a'}" transform="rotate(${i*47} ${a} ${b})"/>`}[o.season];
  return draw?`<g class="${o.season}" stroke="none">${times(n,i=>draw(...spot(i),i))}</g>`:''};
 const view=(x,y,w,h,o,town)=>{
  const sky=SKY[o.time],g='tg'+(++uid),b=y+h,dim=c=>sky.dark?mix(c,o.time==='night'?-.62:-.36):c,tree=dim(TREES[o.season]);
- const stars=o.time==='night'&&!o.wet?`<g fill="#fff" stroke="none">${times(9,i=>`<circle cx="${x+(i*67+20)%w}" cy="${y+(i*37+12)%(h*.6)}" r="${i%2?1.5:2.3}"/>`)}</g>`:'';
- const haze=o.season==='summer'&&!o.wet?`<ellipse cx="${x+w*.3}" cy="${b-46}" rx="${w*.7}" ry="42" fill="#ffd98a" opacity="${o.time==='night'?.16:.5}" stroke="none"/>`:'';
+ const stars=o.time==='night'?`<g fill="#fff" stroke="none">${times(9,i=>`<circle cx="${x+(i*67+20)%w}" cy="${y+(i*37+12)%(h*.6)}" r="${i%2?1.5:2.3}"/>`)}</g>`:'';
+ const haze=o.season==='summer'||o.wet?`<ellipse cx="${x+w*.3}" cy="${b-46}" rx="${w*.7}" ry="42" fill="#ffd98a" opacity="${o.time==='night'?.16:.5}" stroke="none"/>`:'';
  const land=town?`<g stroke="none" fill="${dim('#8fa3bd')}">${times(Math.ceil(w/44),i=>{const t=46+(i*37)%50;return `<rect x="${x+i*44}" y="${b-t}" width="45" height="${t}"/>`})}</g><g stroke="none" fill="${sky.dark?'#ffd98a':'#e6f1f5'}">${times(Math.ceil(w/22),i=>`<rect x="${x+8+i*22}" y="${b-34-(i*13)%22}" width="9" height="11" opacity="${i%3?.85:.3}"/>`)}</g>`
   :`<path d="M${x-9} ${b}v-34q${w*.3} -34 ${w*.55} -10t${w*.5} -6v60z" fill="${dim(o.season==='winter'?'#dfe8f3':'#8fc08a')}" stroke="none"/>`;
  const woods=`<g stroke="none" fill="${tree}">${times(Math.ceil(w/40),i=>`<circle cx="${x+10+i*40}" cy="${b-16-(i*17)%14}" r="${20+(i*7)%9}"/>`)}</g>`;
- return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.wet?mix(sky.top,-.2):sky.top}"/><stop offset="1" stop-color="${o.wet?mix(sky.low,-.16):sky.low}"/></linearGradient></defs><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${g})" stroke="none"/>${stars}${haze}${land}${woods}${falling(x,y,w,h,o)}`};
+ return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.wet?mix(sky.top,-.2):sky.top}"/><stop offset="1" stop-color="${o.wet?mix(sky.low,-.16):sky.low}"/></linearGradient></defs><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${g})" stroke="none"/>${o.wet?`<defs><linearGradient id="${g}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky.top}"/><stop offset="1" stop-color="${mix(sky.low,.25)}"/></linearGradient></defs><g class="clear"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${g}d)" stroke="none"/>${stars}${haze}</g>`:stars+haze}${land}${woods}${falling(x,y,w,h,o)}`};
 // a window: bars = [upright bars, crossbar height as a share]
 const win=(x,y,w,h,o,{arch=0,bars=[1,.42],town=0,frame='#fff8e8'}={})=>{
  const id='tw'+(++uid),d=arch?`M${x} ${y+h}V${y+w/2.4}Q${x} ${y} ${x+w/2} ${y}T${x+w} ${y+w/2.4}V${y+h}Z`:`M${x+8} ${y}H${x+w-8}q8 0 8 8V${y+h}H${x}V${y+8}q0 -8 8 -8Z`;
@@ -133,7 +134,9 @@ const lamp=(kind,on,c='#ffd04a')=>{
   paper:`<path d="M${LX} 60V240" stroke-width="3.6"/><ellipse cx="${LX}" cy="${LY-8}" rx="27" ry="24" fill="${on?'#fff0b8':'#a99fae'}"/><path d="M${LX-25} ${LY-16}q25 8 50 0M${LX-26} ${LY-3}q26 8 52 0" fill="none" stroke="${on?'#e6bd62':'#7d7387'}" stroke-width="2.4"/>`,
   floor:`<path d="M${LX-27} ${LY+4}L${LX-16} ${LY-34}H${LX+16}L${LX+27} ${LY+4}Z" fill="${f}"/>${on?'':`<path d="M${LX+8} ${LY+4}v18" stroke-width="2.4"/>`}`}[kind];
  return tap('lamp',on?'Turn the lamp off':'Turn the lamp on',LX-30,LY-38,60,60,b)};
-const CAT=`<path d="M22 -6q16 0 14 -11q-1 -5 -6 -3" fill="none" stroke-width="11"/><path d="M22 -6q16 0 14 -11q-1 -5 -6 -3" fill="none" stroke="#e39a4c" stroke-width="5"/><g class="breathe"><path d="M-24 0Q-30 -30 4 -30Q32 -28 29 0Z" fill="#e39a4c"/><path d="M6 -29l-1 9M15 -27l-2 9M23 -21l-4 7" stroke="#b9692c" stroke-width="3.4" fill="none"/></g><path d="M-33 -11L-34 -29L-24 -23H-14L-4 -29L-5 -11Q-7 1 -19 1T-33 -11Z" fill="#e39a4c"/><path d="M-27 -4q8 -7 16 0q-2 5 -8 5t-8 -5z" fill="#fff3e0" stroke="none"/><path d="M-29 -11q3 3 6 0M-15 -11q3 3 6 0M-19 -6v2" fill="none" stroke-width="2.2"/>`;
+const CAT=`<path d="M22 -6q16 0 14 -11q-1 -5 -6 -3" fill="none" stroke-width="11"/><path d="M22 -6q16 0 14 -11q-1 -5 -6 -3" fill="none" stroke="#e39a4c" stroke-width="5"/><g class="breathe"><path d="M-24 0Q-30 -30 4 -30Q32 -28 29 0Z" fill="#e39a4c"/><path d="M6 -29l-1 9M15 -27l-2 9M23 -21l-4 7" stroke="#b9692c" stroke-width="3.4" fill="none"/></g><g class="look"><path d="M-33 -11L-34 -29L-24 -23H-14L-4 -29L-5 -11Q-7 1 -19 1T-33 -11Z" fill="#e39a4c"/><path d="M-27 -4q8 -7 16 0q-2 5 -8 5t-8 -5z" fill="#fff3e0" stroke="none"/><path class="shut" d="M-29 -11q3 3 6 0M-15 -11q3 3 6 0" fill="none" stroke-width="2.2"/><g class="awake" stroke="none"><circle cx="-26" cy="-12" r="3.6" fill="#2b2238"/><circle cx="-12" cy="-12" r="3.6" fill="#2b2238"/><circle cx="-25" cy="-13.4" r="1.2" fill="#fff"/><circle cx="-11" cy="-13.4" r="1.2" fill="#fff"/></g><path d="M-19 -6v2" fill="none" stroke-width="2.2"/></g>`;
+// where no cat lives on the sill, one has been under the table all along
+const PEEK=`<g class="peek" pointer-events="none"><path d="M-25 4V-36L-13 -26H13L25 -36V4Z" fill="#e39a4c"/><path d="M-12 2q12 -13 24 0z" fill="#fff3e0" stroke="none"/><circle cx="-10" cy="-13" r="4.4" fill="#2b2238" stroke="none"/><circle cx="10" cy="-13" r="4.4" fill="#2b2238" stroke="none"/><circle cx="-8.600" cy="-14.600" r="1.500" fill="#fff" stroke="none"/><circle cx="11.400" cy="-14.600" r="1.500" fill="#fff" stroke="none"/><path d="M-2.500 -7L0 -5L2.500 -7" fill="none" stroke-width="2.400"/></g>`;
 const steam=x=>`<g class="steam" fill="none" opacity=".9">${[[INK+'66',8],['#fff',4.2]].map(([c,w])=>`<path d="M${x-7} 564q-7 -8 0 -16t0 -16M${x+7} 566q-7 -8 0 -16t0 -16" stroke="${c}" stroke-width="${w}"/>`).join('')}</g>`;
 const mug=(x,y,c,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-1:1} 1)"><ellipse cy="1" rx="21" ry="5" fill="#0003" stroke="none"/><path d="M16 -28q14 0 11 12q-3 7 -12 5" fill="none" stroke-width="8"/><path d="M16 -28q14 0 11 12q-3 7 -12 5" fill="none" stroke="${c}" stroke-width="2.4"/><path d="M-17 -34H17V-14Q15 0 0 0T-17 -14Z" fill="${c}"/><path d="M9 -31H15V-14Q13 -5 6 -3Q10 -12 9 -31Z" fill="#0002" stroke="none"/><ellipse cy="-34" rx="17" ry="4.6" fill="${mix(c,-.12)}"/><ellipse cy="-33.5" rx="12.5" ry="2.6" fill="#8a5638" stroke="none"/></g>`;
 
@@ -164,8 +167,9 @@ ${band(-600,1300,wall)}${set.back(o,v)}${own?own(o):''}
 ${set.ledge(wall,v)}${rule(LEDGE)}${v.more?v.more(o):''}${sky.dark?shade(lit?.2:.36):''}${string?bulbs(...string,9,sky.dark||lit):''}${v.lights?v.lights(sky.dark||lit):''}${lit?glow(1):''}
 ${set.lamp==='floor'?POLE:''}${keep||set.front(o)}${set.cat?tap('cat','Stroke the cat',282,LEDGE-42,72,46,`<g transform="translate(317 ${LEDGE+1}) scale(-.94 .94)">${CAT}</g>`):''}
 <g class="person" transform="translate(53 222) scale(1.08)">${Portrait(o.who,o.mood)}</g>
+${set.cat?'':at(398,566,PEEK)}
 ${band(566,1000,wood)}${rule(566)}<path d="M-210 571H640" stroke="${mix(wood,.3)}" stroke-width="4"/><path d="M-210 662q280 14 420 0t430 6M-210 738q200 -12 400 2t450 -4M-210 836q260 14 460 0t390 4" fill="none" stroke="${mix(wood,-.16)}" stroke-width="3"/>
 ${v.table?at(42,611,TABLE[v.table]):''}${arms(o.who,cover,o.mood==='write')}
-${mug(108,606,'#ffffff',1)}${steam(108)}${mug(322,612,'#e8674f')}${steam(322)}
-${sky.dark?shade(lit?.07:.24):''}${lit?glow(.28):''}${lamp(set.lamp,lit,set.lampC)}</g></svg>`};
+<g class="cup l">${mug(108,606,'#ffffff',1)}${steam(108)}</g><g class="cup r">${mug(322,612,'#e8674f')}${steam(322)}</g><path class="chink" d="M215 520v-15M197 526l-9 -11M233 526l9 -11" stroke="#ffd04a" stroke-width="5" fill="none"/>
+${sky.dark?shade(lit?.07:.24):''}${lit?glow(.28)+`<g class="warm">${glow(1)}</g>`:''}${lamp(set.lamp,lit,set.lampC)}</g></svg>`};
 })();

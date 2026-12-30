@@ -11,7 +11,7 @@ const Sound=(()=>{let x,out,on=false,bed=[],timer,now='';
  return{get on(){return on},toggle(v,k,wet){on=v;now='';if(on){x??=new (window.AudioContext||window.webkitAudioContext)();out??=(()=>{const g=x.createGain();g.gain.value=1.6;g.connect(x.destination);return g})();x.resume();place(k,wet)}else stop()},place,
   /* a soft murmur, one blip for every few letters, for devices that can't read aloud */
   mutter(f,c){if(!on)return;const n=f*2**(((c.charCodeAt(0)*7)%5-2)/12);tone(n,n*.93,.075,.06,'triangle');tone(n*2,n*1.9,.05,.012)},
-  fx(k){if(!on)return;({slam:()=>{tone(120,48,.16,.16);puff(320,.13,.2);puff(1500,.04,.07)},creak:()=>tone(170+Math.random()*60,260,.2,.02,'sawtooth'),door:()=>{tone(150,95,.38,.05,'sawtooth');puff(700,.12,.12,.36)},page:()=>puff(2600,.22,.1),jump:()=>tone(240,560,.16,.05,'triangle'),whoosh:()=>puff(1100,.22,.09),land:()=>{tone(150,60,.12,.12);puff(400,.08,.12)},cat:()=>{for(let i=0;i<14;i++)tone(58,52,.06,.09,'triangle',i*.07)},lamp:()=>puff(2400,.03,.2),ding:()=>{tone(660,660,.35,.05,'triangle');tone(990,990,.5,.04,'triangle',.11)}})[k]?.()}}})();
+  fx(k){if(!on)return;({slam:()=>{tone(120,48,.16,.16);puff(320,.13,.2);puff(1500,.04,.07)},creak:()=>tone(170+Math.random()*60,260,.2,.02,'sawtooth'),door:()=>{tone(150,95,.38,.05,'sawtooth');puff(700,.12,.12,.36)},page:()=>puff(2600,.22,.1),jump:()=>tone(240,560,.16,.05,'triangle'),whoosh:()=>puff(1100,.22,.09),land:()=>{tone(150,60,.12,.12);puff(400,.08,.12)},cat:()=>{for(let i=0;i<14;i++)tone(58,52,.06,.09,'triangle',i*.07)},lamp:()=>puff(2400,.03,.2),clink:()=>{tone(2100,2060,.5,.07);tone(3150,3080,.4,.05,'sine',.01);tone(5200,5100,.18,.02)},knock:()=>{puff(300,.06,.16);puff(300,.06,.12,.11)},scratch:()=>{for(let i=0;i<5;i++)puff(3600+i*180,.05,.06,i*.09)},ding:()=>{tone(660,660,.35,.05,'triangle');tone(990,990,.5,.04,'triangle',.11)}})[k]?.()}}})();
 
 /* Out loud, with the voices already on the device. Voices that would send the words to another company are left out. */
 const Voice=(()=>{const s=window.speechSynthesis,ok=typeof SpeechSynthesisUtterance==='function';let list=[],broken=false,now=null,held;
@@ -19,8 +19,8 @@ const Voice=(()=>{const s=window.speechSynthesis,ok=typeof SpeechSynthesisUttera
  /* pitch, speed, murmur note, and voices that suit them where the device has them */
  const WHO={robot:[1.5,1.05,330,/Samantha|Google/],mara:[1.12,1,262,/Samantha|Ava|Zira/],bea:[.88,.9,208,/Moira|Fiona|Kate|Hazel/],jules:[.98,1.03,156,/Aaron|Alex|David|Tom/],ines:[1,.94,233,/Karen|Serena|Susan/],cleo:[1.05,1.06,247,/Tessa|Allison|Zira/],theo:[.88,1,139,/Daniel|Oliver|George|Mark/],wren:[1.18,.95,277,/Karen|Nicky|Hazel/],odell:[.72,.9,117,/Fred|Rishi|Gordon|David/]};
  const stop=()=>{clearTimeout(held);const n=now;now=null;if(s&&ok&&n){try{s.cancel()}catch{}n.end()}};
- return {can:()=>!!s&&ok&&!broken&&list.length>0,note:w=>WHO[w][2],stop,get on(){return !!now},
-  say(t,w,{fail,end}){stop();const [p,r,,like]=WHO[w],u=new SpeechSynthesisUtterance(t),me=now={end},v=list.find(v=>like.test(v.name))||list.find(v=>v.default)||list[0];u.voice=v;u.lang=v.lang;u.pitch=p;u.rate=r;
+ return {can:()=>!!s&&ok&&!broken&&list.length>0,note:w=>(WHO[w]||WHO.robot)[2],stop,get on(){return !!now},
+  say(t,w,{fail,end}){stop();const [p,r,,like]=WHO[w]||WHO.robot,u=new SpeechSynthesisUtterance(t),me=now={end},v=list.find(v=>like.test(v.name))||list.find(v=>v.default)||list[0];u.voice=v;u.lang=v.lang;u.pitch=p;u.rate=r;
    const bad=()=>{if(now!==me)return;now=null;broken=true;clearTimeout(held);try{s.cancel()}catch{}fail()};
    u.onstart=()=>clearTimeout(held);u.onend=()=>{if(now===me){now=null;end()}};u.onerror=bad;held=setTimeout(bad,2500);try{s.speak(u)}catch{bad()}}}})();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Voice.stop()});

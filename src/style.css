@@ -9,7 +9,7 @@ header{display:flex;align-items:center;gap:8px;padding:10px 12px 6px;position:re
 @media(max-width:379px){header h1{font-size:13.5px!important}header{gap:6px!important}}
 header h1{flex:1;min-width:0;margin:0;font-size:16px;line-height:1.15;font-weight:700}
 .evening .foot{color:var(--ink)}
-body.dark header h1,body.dark #panel .foot,body.dark #panel .lead{color:#fff}
+body.dark header h1,body.dark #panel .foot{color:#fff}
 .b{min-height:44px;padding:8px 15px;border:3px solid var(--ink);border-radius:14px;background:#fff;font-weight:700;font-size:15.5px;line-height:1.2;box-shadow:0 3px 0 var(--ink);color:var(--ink)}
 .b:active{transform:translateY(3px);box-shadow:none}.b.go{background:var(--gold)}.b:disabled{opacity:.5}
 main{display:grid;min-height:0;grid-template-rows:minmax(0,1fr) auto}
@@ -23,7 +23,7 @@ main{display:grid;min-height:0;grid-template-rows:minmax(0,1fr) auto}
 #bubble span{display:block;max-height:30vh;overflow:auto;white-space:pre-line;overflow-wrap:anywhere}#bubble.long{text-align:left;font-size:15.5px;font-weight:500;width:min(430px,calc(100% - 20px))}#bubble.long b{text-align:center}
 #bubble .says{font-weight:500}.says em{font-style:normal}.says strong{font-weight:700}.says .it{font-style:italic}
 .says{--a:0px;--z:0px}.says:is(.hid,.up){-webkit-mask-image:linear-gradient(#0000,#000 var(--a),#000 calc(100% - var(--z)),#0000);mask-image:linear-gradient(#0000,#000 var(--a),#000 calc(100% - var(--z)),#0000)}.says.hid{--a:26px}.says.up{--z:26px}
-#bubble::after{content:"";position:absolute;left:calc(50% + 2px);bottom:-13px;width:20px;height:20px;background:#fff;border:solid var(--ink);border-width:0 3px 3px 0;transform:skewX(-18deg) rotate(45deg)}
+#bubble::after{content:"";position:absolute;left:calc(50% + 2px);bottom:-13px;width:20px;height:20px;background:#fff;border:solid var(--ink);border-width:0 3px 3px 0;transform:skewX(-18deg) rotate(45deg);clip-path:polygon(70% 0,100% 0,100% 100%,0 100%,0 70%)}
 #bubble.say{animation:say .3s both cubic-bezier(.3,1.5,.5,1)}@keyframes say{0%{transform:translateX(-50%) scale(.9);opacity:0}}
 #panel{padding:8px 14px 12px;display:grid;gap:9px;align-content:start;max-height:54vh;overflow:auto;position:relative;z-index:4}
 .row{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
@@ -39,7 +39,6 @@ main{display:grid;min-height:0;grid-template-rows:minmax(0,1fr) auto}
 .b.go.big{font-size:18px;min-height:52px;padding:10px 34px;border-radius:17px}
 .trip{position:fixed;inset:0;z-index:4;overflow:hidden;touch-action:none}.trip *{pointer-events:none}.going #bubble,.going header h1{visibility:hidden}
 #sound{padding:6px 11px;line-height:0}#sound.off .on,#sound:not(.off) .no{display:none}
-.lead{margin:0;text-align:center;font-weight:700;font-size:17px}
 .card{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:13px 15px;display:grid;gap:9px}
 .card p{margin:0}.big{font-size:22px;font-weight:700;line-height:1.25}
 .sheet{position:relative;background:var(--paper) repeating-linear-gradient(transparent 0 31px,#d5e2f2 31px 33px) 0 14px;border:3px solid var(--ink);border-radius:12px;padding:10px 16px 14px 34px;box-shadow:inset 24px 0 0 -2px #fffaf0,inset 26px 0 0 -2px #f2b3a8}
@@ -51,29 +50,53 @@ main{display:grid;min-height:0;grid-template-rows:minmax(0,1fr) auto}
 .m-write .pen{animation:pen .3s infinite alternate ease-in-out}@keyframes pen{to{transform:translate(-9px,4px)}}
 .heart{position:fixed;z-index:9;pointer-events:none;width:24px;animation:rise 1.3s both ease-out}@keyframes rise{0%{transform:translate(-50%,0) scale(.4);opacity:0}25%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),-84px) scale(1);opacity:0}}
 .flake,.petal,.leaf,.firefly,.shine,.steam,.rain{animation:shimmer 3.4s infinite ease-in-out}.petal,.leaf{animation-duration:5s}.steam{animation-duration:2.6s}@keyframes shimmer{50%{opacity:.35}}
+/* the rain on the window eases as the talk gets lighter */
+@property --light{syntax:'<number>';inherits:true;initial-value:0}
+#scene{transition:--light 7s ease-in-out}#scene.now,.sos #scene{transition:none}
+.fall.f0{opacity:calc(1 - var(--light)*1.7)}.fall.f1{opacity:calc(1.25 - var(--light)*1.25)}.clear{opacity:var(--light)}
+/* a small cheer for trying: the mugs meet, the lamp warms and the cat looks up */
+.warm,.chink,.awake,.peek{opacity:0}.look{transform-box:fill-box;transform-origin:50% 100%}
+.cheer .cup{animation:clinkl 2s .25s both cubic-bezier(.4,0,.3,1)}.cheer .cup.r{animation-name:clinkr}
+@keyframes clinkl{0%,100%{transform:none}28%{transform:translate(64px,-40px)}42%{transform:translate(90px,-42px)}50%{transform:translate(84px,-42px)}66%{transform:translate(77px,-44px)}}
+@keyframes clinkr{0%,100%{transform:none}28%{transform:translate(-64px,-46px)}42%{transform:translate(-90px,-48px)}50%{transform:translate(-84px,-48px)}66%{transform:translate(-77px,-50px)}}
+.cheer .chink{animation:chink .6s 1.05s both}@keyframes chink{0%,100%{opacity:0}25%,60%{opacity:1}}
+.cheer .warm{animation:warm 4.6s .9s both ease-in-out}@keyframes warm{0%,100%{opacity:0}25%,60%{opacity:.75}}
+.cheer .look{animation:look 3.6s 1.2s both ease-in-out}@keyframes look{0%,100%{transform:none}15%,80%{transform:translateY(-9px) rotate(5deg)}}
+.cheer .awake{animation:peekon 3.6s 1.2s both}.cheer .shut{animation:peekoff 3.6s 1.2s both}@keyframes peekon{0%,8%,90%,100%{opacity:0}14%,84%{opacity:1}}@keyframes peekoff{0%,8%,90%,100%{opacity:1}14%,84%{opacity:0}}
+.cheer .peek{animation:peek 3.6s 1.2s both cubic-bezier(.3,1.3,.5,1)}@keyframes peek{0%{opacity:1;transform:translateY(46px)}18%,78%{opacity:1;transform:none}100%{opacity:1;transform:translateY(46px)}}
+/* a door's sign learns a name: the printed one turns over and the new one is written in by hand */
+.hand{font-family:Caveat,cursive}.was,.new{transform-box:fill-box;transform-origin:50% 100%}.new{transform:scaleX(0)}
+.learn .was{animation:turnaway .3s .1s both ease-in}.learn .new{animation:turnto .55s .4s both cubic-bezier(.3,1.6,.5,1)}.learn .new .hand{animation:handin .8s .7s both linear}
+@keyframes turnaway{to{transform:scaleX(0)}}@keyframes turnto{from{transform:scaleX(0) rotate(-6deg)}to{transform:none}}@keyframes handin{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
 /* cards that open over the page */
 dialog{inset:var(--st,0px) 0 var(--sb,0px);width:min(560px,calc(100% - 26px));max-height:calc(94% - var(--st,0px) - var(--sb,0px));overflow:auto;border:3px solid var(--ink);border-radius:22px;background:var(--paper);color:var(--ink);padding:18px}
 #card>.row:last-child{position:sticky;bottom:-18px;margin:14px -18px -18px!important;padding:9px 18px 14px;background:linear-gradient(transparent,var(--paper) 9px)}
-#hi>.row{position:sticky;bottom:-18px;margin:10px -18px -18px!important;padding:12px 18px 16px;background:linear-gradient(transparent,var(--paper) 12px)}#hi .foot{text-align:left;font-weight:500}
+#hi .plain{min-height:44px;padding:0;color:inherit;font:inherit;font-weight:700}#hi>.row{position:sticky;bottom:-18px;margin:10px -18px -18px!important;padding:12px 18px 16px;background:linear-gradient(transparent,var(--paper) 12px)}#hi .foot{text-align:left;font-weight:500}
 dialog::backdrop{background:#2b2238b3}
 dialog h2{margin:0 0 6px;font-size:23px;line-height:1.15}dialog h3{margin:16px 0 7px;font-size:16px}dialog p{margin:7px 0}
 dialog .sheet h2{font-size:31px}dialog .sheet+.sheet{margin-top:12px}
 #panel{width:min(620px,100%);margin:0 auto}
 @media(min-width:680px){.talk #art{overflow:hidden;border:3px solid var(--ink);border-radius:22px}}
 /* ---- the talk: one steady picture, right down behind Claude's text box ---- */
-.talk{padding-bottom:0}.talk main{position:relative;grid-template-rows:minmax(0,1fr);touch-action:pan-y}.room:not(.hub) #scene{touch-action:pan-y}
-.talk #art{left:50%;right:auto;margin:0;transform:none;translate:0;inset:0 auto 0 50%;margin-left:calc(var(--aw,0px)*-.5)}
-.talk #bubble{top:auto;bottom:calc(100% - var(--by) + 2px);min-height:0}.talk #bubble span,.talk #bubble.long span{max-height:calc(var(--by) - 56px)}.talk #bubble.long{bottom:calc(100% - var(--by) - 24px)}.talk #bubble.long span{max-height:calc(var(--by) - 30px)}
-.talk #panel{position:absolute;left:0;right:0;width:min(620px,100%,var(--aw,100%));bottom:var(--sb,0px);max-height:calc(100% - var(--sb,0px) - 120px);padding:0 12px 6px;gap:6px;pointer-events:none;overflow:visible}.talk #panel>*{pointer-events:auto}.talk #panel:has(.card){overflow:auto;padding:8px 14px 12px}
+.talk{padding-bottom:0;padding-top:0}.talk main{position:relative;grid-template-rows:minmax(0,1fr);touch-action:pan-y}
+/* the wall runs right up behind the header, and the topic's name hangs on it like a door sign. --hd is where the header ends */
+.talk header,.talk main{grid-column:1}.talk header{grid-row:1;align-self:start;padding-top:calc(10px + var(--st,0px))}.talk main{grid-row:1/-1}
+.talk header h1,.talk.dark header h1{flex:0 1 auto;margin-right:auto;padding:5px 12px 6px;border:2.6px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);font-size:15px}.wide.talk header h1{margin-left:max(0px,calc(50vw - var(--aw)/2 - 54px))}
+.room:not(.hub) #scene{touch-action:pan-y}
+.talk #art{margin:0;transform:none;translate:0;inset:var(--at,0px) auto 0 50%;margin-left:calc(var(--aw,0px)*-.5)}
+.talk #bubble{top:auto;bottom:calc(100% - var(--by) + 2px);min-height:0}.talk #bubble span,.talk #bubble.long span{max-height:calc(var(--by) - var(--hd) - 56px)}.talk #bubble.long{bottom:calc(100% - var(--by) - 24px)}.talk #bubble.long span{max-height:calc(var(--by) - var(--hd) - 30px)}
+.talk #panel{position:absolute;left:0;right:0;width:min(620px,100%,var(--aw,100%));bottom:var(--sb,0px);max-height:calc(100% - var(--sb,0px) - var(--hd,0px) - 120px);padding:0 12px 6px;gap:6px;pointer-events:none;overflow:visible}.talk #panel>*{pointer-events:auto}.talk #panel:has(.card){overflow:auto;padding:8px 14px 12px}
 /* thoughts look like Claude's text box, because that is where they come from */
 :root{--cb:var(--c-bg,#fff);--ci:var(--c-ink,#1f1e1d);--cl:var(--c-line,#1f1e1d2e);--cs:light}.cdark{--cb:var(--c-bg,#30302e);--ci:var(--c-ink,#faf9f5);--cl:var(--c-line,#faf9f540);--cs:dark}
 .t,#tail i,#tail button,#tail span{color-scheme:var(--cs);background:linear-gradient(var(--cb),var(--cb)),#fff;color:var(--ci);border:1px solid var(--cl);box-shadow:0 4px 18px #0000002e}.cdark :is(.t,#tail i,#tail button,#tail span){background:linear-gradient(var(--cb),var(--cb)),#30302e}
 /* a little stream of them. It reaches down behind the line below, so they can rise from the text box; older ones fade out at the top and can be scrolled back */
 @property --hi{syntax:'<length>';inherits:false;initial-value:0px}@property --lo{syntax:'<length>';inherits:false;initial-value:-14px}
-#panel #th{--hi:0px;--lo:-14px;scroll-snap-type:y proximity;scroll-padding-bottom:50px;position:relative;display:flex;flex-direction:column;gap:10px;height:calc(var(--rows)*58px + 62px);margin:0 -12px -46px;padding:0 12px 50px;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;pointer-events:none;
+#panel #th{--pitch:58px;--hi:0px;--lo:-14px;scroll-snap-type:y proximity;scroll-padding-bottom:50px;position:relative;display:flex;flex-direction:column;gap:10px;height:calc(var(--rows)*var(--pitch) + 62px);margin:0 -12px -46px;padding:0 12px 50px;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;pointer-events:none;
  -webkit-mask-image:linear-gradient(#0000 calc(var(--hi) - 12px),#000 var(--hi),#000 calc(100% - var(--lo) - 14px),#0000 calc(100% - var(--lo)));mask-image:linear-gradient(#0000 calc(var(--hi) - 12px),#000 var(--hi),#000 calc(100% - var(--lo) - 14px),#0000 calc(100% - var(--lo)))}
 #panel #th.more{pointer-events:auto}#panel #th.hid{--hi:21px}#panel #th.up{--lo:42px}#th::-webkit-scrollbar{display:none}
 .t{position:relative;flex:none;scroll-snap-align:end;align-self:flex-start;margin-left:3%;max-width:min(86%,350px);min-height:46px;padding:7px 18px;border-radius:23px;font:500 16px/1.25 system-ui,sans-serif;text-align:left;pointer-events:auto;animation:lift .7s both cubic-bezier(.25,1.2,.4,1),drift 4.6s .7s infinite ease-in-out;transform-origin:50% 100%}.t:first-child{margin-top:auto}
+.tight #bubble:not(.mull),.tight #bubble.long{font-size:14.5px;line-height:1.28;padding:6px 13px 7px}.tight #bubble b{font-size:13px;line-height:1.2}.tight.talk:not(.sos) #bubble span{max-height:calc(var(--by) - var(--hd) - 38px)}
+.tight .t{min-height:42px;padding:5px 16px;font-size:15.5px}.tight #panel #th{gap:6px}.wide #panel #th{gap:7px}
 .t[data-r="2"]{margin-left:9%}.t:is([data-r="1"],[data-r="3"]){align-self:flex-end;margin:0 3% 0 0}.t[data-r="3"]{margin-right:8%}.t:is([data-r="1"],[data-r="3"]):first-child{margin-top:auto}
 .t>i{position:absolute;bottom:-9px;left:38px;width:12px;height:12px;border-radius:50%;background:inherit;border:1px solid var(--cl)}.t:is([data-r="1"],[data-r="3"])>i{left:auto;right:38px}
 .t:active{scale:.96}.t.gone{position:absolute;scroll-snap-align:none;margin:0!important;animation:lose .42s both;pointer-events:none}
@@ -85,14 +108,16 @@ dialog .sheet h2{font-size:31px}dialog .sheet+.sheet{margin-top:12px}
 #tail button,#tail span{position:relative;z-index:1;display:flex;align-items:center;gap:8px;min-height:32px;padding:3px 14px;border-radius:17px;font:500 14.5px/1.2 system-ui,sans-serif}#tail button::after{content:"";position:absolute;inset:-7px 0}#tail svg{color:#d97757;animation:dip 1.6s infinite ease-in-out}@keyframes dip{50%{transform:translateY(3px)}}
 #tail button{font-weight:700}#tail:not(.own) button{visibility:hidden}#tail.own button{animation:lift .7s both cubic-bezier(.25,1.2,.4,1)}#tail.own.down button{animation:plunge .8s ease-in-out}@keyframes plunge{45%{transform:translateY(16px) scale(.94)}}
 #th{transition:opacity .25s,visibility .25s,--hi .3s,--lo .3s}.hearing #th{opacity:0;visibility:hidden}.hearing #tail i{animation-duration:1.2s}.hearing .head{animation:none;transform:rotate(-3.5deg)}
-.sos #bubble,.sos #bubble.long{top:6px;bottom:auto}.sos #bubble::after{display:none}.sos #bubble span,.sos #bubble.long span{max-height:104px;font-size:15.5px}.talk.sos #panel{width:min(620px,100%);max-height:calc(100% - var(--sb,0px) - 148px)}
-@media(max-height:640px){.sos .row{flex-wrap:nowrap;gap:7px}.sos .row .b{padding:6px 10px;font-size:14.5px}.sos .card{padding:9px 13px;gap:4px;font-size:14px}.sos .big{font-size:19px}.sos #bubble span{max-height:84px!important;font-size:14px!important;line-height:1.35}.talk.sos #panel{max-height:calc(100% - var(--sb,0px) - 122px);padding:4px 12px 5px}}
+.sos #bubble,.sos #bubble.long{top:calc(var(--hd,0px) + 6px);bottom:auto}.sos #bubble::after{display:none}.sos #bubble span,.sos #bubble.long span{max-height:104px;font-size:15.5px}.talk.sos #panel{width:min(620px,100%);max-height:calc(100% - var(--sb,0px) - var(--hd,0px) - var(--bh,148px))}
+@media(max-height:640px){.sos .row{flex-wrap:nowrap;gap:7px}.sos .row .b{padding:6px 10px;font-size:14.5px}.sos .card{padding:9px 13px;gap:4px;font-size:14px}.sos .big{font-size:19px}.sos #bubble span{max-height:84px!important;font-size:14px!important;line-height:1.35}.talk.sos #panel{max-height:calc(100% - var(--sb,0px) - var(--hd,0px) - var(--bh,122px));padding:4px 12px 5px}}
+html:not(.keys) .wide.talk.sos #bubble{top:calc(var(--hd,0px) + 52px)}
+@media(max-height:430px){.sos .card{padding:6px 12px;gap:2px;font-size:13px;line-height:1.3}.sos .big{font-size:17px}.sos #panel{gap:5px!important;padding:2px 12px 3px!important}.sos .row .b{min-height:44px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 /* words arriving, and the person who says them */
 .ink{font-style:normal}.ink.off{visibility:hidden}
 .typing #bubble,.talk #bubble:not(.mull){cursor:pointer}.mouth{transform-box:fill-box;transform-origin:50% 40%}.talking .mouth{animation:chat .26s infinite alternate ease-in-out}@keyframes chat{0%{transform:scale(1,.7)}100%{transform:scale(.9,1.55)}}
 #bubble.mull{width:max-content;max-width:calc(100% - 28px);min-height:0;display:flex;align-items:center;gap:9px;padding:9px 17px;border-radius:24px;font-size:15.5px;font-weight:600;color:var(--soft)}#bubble.mull .mt{overflow:visible}
-#bubble.mull::after{width:13px;height:13px;border-width:3px;border-radius:50%;bottom:-17px;transform:none}
+#bubble.mull::after{width:13px;height:13px;border-width:3px;border-radius:50%;bottom:-17px;transform:none;clip-path:none}
 .dot3{display:inline-flex;gap:4px;font-style:normal}.dot3 u{width:7px;height:7px;border-radius:50%;background:currentColor;animation:hop 1.1s infinite ease-in-out}.dot3 u:nth-child(2){animation-delay:.16s}.dot3 u:nth-child(3){animation-delay:.32s}@keyframes hop{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-5px);opacity:1}}
 #tail .heard{display:none}#tail .dot3 u{position:static}#tail span .dot3{all:unset;display:inline-flex;gap:4px}.hearing #tail .heard{display:flex}.hearing #tail>button,.hearing #tail>span:not(.heard){display:none}
 /* the line that points up at Claude's own bar */
@@ -102,12 +127,16 @@ dialog .sheet h2{font-size:31px}dialog .sheet+.sheet{margin-top:12px}
 @media(max-width:379px){.asks #allow{margin:-4px 0 0;width:100%;font-size:12.5px;padding:3px 8px;gap:6px}}
 @media(max-height:640px){.asks .talk #allow{display:none}}
 /* the keyboard is up */
-.keys :is(.talk:not(.sos) #panel,#allow,.talk header){display:none}.keys .talk #bubble span,.keys .talk #bubble.long span{font-size:15px;line-height:1.28;max-height:calc(var(--by) - 44px)}.keys .talk:not(.sos) #bubble,.keys .talk:not(.sos) #bubble.long{bottom:calc(100% - var(--by) + 2px)}.keys .talk main{grid-row:1/-1}.keys .hub #panel{display:none}
+.keys :is(.talk:not(.sos) #panel,#allow,.talk header){display:none}.keys .talk #bubble span,.keys .talk #bubble.long span{font-size:15px;line-height:1.28;max-height:calc(var(--by) - var(--hd) - 44px)}.keys .talk:not(.sos) #bubble,.keys .talk:not(.sos) #bubble.long{bottom:calc(100% - var(--by) + 2px)}.keys .hub #panel{display:none}
 /* the corner door */
 #back{flex:none;width:44px;height:52px;margin:-2px 2px -4px 0;padding:0;border:0;background:none}#back>svg{display:block;overflow:visible}#back>svg>svg{pointer-events:none}
 .leaf0{transform-origin:7px 0;transform:perspective(120px) rotateY(calc(-34deg - var(--open,0)*50deg));transition:transform .3s}#back:hover .leaf0{transform:perspective(120px) rotateY(-52deg)}#back.op .leaf0{transform:perspective(120px) rotateY(-84deg)}
-.left{position:fixed;z-index:4;overflow:hidden;border-radius:16px;pointer-events:none}.left>svg{width:100%;height:100%}
+.left{position:fixed;inset:0;z-index:4;pointer-events:none;background:linear-gradient(var(--top),var(--low))}.left>div{position:absolute}.left svg{width:100%;height:100%;overflow:visible}
 .sheet .aside{color:#b5402a}@keyframes bob{50%{transform:translateY(-4px) rotate(4deg)}}
 .short .room #art,.short .mine #art,.short .pane{top:80px}.short #bubble{min-height:58px;font-size:16px;padding:6px 14px 8px}.short #bubble.long{font-size:15px}.short #panel{gap:6px;padding:4px 12px 8px}.short .hub #panel{min-height:140px}
+/* a very small phone: one line at the top, and the room gets the rest */
+.tiny .room #art,.tiny .mine #art,.tiny .pane{top:62px;bottom:0}.tiny .room:not(.hub) #art{top:74px}.tiny body:not(.talk) #bubble{top:2px;min-height:50px;font-size:15.5px;line-height:1.25;padding:4px 12px 6px;width:calc(100% - 20px)}.tiny body:not(.talk) #bubble b{font-size:13px;line-height:1.2}
+.tiny body:not(.talk) header{padding:8px 10px 2px;flex-wrap:nowrap}.tiny.asks body:not(.talk) #allow{order:1;flex:1;margin:0;width:auto;min-height:40px;white-space:normal;font-size:12.5px;line-height:1.15;padding:3px 12px;text-align:left}.tiny.asks body:not(.talk) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tiny.asks #sound{order:2}.tiny.asks #back{order:0}
+.tiny body:not(.talk) #panel{padding:2px 12px 7px;gap:2px;min-height:0}.tiny .hub #panel{min-height:86px}.tiny .dots button{height:28px}.tiny .hub:not(.mine) #panel .foot{display:none}.tiny .b.go.big{min-height:46px;padding:7px 34px}
 #play{display:none}.poster #play{display:block;position:fixed;z-index:8;left:50%;bottom:22px;transform:translateX(-50%);font-size:24px;padding:14px 40px;border-radius:20px}.poster header,.poster #panel,.poster #bubble{display:none}.poster body{grid-template-rows:1fr}.poster main{grid-template-rows:1fr;grid-template-columns:1fr}.poster .room #art{top:14px;bottom:80px}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.was{display:none}.new{transform:none}}

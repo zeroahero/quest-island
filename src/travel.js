@@ -21,7 +21,7 @@ const go=async o=>{
  const sc=document.getElementById('scene'),sr=sc.getBoundingClientRect(),beside=document.createElement('div');beside.className='beside';beside.style.cssText=`position:absolute;left:${sr.left}px;top:${sr.top}px;width:${sr.width}px;height:${sr.height}px;--step:${sc.style.getPropertyValue('--step')}`;beside.append(...document.getElementById('sides').children);
  over.append(beside,old);beside.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'});document.body.append(over);document.body.classList.add('going');
  let walk,anims=[],hurry=false;const skip=()=>{hurry=true;walk?.skip();anims.forEach(a=>a.finish())};over.addEventListener('pointerdown',skip);now=skip;
- old.querySelectorAll('[data-door]').forEach((e,i)=>{if(e!==g)setTimeout(()=>{if(!hurry){o.fx('slam');Doors.slam(e)}},i*55)});
+ old.querySelectorAll('[data-door]').forEach((e,i)=>{if(e!==g&&+e.querySelector(':scope>.slab').dataset.t>.02)setTimeout(()=>{if(!hurry){o.fx('slam');Doors.slam(e)}},i*55)});
  if(+g.querySelector(':scope>.slab').dataset.t<Doors.OPEN)Doors.swing(g,Doors.OPEN,160);
  try{
   o.swap();                                                // the real page is ready underneath from here on
@@ -46,13 +46,15 @@ const go=async o=>{
   }
  }finally{walk?.skip();over.remove();document.body.classList.remove('going');now=null}};
 
-// stepping back out: the camera pulls back through the door it went in by
+// stepping back out: the camera pulls back through the door it went in by. The room just left is only ever seen through that doorway
 const back=async(room,id,was,wr)=>{const s=live(),g=s?.querySelector(`[data-door="${id}"]`),d=Doors.at(room,id);if(!g||!d)return;
- const c=pt(ctm(s),d.mid),r=box().getBoundingClientRect();Doors.swing(g,Doors.WIDE,0);
- // the room just left shrinks into the doorway
- let left;if(was&&wr){left=document.createElement('div');left.className='left';left.style.cssText=`left:${wr.left}px;top:${wr.top}px;width:${wr.width}px;height:${wr.height}px`;left.append(was);document.body.append(left);const mx=wr.left+wr.width/2,my=wr.top+wr.height/2;
-  left.animate(frames(12,e=>{const z=exp(1,1/7,e);return {transform:`translate(${(c[0]-mx)*(1-(z-1/7)/(6/7))}px,${(c[1]-my)*(1-(z-1/7)/(6/7))}px) scale(${z})`,opacity:e<.7?1:1-(e-.7)/.3}}),{duration:420,fill:'forwards'}).finished.catch(()=>{}).then(()=>left.remove())}
+ const M=ctm(s),c=pt(M,d.mid),poly=d.hole.split(' ').map(p=>pt(M,p.split(',').map(Number))),Z=Math.max(7,fill(poly,c)),r=box().getBoundingClientRect(),t={duration:440,fill:'both'};Doors.swing(g,Doors.WIDE,0);
+ let left;if(was&&wr){left=document.createElement('div');left.className='left';const pic=document.createElement('div');pic.style.cssText=`left:${wr.left}px;top:${wr.top}px;width:${wr.width}px;height:${wr.height}px`;pic.append(was);left.append(pic);document.body.append(left);
+  const mx=wr.left+wr.width/2,my=wr.top+wr.height/2,span=i=>Math.max(...poly.map(p=>p[i]))-Math.min(...poly.map(p=>p[i])),s1=Math.min(.9,Math.max(span(1)*1.04/wr.height,span(0)*1.08/wr.width));
+  left.animate(frames(16,e=>({clipPath:`polygon(${poly.map(p=>[0,1].map(i=>c[i]+(p[i]-c[i])*exp(Z,1,e)+'px').join(' ')).join(',')})`})),t);
+  pic.animate(frames(16,e=>{const k=Math.min(1,exp(Z,1,e)*s1),m=(1-k)/(1-s1);return {transform:`translate(${(c[0]-mx)*m}px,${(c[1]-my)*m}px) scale(${k})`}}),t);
+  left.animate([{opacity:1},{opacity:0}],{duration:200,delay:440,fill:'forwards'}).finished.catch(()=>{}).then(()=>left.remove())}
  box().style.transformOrigin=`${c[0]-r.left}px ${c[1]-r.top}px`;
- const a=box().animate(frames(12,e=>({transform:`scale(${exp(7,1,e)})`})),{duration:420});setTimeout(()=>Doors.swing(g,Doors.OPEN,280),300);
+ const a=box().animate(frames(16,e=>({transform:`scale(${exp(Z,1,e)})`})),{duration:440});setTimeout(()=>Doors.swing(g,Doors.OPEN,280),440);
  await a.finished.catch(()=>{});box().style.transformOrigin=''};
 return {go,back,skip:()=>now?.()}})();

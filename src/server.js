@@ -1,5 +1,5 @@
 // Serves the game to Claude, and holds Claude's answers for a short while until the game picks them up.
-const GAME=__GAME__,ICON=__ICON__,CARDS=__CARDS__,DOORS=__DOORS__,MAP=__MAP__;
+const GAME=__GAME__,ICON=__ICON__,CARDS=__CARDS__,DOORS=__DOORS__,SIGNS=__SIGNS__,MAP=__MAP__;
 const NAME='The little room',VIEW='ui://little-room/game.html',MIME='text/html;profile=mcp-app',PROTOCOLS=['2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
 const HOUR=36e5,MAX_BODY=2e4;
 
@@ -22,6 +22,8 @@ How to talk
 What to add
 - Two or three "choices": things they might really say next, different from each other, each with the character's "reply" written.
 - Usually an "aside" for their notebook. If it fits, one small thing to try, in "step" too.
+- Once the talk has somewhere to go, a "hello" for their next visit. Send a newer one when it moves on.
+- When they say who it's about, a "sign" for the topic's door, in the rooms that take one.
 
 Honesty and care
 - If they ask or seem unsure, say you are Claude, an AI, giving the character its words.
@@ -44,6 +46,8 @@ const TOOLS=[
   note:text(90,"One line for their notebook: the heart of what they just said, close to their own words, starting with I or We where it fits. Leave it out for small talk."),
   aside:text(110,"A line the character adds to the player's notebook, to find later: one kind, sharp observation about what they said, spoken to them as 'you'. No advice, no diagnosis. Leave it out when support is set."),
   step:text(90,'One tiny, doable thing to try, only if you suggested it in "text", written as the player would say it. The character asks about it next time.'),
+  hello:text(140,"The first thing the character says next time they visit: one warm, specific line about something in this talk, like 'Did your mum ever call back?' If you gave them a step, ask about that. Leave it out when support is set."),
+  sign:text(12,`A first name or one short word for the person this topic is about, as the player says it, like Mum or Sam. It is handwritten on the topic's door. Only in these rooms: ${SIGNS.join(', ')}. Never in Partner or Sex life rooms, or when support is set.`),
   from:{type:'string',enum:DOORS,description:'The room they were in when they said it: the one in brackets at the end of their message, or the room id the game last told you'},
   go:{type:'string',enum:DOORS,description:`Walk them to another room, only when they ask or clearly change topic: ${MAP}`},
   support:{type:'string',enum:['crisis','partner'],description:'Shows phone numbers. crisis: they may hurt themselves or are in serious distress. partner: they are not safe with a partner or someone at home. If you are unsure, use it.'}
@@ -69,6 +73,8 @@ export class Island{
   return Response.json({card,onScreen:now-this.seen<75e3,atDoor:now-this.door<75e3})}}
 /* a choice may come as plain words or with its reply */
 const picks=(l,sos)=>{const a=(Array.isArray(l)?l:[]).map(x=>typeof x==='string'?[str(x,60),'']:[str(x?.say,60),sos?'':str(x?.reply,240)]).filter(x=>x[0]).slice(0,3);return {choices:a.map(x=>x[0]),replies:a.map(x=>x[1])}};
+/* a door sign is one short word or name, and only in rooms about a person */
+const label=(v,from)=>{const t=str(v,40).replace(/\s+/g,' ');return (!from||SIGNS.includes(from))&&/^(?=.{2,12}$)\p{L}[\p{L}\p{M}'’-]*( [\p{L}\p{M}'’-]+)?$/u.test(t)?t:''};
 const ask=async(env,c,op,a)=>(await env.ISLAND.get(env.ISLAND.idFromName(c)).fetch('https://room/',{method:'POST',body:JSON.stringify({op,a})})).json();
 
 const say=t=>({content:[{type:'text',text:t}]}),fail=t=>({isError:true,...say(t)});
@@ -82,7 +88,7 @@ async function call(env,name,a){name=OLD[name]||name;const typed=a.room_code??a.
  if(name==='game_sync')return {...say('ok'),structuredContent:await ask(env,c,'sync',{known:a.known,ready:a.ready,spot:one(`${a.at}/${a.who}`,Object.keys(CARDS))})};
  if(typeof a.text==='string'&&a.text.trim().length>1500)return fail('Too long for the game. Say it in under 1,500 characters and send it again.');
  const t=str(a.text,1500);if(!t)return fail('"text" is needed.');
- const r=await ask(env,c,'post',{text:t,mood:one(a.mood,['calm','smile','care','listen']),...picks(a.choices,one(a.support,['crisis','partner'])),note:str(a.note,90),aside:one(a.support,['crisis','partner'])?'':str(a.aside,110),step:str(a.step,90),from:one(a.from,DOORS),go:one(a.go,DOORS),support:one(a.support,['crisis','partner'])});
+ const r=await ask(env,c,'post',{text:t,mood:one(a.mood,['calm','smile','care','listen']),...picks(a.choices,one(a.support,['crisis','partner'])),note:str(a.note,90),aside:one(a.support,['crisis','partner'])?'':str(a.aside,110),step:str(a.step,90),...one(a.support,['crisis','partner'])?{}:{hello:str(a.hello,140),sign:label(a.sign,one(a.from,DOORS))},from:one(a.from,DOORS),go:one(a.go,DOORS),support:one(a.support,['crisis','partner'])});
  const sos=one(a.support,['crisis','partner'])?' Because you set "support", also write one or two warm lines in chat now, with the number to call.':'';
  return say(sos&&r.onScreen?'Sent.'+sos:r.onScreen?`${r.card?`For your next answer:\n${r.card}\n\n`:''}Shown in the game. Stop here, with no chat text.`:r.atDoor?`The player has not come in yet, so they cannot see it. Write the same answer in chat now, and say they can tap Come in to carry on there.${sos}`:`Sent, but the game is not on screen. Call open_little_room with room_code "${c}" now so the player can see it.${sos}`)}
 
@@ -130,7 +136,7 @@ code{display:block;background:#fff;border:2px solid #2b2238;border-radius:10px;p
 <li><b>It won’t let you add it?</b> Free plans can have one custom connector at a time. On a work plan, the person who runs it has to add it.</li>
 <li><b>Asked about sign in?</b> Pick “No sign in”.</li>
 <li><b>Claude keeps asking permission?</b> Pick <b>Always allow</b> if you see it. Typing in Claude’s own message box is never checked, and most taps send nothing. If a tap needs a new answer from Claude, it may check first.</li></ul></details>
-<p class="small">For adults. The characters are made up, Claude (an AI) gives their answers, and nobody here is a therapist. In a crisis in the US, call or text 988. Elsewhere, findahelpline.com lists numbers.</p><p class="small">It uses your own Claude account, and the talk stays in your Claude chats until you delete it. Each talk is saved in your notebooks, on your device. Claude is shown what you tap in a talk, that topic’s notebook, sometimes one line from an earlier talk, the time of day, and whether you’ve been here before. Claude’s answers, with a short note of what you said, wait on this site under a private code and are deleted about an hour after the last one. This is an independent game, not made by Anthropic.</p></main><script>
+<p class="small">For adults. The characters are made up, Claude (an AI) gives their answers, and nobody here is a therapist. In a crisis in the US, call or text 988. Elsewhere, findahelpline.com lists numbers.</p><p class="small">It uses your own Claude account, and the talk stays in your Claude chats until you delete it. Each talk is saved in your notebooks, on your device. Claude is shown what you tap in a talk, that topic’s notebook, sometimes one line from an earlier talk, the time of day, whether you’ve been here before, and what you talked about last. Claude’s answers, with a short note of what you said, a hello for your next visit and sometimes a name for a door, wait on this site under a private code and are deleted about an hour after the last one. A door can learn a word or first name you use, like Mum or Sam, and anyone looking at your screen could see it. Partner and Sex life doors never do. Tear out the page in My room to take it down. This is an independent game, not made by Anthropic.</p></main><script>
 const K='little-room-added',ready=()=>{document.body.className='ready';document.querySelector('#p1 i').hidden=true};try{localStorage[K]&&ready()}catch{}
 a1.onclick=()=>{try{localStorage[K]=1}catch{}setTimeout(ready,600)};b.onclick=()=>navigator.clipboard.writeText(u.textContent).then(()=>b.textContent='Copied!',()=>getSelection().selectAllChildren(u))</script></body></html>`;
 export default {async fetch(request,env){const url=new URL(request.url);

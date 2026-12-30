@@ -31,10 +31,13 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
   - Suggestions after Claude answers: written by the player's own Claude during the talk.
     Each one arrives with its reply attached (`choices` in `src/server.js`), and the game
     shows that reply when it is tapped.
-  - This goes one step ahead only. After a tapped reply, the topic's own suggestions come
-    back until the player types or taps "What do you think?".
+  - After a ready-made reply, the suggestions must answer the question just asked. For our own
+    replies they are the topic's `f` list in `src/words.js`: one list for each answer in `a`,
+    each item `[tap, reply, face, notebook line]`, and an empty list for a help answer.
+  - After a follow-up, after a reply Claude wrote ahead, or where `f` is missing, they are "What do
+    you think?", "I'm not sure" and "Something else", which brings back the topic's unused answers.
   - If a suggestion has no reply, or the words sound serious, the tap goes to Claude.
-- Suggestions wait three beats after the last word is written or read out (`BEAT` in
+- Suggestions wait one beat after the last word is written or read out (`BEAT` in
   `src/game.js`), then rise one at a time: one beat after a short one, up to three after a
   long one. "or say it your own way" comes last, in bold. They are gone while the player types.
 - If there are more suggestions than fit, they take turns. Scrolling up and down over them
@@ -46,7 +49,26 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
 - The "allow all permissions" line hides itself after Claude's first answer.
 - Every talk saves itself. My room holds only the notebooks, help and "Empty everything".
 - Keep the space above Claude's text box empty. Claude's chat bar can cover it.
-- Work, Health and Money stay as "Soon".
+- Doors marked `soon` in `src/words.js` stay shut and dim, and only rattle. Work, Health and Money
+  open together, on the same day. To open one, take `soon` away and give its host a card.
+- Shown names: robot is Pip, mara is Rosa, ines is Hana, theo is Quentin, odell is Victor. The ids
+  never change, because saved notebooks use them.
+- Coming back: whoever you talked to last waits in the front hall with the notebook (`expect` in
+  `src/game.js`), for 60 days. Not after a serious talk. No extra button. Partner and Sex life topics
+  are not named out loud there.
+- Claude writes a `hello` for the next visit during the talk. It is used once. Without one, or if
+  it is old, the lines in `AGAIN` take turns.
+- Signs learn people: `sign` is one short word or name, handwritten on the topic's door. Only topics
+  with `person` in `src/words.js`, and never Partner or Sex life. The server and the game both check.
+- Small rewards have no words, points or streaks: the rain eases with the mood (`light`), and
+  "I tried it" gets a clink, a warmer lamp and the cat looking up.
+- Never ask what they call their partner. `learn` picks it up only from the player's own plain words,
+  not from "my ex-husband" or "my brother's wife".
+- The welcome is one short card that fits a small phone without scrolling: age, crisis number, one line
+  about privacy. Everything else is one tap away, in `<template id="small">` in `src/index.html`.
+- In a talk the wall runs up behind the header, and the topic's name hangs on it like a sign.
+- On a very small phone (`tiny` in `src/style.css`) the header is one line, so the room gets the space.
+  Signs grow until they can be read.
 - Swiping sideways moves between places. Up and down is kept free for other games later.
 - Removed on purpose: keepsakes, weekly letter, roof, character stories, candle, notepad,
   sticky notes, ribbon, envelope, quiet minute, paper slip, changing the host.
@@ -54,7 +76,9 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
 ## Must always be true
 - Help numbers show at once, are easy to reach, and are never read out loud. This includes
   when the keyboard is up.
-- If someone may be in danger, what they said is not kept in the notebook.
+- If someone may be in danger, what they said is not kept in the notebook. No hello, name on a door or
+  person waiting comes from that talk, and the rain never brightens while numbers show.
+- Tearing out a page takes its hello and its name on the door with it.
 - Serious words always go to Claude, never to a reply written ahead.
 - The characters are not therapists. The game is for adults. No flirting or explicit content.
 - Players' notebooks survive every update. They live on the player's device under
@@ -70,7 +94,8 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
   game opens. Keep them short, or Claude writes in the chat and covers the picture.
 - Claude only gets the card for the character (`PEOPLE`) and topic (`TOPICS`) on screen, both
   in `src/words.js`. `about()` in `src/game.js` puts them in the quiet note. Don't send all of
-  them at once. Theo and Odell need cards before their rooms open.
+  them at once. Quentin, Victor, Yasmin, Freya, Kofi and Charlie need cards before their rooms open.
+  Charlie is written without he or she.
 - Answers should notice something first, and most, not all, end with a question. When a talk
   winds down the character says they're here for the player: never tells them to go, never
   pushes for more.
