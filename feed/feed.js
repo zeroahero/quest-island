@@ -153,4 +153,6 @@ return {get away(){return at!==home},get game(){return GAMES[at].id},get p(){ret
   addEventListener('resize',()=>{if(glide){stopGlide();if(near)land();beside(0);y=0;settle()}draw();setTimeout(()=>live[at]?.game?.size?.(),60)});gripSoon()},
  /* they have just come in: the bar is there for a moment, like in any feed */
  hello(){if(!greeted&&ok()&&at===home&&!p&&!glide&&!dragging){greeted=true;if(!room.talking()&&!room.busy())bar(true,0,true)}},
+ /* a talk opened by itself, without a tap: the names make room for the suggestions */
+ clear(){if(at===home)barNow()},
  get sound(){return loud},loud:setLoud}})();
