@@ -88,12 +88,12 @@ const swing=(g,to,ms=260)=>{const from=+g.querySelector(':scope>.slab').dataset.
 const slam=(g,ms=150)=>{const from=+g.querySelector(':scope>.slab').dataset.t,t0=performance.now(),id=g.swing=(g.swing||0)+1;
  return new Promise(done=>{const step=()=>{if(g.swing!==id||!g.isConnected)return done();const p=Math.min(1,(performance.now()-t0)/ms);setDoor(g,from*(1-p*p));if(p<1)return requestAnimationFrame(step);
   g.animate([0,-2.5,2,-1.2,0].map(x=>({transform:`translate(${x}px,${Math.abs(x)*.4}px)`})),{duration:190});done()};requestAnimationFrame(step)})};
-window.Doors={swing,slam,rattle,OPEN,WIDE,at:(room,id)=>{const i=PLACES[room]?.doors?.indexOf(id)??-1;if(i<0)return null;const [x,y]=middle(i);return {i,side:SLOT[i][0],foot:[x,y],mid:[x,y-DH/2],hole:hole(i)}}};
+window.Doors={set:setDoor,swing,slam,rattle,OPEN,WIDE,at:(room,id)=>{const i=PLACES[room]?.doors?.indexOf(id)??-1;if(i<0)return null;const [x,y]=middle(i);return {i,side:SLOT[i][0],foot:[x,y],mid:[x,y-DH/2],hole:hole(i)}}};
 
 // ---------- people and animals ----------
 let hand='';                                                                  // the arm that pats the seat is drawn with the sofa, not with the chair
 const host=(who,book,waits)=>{const s=Portrait.sit(who,{book,pose:waits?'wait':'pat'});hand=s.arm&&`<g pointer-events="none">${at(2.9,2.6,1.02,s.arm)}</g>`;
- return `<g data-host role="button" tabindex="0" aria-label="Sit and talk with ${esc(PEOPLE[who]?.name||who)}">${at(2.9,2.6,1.02,s.body)}</g>`};
+ return `<g data-host data-cover="${book}" role="button" tabindex="0" aria-label="Sit and talk with ${esc(PEOPLE[who]?.name||who)}">${at(2.9,2.6,1.02,s.body)}</g>`};
 const you=`<g ${ST}><path d="M-27 6C-30 -36 -16 -46 0 -46S30 -36 27 6Z" fill="#ffd04a"/><path d="M-18 -66C-20 -88 -10 -98 2 -98S23 -88 21 -66C20 -50 12 -44 1 -44S-17 -50 -18 -66Z" fill="#5a3426"/></g>`;
 const FUR='#9a94b5';
 const catSits=`<g ${ST}><path class="tail" d="M10 -4q12 1 9 -11" fill="none" stroke-width="8"/><path d="M10 -4q12 1 9 -11" fill="none" stroke="${FUR}" stroke-width="3.4"/><path d="M-11 0Q-13 -18 0 -20T11 0Z" fill="${FUR}"/><path d="M-4 0q-2 -11 4 -11t4 11z" fill="#fff" stroke-width="1.8"/><path d="M-12 -24L-12 -38L-5 -33H5L12 -38V-24Q10 -15 0 -15T-12 -24Z" fill="${FUR}"/><path d="M-6 -26h.1M6 -26h.1" stroke-width="4.4"/><path d="M-2 -21.500L0 -20L2 -21.500" fill="none" stroke-width="2"/></g>`;
@@ -106,7 +106,9 @@ const chair=(col,person)=>box(1.9,1.6,0,2,.5,2.3,col)+box(1.9,2.1,0,2,1.3,.9,mix
 const pad=c=>{const q=(...a)=>P(...a).map(n=>n.toFixed(1)).join(' '),z=.85,[x,y]=P(3.5,4.64,z+.26),X=x.toFixed(1),Y=y.toFixed(1),
   cush=(a,b,k)=>`<g${k?' class="plump"':''} style="transform-origin:${P((a+b)/2,5.2,z).map(n=>n.toFixed(1)+'px').join(' ')}"><path d="M${q(a,5.5,z)}L${q(a,4.34,z+.2)}Q${q(a,4.28,z+.3)} ${q(a+.1,4.28,z+.3)}Q${q((a+b)/2,4.26,z+.38)} ${q(b-.08,4.28,z+.3)}Q${q(b,4.28,z+.28)} ${q(b,4.4,z+.28)}L${q(b,5.5,z+.28)}Z" fill="${shade(c)}"/><path d="M${q(a+.2,4.46,z+.3)}Q${q((a+b)/2,4.42,z+.36)} ${q(b-.2,4.46,z+.3)}" fill="none" stroke="${shade(mix(c,.4))}" stroke-width="2.6"/></g>`;
  return `<g class="pad" ${ST}>${cush(2.04,3.1)}${cush(3.1,4.28,1)}<g class="flat"><ellipse cx="${X}" cy="${Y}" rx="12.5" ry="6" fill="${shade(mix(c,-.32))}" stroke="none"/></g><path class="puff" style="transform-origin:${X}px ${Y}px" d="M${x-15} ${y-4}l-6 -4M${x+13} ${y-7}l5 -5M${x+17} ${y}l7 -1M${x+13} ${y+6}l5 4" fill="none" stroke-width="3"/></g>`};
-const sofa=col=>box(2,4.3,0,2.3,1.1,.85,col)+box(1.65,4.3,0,.4,1.5,1.25,mix(col,-.15))+pad(mix(col,.12))+hand+`<g data-you>${at(2.62,5.15,1,you)}</g>`+box(2,5.4,0,2.3,.4,1.5,col)+box(4.3,4.3,0,.4,1.5,1.25,mix(col,-.15));
+const sofa=col=>box(2,4.3,0,2.3,1.1,.85,col)+box(1.65,4.3,0,.4,1.5,1.25,mix(col,-.15))+pad(mix(col,.12))+hand+`<g data-you>${at(2.62,5.15,.92,Walker.seated())}</g>`+box(2,5.4,0,2.3,.4,1.5,col)+box(4.3,4.3,0,.4,1.5,1.25,mix(col,-.15));
+// the furniture in named groups, so the walk (together.js) can put people behind it and in front of it. Any room gets this by itself
+const pc=(n,b)=>b?`<g data-p="${n}">${b}</g>`:'';
 const rug=(f,l)=>{const [x,y]=P(3.5,3.7);return `<ellipse cx="${x}" cy="${y}" rx="106" ry="58" fill="${shade(f)}" ${ST}/><ellipse cx="${x}" cy="${y}" rx="86" ry="46" fill="none" stroke="${shade(l)}" stroke-width="4"/>`};
 const mug=(f='#fff')=>`<g ${ST}><path d="M9 -13q10 0 7 7q-3 4 -9 2" fill="none"/><path d="M-10 -16H10V-4Q8 3 0 3T-10 -4Z" fill="${f}"/></g>`;
 const pot=(leaf,f,k=1)=>`<g transform="scale(${k})" ${ST}><g fill="${shade(leaf)}"><path d="M0 -14Q-24 -20 -22 -40Q-4 -36 0 -14ZM0 -14Q24 -22 23 -42Q3 -38 0 -14ZM0 -14Q-10 -38 1 -56Q11 -38 0 -14Z"/></g><path d="M-12 -17H12L9 0H-9Z" fill="${shade(f)}"/></g>`;
@@ -206,8 +208,8 @@ window.Room=(id,opts={})=>{
   const some=PLACES[id].doors.some(d=>PLACES[d].soon),lamp=L.lamp(on),corner=L.front?'':lamp[0];       // the hall lamp stands on its own table at the front
   // the doors in the corner are drawn last, so they swing out in front of the others
   body='<g class="far">'+shell(L.wall,L.floor,L.tile,L.pattern)+(L.behind?.()||'')+(L.top?.(on)||'')+trim+[0,3,1,2].map(i=>door(PLACES[id].doors[i],i,o.lit[PLACES[id].doors[i]],o.open&&!PLACES[PLACES[id].doors[i]].soon?OPEN:0,o.open&&some&&!PLACES[PLACES[id].doors[i]].soon,o.signs?.[PLACES[id].doors[i]])).join('')+signs(PLACES[id].doors,o)
-   +corner+(corner?warm(lamp):'')+rug(...L.rug)+'</g><g class="near">'+chair(L.chair,host(o.who,o.book||L.book,!!o.book))
-   +(L.chairCat?cat(P(4.05,2.7,1.45)):'')+L.side(o)+sofa(L.sofa)+(L.sofaCat?cat(P(4.5,5,1.25)):'')+(L.front?L.front()+lamp[0]+warm(lamp):'')+(L.cat?.()||'')+(L.end?.()||'')+'</g>'}
+   +pc('corner',corner&&corner+warm(lamp))+rug(...L.rug)+'</g><g class="near">'+pc('seat',chair(L.chair,host(o.who,o.book||L.book,!!o.book)))
+   +pc('mid',L.chairCat?cat(P(4.05,2.7,1.45)):'')+pc('side',L.side(o))+pc('sofa',sofa(L.sofa))+pc('rest',(L.sofaCat?cat(P(4.5,5,1.25)):'')+(L.front?L.front()+lamp[0]+warm(lamp):'')+(L.cat?.()||'')+(L.end?.()||''))+'</g>'}
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 158 414 496"><defs><radialGradient id="glow${uid}"><stop offset="0" stop-color="#ffe08a" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc56b" stop-opacity=".38"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></radialGradient></defs>
  <ellipse cx="215" cy="634" rx="172" ry="18" fill="${dark?'#0d0f2b':INK}" opacity="${dark?.4:.17}"/>${body}</svg>`};
 
