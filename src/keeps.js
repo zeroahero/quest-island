@@ -1,4 +1,4 @@
-// The sixteen little things a finished talk leaves behind.
+// One small thing for each topic: it stands behind the person when you talk, and marks that notebook.
 // Keepsake(name) gives an SVG <g>: origin at the bottom centre, about 40 wide by 44 tall.
 (()=>{
 const CREAM='#fffaf0',RED='#e8674f',GOLD='#ffd04a',BLUE='#5d6fc0',TEAL='#3fa7a0',WOOD='#b97a4b';

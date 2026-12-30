@@ -2,7 +2,7 @@
 const Link=(()=>{
 const SEEN='little-room-seen',touch=matchMedia('(pointer:coarse)'),nap=ms=>new Promise(r=>setTimeout(r,ms));
 const L={on:false,code:'',big:false,below:false,tell:async()=>{},send:async()=>false};
-let tallest=0,app,h,known=0,mode='inline',stay=false,timer=0,polling=false,touched=Date.now(),eager=0,told='',lost=0;
+let tallest=0,wide=0,app,h,known=0,mode='inline',stay=false,timer=0,polling=false,touched=Date.now(),eager=0,told='',lost=0;
 const seen=()=>{try{const l=JSON.parse(localStorage.getItem(SEEN));return Array.isArray(l)?l.filter(x=>x&&typeof x.code==='string'):[]}catch{return []}},keep=()=>{try{localStorage.setItem(SEEN,JSON.stringify([{code:L.code,known},...seen().filter(x=>x.code!==L.code)].slice(0,12)))}catch{}};
 const caps=()=>app.getHostCapabilities()||{};
 
@@ -25,8 +25,9 @@ const fit=m=>{const c=app.getHostContext()||{},i=c.safeAreaInsets||{},d=document
  for(const [k,n] of [['--c-bg','--color-background-primary'],['--c-ink','--color-text-primary'],['--c-line','--color-border-primary']])typeof v[n]==='string'?d.style.setProperty(k,v[n]):d.style.removeProperty(k);
 mode=m||c.displayMode||mode;L.big=mode==='fullscreen';
  const phone=L.big&&touch.matches&&i.top>0,can=(c.availableDisplayModes||[]).includes('fullscreen');L.below=phone;
- tallest=Math.max(tallest,innerHeight);const kb=touch.matches&&document.activeElement?.id==='mine'&&innerHeight<tallest-140;d.classList.toggle('kb',kb);
- d.style.setProperty('--st',(i.top||0)+'px');d.style.setProperty('--sb',(kb?0:phone?Math.max(innerWidth>=600&&innerHeight>=600?206:142,(i.bottom||0)+22):i.bottom||0)+'px');
+ /* the keyboard is up: the picture shrinks, so only the face and what they say stay */
+ if(innerWidth!==wide){wide=innerWidth;tallest=0}tallest=Math.max(tallest,innerHeight);L.keys=phone&&innerHeight<tallest-140;d.classList.toggle('keys',L.keys);
+ d.style.setProperty('--st',(i.top||0)+'px');d.style.setProperty('--sb',(phone?Math.max(innerWidth>=600&&innerHeight>=600?206:142,(i.bottom||0)+22):i.bottom||0)+'px');
  L.poster=!L.big&&touch.matches&&can&&!stay;d.classList.toggle('poster',L.poster);document.getElementById('full').hidden=L.big||!can;
  if(!L.big)app.sendSizeChanged({height:Math.min(L.poster?440:700,c.containerDimensions?.maxHeight||700)}).catch?.(()=>{});h.fit()};L.refit=()=>fit(mode);
 L.full=async()=>{let m;try{m=await app.requestDisplayMode({mode:'fullscreen'})}catch{}if(m?.mode!=='fullscreen')stay=true;fit(m?.mode)};

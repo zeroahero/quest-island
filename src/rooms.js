@@ -1,4 +1,4 @@
-// The rooms you walk through, the doors between them, and the hidden roof.
+// The rooms you walk through and the doors between them.
 // Exposes Room(id, options), Doors (where each door is, and how it swings) and Roof(options).
 (()=>{
 // ---------- a tiny isometric kit: x runs along the right wall, y along the left wall, z is up ----------
@@ -84,7 +84,7 @@ const host=(who,book)=>{
  const [legs,shoe]=LEGS[who]||LEGS.mara,robot=who==='robot',id='sit'+uid,bust=typeof Portrait==='function'?Portrait(who,'calm'):'';
  const low=robot?`<g fill="none" stroke="${INK}" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 0l-16 12v28M10 2l-10 18v26" stroke-width="8"/><path d="M-30 40h8M-4 46h9" stroke-width="9"/></g>`
   :`<g ${ST}><path d="M-14 0l-14 14v26h15v-20l14 -10zM6 2l-8 18v27h15v-22l12 -14z" fill="${legs}"/><path d="M-30 40h17v7h-23q0 -5 6 -7zM-4 47h17v7h-23q0 -5 6 -7z" fill="${shoe}"/></g>`;
- return `<g data-host role="button" tabindex="0" aria-label="Say hello to ${esc(PEOPLE[who]?.name||who)}"><clipPath id="${id}"><path d="M0 -40H300V268Q284 316 214 322H92Q16 316 0 268Z"/></clipPath>${at(2.9,2.6,1.1,`<g transform="translate(0 -4)">${low}<g transform="scale(${robot?.33:.35}) translate(-150 -320)"><g clip-path="url(#${id})">${bust}<path d="M0 268Q16 316 92 322H214Q284 316 300 268" fill="none" stroke="${INK}" stroke-width="15"/></g></g></g>`)}
+ return `<g data-host role="button" tabindex="0" aria-label="Sit and talk with ${esc(PEOPLE[who]?.name||who)}"><clipPath id="${id}"><path d="M0 -40H300V268Q284 316 214 322H92Q16 316 0 268Z"/></clipPath>${at(2.9,2.6,1.1,`<g transform="translate(0 -4)">${low}<g transform="scale(${robot?.33:.35}) translate(-150 -320)"><g clip-path="url(#${id})">${bust}<path d="M0 268Q16 316 92 322H214Q284 316 300 268" fill="none" stroke="${INK}" stroke-width="15"/></g></g></g>`)}
   <g transform="translate(187 420) rotate(-8)" ${ST}><rect width="50" height="29" rx="3" fill="${book}"/><path d="M4 3h42v22H4z" fill="#fffaf0" stroke-width="1.8"/><path d="M25 3v22M9 10h11M9 16h9M30 10h11" stroke-width="1.8"/></g></g>`};
 const you=`<g ${ST}><path d="M-27 6C-30 -36 -16 -46 0 -46S30 -36 27 6Z" fill="#ffd04a"/><path d="M-18 -66C-20 -88 -10 -98 2 -98S23 -88 21 -66C20 -50 12 -44 1 -44S-17 -50 -18 -66Z" fill="#5a3426"/></g>`;
 const FUR='#9a94b5';
@@ -139,17 +139,15 @@ const WALLS={
  dusk:(d,l)=>`<path d="M1.500 -218H214.500V-120Q108 -165 1.500 -120Z" fill="${d}" opacity=".6"/>`};
 
 const leafy=(d,l)=>each(34,i=>{const x=8+(i*53)%204,y=-10-(i*37)%200;return `<path d="M${x-9} ${y}q4 -11 9 -3q6 -8 10 3" fill="none" stroke="${i%3?d:l}" stroke-width="3.4" stroke-linecap="round"/>`})+each(9,i=>{const x=12+(i*71)%196,y=-24-(i*59)%176;return `<circle cx="${x}" cy="${y}" r="4.4" fill="${['#ffc4da','#fffaf0','#ffd04a'][i%3]}" stroke="${INK}" stroke-width="1.500"/>`});
-const post=(o,x,y,z,b)=>o.letter?touch('letter','A letter for you',...P(x,y,z-.2),put(P(x,y,z),`<g transform="translate(0 2) rotate(-6)" ${ST}><path d="M-17 -25H17V0H-17Z" fill="#fffaf0"/><path d="M-17 -25L0 -10L17 -25" fill="none"/><circle cy="-10" r="4" fill="#e8674f" stroke-width="2"/></g>`)):at(x,y,z,b);
 // ---------- what makes each room its own place ----------
-const SPOTS=[P(2.75,5.7),P(4.2,5.7),P(5.55,3.6),P(5.65,5.5)];     // where keepsakes stand, one for each last door
 const LOOK={
  hall:{wall:'#cdbbec',floor:'#e2ad7c',pattern:WALLS.dado,rug:['#f3d9ef','#d9a9d2'],chair:'#7c5cbf',sofa:'#4fa79b',book:'#4c8fd6',lamp:on=>tableLamp(5.4,4.4,.8,on),cat:()=>cat(P(5.5,2.75)),
-  side:o=>sideTable(4.75,1.65,.95,'#d99a62')+post(o,5.15,2.05,.95,mug()),
+  side:o=>sideTable(4.75,1.65,.95,'#d99a62')+at(5.15,2.05,.95,mug()),
   front:()=>sideTable(5,4,.8,'#d99a62')},
  kitchen:{wall:'#a9d3e6',floor:'#fdf6e6',tile:'#8fb9d6',pattern:WALLS.tiles,rug:['#ffd9cf','#e8674f'],chair:'#e8a13f',sofa:'#d9604a',book:'#58b37c',lamp:potRack,cat:()=>cat(P(5.75,3.05)),
-  side:o=>stove()+sideTable(5,4,.8,'#c98a4f')+post(o,5.4,4.4,.8,mug('#ffd04a'))},
+  side:o=>stove()+sideTable(5,4,.8,'#c98a4f')+at(5.4,4.4,.8,mug('#ffd04a'))},
  garden:{wall:'#79b56c',floor:'#b5d97f',pattern:leafy,rug:['#fff3dc','#e8674f'],chair:'#b98a52',sofa:'#4f8f88',book:'#f0b93a',lamp:floorLamp,top:bulbs,cat:()=>cat(P(5.5,5.4)),
-  side:o=>at(4.3,1.35,0,pot('#4f9a6b','#e8674f',1))+at(4.75,1.9,0,pot('#6bb37c','#ffd04a',.8))+at(5.5,2.5,0,pot('#3f8f68','#fffaf0',.75))+sideTable(5,4,.8,'#c98a4f')+post(o,5.4,4.4,.8,mug('#fff'))},
+  side:o=>at(4.3,1.35,0,pot('#4f9a6b','#e8674f',1))+at(4.75,1.9,0,pot('#6bb37c','#ffd04a',.8))+at(5.5,2.5,0,pot('#3f8f68','#fffaf0',.75))+sideTable(5,4,.8,'#c98a4f')+at(5.4,4.4,.8,mug('#fff'))},
  rel:{wall:'#f0a58c',floor:'#c98256',pattern:WALLS.dado,rug:['#ffe3cf','#e8a98f'],chair:'#b5483f',sofa:'#8b5a9e',book:'#e8674f',lamp:floorLamp,top:bulbs,cat:()=>cat(P(5.45,4.4)),
   side:()=>at(4.05,1.3,0,pot('#4f9a6b','#fffaf0',1))+sideTable(4.8,1.75,.8,'#a9653f')+at(5.2,2.15,.8,mug('#ffd04a'))},
  family:{wall:'#a9d8bd',floor:'#fbf1dc',tile:'#e9b48a',pattern:WALLS.tiles,rug:['#ffe08a','#e8674f'],chair:'#d9604a',sofa:'#c98a4f',book:'#58b37c',lamp:potRack,side:stove},
@@ -170,69 +168,36 @@ const season=(s,dark)=>{
  if(s==='autumn'){const c=['#e8674f','#f0b93a','#d9824a'];o=spots(7,(x,y,i)=>i%3===1?'':leaf(x,y,i*47,c[i%3])+leaf(x+7,y+3,i*80+30,c[(i+1)%3]))+[[16,360],[30,470],[70,590],[120,628],[404,350],[412,470],[360,600],[310,626]].map(([x,y],i)=>`<g class="leaf">${leaf(x,y,i*55,c[i%3])}</g>`).join('')}
  return `<g pointer-events="none">${o}</g>`};
 
-const ladder=()=>touch('ladder','A ladder going up',214,346,`<g fill="none" stroke-linecap="round"><path d="M205 172V340M223 172V340" stroke="${INK}" stroke-width="6.5"/><path d="M205 172V340M223 172V340" stroke="#f3e2c2" stroke-width="2.4"/>${each(8,i=>`<path d="M203 ${190+i*20}h22" stroke="${INK}" stroke-width="7.500"/><path d="M203 ${190+i*20}h22" stroke="#d99a62" stroke-width="3.200"/>`)}</g>`,40,186);
-
 // ---------- your own room ----------
-const KEEPS=Object.values(PLACES).map(p=>p.keep).filter(Boolean);
 const mine=(o,on)=>{
- const spots=[];                                         // eight on each wall, in two rows
- for(const z of [4.5,2.85])for(const w of [0,1])for(const k of [5.2,3.8,2.4,1])spots.push(w?[6.2-k,.3,z]:[.3,k,z]);
- const board=(z,w)=>w?box(.5,0,z-.14,5.3,.55,.14,'#c98a4f'):box(0,.5,z-.14,.55,5.3,.14,'#c98a4f');
- const row=z=>[0,1].map(w=>board(z,w)).join('')+KEEPS.map((k,i)=>{const s=spots[i];if(s[2]!==z)return '';const p=P(...s);
-  return o.keeps.includes(k)?`<g data-keep="${k}">${put(p,Keepsake(k))}</g>`:`<ellipse cx="${p[0]}" cy="${p[1]}" rx="11" ry="5" fill="${INK}" opacity=".16"/>`}).join('');
+ // one notebook for each topic, standing on two shelves round the corner. Its little picture is the thing on that person's shelf when you talk
+ const spots=[];for(const z of [4.45,2.8])for(const w of [0,1])for(const k of w?[1.35,2.6,3.85,5.1]:[5.1,3.85,2.6,1.35])spots.push([w,k,z]);
+ const board=(z,w)=>w?box(.5,0,z-.14,5.3,.6,.14,'#c98a4f'):box(0,.5,z-.14,.6,5.3,.14,'#c98a4f');
+ const note=(id,i)=>{const [w,k,z]=spots[i],q=PLACES[id],p=(a,h,o=0)=>w?P(k+a,.3+o,z+h):P(.3+o,k+a,z+h),c=q.color||'#a58fd0',f=(a,b,d,e,col)=>`<path d="M${p(a,d)}L${p(b,d)}L${p(b,e)}L${p(a,e)}Z" fill="${col}" ${ST}/>`,m=p(0,.3,.02);
+  return `<g data-book="${id}" role="button" tabindex="0" aria-label="${esc(q.q?q.name:'Just talking')} notebook"><path d="M${p(-.47,1.33)}L${p(-.47,1.33,-.22)}L${p(.47,1.33,-.22)}L${p(.47,1.33)}Z" fill="#fffaf0" ${ST}/>${f(-.47,.47,0,1.33,c)}${f(-.47,-.32,0,1.33,mix(c,-.2))}<g transform="translate(${m}) skewY(${w?30:-30}) scale(.62)">${q.keep?`<circle cy="-21" r="25" fill="#fffaf0" opacity=".9"/>${Keepsake(q.keep)}`:''}</g></g>`};
+ const row=z=>[0,1].map(w=>board(z,w)).join('')+o.books.filter(id=>id!=='hall').map((id,i)=>spots[i][2]===z?note(id,i):'').join('');
  const lamp=tableLamp(5.35,.8,.85,on),rugAt=`cx="186" cy="534"`;
  const bed=box(2.3,.25,0,2.2,.3,1.75,'#a9714b')+box(2.3,.55,0,2.2,3,.7,'#fff3dc')+box(2.55,.7,.7,1.7,.7,.28,'#ffffff')+box(2.3,1.6,.7,2.2,1.95,.22,'#7fb6e8')+box(2.3,1.6,.92,2.2,.4,.06,'#fff3dc')+box(2.3,3.55,0,2.2,.18,1.05,'#a9714b');
- return {lamp,body:row(4.5)+row(2.85)+`<ellipse ${rugAt} rx="90" ry="44" fill="${shade('#ffe3cf')}" ${ST}/><ellipse ${rugAt} rx="73" ry="34" fill="none" stroke="${shade('#e8674f')}" stroke-width="4"/>`
+ return {lamp,body:row(4.45)+row(2.8)+`<ellipse ${rugAt} rx="90" ry="44" fill="${shade('#ffe3cf')}" ${ST}/><ellipse ${rugAt} rx="73" ry="34" fill="none" stroke="${shade('#e8674f')}" stroke-width="4"/>`
   +at(.75,3.6,0,pot('#4f9a6b','#e8674f',.95))+bed+cat(P(3.4,2.75,1),catSleeps)+box(4.95,.4,0,.8,.8,.85,'#d99a62')+lamp[0]
-  +box(1.6,4.55,0,1.3,1.1,.4,'#8b5a9e')+at(2.25,5.1,.42,you)+at(5.3,3.6,0,mug('#ffd04a'))}};
+  +box(1.6,4.55,0,1.3,1.1,.4,'#8b5a9e')+at(2.25,5.1,.42,you)+(o.books.includes('hall')?`<g data-book="hall" role="button" tabindex="0" aria-label="Just talking notebook">${box(3.35,4.75,0,1,.75,.13,'#fffaf0')}${box(3.3,4.7,.13,1.1,.85,.05,'#a58fd0')}</g>`:'')+at(5.3,3.6,0,mug('#ffd04a'))}};
 
 window.Room=(id,opts={})=>{
- const o={who:PLACES[id]?.who,time:'day',season:'summer',lit:{},keeps:[],wall:'#cdbbec',lamp:true,...opts},on=o.lamp!==false;
+ const o={who:PLACES[id]?.who,time:'day',season:'summer',lit:{},books:[],lamp:true,...opts},on=o.lamp!==false;
  const dark=o.time==='evening'||o.time==='night',L=LOOK[o.scene]||LOOK[id];
  uid++;dusk=dark?(o.time==='night'?.24:.13)+(on?0:.12):0;
  const warm=l=>on?glow(l[1],l[2],dark?112:58,dark?.5:.36):'';
  const trim=season(o.season,dark);                        // behind the signs, so names stay readable
  let body;
- if(!L){const m=mine(o,on);body=shell(o.wall,'#d9a06a')+trim+m.body+warm(m.lamp)}
+ if(!L){const m=mine(o,on);body=shell('#cdbbec','#d9a06a')+trim+m.body+warm(m.lamp)}
  else{
   const lamp=L.lamp(on),corner=L.front?'':lamp[0];       // the hall lamp stands on its own table at the front
-  const mates=PLACES[id].doors.map(d=>PLACES[d].keep),keep=i=>L.side&&o.keeps.includes(mates[i])?`<g data-keep="${mates[i]}">${put(SPOTS[i],Keepsake(mates[i]))}</g>`:'';
   // the doors in the corner are drawn last, so they swing out in front of the others
   body='<g class="far">'+shell(L.wall,L.floor,L.tile,L.pattern)+(L.behind?.()||'')+(L.top?.(on)||'')+trim+[0,3,1,2].map(i=>door(PLACES[id].doors[i],i,o.lit[PLACES[id].doors[i]],o.open?OPEN:0)).join('')+PLACES[id].doors.map(sign).join('')
-   +(id==='hall'&&(o.scene||id)===id&&o.roof?ladder():'')+corner+(corner?warm(lamp):'')+rug(...L.rug)+'</g><g class="near">'+chair(L.chair,host(o.who,L.book))
-   +(L.chairCat?cat(P(4.05,2.7,1.45)):'')+L.side(o)+sofa(L.sofa)+(L.sofaCat?cat(P(4.5,5,1.25)):'')+keep(2)+(L.front?L.front()+lamp[0]+warm(lamp):'')+(L.cat?.()||'')+(L.end?.()||'')+keep(0)+keep(1)+keep(3)+'</g>'}
+   +corner+(corner?warm(lamp):'')+rug(...L.rug)+'</g><g class="near">'+chair(L.chair,host(o.who,L.book))
+   +(L.chairCat?cat(P(4.05,2.7,1.45)):'')+L.side(o)+sofa(L.sofa)+(L.sofaCat?cat(P(4.5,5,1.25)):'')+(L.front?L.front()+lamp[0]+warm(lamp):'')+(L.cat?.()||'')+(L.end?.()||'')+'</g>'}
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 158 414 496"><defs><radialGradient id="glow${uid}"><stop offset="0" stop-color="#ffe08a" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc56b" stop-opacity=".38"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></radialGradient></defs>
  <ellipse cx="215" cy="634" rx="172" ry="18" fill="${dark?'#0d0f2b':INK}" opacity="${dark?.4:.17}"/>${body}</svg>`};
 
 
-// ---------- the roof ----------
-// Join 0-4 for a house, 5-9 for a crescent, 10-13 for a kite.
-const STARS=[[128,196],[178,238],[172,294],[84,294],[78,238],[302,194],[262,230],[254,282],[286,324],[342,332],[206,354],[256,400],[206,468],[156,400]];
-window.Roof=(o={})=>{
- const n=++uid,s=o.season||'summer',rnd=i=>{const v=Math.sin(i*127.1+11)*43758.5;return v-Math.floor(v)};
- const dust=each(150,i=>`<circle cx="${-700+rnd(i)*1830}" cy="${-420+rnd(i+300)*930}" r="${.7+rnd(i+600)}" fill="#cfd3ff" opacity="${.3+rnd(i+900)*.4}"/>`);
- const city=(y0,h,f,seed,w)=>{let out='',x=-720,i=seed;
-  while(x<1150){const bw=w+rnd(i)*34,top=y0-rnd(i+50)*h;out+=`<path d="M${x} 700V${top}h${bw}V700" fill="${f}" stroke="${INK}" stroke-width="2.600"/>`;
-   if(rnd(i+7)>.72)out+=`<path d="M${x+bw/2} ${top}v-18" stroke="${INK}" stroke-width="3"/><circle cx="${x+bw/2}" cy="${top-19}" r="2.600" fill="#ff8f73"/>`;
-   for(let a=x+9;a<x+bw-9;a+=14)for(let b=top+11;b<640;b+=18)if(rnd(a*3+b)>.5)out+=`<rect x="${a}" y="${b}" width="6" height="8" fill="${rnd(a+b)>.75?'#ff9f8a':'#ffe08a'}" opacity="${seed<100?.55:.95}"/>`;
-   x+=bw;i++}return out};
- const string=(a,b)=>{const m=[(a[0]+b[0])/2,(a[1]+b[1])/2+44],q=(t,k)=>(1-t)**2*a[k]+2*t*(1-t)*m[k]+t*t*b[k];
-  return `<path d="M${a}Q${m} ${b}" fill="none" stroke="${INK}" stroke-width="2.600"/>`+each(9,i=>{const t=(i+.5)/9,x=q(t,0),y=q(t,1)+6;return `<circle cx="${x}" cy="${y}" r="13" fill="#ffd98a" opacity=".28"/><circle cx="${x}" cy="${y}" r="4.600" fill="${['#ffe9a8','#ff9f8a','#a8e0d0'][i%3]}" stroke="${INK}" stroke-width="2"/>`})};
- const pole=x=>`<path d="M${x} 672V528" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M${x} 670V530" stroke="#d99a62" stroke-width="3.200" stroke-linecap="round"/>`;
- const star=([x,y],i)=>{const r=i%3?8.5:10.5,d=each(8,k=>{const a=k*Math.PI/4,q=k%2?r*.36:r;return `${k?'L':'M'}${(x+q*Math.sin(a)).toFixed(1)} ${(y-q*Math.cos(a)).toFixed(1)}`});
-  return `<g data-star="${i}" data-x="${x}" data-y="${y}" role="button" tabindex="0" aria-label="Star ${i+1}"><circle cx="${x}" cy="${y}" r="22" fill="#fff" fill-opacity="0"/><circle cx="${x}" cy="${y}" r="15" fill="#fff3c4" opacity=".16"/><path class="shine" d="${d}Z" fill="#fff6d0" stroke="#ffe08a" stroke-width="1.600" stroke-linejoin="round"/></g>`};
- const drift={winter:['#fff','#dfe6ff'],spring:['#ffc4da','#ffe0ec'],summer:['#fff3a8','#ffe98a'],autumn:['#e8674f','#f0b93a']}[s];
- const bits=each(26,i=>{const x=-160+rnd(i+20)*750,y=s==='summer'?500+rnd(i+70)*230:480+rnd(i+70)*260;if(i>15&&s==='summer')return '';
-  return s==='winter'?`<circle class="flake" cx="${x}" cy="${y}" r="${2+rnd(i)*2}" fill="#fff"/>`:s==='summer'?`<g class="firefly"><circle cx="${x}" cy="${y}" r="9" fill="${drift[1]}" opacity=".28"/><circle cx="${x}" cy="${y}" r="2.800" fill="${drift[0]}"/></g>`
-   :`<path class="${s==='spring'?'petal':'leaf'}" transform="translate(${x} ${y}) rotate(${i*50})" d="M-6 0Q0 -7 7 0Q0 7 -6 0Z" fill="${drift[i%2]}" stroke="${INK}" stroke-width="1.500"/>`});
- const snow=s==='winter';
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 760" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="sky${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a40"/><stop offset=".6" stop-color="#2c3068"/><stop offset="1" stop-color="#7a5590"/></linearGradient></defs>
- <rect x="-720" y="-440" width="1870" height="1110" fill="url(#sky${n})"/>${dust}
- ${city(560,56,'#4a4583',10,34)}${city(612,50,'#2f2f63',200,44)}
- <path d="M-720 664H1150V780H-720Z" fill="#8a5a5f" ${ST}/><path d="${each(80,i=>`M${-700+(i>>1)*46+(i%2)*23} ${i%2?738:700}h22`)}" stroke="#75494f" stroke-width="3" stroke-linecap="round"/><path d="M-720 648H1150V672H-720Z" fill="${snow?'#fff':'#c98f86'}" ${ST}/>
- ${pole(34)}${pole(396)}${string([34,530],[396,530])}
- <g ${ST}><path d="M96 690L300 684L352 742L62 750Z" fill="#4fa79b"/><path d="M152 688L132 748M206 687L204 746M256 685L282 744M78 722L330 714" stroke="#ffe08a" stroke-width="4" fill="none"/><path d="M96 690L300 684L352 742L62 750Z" fill="none"/></g>
- <g transform="translate(176 724)">${you}</g><g transform="translate(232 728)">${mug('#e8674f')}</g><g transform="translate(262 724)">${catSits}</g>
- <g transform="translate(346 676)" ${ST}><path d="M0 -26L-20 48M0 -26L22 46M0 -26V52" stroke-width="7"/><path d="M0 -26L-20 48M0 -26L22 46M0 -26V52" stroke="#d99a62" stroke-width="2.600"/><g transform="rotate(-38) translate(0 -34)"><path d="M-36 -7H4V9H-36Z" fill="#a8568c"/><path d="M2 -11H42V13H2Z" fill="#7c5cbf"/><path d="M38 -14H48V16H38Z" fill="#ffd04a"/><path d="M-44 -5H-36V7H-44Z" fill="#ffd04a"/></g></g>
- <g pointer-events="none">${bits}</g><g id="starlines"></g>${STARS.map(star).join('')}</svg>`};
 })();

@@ -8,18 +8,17 @@ It took the place of Quest island, at the same address. The old game is in this 
 
 ## The talk
 
-There is one place to type: Claude's own text box. Things you might say float up out of it as thoughts, and you tap one to say it. Everything else is on the table or in the room:
+There is one place to type: Claude's own text box. Things you might say float up out of it as thoughts, and you tap one to say it. The character thinks for a moment, then answers a letter at a time (tap the speech bubble to finish at once). If no answer comes back, the talk quietly opens up again.
 
-- **The mug:** a quiet minute.
-- **The glowing note:** what the character wrote about what you said. Tap to uncover it.
-- **The ribbon:** keep this talk. They write it down, close the book and put it on the shelf, and the talk goes on.
-- **The shelf:** your saved talks.
-- **Sticky notes and a candle** come out once you have said a few things: one small step for the wall, or something to burn or float away. What you let go of is never saved.
-- **The little door, top left,** or a swipe to the right: the way back. If you leave without the ribbon, your page waits on the table.
+Every talk saves itself, one page a visit, in a notebook for that topic. The notebooks stand on the shelf in **My room**, one swipe from the front hall. Tap one to read it or tear out a page. The characters remember: next time they ask about what you said, or about the small thing you were going to try, and once in a while they bring up a talk from another room.
 
-Words arrive a letter at a time (tap the speech bubble to finish them at once). While you wait, the character listens, writes your words down and thinks, and you can see each step. With sound on they read their lines out loud using the device's own voice, or murmur softly where the device can't. The help screens with phone numbers appear at once and are never read out.
+The only button at the top is the sound. With it on, the characters read their lines out loud using the device's own voice, or murmur where the device can't. The help screens with phone numbers appear at once and are never read out.
 
-A line at the top points up to Claude's own bar, asking the player to allow permissions. Only the player can do that, so the game can't have a button for it. Tap the line to hide it for good.
+A line at the top points up to Claude's own bar and asks the player to allow permissions. Only the player can do that. The line goes away for good when Claude's first answer reaches the game.
+
+## Taps and permission
+
+Claude asks the player before a game may send a message for them, and the game can't switch that off. So most taps send nothing. First questions are ready-made, and for the rest Claude writes the reply behind each suggestion ahead of time. The game plays that reply at once and quietly tells Claude what was said. A tap only sends a message when there is no reply ready, when the words sound serious, or for "What do you think?". Typing in Claude's own box is the player's own message.
 
 ## Play
 
@@ -27,8 +26,7 @@ Open the web address and tap the two buttons: **Add to Claude**, then **Open it*
 
 ## Good to know
 
-- **Fewer permission questions.** Typing in Claude's own message box needs no permission for the message. Thoughts tapped in the game send a message for the player, so Claude may ask each time.
-- **What is kept.** Notebooks, keepsakes and settings stay in the player's browser or app. Claude is shown what they tap in a talk and that topic's notebook, or the whole week's notes if they ask for a longer letter. Claude's answers, with a one-line note of what the player said and the character's line about it, wait on the server under a private code and are deleted about an hour after the last one. The talk itself is an ordinary Claude chat, so it stays in the player's Claude history.
+- **What is kept.** Notebooks and settings stay in the player's browser or app. Claude is shown what they tap in a talk, that topic's notebook and sometimes one line from an earlier talk. Claude's answers, with a one-line note of what the player said and the character's line about it, wait on the server under a private code and are deleted about an hour after the last one. The talk itself is an ordinary Claude chat, so it stays in the player's Claude history.
 - **Care.** It is for adults. The characters are not therapists and never claim to be. If someone may be in danger, the game shows phone numbers and leaves that line out of the notebook.
 - **Before you open it to the public,** add your own privacy notice, with who runs the site and how to reach them.
 

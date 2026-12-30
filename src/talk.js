@@ -138,7 +138,7 @@ const steam=x=>`<g class="steam" fill="none" opacity=".9">${[[INK+'66',8],['#fff
 const mug=(x,y,c,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-1:1} 1)"><ellipse cy="1" rx="21" ry="5" fill="#0003" stroke="none"/><path d="M16 -28q14 0 11 12q-3 7 -12 5" fill="none" stroke-width="8"/><path d="M16 -28q14 0 11 12q-3 7 -12 5" fill="none" stroke="${c}" stroke-width="2.4"/><path d="M-17 -34H17V-14Q15 0 0 0T-17 -14Z" fill="${c}"/><path d="M9 -31H15V-14Q13 -5 6 -3Q10 -12 9 -31Z" fill="#0002" stroke="none"/><ellipse cy="-34" rx="17" ry="4.6" fill="${mix(c,-.12)}"/><ellipse cy="-33.5" rx="12.5" ry="2.6" fill="#8a5638" stroke="none"/></g>`;
 
 // ---------- the person's arms, their notebook and the pen ----------
-const arms=(who,cover,write,bare)=>{
+const arms=(who,cover,write)=>{
  const k=Portrait.look[who]||Portrait.look.robot,flip=b=>`<g transform="translate(430 0) scale(-1 1)">${b}</g>`;
  const arm=k.metal?'<g fill="none"><path d="M124 512C92 530 84 560 98 582Q104 592 158 592" stroke-width="25"/><path d="M124 512C92 530 84 560 98 582Q104 592 158 592" stroke="#b9b4c2" stroke-width="18"/><path d="M90 548l19 5M104 578l-7 17M126 582v19" stroke-width="2.6"/></g><path d="M106 494Q132 482 140 500Q142 522 120 532Q100 528 106 494Z" fill="#f07a5a"/>'
   :`<path d="M88 570L112 566L166 581V602L108 603Q82 600 88 570Z" fill="${k.bare?k.skin:k.sleeve}"/>${k.bare?'':`<path d="M152 577L167 580V603L152 603Z" fill="${k.cuff||mix(k.sleeve,-.18)}"/>`}
@@ -148,33 +148,12 @@ const arms=(who,cover,write,bare)=>{
  const holds=k.metal?'<circle cx="164" cy="592" r="11" fill="#8d86a0"/><path d="M166 582Q184 574 192 584T178 602L166 602Z" fill="#d9d5e0"/><path d="M191 588l-12 1" fill="none" stroke-width="2.4"/>'
   :`<path d="M163 581C174 572 189 576 193 585C196 595 188 603 178 603L163 602Z" fill="${k.skin}"/><path d="M193 587q-7 -3 -12 1M191 594q-6 -2 -11 1" fill="none" stroke-width="2.2"/>`;
  const lines=write?'M160 584h34M158 592h38M157 600h20M226 584h26M226 592h16':'M160 584h30M158 592h38M226 584h28';
- if(bare)return arm+hand+flip(arm+hand);
  return `<path d="M150 572H280L291 615H139Z" fill="${cover}"/><path d="M156 570H274L283 609H147Z" fill="#fffaf0" stroke-width="2.6"/><path d="M215 570V609" stroke-width="2.6"/><path d="${lines}" stroke="#a79fb8" stroke-width="2.4" fill="none"/>${[0,1,2,3].map(i=>`<path d="M210 ${576+i*9}h10" stroke-width="4.4"/>`).join('')}
 ${arm}${hand}${flip(arm)}<g class="pen" style="transform-origin:320px 594px">${`<g transform="translate(${write?-6:0} 0)"><path d="M234 603L262 560" stroke-width="10"/><path d="M237 598L262 560" stroke="#ffd04a" stroke-width="4.6"/>${flip(holds)}</g>`}</g>`};
 
-// ---------- what builds up as you talk ----------
-// each stirs now and then (data-w), so you notice it without a label
-const stir=(k,b)=>`<g data-w="${k}">${b}</g>`;
-// saved talks stand on the ledge behind the host, one spine each: [colour, height]
-const SHELF=[-34,LEDGE];
-const shelfOf=l=>!l?.length?'':tap('shelf','Your saved talks',SHELF[0]-8,SHELF[1]-74,112,80,`<ellipse cx="${SHELF[0]+l.length*6.5+6}" cy="${SHELF[1]+3}" rx="${l.length*6.5+16}" ry="4" fill="#0002" stroke="none"/><path d="M${SHELF[0]-7} ${SHELF[1]}v-30h6v24h8v6z" fill="#a9653f"/>`+stir('shelf',l.map(([c,h],i)=>`<rect x="${SHELF[0]+i*13}" y="${SHELF[1]-h}" width="13" height="${h}" rx="1.500" fill="${c}"/><path d="M${SHELF[0]+i*13+3.500} ${SHELF[1]-h+9}h6M${SHELF[0]+i*13+3.500} ${SHELF[1]-h+14}h6" stroke="#fff8e8" stroke-width="2"/>`).join(''))+`<path d="M${SHELF[0]+l.length*13+7} ${SHELF[1]}v-30h-6v24h-8v6z" fill="#a9653f"/>`);
-const table=(k,cover)=>(k.ribbon?tap('save','Save this talk: they put it on the shelf',216,600,68,72,stir('save',`<path d="M241 604H259V646L250 637L241 646Z" fill="${cover==='#e8674f'?'#ffd04a':'#e8674f'}"/>`)):'')
- +(k.note?`<ellipse class="glow" cx="215" cy="586" rx="76" ry="32" fill="#ffe27a" stroke="none"/>`+tap('note','Read what they wrote',150,544,130,62,stir('note','<path d="M178 600L190 556H240L252 600Z" fill="#fffaf0"/><path d="M190 556L215 582L240 556" fill="#fff"/><circle cx="215" cy="580" r="6" fill="#e8674f"/>')):k.page?tap('note','Read your page so far',150,560,130,46,''):'')
- +(k.loose?tap('loose','Your page from last time',72,614,86,64,stir('loose',`${k.loose>1?'<path d="M92 624L148 630L144 660L84 654Z" fill="#f3ead6"/>':''}<path d="M88 626L146 622L152 654L86 658Z" fill="#fffaf0"/><path d="M97 634l38 -2.600M97 642l42 -3M98 650l24 -1.700" stroke="#8d86a0" stroke-width="2.200"/>`)):'')
- +(k.pad?tap('pad','Sticky notes: one small step',366,556,76,72,`<g class="${k.pad===2?'bring':''}">${stir('pad','<g transform="translate(402 620)"><path d="M-30 -6L-22 -34H28L32 -6Z" fill="#e6b93a"/><path d="M-30 -10L-22 -38H28L32 -10Z" fill="#ffe27a"/><path d="M-14 -29h30M-16 -21h20" stroke-width="2"/><path d="M8 -12L34 -44" stroke-width="8"/><path d="M11 -15L34 -44" stroke="#e8674f" stroke-width="3.500"/></g>')}</g>`):'')
- +(k.candle?tap('candle','The candle: let something go',-50,538,70,82,`<g class="${k.candle===2?'bring':''}">${stir('candle',`<circle cx="-18" cy="556" r="26" fill="#ffd98a" opacity=".3" stroke="none"/><g transform="translate(-16 612) scale(1.55)">${Keepsake('candle')}</g>`)}</g>`):'');
-// the book closes, stands up and finds its place between the others
-const book=async(svg,n,c,ms)=>{const main=svg.querySelector(':scope>g'),person=svg.querySelector('.person'),g=document.createElementNS('http://www.w3.org/2000/svg','g');main.append(g);const done=a=>a.finished.catch(()=>{});
- g.innerHTML=`<g transform="translate(215 593)"><path d="M-65 -21H65L76 22H-76Z" fill="#fffaf0"/><path d="M0 -21H-65L-76 22H0Z" fill="${c}"/><path class="lid" d="M0 -21H65L76 22H0Z" fill="${mix(c,-.12)}"/></g>`;
- await done(g.querySelector('.lid').animate([{transform:'scaleX(1)'},{transform:'scaleX(-1)'}],{duration:ms*.45,easing:'ease-in',fill:'forwards'}));
- g.innerHTML=`<g><path d="M-30 -40H24q6 0 6 6V34q0 6 -6 6H-30Z" fill="${c}"/><path d="M-21 -40V40" /><path d="M-10 -22h28M-10 -11h18" stroke="#fff8e8" stroke-width="4"/></g>`;
- const x=SHELF[0]+n*13+6.500,y=SHELF[1]-29;
- person.animate([{transform:'translate(53px,222px) scale(1.08)'},{transform:'translate(30px,232px) scale(1.08) rotate(-4deg)',offset:.6},{transform:'translate(53px,222px) scale(1.08)'}],{duration:ms*1.3,easing:'ease-in-out'});
- await done(g.firstChild.animate([{transform:'translate(200px,590px) scale(1.25,.6)'},{transform:'translate(196px,520px) scale(1.15)',offset:.28},{transform:`translate(${x+34}px,${y-34}px) scale(.8)`,offset:.72},{transform:`translate(${x}px,${y}px) scale(.216,.72)`}],{duration:ms,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}))};
-
 window.TalkScene=(id,o={})=>{
- const k=o.desk||{},place=PLACES[id]||PLACES.hall,setId=SET[o.set]?o.set:SET[id]?id:SET[place.up]?place.up:'hall',set=SET[setId],v=ROOM[id]||{};
- o={who:place.who||(PLACES[place.up]||{}).who||'robot',mood:'calm',time:'day',season:'summer',lamp:true,tea:false,...o,wet:!!place.wet};
+ const place=PLACES[id]||PLACES.hall,setId=SET[o.set]?o.set:SET[id]?id:SET[place.up]?place.up:'hall',set=SET[setId],v=ROOM[id]||{};
+ o={who:place.who||(PLACES[place.up]||{}).who||'robot',mood:'calm',time:'day',season:'summer',lamp:true,...o,wet:!!place.wet};
  const sky=SKY[o.time]||SKY.day,wall=v.wall||set.wall,wood=set.table,g='tl'+(++uid),lit=o.lamp,cover=place.color||'#4c8fd6';
  const keep=place.keep&&typeof Keepsake==='function'?at(98,LEDGE+2,Keepsake(place.keep)):'';
  const shade=(k)=>`<rect x="-420" y="-600" width="1270" height="2200" fill="#17133d" opacity="${k}" stroke="none" pointer-events="none"/>`;
@@ -183,11 +162,10 @@ window.TalkScene=(id,o={})=>{
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${o.box||'0 100 430 545'}" preserveAspectRatio="xMidYMax slice" role="group" aria-label="${esc(place.name)}" data-place="${esc(id)}"><defs><radialGradient id="${g}" gradientUnits="userSpaceOnUse" cx="${LX}" cy="${LY}" r="330"><stop offset="0" stop-color="#ffd98a" stop-opacity="${sky.dark?.72:.42}"/><stop offset=".16" stop-color="#ffcf7a" stop-opacity="${sky.dark?.34:.14}"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient></defs><g ${S}>
 ${band(-600,1300,wall)}${set.back(o,v)}${own?own(o):''}
 ${set.ledge(wall,v)}${rule(LEDGE)}${v.more?v.more(o):''}${sky.dark?shade(lit?.2:.36):''}${string?bulbs(...string,9,sky.dark||lit):''}${v.lights?v.lights(sky.dark||lit):''}${lit?glow(1):''}
-${set.lamp==='floor'?POLE:''}${keep||set.front(o)}${shelfOf(k.books)}${k.sticky?tap('sticky','Your small step',116,228,68,68,`<g transform="translate(150 262) rotate(-5)"><path d="M-24 -22H24V20H-24Z" fill="#ffe27a"/><path d="M-14 -7h28M-14 2h23M-14 11h14" stroke-width="2.2"/><circle cy="-17" r="4" fill="#e8674f" stroke-width="2"/></g>`):''}${set.cat?tap('cat','Stroke the cat',282,LEDGE-42,72,46,`<g transform="translate(317 ${LEDGE+1}) scale(-.94 .94)">${CAT}</g>`):''}
+${set.lamp==='floor'?POLE:''}${keep||set.front(o)}${set.cat?tap('cat','Stroke the cat',282,LEDGE-42,72,46,`<g transform="translate(317 ${LEDGE+1}) scale(-.94 .94)">${CAT}</g>`):''}
 <g class="person" transform="translate(53 222) scale(1.08)">${Portrait(o.who,o.mood)}</g>
 ${band(566,1000,wood)}${rule(566)}<path d="M-210 571H640" stroke="${mix(wood,.3)}" stroke-width="4"/><path d="M-210 662q280 14 420 0t430 6M-210 738q200 -12 400 2t450 -4M-210 836q260 14 460 0t390 4" fill="none" stroke="${mix(wood,-.16)}" stroke-width="3"/>
-${v.table?at(42,611,TABLE[v.table]):''}${arms(o.who,cover,o.mood==='write',k.closed)}
-${table(k,cover)}${mug(108,606,'#ffffff',1)}${o.tea?steam(108):''}${tap('tea','Your mug. Take a quiet minute',294,554,68,72,stir('tea',mug(322,612,'#e8674f')))}${o.tea?steam(322):''}
+${v.table?at(42,611,TABLE[v.table]):''}${arms(o.who,cover,o.mood==='write')}
+${mug(108,606,'#ffffff',1)}${steam(108)}${mug(322,612,'#e8674f')}${steam(322)}
 ${sky.dark?shade(lit?.07:.24):''}${lit?glow(.28):''}${lamp(set.lamp,lit,set.lampC)}</g></svg>`};
-window.TalkScene.shelve=book;
 })();
