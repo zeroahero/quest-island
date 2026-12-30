@@ -24,12 +24,12 @@ const clean=(p,id)=>{p=obj(p);const o=bare(id);if(!ID.test(id))return null;Objec
  o.cut=Object.fromEntries(Object.entries(obj(p.cut)).filter(([k,v])=>LINE.test(k)&&Array.isArray(v)&&num(v[0])).map(([k,v])=>[k,[v[0],typeof v[1]==='string'?v[1].slice(0,8):'']]).slice(-MAX.cut));
  for(const k of LISTS)o[k]=o[k].filter(x=>!own(o.cut,x.i));
  const c=arr(p.cover);if(/^#[0-9a-f]{6}$/i.test(c[0])&&[...PATTERN,'stars'].includes(c[1]))o.cover=[c[0],c[1]];return id===ME||o.name?o:null};
-const load=v=>{const o={};for(const[id,p]of Object.entries(obj(v)).slice(0,MAX.people+1)){const c=clean(p,id);if(c)o[id]=c}return o};
+const load=v=>{const o={};for(const[id,p]of Object.entries(obj(v)).slice(0,MAX.people*4)){/* two full desks can meet: nobody is dropped for it. New books stop at MAX.people */const c=clean(p,id);if(c)o[id]=c}return o};
 const loadGone=v=>Object.fromEntries(Object.entries(obj(v)).filter(([k,g])=>ID.test(k)&&k!==ME&&num(obj(g).t)).map(([k,g])=>[k,{n:txt(g.n,24),is:txt(g.is,40),t:g.t,...ID.test(g.to)?{to:g.to}:{}}]).slice(-MAX.gone));
 const me=S=>S.people[ME]??=bare(ME);
 
 /* ---- who is meant? ---- */
-const KIN={mom:'mum mam mom mommy mummy mama mother ma',dad:'dad daddy papa father pa',brother:'brother bro',sister:'sister sis',son:'son',daughter:'daughter',child:'child kid baby',husband:'husband hubby',wife:'wife',partner:'partner fiance fiancé fiancee fiancée',boyfriend:'boyfriend',girlfriend:'girlfriend',boss:'boss manager supervisor',colleague:'colleague coworker co-worker workmate teammate',friend:'friend bestie mate buddy',neighbor:'neighbor neighbour',grandma:'grandma gran nan nana granny grandmother',grandpa:'grandpa grandad granddad grandfather',uncle:'uncle',aunt:'aunt auntie aunty',cousin:'cousin',niece:'niece',nephew:'nephew',ex:'ex ex-husband ex-wife ex-boyfriend ex-girlfriend',roommate:'roommate flatmate housemate',teacher:'teacher',therapist:'therapist counselor',doctor:'doctor',landlord:'landlord'},KEY={};
+const KIN={mom:'mum mam mom mommy mummy mama mother ma',dad:'dad daddy papa father pa',brother:'brother bro',sister:'sister sis',son:'son',daughter:'daughter',child:'child kid baby',husband:'husband hubby',wife:'wife',partner:'partner fiance fiancé fiancee fiancée',boyfriend:'boyfriend',girlfriend:'girlfriend',boss:'boss manager supervisor',colleague:'colleague coworker co-worker workmate teammate',friend:'friend bestie mate buddy',neighbor:'neighbor neighbour',grandma:'grandma gran nan nana granny grandmother',grandpa:'grandpa grandad granddad grandfather',uncle:'uncle',aunt:'aunt auntie aunty',cousin:'cousin',niece:'niece',nephew:'nephew',ex:'ex ex-husband ex-wife ex-boyfriend ex-girlfriend',roommate:'roommate flatmate housemate',teacher:'teacher',therapist:'therapist counselor',doctor:'doctor',landlord:'landlord'},KEY=Object.create(null);
 for(const[k,l]of Object.entries(KIN))for(const w of l.split(' '))KEY[w]=k;
 /* the kind of person: "your little brother" and "my brother" are the same kind. What is left ("from work") tells two apart */
 const kin=is=>{const w=String(is).toLowerCase().split(/[^\p{L}-]+/u);if(w.includes('law')||/in-law/.test(is))return 'in-law '+(w.map(x=>KEY[x]).find(Boolean)||'');return w.map(x=>KEY[x]).find(Boolean)||plain(is).replace(/\b(my|your|the|a|an|old|little|big|older|younger|best)\b/g,'').trim()};
@@ -47,9 +47,9 @@ const spot=(S,text)=>{const low=' '+String(text).toLowerCase().replace(/[’']s\
 /* ---- Claude's lines go in ---- */
 const share=(a,b)=>{const w=t=>new Set(plain(t).split(' ').filter(x=>x.length>2)),A=w(a),B=w(b);if(!A.size||!B.size)return 0;let n=0;A.forEach(x=>B.has(x)&&n++);return n/Math.min(A.size,B.size)};
 const like=(l,t)=>{if(!t)return -1;let best=-1,s=.5;l.forEach((x,i)=>{const k=plain(x.t)===plain(t)?2:share(x.t,t);if(k>s||k===s&&best<0){s=k;best=i}});return best};
-const cutLine=(p,k,i,now)=>{const n=p[k].findIndex(x=>x.i===i);if(n<0)return null;const[x]=p[k].splice(n,1);p.cut[i]=[now,print(x.t)];const c=Object.keys(p.cut);if(c.length>MAX.cut)delete p.cut[c[0]];p.up=now;return x};
+const cutLine=(p,k,i,now)=>{const n=p[k].findIndex(x=>x.i===i);if(n<0)return null;const[x]=p[k].splice(n,1);p.cut[i]=[now,print(x.t)];const c=Object.keys(p.cut);if(c.length>MAX.cut)delete p.cut[c[0]];p.up=Math.max(now,p.up+1);return x};
 /* taped back in: the same words under a new id, so a device that already knows about the tear still gets them */
-const mend=(p,k,x,now)=>{const o={...x,i:rand(6)};delete p.cut[x.i];p.cut[x.i]=[now,''];p[k].push(o);p[k].sort((a,b)=>a.at-b.at);p.up=now;return o};
+const mend=(p,k,x,now)=>{const o={...x,i:rand(6)};delete p.cut[x.i];p.cut[x.i]=[now,''];p[k].push(o);p[k].sort((a,b)=>a.at-b.at);p.up=Math.max(now,p.up+1);return o};
 /* seed: the same answer read on two phones gives the same ids, so it is one line when they meet */
 const seeded=(seed,...l)=>seed?hash([seed,...l].join('|')).padStart(5,'0'):'';
 const write=(p,k,t,now,x={},seed='')=>{const h=print(t);if(!t||LISTS.some(q=>p[q].some(y=>print(y.t)===h))||Object.values(p.cut).some(c=>c[1]===h))return null;
@@ -57,7 +57,7 @@ const write=(p,k,t,now,x={},seed='')=>{const h=print(t);if(!t||LISTS.some(q=>p[q
  /* full: the oldest goes, but a story keeps its very first line */
  while(p[k].length>MAX[k])p[k].splice(k==='story'?1:0,1);return o};
 /* entries as the server cleaned them. out tells the desk what to do: whose books, what is new, what was crossed out */
-const apply=(S,list,{now=Date.now(),first=false,seed='',wing=''}={})=>{const put=(p,k,t,now,x)=>write(p,k,t,now,{...x,r:wing},seed);const out={ids:[],born:[],fixed:[],lines:{},gone:[],full:false,at:now};
+const apply=(S,list,{now=Date.now(),first=false,seed='',wing=''}={})=>{/* a slow clock never makes a change older than what it changes */now=Math.max(now,(S.wiped||0)+1);const put=(p,k,t,now,x)=>write(p,k,t,now,{...x,r:wing},seed);const out={ids:[],born:[],fixed:[],lines:{},gone:[],full:false,at:now};
  for(const e of arr(list).map(obj)){let p=null,x=0;const name=unmy(txt(e.name,24)),is=txt(e.is,40);
   if(e.who===ME||e.who==='you')p=me(S);
   else{if(e.who)p=ID.test(e.who)?real(S,e.who):find(S,txt(e.who,24),is)||null;
@@ -65,28 +65,29 @@ const apply=(S,list,{now=Date.now(),first=false,seed='',wing=''}={})=>{const put
    if(!p&&name){p=find(S,name,is);if(p===false)continue}}
   if(e.gone){if(p&&p.id!==ME){out.gone.push(p.id);remove(S,p.id,now)}else if(p)wipeMine(S,now);continue}
   if(!p){if(!name)continue;const g=Object.entries(S.gone).filter(([,g])=>!g.to&&g.n&&plain(g.n)===plain(name)&&(!is||!g.is||kin(g.is)===kin(is)));
-   if(g.length){if(!e.back)continue;g.forEach(([,g])=>{g.n='';g.t=now})}
+   if(g.length){if(!e.back)continue;g.forEach(([,g])=>{g.n='';g.t=Math.max(now,g.t+1)})}
    const all=Object.values(S.people).filter(q=>q.id!==ME);if(all.length>=MAX.people){out.full=true;continue}
    const mark='p'+seeded(seed,name,is),id=seed&&!own(S.people,mark)&&!own(S.gone,mark)?mark:newId();p=S.people[id]=bare(id);p.cover=coverFor(id,all.sort((a,b)=>b.at-a.at).slice(0,8).map(q=>q.cover[0]));p.name=name;p.since=now;out.born.push(id)}
   else if(name&&e.who&&name!==p.name&&p.id!==ME){if(p.name&&!called({name,also:[]},p.name)&&!p.also.includes(p.name))p.also=[p.name,...p.also].slice(0,6);p.name=name;p.also=p.also.filter(a=>a!==name)}
   if(p.id===ME&&name)p.name=name;
   if(is&&p.id!==ME)p.is=is;for(const a of [e.also].flat()){const n=txt(a,24);if(n&&n!==p.name&&!p.also.includes(n))p.also=[...p.also,n].slice(-6)}
   if(e.same&&p.id!==ME){const q=real(S,String(e.same));if(q&&q!==p&&q.id!==ME)p=blend(S,p,q,now)}
+  if(!p.since&&!p.name&&!p.look&&!lines(p).length)p.since=now;
   const look=txt(e.look,150);if(look&&(look.length>=p.look.length*.6||e.fix))p.look=look;const f=txt(e.feel,40);if(f)p.feel=f;if(HOW.includes(e.how))p.how=e.how;
   const mine=p.id===ME,pic={draw:e.draw,feel:e.feel},fact=line(e.fact),story=line(e.story);
   if(mine){const k=KINDS.includes(e.kept)?e.kept:'matters';if(story&&put(p,'own',story,now,{...pic,k}))x++;if(fact&&put(p,'own',fact,now,{k:story?'matters':k,...story?{}:pic}))x++}
   else{const t=fact||'',i=e.fix?like(p.facts,line(e.fix)):-1;
-   if(t&&i>=0&&plain(p.facts[i].t)!==plain(t)){const f=p.facts[i];f.was=f.t;f.t=t;f.at=now;if(wing)f.r=wing;out.fixed.push({id:p.id,was:f.was,now:t});x++}
+   if(t&&i>=0&&plain(p.facts[i].t)!==plain(t)){const f=p.facts[i];f.was=f.t;f.t=t;f.at=Math.max(now,f.at+1);if(wing)f.r=wing;out.fixed.push({id:p.id,was:f.was,now:t});x++}
    else if(t&&put(p,'facts',t,now))x++;
    if(story&&put(p,'story',story,now,pic))x++;
    if(e.tied){const j=like(p.loose,line(e.tied));if(j>=0)cutLine(p,'loose',p.loose[j].i,now)}
    if(put(p,'loose',line(e.loose),now))x++}
   /* the line for when the book is opened. */
-  const open=line(e.open,150);if(open){p.open=open;p.openAt=now}
-  p.at=p.up=now;p.n=Math.min(999,p.n+1);if(!first)out.lines[p.id]=(out.lines[p.id]||0)+x;if(!out.ids.includes(p.id))out.ids.push(p.id)}
+  const open=line(e.open,150);if(open){p.open=open;p.openAt=Math.max(now,p.openAt+1)}
+  p.at=now;p.up=Math.max(now,p.up+1);p.n=Math.min(999,p.n+1);if(!first)out.lines[p.id]=(out.lines[p.id]||0)+x;if(!out.ids.includes(p.id))out.ids.push(p.id)}
  out.ids=out.ids.filter(i=>own(S.people,i)).slice(0,2);return out};
-const remove=(S,id,now=Date.now())=>{const p=S.people[id];if(!p||id===ME)return;S.gone[id]={n:p.name,is:p.is,t:now};delete S.people[id];const l=Object.keys(S.gone);if(l.length>MAX.gone)delete S.gone[l[0]]};
-const wipeMine=(S,now=Date.now())=>{const p=me(S);p.own.slice().forEach(x=>cutLine(p,'own',x.i,now));Object.assign(p,{name:'',look:'',open:'',openAt:now,up:now,n:0})};
+const remove=(S,id,now=Date.now())=>{const p=S.people[id];if(!p||id===ME)return;S.gone[id]={n:p.name,is:p.is,t:Math.max(now,(S.wiped||0)+1)};delete S.people[id];const l=Object.keys(S.gone);if(l.length>MAX.gone)delete S.gone[l[0]]};
+const wipeMine=(S,now=Date.now())=>{const p=me(S);p.own.slice().forEach(x=>cutLine(p,'own',x.i,now));Object.assign(p,{name:'',look:'',open:'',openAt:Math.max(now,p.openAt+1),up:Math.max(now,p.up+1),n:0})};
 /* two books that turn out to be one person: the older book stays */
 const pour=(a,b)=>{for(const k of LISTS)for(const x of b[k])if(!own(a.cut,x.i)&&!a[k].some(y=>y.i===x.i||plain(y.t)===plain(x.t)))a[k].push(x);tidy(a);for(const n of names(b))if(!names(a).some(m=>plain(m)===plain(n)))a.also=[...a.also,n];a.cut={...b.cut,...a.cut};a.look=a.look.length>=b.look.length?a.look:b.look;a.feel||=b.feel;a.how||=b.how;a.is||=b.is;a.n=Math.max(a.n,b.n);a.at=Math.max(a.at,b.at);a.up=Math.max(a.up,b.up);if(b.openAt>a.openAt){a.open=b.open;a.openAt=b.openAt}};
 const tidy=p=>{p.also=[...new Set(p.also)].sort().slice(0,6);for(const k of LISTS){p[k]=p[k].filter(x=>!own(p.cut,x.i)).sort((a,b)=>a.at-b.at||(a.i<b.i?-1:1));if(p[k].length>MAX[k])p[k]=k==='story'?[p[k][0],...p[k].slice(1-MAX[k])]:p[k].slice(-MAX[k])}};
@@ -95,10 +96,17 @@ const blend=(S,p,q,now)=>{const[a,b]=older(p,q)?[p,q]:[q,p],name=p.name;pour(a,b
 
 /* ---- two devices become one. It doesn't matter which way round, or how often ---- */
 const later=(a,b)=>JSON.stringify(a)>=JSON.stringify(b)?a:b;
+/* one line, changed on one side: the newer words. The room it was said in is never lost */
+const pick=(x,y)=>{const[z,o]=(x.at!==y.at?x.at>y.at:later(x,y)===x)?[x,y]:[y,x];return z.r||!o.r?z:{...z,r:o.r}};
 const both=(a,b)=>{const n=a.up!==b.up?a.up>b.up?a:b:later(a,b),o={...n,also:[...new Set([...a.also,...b.also])].filter(x=>plain(x)!==plain(n.name))},old=a.since&&b.since?older(a,b)?a:older(b,a)?b:later(a,b):a.since?a:b;o.since=old.since;o.cover=old.cover;o.n=Math.max(a.n,b.n);o.at=Math.max(a.at,b.at);const h=a.openAt!==b.openAt?a.openAt>b.openAt?a:b:a.open>=b.open?a:b;o.open=h.open;o.openAt=h.openAt;
  o.cut={...a.cut};for(const[k,v]of Object.entries(b.cut))if(!own(o.cut,k)||v[0]>o.cut[k][0]||v[0]===o.cut[k][0]&&v[1]>o.cut[k][1])o.cut[k]=v;o.cut=Object.fromEntries(Object.entries(o.cut).sort((x,y)=>x[1][0]-y[1][0]||(x[0]<y[0]?-1:1)).slice(-MAX.cut));
- for(const k of LISTS){const m=new Map(a[k].map(x=>[x.i,x]));for(const x of b[k]){const y=m.get(x.i);m.set(x.i,!y?x:x.at!==y.at?x.at>y.at?x:y:later(x,y))}o[k]=[...m.values()]}tidy(o);return o};
-const after=(p,w)=>{if(!w)return p;const o={...p};for(const k of LISTS)o[k]=p[k].filter(x=>x.at>w);if(p.up<=w)return p.id===ME?bare(ME):null;return p.since>w||LISTS.some(k=>o[k].length)?o:p.id===ME?{...bare(ME),name:p.name,up:p.up}:null};
+ for(const k of LISTS){const m=new Map(a[k].map(x=>[x.i,x]));for(const x of b[k]){const y=m.get(x.i);m.set(x.i,y?pick(x,y):x)}o[k]=[...m.values()]}tidy(o);return o};
+const after=(p,w)=>{if(!w)return p;const o={...p};for(const k of LISTS)o[k]=p[k].filter(x=>x.at>w);if(p.up<=w)return p.id===ME?bare(ME):null;if(p.since>w)return o;const l=lines(o);if(!l.length)return p.id===ME?{...bare(ME),name:p.name,up:p.up}:null;
+ /* emptied on one device while the other wrote on: only what is newer stays, and the book starts there */
+ o.facts=o.facts.map(({was,...x})=>x);const open=p.openAt>w;return {...o,look:'',feel:'',how:'',also:[],n:Math.min(p.n,l.length),open:open?p.open:'',openAt:open?p.openAt:0,since:Math.min(...l.map(x=>x.at))}};
+/* the newest date anywhere, and moving every date along: for clocks that are wrong (safe.js) */
+const newest=S=>{let t=S.themAt||0;const f=x=>{if(x>t)t=x};for(const p of Object.values(S.people)){f(p.up);f(p.at);lines(p).forEach(x=>f(x.at))}for(const g of Object.values(S.gone))f(g.t);for(const p of S.pages)f(p.m||p.t);return t};
+const slide=(S,d)=>{const f=(o,k)=>{if(o[k])o[k]=Math.max(1,o[k]+d)};for(const p of Object.values(S.people)){for(const k of ['since','at','up','openAt'])f(p,k);lines(p).forEach(x=>f(x,'at'));Object.values(p.cut).forEach(c=>f(c,0))}for(const g of Object.values(S.gone))f(g,'t');for(const k in S.torn)f(S.torn,k);for(const p of S.pages)f(p,'m');f(S,'themAt')};
 const join=(a,b)=>{const wiped=Math.max(a.wiped,b.wiped),P={},G={},A=a.people,B=b.people;
  for(const k of new Set([...Object.keys(a.gone),...Object.keys(b.gone)])){const x=a.gone[k],y=b.gone[k],g=!x?y:!y?x:x.t!==y.t?x.t>y.t?x:y:later(x,y);if(g.t>wiped)G[k]=g}
  for(const k of new Set([...Object.keys(A),...Object.keys(B)])){const x=A[k]&&after(A[k],wiped),y=B[k]&&after(B[k],wiped);if(x||y)P[k]=x&&y?both(x,y):structuredClone(x||y)}
@@ -134,4 +142,4 @@ const bring=(S,at,wing='')=>{const okay=x=>!x.r||x.r===wing,l=order(S,at).revers
 /* a sketch needs a little more than the look when the relation already says it */
 const HERS='mom sister daughter wife girlfriend grandma aunt niece'.split(' '),looks=p=>p.look&&(HERS.includes(kin(p.is).replace('in-law ',''))||HERS.includes(KEY[plain(p.name)])||/ex-(wife|girlfriend)/i.test(p.is))?p.look+', woman':p.look;
 const lines=p=>LISTS.flatMap(k=>p[k]);
-return {ME,MAX,KINDS,lines,looks,load,loadGone,clean,bare,me,find,real,spot,kin,apply,remove,cutLine,mend,blend,join,order,note,file,bring,fits,names,plain,print,rand,coverFor,put:write}})();
+return {ME,MAX,KINDS,lines,looks,load,loadGone,clean,bare,me,find,real,spot,kin,apply,remove,cutLine,mend,blend,join,newest,slide,order,note,file,bring,fits,names,plain,print,rand,coverFor,put:write}})();

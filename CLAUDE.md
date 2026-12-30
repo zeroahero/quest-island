@@ -130,6 +130,9 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, or `tests/boo
   the safe copy.
 - Putting two devices together must give the same result in any order and when repeated, and never lose a line. The "join" test
   checks this. Lines have ids: don't match them by their words.
+- An answer leaves the server about half a minute after the game says it has it; what nobody picked up goes after an hour.
+- Dates in the books always move forward, even when a device's clock is wrong (`Books.newest`, `Books.slide`). A change is never
+  older than what it changes.
 - The hourly clean-up of answers (`sweep` in `src/homes.js`) must never delete a home.
 - Never get around Claude's permission questions in a hidden way.
 - If what is stored or shown to Claude changes, update the privacy wording in the welcome

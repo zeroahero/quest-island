@@ -65,9 +65,9 @@ const TOOLS=[
   sign:text(12,`A first name or one short word for the person this topic is about, as the player says it, like Mom or Sam. It is handwritten on the topic's door. Only in these rooms: ${SIGNS.join(', ')}.`),
   people:{type:'array',maxItems:4,items:PERSON,description:'Lines for the books on the desk, one for each person they just told you about.'},
   from:text(20,'The room they were in when they said it: the one in brackets at the end of their message, or the room id the game last told you'),
-  go:{type:'string',enum:DOORS,description:`Walk them to another room, only when they ask or clearly change topic: ${MAP}`}
+  go:text(20,`The id of another room to walk them to, only when they ask or clearly change topic: ${MAP}`)
  },['room_code','text'],{readOnlyHint:false,destructiveHint:false}),
- tool('game_sync','Refresh the game','Used by the game screen to pick up answers.',{room_code:code,known:{type:'number'},ready:{type:'boolean'},at:{type:'string'},who:{type:'string'},save:{type:'object',description:'The locked safe copy. Only the game uses this.'}},['room_code'],{readOnlyHint:true},{ui:{resourceUri:VIEW,visibility:['app']},'ui/resourceUri':VIEW})
+ tool('game_sync','Refresh the game','Used by the game screen to pick up answers.',{room_code:code,known:{type:'number'},ready:{type:'boolean'},at:{type:'string'},who:{type:'string'},save:{type:'object',description:'The locked safe copy'}},['room_code'],{readOnlyHint:true},{ui:{resourceUri:VIEW,visibility:['app']},'ui/resourceUri':VIEW})
 ];
 
 /* a private code for each opening, with two check letters */
@@ -84,7 +84,9 @@ export class Island{
   if(op.startsWith('home:'))return Response.json(op!=='home:about'&&!this.work()?{slow:true}:await homeOp(this.store,op.slice(5),a));
   if(op.startsWith('home-'))return Response.json(this.asks()?await roomOps[op.slice(5)](this.store,a):{slow:true});
   const now=Date.now(),mail=(await this.store.get('mail')||[]).filter(m=>now-m.id<HOUR);
-  if(op==='sync'){if(a.spot)this.spot=a.spot;a.ready===false?this.door=now:this.seen=now;return Response.json({mail:mail.filter(m=>m.id>(+a.known||0))})}
+  if(op==='sync'){if(a.spot)this.spot=a.spot;
+   /* an answer goes soon after the game says it has it. The half minute is for a second screen. What nobody picked up goes after the hour */
+   const had=mail.filter(m=>m.id>(+a.known||0)||now-m.id<3e4);if(had.length<mail.length)await this.store.put('mail',had);a.ready===false?this.door=now:this.seen=now;return Response.json({mail:mail.filter(m=>m.id>(+a.known||0))})}
   /* the quiet note can get lost on some phones, so the card also goes back with the first answer in each room. Only kept in memory */
   const spot=a.go&&Object.keys(CARDS).find(k=>k.startsWith(a.go+'/')&&a.go!=='hall')||this.spot,card=spot!==this.told?CARDS[spot]:'';if(card)this.told=spot;
   const id=Math.max(now,(mail.at(-1)?.id||0)+1);await this.store.put('mail',[...mail,{...a,id}].slice(-8));await this.store.setAlarm(now+HOUR);
@@ -137,6 +139,7 @@ const CORS={'access-control-allow-origin':'*','access-control-allow-methods':'PO
 async function mcp(request,env){
  if(request.method==='OPTIONS')return new Response(null,{status:204,headers:CORS});
  if(request.method!=='POST')return new Response('This address is for Claude. Add it as a custom connector.',{status:405,headers:{allow:'POST',...CORS}});
+ if(+request.headers.get('content-length')>MAX_BODY*4)return json(bad(null,-32600,'Request too large'),413);
  const body=await request.text();if(body.length>MAX_BODY)return json(bad(null,-32600,'Request too large'),413);
  let m;try{m=JSON.parse(body)}catch{return json(bad(null,-32700,'Parse error'),400)}
  const each=async x=>{if(!x||typeof x.method!=='string')return x&&typeof x==='object'&&'id' in x&&('result' in x||'error' in x)?null:bad(x?.id??null,-32600,'Invalid request');if(x.id===undefined||x.id===null)return null;
