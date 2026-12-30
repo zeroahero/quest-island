@@ -18,8 +18,10 @@ const cloth=(g,b,W,H)=>{const[c,pat]=b.cover,r=Ink.rng(b.id+pat),hi=mix(c,.17),l
  g.fillStyle=mix(c,-.24);g.fillRect(0,0,9.5,H);g.strokeStyle=mix(c,-.42);g.lineWidth=1;g.beginPath();g.moveTo(9.5,0);g.lineTo(9.5,H);g.stroke();
  const w=Math.min(1,b.n/9);if(b.n>2&&!isYou(b)){g.fillStyle=mix(c,.5);for(const[x,y,sx,sy]of[[W,0,-1,1],[W,H,-1,-1]]){g.globalAlpha=.75;g.beginPath();g.moveTo(x,y);g.lineTo(x+sx*(4+9*w),y);g.quadraticCurveTo(x+sx*4*w,y+sy*4*w,x,y+sy*(4+9*w));g.fill()}g.globalAlpha=.5*w;g.strokeStyle=mix(c,.45);g.lineWidth=1.2;g.beginPath();g.moveTo(15,H*.1);g.quadraticCurveTo(18,H*.5,14,H*.93);g.stroke();g.globalAlpha=1}};
 const portraits={};
-/* the painted face, once, big enough to be looked at closely */
-const face=b=>{const k=b.id+'|'+b.look;if(portraits[k])return portraits[k];const c=mk(480,510),g=c.getContext('2d'),s=isYou(b)?null:Compose.portrait(b.look,b.id,1.35);g.scale(3,3);if(s){s.wash(g);const t=mk(480,510),h=t.getContext('2d');h.scale(3,3);s.ink(h,1/0);g.setTransform(1,0,0,1,0,0);/* the paint leaves the brush thin: the ink goes on at full strength */g.globalAlpha=1;g.drawImage(t,0,0)}return portraits[k]=c};
+/* the painted face, once, big enough to be looked at closely. It stops at every yield, so the desk can make it in pieces (cold, below) */
+const all=it=>{while(!it.next().done);};
+const makeFace=function*(b){const k=b.id+'|'+b.look;if(portraits[k])return;const c=mk(480,510),g=c.getContext('2d'),s=isYou(b)?null:Compose.portrait(b.look,b.id,1.35);g.scale(3,3);if(s){yield;s.wash(g);yield;const t=mk(480,510),h=t.getContext('2d');h.scale(3,3);s.ink(h,1/0);g.setTransform(1,0,0,1,0,0);/* the paint leaves the brush thin: the ink goes on at full strength */g.globalAlpha=1;g.drawImage(t,0,0)}portraits[k]??=c};
+const face=b=>{const k=b.id+'|'+b.look;if(!portraits[k])all(makeFace(b));return portraits[k]};
 const pane=g=>{const G=g.createRadialGradient(0,0,4,0,0,36);G.addColorStop(0,'#ffd97acc');G.addColorStop(1,'#ffd97a00');g.fillStyle=G;g.fillRect(-40,-40,80,80);g.fillStyle='#ffe08a';g.strokeStyle='#fff3cf';g.lineWidth=2.4;g.beginPath();g.moveTo(-15,20);g.lineTo(-15,-8);g.quadraticCurveTo(-14,-23,0,-24);g.quadraticCurveTo(14,-23,15,-8);g.lineTo(15,20);g.closePath();g.fill();g.stroke();g.lineWidth=1.7;g.beginPath();g.moveTo(0,-24);g.lineTo(0,20);g.moveTo(-15,-3);g.lineTo(15,-3);g.stroke();g.fillStyle='#a5455a';g.beginPath();g.moveTo(-14,19);g.lineTo(-13,-9);g.quadraticCurveTo(-6,4,-10,19);g.fill();g.beginPath();g.moveTo(14,19);g.lineTo(13,-9);g.quadraticCurveTo(6,4,10,19);g.fill();g.strokeStyle='#fff3cf';g.lineWidth=2.6;g.beginPath();g.moveTo(-20,21.5);g.lineTo(20,21.5);g.stroke();};
 const covers={};
 const plate=(W,H)=>Math.min(70*W/BW,H*.85-30*W/BW);
@@ -55,9 +57,10 @@ const hand=(u0,u1,v,seed,t)=>[u0+(u1-u0)*t+Math.sin(t*52+seed)*1.5,v+Math.sin(t*
 const sheet=(c,b,left)=>{const g=c.getContext('2d');g.setTransform(PQ,0,0,PQ,0,0);g.clearRect(0,0,BW,BL);g.fillStyle=mix(b.cover[0],-.08);g.fillRect(0,0,BW,BL);g.fillStyle='#fffaf0';const m=4;left?g.fillRect(m,m,BW-m,BL-2*m):g.fillRect(0,m,BW-m,BL-2*m);
  const G=g.createLinearGradient(left?BW-22:0,0,left?BW:22,0);G.addColorStop(left?1:0,'#8a745a66');G.addColorStop(left?0:1,'#8a745a00');g.fillStyle=G;g.fillRect(left?BW-22:0,m,22,BL-2*m);g.lineCap='round';g.lineJoin='round';return g};
 const LV=[21,37,53,69,85,101],old='#a79fb8',fresh='#3a3160';
-const page=b=>{let p=pages[b.id];if(p)return p;p=pages[b.id]={l:mk(BW*PQ,BL*PQ),r:mk(BW*PQ,BL*PQ),row:0};const g=sheet(p.l,b,1);
- if(isYou(b)){const t=mk(500,330),h=t.getContext('2d'),s=Compose.scene({draw:'house',feel:'night'},{W:200,H:132,seed:'me',bold:1.6});h.scale(2.5,2.5);s.wash(h);const i=mk(500,330),j=i.getContext('2d');j.scale(2.5,2.5);s.ink(j,1/0);g.drawImage(t,8,14,74,49);g.drawImage(i,8,14,74,49)}else g.drawImage(face(b),14,10,58,62);
- g.strokeStyle=old;g.lineWidth=3;for(let i=0;i<3;i++)squig(g,14,i===2?48:74,84+i*13,i+b.n);turn(b);return p};
+const makePage=function*(b){if(pages[b.id])return;const p={l:mk(BW*PQ,BL*PQ),r:mk(BW*PQ,BL*PQ),row:0},g=sheet(p.l,b,1);
+ if(isYou(b)){const t=mk(500,330),h=t.getContext('2d'),s=Compose.scene({draw:'house',feel:'night'},{W:200,H:132,seed:'me',bold:1.6});h.scale(2.5,2.5);yield;s.wash(h);yield;const i=mk(500,330),j=i.getContext('2d');j.scale(2.5,2.5);s.ink(j,1/0);g.drawImage(t,8,14,74,49);g.drawImage(i,8,14,74,49)}else{yield*makeFace(b);g.drawImage(face(b),14,10,58,62)}
+ g.strokeStyle=old;g.lineWidth=3;for(let i=0;i<3;i++)squig(g,14,i===2?48:74,84+i*13,i+b.n);/* somebody may have needed it at once and be writing in it already */if(!pages[b.id]){pages[b.id]=p;turn(b)}};
+const page=b=>{if(!pages[b.id])all(makePage(b));return pages[b.id]};
 const turn=b=>{const p=pages[b.id]||page(b),g=sheet(p.r,b,0);p.row=1;g.strokeStyle=old;g.lineWidth=3;squig(g,10,72,LV[0],b.n)};
 const write=(b,row,a,z)=>{const g=page(b).r.getContext('2d');g.setTransform(PQ,0,0,PQ,0,0);g.lineCap='round';g.lineJoin='round';g.strokeStyle=fresh;g.lineWidth=3.2;squig(g,10,row%3===2?50:74,LV[row],row*2+b.n,z,Math.max(0,a-.03))};
 const nib=(b,row,t)=>hand(10,row%3===2?50:74,LV[row],row*2+b.n,t);
@@ -98,7 +101,10 @@ const draw=(g,b,p)=>{const k=body(b,p),lw=(p.lw||3),c=b.cover[0],edge=mix(c,-.12
  g.restore()};
 /* the inside of the front cover is seen from behind, so its picture is kept the other way round */
 const flipped=P=>{if(!P.f){P.f=mk(P.l.width,P.l.height);const g=P.f.getContext('2d');g.translate(P.f.width,0);g.scale(-1,1);g.drawImage(P.l,0,0)}return P.f};
+/* what still has to be painted before this book can be drawn, a piece at a time. Nothing: it is ready */
+const cold=(b,open)=>{const k=keyOf(b),you=isYou(b),todo=[[!you&&!portraits[b.id+'|'+b.look],()=>makeFace(b)],...open?[[!pages[b.id],()=>makePage(b)],[!pages[b.id]?.f,()=>flipped(page(b))],[!covers[k+BW+BL+4],()=>cover(b)]]:[[!covers[k+BW+BL+4+'b'],()=>cover(b,BW,BL,4,1)],[!spines[k],()=>spine(b)]]].filter(t=>t[0]);
+ return todo.length?(function*(){for(const[,f]of todo){const it=f();if(it?.next)yield*it;yield}})():null};
 const forget=id=>{delete pages[id];for(const o of [covers,spines])for(const k in o)if(!id||k.startsWith(id+','))delete o[k];for(const k in portraits)if(!id||k.startsWith(id+'|'))delete portraits[k];if(!id)for(const k in pages)delete pages[k]};
 /* standing on the shelf behind: just the spine, upright */
 const upright=(g,b,x,y,lw=2.6)=>{const w=thick(b)*.74,h=70+(Ink.hash(b.id)%14),s=spine(b);g.save();g.imageSmoothingQuality='high';g.translate(x+w,y-h);g.rotate(Math.PI/2);g.drawImage(s,0,0,h,w);g.restore();blob(g,[[x,y-h],[x+w,y-h],[x+w,y],[x,y]],null,lw);return w};
-return{live,BW,BL,SE,CE,thick,draw,shade,point,leafEdge,cover,spine,paint,face,page,turn,write,nib,forget,upright,mk,blob,rows:LV.length,flat:b=>thick(b)*CE}})();
+return{cold,live,BW,BL,SE,CE,thick,draw,shade,point,leafEdge,cover,spine,paint,face,page,turn,write,nib,forget,upright,mk,blob,rows:LV.length,flat:b=>thick(b)*CE}})();

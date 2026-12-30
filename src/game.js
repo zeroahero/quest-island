@@ -73,7 +73,7 @@ const dress=()=>{const v=view;document.body.className=[v,time(),time()==='night'
 /* the sizes the talk picture gives the words: set before anything is measured */
 const stage=()=>{dress();F=frame();const c=document.body.classList;c.toggle('tight',F.tight);c.toggle('wide',F.wide);for(const [k,n] of [['--by',F.by],['--hd',F.top],['--at',F.over]])$('scene').parentElement.style.setProperty(k,n+'px')};
 const art=()=>{const v=view;if(v==='talk')stage();else{dress();drawn=roomK()}
- $('art').innerHTML=v==='mine'?Room('mine',roomO()):v==='room'?Room(at,roomO()):TalkScene(at,{set:at==='hall'?HUBS[S.env].set:'',who:who(at),mood:talk.mood,time:time(),season:seasonNow(),lamp:lamp(),box:F.box});$('art').style.width=v==='talk'?F.W+'px':'';document.body.style.setProperty('--aw',v==='talk'?F.W+'px':'100vw');if(v==='talk')Table.mount(who(at),talk.visit);else Table.off();sky();
+ const h=v==='mine'?Room('mine',roomO()):v==='room'?Room(at,roomO()):TalkScene(at,{set:at==='hall'?HUBS[S.env].set:'',who:who(at),mood:talk.mood,time:time(),season:seasonNow(),lamp:lamp(),box:F.box});/* set before the picture goes in, or all of it would be looked at twice */document.body.style.setProperty('--aw',v==='talk'?F.W+'px':'100vw');$('art').innerHTML=h;$('art').style.width=v==='talk'?F.W+'px':'';if(v==='talk')Table.mount(who(at),talk.visit);else Table.off();sky();
  Travel.later(sides,corner);
  if(talk&&['busy','wait'].includes(talk.phase))mull();else if(Think.on&&Think.kind!=='quiet')Think.stop();
  if(Think.on)strike(Think.pose);
@@ -165,7 +165,7 @@ const panel=()=>{let h='';air();if(view==='talk')talkPanel();else $('panel').dat
  $('title').textContent=view==='mine'?'My room':view==='talk'&&P(at).q?P(at).name:placeName();
  $('back').hidden=view==='room'&&at==='hall';bell()};
 /* the buttons are drawn first in a room, so the room knows how much space is left */
-const draw=()=>{if(view==='talk'){art();panel()}else{dress();panel();art()}welcome();if(view==='room')Stroll.ready(who(at));if(talk){if(idle())keepIt();keepLive()}else if(Link.on&&S.live?.code===Link.code)S.live=null;save();share()};
+const draw=()=>{if(view==='talk'){art();panel()}else{dress();panel();art()}welcome();if(view==='room'){Stroll.ready(who(at));Table.warm()}if(talk){if(idle())keepIt();keepLive()}else if(Link.on&&S.live?.code===Link.code)S.live=null;save();share()};
 /* what the player might say next. They rise out of Claude's own text box, because that is where talking happens */
 const THINK='What do you think?';
 /* First come things the player might say, in their own words: a tap on one goes to Claude. After that they are Claude's own suggestions. If there are none, there is always a question to ask it */
@@ -226,7 +226,7 @@ const walked=new Set();
    double tap. Any other tap counts from the moment you arrive */
 let pressed=0,before=0,landed=0;document.addEventListener('pointerdown',e=>{before=pressed;pressed=e.timeStamp},true);
 document.addEventListener('click',e=>{if(e.isTrusted&&e.detail&&(pressed<landed||before&&before<landed&&pressed-before<300)){e.preventDefault();e.stopPropagation()}},true);
-const room=async(id,t)=>{if(talk&&mine())guest=null;const from=at,sat=view==='talk',two=sat&&P(from).q&&who(from)===who(id)&&Stroll.ok(),pic=two&&Stroll.picture(),size=sizeNow(),was=sat||P(at).up?$('art').firstElementChild:null,walk=!calm&&P(id).doors?.includes(from);if(walk)busy=true;opened='';at=id;view='room';talk=null;speak(t||hello1(),who(id));if(!walk)return show(false,sat);const a=was?.getBoundingClientRect();if(!two&&!was)Travel.softly(draw);document.body.classList.add('going');try{await(two?Stroll.back({id:from,who:who(id),from:pic,fx:Sound.fx,draw:()=>Travel.softly(draw)}):was&&Travel.back({room:id,id:from,was,at:a,ready:prepare,draw}))}catch(e){console.error(e)}finally{busy=false;landed=performance.now();document.body.classList.remove('going');if(size!==sizeNow()){art();panel()}speak(line,who(id),true);welcome(260)}};
+const room=async(id,t)=>{if(talk&&mine())guest=null;const from=at,sat=view==='talk',two=sat&&P(from).q&&who(from)===who(id)&&Stroll.ok(),pic=two&&Stroll.picture(),size=sizeNow(),was=sat||P(at).up?$('art').firstElementChild:null,walk=!calm&&P(id).doors?.includes(from);if(walk)busy=true;opened='';at=id;view='room';talk=null;speak(t||hello1(),who(id));if(!walk)return show(false,sat);const a=was?.getBoundingClientRect();if(!two&&!was)Travel.softly(draw);document.body.classList.add('going');try{await(two?Stroll.back({id:from,who:who(id),from:pic,fx:Sound.fx,ready:prepare,draw:()=>Travel.softly(draw)}):was&&Travel.back({room:id,id:from,was,at:a,ready:prepare,draw}))}catch(e){console.error(e)}finally{busy=false;landed=performance.now();document.body.classList.remove('going');if(size!==sizeNow()){art();panel()}speak(line,who(id),true);welcome(260)}};
 /* swiping sideways */
 const land=i=>{opened='';if(i)S.env=SPOTS[i];view=i?'room':'mine';at='hall';if(i)speak(hello1(),who(at));else notice(S.pages.length?'This one’s all yours. Tap a notebook to look back.':'This one’s all yours. Your notebooks will live here.');draw()};
 const setX=x=>{$('scene').style.setProperty('--x',x+'px');$('scene').classList.toggle('pulled',!!x)};

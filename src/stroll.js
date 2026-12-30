@@ -1,5 +1,5 @@
 // Going in to talk, and coming back out: the two of you get up and walk. This fits the walk (together.js) to the pictures on the screen.
-// Stroll.go({id, who, long, fx, enter, draw}) and Stroll.back({id, from, fx, draw}) end when you have arrived. Stroll.skip() ends either at once.
+// Stroll.go({id, who, long, fx, enter, draw}) and Stroll.back({id, from, fx, ready, draw}) end when you have arrived. Stroll.skip() ends either at once.
 // enter() moves the game on and draw() puts the next picture on the page. The picture you are leaving lies over everything while that is made, a piece at a
 // time with a breath in between (Travel.breath), so the phone never stands still for long. An early end does what is left at once.
 const Stroll=(()=>{
@@ -8,8 +8,8 @@ let now=null,trip=null,size='';
 const sized=()=>innerWidth+'x'+innerHeight;
 // where the room is on the screen
 const place=svg=>{const m=svg.getScreenCTM();return {w:innerWidth,h:innerHeight,k:m.a,ox:m.e,oy:m.f,head:0,all:innerHeight}};
-// the books on the desk are painted, not drawn as shapes, and a new desk is painted a moment later: so its copy is taken twice
-const copy=c=>{const n=c.cloneNode(true);if(c.nodeName!=='CANVAS')return n;n.removeAttribute('id');const ink=()=>{if(!c.width||!c.isConnected)return;n.width=c.width;n.height=c.height;n.style.cssText=c.style.cssText;n.getContext('2d').drawImage(c,0,0)};ink();requestAnimationFrame(()=>requestAnimationFrame(ink));return n};
+// the books on the desk are painted, not drawn as shapes, and a new desk is painted a moment later, book by book: so its copy is taken again each time
+const copy=c=>{const n=c.cloneNode(true);if(c.nodeName!=='CANVAS')return n;n.removeAttribute('id');const ink=()=>{if(!c.width||!c.isConnected)return;n.width=c.width;n.height=c.height;n.style.cssText=c.style.cssText;n.getContext('2d').drawImage(c,0,0)};let n0=0,seen=Desk.painted;const again=()=>{if(seen!==Desk.painted&&!Desk.cold){seen=Desk.painted;ink()}if(n0++<6||Desk.cold&&n0<400)requestAnimationFrame(again)};ink();requestAnimationFrame(again);return n};
 // a copy of the talk picture, just where it is, frame and all
 const picture=()=>{const a=art(),r=a.getBoundingClientRect(),s=getComputedStyle(a),e=document.createElement('div'),f=document.createElement('div'),b=parseFloat(s.borderTopWidth);e.className='far-side';f.className='frame';
  f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border:${s.borderTopWidth} ${s.borderTopStyle} ${s.borderTopColor};border-radius:${s.borderTopLeftRadius}`;f.append(...[...a.children].filter(c=>c.id!=='fly').map(copy));e.append(f);
@@ -45,8 +45,9 @@ const go=o=>{const svg=art().querySelector('svg'),g=door(svg,o.id),V=place(svg),
   return ()=>Together(room,talk,{stage:over,V,door:+g.dataset.i,who:o.who,book:host(room).dataset.cover,long:o.long,ajar:t,was,edge:talk.querySelector('.edge'),fx:o.fx})},'in')};
 
 const back=o=>{const over=sheet(o.from);document.body.append(over);root.classList.add('strolling');document.body.classList.add('going');
- // there is little to make here, and breaths in between would only keep you waiting
- return run(over,()=>{o.draw();const svg=art().querySelector('svg'),g=door(svg,o.id),V=place(svg);Doors.swing(g,Doors.OPEN,0);
+ // the talk picture is in the sheet already. The one left on the page would only be looked at once more
+ art().replaceChildren();
+ return run(over,async turn=>{Travel.softly(o.ready);await turn();o.draw();await turn();const svg=art().querySelector('svg'),g=door(svg,o.id),V=place(svg);Doors.swing(g,Doors.OPEN,0);
   return ()=>Together(wide(svg,V),o.from,{stage:over,V,door:+g.dataset.i,who:o.who,book:host(svg).dataset.cover,ajar:Doors.OPEN,edge:o.from.querySelector('.edge'),fx:o.fx})},'out')};
 
 return {go,back,skip,picture,get busy(){return !!now},get trip(){return trip},ok:()=>!still.matches&&!document.hidden&&!root.classList.contains('keys'),

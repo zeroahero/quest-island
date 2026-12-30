@@ -89,24 +89,28 @@ const onShelf=()=>{const most=Math.min(edge()[1]-12,520)-338,l=[];let w=0;for(co
 const shelfX=()=>{let w=0;onShelf().forEach(i=>w+=Book.thick(books[i])*.74);return Math.min(edge()[1]-12-w,470)};
 let hide=new Set(),armed=0,shownArms=false;
 const paintAll=()=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);const k=V.k*dpr;g.setTransform(k,0,0,k,-V.x*k+side*dpr,-V.y*k);
- if(shelf.length){let x=shelfX();g.save();for(const id of onShelf())if(!hide.has(id))x+=Book.upright(g,books[id],x,477);g.globalCompositeOperation='source-atop';if(night){g.fillStyle=ink(.13);g.fillRect(-500,-600,1600,2400)}g.restore()}
- const show=id=>books[id]&&pose[id]&&!hide.has(id);const pl=pile.filter(i=>show(i)&&!air.includes(i));if(pl.length)Book.shade(g,books[pl[0]],pose[pl[0]]);
+ if(shelf.length){let x=shelfX();g.save();for(const id of onShelf())if(!hide.has(id)&&!chilly(id))x+=Book.upright(g,books[id],x,477);g.globalCompositeOperation='source-atop';if(night){g.fillStyle=ink(.13);g.fillRect(-500,-600,1600,2400)}g.restore()}
+ const show=id=>books[id]&&pose[id]&&!hide.has(id)&&!chilly(id);const pl=pile.filter(i=>show(i)&&!air.includes(i));if(pl.length)Book.shade(g,books[pl[0]],pose[pl[0]]);
  pl.forEach(id=>Book.draw(g,books[id],pose[id]));front.filter(i=>show(i)&&!air.includes(i)).forEach(id=>{Book.shade(g,books[id],pose[id]);Book.draw(g,books[id],pose[id])});
  const over=air.filter(show);over.forEach(id=>{if(!pose[id].pitch)Book.shade(g,books[id],{...pose[id],pitch:0},.14);Book.draw(g,books[id],pose[id])});hands();
  /* books held up close have a sheet of their own, over the arms and the evening light */
  if(flying.length||flown){f.setTransform(1,0,0,1,0,0);f.clearRect(0,0,fv.width,fv.height);f.setTransform(k,0,0,k,-V.x*k+side*dpr,-V.y*k);for(const id of flying)Book.draw(f,books[id],pose[id]);flown=flying.length}};
-let flying=[];
+let flying=[],doing=null,cold=false,still2=0;
+/* the first time, a book has to be painted before it can be put down. During the walk to the table that is done a few thousandths of a
+   second at a time, and each book lies there as soon as it is ready. At any other time they are simply there */
+const chilly=id=>cold&&!!Book.cold(books[id],front.includes(id));
+const heat=()=>{const end=performance.now()+3;do{if(doing){if(doing.next().done)doing=null}else{doing=null;for(const id of[...front,...pile,...onShelf()])if(books[id]&&(doing=Book.cold(books[id],front.includes(id))))break;if(!doing)return false}}while(performance.now()<end);return true};
 const tick=now=>{raf=0;const dt=Math.min(40,now-last||16);last=now;for(const j of[...jobs]){j.t+=dt;const t=Math.min(1,j.t/j.ms);j.f(t);if(t>=1){jobs.delete(j);j.r()}}
  let moving=jobs.size>0;pile.forEach((id,i)=>{if(air.includes(id)||hide.has(id)||flying.includes(id))return;const z=rest(i),p=pose[id]||(pose[id]={...z}),f=1-Math.exp(-dt/55);for(const q of['x','y','yaw','s'])if(Math.abs(z[q]-p[q])>.05){p[q]=lerp(p[q],z[q],f);moving=true}else p[q]=z[q]});
  const act=!calm&&!!(busy||W.on);if(!busy&&front.length&&!jobs.size){if(W.on){pen(dt);const h=leftHome();for(const q of['x','y','a'])L[q]=lerp(L[q],h[q],1-Math.exp(-dt/60))}}
  /* at rest the arms belong to the picture of the person. They are drawn here only while they do something */
  let home=true;if(!act){const f=1-Math.exp(-dt/70);for(const[o,q,z]of[[L,'x',HOME.L[0]],[L,'y',HOME.L[1]],[L,'a',0],[R,'x',HOME.R[0]],[R,'y',HOME.R[1]]]){o[q]=Math.abs(z-o[q])<1.2?z:lerp(o[q],z,f);if(o[q]!==z)home=false}if(armed>0)moving=true}
  const want1=act||!home?1:0;if(want1&&!shownArms||!want1&&shownArms){shownArms=!!want1;Desk.onarms?.(shownArms)}armed=Math.max(0,Math.min(1,armed+(want1?1:-1)*dt/130));
- if(W.on||busy)moving=true;if(moving)awake=now+400;paintAll();Desk.onmove?.();if(now<awake)raf=requestAnimationFrame(tick)};
-const wake=()=>{if(!cv)return;awake=performance.now()+400;if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+ if(W.on||busy)moving=true;if(moving)awake=now+400;const was=cold;cold=Stroll.busy&&heat();if(cold||was)awake=now+400;/* nothing new to see: the same picture is not painted again and again */if(moving||cold||was)still2=0;if(still2++<2){paintAll();Desk.painted++;Desk.onmove?.()}if(now<awake)raf=requestAnimationFrame(tick)};
+const wake=()=>{still2=0;if(!cv)return;awake=performance.now()+400;if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
 const view=(v,w,h,o)=>{V=v;night=o.night;side=Math.round(o.side||0);dpr=Math.min(2.5,devicePixelRatio||1);if(!cv){cv=document.getElementById('desk');g=cv.getContext('2d');fv=document.getElementById('fly');f=fv.getContext('2d')}for(const c of[cv,fv]){c.width=Math.round((w+side*2)*dpr);c.height=Math.round(h*dpr);c.style.width=w+side*2+'px';c.style.left=-side+'px';c.style.height=h+'px'}if(!busy){pile.forEach((id,i)=>pose[id]&&!hide.has(id)&&!flying.includes(id)&&Object.assign(pose[id],rest(i)));if(front.length&&!flying.length){front.forEach((id,i)=>hide.has(id)||set(id,slot(front,i)))}}wake()};
 /* where things are, for fingers: boxes in picture pixels */
 const box=pts=>{const x=pts.map(p=>(p[0]-V.x)*V.k),y=pts.map(p=>(p[1]-V.y)*V.k);return{x:Math.min(...x),y:Math.min(...y),r:Math.max(...x),b:Math.max(...y)}};
 const outline=(id,p=pose[id])=>{/* just arrived from another device: it has no place yet, so it lies where it will */p||=front.includes(id)?slot(front,front.indexOf(id)):rest(Math.max(0,pile.indexOf(id)));const b=books[id],a=[];for(const u of p.open?[-1,1]:[0,1])for(const v of[0,1])for(const n of[0,1])a.push(Book.point(b,p,u,v,n));return box(a)};
 const zones=()=>({pile:pile.length?pile.map(id=>({id,...outline(id)})):[],front:front.map(id=>({id,...outline(id)})),shelf:shelf.length?box([[shelfX(),395],[shelfX()+onShelf().reduce((a,i)=>a+Book.thick(books[i])*.74,0),478]]):null});
-return{put,renew,still,look,fetch,arrive,scribble,view,zones,wake,tw,set,get pose(){return pose},get V(){return V},get pile(){return pile},get shelf(){return shelf},get front(){return front},get busy(){return busy},hide,rest,slot,fly:l=>{flying=l;Desk.onfly?.(l.length>0);wake()},get books(){return books},lerp,io,out,back,outline,finish:()=>busy||Promise.resolve(),W,settle:()=>{pile.forEach((id,i)=>set(id,rest(i)))}}})();
+return{painted:0,get cold(){return cold},put,renew,still,look,fetch,arrive,scribble,view,zones,wake,tw,set,get pose(){return pose},get V(){return V},get pile(){return pile},get shelf(){return shelf},get front(){return front},get busy(){return busy},hide,rest,slot,fly:l=>{flying=l;Desk.onfly?.(l.length>0);wake()},get books(){return books},lerp,io,out,back,outline,finish:()=>busy||Promise.resolve(),W,settle:()=>{pile.forEach((id,i)=>set(id,rest(i)))}}})();
