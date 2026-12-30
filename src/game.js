@@ -49,21 +49,25 @@ const art=()=>{const v=view;document.body.className=[v,time(),time()==='night'?'
  if(talk&&['busy','wait'].includes(talk.phase))mull();
  Sound.place(v==='mine'?'mine':root(at),v==='talk'&&P(at).wet)};
 /* words arrive a letter at a time, with a breath after each sentence. The room for them is there from the start, so nothing jumps */
+/* with the keyboard up a long answer keeps its last lines, the question, in view. Lines out of sight fade at the edge */
+const brim=()=>{const e=document.querySelector('.says');if(!e)return;e.classList.toggle('hid',e.scrollTop>3);e.classList.toggle('up',e.scrollHeight-e.clientHeight-e.scrollTop>3)};
+const ending=()=>{const e=document.querySelector('.says');if(e&&Link.keys&&!pen?.on)e.scrollTop=e.scrollHeight;brim()};
+$('bubble').addEventListener('scroll',brim,{capture:true,passive:true});
 const ink=(els,ms,tick,done)=>{els=els.filter(Boolean);const l=els.map(e=>{const c=[...e.textContent];e.innerHTML='<em class="ink"></em><em class="ink off"></em>';e.lastChild.textContent=c.join('');return [e,c]}),end=()=>{if(!on)return;on=false;clearInterval(t);l.forEach(([e,c])=>e.textContent=c.join(''));done?.()};
  let on=true,i=0,n=0,due=performance.now();
- const t=setInterval(()=>{if(!l[i]?.[0].isConnected)return end();const now=performance.now();let c='',moved=false;while(due<=now&&l[i]){const [e,cs]=l[i];if(n>=cs.length){i++;n=0;due+=ms*6;continue}c=cs[n++];moved=true;due+=ms*(/[.?!]/.test(c)&&n<cs.length?8:c===','?4:1);if(n>=cs.length||due>now){e.firstChild.textContent=cs.slice(0,n).join('');e.lastChild.textContent=cs.slice(n).join('')}}
-  if(!l[i])return end();if(moved){const e=l[i][0],x=e.firstChild;if(e.scrollHeight>e.clientHeight+2)e.scrollTop=Math.max(e.scrollTop,x.offsetTop-e.offsetTop+x.offsetHeight-e.clientHeight+4);tick?.(c)}},28);
+ const t=setInterval(()=>{if(!l[i]?.[0].isConnected)return end();const now=performance.now();let c='',moved=false;while(due<=now&&l[i]){const [e,cs]=l[i];if(n>=cs.length){i++;n=0;if(!e.closest('.says'))due+=ms*6;continue}c=cs[n++];moved=true;due+=ms*(/[.?!]/.test(c)&&n<cs.length?8:c===','?4:1);if(n>=cs.length||due>now){e.firstChild.textContent=cs.slice(0,n).join('');e.lastChild.textContent=cs.slice(n).join('')}}
+  if(!l[i])return end();if(moved){const x=l[i][0].firstChild,e=x.closest('.says')||l[i][0];if(e.scrollHeight>e.clientHeight+2)e.scrollTop=Math.max(e.scrollTop,x.offsetTop-e.offsetTop+x.offsetHeight-e.clientHeight+4);tick?.(c)}},28);
  if(calm)end();return {end,get on(){return on}}};
 const pace=(n,most=38)=>Math.max(8,Math.min(most,5600/n));
 let pen=null,lastBlip=0;
 const lips=()=>$('scene').classList.toggle('talking',!!pen?.on||Voice.on);
-const settle=()=>{lips();$('scene').classList.remove('typing')};
+const settle=()=>{lips();$('scene').classList.remove('typing');ending()};
 const aloud=()=>Sound.on&&Voice.can();
-const speak=(t,w,raw)=>{line=raw?t:say(t);const b=$('bubble'),who1=w||'robot',still=calm||busy||!S.in||Link.poster||talk?.phase==='help';pen?.end();pen=null;Voice.stop();mulled='';b.hidden=!t;b.className=line.length>170?'long':'';b.innerHTML=(w&&w!=='robot'?`<b>${esc(nm(w))}</b>`:'')+`<span>${esc(line)}</span>`;void b.offsetWidth;b.classList.add('say');lips();$('scene').classList.remove('typing');if(!busy)$('live').textContent=line;
+const speak=(t,w,raw)=>{line=raw?t:say(t);const words=plain(line),b=$('bubble'),who1=w||'robot',still=calm||busy||!S.in||Link.poster||talk?.phase==='help';pen?.end();pen=null;Voice.stop();mulled='';b.hidden=!t;b.className=words.length>170?'long':'';b.innerHTML=(w&&w!=='robot'?`<b>${esc(nm(w))}</b>`:'')+`<span class="says">${rich(line)}</span>`;ending();void b.offsetWidth;b.classList.add('say');lips();$('scene').classList.remove('typing');if(!busy)$('live').textContent=words;
  if(!t||busy||!S.in||Link.poster||talk?.phase==='help')return;let blip=Sound.on;
- if(aloud()){blip=false;Voice.say(line,who1,{fail:()=>{blip=true;lips()},end:lips})}
+ if(aloud()){blip=false;Voice.say(words,who1,{fail:()=>{blip=true;lips()},end:lips})}
  if(still)return lips();$('scene').classList.add('typing');
- pen=ink([b.querySelector('span')],pace(line.length,Voice.on?52:38),c=>{const n=performance.now();if(blip&&/[a-z0-9]/i.test(c)&&n-lastBlip>85){lastBlip=n;Sound.mutter(Voice.note(who1),c)}},settle);lips()};
+ pen=ink([...b.querySelector('.says').children],pace(words.length,Voice.on?52:38),c=>{const n=performance.now();if(blip&&/[a-z0-9]/i.test(c)&&n-lastBlip>85){lastBlip=n;Sound.mutter(Voice.note(who1),c)}},settle);lips()};
 /* while they think, you can see it over their head */
 let mulled='',mullPen=null;
 const mull=()=>{const w=who(at),t=`${cap(w==='robot'?'the robot':nm(w))} is thinking`;if(t===mulled)return;const b=$('bubble');mulled=t;pen?.end();pen=null;Voice.stop();$('scene').classList.remove('typing','talking');$('live').textContent=t;b.hidden=false;b.className='mull say';b.innerHTML=`<span class="mt">${esc(t)}</span><i class="dot3"><u></u><u></u><u></u></i>`;mullPen=ink([b.firstChild],24)};
@@ -76,7 +80,7 @@ const panel=()=>{let h='';if(view==='talk')talkPanel();else $('panel').dataset.k
   if(at==='partner'&&!S.them)h=`<p class="lead">First, what do you call them?</p><div class="row">${TERMS.map(t=>btn('them:'+t,t[0].toUpperCase()+t.slice(1))).join('')}</div>`;
   else h=(at==='hall'?dots():'')+`<div class="row">${btn('talk','Sit and talk','b go big')}</div>`+foot(at==='hall'&&!S.pages.length?'Tap a door, or swipe to look around.':'')+(at==='partner'?`<button class="foot plain" data-a="them:">You call them your ${S.them}. <u>Change</u></button>`:'')}
  if(view==='mine')h=dots()+(S.pages.length?'':'<p class="foot">When you talk about something, it gets its own notebook here.</p>')+`<div class="row">${btn('help','Talk to a real person')}</div>`+(S.pages.length||S.them?'<button class="foot plain" data-a="empty"><u>Empty everything</u></button>':'');
- if(view!=='talk'){clearInterval(turn);clearInterval(beat);$('panel').innerHTML=h;$('panel').scrollTop=0}
+ if(view!=='talk'){clearInterval(beat);$('panel').innerHTML=h;$('panel').scrollTop=0}
  $('title').textContent=view==='mine'?'My room':view==='talk'&&P(at).q?P(at).name:placeName();
  $('back').hidden=view==='room'&&at==='hall';bell()};
 const draw=()=>{art();panel();welcome();if(talk){if(idle())keepIt();keepLive()}else if(Link.on&&S.live?.code===Link.code)S.live=null;save();share()};
@@ -86,20 +90,33 @@ const thoughts=()=>{const p=P(at),k=talk.phase,think=Link.on&&talk.said.length?[
  if(k==='claude')return talk.choices.length?talk.choices.map((c,i)=>['pick:'+i,c]):[['think','What do you think?'],unsure];
  if(k==='ask')return [...think,...(p.a||[]).map((a,i)=>['say:'+i,a[0]]).filter((_,i)=>!talk.used.includes(i)),...talk.said.length?[unsure]:[]];
  return k==='open'?[...think,...talk.lost?[]:[['lost','I don’t know where to start']],...talk.said.length?[unsure]:[]]:[]};
-/* a breath after the last word, about two or three beats, before the thoughts rise */
-const BEAT=2600;
-let turn=0,spin=0,beat=0;
-const float=(list,first)=>{const box=$('th');if(!box)return;const row=first===2?'s'+spin:spin%F.rows,[a,t]=list[spin++%list.length];box.querySelectorAll(`[data-r="${row}"]`).forEach(o=>{if(calm||first)return o.remove();o.classList.add('gone');o.tabIndex=-1;setTimeout(()=>o.remove(),450)});
- const b=document.createElement('button');b.className='t';b.dataset.a=a;b.dataset.r=row;b.style.setProperty('--r',row);b.innerHTML=`<span>${esc(say(t))}</span><i></i>`;box.append(b)};
-const talkPanel=()=>{const el=$('panel'),k=talk.phase,w=who(at),n=w==='robot'?'the robot':nm(w),l=thoughts(),key=[k,at,F.rows,talk.log.length,S.typed<3,Link.on,!!Link.keys,l.map(x=>x[1]).join('|')].join('~');if(el.dataset.k===key)return;el.dataset.k=key;clearInterval(turn);clearInterval(beat);turn=0;
+/* One beat. After the last word the game waits three, then the thoughts rise one at a time: the longer a thought is, the longer until the next */
+const BEAT=900,read=t=>BEAT*Math.max(1,Math.min(3,say(t).length/20));
+let beat=0,zig=0,handled=0;
+const low=b=>b.scrollHeight-b.clientHeight-b.scrollTop<8;
+const edges=()=>{const b=$('th');if(!b)return;b.classList.toggle('more',b.scrollHeight>b.clientHeight+2);b.classList.toggle('hid',b.scrollTop>3);b.classList.toggle('up',!low(b))};
+/* a thought rises at the bottom and the older ones slide up. When all have been shown, the oldest comes round again, so scrolling back shows each one once */
+const float=([a,t])=>{const box=$('th');if(!box)return;const all=[...box.querySelectorAll('.t:not(.gone)')],y=e=>e.offsetTop-box.scrollTop,was=new Map(all.map(e=>[e,y(e)])),old=all.find(e=>e.dataset.a===a);let ghost;
+ if(old){if(!calm&&was.get(old)+old.offsetHeight>0){ghost=old.cloneNode(true);ghost.classList.add('gone');ghost.tabIndex=-1;ghost.setAttribute('aria-hidden','true');ghost.style.left=old.offsetLeft+'px';ghost.style.width=old.offsetWidth+'px'}old.remove()}
+ const b=document.createElement('button');b.className='t';b.dataset.a=a;b.dataset.r=zig++%4;b.innerHTML=`<span>${esc(say(t))}</span><i></i>`;box.append(b);box.scrollTop=box.scrollHeight;
+ if(ghost){ghost.style.top=was.get(old)+box.scrollTop+'px';box.append(ghost);setTimeout(()=>ghost.remove(),450)}
+ if(!calm)all.forEach(e=>{const d=e.isConnected?was.get(e)-y(e):0;if(d)e.animate({translate:[`0 ${d}px`,'0 0']},{duration:650,easing:'cubic-bezier(.22,.9,.3,1)'})});edges()};
+const talkPanel=()=>{const el=$('panel'),k=talk.phase,w=who(at),n=w==='robot'?'the robot':nm(w),l=thoughts(),key=[k,at,F.rows,talk.log.length,S.typed<3,Link.on,!!Link.keys,l.map(x=>x[1]).join('|')].join('~');if(el.dataset.k===key)return;el.dataset.k=key;clearInterval(beat);
  if(k==='help'){el.innerHTML=`<div class="card">${talk.help==='crisis'?'<p class="big">Call or text 988</p><p>US, free, day or night. Elsewhere, findahelpline.com lists numbers for your country. In danger now? Call 911, or 999 or 112.</p>':'<p class="big">Call 1-800-799-7233</p><p class="big">or text START to 88788</p><p>US, free, day or night. Elsewhere, findahelpline.com lists numbers. In danger now? Call 911, or 999 or 112.</p>'}${talk.help==='crisis'?'':'<p>I haven’t written this one down, in case someone else looks at your phone.'+(talk.told?' Your message is still in the Claude chat, so you may want to delete that chat.':'')+'</p>'}</div><div class="row">${btn('more','I’m OK to keep talking')}${btn('leave','Leave','b go')}</div>`;return}
  if(k==='busy'||k==='wait'){el.innerHTML=`<div id="tail" class="in">${trail}</div>`;return}
- el.innerHTML=`<div id="th" style="height:${F.rows*58}px"></div><div id="tail">${trail}${Link.on?S.typed<3?'<button data-a="below" aria-label="Type or talk in Claude’s text box, just below">or say it your own way<svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M6.500 1.500V13M1.500 8.500L6.500 13.500L11.500 8.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'':Link.wait?'':'<span>Not connected to Claude here</span>'}<span class="heard">${esc(cap(n))} is listening<i class="dot3"><u></u><u></u><u></u></i></span></div>`;
- spin=0;if(calm){$('th').className='still';$('th').style.height=''}
- const rise=()=>{if(calm){while(spin<l.length)float(l,2);return}for(let i=0;i<Math.min(F.rows,l.length);i++)setTimeout(()=>{if(el.dataset.k===key)float(l,1)},120+i*420);
- turn=setInterval(()=>{if(l.length>F.rows&&!document.body.classList.contains('hearing')&&!busy&&!document.hidden&&!$('th')?.matches(':hover,:focus-within'))float(l)},3600)};
- /* never while words are being written or read out, or while the keyboard is up. A voice that forgets to say it has finished can't hold them back for ever */
- let quiet=performance.now();const late=quiet+3e4;beat=setInterval(()=>{const n=performance.now();if(el.dataset.k!==key)return clearInterval(beat);if(busy||pen?.on||Link.keys||Voice.on&&n<late)quiet=n;else if(n-quiet>=BEAT){clearInterval(beat);rise()}},100)};
+ el.innerHTML=`<div id="th" style="--rows:${F.rows}"></div><div id="tail">${trail}${Link.on?S.typed<3?'<button data-a="below" aria-label="Type or talk in Claude’s text box, just below">or say it your own way<svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M6.500 1.500V13M1.500 8.500L6.500 13.500L11.500 8.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'':Link.wait?'':'<span>Not connected to Claude here</span>'}<span class="heard">${esc(cap(n))} is listening<i class="dot3"><u></u><u></u><u></u></i></span></div>`;
+ const box=$('th'),tail=$('tail'),end=performance.now()+3e4,fits=Math.min(F.rows,l.length);let i=0,own=!tail.querySelector('button'),next=performance.now()+BEAT*3;zig=0;
+ box.addEventListener('scroll',edges,{passive:true});for(const e of ['pointerdown','touchmove','wheel'])box.addEventListener(e,()=>{handled=performance.now()},{passive:true});
+ /* leave them be while the player is reading, scrolling or typing */
+ const free=t=>low(box)&&t-handled>4000&&!document.body.classList.contains('hearing')&&!box.matches(':focus-within')&&!(matchMedia('(hover:hover)').matches&&box.matches(':hover'));
+ beat=setInterval(()=>{const t=performance.now();if(el.dataset.k!==key)return clearInterval(beat);
+  /* never while words are being written or read out, or while the keyboard is up. A voice that forgets to say it has finished can't hold them back for ever */
+  if(busy||pen?.on||Link.keys||Voice.on&&t<end){next=t+BEAT*3;return}
+  if(t<next||document.hidden)return;
+  if(i<fits){float(l[i]);next=t+read(l[i++][1])}
+  else if(!own){own=true;tail.classList.add('own');next=t+BEAT*3}
+  else if(l.length<=fits||calm&&i>=l.length)clearInterval(beat);
+  else if(free(t)){const x=l[i++%l.length];float(x);next=t+BEAT*3+read(x[1])}},100)};
 const trail='<i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i>';
 /* the little door in the corner always shows where it leads */
 const DOOR=()=>view==='talk'?P(at).q?P(at).up:at:view==='mine'?'hall':view!=='room'?'hall':P(at).up||'hall';
@@ -141,7 +158,7 @@ const earlier=()=>{const g=S.pages.findLast(g=>g.at!==at&&!g.hush&&!g.told&&Date
 const sit=()=>{view='talk';const p=P(at),m=S.mem[at];talk=blank();
  if(!p.q){const e=earlier();talk.phase=e?'recall':'open';tell(e?`Good to see you. ${e} How is that now?`:'You don’t need a door to talk. What’s going on?');return}
  if(m&&(m.said||m.step&&!m.tried)){talk.phase='recall';talk.step=!m.tried&&m.step;tell(talk.step?`Good to see you. You were going to try this: “${m.step}”. How did it go?`:`Good to see you. Last time you said “${m.said}”. How is it now?`)}else{const e=earlier();tell(e?`${e} I hope that’s a bit lighter now. So, ${p.name.toLowerCase()}. ${p.q}`:p.q)}};
-const tell=t=>{speak(t,who(at));talk.log.push(['them',say(t)])};
+const tell=t=>{speak(t,who(at));talk.log.push(['them',plain(say(t))])};
 const hear=async(mine,re,mood,next,keep=true,aside='')=>{busy=true;next??=P(at).q?'ask':'open';if(next!=='help')talk.log.push(['me',mine]);if(keep){talk.said.push(mine);talk.unsent.push(mine)}
  talk.phase='busy';talk.mood=keep?'write':'listen';draw();await wait(keep?1500:900);
  talk.mood=mood||'care';talk.phase=next;busy=false;if(aside)jot(aside);if(next==='help'){hushed();talk.help='partner';talk.told=false;speak(re,who(at))}else tell(re);draw()};
@@ -231,8 +248,8 @@ $('card').addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let b;
  else if(c('[data-wipe]')){const n=S.sent.filter(x=>!x.done&&Date.now()-x.t<3e5).length;S={...fresh(),in:true,allowed:S.allowed,skip:n?{n,till:Date.now()+3e5}:null};mail=[];asked=0;talk=null;$('card').close();speak('All clear. A fresh start.','robot');draw()}});
 const enter=loud=>{S.in=true;$('hi').close();if(loud)Sound.toggle(true,'hall');save();art();panel();speak(line,who(at),true);welcome();nudge()};
 $('loud').addEventListener('click',()=>enter(true));$('hush').addEventListener('click',()=>enter(false));$('hi').addEventListener('cancel',e=>e.preventDefault());
-let sized='';new ResizeObserver(()=>{const e=$('scene'),k=e.clientWidth+'x'+e.clientHeight;if(k===sized)return;sized=k;if(view==='talk'&&!busy){art();panel()}}).observe($('scene'));
-let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(busy)Travel.skip();else{art();panel()}},200);Link.on?Link.refit():short()});
+let sized='';new ResizeObserver(()=>{const e=$('scene'),k=e.clientWidth+'x'+e.clientHeight;if(k===sized)return;sized=k;if(view==='talk'&&!busy){art();panel()}ending()}).observe($('scene'));
+let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(busy)Travel.skip();else{art();panel()}ending()},200);Link.on?Link.refit():short()});
 addEventListener('focusin',()=>setTimeout(()=>Link.on&&Link.refit(),60));addEventListener('focusout',()=>setTimeout(()=>Link.on&&Link.refit(),60));
 const short=()=>{const s=getComputedStyle(document.body);document.documentElement.classList.toggle('short',innerHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom)<700)};
 setInterval(()=>{if(!busy&&view==='room')art()},6e5);
@@ -262,7 +279,7 @@ const sendTo=async(text,filler)=>{if(!idle())return;if(!Link.on)return hear(text
  if(ok||!same()||talk!==t)return;t.unsent=had;t.log.pop();if(!filler)t.said.pop();giveUp('I didn’t catch that. Say it again, or type it just below.')};
 
 /* an answer from Claude has arrived: take the player to it */
-const clean=t=>String(t).replace(/\*\*|__|`/g,'').replace(/^#{1,6}\s+/gm,'').replace(/\n{3,}/g,'\n\n').trim();
+const tidy=t=>String(t).replace(/__/g,'**').replace(/`/g,'').replace(/^#{1,6}\s+/gm,'').replace(/\n{3,}/g,'\n\n').trim(),clean=t=>plain(tidy(t)).trim();
 const list=(l,n,m)=>(Array.isArray(l)?l:[]).filter(t=>typeof t==='string'&&t.trim()).map(t=>t.trim().slice(0,n)).slice(0,m);
 const held=()=>{const now=mail.some(m=>m.support);return busy||$('hi').open||Link.poster||!S.in||!now&&$('card').open&&$('card').dataset.hold};
 /* what a visit leaves behind always comes from the newest page that is still there */
@@ -281,12 +298,12 @@ const pump=()=>{if(!mail.length||held())return;const m=mail.shift(),text=clean(m
  const want=has(PLACES,m.go)&&!P(m.go).soon?m.go:e?e.at:view!=='talk'&&box&&Date.now()-box.t<3e5?box.at:'',to=want&&want!==at?want:'';box=null;
  if(help)forget(e);
  if(to||view!=='talk'){if(talk)keepIt();if(to)at=to;else if(view==='mine')at='hall';view='talk';talk=blank();$('art').getAnimations().forEach(a=>a.cancel());$('art').animate([{opacity:0},{opacity:1}],calm?0:350);if(to)Sound.fx('door')}
- talk.choices=list(m.choices,60,3);talk.replies=Object.fromEntries(talk.choices.map((c,i)=>[c,help?'':clean(arr(m.replies)[i]||'')]).filter(x=>x[1]));talk.unsent=[];talk.told=true;const step=list([m.step],90,1)[0];if(step)talk.stepped=step;
+ talk.choices=list(m.choices,60,3);talk.replies=Object.fromEntries(talk.choices.map((c,i)=>[c,help?'':tidy(arr(m.replies)[i]||'')]).filter(x=>plain(x[1]).trim()));talk.unsent=[];talk.told=true;const step=list([m.step],90,1)[0];if(step)talk.stepped=step;
  if(help){hushed();talk.help=help;talk.phase='help';talk.mood='care';speak(text,who(at),true)}
  else{const note=list([m.note],90,1)[0];if(!waited)S.typed++;const aside=list([m.aside],110,1)[0];if(!waited&&note){talk.said.push(note);S.sent.push({at,t:Date.now(),text:note,done:true})}else if(waited&&talk.mine&&note&&talk.said.at(-1)?.length>90){talk.said[talk.said.length-1]=note;e.text=note}
   const last=S.sent.findLast(x=>x.done);S.sent=S.sent.filter(x=>!x.done||x===last);
   if(aside)jot(aside);
-  talk.phase='claude';talk.mood=['calm','smile','care','listen'].includes(m.mood)?m.mood:'care';Sound.fx('ding');speak(text,who(at),true);talk.log.push(['them',text])}
+  talk.phase='claude';talk.mood=['calm','smile','care','listen'].includes(m.mood)?m.mood:'care';Sound.fx('ding');speak(tidy(m.text),who(at),true);talk.log.push(['them',text])}
  talk.mine=false;draw()};
 setInterval(pump,400);
 addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{S=load(e.newValue);if(view!=='talk'&&!busy)art()}catch{}});
@@ -298,7 +315,7 @@ const resume=code=>{const l=S.live;S.live=null;
    if(talk.phase==='wait'){const id=asked=S.sent.findLast(x=>!x.done)?.id||Date.now();poke1=setTimeout(()=>{if(asked===id)giveUp(LOST)},45e3)}}
   else if(view!=='talk'){const was=[at,talk];at=l.at;talk={...blank(),...l.talk};keepIt();[at,talk]=was}}};
 const boot=d=>{if(d?.at&&PLACES[d.at]&&!P(d.at).q)at=d.at;Link.wait=true;short();speak(hello1(),who(at));draw();hello();
- Link.start({ready,mail:m=>{mail.push(...m);$('play').textContent='See the answer';pump()},waiting:()=>!!asked,here:()=>S.in&&!Link.poster,alone:()=>{Link.wait=false;panel()},lost:()=>{if(view==='room')speak('I can’t reach the server right now. The doors still work.',who(at))},fit:()=>{keyed();short();bell();if(!busy)art();hello()}})};
+ Link.start({ready,mail:m=>{mail.push(...m);$('play').textContent='See the answer';pump()},waiting:()=>!!asked,here:()=>S.in&&!Link.poster,alone:()=>{Link.wait=false;panel()},lost:()=>{if(view==='room')speak('I can’t reach the server right now. The doors still work.',who(at))},fit:()=>{keyed();short();bell();if(!busy)art();ending();hello()}})};
 const hello=()=>{if(!S.in&&!Link.poster&&!$('hi').open)$('hi').showModal();if(Link.poster&&$('hi').open)$('hi').close()};
 $('full').addEventListener('click',()=>Link.full());$('play').addEventListener('click',()=>Link.full());
 boot();

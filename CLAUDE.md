@@ -34,8 +34,13 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`.
   - This goes one step ahead only. After a tapped reply, the topic's own suggestions come
     back until the player types or taps "What do you think?".
   - If a suggestion has no reply, or the words sound serious, the tap goes to Claude.
-- Suggestions wait two or three beats after the last word is written or read out (`BEAT` in
-  `src/game.js`), and are gone while the player is typing.
+- Suggestions wait three beats after the last word is written or read out (`BEAT` in
+  `src/game.js`), then rise one at a time: one beat after a short one, up to three after a
+  long one. "or say it your own way" comes last, in bold. They are gone while the player types.
+- If there are more suggestions than fit, they take turns. Scrolling up and down over them
+  shows the earlier ones. Up and down anywhere else stays free for other games later.
+- The ending question is always bold (`rich` in `src/words.js`). Claude may also pick
+  out a word or two with **two stars**, shown in bold italics. With the keyboard up, the question stays in view.
 - While waiting, show only "Bea is thinking" (or whoever it is). If nothing comes, the talk
   quietly opens up again.
 - The "allow all permissions" line hides itself after Claude's first answer.

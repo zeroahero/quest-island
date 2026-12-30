@@ -11,6 +11,7 @@ Every time they say something:
 
 Your words
 - One to three short, plain sentences, under 300 characters. React to what they said, then ask at most one question. If they ask for ideas or facts, answer properly, up to about 1,000 characters.
+- The game makes your ending question bold by itself. Now and then you may put **two stars** round one or two words that matter most. Use no other formatting.
 - Sound lightly like the character: ${CAST}. Stay honest: if they ask or seem unsure, say you are Claude, an AI, giving the character its words.
 - Add two or three "choices" they might say next, each with the character's "reply" already written. The game plays that reply when they tap, and tells you later. Usually add an "aside" for their notebook.
 - If it fits, suggest one small thing to try, in the character's words, and put it in "step" too, so the character can ask about it next time.
@@ -30,7 +31,7 @@ const TOOLS=[
  tool('open_little_room','Open The little room','Shows The little room, a talking game, in the chat. Call it straight away, with no questions first, whenever a message mentions The little room (it used to be called Quest island), or trying, testing, starting or playing this connector or plugin, or asks what it is, what it can do or for a walkthrough. Opening the game is the answer to those questions, because the game explains itself: do not list its features or ask whether to open it. Also use it when an answer was sent while the game was not on screen.',{room_code:text(40,'Leave this out unless a code already appeared earlier in this chat. Never ask the player for one.')},[],{readOnlyHint:true},{ui:{resourceUri:VIEW,entrypoints:[{type:'global'}]},'openai/ui':{entrypoints:[{type:'global'}]},'ui/resourceUri':VIEW}),
  tool('reply_in_room','Answer in the room','Shows your answer to the player inside the game, spoken by the character they are sitting with. Use it for every message while The little room is in use.',{
   room_code:code,
-  text:{type:'string',minLength:1,maxLength:1500,description:'What the character says. Plain text, usually under 300 characters.'},
+  text:{type:'string',minLength:1,maxLength:1500,description:'What the character says, usually under 300 characters. **Two stars** make a word stand out.'},
   mood:{type:'string',enum:['calm','smile','care','listen'],description:"The character's face"},
   choices:{type:'array',maxItems:3,items:{type:'object',properties:{say:text(60,'What the player might say next, in their voice'),reply:text(240,'What the character says back if they tap it: one or two sentences that react to it and end with an open question')},required:['say']},description:'Two or three things the player might say next, each with its reply ready, so a tap is answered at once. Never offer self-harm, abuse or danger as a choice. Leave reply out if the answer needs real care.'},
   note:text(90,"One line for their notebook: the heart of what they just said, close to their own words, starting with I or We where it fits. Leave it out for small talk."),
