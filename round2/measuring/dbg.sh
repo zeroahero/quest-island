@@ -1,0 +1,1 @@
+sed "s/  assert(l\[0\]>3/  console.log(JSON.stringify(l),await x.g.evaluate(()=>[Desk.front,Desk.pile,Desk.shelf,Object.keys(Desk.books),Stroll.busy,document.body.className]));assert(l[0]>3/;s/length>2)l.push/length>0)l.push/" tests/books.mjs > tests/zz.mjs; timeout 100 node tests/zz.mjs paintbooks; rm tests/zz.mjs
