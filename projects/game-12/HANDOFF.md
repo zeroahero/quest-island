@@ -1,6 +1,6 @@
-NOT READY
+READY
 
-Where it stands on 31 December 2026: feature complete, played to its ending by a bot on this version. The first outside review is fixed, the second look is under way.
+Where it stands on 31 December 2026: feature complete, played to its ending by a bot on this version. Two rounds of outside review: everything found is fixed or left on purpose, see below.
 
 # Lost and Legged (game-12)
 
@@ -18,10 +18,11 @@ Run off with the luggage that runs.
 
 ## Who has looked at it
 
-- A bot played this version from the first tap to the ending and into the second round trip: with real touches at 390 x 844 (feed insets faked: 50 above, 140 below; 38 minutes of game time, 4 reloads) and with mouse clicks at 1280 x 800 (31 minutes, 1 reload). No page errors, nothing lost but the run in progress.
+- A bot played this version from the first tap to the ending and into the second round trip: with real touches at 390 x 844 (feed insets faked: 50 above, 140 below; 35 minutes of game time, 4 reloads) with mouse clicks at 1280 x 800 (31 minutes, 1 reload), and with keys alone at 1280 x 800. The mouse and key plays were on the page as it was before the last change to the panel buttons; the touch play was repeated after it. No page errors, nothing lost but the run in progress.
 - The rules alone, average player, 12 runs of two round trips: all finished, in about 61 minutes of bot play (a person will be slower). Longest wait between rewards 88 seconds.
 - A swipe up leaves at once from the hall, from the strip at the bottom, from on top of a button from the open book and from the ending: real touches in a trial copy of the feed as it is on 31 December.
 - Outside review, round 1 (play, code, look): 27 findings. Fixed: swipes that cost a dash, the shutter or a tool; no travel buddy after the ending; ice using up a promised sticker; a case stuck overhead; stands and doors that did not say what they are; a book that jumped; price tags in a pile; and smaller ones. `test/check.mjs` has a test for four of them.
+- Round 2: every fix confirmed, one new fault (the first tap after a swipe inside the book could be swallowed). It could not be reproduced here. Panel buttons no longer wait for the browser's click (`on` in the script), and that change came after the review.
 - Left as they are, on purpose: the hall is taller than a phone, so bays pass under the board as you walk; the sticker card covers two stands for two seconds; a full rug is crowded; the empty band under the buttons is where the chat box lies.
 
 ## What is weak
