@@ -1,0 +1,65 @@
+{
+ "reviewer": "break-game21b",
+ "summary": "Played Terribly Overdue on phone (390x844 touch, Chromium and WebKit, plus reduced motion) and laptop (1280x800 mouse and keyboard), testing steering, jumping, ducking, pause/leave/return/reload/resize, upward feed swipes, and a full round to Closing time (rescuing up to 4 of 5 patrons and collecting GIANT letters). Did not reach the 5-of-5 round-clear screen, any subsequent rounds/levels, or completing all 5 GIANT letters.",
+ "notes": "1. On opening the game on a phone, I saw a library aisle with a character facing forward, a smaller patron ahead shouting 'HELP', a red 95-second timer, a 5-slot progress bar with a tiny red flag before slot 5, a sound button, and a 'Tap' prompt with a pointing hand. I immediately knew I was meant to tap to move forward. 2. Tapping ran me forward to pick up the first patron ('Got you!') and brought up three overhead directional signs (left arrow, highlighted yellow straight arrow with a green lamp and patron, right arrow), grey 'G I A N T' tiles, a coin counter, and a small box with two green elf characters in the top-left. I was briefly unsure whether to tap the highlighted overhead sign or the aisle itself, and unsure what the 'G I A N T' tiles, floating letters, and two-elf badge meant. 3. Tapping the yellow sign moved me forward under the green lamp to drop off the patron, triggering 'One out! +5' with stars and coins—this was the first moment I felt I had done well. 4. Reaching a T-junction showed a 'Slide' prompt and two signs (purple-hatted patron left, red-hatted patron + green lamp right). I was briefly unsure if tapping straight ahead would work (it bounced me into the card catalog), then swiped left to turn down the aisle. 5. Ahead was a low wall of books with a 'Tap' prompt; I understood this meant tap to jump, cleared it, and picked up the purple-hatted patron (though I was momentarily confused when the top bar showed a blue-hatted icon instead). 6. Next was a hanging 'NO UMBRELLAS' sign with a 'Hold' prompt, which clearly signaled holding to duck underneath.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Start screen on WebKit phone (390x844 touch)",
+   "line": null,
+   "title": "iPhone/WebKit phone shows a keyboard 'space' prompt instead of a touch 'Tap' prompt",
+   "scenario": "Open the game on a 390x844 touch phone using WebKit (--phone --webkit). On the opening screen, a keyboard 'space' keycap is shown at the bottom instead of the touch 'Tap' hand prompt. Expected a touch prompt ('Tap') on a touch phone rather than instructing a phone player to press the spacebar.",
+   "pictures": [
+    "break-game21b-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Mid-run and start screen on phone (upward feed swipe)",
+   "line": null,
+   "title": "Upward swipe fails to pause in some mid-run moments and erases the 'Tap' prompt on the start screen",
+   "scenario": "1) Start a round on phone (390x844) and play past the tutorial; while running at ~30s left (turning a corner toward a book cart and hanging 'SHH' sign), perform a vertical upward swipe from (195,700) to (195,200). Instead of pausing, the game kept running, the timer kept ticking down (30 to 28), and the character crashed into the 'SHH' sign. (At other mid-run moments, the same upward swipe did pause cleanly.) 2) On a fresh start screen showing 'Tap', swipe straight up from (195,700) to (195,200). Although the timer rightly stays frozen at 95, the 'Tap' prompt and hand permanently disappear, leaving no instruction if the player cancels the feed swipe. Expected an upward swipe at any moment to never harm the player or remove start cues.",
+   "pictures": [
+    "break-game21b-2.png",
+    "break-game21b-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Opening and tutorial prompts on laptop (1280x800 mouse)",
+   "line": null,
+   "title": "Laptop with a mouse shows mobile 'Tap'/'Slide' hand prompts overlapping the character",
+   "scenario": "Open the game on a 1280x800 laptop without pressing any keys, click the canvas to start, and drag left at the first T-junction. The game displays mobile 'Tap' and 'Slide' prompts with a pointing finger hand drawn directly on top of the player character and partially over the upcoming book stack (only switching to keyboard prompts once a key is pressed). Expected desktop-appropriate prompts positioned clear of the character.",
+   "pictures": [
+    "break-game21b-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Top progress bar during gameplay",
+   "line": null,
+   "title": "Patron portraits in the top progress bar do not match the patrons actually rescued",
+   "scenario": "Rescue the first patron, then turn left at the T-junction and pick up the purple-hatted patron with a feather (or turn right and pick up the red-hatted patron). In both cases, slot 2 in the top-left progress bar displays a fixed blue-hatted portrait that does not match the patron on your back or the overhead sign icon; when the right-branch patron is dropped off, the celebrating character beside the exit also changes to a yellow/brown outfit. Expected the progress bar portrait to match the patron you actually picked up.",
+   "pictures": [
+    "break-game21b-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Obstacles during gameplay (books, hanging signs, carts)",
+   "line": null,
+   "title": "Hitting obstacles has unclear consequences; running hands-off still rescues 3 of 5 patrons",
+   "scenario": "Start a round on phone by tapping once, then provide no further input for the full 95-second round until Closing time. The character automatically navigates corners, runs straight through book stacks, hanging signs, and book carts, still rescues 3 of 5 patrons, collects 2 GIANT letters, and earns 86 coins. There is no clear feedback showing what hitting an obstacle costs (no visible time deduction or dropped coins/patrons), which makes dodging feel low-stakes and its penalty hard to read."
+  },
+  {
+   "severity": "nit",
+   "file": "HUD and one-way corner prompt on laptop",
+   "line": null,
+   "title": "Unexplained top-left two-elf badge and misleading left/right prompt at a right-only corner",
+   "scenario": "1) After starting a run, a non-interactive badge showing two green elf characters appears below the timer with no explanation of its meaning. 2) On laptop using keyboard controls, approach the stained-glass corner after 'NO UMBRELLAS' where the left side is a solid card-catalog wall and the overhead sign only points right; the bottom tutorial prompt still displays both left (highlighted yellow) and right arrow keycaps. Expected only valid turn directions to be prompted.",
+   "pictures": [
+    "break-game21b-6.png"
+   ]
+  }
+ ]
+}

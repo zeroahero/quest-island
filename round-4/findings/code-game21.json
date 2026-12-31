@@ -1,0 +1,5 @@
+{
+ "reviewer": "code-game21",
+ "summary": "Read the full change.diff and verified all 7 Round 3 findings plus all new Round 4 changes (pause with Escape/P, Leave this round button, wake-only tap, keyboard hints, first-round quota 4 of 5, HUD/card/ending layout adjustments) in game/index.html. All reported issues are resolved cleanly with no new defects found.",
+ "findings": []
+}

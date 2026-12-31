@@ -1,0 +1,27 @@
+{
+ "reviewer": "visual-game21",
+ "summary": "Re-checked all 8 new staged pictures and played the updated game live on phone (390x844) and laptop (1280x800), inspecting opening/tutorial prompts, mid-run HUD/junctions/callouts/signs, pause overlay and Leave this round, Lost property, The building, and the ending scene; did not roll the specific 'NO UMBRELLAS' sign live (saw 'NO CAKE' and 'SHH' fitting cleanly), nor revisit Closing time, Who runs?, Who is who, or small phone (360x640). Six of the eight previous faults are cleanly fixed (callouts below signs and no doubling, 'Bookmarks' tab fits on one line, pause hides the hand and adds 'Leave this round', pale top veil/fewer lamps, helper pill readability, and ending framing/legs/button label), leaving one remaining fault on the laptop opening prompt and one new overlap caused by the helper pill on phone.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Mid-run top-left HUD on phone (staged-2, 390x844)",
+   "line": null,
+   "title": "New helper pill under the timer overlaps the top-left corner of the left junction sign on phone",
+   "scenario": "During any run on upright phone (390x844) when a left junction sign is visible. In visual-game21-2.png (top-left, 3 helpers) and visual-game21-3.png (top-left, 2 helpers), the bottom-right corner of the new rounded cream pill behind the helpers intersects and overlaps the top-left border of the left-turn junction sign, cutting even deeper when 3 helpers are shown. This makes the top-left HUD feel crowded and slightly collides with the directional sign players scan while running.",
+   "pictures": [
+    "visual-game21-2.png",
+    "visual-game21-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "First-run opening screen on laptop (1280x800)",
+   "line": null,
+   "title": "Laptop opening screen still shows a touch hand labeled 'Tap' directly over the runner before the first keypress",
+   "scenario": "Open the game on laptop (1280x800) before pressing any key (visual-game21-1.png, lower-center). While subsequent prompts after a keypress properly switch to clean arrow/space keycaps low on the carpet, the initial start prompt still displays a touch hand labeled 'Tap' directly on top of the runner's back. This gives laptop players a touch-only first impression and obscures the character at the start of the run.",
+   "pictures": [
+    "visual-game21-1.png"
+   ]
+  }
+ ]
+}
