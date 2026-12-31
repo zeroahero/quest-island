@@ -764,7 +764,7 @@ function cue(){const f=s.f;if(s.mode!=='fight'||f.st!=='wind'&&f.st!=='grace')re
 }
 function drawParts(dt){for(const p of parts){if(p.t<=0)continue;p.t-=dt;p.vy+=p.g*dt;p.vx*=1-dt*1.6;p.x+=p.vx*dt;p.y+=p.vy*dt;x.globalAlpha=cl(p.t/p.T*1.8,0,1);if(p.k==='s'){const l=.035;L(p.c,p.r*.8,p.x,p.y,p.x-p.vx*l,p.y-p.vy*l)}else if(p.k==='n'){p.a+=p.w*dt;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.scale(1,Math.abs(Math.sin(p.a*1.3))+.2);R(p.c,-p.r,-p.r*.7,p.r*2,p.r*1.4,1);x.restore()}else El(p.c,p.x,p.y,Math.max(.1,p.r*p.t/p.T))}x.globalAlpha=1;
   for(let i=rings.length;i--;){const r=rings[i];r.t+=dt;const k=r.t/r.T;if(k>=1){rings.splice(i,1);continue}x.globalAlpha=1-k;C(r.c,Math.max(.5,r.w*(1-k)),r.x,r.y,16+r.r*ease(k))}x.globalAlpha=1}
-function drawTexts(dt){x.textAlign='center';for(let i=texts.length;i--;){const o=texts[i];o.t+=dt;if(o.t>o.T){texts.splice(i,1);continue}const k=o.t/o.T,z=o.z*(o.pop?(o.t<.12?.5+o.t/.12*.75:1.25-.25*cl((o.t-.12)/.12,0,1)):1);x.globalAlpha=cl((1-k)*3,0,1);x.font=`800 ${z}px Rockwell,"Roboto Slab",Georgia,serif`;const w=x.measureText(o.s).width/2,X=cl(o.x+o.vx*o.t,w+8,392-w),Y=o.y-(o.up===0?0:42)*ease(k);x.lineWidth=z*.2+2;x.lineJoin='round';x.strokeStyle='#22303c';x.strokeText(o.s,X,Y);x.fillStyle=o.c;x.fillText(o.s,X,Y)}x.globalAlpha=1}
+function drawTexts(dt){x.textAlign='center';for(let i=texts.length;i--;){const o=texts[i];o.t+=dt;if(o.t>o.T){texts.splice(i,1);continue}const k=o.t/o.T,z=o.z*(o.pop?(o.t<.12?.5+o.t/.12*.75:1.25-.25*cl((o.t-.12)/.12,0,1)):1);x.globalAlpha=cl((1-k)*3,0,1);x.font=`800 ${z}px Rockwell,"Roboto Slab",Georgia,serif`;const w=x.measureText(o.s).width/2,X=cl(o.x+o.vx*o.t,w+8,392-w),Y=Math.max(($('bars').offsetTop+$('bars').offsetHeight+10)*400/(stage.clientWidth||400)+z*.8,o.y-(o.up===0?0:42)*ease(k));x.lineWidth=z*.2+2;x.lineJoin='round';x.strokeStyle='#22303c';x.strokeText(o.s,X,Y);x.fillStyle=o.c;x.fillText(o.s,X,Y)}x.globalAlpha=1}
 function wrap(t,w){const o=[];let l='';for(const q of t.split(' ')){if(x.measureText(l+' '+q).width>w&&l){o.push(l);l=q}else l=l?l+' '+q:q}o.push(l);return o}
 function drawBubble(dt){if(screen==='hub'&&$('toast').firstChild)return;let b=bubble,X=FX-60,Y=gy-212;if((screen==='hub')&&!b)b={s:FOES[foe].l,t:9};if(!b)return;if(bubble){bubble.t-=dt;if(bubble.t<=0){bubble=null;return}}if(FOES[foe].boss)Y-=34;x.font='600 16px system-ui,sans-serif';const l=wrap(b.s,190),w=Math.max(...l.map(q=>x.measureText(q).width))+26,h=l.length*20+16;X=cl(X,w/2+8,392-w/2);Y-=h;x.globalAlpha=cl(b.t*4,0,1);R('#22303c',X-w/2-2.5,Y-2.5,w+5,h+5,14);P('#22303c',FX-32,Y+h-2,FX-6,Y+h-2,FX-12,Y+h+17);R('#fffdf5',X-w/2,Y,w,h,12);P('#fffdf5',FX-28,Y+h-1,FX-10,Y+h-1,FX-13,Y+h+11);x.fillStyle='#22303c';x.textAlign='center';l.forEach((q,i)=>x.fillText(q,X,Y+22+i*20));x.globalAlpha=1}
 function draw(dt){const a=area();x=X0;backdrop(a);x.setTransform(sc,0,0,sc,0,0);x.fillStyle=SC[a].gr[2];x.fillRect(0,0,vw,vh);
@@ -805,7 +805,9 @@ boot();requestAnimationFrame(frame);
 /* own.js */
 // Duel for Rain: what the feed needs to know (see shared/page.js). Written by hand: bring.mjs only makes sure the names in own.json's "uses" are still in the game.
 Page.own({
- save,
+ save(){/* a win is written down a moment after it is shown. Leaving in between must not lose it */if(endT>0&&s&&s.mode!=='fight'){endT=0;result()}save()},
+ back(){/* a breath before it goes on, like after its own pause */if(screen==='fight'&&s&&!paused)s.hold=Math.max(s.hold||0,.7)},
+ quick:true, // it is played to a beat
  button:'#mute',
  muted:()=>v.opt.mute,
  still:()=>screen!=='fight'||paused,
