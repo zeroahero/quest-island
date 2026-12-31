@@ -1,5 +1,5 @@
 /* ---- the books: the desk in the talk picture, and one book open. table.js, desk.js and read.js use these ---- */
-.talk #art{bottom:calc(var(--under)*-1);transition:transform .42s cubic-bezier(.4,0,.2,1)}.talk{--under:140px}#desk,#fly{position:absolute;top:0;left:0;pointer-events:none}
+.talk #art{bottom:calc(var(--under)*-1);transition:transform .42s cubic-bezier(.4,0,.2,1)}#desk,#fly{position:absolute;top:0;left:0;pointer-events:none}
 #art>svg.over{pointer-events:none}.over [data-touch]{pointer-events:auto}.notebook{visibility:hidden}
 @media(min-width:680px){.talk.aloft #art,.aloft #art{overflow:visible}#art>svg{border-radius:19px}}
 /* the arms are drawn on the desk while they reach or write, and here while they rest */
