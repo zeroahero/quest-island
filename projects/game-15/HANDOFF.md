@@ -20,6 +20,7 @@ A mouse family moves into a broken clock.
 
 - After the change for the feed, by browser bots with reloads: 390 x 844 from a new save to the ending on day 12; 360 x 640 with faked edges (50 above, 140 below) to the ending on day 11. No page errors.
 - In a private copy of the feed, with `still: () => true`: 84 swipes up from 28 screens (house, pages, cards, every small game, the night, the ending). All 84 left at once, and no small game had moved on or counted a mistake. `tests/every.mjs` passed there for phone, small, life and wander-phone.
+- Laptop, 1280 x 800, mouse: a second family from day 2 to its own ending on day 12, no page errors.
 - Before that change: three days after the ending on a laptop, and all of it on phone size to day 16.
 - All five endings were set up by hand and looked at in pictures.
 - In Node (6 games each), time to the ending: average player 46 minutes (41 to 50), skilled 46, one who only works 55, careless 103, one who stays home and buys everything 117. All 30 games ended. Longest average wait between rewards of any kind: about 2 to 2.5 minutes.
