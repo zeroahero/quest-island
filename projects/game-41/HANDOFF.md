@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # The Whale's Barber (game-41)
 
@@ -13,8 +13,10 @@ Tidy up whales, one breath at a time.
 
 ## Who has looked at it
 
-- Only the builder's bots and pictures so far. Gemini has not seen it. Nobody has played it on a real phone or listened to its sound.
-- A bot that sends pointer events to the real page, with the clock sped up, went from nothing past the ending at 390 x 844, 360 x 640 (50 taken at the top, 140 at the bottom) and 1280 x 800, with 8 or 9 reloads each. No page errors.
+- Gemini, one round: one reviewer read the code, one looked at pictures and a recording. 16 findings: 11 real and 2 partly right, all fixed; 3 were wrong. Neither played the running game, and Gemini has not seen the fixes.
+- Nobody has played it on a real phone or listened to its sound.
+- A bot that sends pointer events to the real page, with the clock sped up, went from nothing past the ending at 390 x 844, 360 x 640 (50 taken at the top, 140 at the bottom) and 1280 x 800, with 8 or 9 reloads each. No page errors. After the fixes it was run again at 360 x 640 and 1280 x 800.
+- A whole sitting was played with keys alone. Damaged sittings in a save are dropped without an error.
 - Real touches at 390 x 844: a swipe up from a barnacle, weed, mussels, crab, net and cork gives back what it began; a touch that is taken away never counts as letting go.
 - Real touches in a copy of the feed, at 390 x 844: a swipe up left the game from a patch, a held breath, a long hold (quick flick), the blow, the result card, the bay, tools, shelf, friends, the ending and the last card. At 360 x 640: from the held breath, the result card, the bay and its cards. Coming back, everything stood as it was.
 
@@ -33,6 +35,7 @@ Skilled ones get three pearls nearly every time, average ones usually two, carel
 ## What is still weak or broken
 
 - Never tried on a real phone or by ear.
+- Three stretches in a sitting were tuned with bots, not people.
 - A reload while the cards after a sitting are up skips the cards. What they announce is kept.
 
 ## What must not change
