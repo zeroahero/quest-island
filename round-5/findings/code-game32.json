@@ -1,0 +1,41 @@
+{
+ "reviewer": "code-game32",
+ "summary": "Read all 808 lines of game/index.html, including the simulation up to /* END SIM */, drawing, audio, persistence, hiding mode, last evening, cards, and pointer/lifecycle handling; left base/ and change.diff unread per the brief.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 150,
+   "title": "Patched shade forgives one mistake per round instead of one per room",
+   "scenario": "Equip the Patched shade (shade 3), whose description on line 93 states 'One mistake in each room costs nothing.' In enter(s, neu), s.free is unconditionally reset to 1 even when neu is 0 (each subsequent round in the same room). A player who makes a wrong tap in round 1 of a room uses s.free, then enters round 2 of the same room and gets another free mistake—receiving 3 to 4 free mistakes per room instead of 1."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 717,
+   "title": "Resuming from pause can permanently lock out canvas input if pointer is released outside the window",
+   "scenario": "Switch tabs during an evening so pause() sets held = true, then return. On pointerdown to resume, the if(held) branch sets P0 = {..., dead: 1} (and H1.hold = 1 in hiding mode) without calling cv.setPointerCapture(e.pointerId), and lostpointercapture on line 731 also ignores P0.dead. If the player presses on the canvas to resume and releases the mouse button outside the browser window, pointerup never reaches cv, P0 stays non-null forever, and line 716 (if(P0||e.button)return) blocks all further taps, holds, and slides until the player switches tabs again or reloads."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 592,
+   "title": "Attic lightning flashes and thunder sound keep running while waiting for a touch after returning",
+   "scenario": "While playing an evening in the Attic (room 7) in the 'find' phase, switch away and return so held = true. resume() immediately resumes the AudioContext and loop() continues advancing clock and calling draw() -> storm() while held is true. Every 3.4 seconds, thunder plays and the lightning flash reveals item shadows (including the attic 'flash' trick shadow) before the player has touched the screen."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 733,
+   "title": "Tapping during the room slide transition when 'It is already here' hits destination coordinates",
+   "scenario": "From night 6 onward, follow the creature into a room where s.already is true: goNext() immediately starts the 'find' phase while the 0.42s slide animation moves the new room into view. Because tapNight (line 733) and pointerdown (line 719) do not guard against slide, tapping before the slide finishes tests the pointer against un-shifted destination coordinates rather than where items are currently drawn, which can register an unintended wrong tap and cost a flame."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 736,
+   "title": "Tapping the absent dog's spot with Long wick equipped still barks and spawns a star",
+   "scenario": "Equip Long wick (shade 4, 'Six flames, but no help from the dog'), which hides the dog in drawNight (line 614) and disables hints. During 'find', tapping the empty floor around (142, >474) still triggers the dog interaction on line 736, playing a bark sound and spawning a star from thin air."
+  }
+ ]
+}

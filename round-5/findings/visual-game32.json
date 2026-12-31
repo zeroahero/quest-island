@@ -1,0 +1,81 @@
+{
+ "reviewer": "visual-game32",
+ "summary": "Reviewed all 8 developer-sent staged pictures (Nursery, Pantry, One caught modal, House on phone/laptop, Study hide mode, ending modal, Mirror hall) and played live on both upright phone (390x844) and laptop (1280x800) across Parlor (opening, catch, blackout, wrong tap, bedtime), Dining room, End-of-night modal (including note tearing), House hub, Book, Finds, and Lamps. Did not reach Glasshouse, Study, Nursery, Pantry, Mirror hall, or the locked 8th room live (blocked by catch-count unlocks), nor a full-night clear screen, unlocked Finds items, or the remaining 4 lamp shades.",
+ "notes": "Three changes that would lift the look the most: (1) Reframe upright-phone rooms slightly zoomed out (or with tighter edge margins) so edge furniture like the Parlor armchair and Dining room father/sideboard sit comfortably inside the viewport instead of clipping against x=0/390 while large empty ceiling and floor bands go unused. (2) Give locked House rooms textured ink-hatched silhouettes, drawn curtains, or dim furniture outlines instead of flat solid-black slabs, and lift the moon clear of the roof on phone so the hub feels hand-crafted from Night 1. (3) Clean up ink collisions and transition polish—collapse or show a torn-paper stub when a note is torn out, separate the Mirror hall vase from the mirror frame, and soften/layer the Study spotlight behind the HUD so key moments read as crisply as the best pen-and-ink scenes.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Dining room and Parlor on upright phone (390x844)",
+   "line": null,
+   "title": "Room furniture clips against the left and right edges on upright phone while large ceiling and floor bands sit empty",
+   "scenario": "On upright phone (390x844), open the Parlor or enter the Dining room from the House. In the Dining room (visual-game32-1-dining-phone-clip.png), the father's left arm and newspaper are sliced off at the left edge (x=0) and the wooden sideboard is flush/clipped at the right edge (x=390); in the Parlor (visual-game32-2-parlor-phone-clip.png), the grandmother's armchair touches and clips at the left edge. Meanwhile, roughly 40-45% of the vertical viewport is empty ceiling beams above and floor planks below. In a spot-the-anomaly game, clipping edge props feels cramped and risks hiding subtle tells on objects near the screen borders.",
+   "pictures": [
+    "visual-game32-1-dining-phone-clip.png",
+    "visual-game32-2-parlor-phone-clip.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "End-of-night modal after tearing a note (phone 390x844)",
+   "line": null,
+   "title": "Tearing out a note leaves a large empty vertical hole above the remaining notes",
+   "scenario": "Finish a night with at least one catch to open the 'One caught, then dark' modal, then tap the top note card to tear it out. In the middle of the modal (visual-game32-3-after-tear-gap.png), the removed note's ~80px slot stays completely blank cream space while the remaining two notes dim and sit stranded below the void. Instead of feeling like a tactile torn-paper moment, it looks like a missing element or broken layout collapse.",
+   "pictures": [
+    "visual-game32-3-after-tear-gap.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Mirror hall (staged-7.png) and Study hide mode (staged-5.png)",
+   "line": null,
+   "title": "Overlapping black-ink props and a hard-edged spotlight create visual clutter in key puzzle moments",
+   "scenario": "In Mirror hall (visual-game32-4-mirror-overlap.png, center console table), the real vase's flower stems extend upward across the bottom frame of the mirror and collide directly with the reflected vase inside the glass, blurring the real-vs-reflection boundary that the room relies on. In Study hide mode (visual-game32-5-study-overlap.png, center desk under 'We only have one globe!'), the duplicate globe and creature draw directly over the real globe and typewriter as a tangled knot of ink lines, and the yellow spotlight oval cuts across the top HUD with a sharp geometric edge (splitting the two creature icons inside the beam from '5 more looks' outside it). In an ink-on-paper game, muddied silhouettes make changes harder to judge fairly at a glance.",
+   "pictures": [
+    "visual-game32-4-mirror-overlap.png",
+    "visual-game32-5-study-overlap.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "House screen on phone and laptop (early game)",
+   "line": null,
+   "title": "Early-game House is dominated by six heavy black slabs with minimal signposting, and the moon is half-buried behind the roof on phone",
+   "scenario": "After completing Night 1 and tapping 'Good night', the House hub appears (visual-game32-6-house-phone.png). Six of the eight room slots (roughly 70% of the house facade) are flat, solid-black rectangles; only one shows an unlock count ('15 more catches'), while the other five have blank caption strips underneath and no hint of what they are or when they open. Additionally, in the upper-right sky on phone, the white moon is half-tucked behind the right roof slope (whereas on laptop it sits cleanly in the open sky). This makes the player's first arrival at the hub feel stark and slightly unfinished.",
+   "pictures": [
+    "visual-game32-6-house-phone.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Parlor speech bubbles on phone (390x844)",
+   "line": null,
+   "title": "Wrong-tap bubble hugs the right viewport edge and the bedtime bubble points at an empty patch of rug",
+   "scenario": "In the Parlor on phone, tapping the small framed picture on the right wall spawns 'Just a thing. A real one.' (visual-game32-7-bubble-edge.png, upper right) with its right border almost touching the screen edge (~2px margin) despite plenty of open wall to the left. When all four flames go out (visual-game32-8-bubble-bedtime.png, center), the 'Oh. Bedtime, then.' bubble floats over the middle of the room with its tail pointing into the empty center of the rug, well above the lamp and far from the grandmother, obscuring who is speaking at a key emotional beat.",
+   "pictures": [
+    "visual-game32-7-bubble-edge.png",
+    "visual-game32-8-bubble-bedtime.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Book, Finds, Lamps modals and One caught modal (staged-3.png)",
+   "line": null,
+   "title": "Modal footer controls sit off-center to the right, and a white box peeks out above the One caught modal",
+   "scenario": "Open Book, Finds, or Lamps from the House screen on phone (visual-game32-9-book-footer.png, bottom of modal): the footer row ('<' '1 of 2' '>' 'Close') is shifted noticeably right, leaving a wide gap on the left of '<' and a tight margin on the right of 'Close', with small arrow glyphs inside their rounded squares. In staged-3.png (visual-game32-10-modal-peek.png, top center of the modal), the top edge of a white rectangle peeks out directly above the modal's top border, and the top-left HUD bar is truncated to a tiny single-face box. These small alignment blemishes slightly soften the crisp storybook presentation.",
+   "pictures": [
+    "visual-game32-9-book-footer.png",
+    "visual-game32-10-modal-peek.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Opening screen (Parlor) and top-left progress HUD",
+   "line": null,
+   "title": "No title presentation on first launch and an unexplained circled number in the top-left progress bar",
+   "scenario": "Launching the game fresh on either phone or laptop (visual-game32-2-parlor-phone-clip.png, top left) drops directly into the Parlor with no title card or game name anywhere on screen, and the top-left progress pill shows grouped circles ending in a circled '(2)' (or '(3)' in Dining room) with no visual cue explaining what the number means. The immediate start is brisk, but omitting a title moment misses a chance to establish the game's identity and leaves a HUD symbol unexplained at a glance.",
+   "pictures": [
+    "visual-game32-2-parlor-phone-clip.png"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "reviewer": "break-game32",
+ "summary": "Played That Was Not a Lamp on upright phone (Chromium and WebKit/reduced-motion) and laptop across 25 catches, completing Night 1 (Parlor and Dining room) and Night 2 (12 catches including the 3-anomaly finale), unlocking the Reading shade, 3 cupboard finds, and the Mirror hall, and testing fail states, note-tearing, modals, resizing, leave/return, and mid-night reloads. Did not reach the remaining 5 locked rooms (the 4th room required 21 more catches) or the remaining 4 lampshades and 21 cupboard finds.",
+ "notes": "1. Opened on upright phone with no title screen or text rules—dropped straight into a hand-drawn parlor with a white pointing hand aimed at a teapot with cat ears; assumed I was meant to tap the strange teapot. 2. Tapped the teapot ('A teapot with ears'); the teapot normalized and the top-left progress bar filled circle 1 and lit circle 2. 3. Unsure #1: for ~2 seconds after round 1 the room looked completely normal and swiping did not pan, so I was unsure whether I had missed a subtle change or needed to move; waiting ~3 seconds spawned a second teacup with the pointing hand reappearing. 4. Unsure #2: the dog, lamp, and 4 yellow flame icons at the bottom had no labels, so I wasn't sure what they did (though the 4 flames looked like guesses/lives). 5. First felt I had done well: in round 3 I spotted a fuzzy tail sticking out of the wool basket on my own before any hint hand appeared ('A wool basket with a tail'). 6. Unsure #3: in round 4 the black creature ran right leaving footprints and a glowing right edge while a hand with a ring appeared over the stool—at first I wasn't sure whether to tap the stool or swipe left; swiping left slid cleanly into the Dining room. 7. In the Dining room I noticed the dog perk its ears toward the anomaly (extra wine bottle), caught a whiskered cup and whiskered bottle, then caught both anomalies at once on the final '2' circle to finish Night 1 ('Eight caught') and see the creature's tearable notes.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "break-game32-1.png",
+   "line": null,
+   "title": "Hold-to-zoom hint reuses the same pointing hand directly over normal props, misleading players into tapping them and losing a flame",
+   "scenario": "Enter the Dining room or Parlor on Night 2+ without having used press-and-hold zoom yet, let an anomaly spawn (e.g. the upside-down landscape picture at upper-left in Dining room), and wait or leave and return to the app. I saw the same white pointing hand that earlier meant 'tap this anomaly' appear in the center of the room with a pulsing ring directly over the normal soup pot (or potted plant in the Parlor), with no magnifying-glass icon or text distinguishing it from a tap hint. Tapping where it points costs a flame ('Just a thing. A real one.'). I expected a zoom/lift-lamp hint to appear over empty floor or the lamp itself, or include a clear hold/magnifying-glass cue so it cannot be mistaken for an anomaly hint.",
+   "pictures": [
+    "break-game32-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-game32-2.png",
+   "line": null,
+   "title": "First visit to the Mirror hall can immediately spawn a symmetric extra candlestick while the lamp's feet in the mirror act as a red herring",
+   "scenario": "Unlock the Mirror hall at 16 catches and enter it for the very first time (0/8). On Round 1 right after the initial blackout, I saw two symmetric candlesticks flanking the rotary phone (both reflected in the mirror) alongside a permanent reflection of the player's own lamp drawn with two little feet. Having never seen the Mirror hall's normal baseline, the lamp with feet in the mirror looked unmistakably like the anomaly while a pair of candlesticks looked completely normal—costing me 3 of 4 flames tapping other objects before discovering the left candlestick was 'One candlestick too many'. I expected a brand-new room's first round to either show the baseline clearly first or pick a self-evident anomaly (eyes, whiskers, wrong reflection) rather than a symmetric duplicate.",
+   "pictures": [
+    "break-game32-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "In-night HUD (phone and laptop)",
+   "line": null,
+   "title": "No way to return to the House screen from inside a night without losing all flames or reloading",
+   "scenario": "From the House screen, enter any room to begin a night on phone or laptop. I saw only the Sound toggle at top-right, with no Back/House button, and pressing Escape on laptop did nothing. To switch rooms, swap lampshades, or open Book/Finds mid-night, a player has to either throw away all 4 flames or reload the tab (which keeps total catches but aborts the night). I expected a small House/Back control (or Escape shortcut on desktop) to exit a night cleanly."
+  },
+  {
+   "severity": "low",
+   "file": "break-game32-3.png",
+   "line": null,
+   "title": "New lampshade unlock banner is dimmed behind the end-of-night modal overlay",
+   "scenario": "Complete Night 2 (all 12 catches) to unlock the Reading shade on laptop. I saw the top celebration ribbon ('A new lampshade! Reading shade') render underneath the darkened backdrop of the 'Twelve caught' modal card, making the new reward easy to miss. I expected the unlock ribbon to sit above the backdrop or be announced inside the end-of-night card alongside the unlocked room.",
+   "pictures": [
+    "break-game32-3.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "break-game32-4.png",
+   "line": null,
+   "title": "Laptop room-change hint still shows a touch swipe hand, and Escape does not close House modals",
+   "scenario": "Play on a 1280x800 laptop until the creature runs to the next room (Round 4), and also open Book, Finds, or Lamps on the House screen and press Escape. I saw the room-transition hint still animate a finger-swipe gesture over the rug (even though clicking the glowing edge and pressing ArrowLeft/ArrowRight both work), and pressing Escape did not close the open Book modal. I expected Escape to close dialogs on desktop and a desktop-appropriate cue for switching rooms.",
+   "pictures": [
+    "break-game32-4.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Book modal (House screen)",
+   "line": null,
+   "title": "Book says 'Everything it has been in here' but omits some caught anomalies from the 8-slot room list",
+   "scenario": "In Night 1, catch 'A teapot with ears' (starred), 'One cup too many' (starred), and 'A wool basket with a tail' (unstarred) in the Parlor, then open Book from the House screen. I saw Parlor listed as 2/8 with only the teapot and cup recorded, even though the subtitle reads 'Everything it has been in here.' I expected either every unique disguise caught in a room to be recorded or the subtitle to clarify that it tracks specific starred disguises."
+  }
+ ]
+}
