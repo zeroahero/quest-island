@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # Somebody Told Somebody (game-61)
 
@@ -16,9 +16,13 @@ A mill in the cellar that makes news of gossip.
 
 ## Who has looked at it
 
-- Nobody but its builder yet. No outside review has been done.
-- A bot that taps the real page, with at least 0.3 seconds of game between taps, played all 32 papers in four stretches (390 x 844, 1280 x 800, and 360 x 640 and 390 x 844 with 50 points taken at the top and 140 at the bottom), with 9 reloads at the start of a paper. The ending was reached. No page errors. The four stretches began from staged saves, so no single sitting went from the first paper to the last.
-- Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game as the first touch, with the three cards open, from six places while the mill ran, in the middle of a long hold, and from the book. Coming back, everything stood still until a touch. Not tried in the feed: the front-page card, the ending, and the free mill.
+- Three outside reviewers (Gemini) on 31 December 2026: one read the whole script, one looked at pictures, one played. They sent 24 findings. The real ones are fixed: machines said never to tire did tire, the Umbrellas' eight stops were fewer, the Tea Table could count a round trip that never happened, some dares could not be met where they stood, the return pipe was cut off, boxes and numbers covered each other, and the book, cards and buttons were small in a large window. One was turned down: it feared a swipe could not leave the game, and real touches in the feed show it can. One small wish was left: reaching the board with the Tab key.
+- What they did not reach: the player stopped at paper 3, and the picture reviewer did not see 360 x 640 or the later papers in play. They have not looked at the fixed version.
+- The checks below in this list were run again on the fixed version.
+- A bot that taps the real page, with at least 0.3 seconds of game between taps, played all 32 papers in six stretches (390 x 844, 1280 x 800, 1920 x 1080, and 360 x 640 with 50 points taken at the top and 140 at the bottom), with 16 reloads. The ending was reached. No page errors. The stretches began from staged saves, so no single sitting went from the first paper to the last.
+- Every kind of screen was looked at in pictures at 1280 x 800, 1920 x 1080, 390 x 844 and 360 x 640. The game fills the window at each.
+- Every dare was met by a search over mills, so none is impossible.
+- Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game as the first touch, with the three cards open, while the mill ran, in the middle of a long hold, and from the book, the front page, the last paper, the ending and the free mill. Coming back, everything was as it was.
 - Checked too: damaged saves, blocked storage, seven window sizes from 320 x 568 to 2560 x 1080, replaying an old paper and returning, a sideways slide on the switch.
 
 ## How long it is
@@ -27,16 +31,17 @@ Six whole games by each kind of simulated player, with 12 seconds counted betwee
 
 | Player | Time to the ending | Longest single paper |
 | --- | --- | --- |
-| Careful | 35 to 44 minutes | 3.4 minutes |
-| Average | 36 to 46 minutes | 4.4 minutes |
-| Random picks | 79 to 112 minutes | 20 minutes |
+| Careful | 37 to 45 minutes | 3.4 minutes |
+| Average | 36 to 46 minutes | 4.0 minutes |
+| Random picks | 74 to 91 minutes | 14.7 minutes |
 
-Measured just before the last small change, which only makes hopeless mills finish sooner. The simulated players can work out what a mill will do, so real people may take longer.
+The simulated players can work out what a mill will do, so real people may take longer.
 
-Order matters: the same machines shuffled keep 5 to 46 in 100 of the result, over eight papers. In those papers 4 to 22 of 24 searches ended in a different mill that was good enough.
+Order matters (measured before the review fixes): the same machines shuffled keep 5 to 46 in 100 of the result, over eight papers. In those papers 4 to 22 of 24 searches ended in a different mill that was good enough.
 
 ## What is still weak or broken
 
+- On a busy belt, rumours overlap one another.
 - Never tried on a real phone or by ear. Smoothness on a phone is unproven.
 - At 360 x 640 inside the feed the machines are small, about 50 points wide.
 - Careful and average players take about the same time.
