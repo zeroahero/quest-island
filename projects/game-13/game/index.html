@@ -29,6 +29,7 @@ button:focus-visible{outline:3px solid #7fe0ff;outline-offset:2px}
 #items button{width:58px;height:58px;border-radius:16px;background:#fbeed2;border:3px solid #1b1029;box-shadow:0 4px 0 #1b1029;display:grid;place-items:center;position:relative;touch-action:none}
 #items button:active{transform:translateY(3px);box-shadow:0 1px 0 #1b1029}
 #items .nm{position:absolute;right:64px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#1b1029e8;color:#fbeed2;border-radius:9px;padding:4px 9px;font-size:13px;pointer-events:none}
+@media(max-width:560px){.near #items .nm{display:none}}
 #items .k{position:absolute;left:3px;top:1px;font-size:13px;color:#2a1530;font-weight:800}
 #items button.wait{opacity:.5}
 #note{position:absolute;left:50%;bottom:calc(var(--b) + 60px);transform:translateX(-50%);width:min(calc(100vw - 24px),400px);background:#fbeed2;color:#2a1530;border:3px solid #1b1029;border-radius:18px;box-shadow:0 5px 0 #1b1029;padding:12px 14px;display:flex;gap:12px;align-items:center;text-align:left;animation:rise .3s}
@@ -90,7 +91,7 @@ h2{font:800 18px/1.2 Georgia,"Times New Roman",serif;color:#ffe0a0}
 .bar{height:12px;border-radius:7px;background:#1b1029;overflow:hidden}.bar i{display:block;height:100%;background:#f0b84a}
 #desk{position:absolute;inset:0;pointer-events:none}
 #desk>*{pointer-events:auto}
-html[data-feed] #desk .top b{display:none}
+.fed #desk .top b{display:none}
 #desk .top{position:absolute;left:10px;right:112px;top:calc(var(--t) + 8px);pointer-events:none}
 #desk .top b{font:800 22px/1.05 Georgia,serif;color:#ffe0a0;display:block}
 #desk .top .pill{display:inline-flex;height:32px;margin-top:4px}
@@ -972,6 +973,7 @@ const A=(()=>{let c=null,m,mus,nb,next=0,beat=0;const hz=n=>220*Math.pow(2,n/12)
    if(p===0)t(ch[0]-24+(ch[0]>4?-12:0),1.1,.12,'sine',w,0,mus);if((p===2||p===4)&&!o.quiet){t(ch[1]-12,.3,.032,'triangle',w,0,mus);t(ch[2]-12,.3,.028,'triangle',w,0,mus)}const k=mo[p];if(k>=0&&(bar%4!==3||p<3)){t(ch[k]+12,.9,.05,'sine',w,0,mus);t(ch[k]+24,.35,.018,'sine',w,0,mus)}if(o.chase){t(p%2?-23:-24,.12,.16,'square',w,.8,mus)}if(o.bell&&p%2===0)t(31,.05,.03,'square',w,0,mus)}}})();
 /* ===== SAVE ===== */
 const KEY='sleepwalk-hotel-1';let S=newSave(),storeOK=true,asleep=false;
+/* inside a feed the game's name is already on the screen */const FED=document.documentElement.dataset.feed!==undefined;if(FED)$('stage').classList.add('fed');
 function load(){try{const t=localStorage.getItem(KEY);if(t){const o=mend(JSON.parse(t));if(o)S=o}}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));storeOK=true}catch(e){storeOK=false}}
 /* ===== STATE ===== */
@@ -1021,7 +1023,7 @@ let tipT=0,tipX='';function tip(t,d=3){if(intro)return;tipX=t;tipT=d;goalUI(1)}
 function goalLine(){if(!s)return'';if(tipT>0)return typeof tipX==='string'?esc(tipX):esc(tipX.t)+'<small>'+esc(tipX.p)+'</small>';if(s.bell>=0)return'Back to the lift!<small>Tips are worth double now</small>';if(s.friend&&!s.friend.out&&hyp(s.friend.x-s.p.x,s.friend.y-s.p.y)<90)return'Somebody knocks inside';return''}
 /* a guest is introduced when first seen, on the way, without stopping the game. What to do about them comes with the first bedtime. */
 let greetT=0;const known={};function greet(dt){greetT+=dt;if(greetT<.25)return;greetT=0;if(mode!=='play'||panel||intro||tipT>0||s.over||s.bell>=0||s.f===0&&!s.boil.some(b=>b.on)||s.T<1.2)return;for(const g of s.g)if(!g.gone&&!S.met[g.k]&&!known[g.k]&&(g.boss||Math.abs(g.x-V.x-V.w/2)<V.w/2-14&&g.y>V.y+(VT+96)/Z&&g.y<V.y+V.h-(VB+60)/Z)){known[g.k]=1;tip({t:info(g.k).n,p:info(g.k).rule+(g.boss?' '+info(g.k).use:'')},g.boss?6:4.4);A.fx('huh');return}}
-let stokeS='';function stokeUI(){const b=mode==='play'&&!panel&&!intro&&s&&s.at_&&!s.way&&!s.over?s.at_:null,k=b?(s.p.lock>0?'wait':off(s,b)<=hw(s,b)?'gold':'on'):'';if(k===stokeS)return;stokeS=k;const e=$('stoke');e.hidden=!b;e.className=k}
+let stokeS='';function stokeUI(){const b=mode==='play'&&!panel&&!intro&&s&&s.at_&&!s.way&&!s.over?s.at_:null,k=b?(s.p.lock>0?'wait':off(s,b)<=hw(s,b)?'gold':'on'):'';if(k===stokeS)return;stokeS=k;const e=$('stoke');e.hidden=!b;e.className=k;$('stage').classList.toggle('near',!!b)}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let goalS='';function goalUI(k){const g=mode==='play'||mode==='leave'?goalLine():'';if(g!==goalS){goalS=g;$('goal').innerHTML=g;k=1}if(k&&g){$('goal').classList.remove('pop');void $('goal').offsetWidth;$('goal').classList.add('pop')}}
 const goalKick=()=>goalUI(1);
@@ -1072,7 +1074,7 @@ let noteQ=[];function shutNote(){A.start();A.fx('tap');$('note').hidden=true;int
 let deskMsg='',wasOpen=-1;const canBuy=()=>PK.some(k=>(S.perk[k]||0)<PERK[k].c.length&&S.tok>=PERK[k].c[S.perk[k]||0]),canHire=()=>Object.keys(PORTER).some(k=>!S.own[k]&&PORTER[k].c>=0&&S.tok>=PORTER[k].c);
 function frontDesk(){hide();s=null;mode='desk';panel='desk';hud.k='';$('hud').hidden=true;$('pau').hidden=true;$('goal').innerHTML=goalS='';$('note').hidden=true;$('belltime').hidden=true;intro=null;noteQ=[];itemsUI();parts.length=pops.length=rings.length=bubbles.length=0;tuck=null;if(wasOpen!==S.open)deskW=wasOpen=S.open;deskW=clamp(deskW,0,S.done?5:S.open);deskHTML();save()}
 function deskHTML(){const w=deskW,B=deskBox(),n=S.done?6:5;let h=`<div class="top"><b>Sleepwalk Hotel</b><div class="pill" style="border-color:#e0a64066"><canvas data-p="th:coin:22"></canvas>${S.tok} tips</div>${deskMsg?`<div class="pill" style="border:0;background:none;color:#ffe27a;font-size:14.5px">${deskMsg}</div>`:''}</div>`;
- for(let i=0;i<n;i++){const op=i<=S.open||i===5,y=B.y+i*B.h;h+=`<button class="fl ${i===w?'on':''}" style="left:${B.x}px;top:${y}px;width:${B.w}px;height:${B.h}px" ${op?`data-a="wing:${i}"`:'disabled'} aria-label="${op?i===5?'The Other Lift':WINGS[i].n:'Closed'}"><b>${op?i===5?'The Other Lift':WINGS[i].n:i===S.open+1?WINGS[i].n:'Dark and cold'}</b><span>${op?i===5?S.deep?'Best: floor '+S.deep:'No bottom':'★ '+stars(S,i)+' of 15':i===S.open+1?'Calm '+BIG[BK[i-1]].n+' first':'…'}</span></button>`}
+ for(let i=0;i<n;i++){const op=i<=S.open||i===5,y=B.y+i*B.h;h+=`<button class="fl ${i===w?'on':''}" style="left:${B.x}px;top:${y}px;width:${B.w}px;height:${Math.max(44,B.h)}px" ${op?`data-a="wing:${i}"`:'disabled'} aria-label="${op?i===5?'The Other Lift':WINGS[i].n:'Closed'}"><b>${op?i===5?'The Other Lift':WINGS[i].n:i===S.open+1?WINGS[i].n:'Dark and cold'}</b><span>${op?i===5?S.deep?'Best: floor '+S.deep:'No bottom':'★ '+stars(S,i)+' of 15':i===S.open+1?'Calm '+BIG[BK[i-1]].n+' first':'…'}</span></button>`}
  const nm=w===5?'the Other Lift':WINGS[w].n,ex=w<5?Math.min(3,S.fail[w]||0):0;h+=`<div class="bot">${btn('down',`Take the lift down<br><span style="font-size:14px;font-weight:750">${nm}${ex?` · ${ex} extra ${ex>1?'candles':'candle'}`:''}</span>`)}<div class="row">${btn('staff','Staff'+(canHire()?'<i class="dot"></i>':''),'alt')}${btn('perks','Improve'+(canBuy()?'<i class="dot"></i>':''),'alt')}${btn('book','Book','alt')}</div>${storeOK?'':'<p style="font-size:13px;text-align:center">This browser does not let the game save.</p>'}</div>`;
  desk.innerHTML=h;desk.hidden=false;pics(desk);acts={wing:i=>{deskW=+i;deskMsg='';deskHTML()},down:()=>{deskMsg='';desk.hidden=true;newRun(S,deskW,Math.random()*2**31|0);save();startFloor()},staff:()=>staffPanel(),perks:()=>perkPanel(),book:()=>bookPanel('guests')}}
 const back=()=>{hide();mode='desk';deskHTML();save()};
@@ -1107,12 +1109,12 @@ let rsT=0;addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(size,6
 /* ===== INPUT: taps only. Tap where to go, tap a boiler to stoke it, tap twice to run. =====
    A stroke never does anything here: in the feed a swipe up or down leaves the game, at any moment. What the finger set off as it came down is taken back. */
 const SLIP=9;let lastTap={t:-9,x:0,y:0},undo=null,idle=0;
-const toWorld=(X,Y)=>[V.x+X/(Z*cam.z),V.y+Y/(Z*cam.z)],atDial=(X,Y)=>{const b=s.at_;return b&&!s.way&&Math.abs(X-b.x)<74&&Y<b.y+34&&Y>(b.ty+1)*TS-(b.big?235:185)};
+const toWorld=(X,Y)=>[V.x+X/(Z*cam.z),V.y+Y/(Z*cam.z)],dialAt={x:0,y:-999},/* only the round dial, the boiler itself and the porter in front of it: a tap beside them is a step away */atDial=(X,Y)=>{const b=s.at_;return b&&!s.way&&(hyp(X-dialAt.x,Y-dialAt.y)<45||Math.abs(X-b.x)<(b.big?52:29)&&Y<b.y+15&&Y>(b.ty+1)*TS-(b.big?130:72))};
 /* what a tap on the floor means. The signs at the edge of the screen can be tapped too */
 function floorTap(cx,cy){const [X,Y]=toWorld(cx,cy),dbl=clock-lastTap.t<.36&&hyp(cx-lastTap.x,cy-lastTap.y)<46;lastTap={t:clock,x:cx,y:cy};const old=s.way;
  let g=null;for(const q of signs)if(hyp(q.x-X,q.y-Y)<25)g=q;if(!g&&atDial(X,Y)&&!s.props.some(q=>q.k==='ward'&&!q.gone&&Math.abs(X-q.x)<20&&Y>q.y-70&&Y<q.y&&Math.abs(q.x-s.at_.x)>40))return press();
  const k=g?order(s,g.tx,g.ty,dbl):order(s,X,Y,dbl);if(!k)return;moved++;idle=0;A.fx(k==='stop'?'stop':dbl?'go2':'go');undo=()=>{s.way=old};if(s.way)flag={x:s.way.x,y:s.way.y,t:0,run:dbl}}
-let flag=null;function press(){inp.hit=true;moved++;idle=0;undo=()=>{inp.hit=false;s.p.missT=0}}
+let flag=null;function press(){const m=s.p.missT;inp.hit=true;moved++;idle=0;undo=()=>{inp.hit=false;s.p.missT=m}}
 const takeBack=()=>{if(undo){undo();undo=null;flag=null}inp.on=false};
 function touch(el,start){el.addEventListener('pointerdown',e=>{if(inp.on&&inp.id!==e.pointerId)return;A.start();undo=null;inp.on=true;inp.id=e.pointerId;inp.x0=e.clientX;inp.y0=e.clientY;inp.up=null;usedKeys=false;try{el.setPointerCapture(e.pointerId)}catch(q){}start(e)});
  el.addEventListener('pointermove',e=>{if(inp.on&&e.pointerId===inp.id&&hyp(e.clientX-inp.x0,e.clientY-inp.y0)>SLIP){inp.up=null;takeBack()}});
@@ -1195,7 +1197,7 @@ function lookDraw(g){const G=info(g.k);let R_=0,half=0,c='#fff0b0',a=.2;if(g.k==
  const path=k=>{x.beginPath();if(half<3)x.moveTo(X,Y);for(let i=0;i<pt.length;i+=3){const d=Math.min(pt[i],R_*k);x.lineTo(X+pt[i+1]*d,Y+pt[i+2]*d)}x.closePath()};x.globalAlpha=a;x.fillStyle=c;path(1);x.fill();x.globalAlpha=Math.min(1,a*2.6);x.strokeStyle=c;x.lineWidth=1.8;if(g.k==='blink')x.setLineDash([7,6]);x.stroke();x.setLineDash([]);if(g.al>.02&&g.st!=='chase'&&g.k!=='peek'){x.globalAlpha=.34;x.fillStyle='#ff9a5a';path(Math.min(1,g.al));x.fill()}x.globalAlpha=1}
 function ringBar(X,Y,k){Ie(INK,X,Y,12,12);O(GOLD,5,()=>x.arc(X,Y,8,-1.57,-1.57+TAU*clamp(k,0,1)))}
 /* ---------- the stoking dial ---------- */
-let dialT=0;function dial(b){const X=clamp(b.x,V.x+50,V.x+V.w-50),Y=(b.ty+1)*TS-(b.big?178:126),m=mark(s,b),w=hw(s,b),ok=off(s,b)<=w,z=Math.min(1,dialT*7),e=LOW()?1:z*(1+.25*(1-z))+(kick>0?kick*.06:0);const minY=V.y+(VT+(s.bell>=0?166:122))/Z+44,yy=Math.max(Y,minY);x.save();x.translate(X,yy);x.scale(e,e);const lock=s.p.lock>0;
+let dialT=0;function dial(b){const X=clamp(b.x,V.x+50,V.x+V.w-50),Y=(b.ty+1)*TS-(b.big?178:126),m=mark(s,b),w=hw(s,b),ok=off(s,b)<=w,z=Math.min(1,dialT*7),e=LOW()?1:z*(1+.25*(1-z))+(kick>0?kick*.06:0);const minY=V.y+(VT+(s.bell>=0?166:122))/Z+44,yy=Math.max(Y,minY);dialAt.x=X;dialAt.y=yy;x.save();x.translate(X,yy);x.scale(e,e);const lock=s.p.lock>0;
  if(b.k==='dial'){Ie('#2a1838',0,0,40,40,0,3);Ie('#3d2652',0,0,34,34,0,1);const A0=-Math.PI/2+b.z*TAU;O('#a8691c',15,()=>x.arc(0,0,27,A0-w*TAU,A0+w*TAU));O(GOLD,11,()=>x.arc(0,0,27,A0-w*TAU,A0+w*TAU));O('#fffbe0',11,()=>x.arc(0,0,27,A0-w*.36*TAU,A0+w*.36*TAU));const a=-Math.PI/2+m*TAU;L(INK,7,0,0,Math.cos(a)*34,Math.sin(a)*34);L(lock?'#8a7a9a':ok?'#fff':'#ff7a6a',3.6,0,0,Math.cos(a)*34,Math.sin(a)*34);Ie(GOLD,0,0,6,6,0,2)}
  else if(b.k==='press'){Ir('#2a1838',-50,-19,100,38,14,3);R('#3d2652',-43,-10,86,20,6);const p=q=>-43+q*82;R(GOLD,p(b.z-w),-10,w*2*82,20,3);R('#fffbe0',p(b.z-w*.36),-10,w*.72*82,20,2);const v=Math.min(1.04,m);R(lock?'#8a7a9a':ok?'#fff':'#ff7a6a',-43,-5,Math.max(3,v*82),10,4);L(INK,6,p(v),-14,p(v),14);L('#fff',3,p(v),-14,p(v),14)}
  else if(b.k==='rings'){Ie('#2a1838',0,0,42,42,0,3);const r=q=>38*(1-q)+4;const R0=r(b.z);O('#a8691c',w*2*38+4,()=>x.arc(0,0,R0,0,TAU));O(GOLD,w*2*38,()=>x.arc(0,0,R0,0,TAU));O('#fffbe0',w*.72*38,()=>x.arc(0,0,R0,0,TAU));O(INK,6,()=>x.arc(0,0,r(m),0,TAU));O(lock?'#8a7a9a':ok?'#fff':'#ff7a6a',3.4,()=>x.arc(0,0,r(m),0,TAU))}

@@ -2,33 +2,58 @@ NOT READY
 
 # Sleepwalk Hotel (game-13)
 
-Relight the boilers of a hotel built downwards, and wake nobody.
+Relight a sleeping hotel and wake nobody.
 
-**How it plays:** drag to walk, further to run (noisy). Stoke each boiler by tapping in time, keep out of the way of sleepwalking guests, and get back to the lift when the bell rings.
+**How it plays:** tap where to go; tap a boiler, then tap again each time the needle is on gold. Keep out of the way of sleepwalking guests, and be back in the lift when the bell rings.
 
-**In it:** 5 wings, 25 floors, 10 kinds of guest and 5 big ones with a rule each, 8 porters, cards, a trolley shop, helpers, lost things to give back, an ending, and an endless lift after it.
+**In it:** 5 wings, 25 landings, 10 kinds of guest and 5 big ones with a rule each, 8 porters, 24 cards, a trolley of tools, 4 helpers, lost things to give back, an ending, and an endless lift after it.
 
-## Where it stands on 31 December 2026
+## Run it and test it
 
-Playable from the first boiler to the ending. The builder was stopped while testing and fixing. The last fix (a reload with no candles left now ends the run properly) is in, but was not replayed.
+- Open `projects/game-13/game/index.html` in a browser. Nothing to install, and nothing comes from the internet.
+- Quick check: `node projects/game-13/test/check.mjs`
+- Then play it by hand: a fresh start on a phone size (390 x 844) and on a laptop (1280 x 800), a reload in the middle, and the sound button.
 
 ## Who has looked at it
 
-- Only the builder's bots. Rules in Node: skilled players reached the ending in about 50 minutes, average ones in about 44 to 97, depending on the version and the bot. Careless ones took about 95 minutes or did not get there in 133.
-- A browser bot at 390 x 844 played 96 minutes of game time with 25 reloads and no page errors, but did not reach the ending: 4 wings open, 1 done. A reload twice gave back a different count of lit boilers.
-- After the stop: the page opened, took drags and reloaded at 390 x 844 and 1280 x 800 with no page errors.
+- The builder's bot played it from a new save to the ending in a browser, by real touches, at 390 x 844, 360 x 640 and 1280 x 800, with reloads at awkward moments and about 800 swipes up and down in the middle of play. No page errors, and no swipe changed anything in the game.
+- Gemini: the first round is being asked for.
 
-Nobody has played it on a real phone or listened to its sound. Gemini has been sent nothing yet.
+Nobody has played it on a real phone or listened to its sound yet. Please do both before it goes live.
 
-## Left to do
+## What is still weak or broken
 
-1. Play it through to the ending in a browser, at 390 x 844, 360 x 640 and 1280 x 800. This has never succeeded yet.
-2. Check what a reload in the middle of a floor keeps.
-3. See whether it is too long or too hard: bots were tucked in 41 times in 8 runs, and careless ones got stuck on floors 16, 17 and 20 to 22.
-4. Write README.md and test/check.mjs, and take the staged pictures. None of them exist yet.
+- Never tried on a real phone or by ear.
+- It is long: bots needed roughly 40 minutes to 2 hours and a half to the ending, depending on how careful they were.
+- A reload in the middle of a landing starts that landing again. Tips, candles and cards are kept.
+- On a small phone the guests far away are off the screen; their sounds and the signs at the edge have to be enough.
 
-## Notes for whoever goes on
+## What must not change
 
-- `game/index.html` is one file: style, markup, one closed function. The rules are between `/* SIM` and `/* END SIM */` and run alone in Node.
-- Saved by `save()` under the key in `KEY`; `load()` and `mend()` read it back.
-- `pause()` and `resume()` are there.
+- **Nothing in the game may use a drag, a hold or a scroll.** Everything is a tap, so that a swipe up can leave at any moment. Long lists are pages (`layPages`, `turn`).
+- A finger that is taken away (`pointercancel`, or a move of more than 9 px) undoes the tap it began (`takeBack`).
+- The save key, `v: 1`, and the ids of guests, cards, porters, helpers, tools and perks: saves refer to them.
+- No instructions before play. The hand at the first boiler, and the names of guests when they are first seen, are all there is.
+- Being caught on the first landing is free. Odds shown are the real ones, with their guarantees.
+- No real money, daily streaks, loss for staying away, or faked near misses.
+
+## Layout of the script, in order
+
+1. **Rules**, from `/* SIM` to `/* END SIM */`. No drawing or page access; runs alone in Node. `T` and the tables hold the tuning. `newSave`, `mend`, `newRun`, `newFloor`, `step(s, input, dt)`; `order(s, x, y, run)` is a tap on the floor and `steer` walks it. `s.ev` is the list of things that happened, for the page to show, and must be emptied.
+2. **Drawing** of people, boilers and furniture; then the floors.
+3. **Sound** (`A`): `start`, `vol`, `sleep`, `fx`, `tick`.
+4. **Panels and words**: front desk, staff, book, cards, lift, tips.
+5. **The page**: size, touch and keys, `draw`, `tick`, `frame`, `pause`, `resume`, `begin`.
+
+## Saving
+
+`localStorage`, always in try/catch, key `sleepwalk-hotel-1`, with `v: 1`. Works with storage blocked, and `mend()` repairs a damaged save.
+
+## Notes for moving it into the app
+
+- `save()`, `pause()` and `resume()` are there. `pause()` stops the frames, the sound and the keys, and saves; it opens no menu. `resume()` gives 1.6 seconds in which nobody can see or catch the porter.
+- In `own.js`: `still: () => true` (a flick anywhere may always change games), the sound button is `#snd`, and `S.mute` says whether it is off.
+- Inside the feed (`dataset.feed`) the game leaves out its own title.
+- Safe areas are read from the element `#probe` (`env(safe-area-inset-…)`), so it follows whatever space the feed gives.
+- `size()` reads `innerWidth` and `innerHeight`. `#stage` holds everything.
+- The endings and panels are ordinary buttons. The canvas is `#c`.
