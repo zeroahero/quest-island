@@ -1,6 +1,6 @@
 NOT READY
 
-Where it stands on 31 December 2026: finished by its builder and tested to its ending. Left to do: an outside review and its fixes. Gemini has been sent nothing yet.
+Where it stands on 31 December 2026: finished by its builder and tested to its ending, then changed for the feed: a thumb that goes straight up or down does nothing in here, so it can always leave. The outside review (gemini-review/game-15) has begun, on the version before that change. Left to do: its fixes.
 
 # Mouse O’Clock (game-15)
 
@@ -18,11 +18,11 @@ A mouse family moves into a broken clock.
 - Browser bots pressed the real buttons and drew the real gestures, with the clock sped up and reloads at awkward moments: see the numbers below.
 - Checked too: storage blocked, damaged and old saves, reduced motion, the first steps with the keyboard, hiding and showing the page.
 
-- Phone size, 390 x 844: from a new save to the ending on day 16, in three sittings, 16 reloads, no page errors, nothing lost beyond the task in hand. An earlier copy ended on day 14.
-- 360 x 640 with faked edges (50 above, 140 below): from day 1 to hour 8. Not to the ending.
-- Laptop, 1280 x 800, mouse: three days after the ending, and a second family from hour 0 to hour 8. The first family was not played through at this size, and no second family was played to its ending in a browser.
+- After the change for the feed, by browser bots with reloads: 390 x 844 from a new save to the ending on day 12; 360 x 640 with faked edges (50 above, 140 below) to the ending on day 11. No page errors.
+- In a private copy of the feed, with `still: () => true`: 84 swipes up from 28 screens (house, pages, cards, every small game, the night, the ending). All 84 left at once, and no small game had moved on or counted a mistake. `tests/every.mjs` passed there for phone, small, life and wander-phone.
+- Before that change: three days after the ending on a laptop, and all of it on phone size to day 16.
 - All five endings were set up by hand and looked at in pictures.
-- In Node (20 games each), time to the ending: average player 42 minutes (37 to 49), skilled 46, one who only works 52, careless 81, one who stays home and buys everything 114. Every one of the 100 games ended. Longest average wait between rewards of any kind: about 2 to 2.5 minutes.
+- In Node (6 games each), time to the ending: average player 46 minutes (41 to 50), skilled 46, one who only works 55, careless 103, one who stays home and buys everything 117. All 30 games ended. Longest average wait between rewards of any kind: about 2 to 2.5 minutes.
 - Drawing took about 7 ms a frame at 390 x 844 (pixel ratio 1) without graphics acceleration, on the opening floors.
 
 ## What is still weak
@@ -32,11 +32,12 @@ A mouse family moves into a broken clock.
 - People who spend everything on furniture take about twice as long to the ending. That is their choice, but it is long.
 - One who only works ends with crumbs to spare.
 - Furnishings may overlap when a room is full. They can be dragged apart.
-- On 360 x 640 with a tall chat box only about one and a half floors show at once, and tall cards scroll.
-- By keyboard the drawing games (join the dots, polish, fit the wheels) are slow.
+- On 360 x 640 with a tall chat box only about one and a half floors show at once, and tall cards and long lists turn sideways in leaves.
 
 ## What must not change
 
+- Nothing answers to a thumb that goes up or down, and nothing scrolls. Everything is a tap, a hold or a sideways slide. A `pointercancel` soon after a press undoes that press (`snapT`, `backT`).
+- No written instructions before play. A drawn thumb shows the move (`showTap`, `showSlide`), and words come only after six seconds without a touch.
 - The save key and `v: 1`; the ids of furnishings, lost things, neighbours and traits; the order of `HOURS`, `VIS`, `FAMS`, `MOM` and `PICS`.
 - `fin`: 1 means the ending is still to be shown, 2 means it was seen. A reload during the ending plays it again.
 - Effects shown on cards are made from the same data the rules read (`effect`, `effWords`, `oddsKeep`). Change the data, not the words.
@@ -51,6 +52,7 @@ One HTML file: styles, markup, one script inside a single closed function.
 3. **Sound**: `wake`, `SND`, `music`.
 4. **The game around it**: people, pointer, keys, `startTasks`, cards (`sheet`), pages (`PG`), night, ending (`finale`), `drawWorld`, `tick`.
 
+- In the feed’s `own.js`: `still: () => true`, so that a flick anywhere changes games at any moment.
 - For the feed: `save()`, `pause()`, `resume()`, the flag `muted`, `setMute(v)`, and `state()` (day, hours mended, crumbs, the child’s name and age, family, season, mode). Sound button `#mute`. Panels: `#sheet`, `#page`, `#over`.
 - Saved in `localStorage`: `mouse-oclock-save-1` (progress) and `mouse-oclock-options` (mute).
 - `pause()` saves, stops the loop and suspends the sound; `resume()` starts them again. A `setInterval` saves every 6 seconds and does nothing while paused. Timers in the game run on the loop, so they stop with it.
