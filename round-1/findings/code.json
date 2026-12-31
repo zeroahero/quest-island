@@ -1,0 +1,48 @@
+{
+ "reviewer": "code",
+ "summary": "Read all 1,135 lines of game/index.html (both the simulation up to /* END SIM */ and the rendering, audio, save, UI, and input code); did not inspect the staged pictures or tools/look.py.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 454,
+   "title": "Midnight Ball can turn the NPC carrying the only horn into the trickster, making the finale unwinnable",
+   "scenario": "In The Midnight Ball (s.final), if the player is turned into a turnip they drop the only bubble horn (line 426) and an NPC guest can pick it up (line 513). If that NPC warden unmasks the trickster in Act 1 or Act 2, swapFace() selects the next trickster from living(s).filter(o=>o.i&&o!==c), which includes the horn-bearing NPC, and sets n.role='trick' without clearing or dropping n.horn. That character then runs trickThink instead of wardenThink and never fires the horn, while no other horn exists on the map and the trickster cannot be turned into a turnip to drop it, leaving the finale impossible to win."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 1077,
+   "title": "Results headline misstates how the round ended for un-bubbled tricksters and surviving guests",
+   "scenario": "When a round is neither a win nor a half-win, results() picks the headline solely from the starting role: {guest:'You were turned',warden:'They got away',trick:'You were bubbled'}[R0]. As Trickster, if time runs out (s.over==='time') with fewer than s.quota-1 turnips, the results screen displays 'You were bubbled' right above 'You turned X of the Y you needed' even though nobody bubbled you. As Guest, if you survive (!y.out) while 5 other guests are turned (s.over==='harvest'), the results screen displays 'You were turned' even though you were never turned into a turnip."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 1082,
+   "title": "Level-up look gifts render an empty 'New look' box on the results screen",
+   "scenario": "At levels 3, 10, 15, 20, and 25, addRound() (line 651) pushes the level's look gift (src 'L3', 'L10', etc.) into out.gifts. In results(), the level-up card already displays that look, and then line 1082 checks r.gifts.length||r.poster (truthy) and renders a second green card titled 'New look' whose inner list filters out all 'L'-prefixed items (r.gifts.filter(q=>!lookOf(q).src.startsWith('L'))). When no other gift or poster is earned in the same round, the player sees an empty green 'New look' box."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 1086,
+   "title": "Free hatboxes earned after emptying the hatbox pool leave a dead button and permanent notification dot",
+   "scenario": "Once all hatbox items are owned (boxPool(v).length===0), leveling up (line 651) and picking up a lost hatbox on the floor (line 640) still increment v.free. On the results screen (line 1086), 'Open a hatbox' is shown whenever v.free is truthy, but tapping it calls openBox() (line 658) which returns null and does nothing. Because nav_() (line 1057) also checks v.free>0 without checking boxPool(v).length, the red notification dot on the Looks tab stays lit permanently even though the Looks page has no hatbox left to open."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 430,
+   "title": "'Slow seeds' twist still awards green ticks and 'Caught in the act!' when the player sprouts",
+   "scenario": "The 'Slow seeds' twist says 'Tricks sprout three seconds late, so ticks are off.' In poof() (line 430), the condition is if(!slow&&!s.chars[0].out||(v&&v.i===0)), where && binds tighter than ||. When slow is true and the player sprouts 3 seconds after being tagged (v.i===0), the || branch bypasses !slow, awarding green ticks to innocent guests who happen to be in view 3 seconds later and marking the trickster red ('Caught in the act!') if they happen to be visible when the delayed sprout fires."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 591,
+   "title": "'Play 2 rounds with a twist' goal can be assigned at level 1 before twists unlock at level 3",
+   "scenario": "In GOALS (line 591), {k:'twists',n:2,t:'Play 2 rounds with a twist'} omits a lv requirement, so fillGoals() (line 656) can deal it at level 1. All twists unlock at level 3 or higher (and the first three rounds also suppress twists in begin() on line 1070), leaving a new player with a goal slot they cannot progress until reaching level 3."
+  }
+ ]
+}

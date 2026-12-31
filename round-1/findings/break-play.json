@@ -1,0 +1,77 @@
+{
+ "reviewer": "break-play",
+ "summary": "Played The Turnip Trick across phone (390x844) and laptop (1280x800) through 6+ rounds across Guest, Trickster, and Warden roles on Bramble Hall and Hedge Maze, reaching Level 2 (1 of 18 seals), opening free and 90-button hatboxes, testing all lobby tabs, Settings, Pause, Reset progress, leave/return, mid-round/end/hatbox reloads, touch/mouse/keyboard controls, and viewport switching. Did not reach Level 3+ twists (Button rain, Sticky dust), Level 4+ maps (Frost Pond onward), Wanted Posters, or the 18-seal Midnight Ball final party.",
+ "notes": "1. On first launch on a phone, I was dropped straight into a live Guest round with the timer already running (around 50s left and 1-2 guests already turned into turnips), with no title screen and no 'I'm ready' gate. 2. I was immediately unsure what I was meant to do or how to move: I saw a top row of animal faces and turnips, 'Turnips 2 of 6', and a big green 'Point at Mosk' button, so I opened Pause to learn 'Drag anywhere to move. Tap the big button, or tap a character, to act.' 3. Leaving that round finally showed the main lobby ('The Turnip Trick', Bramble Hall, 'Start the party'). 4. In another Round 1 run, standing completely still for the whole round still won ('Still standing!'), awarding my first seal and +45 buttons, which felt surprising rather than earned. 5. Starting Round 2 from the lobby showed a clear role card ('You're the Trickster' + 'I'm ready') and an in-round tip; moving with drag felt natural once I knew it, though catching moving guests to tap Trick took a few tries ('Walk right up to somebody first'), and timing out with 0 tricks strangely said 'You were bubbled' while still leveling me up to Level 2, unlocking Hedge Maze, and awarding a free hatbox. 6. In Round 3 as Warden in Hedge Maze, the game clicked: I saw green checkmarks clearing innocent guests, caught Mosk red-handed turning someone into a turnip ('Mosk is the trickster. You saw it!' with a red '!' badge), and first felt I had genuinely understood the deduction loop and done well when my side won.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Looks tab (phone and laptop)",
+   "line": null,
+   "title": "Looks category pill strip clips off-screen with no scroll cue on laptop, and snaps back to the left after selecting Bubbles or Dances on phone",
+   "scenario": "On phone (390x844), open the Looks tab: the category row shows Critter, Hats, Coats, Trails, Turns into, while Bubbles and Dances are off-screen to the right with no scroll indicator. Swipe the pill bar left and tap Bubbles (or Dances). What I saw: the item grid switches to Bubbles, but the category pill bar immediately resets its horizontal scroll back to the left, hiding the active Bubbles pill off-screen so none of the visible pills appears selected; when a newly unlocked item is in Bubbles, the bottom Looks icon shows a red dot with no visible cue on the pill bar of where the New item is. On laptop (1280x800), open Looks: Dances is clipped off the right edge with only a tiny yellow sliver visible and no scrollbar or scroll arrows for a mouse user. Expected: all category pills should wrap or provide clear scroll controls/indicators, and selecting a scrolled category should keep the active pill scrolled into view.",
+   "pictures": [
+    "break-play-looks-phone-snap.png",
+    "break-play-looks-laptop-cutoff.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Trickster end-of-round screen",
+   "line": null,
+   "title": "Running out of time as the Trickster wrongly says 'You were bubbled'",
+   "scenario": "Start a round as Trickster (tested in Round 2 on Bramble Hall on both phone and laptop), do not trick anyone, and let the 75-second timer count down to 0 while untouched. What I saw: the end-of-round screen displayed 'You were bubbled / You turned 0 of the 3 you needed.' even though nobody bubbled me and the round ended by timeout. Expected: a timeout headline such as 'Time's up!' rather than claiming the Warden bubbled you.",
+   "pictures": [
+    "break-play-trickster-timeout.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Warden end-of-round screen / Book / Goals",
+   "line": null,
+   "title": "Winning as Warden by timer announces 'Your side won' but does not count toward Goals, Awards, or Seals",
+   "scenario": "Play a round as Warden (tested in Round 3 on Hedge Maze) and let the timer expire with guests still standing without bubbling the trickster. What I saw: the end screen announced 'Your side won' (+10 buttons), yet back in the lobby Goals -> 'Win 2 rounds' remained 1/2, Book -> Awards -> 'Got you (Win as the warden)' remained 0/1, and Book -> Seals -> Hedge Maze awarded no Warden seal. Expected: either a Warden timer victory counts as a win across Goals/Awards/Seals, or the end screen clearly explains that catching the trickster is required for a Warden win and seal.",
+   "pictures": [
+    "break-play-warden-awards.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "First launch / Round 1",
+   "line": null,
+   "title": "First launch drops straight into a live ticking round with no 'I'm ready' gate, and standing completely still still wins Round 1",
+   "scenario": "Open the game with fresh storage (or tap Settings -> Reset progress -> Erase). What I saw: unlike every subsequent round (which pauses on a role card with an 'I'm ready' button), Round 1 immediately starts an 80-second Guest round with the clock ticking and bots already turning guests while the player is still loading or reading 'You're a guest'. Conversely, in two separate Round 1 runs (phone and laptop), standing completely still without moving or pointing still resulted in 'Still standing!' with the Bramble Hall Guest seal, 'Still standing' award, and +45/+48 buttons. Expected: pause Round 1 behind an 'I'm ready' prompt like later rounds, and ensure winning Round 1 requires at least minimal participation so the first victory feels earned.",
+   "pictures": [
+    "break-play-first-launch.png",
+    "break-play-afk-win.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "First-round tutorial on laptop",
+   "line": null,
+   "title": "Laptop onboarding tips only mention touch gestures ('Drag anywhere to move', 'Tap Point') and omit keyboard controls",
+   "scenario": "Start a fresh game on a laptop (1280x800) with a mouse and keyboard. What I saw: the bottom-left tutorial toasts say 'Drag anywhere to move. Pick up the buttons.' and 'That's suspicious! Tap Point to tell everyone about Dilly.' Keyboard controls (arrow keys and Space bar) are only mentioned inside Pause or Settings. Expected: on desktop/laptop viewports, the onboarding tip should mention arrow keys and Space (or click/drag) so players know keyboard controls exist without opening Pause.",
+   "pictures": [
+    "break-play-laptop-touch-tip.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "In-round bot chat (Warden)",
+   "line": null,
+   "title": "Bot dialogue accuses 'the new guest' even while the player is the Warden",
+   "scenario": "Play Round 3 as the Warden (visibly carrying the bubble horn) on Hedge Maze. What I saw: a bot chat banner appeared saying 'Mosk: My bet is the new guest.' Expected: bots should not refer to the player as 'the new guest' (or accuse the visibly horn-carrying Warden) when the player's role is Warden.",
+   "pictures": [
+    "break-play-warden-called-guest.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Settings modal on laptop",
+   "line": null,
+   "title": "Escape toggles Pause in-round but does not close the Settings modal on laptop",
+   "scenario": "On laptop (1280x800), click the top-right Settings gear button in the lobby, then press the Escape key. What I saw: nothing happened; the Settings modal stayed open until clicking Done. Expected: pressing Escape should dismiss the Settings modal, matching Pause.",
+   "pictures": []
+  }
+ ]
+}

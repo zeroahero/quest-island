@@ -1,0 +1,133 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Seen on both phone (390x844) and laptop (1280x800): live Guest gameplay (start, mid-round, left-handed HUD, and round-end/level-up victory), Pause overlay, Porch (Party, Looks, Book—Seals/Posters/Awards/Notes, and Goals), Settings and reset confirmation, plus the provided staged screenshots of Warden/Trickster/Turnip play, multi-map Porch, and the final-party victory screen. Not reached live: Hatbox opening animation, Knack picker modal, defeat screen, and live Warden/Trickster/Turnip/later-map rounds (only seen in staged-1/2/3).",
+ "notes": "Three changes that would lift the look the most: (1) Give the laptop 1280x800 layout real breathing room—either a wider playfield/responsive hub layout or a softly illustrated garden frame—so desktop players aren't staring at two-thirds blank dark purple void. (2) Fix the Porch centerpiece polish: move 'The Turnip Trick' clear of the string lights and moon, and render the single-map Level 1 Bramble Hall minimap as a crisp pixelated preview rather than a stretched, blurry band. (3) Add clear scroll affordances (or wrap into two neat rows) on the Looks category pills and add bottom padding/fade above sticky footer buttons on long result screens so tabs and farewell copy are never silently cut off.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Looks tab (phone and laptop)",
+   "line": null,
+   "title": "Cosmetic category bar clips and hides tabs with no scroll affordance",
+   "scenario": "Middle of the Looks screen in the horizontal pill row (Critter, Hats, Coats, Trails, Turns into, Bubbles, Dances). Open Looks on phone (390x844) or laptop (1280x800). On phone, 'Turns into' finishes right at the right edge (or clips mid-word in staged-2.png when the Hats badge widens the row), completely hiding 'Bubbles' and 'Dances' with no fade, scrollbar, or peek. On laptop, 'Dances' is pushed off the right edge of the narrow column with only a ~2px sliver showing. Players can easily miss two whole cosmetic categories without realizing the bar scrolls horizontally.",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png",
+    "visual-look-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Laptop layout (1280x800 gameplay and Porch)",
+   "line": null,
+   "title": "Laptop viewport is locked into a narrow ~480px portrait pillarbox",
+   "scenario": "Left and right thirds of the 1280x800 laptop window on every screen (both gameplay and Porch hub). Open the game at 1280x800. Roughly 400px on each side—nearly two-thirds of the display—is empty flat dark-purple space, while menus inside the narrow column still clip horizontally (such as the Looks category pills). On a laptop, the game feels like an unadapted phone frame dropped onto a desktop screen with a cramped view of the party.",
+   "pictures": [
+    "visual-look-3.png",
+    "visual-look-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "staged-2.png (final party victory screen)",
+   "line": null,
+   "title": "Final victory 'Thank you for playing' message is cut off behind sticky bottom buttons",
+   "scenario": "Bottom of the right-hand panel in staged-2.png, inside the green 'Thank you for playing' card just above 'Open a hatbox' and 'Back to the porch'. The closing text ('The turnips have all turned back, and the...') is sliced off mid-line with no bottom fade or scroll cue. At the game's emotional climax, the farewell payoff looks broken and clipped.",
+   "pictures": [
+    "visual-look-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Porch / Party tab (phone and staged-2.png)",
+   "line": null,
+   "title": "'The Turnip Trick' title collides with the string lights and moon",
+   "scenario": "Upper center-right of the Porch banner on phone (390x844) and in staged-2.png (left panel). Open the Porch (Party tab). The white title overlaps the string-light cord and bulbs, and the word 'Trick' sits directly over the bright yellow moon and its glow halo. This clutters the sky and weakens contrast on the game's main title banner.",
+   "pictures": [
+    "visual-look-6.png",
+    "visual-look-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Porch / Party tab on Level 1 (phone and laptop)",
+   "line": null,
+   "title": "Single-map Bramble Hall preview stretches tiny pixel art into a blurry smeared band",
+   "scenario": "Center map card ('Bramble Hall') above 'Start the party' on Level 1, on both phone and laptop. Leave the opening round to visit the Porch at Level 1. Because only one map is unlocked, the card stretches across the full width and upscales the tiny tile minimap with soft blurring and vertical cropping, unlike the crisp square thumbnails shown when three maps appear together or in Book > Seals. Every new player's first hub screen is dominated by a muddy, low-resolution-looking preview.",
+   "pictures": [
+    "visual-look-6.png",
+    "visual-look-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "staged-1.png (Frost Pond gameplay)",
+   "line": null,
+   "title": "Character nameplates overlap into an unreadable mash when guests stand close together",
+   "scenario": "Lower-left of the left-hand panel in staged-1.png, below the guests near the bushes. 'Wren' and 'Mosk' render directly on top of each other as 'WrMosk' with no vertical stagger or collision offset. In a social-deduction game where tracking who was near whom matters, overlapping names slow down instant reading.",
+   "pictures": [
+    "visual-look-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Round-start banner (phone)",
+   "line": null,
+   "title": "'Pick up the buttons.' pill covers the player character's face on phone",
+   "scenario": "Center of the phone screen (390x844) immediately after tapping 'Start the party'. The dark 'Pick up the buttons.' subtitle under 'You're a guest' lands directly across the player cat's ears and eyes (on laptop it sits cleanly above the character). It obscures the player's avatar right as they orient themselves at round start.",
+   "pictures": [
+    "visual-look-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Book > Posters tab (phone and laptop)",
+   "line": null,
+   "title": "Wanted poster silhouettes touch and crowd the 'Wanted' header and 'Level N' labels",
+   "scenario": "Inside the six parchment cards on Book > Posters (most noticeably Level 6 bunny ears, Level 8 top hat, Level 10 jester hat, and Level 15 hat). Open Book and tap Posters. Tall hats/ears touch the red 'Wanted' heading above, and every silhouette base sits nearly flush against 'Level N' below, making the gallery feel cramped compared to the other Book tabs.",
+   "pictures": [
+    "visual-look-9.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Gameplay top HUD (phone and staged-1.png)",
+   "line": null,
+   "title": "Unbacked 'Turnips X of Y' text and semi-transparent portrait tiles let map clutter bleed through",
+   "scenario": "Top HUD beneath the guest portraits during gameplay on phone and in staged-1.png (left panel). 'Turnips 2 of 6' / 'Turnips 1 of 5' has no pill backdrop, so it floats directly over scrolling walls, candles, or bright snow, while floor coins and bushes bleed through the dark semi-transparent portrait boxes behind the turnip icons. This adds visual noise and hurts glanceability.",
+   "pictures": [
+    "visual-look-10.png",
+    "visual-look-7.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "staged-2.png (Looks critter grid)",
+   "line": null,
+   "title": "Two-line critter name 'Cloud sheep' crowds the bottom card border",
+   "scenario": "Bottom-right tile ('Cloud sheep') in the middle panel of staged-2.png. Because the name wraps to two lines while neighboring tiles are one line, 'sheep' sits almost flush with the bottom edge of the card, creating a slight alignment mismatch in the grid.",
+   "pictures": [
+    "visual-look-5.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Porch / Party tab on Level 1 (phone)",
+   "line": null,
+   "title": "Locked role pills at Level 1 look identical to tappable buttons",
+   "scenario": "Row of four role pills ('Any role / Set for now', 'Guest 100%', 'Warden 0%', 'Trickster 0%') above 'Start the party' on the Level 1 Porch. All four keep bright teal, yellow, and purple accent underlines even when locked and non-interactive, inviting fruitless taps from new players.",
+   "pictures": [
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Round-start onboarding tooltip (laptop)",
+   "line": null,
+   "title": "Laptop gameplay tooltip still instructs 'Drag anywhere to move.'",
+   "scenario": "Bottom-left cream tooltip card at the start of a round on laptop (1280x800). Unlike the Pause and Settings screens (which mention arrow keys and space bar), the live round-start tooltip tells desktop players 'Drag anywhere to move. Pick up the buttons.', making the desktop build feel slightly less tailored.",
+   "pictures": [
+    "visual-look-11.png"
+   ]
+  }
+ ]
+}
