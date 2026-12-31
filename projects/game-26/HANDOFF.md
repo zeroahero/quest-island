@@ -1,6 +1,6 @@
 NOT READY
 
-Where it stands on 31 December 2026: finished by its builder and tested to its ending. Left to do: the outside review and its fixes.
+Where it stands on 31 December 2026: finished by its builder and tested to its ending. The first outside review is done and its fixes are in. Left to do: a second one.
 
 # Stand Perfectly Still (game-26)
 
@@ -24,7 +24,9 @@ Prank the guards, and never be seen moving.
 - In a trial copy of the feed: the feed's own six tests for a game passed (phone, small, foldable, sound and saves, wandering about), with `still:()=>true`.
 - By script: blocked storage, damaged saves, less movement, keys, pause and resume, fourteen feast days, the Captain's hour.
 - Pictures of every day, menu and trick at 390 x 844, and most at 360 x 640 and 1280 x 800.
-- No person has played it, and no reviewer outside the builder has seen it.
+- First outside review, by three Gemini reviewers (one played, one read the code, one looked): 23 findings. Fixed: a sleeve card won was lost by a reload or by Again; the first tap as the Captain counted as a mistake; the Ambassador lifted his telescope again without a warning; sleeve cards could be swapped in the middle of a scene; the painter saw in the dark; a swipe did not stop the clock on duty; Space went on after leaving the page; the sound button kept the keyboard; a short tap on a guard showed nothing; hearts within reach were grey; and the warnings, the hand, the taking of a trick and the cards read better.
+- Not changed, on purpose: on a wide screen the guards' lower halves run off the bottom, so that everything else can be large; a thumb that drifts up during a long hold keeps holding.
+- No person has played it.
 
 ## What is still weak or not known
 
