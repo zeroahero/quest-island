@@ -8,7 +8,7 @@ Tidy up whales, one breath at a time.
 
 - The whole game is `game/index.html`: one file, no images, no installs, nothing from the internet. Open it in a browser.
 - The rules sit in the first part of the script, from `/* SIM` to `/* END SIM */`, and never touch the screen, so they can be run in Node.
-- Made for a phone held upright; it also works on a laptop, with a mouse or with keys: arrows choose, Space or Enter takes (hold it), left and right slide, M for sound.
+- Made for a phone held upright; it also fills a computer window, with a mouse or with keys: arrows choose, Space or Enter takes (hold it), left and right slide, M for sound.
 - Progress is saved in `localStorage`, also in the middle of a sitting.
 - Quick checks: `node test/check.mjs`
 

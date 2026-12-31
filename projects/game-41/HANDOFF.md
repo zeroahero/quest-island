@@ -47,6 +47,12 @@ Skilled ones get three pearls nearly every time, average ones usually two, carel
 - `B.end` is set when the last sitting is paid, `B.saw` when the ending was watched. A reload in between shows the ending again.
 - The closed eye in the rock is meant to be missed.
 
+## Computer windows, checked last
+
+- Every card, a sitting, the bay, the ending and the last card were looked at in pictures at 1280 x 800 and 1920 x 1080, some also at 1024 x 620 and 1366 x 768. From 900 wide and 470 of free height (`wide()`), `#card` gets the class `wide`: guests side by side, single cards in the middle, all sized with `zoom` (`grow()`). Phones never get it.
+- `bake` now paints the guest above the window's top edge too (`TOPS`), so nothing is cut straight when it sinks.
+- Played past the ending again by the bot at 1920 x 1080, 1366 x 768, 1280 x 800 (also with 62 taken at the top and 206 at the bottom) and 390 x 844 (50 and 140): no page errors, nothing spilled, no small buttons. In a copy of the feed at 1280 x 800, swipes left every card.
+
 ## Notes for moving it into the app
 
 One HTML file: styles, markup, then one script inside a single function. No libraries, images or network.
