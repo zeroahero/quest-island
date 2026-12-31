@@ -1,0 +1,55 @@
+{
+ "reviewer": "break-game65",
+ "summary": "Played The Dough Started It on an upright phone (Chromium, WebKit, and reduced-motion) and a 1280x800 laptop from an empty save through Crumb (#1) and Skinny Lou (#2), plus mid- and late-game saves to meet The Dark Rye (#12), The Half Sisters (#22), Madame Brioche (#23), and Mother (#24), as well as the Take One, Drawer (Mitts & Habits), and Shelf screens. Did not play opponents #3-#11 or #13-#21 individually, and did not defeat Mother (#24) to reach the post-Mother ending.",
+ "notes": "FIRST THREE MINUTES (PHONE, EMPTY SAVE, BY EYE): 0-5s: Dropped straight into a bakery counter printed on a paper bag with no title screen or text instructions, facing a smiling dough ball labeled Crumb, three white circles and a bar at top, two teal oven mitts, a red bar, a thin white bar, and a flame/drop icon at bottom. A white pointing hand alternated between the left and right sides of Crumb's face, which immediately told me to tap left and right on Crumb to punch it. 5-12s: Tapping left/right dented Crumb, turned the right side of its top bar dotted tan, and slightly drained my thin white bar (stamina/guard). After 6 punches, Crumb frowned angrily, pulled its left fist back inside a red circle with a star glint, and the game paused with a hand swiping right (>>>) below Crumb—clearly telling me to swipe right to dodge. 12-16s: Swiping right zoomed the camera, popped sparkles and 'just in time', and left Crumb dizzy with spiral eyes and spinning stars—this was the first moment I felt I had done well. 16-20s+: Punching Crumb while dizzy filled the bottom-right flame icon, then the game paused with a hand inside a filling circle—telling me to press and hold. Holding charged both mitts with white rays; releasing landed a heavy 'thud' that cashed in all of Crumb's dotted tan bar and flattened it for a 1-to-5 boxing count (squashing 1 of the 3 circles). Unsure moments: (1) After Crumb stood up for phase 2, I was briefly unsure how long the knockdown count lasts or what the top-left teal kitchen timer meant until seeing its 3 dots (3 rounds) and watching it tick. (2) Equipment descriptions mention 'Your guard holds twice as much' / 'Your guard is thin', and I was unsure if there is an active guard gesture (swiping down and ArrowDown did nothing; holding charged a heavy punch instead). (3) When loading a mid-game save, I was unsure how to open the Drawer or Shelf because tapping the shelf, mitts, and top-left timer only started the bout.\n\nOPPONENTS MET & TELLS (BY EYE):\n- Crumb (#1): Very readable. Slow jabs and wide swings; frowns angrily and pulls left or right fist back inside a red circle with a star glint (red dots on fist). Feels very easy—tutorials pause the action until you perform the right dodge/hold.\n- Skinny Lou (#2, baguette): Holds one fist up guarding his face; frowns, leans, and pulls his rear fist back into a red circle + star glint. Noticeably tougher than Crumb—blocks/absorbs sloppy attacks and hits hard enough to knock you down if you don't dodge.\n- The Dark Rye (#12): Moody dim bakery with a swinging lamp. Single-arm punches pull back with a white circle that tightens/turns red with a star glint; two-handed overhead slam raises both fists above his head with double red/white concentric circles and star glints (dodge either way). Feels moderately hard; his tells are clear except when the swinging lamp passes in front of his left fist.\n- The Half Sisters (#22): Two loaf halves side by side. Whichever sister is about to punch pops up taller with angry eyes and a wavy mouth and pulls her fist back—very readable, but they hit very hard (two unguarded hits knocked me down in ~4.5s).\n- Madame Brioche (#23): Pulls both fists wide with red circles and star glints while her topknot leans (matching her Shelf hint 'Her topknot leans first'); tutorial hand prompts tapping her fist to interrupt rather than dodging. Clear visual tell.\n- Mother (#24, sourdough starter in a jar labeled '1886 feed me'): Borrows other opponents' moves; before attacking, the jar label changes to a drawing of the borrowed opponent's face (e.g., pretzel/bagel) with purple bubbles and an angry expression, while pulling back the corresponding fist. Feels hard and fast—standing still led to a knockdown and 10-count loss in ~20s.\n\nBOUTS WON/LOST & SCRIPTS VS BY-EYE:\n- By eye (manual look.py steps): Played Crumb on phone and laptop through knockdowns and all tutorials; observed Skinny Lou, The Dark Rye, The Half Sisters, Madame Brioche, and Mother's attacks via frame-by-frame films; lost to Mother (intentionally standing still to test the loss screen, Drawer, and Shelf). Tested leave/return (auto-pauses cleanly), reload on Take One (keeps reward, no lost progress), mute toggle persistence across reload (works), double-clicking both Take One cards in the same tick (only grants one—no exploit), phone<->laptop mid-bout resize (clean), WebKit on phone (clean), and reduced motion (clean).\n- By script (blind tap-left/tap-right + hold-release loop, zero dodging, tutorials pre-cleared): Won Crumb (#1) cleanly with 2 of 3 small loaves ('beaten' + 'never on the floor'), confirming Crumb can be mashed through once tutorials are off. Tested the same blind mash script against Skinny Lou (#2): did NOT win in 30s (got knocked down once and only scored 1 knockdown on Lou), showing that opponent #2 already punishes mashing.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "break-game65-1.png",
+   "line": null,
+   "title": "No way to open the Drawer or Shelf from the bout screen or pause state",
+   "scenario": "Load a mid- or late-game save (e.g. at: 11 The Dark Rye or at: 23 Mother) on phone or laptop. Try tapping the shelf in the background, the oven mitts, or the top-left timer before starting, or press Escape / leave-and-return during the bout. Seen: Every tap on the canvas starts or resumes the bout, and pausing shows only a pointing hand to resume and the Sound toggle—there is no Drawer, Shelf, or menu button. A player who wants to swap Mitts/Habits or rematch an earlier opponent from the Shelf must first finish the current bout (either win or deliberately stand still ~20 seconds to lose). Expected: Access to the Drawer and Shelf before starting a bout or from the pause screen.",
+   "pictures": [
+    "break-game65-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-game65-2.png",
+   "line": null,
+   "title": "Laptop keyboard controls are undocumented on screen and tutorials still show touch-finger gestures",
+   "scenario": "Open the game on a 1280x800 laptop from an empty save. Press A and D (nothing happens), then press Z and X to punch Crumb 6 times until the dodge tutorial pauses, then ArrowRight to dodge, then Z and X 6 more times until the heavy-punch tutorial pauses. Seen: Nowhere on screen are the keyboard bindings (Z/X punch, ArrowLeft/ArrowRight dodge, hold Space heavy, Escape pause) indicated. Even after using Z/X, the tutorial prompts still display a touch finger tapping, swiping >>>, and pressing-and-holding a circle. Tapping Space does nothing (it must be held), and A/D and ArrowDown do nothing. Expected: On desktop/laptop viewports (or once keyboard input is used), tutorial overlays should show keyboard prompts or a brief key hint alongside/instead of touch-only icons.",
+   "pictures": [
+    "break-game65-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-game65-3.png",
+   "line": null,
+   "title": "Get-up minigame bar and animated tapping hand remain visible behind the 'You stayed down' loss card, Drawer, and Shelf",
+   "scenario": "Load the at: 23 save (Mother) on phone (390x844) or laptop (1280x800), tap to start the bout, and do not tap when knocked down so the count reaches 10 and 'You stayed down' opens. Then open Drawer or Shelf. Seen: Behind and below the 'You stayed down' modal (and still visible underneath Drawer and Shelf), the dark-brown get-up recovery bar stays rendered on the canvas and the white tutorial hand continues animating/tapping. Expected: When the 10-count ends and the loss modal appears, the knockdown recovery bar and tapping hand should be cleared.",
+   "pictures": [
+    "break-game65-3.png",
+    "break-game65-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-game65-5.png",
+   "line": null,
+   "title": "Swinging hanging lamp in The Dark Rye's bakery passes directly over his telegraph fist",
+   "scenario": "Load the at: 11 save (The Dark Rye) on an upright phone (390x844), tap to start the bout, and watch his two-handed overhead slam telegraph as the hanging lamp swings across the screen. Seen: The foreground yellow lamp shade swings directly across The Dark Rye's left fist telegraph circle and star glint, briefly obstructing the shine cue. Expected: Atmospheric props should stay behind or clear of opponent attack telegraphs so timing cues remain unobstructed.",
+   "pictures": [
+    "break-game65-5.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Shelf pagination",
+   "line": null,
+   "title": "Shelf previous-page arrow shares the exact accessible name 'Back' with the modal close button",
+   "scenario": "From a post-bout card with the at: 23 save, open the Shelf (page 3 / 3) and inspect the button accessible names. Seen: Both the previous-page chevron (<) and the bottom red close button are named 'Back' (while > is named 'Forward'). Expected: Distinct accessible names such as 'Previous page' and 'Back' (or 'Close') so screen-reader and keyboard users can distinguish pagination from exiting the Shelf."
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "reviewer": "code-game65",
+ "summary": "Read all 742 lines of game/index.html (CSS, HTML, SIM rules, canvas rendering, procedural audio, save/mend logic, UI cards, touch/keyboard input, and main loop). Ignored base/ and change.diff as instructed. Confirmed single-file compliance (no external URLs, eval, workers, frames, or browser dialogs) and resilient localStorage handling. Difficulty assessment: pressing without looking cannot win (shut sides, counter-jabs at f.mad>=3, 1.5s puffed penalty, 1.2x damage while punching, and 0.42s counter anti-mash). From the numbers, the story is well-pitched to slightly forgiving for casual players (0.36s shine + 0.46s lean window, Crumb at 1.25x HP, and a strong per-loss handicap of -4.5% speed and -11% damage up to 6 losses), while experienced players will find the story approachable and the real challenge in earning all 3 marks and pushing endless nights where the loss handicap is disabled and speed/HP scale up to +20% with two twists.",
+ "notes": "From the numbers in SIM: (1) Skill decides—light punches deal 5.2 dmg (72% soft, rising back at 5.5 HP/s after 1.1s) and cost 7 breath (34/s regen after 0.5s), while mashing into a shut side triggers counter-jabs at f.mad>=3, drains breath into a 1.5s puffed lockout, and takes 1.2x damage if hit mid-punch; p.cool>0.42 also prevents mash-countering. (2) Timing windows are readable and fair: 0.72–1.20s base windups (0.42s floor), 0.36s red shine (0.45s with Clean glasses), 0.46s evade window on lean, and 0.20s snap window (0.27s with Good slippers). (3) For casual/new players, the story is approachable to forgiving because Crumb starts at 1.25x HP (78 HP vs 2.1x for everyone else), new moves pause with a hand prompt, and each loss to a story opponent softens them by -4.5% speed and -11% damage (up to -27% speed / -66% damage after 6 losses). Players who never use heavy blows will hit a wall against rising dents and Place 4 crust, and late opponents (Places 5–6) hit for 35–46 dmg per heavy blow with 500–800 total HP across 3 downs. (4) For experienced players, the story is on the easier side once strong mitt/habit pairs are unlocked, with real difficulty in the 5-snap/no-down marks and in endless nights (e=0, no loss handicap, +1.2% speed/HP per night up to +20%, plus fast/big/late twists).",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 241,
+   "title": "Permanent softlock in the first bout tutorial if the player leans slightly early on Crumb's jab",
+   "scenario": "On the first bout (S.first === true), after landing the 3 opening taps (S.lesson becomes 1), Crumb winds up a left jab (jL, f.T ~= 0.878s) and S.lesson becomes 1.5. If the player leans 0.46s–0.50s before impact (a 40ms window right as Crumb swells), p.lean stays non-zero through the entire f.T - f.t <= SHINE * 0.5 window (line 281, since p.lean only clears at p.lt > LEAN = 0.50s), suppressing the tutorial pause (S.wait). At impact, strike() checks p.lt <= LEAN - 0.04 (0.46s), which is false, so the player is hit (res = 'hit', f.spent = 0) and Crumb returns to 'idle' instead of 'open'. Because lesson() at line 241 only advances S.lesson === 1.5 when f.st === 'open', and S.lesson < 6 freezes the round clock (line 270), blocks phrase() in 'idle' (line 277), and clamps Crumb's HP at 8 (line 171), Crumb stands idle forever and cannot be knocked down until the player reloads."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 720,
+   "title": "Keyboard guard/heavy charge gets stuck held when pressing Left/Right while lean is unavailable, and Escape allows throwing while frozen",
+   "scenario": "Using a keyboard, hold a punch/guard key (Space, F, J, Z, or X), setting kd and cur.p.held = true. Press ArrowLeft/A or ArrowRight/D while a lean cannot start (e.g. during the 0.46s lean cooldown p.lcd > 0, while stunned/puffed, or during a prompt that rejects leaning). keydown calls lean(cur, ...) and unconditionally clears kd = ''. When lean() returns false, it does not call drop(cur), so cur.p.held stays true while keyup ignores the release (k !== kd). The mitts remain stuck guarding/charging without throwing and guard never regenerates until another punch key is pressed and released or a lean succeeds. In addition, pressing Escape to freeze while holding kd does not call drop(cur), and keyup still fires letGo() while frozen, throwing a punch during pause."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 200,
+   "title": "Stale f.look in idle and overwritten look during feints break tells for Nonna Olive, Skinny Lou, Dot, and Madame Brioche",
+   "scenario": "f.look is only set inside phrase() (line 200), which immediately leaves 'idle' via begin(). Consequently, during 'idle' before any phrase after the first, f.look still holds the previous phrase's first blow side: Skinny Lou (line 512) sways based on the previous phrase in the last 0.5s of idle, Dot (line 548) winks on the previous phrase's side in the last 0.4s of idle, and Madame Brioche (line 536) leans her topknot toward the previous phrase's side in the last 0.45s of idle (wrong 50% of the time, or leaning before a hug/puff). Worse, for Nonna Olive, pose() at line 517 overwrites look = -s * 0.4 during feints (f.fake) instead of using f.look, so during multi-feint phrases (~x ~y hx, ~x ~y ~x hy) and ~x jx jy, the highlighted olive looks to the wrong side 50% of the time, contradicting her tell ('One olive looks where the blow will be.')."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 714,
+   "title": "Swiping up or down to leave the feed while paused immediately unfreezes the bout",
+   "scenario": "Return to an active bout after switching away (or resume a saved bout) so frozen === true and the game is standing still waiting for a touch. Touch down to swipe up or down to leave the game in the feed (or have the touch end in pointercancel). down() at line 714 sets frozen = false immediately on pointerdown rather than on a completed tap in pointerup, so a vertical feed swipe or cancelled touch unfreezes the bout and starts the clock and opponent's attacks."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 282,
+   "title": "Shine chime plays before rattle even though rattle has no red shine and cannot be countered",
+   "scenario": "Fight Poppy (or Margherita, Chip, Herr Strudel, or Mother borrowing them) when they wind up a rattle. step() at line 282 emits the 'shine' event (playing SND.shine) whenever f.T - f.t <= SHINE + m.shine without checking f.k !== 'rattle', even though both the visual red shine (line 524) and shine-countering (line 161) exclude rattle. Players listening for the chime are cued to counter or dodge a move that must be guarded."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 120,
+   "title": "Endless-night twists are never displayed to the player",
+   "scenario": "After finishing the story and feeding Mother, start an endless night (extra != null). bout() selects two twists from TWIST and stores them on S.tw, but TWIST labels are never rendered in intro(), hud(), or ended(). Twists without an obvious visual effect ('Cold feet', 'In a hurry', 'In no hurry', 'Extra yeast') take effect silently without telling the player what is active."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 549,
+   "title": "Crust outline is hidden on The Half Sisters in endless nights and can linger on Mother after switching rules",
+   "scenario": "In foe() at line 549, the crust outline is drawn when f.crust && f.st !== 'down' && f.st !== 'out' && id !== 'halves'. If The Half Sisters appear in an endless night with the 'crust' twist, hurt() still cuts light-punch damage to 35%, but the crust is never drawn. Conversely, if Mother borrows an oven opponent (f.rule === 'crust'), gains f.crust = 1, and then switches to a non-oven opponent before the crust is cracked, is(S, 'crust') becomes false (so crust no longer protects her or cracks) while the crust outline remains visible on her."
+  }
+ ]
+}

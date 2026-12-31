@@ -1,0 +1,93 @@
+{
+ "reviewer": "visual-game65",
+ "summary": "Reviewed the 8 staged pictures and played/captured The Dough Started It live on upright phone (390x844) and laptop (1280x800) across fresh start, mid-game, and final-boss saves. Saw Crumb, Old Raisin, Tilly Plait, Ginger, Boyle, The Half Sisters, The Dark Rye, Madame Brioche, Mother, knockdown 10-count, 'FLAT' knockdown, KO modal ('You stayed down'), Drawer (Mitts and Habits), Shelf, and the Ending card (staged); did not see 360x640 or 1920x1080 viewports (look.py only offers --phone 390x844 and --laptop 1280x800), the live per-opponent victory/baking/unlock card, or the other 15 opponents.",
+ "notes": "ART DIRECTION & FIRST IMPRESSION: The game has a genuinely distinct, cohesive look—a hand-drawn risograph/paper-bag bakery aesthetic with serrated bag edges, vertical gusset creases, halftone dough shading, warm palette shifts per room, and charming, expressive bread characters. Big combat moments mostly feel impactful: heavy punches land with golden impact stars, comic 'pof'/'FLAT' callouts, flour puffs, pancake-squished dough, and a dramatic tilted-camera knockdown countdown.\n\nFIRST TWENTY SECONDS (WHAT I WOULD DO AND WHY): Opening frame drops straight into facing Crumb with a pointing hand resting on Crumb's smiling face and oven mitts below—I would tap Crumb's face to punch/knead it. After tapping, the mitt punches in, Crumb winces and dents, the top bar drops, and the hand moves to the opposite cheek—so I would alternate taps left and right. After ~4 taps, Crumb scowls, pulls back its left fist filled with red halftone dots, a 4-point gleam star, and a bold red closing ring while a hand and three white chevrons (>>>) appear below—I would swipe right to dodge away from the incoming fist. After dodging, Crumb becomes dizzy (spiral eyes, spinning stars) and a hand with a pulsing white ring appears; in still frames this white-ring hold prompt looks very similar to a tap ripple (less immediately clear than the swipe chevrons), so I would tap first and then press-and-hold when it persists, unleashing the heavy punch that cashes in the stippled damage and flattens Crumb.\n\nOPPONENT TELLS (FROM PICTURES SEEN): 1) Crumb: Red-dotted winding-up fist, 4-point gleam star, bold red closing ring, angry brow—reads immediately. 2) Old Raisin (staged-2): Spiral eyes, jagged mouth, spinning stars, dropped fists—clearly signals stunned/vulnerable state rather than an attack. 3) Tilly Plait (staged-3): Angry brow and red closing ring on the right, but thick cream flour/steam clouds cover most of her fist and gleam star, partially hiding the tell. 4) Ginger (staged-5): Three circular arrow buttons down his chest (<, red >, <) telegraph his multi-hit sequence directions; his smiling face itself does not telegraph urgency. 5) Boyle (staged-6): Both fists held wide with red dots, gleam stars, and twin red closing rings while smiling with closed eyes—clearly telegraphs a wide double-arm attack. 6) The Half Sisters (staged-7): Left sister holds fist low, right sister holds guard fist + dark raisin/bean in front of face; no ring, gleam, or pull-back is visible in this frame, so nothing tells you an attack is imminent. 7) The Dark Rye (live): Three readable tiers—single fist back with pale ring (jab), single fist with double red + inner white ring and gleam star (heavy), and twin overhead fists with pale-to-double-red rings + gleam stars (overhead slam)—though his dark brown fists blend into his dark body and brick wall before the bright rings appear. 8) Madame Brioche (live): Both fists pulled wide with red dots, gleam stars, and twin red closing rings, eyes shut and mouth open—clearly signals a wide double-arm windup, though the outer ring edges clip on 390px phone. 9) Mother (live): Jar label swaps from '1886 feed me' to a portrait of a beaten opponent (Tilly Plait, Donut, Cupcake, Baguette) to telegraph whose moveset she is channeling, paired with standard red-ring/gleam-star windups.\n\nTOP 3 CHANGES TO LIFT THE LOOK THE MOST: 1) Add a dimmed backdrop scrim and reset/hide live knockdown elements (camera tilt, tilted bread shelf slicing the HUD, pointing hand, recovery bar, red '10') whenever a modal ('You stayed down', Drawer, Shelf) is open, and keep the speaker button clear of modal corners. 2) Fix laptop (1280x800) vertical framing so the cellar pendant lamp hangs above The Dark Rye's head instead of over his face, and tall opponents like Mother do not overlap the baked-bread shelf. 3) Give opponent names a subtle backing/ribbon so they read cleanly over striped awnings, and render attack telegraphs (rings + gleam stars) in front of foreground flour/steam clouds (Tilly Plait) with stronger edge separation on dark opponents (The Dark Rye).\n\nSCREENS SEEN VS NOT SEEN: Seen live on phone (390x844) and laptop (1280x800): fresh start/Crumb onboarding, light/heavy punches, dodge, stun, 'FLAT' knockdown, The Dark Rye, Mother, knockdown 10-count, KO modal ('You stayed down'), Drawer (Mitts & Habits), Shelf, and Madame Brioche rematch (phone). Also saw staged pictures of Crumb, Old Raisin, Tilly Plait, Drawer/Poppy, Ginger, Boyle, The Half Sisters, and the Ending card ('Six o'clock. The shop is open.'). Not seen: 360x640 small phone and 1920x1080 desktop viewports (not supported by look.py), the live per-opponent victory/baking/reward modal, and the remaining 15 opponents.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "The Dark Rye (laptop 1280x800)",
+   "line": null,
+   "title": "Hanging cellar lamp renders directly in front of The Dark Rye's face on laptop",
+   "scenario": "Center of screen on laptop (1280x800) when facing The Dark Rye (mid-game save): the yellow pendant lamp hangs down right between his eyes and across his nose/mustache, and swings across his face during combat. On upright phone the lamp hangs cleanly above his head, but on laptop's shorter vertical viewport it obstructs his facial expressions and breaks scene depth.",
+   "pictures": [
+    "visual-game65-1a.png",
+    "visual-game65-1b.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "KO modal, Drawer, and Shelf overlays (phone & laptop)",
+   "line": null,
+   "title": "Modals sit over an un-dimmed, still-tilted knockdown scene with live UI bleed-through and speaker-button overlap",
+   "scenario": "Across the full screen when 'You stayed down', Drawer, or Shelf opens after a KO (phone and laptop): there is no backdrop scrim, so the tilted background shelf slices diagonally across the top HUD (Mother's name, health bar, and 3 circles on laptop), hanging utensils collide with the top HUD on phone, and the live knockdown tapping hand, pulsing ring, recovery bar, and giant red '10' remain visible behind and poking out below the modal card. In staged-4 (Drawer over Poppy), the top-right speaker button also overlaps the modal card's top-right corner while HUD text and health bars peek out above and below. This makes modals look unfinished and lets leftover combat prompts compete with modal buttons.",
+   "pictures": [
+    "visual-game65-2a.png",
+    "visual-game65-2b.png",
+    "visual-game65-2c.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Tilly Plait combat (staged-3)",
+   "line": null,
+   "title": "Foreground flour/steam clouds obscure Tilly Plait's red telegraph ring and winding-up fist",
+   "scenario": "Right side of Tilly Plait during her windup: large opaque cream cloud circles are drawn in front of her red-dotted fist, gleam star, and red closing ring, covering more than half the telegraph. Because the closing ring and gleam are the primary timing cues for dodging, obscuring them makes the attack harder to read at a glance.",
+   "pictures": [
+    "visual-game65-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "The Dark Rye combat (phone 390x844)",
+   "line": null,
+   "title": "Low figure-ground contrast on The Dark Rye's dark brown fists against his body and dark cellar wall",
+   "scenario": "Center-left and right of The Dark Rye on phone when the swinging lamp moves off to the side: his dark brown guard fist merges into his dark brown torso and his trailing fist blends into the dark brown brick wall; during his early overhead raise, the thin pale rings around his dark fists are subtle against the dark bricks and hanging lamp. Players have to work harder to read his posture and early windup frames than on light-dough opponents.",
+   "pictures": [
+    "visual-game65-4a.png",
+    "visual-game65-4b.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Top HUD over striped awning (The Half Sisters laptop & Madame Brioche phone)",
+   "line": null,
+   "title": "Opponent names sit directly over busy green-and-cream awning stripes with weak legibility",
+   "scenario": "Top-left of the HUD bar on stages with the green-and-cream scalloped awning (The Half Sisters on laptop, Madame Brioche on phone): the serif opponent name has only a thin light halo and straddles high-contrast dark-green and cream stripes plus the jagged paper-bag edge, making the name harder to read at a glance.",
+   "pictures": [
+    "visual-game65-5a.png",
+    "visual-game65-5b.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Mother idle (laptop 1280x800)",
+   "line": null,
+   "title": "Mother's dough dome overlaps the baked-bread trophy shelf on laptop",
+   "scenario": "Upper-center of the screen on laptop (1280x800) before and during the final fight: the top of Mother's dough dome and bubble outline intersect the wooden shelf and cover Madame Brioche sitting on the shelf, creating cramped vertical framing on widescreen.",
+   "pictures": [
+    "visual-game65-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Madame Brioche wide windup (phone 390x844)",
+   "line": null,
+   "title": "Wide double-fist telegraph rings and fist edges clip off the left and right edges on phone",
+   "scenario": "Far left and far right screen edges on 390x844 phone during Madame Brioche's wide double-hook windup: both red closing rings and the outer edge of her left fist are cut off by the viewport edges, slightly clipping the timing cue (and likely clipping further on 360px phones).",
+   "pictures": [
+    "visual-game65-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Drawer item tiles (phone Habits & laptop Mitts)",
+   "line": null,
+   "title": "Very tight horizontal text padding inside Drawer item tiles",
+   "scenario": "Inside the Drawer grid tiles on phone Habits ('Good slippers', 'Elbow grease') and laptop Mitts ('Plain mitts'): the label text runs within ~2px of the left and right inner tile borders, looking cramped and risking clipping or awkward wrapping on narrower phones.",
+   "pictures": [
+    "visual-game65-8a.png",
+    "visual-game65-8b.png"
+   ]
+  }
+ ]
+}
