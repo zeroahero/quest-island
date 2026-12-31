@@ -231,7 +231,7 @@ const GOLDBY=8,NEWBY=3;
 const poolOf=(m,sky,r)=>FLEAS.filter(f=>f.sky>=0&&f.sky<=sky&&f.r===r&&f.sky<9);
 const oddsOf=m=>{if(m.gold>=GOLDBY-1)return[0,0,1];const g=.08+mods(m).gold;return[1-g-.3,.3,g]};
 const rollBox=(m,box,R)=>{const o=oddsOf(m),u=R(),r=u<o[2]?2:u<o[2]+o[1]?1:0;let p=poolOf(m,box.sky,r);
- const news=FLEAS.filter(f=>f.sky>=0&&f.sky<=box.sky&&!m.fleas[f.id]);if(m.dull>=NEWBY-1&&news.length){const q=news.filter(f=>f.r===r);p=q.length?q:news}
+ const news=FLEAS.filter(f=>f.sky>=0&&f.sky<=box.sky&&!m.fleas[f.id]);if(m.dull>=NEWBY-1&&news.length){const q=news.filter(f=>f.r===r);/* a promised gold stays gold */if(q.length)p=q;else if(r<2)p=news}
  let sum=0;const w=p.map(f=>{const v=(f.sky===box.sky?5:1)*(m.fleas[f.id]?1:2.5)*(box.met&&box.met[f.t]?3:1);sum+=v;return v});let k=R()*sum,i=0;while(i<p.length-1&&(k-=w[i])>0)i++;return p[i]};
 const openBox=s=>{const m=s.m,b=m.boxes.shift();if(!b)return null;const f=rollBox(m,b,s.R),had=m.fleas[f.id]||0;let extra=0;m.opened++;m.gold=f.r===2?0:m.gold+1;m.dull=had?m.dull+1:0;
  if(had>=3){extra=[12,20,40][f.r]+m.open*3;m.tix+=extra}else m.fleas[f.id]=had+1;
@@ -374,7 +374,7 @@ const rain=(s,dt)=>{const f=s.fl,M=s.M;s.rt+=dt;s.tx=clamp(s.tx,40,360);s.x+=(s.
  if(!left&&s.rt>.5){s.endT=(s.endT||0)+dt;if(s.endT>.3){s.endT=0;land(s)}}};
 /* everything is counted once, here, and only here */
 const land=s=>{const f=s.fl,m=s.m,M=s.M;if(!f.missed)count(s,'catchall');const h=Math.min(TOP,Math.floor(f.top/U)),show=showPay(m);let air=Math.round(s.gotTix*M.netx);if(f.land===2)air+=Math.ceil(air*.15)+1;f.air=air;f.show=show;f.h=h;m.flights++;m.lastdry=f.box.length?0:1;if(f.bell)m.bell=1;m.lastw=FL[m.fly].w;
- for(const b of f.box)m.boxes.push({sky:b,met:f.met});for(const k of['pop','hoop','perfect','tear','song'])m.cnt[k]=(m.cnt[k]||0)+(f.n[k]||0);
+ m.mid=null;for(const b of f.box)m.boxes.push({sky:b,met:f.met});for(const k of['pop','hoop','perfect','tear','song'])m.cnt[k]=(m.cnt[k]||0)+(f.n[k]||0);
  f.done=[];if(!f.tour)for(const id of m.dares.slice()){const d=DARES.find(q=>q.id===id);if((d.all?m.cnt[d.k]||0:d.k==='tricks'?tricksOf(m.ring).length:f.n[d.k]||0)>=d.n){f.done.push(d);m.did[id]=1;m.dares.splice(m.dares.indexOf(id),1);m.dn++;if(m.dn%3===0){m.boxes.push({sky:f.sky,met:{}});f.darebox=1}}}
  if(!f.tour){if(!f.newsky&&f.from===m.open){const a=startOf(m,m.open);m.planks=(m.planks||0)+1;f.grew=Math.round(startOf(m,m.open)-a)}}deal(m);f.dares=f.done.reduce((a,d)=>a+d.pay,0);f.newbest=h>m.best;f.old=m.best;m.best=Math.max(m.best,h);if(f.tour){const t=m.tour[m.on]||0;f.newtour=h>t;m.tour[m.on]=Math.max(t,h)}for(let i=0;i<=f.sky;i++)m.seen[i]=1;
  if(f.n.top&&!f.tour){m.fin=1}m.tix+=air+show+f.dares;s.last=f;s.ph='pad';s.lt=-1.2;s.y=0;s.x=s.tx=200;s.ob=[];s.gone=null;s.G=null;s.M=mods(m);s.ev.push({k:'land',f})};
@@ -674,10 +674,10 @@ const mend=o=>{const m=fresh();if(!o||typeof o!=='object'||o.v!==1)return m;cons
  for(let i=0;i<8;i++){const v=A(o.hp)[i];if(v!==undefined&&v!==null)m.hp[i]=N(v,i<m.open?0:1,GATES[i].hp,GATES[i].hp)}for(const k in O(o.fleas))if(FL[k])m.fleas[k]=N(o.fleas[k],1,3,1);for(const id of A(o.ring))if(m.fleas[id]&&!m.ring.includes(id)&&m.ring.length<seats(m))m.ring.push(id);if(m.fleas[o.fly])m.fly=o.fly;
  for(const k in O(o.own))if(GE[k])m.own[k]=1;for(const k in m.eq)if(GE[O(o.eq)[k]]&&m.own[o.eq[k]]&&GE[o.eq[k]].s===k)m.eq[k]=o.eq[k];for(const b of A(o.boxes).slice(0,20))if(b&&typeof b==='object')m.boxes.push({sky:N(b.sky,0,8,0),met:O(b.met)});
  for(const d of DARES)if(O(o.did)[d.id])m.did[d.id]=1;for(const id of A(o.dares))if(DARES.some(d=>d.id===id)&&!m.did[id]&&!m.dares.includes(id)&&m.dares.length<3)m.dares.push(id);for(const k in O(o.cnt))m.cnt[k]=N(o.cnt[k],0,1e6,0);for(const t of TRICKS)if(O(o.tricks)[t.id])m.tricks[t.id]=1;for(let i=0;i<9;i++)if(O(o.seen)[i])m.seen[i]=1;
- for(const d of DECO)if(O(o.deco)[d.id])m.deco[d.id]=1;for(const t of TOURS)if(O(o.tour)[t.id])m.tour[t.id]=N(o.tour[t.id],0,TOP,0);for(const k in O(o.met))m.met[k]=1;m.bell=N(o.bell,0,1,0);m.fin=N(o.fin,0,1,0);if(m.open<8)m.fin=0;m.finSeen=m.fin?N(o.finSeen,0,1,0):0;m.read=N(o.read,0,m.open,0);m.jo=m.finSeen?1:0;if(m.finSeen)m.fleas.jo=m.fleas.jo||1;if(m.fin&&TOURS.some(t=>t.id===o.on))m.on=o.on;m.mute=o.mute?1:0;return m};
+ for(const d of DECO)if(O(o.deco)[d.id])m.deco[d.id]=1;for(const t of TOURS)if(O(o.tour)[t.id])m.tour[t.id]=N(o.tour[t.id],0,TOP,0);for(const k in O(o.met))m.met[k]=1;m.bell=N(o.bell,0,1,0);m.fin=N(o.fin,0,1,0);if(m.open<8)m.fin=0;m.finSeen=m.fin?N(o.finSeen,0,1,0):0;m.read=N(o.read,0,m.open,0);m.jo=m.finSeen?1:0;if(m.finSeen)m.fleas.jo=m.fleas.jo||1;if(m.fin&&TOURS.some(t=>t.id===o.on))m.on=o.on;m.mute=o.mute?1:0;/* closed in the middle of a flight: what it had found is kept */const md=O(o.mid);for(const b of A(md.box).slice(0,8))m.boxes.push({sky:N(b,0,8,0),met:{}});m.tix+=N(md.tix,0,2000,0);return m};
 let stored=null;try{stored=JSON.parse(localStorage.getItem(KEYNAME)||'null')}catch(e){}
 let s=newGame(mend(stored),(Math.random()*1e9)|0),stopped=true,sheetOn='',cardOn=null,fin=0,wait=false;muted=!!s.m.mute;
-function save(){try{s.m.mute=muted?1:0;localStorage.setItem(KEYNAME,JSON.stringify(s.m))}catch(e){}}
+function save(){try{s.m.mute=muted?1:0;s.m.mid=s.ph!=='pad'&&s.fl?{box:s.fl.box,tix:s.fl.tix}:null;localStorage.setItem(KEYNAME,JSON.stringify(s.m))}catch(e){}}
 /* ---- size ---- */
 let VW=390,VH=844,TI=0,BI=0,K=1,DPR=2,RX=0,GY=700,SH=860,SW=400,wide=false,qual=2,SB=790,ST=0;
 const sty=(e,o)=>{for(const k in o)e.style[k]=typeof o[k]==='number'?Math.round(o[k]*10)/10+'px':o[k]};
@@ -741,7 +741,7 @@ let after=null;const landed=f=>{save();padT=0;idle=0;after={f,t:0};shown.cam=0;h
 /* ---- fingers. Only taps and strokes to the side. A stroke up or down belongs to whoever shows the game ---- */
 let ptr=null;const X=e=>e.clientX/K-RX;
 const canHit=()=>s.ph==='pad'&&!s.m.boxes.length&&!sheetOn&&!cardOn&&!fin&&!opening&&!swing&&padT>.12&&s.m.read>=s.m.open;
-const down=e=>{wake();if(ptr&&ptr.id!==e.pointerId)return;if(e.button>0)return;if(sheetOn||cardOn)return;if(cv.setPointerCapture)try{cv.setPointerCapture(e.pointerId)}catch(q){}idle=0;ptr={id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,t:performance.now(),side:0,mouse:e.pointerType==='mouse',tx:s.tx};
+const down=e=>{wake();if(ptr&&ptr.id!==e.pointerId){/* one thumb steers, the other taps */if(ptr.side&&s.ph==='fly'&&!wait&&!sheetOn&&!cardOn&&!fin){flap(s);idle=0}return}if(e.button>0)return;if(sheetOn||cardOn)return;if(cv.setPointerCapture)try{cv.setPointerCapture(e.pointerId)}catch(q){}idle=0;ptr={id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,t:performance.now(),side:0,mouse:e.pointerType==='mouse',tx:s.tx};
  if(wait){wait=false;ptr.eaten=1;return}if(fin){ptr.fin=1;return}
  if(canHit()){swing={t:0,j:judge(s),lt:s.lt};ptr.hit=1;snd('swing');return}
  if(s.ph==='pad'&&s.m.boxes.length)ptr.box=1};
