@@ -4,7 +4,7 @@ Run off with the luggage that runs.
 
 **How it plays:** drag to run. Stand by a suitcase on the ring until it is yours, lead it home, scoop up the brass it coughs up. Carry cases off from the other porters' round bays with the owner behind you, and slam your shutter in time.
 
-**In it:** 6 halls with a rule each, 42 cases in 7 families, 10 porters with habits, 5 tag stickers, 54 jobs, 8 hall events, 6 tools, 12 ticket stubs to keep, 12 people who want their case back, an ending in three runs, and round trips after it.
+**In it:** 6 halls with a rule each, 42 cases in 7 families, 10 porters with habits, 5 tag stickers, 56 jobs, 8 hall events, 6 tools, 12 ticket stubs to keep, 12 people who want their case back, an ending in three runs, and round trips after it.
 
 - The whole game is `game/index.html`: one file, no images, no installs, nothing from the internet. Open it in a browser.
 - The rules sit in the first part of the script, from `/* SIM` to `/* END SIM */`, and never touch the page, so they run alone in Node.

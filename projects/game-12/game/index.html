@@ -42,7 +42,7 @@ button:focus-visible{outline:3px solid #ffd86b;outline-offset:2px}
 @keyframes flip{from{transform:rotateY(100deg)}}
 #veil{position:absolute;inset:0;background:#0c1722b8;display:grid;align-items:end;justify-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 8px calc(50px + env(safe-area-inset-bottom,0px));z-index:5}
 #sheet{width:100%;max-width:520px;max-height:100%;background:var(--paper);border-radius:16px;box-shadow:0 5px 0 #0006;display:flex;flex-direction:column;overflow:hidden;animation:up .24s cubic-bezier(.2,1.2,.4,1)}
-.wide #veil{align-items:center}
+#stage.wide #veil{align-items:center}
 @keyframes up{from{transform:translateY(50px);opacity:0}}
 #body{overflow-y:auto;overscroll-behavior:contain;padding:12px 14px 12px;touch-action:pan-y}
 #foot{padding:10px 14px 14px;display:flex;gap:9px;border-top:2px solid var(--line)}
@@ -147,7 +147,7 @@ const IDS=Object.keys(C).filter(k=>k!=='mine');
 /* what may be on the back of a tag. The chances shown in the book are read from here */
 const STICK=[{n:'No sticker',x:1,p:60},{n:'Fragile',x:1.5,p:22},{n:'Priority',x:2,p:12},{n:'First Class',x:3,p:5},{n:'Golden Wing',x:5,p:1}],PITY=7;
 /* how often each tier comes out of the chute, hall by hall. A Rare at least every RAREBY cases from hall 2 on */
-const ODDS=[[74,26,0,0],[58,33,8,1],[49,36,14,1],[41,38,19,2],[35,39,22,4],[29,38,27,6]],RAREBY=16;
+const ODDS=[[74,26,0,0],[58,33,9,0],[49,36,14,1],[41,38,19,2],[35,39,22,4],[29,38,27,6]],RAREBY=16;
 const WHO={
  pim:{n:'Pim',sp:104,pat:5,shut:.25,taste:0,nap:.05,line:'Sorry! Sorry. Sorry.',habit:'Drops everything if you run at them.'},
  val:{n:'Madame Valise',sp:112,pat:8,shut:.55,taste:2,nap:0,line:'That was already mine, darling.',habit:'Only wants the dearest. Quick with the shutter.'},
@@ -162,20 +162,20 @@ const WHO={
 /* halls. bays: who, x, y, radius, mouth angle */
 const U=-Math.PI/2,N=Math.PI/2;
 const HALL=[
- {n:'Arrivals',rule:'Everything lost ends up here.',rx:74,ry:74,cx:210,cy:432,who:[['pim',76,172,62,.95],['val',344,172,62,2.2]],fam:['plain','howl','bolt'],ev:['call','stray'],ticket:450,every:34,slots:4},
- {n:'Red-Eye Wing',rule:'Porters nap here. Walk softly and they stay asleep.',rx:78,ry:66,cx:210,cy:440,who:[['lul',76,168,62,.95],['bar',344,168,62,2.2],['pim',22,430,60,0]],fam:['plain','howl','bolt','hide'],ev:['dark','call','gold','stray'],ticket:1600,every:30,slots:4},
- {n:'Monsoon Gate',rule:'The roof leaks. Wet floor slides. For everyone.',rx:66,ry:84,cx:210,cy:420,who:[['mop',76,172,62,.95],['val',344,172,62,2.2],[['lef','rig'],398,470,60,Math.PI]],fam:['plain','howl','bolt','hide','charm'],ev:['leak','wrong','call','gold'],ticket:3200,every:27,slots:4,wet:1},
- {n:'Cold Connection',rule:'Ice blocks are cheap. Thaw one at home to see who is in it.',rx:76,ry:72,cx:210,cy:436,who:[['nan',76,168,62,.95],['bar',344,168,62,2.2],['zip',22,470,60,0]],fam:['plain','howl','bolt','hide','charm','grump'],ev:['wrong','check','stray','gold','rush'],ticket:5500,every:25,slots:5,ice:1},
- {n:'The Long Walk',rule:'Moving walkways. Ride with them, not against.',rx:62,ry:86,cx:210,cy:425,who:[['zip',76,168,62,.95],['mop',344,168,62,2.2],[['lef','rig'],22,450,58,0]],fam:['plain','howl','bolt','hide','charm','grump','nest'],ev:['dark','rush','check','gold','wrong'],ticket:9000,every:23,slots:5,walk:1},
+ {n:'Arrivals',rule:'Everything lost ends up here.',rx:74,ry:74,cx:210,cy:432,who:[['pim',76,172,62,.95],['val',344,172,62,2.2]],fam:['plain','howl','bolt'],ev:['call','stray'],ticket:600,every:34,slots:4},
+ {n:'Red-Eye Wing',rule:'Porters nap here. Walk softly and they stay asleep.',rx:78,ry:66,cx:210,cy:440,who:[['lul',76,168,62,.95],['bar',344,168,62,2.2],['pim',22,430,60,0]],fam:['plain','howl','bolt','hide'],ev:['dark','call','gold','stray'],ticket:2400,every:30,slots:4},
+ {n:'Monsoon Gate',rule:'The roof leaks. Wet floor slides. For everyone.',rx:66,ry:84,cx:210,cy:420,who:[['mop',76,172,62,.95],['val',344,172,62,2.2],[['lef','rig'],398,470,60,Math.PI]],fam:['plain','howl','bolt','hide','charm'],ev:['leak','wrong','call','gold'],ticket:5500,every:27,slots:4,wet:1},
+ {n:'Cold Connection',rule:'Ice blocks are cheap. Thaw one at home to see who is in it.',rx:76,ry:72,cx:210,cy:436,who:[['nan',76,168,62,.95],['bar',344,168,62,2.2],['zip',22,470,60,0]],fam:['plain','howl','bolt','hide','charm','grump'],ev:['wrong','check','stray','gold','rush'],ticket:9500,every:25,slots:5,ice:1},
+ {n:'The Long Walk',rule:'Moving walkways. Ride with them, not against.',rx:62,ry:86,cx:210,cy:425,who:[['zip',76,168,62,.95],['mop',344,168,62,2.2],[['lef','rig'],22,450,58,0]],fam:['plain','howl','bolt','hide','charm','grump','nest'],ev:['dark','rush','check','gold','wrong'],ticket:16000,every:23,slots:5,walk:1},
  {n:'Terminal Zero',rule:'Every hall at once. The Head Porter changes the weather.',rx:76,ry:76,cx:210,cy:440,who:[['hed',76,166,64,.95],['val',344,166,62,2.2],['lul',22,455,60,0],['zip',398,455,60,Math.PI]],fam:['plain','howl','bolt','hide','charm','grump','nest'],ev:['dark','leak','wrong','check','gold','rush'],ticket:0,every:22,slots:5,mix:1}];
 /* work on the flap board: key, count, words, extra gift */
 const JOBS=[
  [['claim',1,'Catch a case',5],['scoop',6,'Scoop up brass',8],['own',3,'Fill 3 spots',10],['guard',1,'Stop a thief',15,'whistle'],['steal',1,'Take a porter’s case',20],['buy',2,'Pay for 2 upgrades',25],['set',1,'Seat 3 of a family',40],['guard',2,'Stop 2 thieves',40],['own',6,'Fill 6 spots',50],['steal',2,'Take 2 cases',50],['ticket',1,'Pay for a ticket',0]],
  [['own',3,'Fill 3 spots',15],['sneak',1,'Rob a napping one',40,'decoy'],['fam:hide',1,'Seat a Hider',40],['slam',1,'Slam it on a porter',60],['rate',500,'Make 500 a minute',80],['steal',2,'Take 2 cases',90],['tier:2',1,'Seat a Rare',120],['rate',1100,'Make 1100 a minute',150],['ticket',1,'Pay for a ticket',0]],
- [['own',4,'Fill 4 spots',20],['fam:charm',1,'Seat a Charmer',40],['slip',1,'See a porter slip',60,'sign'],['charm',1,'Let a Charmer work',80],['steal',3,'Take 3 cases',130],['tag',4,'Seat 4 stickers',160],['guard',3,'Stop 3 thieves',160],['set',1,'Seat 3 of a family',200],['rate',2000,'Make 2000 a minute',250],['ticket',1,'Pay for a ticket',0]],
- [['thaw',1,'Thaw an ice block',50],['fam:grump',1,'Seat a Grump',80,'trolley'],['guard',2,'Stop 2 thieves',120],['steal',3,'Take 3 cases',180],['thaw',2,'Thaw 2 more',200],['tier:2',4,'Seat 4 Rares',260],['rate',3000,'Make 3000 a minute',350],['ticket',1,'Pay for a ticket',0]],
- [['own',5,'Fill 5 spots',50],['ride',2,'Take 2 by walkway',120,'bell'],['fam:nest',2,'Seat 2 Nesters',150],['clean',2,'2 in a row, no bump',220],['slam',2,'Slam it on 2 porters',260],['set',2,'Have 2 family sets',320],['tag',6,'Seat 6 stickers',380],['rate',4000,'Make 4000 a minute',450],['ticket',1,'Pay for a ticket',0]],
- [['own',5,'Fill 5 spots',60],['fromhed',1,'Rob the Head Porter',200,'umbrella'],['guard',3,'Stop 3 thieves',260],['set',2,'Have 2 family sets',300],['tier:3',1,'Seat a Legend',400],['steal',4,'Take 4 cases',450],['fromhed',2,'Rob the boss twice',500],['rate',5000,'Make 5000 a minute',900],['mine',1,'Get your own case',0]]];
+ [['own',4,'Fill 4 spots',20],['fam:charm',1,'Seat a Charmer',40],['slip',1,'See a porter slip',60,'sign'],['charm',1,'Let a Charmer work',80],['steal',3,'Take 3 cases',130],['tag',4,'Seat 4 stickers',160],['guard',3,'Stop 3 thieves',160],['set',1,'Seat 3 of a family',200],['rate',2600,'Make 2600 a minute',250],['ticket',1,'Pay for a ticket',0]],
+ [['thaw',1,'Thaw an ice block',50],['fam:grump',1,'Seat a Grump',80,'trolley'],['guard',2,'Stop 2 thieves',120],['steal',3,'Take 3 cases',180],['thaw',2,'Thaw 2 more',200],['tier:2',4,'Seat 4 Rares',260],['rate',4500,'Make 4500 a minute',350],['ticket',1,'Pay for a ticket',0]],
+ [['own',5,'Fill 5 spots',50],['ride',2,'Take 2 by walkway',120,'bell'],['fam:nest',2,'Seat 2 Nesters',150],['clean',2,'2 in a row, no bump',220],['slam',2,'Slam it on 2 porters',260],['set',2,'Have 2 family sets',320],['tag',6,'Seat 6 stickers',380],['rate',6000,'Make 6000 a minute',450],['ticket',1,'Pay for a ticket',0]],
+ [['own',5,'Fill 5 spots',60],['fromhed',1,'Rob the Head Porter',200,'umbrella'],['guard',3,'Stop 3 thieves',260],['set',2,'Have 2 family sets',300],['tier:3',1,'Seat a Legend',400],['steal',4,'Take 4 cases',450],['fromhed',2,'Rob the boss twice',500],['rate',7500,'Make 7500 a minute',900],['mine',1,'Get your own case',0]]];
 const TOOLS={
  whistle:{n:'Whistle',q:'Porters near you freeze for 2 seconds.',cd:16},
  decoy:{n:'Paper case',q:'Porters run after it instead of you or yours.',cd:22},
@@ -224,7 +224,7 @@ const mend=o=>{const m=fresh(1);if(!o||typeof o!=='object'||o.v!==1)return null;
  m.thanks=Array.isArray(o.thanks)?[...new Set(o.thanks.filter(x=>Number.isInteger(x)&&OWNERS[x]))]:[];
  if(o.led&&typeof o.led==='object')for(const k of IDS)if(o.led[k]&&typeof o.led[k]==='object')m.led[k]={n:Math.floor(num(o.led[k].n,0,1e6,0)),s:Math.floor(num(o.led[k].s,0,31,0))};
  if(o.n&&typeof o.n==='object')for(const k in o.n)if(/^[a-z]{2,12}$/.test(k))m.n[k]=num(o.n[k],0,1e9,0);
- m.dry=Math.floor(num(o.dry,0,99,0));m.rdry=Math.floor(num(o.rdry,0,99,0));m.fin=Math.floor(num(o.fin,0,3,0));m.ends=Math.floor(num(o.ends,0,999,0));m.taught=Math.floor(num(o.taught,0,99,0));m.t=num(o.t,0,1e9,0);
+ m.owe=num(o.owe,0,1e5,0);m.dry=Math.floor(num(o.dry,0,99,0));m.rdry=Math.floor(num(o.rdry,0,99,0));m.fin=Math.floor(num(o.fin,0,3,0));m.ends=Math.floor(num(o.ends,0,999,0));m.taught=Math.floor(num(o.taught,0,99,0));m.t=num(o.t,0,1e9,0);
  m.pend=o.pend===1||o.pend===2?o.pend:0;m.mix=mixOf(m);if(m.pend===2&&!o.offer)m.pend=0;m.offer=only(o.offer,STUBS).slice(0,3);return m};
 
 /* ---- the ring: distance along it to a place */
@@ -251,7 +251,8 @@ const open=(s,{first}={})=>{const m=s.m,h=HALL[m.hall],w=s.w={t:0,cs:[],bays:[],
  h.who.forEach(([k,x,y,R,a],i)=>{w.bays.push(bay(x,y,R,a,i+1,Array.isArray(k)?k[0]:k))});
  for(const b of w.bays)b.slots=spots(b,b.own?6:roomOf(s),!b.own);
  w.p=body(210,first?600:705);
- for(const c of m.bay){if(w.cs.length>=roomOf(s))break;seatNow(s,mk(c.d,'sit',{...c,rev:1}),w.bays[0])}
+ m.brass+=m.owe||0;m.owe=0;
+ for(const c of m.bay){if(!c.ice&&!m.led[c.d])learn(s,c);if(w.cs.length>=roomOf(s))break;seatNow(s,mk(c.d,'sit',{...c,rev:1}),w.bays[0])}
  h.who.forEach(([k],i)=>{const b=w.bays[i+1],ks=Array.isArray(k)?k:[k];ks.forEach((q,j)=>w.rs.push(body(b.x+Math.cos(b.a)*(j?12:0)-j*12,b.y+Math.sin(b.a)*8+j*6,{k:q,bay:i+1,st:'home',t:1+rnd(s)*3+j*2,goal:null,shop:4+rnd(s)*9,nap:0,see:0,cross:0,home:0})));
   const kept=m.theirs&&m.theirs[i];if(kept&&kept.length)for(const c of kept)seatNow(s,mk(c.d,'sit',{...c,own:i+1}),b);else for(let j=0;j<(m.hall?4:3);j++)seatNow(s,mk(draw(s,WHO[ks[0]].taste),'sit',{own:i+1,st:rnd(s)<.18?1+roll(s,[6,3,1]):0}),b)});
  if(w.rule.wet)for(const [x,y,r] of [[92,340,26],[330,356,24],[150,610,24],[300,618,20]])w.pud.push({x,y,r,t:1e9});
@@ -263,8 +264,8 @@ const seatNow=(s,c,b)=>{const i=freeSlot(s.w,b);if(i<0)return false;c.own=b.own;
 const freeSlot=(w,b)=>{for(let i=0;i<b.slots.length;i++)if(!w.cs.some(c=>c.own===b.own&&c.slot===i&&(c.at==='sit'||c.at==='seat')))return i;return -1};
 const mineSat=w=>w.cs.filter(c=>c.own===0&&c.at==='sit'),sitting=(w,o)=>w.cs.filter(c=>c.own===o&&c.at==='sit');
 /* copy the hall into what is saved: cases on the move count as where they belong */
-const store=s=>{const w=s.w,m=s.m,z=c=>({d:c.d,st:c.st,sat:Math.round(c.sat),pile:Math.round(c.pile*10)/10,rib:c.rib,bud:c.bud,ice:Math.ceil(c.ice)}),of=o=>w.cs.filter(c=>c.own===o&&c.d!=='mine'&&c.at!=='leave'&&c.at!=='ring').sort((a,b)=>a.slot-b.slot).map(z);
- m.bay=of(0).slice(0,roomOf(s));m.theirs=w.h.who.map((_,i)=>of(i+1).slice(0,6));m.seed=s.r;return m};
+const store=s=>{const w=s.w,m=s.m,z=c=>({d:c.d,st:c.st,sat:Math.round(c.sat),pile:Math.round(c.pile*10)/10,rib:c.rib,bud:c.bud,ice:Math.ceil(c.ice)}),of=o=>w.cs.filter(c=>c.own===o&&c.d!=='mine'&&c.at!=='leave'&&c.at!=='ring').sort((a,b)=>(a.slot<0?99:a.slot)-(b.slot<0?99:b.slot));
+ const l=of(0),n=roomOf(s);m.bay=l.slice(0,n).map(z);m.owe=l.slice(n).reduce((a,c)=>a+C[c.d].price,0);/* paid for, but no room: the price comes back */m.theirs=w.h.who.map((_,i)=>of(i+1).slice(0,6).map(z));m.seed=s.r;return m};
 
 const draw=(s,taste=0)=>{const m=s.m,fams=HALL[m.hall].fam,o=ODDS[m.hall].slice();if(taste>1&&m.hall){o[2]*=1.7;o[1]*=1.3}let t=roll(s,o);
  for(;t>=0;t--){const l=IDS.filter(k=>C[k].tier===t&&C[k].hall<=m.hall&&fams.includes(C[k].fam));if(l.length)return pick(s,l)}return 'jane'};
@@ -343,7 +344,7 @@ const letGo=(s,b,quiet)=>{const c=b.hold;if(!c)return;b.hold=null;c.by=null;c.at
 const knock=(s,r,why)=>{const had=r.hold,mine=had&&had.own===0,thief=r.st==='raid'&&r.goal&&r.goal.own===0;letGo(s,r);r.st='stun';r.t=1.7;r.goal=null;r.cross=0;r.dash=0;
  const p=s.w.p,a=Math.atan2(r.y-p.y,r.x-p.x);r.vx=Math.cos(a)*190;r.vy=Math.sin(a)*190;if(why)say(s,'bump',{x:r.x,y:r.y,k2:r.k,mine});
  if(mine||thief){fine(s,r,mine?1.5:1);count(s,'guard');if(mine)count(s,'back');s.w.raidT=Math.max(s.w.raidT,s.w.h.every*(.8+rnd(s)*.4))}};
-const reach=(s,c)=>{if(c.at==='ring')return c.drop<=0&&32;if(c.at==='sit')return c.own>0&&27;if(c.at==='trot')return c.own!==0&&26;return 0};
+const reach=(s,c)=>{if(c.at==='ring')return c.drop<=0&&32;if(c.at==='sit')return c.own>0&&27;if(c.at==='trot')return(c.own!==0||c.d==='mine')&&26;return 0};
 const grabT=(s,c)=>{let t=c.at==='ring'?.5+C[c.d].tier*.12:.62+C[c.d].wt*.14;if(C[c.d].fam==='grump')t*=c.at==='ring'?1.3:1.7;if(c.at==='trot')t=.18;if(c.rib)t*=.5;if(c.d==='mine')t=.5;return has(s,'arms')?t*.6:t};
 const lastOne=(w,c)=>c.at==='sit'&&c.own>0&&c.d!=='mine'&&sitting(w,c.own).length<2;
 const trail=w=>w.cs.filter(c=>c.at==='follow').sort((a,b)=>a.q-b.q);
@@ -378,9 +379,12 @@ const seated=(s,c)=>{const w=s.w,m=s.m;c.at='sit';c.sat=0;c.cg=1;c.pile=0;c.hop=
 /* ---- jobs */
 const count=(s,k,n=1)=>{const m=s.m;m.n[k]=(m.n[k]||0)+n;const j=JOBS[m.hall][m.job];if(j&&j[0]===k&&!s.w.fin){m.jn+=n;check(s)}};
 const jobNow=s=>{const m=s.m,w=s.w,j=JOBS[m.hall][m.job],k=j[0];let v=m.jn;if(k==='own')v=mineSat(w).length;else if(k==='rate')v=Math.floor(income(s));else if(k==='set')v=sets(s).length;else if(k==='tag')v=mineSat(w).filter(c=>c.st&&!c.ice).length;else if(k.startsWith('tier:'))v=mineSat(w).filter(c=>C[c.d].tier>=+k[5]&&!c.ice).length;else if(k.startsWith('fam:'))v=famCount(w)[k.slice(4)]||0;else if(k==='buy')v=Object.values(m.up).reduce((a,b)=>a+b,0);return{j,k,v:Math.min(v,j[1]),n:j[1]}};
-const check=s=>{const m=s.m,q=jobNow(s);if(q.k==='ticket'||q.k==='mine'||s.w.jt>0||s.w.fin)return;s.w.jt=.4;if(q.v<q.n)return;s.w.jt=1.8;const v=q.j[3],g=q.j[4];m.brass+=v;m.job++;m.jn=0;let tool='';if(g&&!m.tools.includes(g)){m.tools.push(g);m.tool=g;tool=g}
+const check=s=>{const m=s.m,q=jobNow(s);if(q.k==='ticket'||q.k==='mine'||s.w.jt>0||s.w.fin)return;s.w.jt=.4;if(q.v<q.n&&!s.w.skip)return;s.w.skip=0;s.w.jt=1.8;const v=q.j[3],g=q.j[4];m.brass+=v;m.job++;m.jn=0;let tool='';if(g&&!m.tools.includes(g)){m.tools.push(g);m.tool=g;tool=g}
  const nj=JOBS[m.hall][m.job][0];if(nj==='guard'||nj==='slam')s.w.raidT=Math.min(s.w.raidT,8);say(s,'job',{v,tool,i:m.job,txt:q.j[2],next:JOBS[m.hall][m.job][2]});const n=jobNow(s);if(n.k==='mine')s.w.finT=3};
 
+/* a job you can't stand can be paid off, so nobody is ever stuck */
+const skipCost=s=>{const m=s.m,j=JOBS[m.hall][m.job];return j[0]==='ticket'||j[0]==='mine'||m.hall===0&&m.job<4?0:Math.max(80,j[3]*6)};
+const skip=s=>{const v=skipCost(s);if(!v||s.m.brass<v||s.w.fin)return false;s.m.brass-=v;s.w.skip=1;s.w.jt=0;check(s);return true};
 /* ---- the other porters */
 const goTo=(s,r,x,y,k,dt)=>{const w=s.w,q=way(w,r,x,y),dx=q.x-r.x,dy=q.y-r.y,l=hyp(dx,dy)||1,sp=WHO[r.k].sp*(1+.05*lapUp(s))*k;move(s,r,l<4?0:dx/l,l<4?0:dy/l,sp,dt,false,r.bay);return hyp(x-r.x,y-r.y)};
 const slipUp=(s,r)=>{if(r.wet&&r.v>70&&!r.slip&&r.st!=='ally'){r.slip=1;if(rnd(s)<(r.k==='mop'?.1:.42)){const mine=r.hold&&r.hold.own===0;letGo(s,r);r.st='stun';r.t=1.5;r.goal=null;say(s,'slip',{x:r.x,y:r.y,k2:r.k});count(s,'slip');if(mine)count(s,'guard')}}else if(!r.wet)r.slip=0};
@@ -394,7 +398,7 @@ const brain=(s,r,dt)=>{const w=s.w,o=WHO[r.k],b=w.bays[r.bay],p=w.p;r.bonk=null;
  case'stun':r.t-=dt;r.vx*=.9;r.vy*=.9;move(s,r,0,0,0,dt,false,r.bay);if(r.t<=0){r.st='back';r.t=0}break;
  case'caught':r.t-=dt;move(s,r,0,0,0,dt,false,r.bay);if(r.t<=0&&w.bays[0].shut<.5)r.st='back';break;
  case'ally':{const g=r.ax;goTo(s,r,g.x,g.y,1.1,dt);break}
- case'nap':r.t-=dt;move(s,r,0,0,0,dt,false,r.bay);{const d=hyp(p.x-r.x,p.y-r.y);r.noise=0;if(d<92&&p.v>84&&!has(s,'soles')&&!w.fin){r.noise=1;r.wake=(r.wake||0)+dt*(d<50?2:1)*(p.dash>0?4:1);if(r.wake>.55){r.st='home';r.t=1;r.wake=0;r.cross=14;say(s,'wake',{x:r.x,y:r.y,k2:r.k})}}else r.wake=Math.max(0,(r.wake||0)-dt*.5)}if(r.t<=0){r.st='home';r.t=2}break;
+ case'nap':r.t-=dt;move(s,r,0,0,0,dt,false,r.bay);{const d=hyp(p.x-r.x,p.y-r.y);r.noise=0;if(d<92&&p.v>shoes(s)*.6&&!has(s,'soles')&&!w.fin){r.noise=1;r.wake=(r.wake||0)+dt*(d<50?2:1)*(p.dash>0?4:1);if(r.wake>.55){r.st='home';r.t=1;r.wake=0;r.cross=14;say(s,'wake',{x:r.x,y:r.y,k2:r.k})}}else r.wake=Math.max(0,(r.wake||0)-dt*.5)}if(r.t<=0){r.st='home';r.t=2}break;
  case'home':{r.t-=dt;const a=r.wa||0,d=goTo(s,r,b.x+Math.cos(b.a+a)*b.R*.32,b.y+Math.sin(b.a+a)*b.R*.32,.4,dt);if(d<8&&rnd(s)<.01)r.wa=(rnd(s)-.5)*3;
   /* it sees you coming */
   const pd=hyp(p.x-b.x,p.y-b.y);if(!w.fin&&pd<b.R+66&&pd>b.R+8&&b.cd<=0&&!p.hold&&w.idle<2){b.look=(b.look||0)+dt;if(b.look>.55){b.look=-3.5;if(rnd(s)<(o.shut+(r.cross>0?.25:0))*(w.dark?.3:1)){b.down=3.6+rnd(s)*1.8;b.cd=b.cdm=b.down+7+rnd(s)*5;say(s,'theirs',{x:b.x,y:b.y})}}}
@@ -490,7 +494,7 @@ const nearRing=(w,c)=>{let b=0,d=1e9;for(const q of w.ring.p){const l=hyp(q[0]-c
 const ticketOf=s=>Math.round(HALL[s.m.hall].ticket*(1+.35*(s.m.lap-1)));
 const offer=s=>{const l=Object.keys(STUBS).filter(k=>!has(s,k));const o=[];while(o.length<3&&l.length)o.push(l.splice(Math.floor(rnd(s)*l.length),1)[0]);return o};
 const transfer=(s,stub,bud)=>{const m=s.m,w=s.w;if(stub&&STUBS[stub]&&!has(s,stub))m.stubs.push(stub);const c=bud&&w.cs.find(c=>c.id===bud&&c.own===0),b=c?[{d:c.d,st:c.st,sat:0,pile:0,rib:0,bud:1,ice:0}]:[];
- m.hall++;if(m.hall>5){m.hall=0;m.lap++}m.bay=b;m.theirs=null;m.brass=10+4*m.stubs.length+(m.hall*10);m.up={room:0,shut:0,shoe:0,shine:0};m.paid={};m.job=0;m.jn=0;m.fin=0;m.pend=0;m.offer=[];
+ m.hall++;if(m.hall>5){m.hall=0;m.lap++}m.bay=b;m.theirs=null;m.brass=10+4*m.stubs.length+(m.hall*10);m.owe=0;m.up={room:0,shut:0,shoe:0,shine:0};m.paid={};m.job=0;m.jn=0;m.fin=0;m.pend=0;m.offer=[];
  m.mix=mixOf(m);open(s);say(s,'hall',{});return s};
 /* from the second lap on, a hall borrows a rule from another one */
 const mixOf=m=>m.lap<2?null:[{nap:1},{wet:1},{ice:1},{walk:1},{wet:1},{ice:1}][(m.hall+m.lap)%6];
@@ -818,7 +822,7 @@ const $=i=>document.getElementById(i),cv=$('c');let CX=cv.getContext('2d'),W0=1,
 const TOPH=66,LOWH=108;
 const size=()=>{W0=innerWidth;H0=innerHeight;const q=getComputedStyle($('probe'));inT=parseFloat(q.paddingTop)||0;inB=parseFloat(q.paddingBottom)||0;dpr=Math.min(cap,devicePixelRatio||1);sc=W0<620?W0/W:Math.min(W0/W,clamp((H0-174)/690,.8,1.7));x0=Math.max(0,(W0/sc-W)/2)+2;
  cv.width=Math.round(W0*dpr);cv.height=Math.round(H0*dpr);RES=Math.min(3,Math.max(1.2,sc*dpr*1.15));sprites.clear();
- cam0=-WALL-(inT+TOPH)/sc;cam1=Y(D)+PAD-(H0-inB-LOWH)/sc;if(cam1<cam0)cam0=cam1=(cam0*.35+cam1*.65);floorK='';if(S)camY=camAim();document.body.classList.toggle('wide',W0>=620);if(typeof flapSize==='function')flapSize()};
+ cam0=-WALL-(inT+TOPH)/sc;cam1=Y(D)+PAD-(H0-inB-LOWH)/sc;if(cam1<cam0)cam0=cam1=(cam0*.35+cam1*.65);floorK='';if(S)camY=camAim();$('stage').classList.toggle('wide',W0>=620);if(typeof flapSize==='function')flapSize()};
 const camAim=()=>{const mid=((inT+TOPH)+(H0-inB-LOWH))/2/sc,p=S.w.p;return clamp(Y(p.y)-mid-10+clamp(p.vy*.12,-16,16),cam0,cam1)};
 const bakeHall=()=>{const h=S.m.hall,k=h+'|'+W0+'|'+H0+'|'+dpr+'|'+inB;if(k===floorK)return;floorK=k;const s=sc*dpr,o=g;floorC=cvs((W+2*x0)*s,(Y(D)+PAD+WALL)*s);g=floorC.getContext('2d');g.scale(s,s);g.translate(x0,WALL);floorArt(h,x0,Y(D)+PAD,s);
  towerC=cvs(110*s,170*s);g=towerC.getContext('2d');g.scale(s,s);g.translate(55,134);towerArt(h);g=o;darkC=cvs(W0/5,H0/5)};
@@ -976,14 +980,15 @@ let tab=0,sel='';const TABS=['Work','Tags','My bay','Me'];
 const openBook=t=>{if(over&&over!=='book'||w0fin())return;if(t!==undefined)tab=t;const keep=over==='book'?bodyE.scrollTop:0,same=over==='book'&&t===undefined;show('book');if(same)$('sheet').style.animation='none';play('tap');tabs.hidden=false;TABS.forEach((n,i)=>{const b=btn(n,()=>{sel='';openBook(i)},i===tab?'on':'');tabs.append(b)});[bookWork,bookTags,bookBay,bookMe][tab]();foot.append(btn('Back to the hall',hide));if(same)bodyE.scrollTop=keep};
 const w0fin=()=>S.w.fin&&S.w.fin.done||!$('end').hidden;
 const bookWork=()=>{const m=S.m,h=S.w.h,J=JOBS[m.hall];bodyE.append(el('h2','',`Hall ${m.hall+1} of 6: ${h.n}${m.lap>1?' · lap '+m.lap:''}`),el('p','',esc(h.rule)+(m.mix?' <b>This lap:</b> '+MIXW[Object.keys(m.mix)[0]]:'')));J.forEach((j,i)=>{const q=i===m.job?jobNow(S):null;bodyE.append(el('div','job'+(i<m.job?' done':i===m.job?' now':''),`<u>${i<m.job?'✓':i===m.job?'▸':'·'}</u><span>${esc(j[2])}</span><i>${q&&q.n>1&&j[0]!=='ticket'?short(q.v)+' of '+short(q.n):j[0]==='ticket'?short(ticketOf(S))+' brass':i>=m.job&&j[3]?'+'+j[3]+(j[4]&&!m.tools.includes(j[4])?' and a tool':''):''}</i>`))});
+ {const v=skipCost(S);if(v&&!S.w.fin){const b=btn(`Pay ${short(v)} brass to skip this job`,()=>{if(skip(S)){hide();events2()}},'mini');b.disabled=m.brass<v;b.style.cssText='width:100%;margin-top:10px'+(m.brass<v?';opacity:.65':'');bodyE.append(b)}}
  bodyE.append(el('h3','','Porters here'));for(const [k] of h.who)for(const q of Array.isArray(k)?k:[k]){const r=el('div','row'),c=cvs(104,100),s=g;g=c.getContext('2d');g.scale(1.55,1.55);g.translate(33,63);person(FOLK[q],{t:1,step:0,v:0,f:1.3,front:1});g=s;r.append(c,el('div','',`<b>${WHO[q].n}</b><small>${WHO[q].habit}</small>`));bodyE.append(r)}bodyE.append(el('p','','<small style="font-size:13px">All porters are played by the computer.</small>'))};
 const MIXW={nap:'porters nap.',wet:'wet floors.',ice:'ice blocks.',walk:'moving walkways.'};
 const pct=x=>x<.095?(x*100).toFixed(1)+'%':Math.round(x*100)+'%';
 const bookTags=()=>{const m=S.m;delete m.n.newtag;const got=IDS.filter(k=>m.led[k]).length;bodyE.append(el('h2','',`${got} of ${IDS.length} cases met`));const info=el('p','','Tap a tag to turn it over.');bodyE.append(info);
  for(const f in FAM){if(f==='own')continue;const l=IDS.filter(k=>C[k].fam===f);bodyE.append(el('h3','',FAM[f].n),el('p','',FAM[f].q));const wl=el('div','wall');for(const k of l){const q=m.led[k],b=el('button',(q?'':'no')+(sel===k?' sel':''));if(sel===k&&q){b.innerHTML=`<span>${TIER[C[k].tier]}</span><span>${C[k].price} brass</span><span>pays ${C[k].rate}</span><span style="display:flex;gap:1px;flex-wrap:wrap;justify-content:center"></span>`;const h=b.lastChild;for(let i=1;i<5;i++){const c=cvs(32,32),s=g;g=c.getContext('2d');g.scale(1.6,1.6);if(q.s>>i&1)stick(i,10,10,.95);else arc(10,10,6,0,TAU,'#a99c7c',1.4);g=s;c.style.cssText='width:15px;height:15px';h.append(c)}}else{b.append(pic(k,{no:!q}),el('span','',q?esc(C[k].n):'?'));}
   b.setAttribute('aria-label',q?C[k].n:'Not met yet');on(b,()=>{play('turn');sel=sel===k?'':k;openBook();const t=bodyE.querySelector('p');if(sel)t.textContent=q?`${C[k].n}. ${C[k].line}`:`Not met yet. Look in hall ${C[k].hall+1} or later.`});wl.append(b)}bodyE.append(wl)}
- const o=stickOdds(has(S,'look'));bodyE.append(el('h3','','What is on the back of a tag'),el('table','odds',STICK.map((x,i)=>`<tr><td>${x.n}</td><td>${x.x===1?'':'pays ×'+x.x}</td><td>${pct(o[i])}</td></tr>`).join('')),el('p','',`<br>These are the real chances. After ${PITY-1} tags in a row with no sticker, the next one always has one. You are at ${m.dry}.`));
- const d=ODDS[m.hall],t=d.reduce((a,b)=>a+b,0);bodyE.append(el('h3','','What comes out of the chute in this hall'),el('table','odds',TIER.map((n,i)=>`<tr><td>${n}</td><td></td><td>${pct(d[i]/t)}</td></tr>`).join('')),el('p','',m.hall?`<br>At least one Rare or better in every ${RAREBY} cases. Some jobs and hall events bring extra.`:'<br>Rare and Legend cases start in the next hall.'))};
+ const o=stickOdds(has(S,'look'));bodyE.append(el('h3','','What is on the back of a tag'),el('table','odds',STICK.map((x,i)=>`<tr><td>${x.n}</td><td>${x.x===1?'':'pays ×'+x.x}</td><td>${pct(o[i])}</td></tr>`).join('')),el('p','',`<br>These are the real chances. After ${PITY-1} tags in a row with no sticker, the next one always has one. You are at ${m.dry}. A free case always comes with Priority.`));
+ const d=ODDS[m.hall],t=d.reduce((a,b)=>a+b,0);bodyE.append(el('h3','','What comes out of the chute in this hall'),el('table','odds',TIER.map((n,i)=>`<tr><td>${n}</td><td></td><td>${pct(d[i]/t)}</td></tr>`).join('')),el('p','',m.hall?`<br>At least one Rare or better in every ${RAREBY} cases. Some jobs and hall events bring extra.`:'<br>Rare cases start in the next hall, Legends in the one after.'))};
 const bookBay=()=>{const w=S.w,l=mineSat(w).sort((a,b)=>payOf(S,b)-payOf(S,a)),f=sets(S),fcn=famCount(w);bodyE.append(el('h2','',`${l.length} of ${roomOf(S)} spots taken`),el('p','',f.length?`Family sets: <b>${f.map(k=>FAM[k].n).join(', ')}</b>. They pay 30% more.`:`Seat ${needSet(S)} of one family and that family pays 30% more.`));
  for(const c of l){const r=el('div','row');r.append(pic(c.d,{st:c.st,ice:c.ice>0,bud:c.bud}),el('div','',c.ice?`<b>Block of ice</b><small>Thawing: ${Math.ceil(c.ice)} seconds</small>`:`<b>${esc(C[c.d].n)}</b><small>${FAM[C[c.d].fam].n} ${fcn[C[c.d].fam]}/${needSet(S)} · ${perMin(payOf(S,c))} a minute${c.st?' · '+STICK[c.st].n:''}${c.bud?' · Travel buddy, cannot be taken':''}</small>`));if(!w.fin)r.append(btn('Send off',()=>{sendOff(S,c.id);play('coin');events2();openBook()},'mini'));bodyE.append(r)}if(!l.length)bodyE.append(el('p','','Nobody yet. The ring is full of company.'));else bodyE.append(el('p','','<br>Sending one off pays back half its price. When your rug is full, the lowest payer outside a family set makes room.'))};
 let wipe=0;const bookMe=()=>{const m=S.m;bodyE.append(el('h2','','Tools'));if(!m.tools.length)bodyE.append(el('p','','None yet. Some jobs come with one.'));for(const k of m.tools){const r=el('div','row');r.append(el('span','',ICON[k]),el('div','',`<b>${TOOLS[k].n}</b><small>${TOOLS[k].q}</small>`),btn(m.tool===k?'In hand':'Take',()=>{m.tool=k;S.w.tcd=Math.max(S.w.tcd,3);S.w.tcm=S.w.tcd;play('tap');openBook()},'mini'+(m.tool===k?' on':'')));bodyE.append(r)}
@@ -1007,7 +1012,7 @@ const arrival=()=>{const m=S.m,h=S.w.h;save();draw2();show('arrive');bong2();con
  bodyE.append(el('p','',m.hall===5?'<br>Your green suitcase is somewhere in here.':'<br>Still no green suitcase. It will be along.'));bodyE.append(el('p','','All saved. The hall waits until you walk in.'));foot.append(btn('Walk in',()=>{hide();banner(h.n,h.rule,3)}))};
 const bong2=()=>{try{live()&&(bong(),mumble(7))}catch{}};
 /* ---------- the ending: five pictures */
-let endI=-1,endT=0;const ENDW=['You are through. The doors close behind you, softly, like a well-made lid. It is quiet. Your case sits down.','You open it. Two socks, one toothbrush. Under them, a map, drawn by hand, of an airport nobody can find.','At the bottom it says, in your own writing: “If lost, stay a while. You are going to like it here.”','You packed it yourself. You just forgot to tell you.','The plane is waiting. It says it can wait as long as you like. Behind the glass, everyone is waving. Somebody already has your rug. It is Pim. “Sorry! Sorry.”'];
+let endI=-1,endT=0;const ENDW=['You are through. The doors close behind you, softly, like a well-made lid. It is quiet. Your case sits down.','You open it. Two socks, one toothbrush. Under them, a map, drawn by hand, of an airport nobody can find.','At the bottom it says, in your own writing: “If lost, stay a while. You are going to like it here.”','You packed it yourself. You just forgot to tell you.','The plane is waiting. It says it can wait as long as you like. Everyone has come to wave. Somebody already has your rug. It is Pim. “Sorry! Sorry.”'];
 const ending=n=>{endI=n;endT=0;over='end';$('end').hidden=false;const e=$('endt');e.innerHTML='';if(n<ENDW.length){e.append(el('p','',ENDW[n]),btn(n<ENDW.length-1?'Go on':'The end, and then?',()=>{play('turn');ending(n+1)}))}else{const m=S.m;e.append(el('p','',`<b style="font-size:26px">Lost and Legged</b><br>${Object.keys(m.led).length} of ${IDS.length} cases met, ${m.thanks.length} of ${OWNERS.length} thank-you cards, ${short(m.n.steal||0)} daring runs.<br>Next: a round trip. Six halls, quicker porters, borrowed rules, more stubs to tear.`),btn('Keep my ticket',()=>{$('end').hidden=true;m.offer=offer(S);m.pend=2;save();boarding()}))}save()};
 const endDraw=dt=>{endT+=dt;const c=$('ec');if(c.width!==Math.round(W0*dpr)||c.height!==Math.round(H0*dpr)){c.width=Math.round(W0*dpr);c.height=Math.round(H0*dpr)}g=c.getContext('2d');const z=Math.min(W0/390,H0/800,1.5)*dpr,cx=c.width/2,n=Math.min(endI,4),t=TT;g.setTransform(1,0,0,1,0,0);const G=g.createLinearGradient(0,0,0,c.height);G.addColorStop(0,n===4?'#3b6f9a':'#2b3d63');G.addColorStop(.6,n===4?'#f79a72':'#7a5a86');G.addColorStop(1,'#ffd9a0');g.fillStyle=G;g.fillRect(0,0,c.width,c.height);g.setTransform(z,0,0,z,cx,Math.min(c.height*.5,c.height-(inB+330)*dpr));
  disc(0,-60,150,'#fff1c433');disc(0,-60,104,'#ffe9a855');disc(0,-60,66,'#fff1c4');for(let i=0;i<5;i++){const x=((i*173+t*7)%700)-350,y=-190+i*31;oval(x,y,44,9,'#ffffff66');oval(x+18,y-7,26,9,'#ffffff66')}
@@ -1039,7 +1044,7 @@ cv.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;if(mouse){move
 const up=e=>{if(e.pointerId!==pid)return;const n=performance.now(),tap=n-downT<210&&moved<11&&!acted&&e.type==='pointerup'&&!over;wasMoving=S.w.p.v>45&&n-downT>90||acted;upT=n;if(tap){const p=S.w.p;if(!inMine(S)||p.hold||!shutReady(S)){const [dx,dy]=aimAt(e);if(hyp(dx,dy)>20)p.f=Math.atan2(dy,dx)}doAct()}letUp()};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('lostpointercapture',up);cv.addEventListener('contextmenu',e=>e.preventDefault());
 const DIR={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1],a:[-1,0],d:[1,0],w:[0,-1],s:[0,1]},kn=e=>e.key.length===1?e.key.toLowerCase():e.key;
-const onKey=e=>{const k=kn(e);if(e.ctrlKey||e.metaKey||e.altKey)return;touchy=false;if(over){if(k==='Escape'&&over==='book')hide();return}if(DIR[k]){keys.add(k);touchy=false;begun=1;wake();e.preventDefault()}else if(k===' '){e.preventDefault();if(!e.repeat){wake();begun=1;doAct()}}else if(k==='e'||k==='Shift'){if(!e.repeat)tool()}else if(k==='b'||k==='Escape')openBook();else if(k==='m')sound()},offKey=e=>keys.delete(kn(e));
+const onKey=e=>{const k=kn(e);if(stopped||e.ctrlKey||e.metaKey||e.altKey)return;touchy=false;if(over){if(k==='Escape'&&over==='book')hide();return}if(DIR[k]){keys.add(k);touchy=false;begun=1;wake();e.preventDefault()}else if(k===' '){e.preventDefault();if(!e.repeat){wake();begun=1;doAct()}}else if(k==='e'||k==='Shift'){if(!e.repeat)tool()}else if(k==='b'||k==='Escape')openBook();else if(k==='m')sound()},offKey=e=>keys.delete(kn(e));
 addEventListener('keydown',onKey);addEventListener('keyup',offKey);addEventListener('blur',()=>{keys.clear();letUp()});
 const tool=()=>{if(!over&&S.m.tool)if(!useTool(S))play('no')};
 $('go').addEventListener('pointerdown',e=>{e.preventDefault();wake();begun=1;if(!over)doAct()});$('go').addEventListener('click',e=>{if(e.detail===0&&!over)doAct()});
