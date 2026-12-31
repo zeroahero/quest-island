@@ -1,10 +1,10 @@
-NOT READY
+READY
 
 # Small Emergencies (game-52)
 
 Be somebody's reflexes for one ordinary day.
 
-**How it plays:** a panel folds open, something is about to go wrong, and one red arrow shows the move: press, hold, let go, or slide sideways. A crossed-out hand means: do nothing. Three breaths; seven in a row gives one back. With none left Ms. Plinth sits down for a moment and carries on from the start or the middle. Keys: Space, Left and Right, 1 to 6 to choose.
+**How it plays:** a panel folds open, something is about to go wrong, and one red arrow shows the move: press, hold, let go, or slide sideways. A crossed-out hand means: do nothing. Three breaths; seven in a row gives one back. With none left Ms. Plinth sits down for a moment and carries on from the start or the middle. Keys: Space, Left and Right, 1 to 5 to choose. With two or three at once, Space goes to the one that is ready for it.
 
 **In it:** 91 small emergencies with 3 forms each, 8 large ones in 5 steps, 15 moves, 8 parts of the day on two sides of the card, 6 other people, 48 stars, 24 things for the pocket, an ending, and a Tuesday that is new each time.
 
@@ -16,12 +16,14 @@ Be somebody's reflexes for one ordinary day.
 
 ## Who has looked at it
 
-- Only the builder's bots and pictures so far. Gemini has not seen it yet. Nobody has played it on a real phone or listened to its sound.
-- A bot that sends pointer events to the real page, with the clock sped up and 0.2 to 0.4 seconds between lifting and the next tap, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom), 844 x 390 and 1280 x 800, with 11 to 26 reloads in each run. No page errors, nothing won was lost.
+- Gemini, on 31 December 2026: one review of the code and one of the pictures and a recording. It did not play the running game. Of its 18 findings 15 were real and 3 partly right, and all were dealt with. The worst: in the dentist's queue two of the three forms only counted a press on the wrong number.
+- After those fixes everything below was run again, except 844 x 390. Gemini has not seen the fixes.
+- Nobody has played it on a real phone or listened to its sound.
+- A bot that sends pointer events to the real page, with the clock sped up and 0.2 to 0.4 seconds between lifting and the next tap, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom), 844 x 390 and 1280 x 800, with 11 or more reloads in each run. No page errors, nothing won was lost.
 - Keys alone finished six parts, the ending among them, at 1280 x 800 and 1920 x 1080. All 15 moves could be made with keys.
 - Each of the six other people and one endless Tuesday were played to their end at 360 x 640.
 - Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game as the first touch, in 8 kinds of emergency from six places, out of a hold, from the map, the album, the rest and the finished card, and in the ending. Coming back, everything stood as it was.
-- Blocked storage and 12 damaged saves: it starts or repairs itself. Reduced motion: every emergency drawn to its end without errors.
+- Blocked storage and 13 damaged saves: it starts or repairs itself. Reduced motion: every emergency drawn to its end without errors.
 
 ## How long it is
 
@@ -67,7 +69,7 @@ One HTML file: styles, markup, then one script inside a single function, so noth
 
 ## Saving
 
-`small-emergencies-1` in `localStorage`, always in try/catch, with `v: 1`. A part in progress is saved at each new emergency. The sound setting is `B.mute`. A damaged save is repaired or starts afresh.
+`small-emergencies-1` in `localStorage`, always in try/catch, with `v: 1`. A part in progress is saved at each new emergency, and `out` says that she had no breath left, so a reload opens on the sit-down. The sound setting is `B.mute`. A damaged save is repaired or starts afresh.
 
 ## Putting it away and bringing it back
 
