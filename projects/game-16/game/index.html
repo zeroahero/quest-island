@@ -52,6 +52,7 @@ button:focus-visible{outline:3px solid #fff!important;outline-offset:1px!importa
 .row{display:flex;gap:11px;align-items:center;padding:10px 12px;background:var(--cream);border-radius:13px;margin-bottom:8px;box-shadow:inset 0 0 0 1.5px #dcc3a0;font-size:14px}
 .row strong{display:block;font-size:15.5px;line-height:1.2;font-weight:900}.row p{margin:2px 0 0;font-size:13.5px;line-height:1.25;color:#6a4a55;font-weight:600}
 .row.ok{background:#e0f1d4}.row.ok strong:after{content:" ✓";color:#2d7030}.row>div{flex:1;min-width:0}.row>b{text-align:right;white-space:nowrap;font-size:14px;line-height:1.5}
+.later{min-height:44px;margin:4px 0 -6px;font-weight:800;font-size:14px;color:#1f7a75;text-decoration:underline}
 .h{font-size:14px;font-weight:900;margin:12px 4px 7px;color:#6a4a55}.h:first-child{margin-top:0}
 .go{display:block;width:100%;min-height:50px;border-radius:14px;background:var(--tom);color:#fff;font-size:17px;font-weight:900;box-shadow:0 4px 0 #7f2414;margin-top:12px}.go.b{background:var(--teal);box-shadow:0 4px 0 #0f4642}.go.c{background:#ecdcc2;color:var(--ink);box-shadow:0 4px 0 #b99c74}
 .go:disabled{background:#cbb9a5;box-shadow:0 4px 0 #a08e7a;color:#5c4a4f}
@@ -66,7 +67,7 @@ button:focus-visible{outline:3px solid #fff!important;outline-offset:1px!importa
 .tile{position:relative;flex:none;width:86px;height:68px;border-radius:11px;background:#fff8ea;box-shadow:inset 0 0 0 1.5px #dcc3a0;font-size:13px;line-height:1.05;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:1px 2px 3px;text-align:center}
 .tile.buy{background:#f4e1c0}.tile.far{background:#d9c8b4;color:#5b474d}.tile.far canvas{filter:brightness(0);opacity:.35}.tile.sel{box-shadow:inset 0 0 0 3px var(--tom)}.tile.full{opacity:.55}
 #fin{flex:none;width:66px;background:var(--teal);color:#fff;font-weight:900;font-size:16px}
-#insp{padding:7px 10px;display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.2}#insp div{flex:1}#insp strong{display:block;font-size:15px;font-weight:900}#insp button{min-width:54px;min-height:44px;padding:0 9px;border-radius:11px;background:#ecdcc2;font-weight:900;font-size:14px;box-shadow:0 3px 0 #b99c74;flex:none}#insp button.p{background:var(--tom);color:#fff;box-shadow:0 3px 0 #7f2414}#insp button:disabled{opacity:.55}
+#insp{padding:7px 10px;display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.2}#insp div{flex:1}#insp strong{display:block;font-size:15px;font-weight:900}#insp button{min-width:50px;min-height:44px;padding:0 7px;border-radius:11px;background:#ecdcc2;font-weight:900;font-size:14px;box-shadow:0 3px 0 #b99c74;flex:none}#insp button.p{background:var(--tom);color:#fff;box-shadow:0 3px 0 #7f2414}#insp button:disabled{opacity:.55}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
@@ -95,7 +96,7 @@ button:focus-visible{outline:3px solid #fff!important;outline-offset:1px!importa
 (()=>{'use strict';
 /* SIM  the rules: no page, no clock, no Math.random. step(s) moves the world on by 1/60 second */
 const RW=400,RH=480,G0=900,SUB=8,DT=1/60,HH=DT/SUB,TAU=Math.PI*2;
-const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,hyp=Math.hypot,sgn=v=>v<0?-1:1;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,hyp=(a,b)=>Math.sqrt(a*a+b*b),sgn=v=>v<0?-1:1;
 const rnd=s=>{s.seed=(s.seed+0x6D2B79F5)|0;let t=Math.imul(s.seed^s.seed>>>15,1|s.seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const pick=(s,a)=>a[Math.floor(rnd(s)*a.length)],rr=(s,a,b)=>a+(b-a)*rnd(s);
 const ev=(s,k,o)=>{s.ev.length<400&&s.ev.push({k,...o})};
@@ -115,8 +116,12 @@ const DOLLS={
  dot:{n:'Dot',who:'A judge. The loud one.',hr:18,sw:15,hw:13,tl:19,au:11,al:11,lu:11,ll:11,lr:5.2,br:11,m:.7,e:.45,like:'mess',likes:'MESS'}
 };
 /* points of a body: 0 head 1,2 shoulders 3,4 hips 5 elbow 6 hand 7 elbow 8 hand 9 knee 10 foot 11 knee 12 foot 13 belly */
-const mk=(x,y,r,m)=>({x,y,px:x,py:y,vx:0,vy:0,w:1/m,m,r,mu:.7,e:.1,c:0,nx:0,ny:0,cv:0,ce:0,d:null,skip:null,ko:null});
-const stick=(a,b,l,k=0,lo=1,hi=1)=>({a,b,l,k,lo,hi});
+/* every point has every field from the start, so the engine can keep them fast */
+class Pt{constructor(x,y,r,m){const o=.5;this.x=o;this.y=o;this.px=o;this.py=o;this.vx=o;this.vy=o;this.w=o;this.m=o;this.r=o;this.r0=o;this.mu=o;this.e=o;this.nx=o;this.ny=o;this.cv=o;this.ce=o;this.bx=o;this.by=o;this.hot=o;this.hit=o;this.w0=o;this.life=o;this.ang=o;this.L=o;this.ax=o;this.ay=o;
+ this.x=this.px=x;this.y=this.py=y;this.vx=this.vy=0;this.w=1/m;this.m=m;this.r=this.r0=r;this.mu=.7;this.e=.1;this.nx=this.ny=this.cv=this.ce=this.bx=this.by=this.hot=this.hit=this.w0=this.life=this.ang=this.L=this.ax=this.ay=0;this.c=0;this.d=null;this.skip=null;this.ko=null;this.on=null;this.k='';this.it=null;this.hitD=null}}
+const mk=(x,y,r,m)=>new Pt(x,y,r,m);
+class St{constructor(a,b,l,k,lo,hi){this.l=.5;this.l0=.5;this.k=.5;this.lo=.5;this.hi=.5;this.a=a;this.b=b;this.l=this.l0=l;this.k=k;this.lo=lo;this.hi=hi}}
+const stick=(a,b,l,k=0,lo=1,hi=1)=>new St(a,b,l,k,lo,hi);
 const makeDoll=(s,id,x,y,sz=1)=>{
  const D=DOLLS[id],d={id,D,sz:1,p:[],st:[],mode:'up',tone:1,out:0,still:0,rt:0,gy:RH,feet:[{x:x-9,t:1,a:0,b:0},{x:x+9,t:1,a:0,b:0}],goal:null,think:rr(s,.5,2),held:false,face:1,pose:'idle',pt:0,ph:rnd(s)*6,
   air:0,ground:0,fl:null,fray:0,seam:0,patched:0,wet:0,cus:0,fizz:0,bals:[],bub:0,dance:0,laugh:0,sneeze:0,stuck:0,tele:0,grow:1,growT:0,look:0,mood:'ok',mt:0,say:null,ang:0,la:0,hit:0,sleep:0,mem:null,fails:0,ghost:0,bv:0,lastBy:null,cupT:0,hangT:0,hang:null,cx:x,cy:y,vx:0,vy:0,om:0};
@@ -144,14 +149,15 @@ const shift=(d,x,y)=>{com(d);const a=x-d.cx,b=y-d.cy;for(const p of d.p){p.x+=a;
 const upDir=s=>s.g<0?-1:1;
 
 /* ---- solid things. box: middle, half sizes, turn. mv = moved by a machine, so it may push */
-const box=(x,y,hw,hh,o)=>({x,y,hw,hh,c:1,s:0,mu:.7,e:0,sv:0,mv:0,om:0,vx:0,vy:0,k:'',it:null,shelf:0,...o});
+class Bx{constructor(x,y,hw,hh){this.x=x;this.y=y;this.hw=hw;this.hh=hh;this.c=1;this.s=0;this.mu=.7;this.e=0;this.sv=0;this.mv=0;this.om=0;this.vx=0;this.vy=0;this.k='';this.it=null;this.shelf=0;this.nog=0;this.floor=0;this.ax=0;this.ay=0;this.bx=0;this.by=0}}
+const box=(x,y,hw,hh,o)=>Object.assign(new Bx(x,y,hw,hh),o);
 const turn=(b,a)=>{b.c=Math.cos(a);b.s=Math.sin(a);return b};
 const hitBox=(p,b)=>{ /* gives the way out in out.n and how deep in out.d, or false */
  const dx=p.x-b.x,dy=p.y-b.y,lx=dx*b.c+dy*b.s,ly=-dx*b.s+dy*b.c,ax=Math.abs(lx)-b.hw,ay=Math.abs(ly)-b.hh;if(ax>p.r||ay>p.r)return false;let nx,ny,q;
  if(ax<=0&&ay<=0){if(ax>ay){nx=sgn(lx);ny=0;q=p.r-ax}else{nx=0;ny=sgn(ly);q=p.r-ay}}
  else{const ox=Math.max(ax,0),oy=Math.max(ay,0),l=hyp(ox,oy);if(l>=p.r)return false;nx=ox/l*sgn(lx);ny=oy/l*sgn(ly);q=p.r-l}
  out.nx=nx*b.c-ny*b.s;out.ny=nx*b.s+ny*b.c;out.q=q;return true};
-const out={nx:0,ny:0,q:0};
+const out={nx:.5,ny:.5,q:.5};
 const push=(s,p,b)=>{
  const nx=out.nx,ny=out.ny;const q=out.q;const rx=p.x-b.x,ry=p.y-b.y,sx=b.vx-b.om*ry+b.sv*b.c,sy=b.vy+b.om*rx+b.sv*b.s;
  const cv=(p.vx-sx)*nx+(p.vy-sy)*ny;const q2=Math.min(q,3),was=(p.x-p.px)*nx+(p.y-p.py)*ny;p.x+=nx*q2;p.y+=ny*q2;
@@ -273,7 +279,7 @@ const flop=(s,d,why,it)=>{if(d.hang)drop(s,d);limp(s,d,.55,why);if(it)credit(s,d
 const fling=(s,d,vx,vy,om,why,it)=>{flop(s,d,why,it);kick(d,vx,vy,om);d.launch=s.t};
 const low=(d,u)=>{let m=-1e9;for(const p of d.p){const v=p.y*u+p.r;if(v>m)m=v}return m};
 /* something springy: catch a body just before it lands and send it back */
-const spring=(s,it,x,y,hw,min,keep,max,why)=>{for(const d of s.dolls){if(d.gone||d.held||d.hang)continue;const l=low(d,1);if(Math.abs(d.cx-x)<hw+6&&d.vy>min&&l>y-9-d.vy*DT&&l<y+16&&s.g>0&&d.cy<y){const v=clamp(d.vy*keep,min*.9,max),hard=d.vy;if(it)it.sq=1;fling(s,d,d.vx*.85+(d.cx-x)*.5,-v,d.om*.9+(d.cx-x)*.035,why,it);d.bnc=(d.bnc||0)+1;ev(s,'boing',{x:d.cx,y,v:hard});if(d.fl)d.fl.bnc++}}};
+const spring=(s,it,x,y,hw,min,keep,max,why)=>{for(const d of s.dolls){if(d.gone||d.held||d.hang)continue;const l=low(d,1);if(Math.abs(d.cx-x)<hw+6&&d.vy>min&&l>y-9-d.vy*DT&&l<y+16&&s.g>0&&d.cy<y){const v=clamp(d.vy*keep,min*.9,max),hard=d.vy;if(it)it.sq=1;fling(s,d,why==='tramp'?d.vx*.5+(x-d.cx)*.9:d.vx*.85+(d.cx-x)*.5,-v,d.om*.9+(d.cx-x)*.035,why,it);d.bnc=(d.bnc||0)+1;ev(s,'boing',{x:d.cx,y,v:hard});if(d.fl)d.fl.bnc++}}};
 const inBox=(p,x0,y0,x1,y1)=>p.x>x0&&p.x<x1&&p.y>y0&&p.y<y1;
 const loose=(s)=>[...s.balls,...s.crates.filter(c=>c.k!=='plank').flatMap(c=>c.p)];
 const pinTo=(s,d,k,t,list)=>{if(d.hang)return;d.hang={k,t,list:list.map(p=>({p,x:p.x,y:p.y}))};d.mode==='limp'||limp(s,d,.6,k);d.hangC=1.2};
@@ -319,7 +325,7 @@ const ITEMS={
   step(s,i){for(const d of s.dolls)if(d.mode==='limp'&&d.fl)for(const p of d.p)if(p.c&&p.on&&p.on.it===i&&p.on.p){credit(s,d,i);break}}},
  magnet:{n:'Hat Magnet',d:'Everybody gets a tin hat.',c:200,m:'ceil',w:64,h:58,stand:0,cd:.4,
   solids:i=>[box(i.x,i.y+25,26,18,{it:i,nog:1})],
-  step(s,i){const was=i.on>0;i.on=Math.max(0,(i.on||0)-DT);if(i.on>0){for(const d of s.dolls){if(d.gone||d.held)continue;const h=d.p[0],dx=i.x-h.x,dy=i.y+44+h.r-h.y;d.hatT=.3;if(Math.abs(dx)<74+(-dy)*.25&&dy<10&&dy>-410&&!d.hang){const l=hyp(dx,dy)||1;if(d.mode!=='limp')flop(s,d,'magnet',i);for(const p of d.p){p.vy-=s.gy*DT*.8}h.vx+=dx/l*2900*DT*1.6-h.vx*.05;h.vy+=dy/l*3400*DT*1.6;if(l<20&&s.dolls.filter(q=>q.hang&&q.hang.it===i).length<2){h.vx=h.vy=0;pinTo(s,d,'magnet',9,[h]);d.hang.it=i;credit(s,d,i);ev(s,'clank',{x:h.x,y:h.y})}}}}else if(was){for(const d of s.dolls)if(d.hang&&d.hang.it===i)drop(s,d);ev(s,'click',{x:i.x,y:i.y+20})}},
+  step(s,i){const was=i.on>0;i.on=Math.max(0,(i.on||0)-DT);if(i.on>0){for(const d of s.dolls){if(d.gone||d.held)continue;const h=d.p[0],dx=i.x-h.x,dy=i.y+44+h.r-h.y;d.hatT=.3;if(Math.abs(dx)<74+(-dy)*.25&&dy<10&&dy>-410&&!d.hang){const l=hyp(dx,dy)||1;if(d.mode!=='limp')flop(s,d,'magnet',i);for(const p of d.p){p.vy-=s.gy*DT*.8}h.vx+=dx/l*2900*DT*1.6-h.vx*.05;h.vy+=dy/l*3400*DT*1.6;const on=s.dolls.filter(q=>q.hang&&q.hang.it===i).length;if(l<(on?h.r+26:20)&&on<2){h.vx=h.vy=0;pinTo(s,d,'magnet',9,[h]);d.hang.it=i;credit(s,d,i);ev(s,'clank',{x:h.x,y:h.y})}}}}else if(was){for(const d of s.dolls)if(d.hang&&d.hang.it===i)drop(s,d);ev(s,'click',{x:i.x,y:i.y+20})}},
   tap(s,i){i.on=i.on>0?.001:3.4;ev(s,i.on>.1?'hum':'click',{x:i.x,y:i.y+20})}},
  bath:{n:'Bath on Wheels',d:'Warm, deep and full of ducks.',c:190,m:'floor',w:134,h:58,stand:0,cd:.8,soft:1,
   solids:i=>[slab(i,58,11,{nog:1,mu:.3}),box(i.x-61,i.y-26,5,24,{it:i,nog:1,mu:.4}),box(i.x+61,i.y-26,5,24,{it:i,nog:1,mu:.4})],
@@ -399,7 +405,7 @@ const ITEMS={
  stomp:{n:'Stomp Button',d:'Sets off whatever is nearest.',c:130,m:'floor',w:40,h:14,stand:1,cd:1,
   solids:i=>[slab(i,17,6,{})],
   step(s,i){const d=s.dolls.find(d=>!d.gone&&d.on===i);if(d&&!i.dwn){i.dwn=1;if(i.cdT<=0)tapItem(s,i,1),d.fl&&credit(s,d,i)}else if(!d)i.dwn=0},
-  tap(s,i){i.sq=1;const o=linkOf(s,i);ev(s,'click',{x:i.x,y:i.y});if(o)s.later.push({t:.12,it:o})}},
+  tap(s,i){i.sq=1;const o=linkOf(s,i);ev(s,'click',{x:i.x,y:i.y});if(o){s.later.push({t:.12,it:o});if(s.show)s.show.stomp=1;s.stompT=s.t}}},
  trap:{n:'Trapdoor Shelf',d:'Perfectly safe until you tap it.',c:110,m:'free',w:96,h:16,stand:0,cd:.3,
   solids:i=>i.open>0?[]:[box(i.x,i.y,45,5,{it:i,shelf:1})],
   step(s,i){i.open=Math.max(0,(i.open||0)-DT)},
@@ -416,15 +422,17 @@ const saw=(s,i,side,v,by)=>{const c=i.mine[0],a=side<0?[0,3]:[1,2],b=side<0?[1,2
 /* ---- rooms. shelf: [middle x, y, half width, name]. house: what stands there when you first come in */
 const ROOMS=[
  {id:'shop',n:'Front Shop',rule:'Where every idea starts.',need:0,pay:1,mu:.8,shelf:[[334,168,64,'top'],[52,300,50,'low']],house:[['boing',150,480,1],['glove',44,480,1]],give:['boing','glove'],sell:['pillow','trap','books','stomp','tramp'],doll:null},
- {id:'bath',n:'Bath House',rule:'The tiles are wet. Everyone slips.',need:4,pay:1.25,mu:.3,slip:1,shelf:[[62,150,60,'top'],[352,268,46,'low']],house:[['bath',280,480,1],['soap',100,480,1]],give:['bath','soap'],sell:['custard','wheel'],doll:'noodle'},
- {id:'loft',n:'Mattress Loft',rule:'The whole floor is a bed. It bounces.',need:9,pay:1.5,mu:.9,bounce:.74,shelf:[[200,190,50,'top']],house:[['pom',128,0,1],['seesaw',282,480,1]],give:['pom','seesaw'],sell:['jam','bubble','magnet'],doll:'thimble'},
- {id:'nap',n:'Nap Room',rule:'Mr. Bolster is asleep. Keep it down.',need:14,pay:1.8,mu:.8,nap:1,shelf:[[60,160,58,'top'],[60,322,52,'low']],house:[['jelly',182,480,1],['cuckoo',368,190,-1]],give:['jelly','cuckoo'],sell:['tickle','sneeze'],doll:'sprig'},
- {id:'yard',n:'Laundry Yard',rule:'Gusts of wind, and a washing line to grab.',need:20,pay:2.1,mu:.8,wind:1,line:190,shelf:[[40,330,38,'low']],house:[['fan',46,480,1],['balloon',210,480,1]],give:['fan','balloon'],sell:['door','fizz'],doll:'colonel'},
- {id:'bake',n:'Bun Bakery',rule:'The floor is a belt. It never stops.',need:26,pay:2.5,mu:1,belt:44,shelf:[[58,205,56,'top'],[340,290,56,'low']],house:[['toaster',334,480,-1],['corn',150,480,1]],give:['toaster','corn'],sell:['honey','pipe'],doll:'mop'},
- {id:'parl',n:'Upside Parlour',rule:'Tap the chandelier. Up becomes down.',need:32,pay:3,mu:.8,chand:1,shelf:[[46,250,44,'low'],[354,250,44,'low']],house:[['teapot',92,0,1],['record',318,480,-1]],give:['teapot','record'],sell:['knob','belt'],doll:'purl'},
- {id:'hall',n:'Grand Hall',rule:'The big stage. Everybody is watching.',need:38,pay:3.6,mu:.8,hall:1,shelf:[[60,210,56,'top'],[340,210,56,'top']],house:[['boing',200,480,1]],give:[],sell:[],doll:null}
+ {id:'bath',n:'Bath House',rule:'The tiles are wet. Everyone slips.',need:8,pay:1.15,mu:.3,slip:1,shelf:[[62,150,60,'top'],[368,268,32,'low']],house:[['bath',280,480,1],['soap',100,480,1]],give:['bath','soap'],sell:['custard','wheel'],doll:'noodle'},
+ {id:'loft',n:'Mattress Loft',rule:'The whole floor is a bed. It bounces.',need:17,pay:1.3,mu:.9,bounce:.8,shelf:[[200,190,50,'top']],house:[['pom',128,0,1],['seesaw',282,480,1]],give:['pom','seesaw'],sell:['jam','bubble','magnet'],doll:'thimble'},
+ {id:'nap',n:'Nap Room',rule:'Mr. Bolster is asleep. Keep it down.',need:26,pay:1.5,mu:.8,nap:1,shelf:[[60,160,58,'top'],[60,322,52,'low']],house:[['jelly',182,480,1],['cuckoo',368,190,-1]],give:['jelly','cuckoo'],sell:['tickle','sneeze'],doll:'sprig'},
+ {id:'yard',n:'Laundry Yard',rule:'Gusts of wind, and a washing line to grab.',need:35,pay:1.7,mu:.8,wind:1,line:190,shelf:[[40,330,38,'low']],house:[['fan',46,480,1],['balloon',210,480,1]],give:['fan','balloon'],sell:['door','fizz'],doll:'colonel'},
+ {id:'bake',n:'Bun Bakery',rule:'The floor is a belt. It never stops.',need:44,pay:1.9,mu:1,belt:44,shelf:[[58,205,56,'top'],[340,290,56,'low']],house:[['toaster',334,480,-1],['corn',150,480,1]],give:['toaster','corn'],sell:['honey','pipe'],doll:'mop'},
+ {id:'parl',n:'Upside Parlour',rule:'Tap the chandelier. Up becomes down.',need:53,pay:2.2,mu:.8,chand:1,shelf:[[46,250,44,'low'],[354,250,44,'low']],house:[['teapot',92,0,1],['record',318,480,-1]],give:['teapot','record'],sell:['knob','belt'],doll:'purl'},
+ {id:'hall',n:'Grand Hall',rule:'The big stage. Everybody is watching.',need:64,pay:2.5,mu:.8,hall:1,shelf:[[60,210,56,'top'],[340,210,56,'top']],house:[['boing',200,480,1]],give:[],sell:[],doll:null}
 ];
-const COST={pillow:45,trap:70,books:80,stomp:90,tramp:120,custard:170,wheel:220,jam:180,bubble:280,magnet:300,tickle:320,sneeze:340,door:460,fizz:440,honey:520,pipe:580,knob:800,belt:420};
+const COST={pillow:40,trap:80,books:90,stomp:70,tramp:110,custard:180,wheel:230,jam:240,bubble:390,magnet:370,tickle:480,sneeze:520,door:760,fizz:700,honey:950,pipe:1100,knob:1400,belt:950};
+/* wallpaper: only for looks, any room */
+const PAPER={shop:150,bath:200,loft:250,nap:350,yard:450,bake:550,parl:700,hall:900};
 for(const k in COST)ITEMS[k].c=COST[k];
 const roomOf=id=>ROOMS.find(r=>r.id===id),LIMIT=8,CREW=5;
 
@@ -439,20 +447,29 @@ const ORDERS=[
  O('s5','shop','Someone standing on the top shelf','bodkin',1,18,'Carry them up and set them down gently.',{live:s=>s.dolls.some(d=>d.carried&&!d.held&&d.mode==='up'&&where(s,d)==='top'),hold:1}),
  O('s6','shop','Boing Plate and Big Hello in one show','dumpling',2,30,'The hand reaches a long way. Time it.',{go:S=>has(S,'boing')&&has(S,'glove')}),
  O('s7','shop','Flip, then land on both feet','bodkin',2,34,'Tuck to spin, then let go before the floor so they open out.',{go:S=>any(S,f=>f.stuck&&f.rot>=.8)}),
+ O('s8','shop','Two metres down, onto Pillow Mountain','dumpling',1,24,'Drop them from up high.',{nd:'pillow',go:S=>any(S,f=>f.hits.has('pillow')&&f.drop>=170)}),
+ O('s9','shop','Let someone set off the Stomp Button','bodkin',1,26,'It fires whatever stands nearest to it. Build it next to something good.',{nd:'stomp',go:S=>has(S,'stomp')||S.stomp}),
+ O('s10','shop','Three bounces on the Trampoline','dumpling',1,30,'Drop someone on it. Then leave them to it.',{nd:'tramp',go:S=>any(S,f=>f.hits.has('tramp')&&f.bnc>=3)}),
  O('b1','bath','Get someone into the bath','noodle',1,24,'Any way you like. The bath does not mind.',{go:S=>any(S,f=>f.splash)}),
  O('b2','bath','Into the bath from the top shelf','dumpling',1,30,'Stand them up there first. Or drop them from as high.',{go:S=>any(S,f=>f.splash&&f.drop>=225)}),
  O('b3','bath','A flip, then the bath','noodle',1,34,'Give them height, then tuck.',{go:S=>any(S,f=>f.splash&&f.rot>=1)}),
  O('b4','bath','Two in the bath at the same time','dumpling',1,34,'They climb out after a moment, so be quick.',{live:s=>s.dolls.filter(d=>d.swim).length>=2,hold:.25}),
  O('b5','bath','Soap two volunteers over in one show','bodkin',1,30,'Tap the Soapy Floor when it is crowded.',{go:S=>S.fl.filter(f=>f.hits.has('soap')).length>=2}),
  O('b6','bath','Into the bath with no hands','noodle',2,48,'Machines only. No throwing, no carrying.',{go:S=>any(S,f=>f.splash&&!f.thr)}),
- O('b7','bath','Two splashes and two flips in one show','dumpling',2,55,'Tap a full bath. It throws everybody out again.',{go:S=>S.fl.filter(f=>f.splash).length>=2&&S.F>=2}),
+ O('b7','bath','Two splashes and a flip in one show','dumpling',2,55,'Tap a full bath. It throws everybody out again.',{go:S=>S.fl.filter(f=>f.splash).length>=2&&S.F>=1}),
+ O('b8','bath','Custard somebody, then wash them','noodle',2,55,'Aim the cannon across the bath.',{nd:'custard',go:S=>any(S,f=>f.hits.has('custard')&&f.splash)}),
+ O('b9','bath','Off the Dizzy Wheel, 1.5 metres down','noodle',1,42,'Hang it high. Start it, then drop somebody on.',{nd:'wheel',go:S=>any(S,f=>f.hits.has('wheel')&&f.drop>=145)}),
+ O('b10','bath','18 points from the judges','dumpling',1,45,'One spins, one flies, everything gets wet.',{go:S=>S.sum>=18}),
  O('l1','loft','Bounce four times in one flop','dumpling',1,36,'Round people bounce best.',{go:S=>any(S,f=>f.bnc>=4)}),
  O('l2','loft','Two flips in one flop','noodle',1,38,'Every bounce adds more spin.',{go:S=>S.one>=2}),
  O('l3','loft','Touch the ceiling','sprig',1,38,'Hard onto the seesaw, light on the other end.',{go:S=>any(S,f=>f.hi<=34),live:null}),
  O('l4','loft','Launch someone off the Rude Seesaw','thimble',1,36,'Someone stands on one end. Tap it, or drop a friend on the other.',{go:S=>has(S,'seesaw')}),
  O('l5','loft','Two volunteers with the Giant Pompom','bodkin',1,42,'Pull it back with your finger first.',{go:S=>S.fl.filter(f=>f.hits.has('pom')).length>=2}),
  O('l6','loft','Land on both feet after two flips','thimble',2,60,'Open out early. The bed gives you another try.',{go:S=>any(S,f=>f.stuck&&f.rot>=1.8)}),
- O('l7','loft','Five flips between everyone','noodle',2,60,'All flips in one show are added up.',{go:S=>S.F>=5}),
+ O('l7','loft','Four flips between everyone','noodle',2,60,'All flips in one show are added up.',{go:S=>S.F>=4}),
+ O('l8','loft','Stick someone to the Jam Patch','thimble',1,50,'Put it low, then throw.',{nd:'jam',live:s=>s.dolls.some(d=>d.hang&&d.hang.k==='jam'),hold:.4}),
+ O('l9','loft','Two people on one Hat Magnet','bodkin',1,60,'They have to stand close together.',{nd:'magnet',live:s=>s.dolls.filter(d=>d.hang&&d.hang.k==='magnet').length>=2,hold:.3}),
+ O('l10','loft','Out of a bubble, then three bounces','sprig',2,70,'Pop it with a tap when they are high.',{nd:'bubble',go:S=>any(S,f=>f.hits.has('bubble')&&f.bnc>=3)}),
  O('n1','nap','Someone into the jelly. Quietly','thimble',1,45,'Jelly makes no noise at all.',{go:S=>has(S,'jelly')&&!S.woke}),
  O('n2','nap','Fall 3 metres without waking him','sprig',1,50,'Aim for something soft.',{go:S=>any(S,f=>f.drop>=270)&&!S.woke}),
  O('n3','nap','A cuckoo hit without waking him','colonel',1,50,'Put something soft where they land.',{go:S=>has(S,'cuckoo')&&!S.woke}),
@@ -460,6 +477,9 @@ const ORDERS=[
  O('n5','nap','Two flips without waking him','noodle',1,55,'Tap the jelly while someone is in it.',{go:S=>S.one>=2&&!S.woke}),
  O('n6','nap','Two people sharing the low shelf','sprig',1,45,'One at a time, gently.',{live:s=>s.dolls.filter(d=>!d.held&&d.touch&&where(s,d)==='low').length>=2,hold:.8}),
  O('n7','nap','Three volunteers, and he sleeps on','thimble',2,80,'Pile them in the jelly, then tap it.',{go:S=>S.nd>=3&&!S.woke}),
+ O('n8','nap','Tickle someone. Quietly','sprig',1,60,'Laughing is fine. Falling is loud.',{nd:'tickle',go:S=>has(S,'tickle')&&!S.woke}),
+ O('n9','nap','Two sneezes, and nobody wakes','thimble',1,65,'Pepper next to the jelly.',{nd:'sneeze',go:S=>S.fl.filter(f=>f.hits.has('sneeze')).length>=2&&!S.woke}),
+ O('n10','nap','16 points while he sleeps','noodle',2,85,'High and spinning, with a soft end.',{go:S=>S.sum>=16&&!S.woke}),
  O('y1','yard','Hang someone on the washing line','sprig',1,55,'Drop them across it. They grab it by themselves.',{live:s=>s.dolls.some(d=>d.hang&&d.hang.k==='line'),hold:.3}),
  O('y2','yard','Two on the line at once','noodle',1,62,'They hold on for six seconds.',{live:s=>s.dolls.filter(d=>d.hang&&d.hang.k==='line').length>=2,hold:.3}),
  O('y3','yard','Blow someone from wall to wall','sprig',1,62,'Fan first, then wait for the wind to agree.',{go:S=>any(S,f=>f.x1-f.x0>=270&&(f.hits.has('fan')||!f.thr))}),
@@ -467,6 +487,9 @@ const ORDERS=[
  O('y5','yard','Two and a half seconds in the air','noodle',1,62,'Balloons, bubbles or a very good throw.',{go:S=>S.air>=2.5}),
  O('y6','yard','Let go of the line, land on your feet','colonel',2,90,'Tap someone who is hanging.',{go:S=>any(S,f=>f.stuck&&f.hung)}),
  O('y7','yard','Four different things in one show','bodkin',2,95,'Dot counts every invention that joins in.',{go:S=>S.things>=4}),
+ O('y8','yard','In one cupboard, out of the other','bodkin',1,80,'Drop somebody in front of the doors.',{nd:'door',go:S=>has(S,'door')}),
+ O('y9','yard','Fizzy Trousers, right up to the clouds','sprig',1,85,'Light people fizz best.',{nd:'fizz',go:S=>any(S,f=>f.hits.has('fizz')&&f.hi<=110)}),
+ O('y10','yard','21 points from the judges','colonel',1,95,'Wind, fan, balloons. Use them all.',{go:S=>S.sum>=21}),
  O('k1','bake','Toast someone','mop',1,70,'Drop them in the slot.',{go:S=>has(S,'toaster')}),
  O('k2','bake','Popcorn, from underneath','dumpling',1,70,'Wait until someone rides over the pot.',{go:S=>has(S,'corn')}),
  O('k3','bake','Toast two people in one show','bodkin',1,85,'It takes two at a squeeze.',{go:S=>S.fl.filter(f=>f.hits.has('toaster')).length>=2}),
@@ -474,14 +497,23 @@ const ORDERS=[
  O('k5','bake','Into the toaster with no hands','mop',1,90,'Someone has to be launched into it.',{go:S=>any(S,f=>f.hits.has('toaster')&&!f.thr)}),
  O('k6','bake','Toasted, then land on both feet','colonel',2,120,'Tuck once around, then open out.',{go:S=>any(S,f=>f.stuck&&f.hits.has('toaster'))}),
  O('k7','bake','24 points from the judges','mop',2,130,'High, spinning and messy, all at once.',{go:S=>S.sum>=24}),
+ O('k8','bake','Two seconds in the air, in honey time','thimble',1,110,'Start the Honey Clock while they fly.',{nd:'honey',go:S=>has(S,'honey')&&S.air>=1.9}),
+ O('k9','bake','Out of the pipe, into the baking','mop',2,125,'The pipe, then the toaster or the popcorn, in one show.',{nd:'pipe',go:S=>has(S,'pipe')&&(has(S,'toaster')||has(S,'corn'))}),
+ O('k10','bake','Five different things in one show','dumpling',1,120,'A long machine. Or very quick fingers.',{go:S=>S.things>=5}),
  O('p1','parl','Three people standing on the ceiling','purl',1,95,'Flip the room and give them a moment.',{live:s=>s.g<0&&s.dolls.filter(d=>d.mode==='up').length>=3,hold:.4}),
  O('p2','parl','Make a giant','sprig',1,90,'Stand someone under the spout.',{live:s=>s.dolls.some(d=>d.sz>1.35),hold:.2}),
  O('p3','parl','A tiny person, a long way down','colonel',1,100,'The second pour makes them small.',{go:S=>any(S,f=>f.tiny&&f.drop>=220)}),
  O('p4','parl','Turn the room over twice in one flop','purl',1,105,'Tap the chandelier while they are still falling.',{go:S=>any(S,f=>f.gf>=2)}),
  O('p5','parl','Dance on the ceiling','purl',1,105,'Music first, then the chandelier. Or the other way.',{live:s=>s.g<0&&s.dolls.some(d=>d.mode==='up'&&d.dance>0),hold:.5}),
  O('p6','parl','Four flips in one flop','noodle',2,150,'If down keeps moving, nobody ever lands.',{go:S=>S.one>=4}),
- O('p7','parl','26 points from the judges','bodkin',2,160,'You know all three of them by now.',{go:S=>S.sum>=26})
+ O('p7','parl','26 points from the judges','bodkin',2,160,'You know all three of them by now.',{go:S=>S.sum>=26}),
+ O('p8','parl','Gravity Knob and chandelier in one flop','colonel',1,140,'Two wrongs. Which way is down now?',{nd:'knob',go:S=>any(S,f=>f.hits.has('knob')&&f.gf>=2)}),
+ O('p9','parl','A giant on the Hurry-Up Belt','mop',1,140,'Pour first, then press.',{nd:'belt',go:S=>any(S,f=>f.big&&f.hits.has('belt'))}),
+ O('p10','parl','Six different things in one show','purl',2,180,'Fill the room. Then start at one end.',{go:S=>S.things>=6})
 ];
+/* three orders hang on the board at a time. Anyone stuck can put one at the back of the queue */
+const board=s=>ORDERS.filter(o=>o.room===s.R.id&&!s.m.done[o.id]).sort((a,b)=>(s.m.later[a.id]||0)-(s.m.later[b.id]||0)).slice(0,3);
+const later=(s,id)=>{let n=0;for(const k in s.m.later)n=Math.max(n,s.m.later[k]);s.m.later[id]=n+1};
 /* ---- the flop book: things nobody asks for */
 const T=(id,n,h,go)=>({id,n,h,go});
 const TRICKS=[
@@ -528,7 +560,7 @@ const HATS=[['cap','Paper Cap',8],['egg','Egg Cosy',8],['bow','Big Bow',8],['con
 const PARCEL={p:.2,max:7,min:12};
 const hatOdds=m=>{const L=HATS.filter(h=>!m.hats[h[0]]),W=L.reduce((a,h)=>a+h[2],0);return L.map(h=>({id:h[0],n:h[1],p:h[2]/W}))};
 
-const freshMeta=()=>({v:1,btn:0,own:{boing:1,glove:1},done:{},tricks:{},lay:{},alt:{},crew:['bodkin','dumpling'],met:{bodkin:1,dumpling:1},dolls:{},hats:{},room:'shop',seen:{},since:0,sigs:[],shows:0,best:{},act:0,fin:0,com:null,coms:0,flips:0,high:0,pats:0,since2:0,evN:0,open:{shop:1}});
+const freshMeta=()=>({v:1,btn:0,own:{boing:1,glove:1},done:{},later:{},tricks:{},lay:{},alt:{},crew:['bodkin','dumpling'],met:{bodkin:1,dumpling:1},dolls:{},hats:{},room:'shop',seen:{},since:0,sigs:[],shows:0,best:{},act:0,fin:0,com:null,coms:0,flips:0,high:0,pats:0,since2:0,evN:0,papers:{},paper:{},open:{shop:1}});
 const mem=(s,id)=>s.m.dolls[id]||(s.m.dolls[id]={fl:0,best:0,by:{},pats:0,love:0,hat:'',last:''});
 const stamps=m=>ORDERS.reduce((a,o)=>a+(m.done[o.id]?o.st:0),0);
 const where=(s,d)=>{for(const h of s.R.shelf)if(Math.abs(d.cx-h[0])<h[2]+8&&d.cy<h[1]+2&&d.cy>h[1]-d.leg-d.D.tl*1.3*d.sz-14)return h[3];return''};
@@ -581,7 +613,7 @@ const judge=s=>{const S=sumUp(s),m=s.m;s.show=null;for(const f of S.fl)f.d.fl=nu
  for(const f of S.fl){const M=mem(s,f.id),D=f.d.D;M.fl++;M.best=Math.max(M.best,S.sum);for(const k of f.hits){M.by[k]=(M.by[k]||0)+1;M.last=k}
   const L=D.like,ok=L==='boing'?['boing','tramp','toaster','seesaw','corn'].some(k=>f.hits.has(k)):L==='bath'?f.splash:L==='spin'?f.rot>=1.5:L==='soft'?(f.stuck||['pillow','jelly','bath'].some(k=>f.hits.has(k))):L==='high'?f.drop>=250:L==='magnet'?['magnet','stomp','wheel','cuckoo','glove','pipe','trap'].some(k=>f.hits.has(k)):L==='mess'?S.things>=3:has(S,'record')||has(S,'honey')||f.rot>=2;
   if(ok){const a=heart(M.love);M.love++;const b=heart(M.love);ev(s,'love',{d:f.d,up:b>a?b:0})}}
- const got=[],tr=[];for(const o of ORDERS)if(o.go&&!m.done[o.id]&&o.room===s.R.id&&!s.demo&&o.go(S,s))got.push(o);for(const t of TRICKS)if(!m.tricks[t.id]&&t.go(S,s))tr.push(t);
+ const got=[],tr=[];if(!s.demo)for(const o of board(s))if(o.go&&o.go(S,s))got.push(o);for(const t of TRICKS)if(!m.tricks[t.id]&&t.go(S,s))tr.push(t);
  ev(s,'judge',{a:S.a,b:S.b,c:S.c,sum:S.sum,pay,why,best,S,fr});
  for(const o of got)fill(s,o);for(const t of tr){m.tricks[t.id]=1;const b=Math.round(20*s.R.pay);m.btn+=b;ev(s,'trick',{t,b})}
  if(S.sum>=PARCEL.min){m.since++;if(rnd(s)<PARCEL.p||m.since>=PARCEL.max){m.since=0;s.parcel={x:rr(s,70,330),y:-30,t:0};ev(s,'parcel')}}
@@ -683,7 +715,7 @@ const step=s=>{
   if(d.gt&&Math.abs(d.gt-d.sz)>.004)resize(d,lerp(d.sz,d.gt,.09));if(d.gt&&d.growT<=0&&d.gt!==1){d.gt=1;ev(s,'grow',{x:d.cx,y:d.cy,big:0})}
   const wasAir=d.air;think(s,d);
   /* two feet first and upright: they stick it */
-  if(d.mode==='limp'&&!d.held&&wasAir>.22&&d.touch&&d.touch<=4&&!d.hang&&!(d.bub>0)&&d.fizz<=0){let only=true;for(let i=0;i<14;i++)if(d.p[i].hot>0&&i<9||i===13&&d.p[i].hot>0)only=false;if(only&&Math.abs(d.ang)<.62&&Math.abs(d.om)<7&&!s.tuck&&Math.abs(d.vx)<230&&!R.bounce&&!(d.on&&(d.on.k==='tramp'||d.on.k==='jelly'))||only&&R.bounce&&Math.abs(d.ang)<.5&&Math.abs(d.om)<5&&!s.tuck&&wasAir>.3&&d.vy<330){d.mode='rise';d.rt=.42;d.r0=d.leg*.8;const w=d.D.hw*.5*d.sz+6,a=s.g>0?0:1;d.feet[a]={x:d.cx-w+d.vx*.1,t:1,a:0,b:0};d.feet[1-a]={x:d.cx+w+d.vx*.1,t:1,a:0,b:0};for(const p of d.p){p.vx*=.45;p.vy*=.5;p.hit=0}d.grace=.35;if(d.fl&&!d.fl.end){d.fl.stuck=1;endFlop(s,d);d.pose='cheer';d.pt=1.6;if(d.fl.rot>=.4)ev(s,'stick',{d})}}}
+  if(d.mode==='limp'&&!d.held&&wasAir>.22&&d.touch&&d.touch<=4&&!d.hang&&!(d.bub>0)&&d.fizz<=0){let only=true;for(let i=0;i<14;i++)if(d.p[i].hot>0&&i<9||i===13&&d.p[i].hot>0)only=false;if(only&&Math.abs(d.ang)<.62&&Math.abs(d.om)<7&&!s.tuck&&Math.abs(d.vx)<230&&!R.bounce&&!(d.on&&(d.on.k==='tramp'||d.on.k==='jelly'))||only&&R.bounce&&Math.abs(d.ang)<.66&&Math.abs(d.om)<8&&!s.tuck&&wasAir>.25&&d.vy<560){d.mode='rise';d.rt=.42;d.r0=d.leg*.8;const w=d.D.hw*.5*d.sz+6,a=s.g>0?0:1;d.feet[a]={x:d.cx-w+d.vx*.1,t:1,a:0,b:0};d.feet[1-a]={x:d.cx+w+d.vx*.1,t:1,a:0,b:0};for(const p of d.p){p.vx*=.45;p.vy*=.5;p.hit=0}d.grace=.35;if(d.fl&&!d.fl.end){d.fl.stuck=1;endFlop(s,d);d.pose='cheer';d.pt=1.6;if(d.fl.rot>=.4)ev(s,'stick',{d})}}}
   if(d.grace>0){d.grace-=DT}
   if(d.mode==='limp'&&!d.fl&&!d.held&&d.air>.18)startFlop(s,d,'more');
   track(s,d);
@@ -711,10 +743,13 @@ const step=s=>{
  for(const d of s.dolls)if(!s.tuck||!d.air)d.tk=(d.tk||0)*.8;
  for(const d of D)bounds(d);
  const gr=s.grab;if(gr){gr.t+=DT;if(gr.d&&(gr.d.gone||!s.dolls.includes(gr.d))){s.grab=null}else if(gr.d){gr.d.held=true;if(gr.d.hang&&hyp(gr.x-gr.sx,gr.y-gr.sy)>14)drop(s,gr.d)}}
+ for(const b of s.solid){const w=Math.abs(b.hw*b.c)+Math.abs(b.hh*b.s)+1,h=Math.abs(b.hw*b.s)+Math.abs(b.hh*b.c)+1;b.ax=b.x-w;b.bx=b.x+w;b.ay=b.y-h;b.by=b.y+h}
+ /* only what a body could reach in this step is looked at. Anything faster than 1500 is slowed first */
+ for(const d of D)d.near=s.solid.filter(b=>d.x1+28>b.ax&&d.x0-28<b.bx&&d.y1+28>b.ay&&d.y0-28<b.by);
  for(let n=0;n<SUB;n++)sub(s,D,gr);
  for(const d of D)for(const p of d.p)if(!(Math.abs(p.x)<1e4&&Math.abs(p.y)<1e4)){const i=s.dolls.indexOf(d);s.dolls[i]=addDollAt(s,d);ev(s,'nan');break}
  const S=s.show;if(S){if(s.lev>s.t)S.lever=1;const live=S.fl.some(f=>!f.end&&s.dolls.includes(f.d));if(!live)S.q=(S.q||0)+DT;else S.q=0;if((S.q>.22&&!(s.lev>s.t&&s.later.length))||s.t-S.t0>13)judge(s)}
- if(!s.demo){for(const o of ORDERS)if(o.live&&o.room===R.id&&!s.m.done[o.id]){s.hold[o.id]=o.live(s)?(s.hold[o.id]||0)+DT:0;if(s.hold[o.id]>=o.hold)fill(s,o)}}
+ if(!s.demo){for(const o of board(s))if(o.live){s.hold[o.id]=o.live(s)?(s.hold[o.id]||0)+DT:0;if(s.hold[o.id]>=o.hold)fill(s,o)}}
  else if(ACTS[s.demo.act].live&&ACTS[s.demo.act].live(s))demoWin(s);
  eventStep(s);
  s.chatT-=DT;if(s.chatT<=0){s.chatT=rr(s,9,17);if(!s.show&&s.dolls.length&&!s.calm){const d=pick(s,s.dolls);if(d.mode==='up'){const M=mem(s,d.id),r=rnd(s);say(s,d,M.last&&r<.35?pick(s,['Is it '+NM(M.last)+' time?','I dreamed about the '+NM(M.last)+'.','Tell '+NM(M.last)+' I said hi.']):r<.6?pick(s,VOICE[d.id]):pick(s,LINES.idle));d.pose=pick(s,['wave','hips','scratch']);d.pt=1.4}}}
@@ -724,7 +759,7 @@ const lineY=(R,x)=>R.line+Math.sin((x-10)/380*Math.PI)*14;
 const popBub=(s,b)=>{const i=s.bubs.indexOf(b);if(i<0)return;s.bubs.splice(i,1);if(b.d){b.d.bub=0;b.d.out=.3;if(b.d.fl)b.d.fl.top=b.d.cy}ev(s,'popbub',{x:b.x,y:b.y,r:b.r})};
 const VMAX=1500;
 const sub=(s,D,gr)=>{
- const g=s.gy*HH,W0=[];
+ const g=s.gy*HH;
  for(const d of D){muscle(s,d);
   /* calm the small shaking inside a body, but keep how it moves and spins as a whole */
   com(d);const k=(d.mode==='limp'?(d.air>0?3.2:8):5)*HH*1.0,q=d.mode==='limp'&&d.touch>3&&hyp(d.vx,d.vy)<26?1-6*HH:1;
@@ -741,7 +776,7 @@ const sub=(s,D,gr)=>{
  for(const b of s.balls)for(const d of D){if(b.x+b.r<d.x0||b.x-b.r>d.x1||b.y+b.r<d.y0||b.y-b.r>d.y1)continue;for(const p of d.p){const dx=p.x-b.x,dy=p.y-b.y,R=p.r+b.r,l2=dx*dx+dy*dy;if(l2<R*R&&l2>1e-6){if(b.k==='custard'){b.hitD=d;break}bump(b,p,dx,dy,R,l2)}}}
  for(let i=0;i<s.balls.length;i++)for(let j=i+1;j<s.balls.length;j++){const a=s.balls[i],b=s.balls[j],dx=b.x-a.x,dy=b.y-a.y,R=a.r+b.r,l2=dx*dx+dy*dy;if(l2<R*R&&l2>1e-6)bump(a,b,dx,dy,R,l2)}
  for(const c of s.crates){bounds(c);for(const p of all){if(p.ko===c||p.x+p.r<c.x0||p.x-p.r>c.x1||p.y+p.r<c.y0||p.y-p.r>c.y1)continue;if(p.k==='pom'||p.k!=='custard')hitCrate(p,c)}}
- for(const p of all){const held=p.d&&(p.d.held||p.d.ghost>0);if(p.skip&&!hitBox(p,p.skip))p.skip=null;for(const b of s.solid){if(b.shelf&&(held||p.skip&&p.skip.y===b.y&&p.skip.x===b.x))continue;if(p.ko&&b.it&&p.ko.it===b.it)continue;if(p.k==='pom'&&b.it&&b.it===p.it)continue;if(hitBox(p,b)){push(s,p,b)}}}
+ for(const p of all){const held=p.d&&(p.d.held||p.d.ghost>0);if(p.skip&&!hitBox(p,p.skip))p.skip=null;const S=p.d?p.d.near:s.solid;for(let i=0;i<S.length;i++){const b=S[i];if(p.x+p.r<b.ax||p.x-p.r>b.bx||p.y+p.r<b.ay||p.y-p.r>b.by)continue;if(b.shelf&&(held||p.skip&&p.skip.y===b.y&&p.skip.x===b.x))continue;if(p.ko&&b.it&&p.ko.it===b.it)continue;if(p.k==='pom'&&b.it&&b.it===p.it)continue;if(hitBox(p,b))push(s,p,b)}}
  for(const d of D)if(d.hang)for(const h of d.hang.list)h.p.w=h.w;
  if(gr&&gr.d&&gr.p.w0){gr.p.w=gr.p.w0;gr.p.w0=0}
  for(const p of all){p.vx=(p.x-p.px)/HH;p.vy=(p.y-p.py)/HH;if(p.c){p.hot=.05;const v=-p.cv;if(v>60){if(p.d&&v>p.hit&&!(p.d.grace>0))p.hit=v;const vn=(p.vx-p.bx)*p.nx+(p.vy-p.by)*p.ny,t=Math.min(p.ce*v,420);if(vn<t){p.vx+=p.nx*(t-vn);p.vy+=p.ny*(t-vn)}}}else if(!p.hot)p.hot=0}
@@ -892,7 +927,7 @@ const DECO={
  parl(){for(const y of[118,362])at(120,y,y>240?Math.PI:0,1,()=>{FR(-34,-42,68,84,6,C.must,{in:4});path(-24,-32,48,64,3);g.fillStyle='#f3d9c0';g.fill();dot(0,-6,12,'#d9a070');curve([[-6,-2],[0,4],[6,-2]],C.ink,2);dot(-4,-8,1.6,C.ink);dot(4,-8,1.6,C.ink);FR(-14,8,28,24,8,C.navy,{st:0})});win(240,190,70,80,'#f7d9a0',()=>{dot(276,214,12,'#fff6d0')});FR(0,0,RW,16,0,C.brown,{st:C.must})},
  hall(){for(let i=0;i<9;i++)curve([[i*50-10,0],[i*50+16,52],[i*50+42,0]],C.must,3);FP([[0,0],[74,0],[52,170],[30,330],[0,RH]],'#c23b4f',{in:7,st:C.must});FP([[RW,0],[RW-74,0],[RW-52,170],[RW-30,330],[RW,RH]],'#c23b4f',{in:7,st:C.must});FR(-6,-6,RW+12,34,10,'#c23b4f',{st:C.must});at(200,120,0,1,()=>{for(let i=0;i<10;i++)at(0,0,i*TAU/10,1,()=>FP([[-7,-40],[7,-40],[0,-22]],i%2?C.must:C.cream,{st:0,sh:0}));FC(0,0,27,C.cream,{st:C.tom});button(0,0,14,C.tom)})}
 };
-const roomArt=(R)=>{const k='room'+R.id+(R.noshelf?'n':'')+(R.line||'')+(R.n==='The Quiet Bit'?'q':'');if(SPR[k])return SPR[k];for(const q in SPR)if(q.startsWith('room'))delete SPR[q];const W=WALL[R.id];
+const roomArt=(R)=>{const pp=s&&s.m.paper[R.id]||R.id,k='room'+R.id+pp+(R.noshelf?'n':'')+(R.line||'')+(R.n==='The Quiet Bit'?'q':'');if(SPR[k])return SPR[k];for(const q in SPR)if(q.startsWith('room'))delete SPR[q];const W=WALL[pp];
  return SPR[k]=bake(-14,-12,RW+14,RH+34,()=>{FR(-13,-11,RW+26,RH+44,14,C.brown,{in:4,st:'#d9a070'});g.save();g.beginPath();g.rect(0,0,RW,RH);g.clip();const G=g.createLinearGradient(0,0,0,RH);G.addColorStop(0,W.b);G.addColorStop(1,W.a);g.fillStyle=G;g.fillRect(0,0,RW,RH);PATS[W.pat](W);DECO[R.id]&&DECO[R.id]();
   if(R.id!=='yard'){FR(-8,388,RW+16,100,0,W.low,{st:0});for(let x=10;x<RW;x+=52)FR(x,404,40,62,6,shade(W.low,.1),{st:shade(W.low,.42)});FR(-8,384,RW+16,9,3,W.trim,{st:0})}
   /* tape measure up the wall: one metre is 100 */
@@ -945,7 +980,7 @@ let calmFx=false;const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion
 const isO=o=>o&&typeof o==='object'&&!Array.isArray(o),num=(v,d=0,m=1e9)=>typeof v==='number'&&isFinite(v)?clamp(v,0,m):d;
 const mend=r=>{const m=freshMeta();if(!isO(r)||r.v!==1)return m;const flags=(o,ok)=>{const q={};if(isO(o))for(const k in o)if(o[k]&&ok(k))q[k]=1;return q};
  for(const k of['btn','since','shows','flips','high','pats','coms','evN'])m[k]=num(r[k]);m.since=Math.min(m.since,PARCEL.max);m.act=Math.round(num(r.act,0,5));m.fin=r.fin?1:0;m.finSeen=r.finSeen?1:0;m.tut=num(r.tut,0,9);m.mute=r.mute?1:0;
- m.own={...m.own,...flags(r.own,k=>!!ITEMS[k])};m.done=flags(r.done,k=>ORDERS.some(o=>o.id===k));m.tricks=flags(r.tricks,k=>TRICKS.some(o=>o.id===k));m.hats=flags(r.hats,k=>HATS.some(h=>h[0]===k));m.met={...m.met,...flags(r.met,k=>!!DOLLS[k])};m.seen=flags(r.seen,k=>true);m.news=flags(r.news,k=>true);m.open={...m.open,...flags(r.open,k=>!!roomOf(k))};
+ m.own={...m.own,...flags(r.own,k=>!!ITEMS[k])};m.done=flags(r.done,k=>ORDERS.some(o=>o.id===k));m.papers=flags(r.papers,k=>!!PAPER[k]);m.paper={};if(isO(r.paper))for(const k in r.paper)if(roomOf(k)&&m.papers[r.paper[k]])m.paper[k]=r.paper[k];m.later={};if(isO(r.later))for(const o of ORDERS)if(r.later[o.id])m.later[o.id]=num(r.later[o.id]);m.tricks=flags(r.tricks,k=>TRICKS.some(o=>o.id===k));m.hats=flags(r.hats,k=>HATS.some(h=>h[0]===k));m.met={...m.met,...flags(r.met,k=>!!DOLLS[k])};m.seen=flags(r.seen,k=>true);m.news=flags(r.news,k=>true);m.open={...m.open,...flags(r.open,k=>!!roomOf(k))};
  for(const R of ROOMS)if(m.open[R.id])for(const k of R.give)m.own[k]=1;
  for(const k in m.met){const q=isO(r.dolls)&&isO(r.dolls[k])?r.dolls[k]:{},by={};if(isO(q.by))for(const i in q.by)if(ITEMS[i])by[i]=num(q.by[i]);m.dolls[k]={fl:num(q.fl),best:num(q.best),by,pats:num(q.pats),love:num(q.love),hat:m.hats[q.hat]?q.hat:'',last:ITEMS[q.last]?q.last:''}}
  const lays=o=>{const q={};if(isO(o))for(const R of ROOMS)if(Array.isArray(o[R.id]))q[R.id]=o[R.id].filter(i=>Array.isArray(i)&&ITEMS[i[0]]&&m.own[i[0]]&&isFinite(i[1])&&isFinite(i[2])).slice(0,LIMIT).map(i=>[i[0],clamp(+i[1],10,RW-10),clamp(+i[2],0,RH),i[3]<0?-1:1]);return q};m.lay=lays(r.lay);m.alt=lays(r.alt);
@@ -989,7 +1024,7 @@ const tut=()=>{const m=s.m;if(sheetOn||cardOn||s.build||s.demo){tip('');return}i
  if(m.tut===0)tip(m.shows||s.show?'':'Tap the big red spring');else if(m.tut===1)tip(s.show?'':'Now drag someone. Swing. Let go!');else if(m.tut===2){if(s.dolls.some(d=>d.seam>0))tip('A loose seam! Tap it better');else tip('')}
  else if(m.tut===3)tip(m.done.s3?'':'Launch, then hold a finger on empty space: they tuck and spin');else tip('');
  if(m.tut===2&&m.shows>=4&&!s.dolls.some(d=>d.seam>0))m.tut=3;if(m.tut===3&&m.done.s3)m.tut=4};
-const nextOrder=()=>ORDERS.filter(o=>o.room===s.R.id&&!s.m.done[o.id]);
+const nextOrder=()=>board(s);
 const comText=c=>COMS.find(q=>q.id===c.id).t(c.n);
 let ordKey='';
 const strip=(force)=>{const m=s.m;let t,b='',c='';if(s.demo){const A=ACTS[s.demo.act];t='Act '+(s.demo.act+1)+': '+A.t;b=s.demo.won?'Done':A.lever?'':A.pts?s.demo.pts+'/'+A.pts:s.demo.left+' left'}
@@ -1079,7 +1114,7 @@ const paintItem=(c,k,w,h)=>paint(c,w,h,()=>{const B=ARTBOX(k),q=k==='pipe'?[-34,
 const paintDoll=(c,id,w,h,pose)=>paint(c,w,h,()=>{const d=makeDoll(S0,id,0,0);d.mem=s.m.dolls[id];d.pose=pose||'cheer';d.pt=1;const D=d.D,z=Math.min((h-10)/(d.leg+D.tl+D.hr*2.7),(w-6)/(D.br*2+30));const A=D.au+D.al;if(pose!=='idle'){for(const[a,b,q]of[[1,5,6],[2,7,8]]){const o=a===1?-1:1;d.p[b].x=d.p[a].x+o*D.au*.8;d.p[b].y=d.p[a].y-D.au*.2;d.p[q].x=d.p[a].x+o*A*.62;d.p[q].y=d.p[a].y-A*.72}}at(w/2,h-6,0,z,()=>{const o=PX;PX=z*2;const keep=SPR[id];delete SPR[id];drawDoll(S0,d,.4);if(keep)SPR[id]=keep;else delete SPR[id];PX=o})});
 const paintHat=(c,id)=>paint(c,58,46,()=>at(29,48,0,.98,()=>{HATART[id](16)}));
 const paintRoom=(c,R)=>paint(c,170,120,()=>{const o=PX,keep={};for(const k in SPR){if(k.startsWith('room')||SPR[k])keep[k]=SPR[k];delete SPR[k]}PX=1;const z=170/400;g.scale(z,z);g.translate(0,-(RH-282));put2(roomArt(R));const L=s.m.lay[R.id]||R.house;for(const[k,x,y,f]of L){if(!ITEMS[k])continue;const i={k,x,y,f,t:1,sq:0,a:.4,mine:[]};drawBack(s,i);if(k==='seesaw')at(x,y-31,-.15,1,()=>FR(-74,-4,148,8,3,C.must));if(k==='books')for(let q=0;q<3;q++)FR(x-21,y-38-q*37,42,36,4,[C.teal,C.must,C.tom][q]);if(k!=='jelly'||1)drawFront(s,i)}for(const k in SPR)delete SPR[k];Object.assign(SPR,keep);PX=o});
-const fillPics=root=>{root.querySelectorAll('canvas[data-i]').forEach(c=>paintItem(c,c.dataset.i,+c.dataset.w||56,+c.dataset.h||46));root.querySelectorAll('canvas[data-d]').forEach(c=>paintDoll(c,c.dataset.d,+c.dataset.w||78,+c.dataset.h||100,c.dataset.p));root.querySelectorAll('canvas[data-hat]').forEach(c=>paintHat(c,c.dataset.hat));root.querySelectorAll('canvas[data-r]').forEach(c=>paintRoom(c,roomOf(c.dataset.r)))};
+const fillPics=root=>{root.querySelectorAll('canvas[data-i]').forEach(c=>paintItem(c,c.dataset.i,+c.dataset.w||56,+c.dataset.h||46));root.querySelectorAll('canvas[data-d]').forEach(c=>paintDoll(c,c.dataset.d,+c.dataset.w||78,+c.dataset.h||100,c.dataset.p));root.querySelectorAll('canvas[data-hat]').forEach(c=>paintHat(c,c.dataset.hat));root.querySelectorAll('canvas[data-wall]').forEach(c=>paintWall(c,c.dataset.wall));root.querySelectorAll('canvas[data-r]').forEach(c=>paintRoom(c,roomOf(c.dataset.r)))};
 const BT='<i class="bt"></i>',ST='<i class="stp"></i>',STO='<i class="stp off"></i>';
 const act=(root,f)=>root.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{wake();f(b.dataset.a,b.dataset.v,b)}));
 const show=(title,html,f,tabs)=>{letAll();const e=$('sheet');const top=sheetOn&&e.querySelector('main')?e.querySelector('main').scrollTop:0,same=sheetOn===title+tab;e.innerHTML='<header><h2>'+title+'</h2><button class="x" aria-label="Close" data-a="close">✕</button></header>'+(tabs||'')+'<main>'+html+'</main>';e.hidden=false;sheetOn=title+tab;act(e,(a,v,b)=>a==='close'?closeSheet():f&&f(a,v,b));fillPics(e);if(same)e.querySelector('main').scrollTop=top;tut()};
@@ -1095,12 +1130,16 @@ const endWrap=f=>{cards=null;fx=[];pops=[];f();if(ACTS[s.demo.act].own&&inAct){s
 const TABS=()=>'<div class="tabs">'+[['orders','Orders'],['book','Flop book'],['judges','Judges']].map(([k,n])=>'<button data-a="tab" data-v="'+k+'" class="'+(tab===k?'on':'')+'">'+n+'</button>').join('')+'</div>';
 const orders=()=>{const m=s.m;let h='';
  if(tab==='orders'){if(m.fin){h+='<p class="h">Jobs from the town</p>';if(m.com)h+='<div class="row"><div><strong>'+comText(m.com)+'</strong><p>In: '+roomOf(m.com.room).n+'</p></div><b>'+BT+' '+m.com.b+'</b></div><button class="go c" data-a="job">Swap it for another</button>';else h+='<button class="go b" data-a="job" style="margin:0 0 10px">Ask for a job</button>';h+='<p class="h">Jobs done: '+m.coms+'</p>'}
-  for(const R of [s.R,...ROOMS.filter(r=>r.id!==s.R.id&&m.open[r.id])]){const L=ORDERS.filter(o=>o.room===R.id);if(!L.length)continue;h+='<p class="h">'+roomOf(R.id).n+(R.id===s.R.id?' (you are here)':'')+'</p>'+[...L].sort((a,b)=>(m.done[a.id]||0)-(m.done[b.id]||0)).map(o=>'<div class="row '+(m.done[o.id]?'ok':'')+'"><div><strong>'+esc(o.t)+'</strong><p>'+(m.done[o.id]?'Done':esc(o.h))+'</p></div><b>'+(m.done[o.id]?ST:STO).repeat(o.st)+'<br>'+BT+' '+o.b+'</b></div>').join('')}
-  const nx=ROOMS.find(r=>!m.open[r.id]);if(nx)h+='<p class="h">Next: '+nx.n+', at '+nx.need+' stamps. You have '+stamps(m)+'.</p>'}
+  const row=(o,on)=>'<div class="row '+(m.done[o.id]?'ok':'')+'"><div><strong>'+esc(o.t)+'</strong><p>'+(m.done[o.id]?'Done':esc(o.h)+(o.nd&&!m.own[o.nd]?' <b>Needs: '+ITEMS[o.nd].n+', '+ITEMS[o.nd].c+' in Build.</b>':''))+'</p>'+(on&&nextAll.length>3?'<button class="later" data-a="later" data-v="'+o.id+'">Do this later</button>':'')+'</div><b>'+(m.done[o.id]?ST:STO).repeat(o.st)+'<br>'+BT+' '+o.b+'</b></div>';
+  const mine=ORDERS.filter(o=>o.room===s.R.id),nextAll=mine.filter(o=>!m.done[o.id]);
+  if(mine.length){const B=board(s);h+='<p class="h">On the board: '+roomOf(s.R.id).n+'</p>'+(B.length?B.map(o=>row(o,1)).join(''):'<div class="row ok"><div><strong>Everything here is done</strong></div></div>')+(nextAll.length>3?'<p class="h">'+(nextAll.length-3)+' more after these.</p>':'')}
+  const ot=ROOMS.filter(r=>r.id!==s.R.id&&m.open[r.id]).map(r=>[r,ORDERS.filter(o=>o.room===r.id&&!m.done[o.id]).length]).filter(q=>q[1]);if(ot.length)h+='<p class="h">Still to do elsewhere</p>'+ot.map(([r,n])=>'<div class="row"><div><strong>'+r.n+'</strong></div><b>'+n+' left</b></div>').join('');
+  const dn=mine.filter(o=>m.done[o.id]);if(dn.length)h+='<p class="h">Done here</p>'+dn.map(o=>row(o)).join('');
+  const nx=ROOMS.find(r=>!m.open[r.id]);if(nx)h='<p class="h">Next: '+nx.n+', at '+nx.need+' stamps. You have '+stamps(m)+'.</p>'+h;if(0)h+='<p class="h">Next: '+nx.n+', at '+nx.need+' stamps. You have '+stamps(m)+'.</p>'}
  else if(tab==='book'){const n=TRICKS.filter(t=>m.tricks[t.id]).length;h='<p class="h">'+n+' of '+TRICKS.length+' found. Do one by accident and it still counts.</p>'+TRICKS.map(t=>'<div class="row '+(m.tricks[t.id]?'ok':'')+'"><div><strong>'+t.n+'</strong><p>'+t.h+'</p></div></div>').join('')}
  else{const row=(j,n,t,T,f)=>'<div class="row doll"><canvas data-d="'+j+'" data-w="78" data-h="100"></canvas><div><strong>'+n+'</strong><p>'+t+'</p><p>10 marks: '+f(T[8])+'. 7 marks: '+f(T[5])+'. 4 marks: '+f(T[2])+'.</p></div></div>';const L=hatOdds(m);h=row('pompom','Madame Pompom: spin','Flips by everybody, added up.',SPIN,v=>v+' flips')+row('prof','Professor Loft: high','The longest fall. After 1 second in the air, every second more counts as 0.7 m.',HIGH,v=>(v/100).toFixed(1)+' m')+row('dot','Dot: mess','Each different invention is 1. Each extra person is a half.',MESS,v=>v+'')+
   '<div class="row"><div><strong>Buttons</strong><p>The three marks, times what the room pays (here x'+s.R.pay+'). The same trick again within 8 shows pays less: x0.85, x0.65, x0.5, x0.4, then x0.3. Something new pays in full.</p></div></div><div class="row"><div><strong>Good to know</strong><p>Tap a loose seam to mend it: the next show pays x1.3. Land on both feet after about half a flip: x1.25. If nobody touches anything for 15 seconds, the judges nap and do not pay.</p></div></div><div class="row"><div><strong>Parcels</strong><p>A show with '+PARCEL.min+' points or more brings a parcel '+PARCEL.p*100+' times in 100, and always by the '+PARCEL.max+'th such show. '+(L.length?'Inside is a hat you do not have yet:</p><p>'+L.map(q=>esc(q.n)+' '+(q.p*100).toFixed(1)+'%').join(', ')+'.':'You have every hat, so there are buttons inside.')+'</p></div></div><div class="row"><div><strong>Who is playing?</strong><p>Just you. The judges, crowd and visitors are all part of the game.</p></div></div><div class="row"><div><strong>Keys on a laptop</strong><p>1 to 8: set off an invention, left to right. Space: tuck. B build, R rooms, O orders, C crew, U all up, M sound.</p></div></div>'}
- show('Orders',h,(a,v)=>{if(a==='tab'){tab=v;snd('ui');orders();$('sheet').querySelector('main').scrollTop=0}if(a==='job'){newCom(s);snd('order');save();orders()}},TABS())};
+ show('Orders',h,(a,v)=>{if(a==='tab'){tab=v;snd('ui');orders();$('sheet').querySelector('main').scrollTop=0}if(a==='later'){later(s,v);snd('ui');strip(1);save();orders()}if(a==='job'){newCom(s);snd('order');save();orders()}},TABS())};
 let hatFor='';
 const crewSheet=()=>{const m=s.m;m.news=m.news||{};if(hatFor){const L=HATS.filter(h=>m.hats[h[0]]);show('A hat for '+DOLLS[hatFor].n,'<div class="hats"><button data-a="hat" data-v="" class="'+(m.dolls[hatFor].hat?'':'on')+'">No hat</button>'+HATS.map(h=>m.hats[h[0]]?'<button data-a="hat" data-v="'+h[0]+'" class="'+(m.dolls[hatFor].hat===h[0]?'on':'')+'"><canvas data-hat="'+h[0]+'"></canvas>'+h[1]+'</button>':'<div class="no"><br>?<br>In a parcel</div>').join('')+'</div><button class="go b" data-a="back">Back to the crew</button>',(a,v)=>{if(a==='hat')mem(s,hatFor).hat=v;snd('ui');hatFor='';crewSheet()});for(const h of L)m.news[h[0]]=1;return}
  const any1=Object.keys(m.hats).length;show('Crew','<p class="h">'+m.crew.length+' of '+CREW+' on the floor. Everybody here wants a turn.</p>'+Object.keys(DOLLS).map(id=>{const D=DOLLS[id],M=m.dolls[id];if(!m.met[id]){const R=ROOMS.find(r=>r.doll===id);return'<div class="row"><div><strong>'+(R?'Somebody new':D.n)+'</strong><p>'+(R?'Waiting in the '+R.n:'Judging, until the Grand Demonstration is over')+'</p></div></div>'}const M2=M||mem(s,id),on=m.crew.includes(id),h=heart(M2.love),nx=LOVE[h],fv=Object.entries(M2.by).sort((a,b)=>b[1]-a[1])[0];return'<div class="row doll"><canvas data-d="'+id+'" data-w="78" data-h="100" data-p="'+(on?'cheer':'idle')+'"></canvas><div><strong>'+D.n+' '+'♥'.repeat(h)+'</strong><p>'+D.who+' Likes '+D.likes+'.</p><p>'+(M2.fl?M2.fl+' flops, best '+M2.best+'.'+(fv?' Mostly the '+ITEMS[fv[0]].n+' ('+fv[1]+').':''):'No flops yet.')+(nx?' Friendship '+M2.love+'/'+nx+'.':' Best friends.')+'</p><button class="sm '+(on?'on':'')+'" data-a="in" data-v="'+id+'">'+(on?'On the floor ✓':'Resting')+'</button>'+(any1?'<button class="sm" data-a="hats" data-v="'+id+'">Hat</button>':'')+'</div></div>'}).join(''),(a,v)=>{if(a==='hats'){hatFor=v;snd('ui');crewSheet()}if(a==='in'){if(s.demo&&s.demo.act!==4){news('They are all on stage','Change the crew after this act');return}const i=m.crew.indexOf(v);if(i>=0){if(m.crew.length<2){snd('no');return}m.crew.splice(i,1)}else{if(m.crew.length>=CREW)m.crew.shift();m.crew.push(v)}if(inAct)inAct=[...m.crew];s.show=null;for(const d of s.dolls)d.fl=null;crew(s);snd('squeak',v);save();crewSheet()}})};
@@ -1125,10 +1164,14 @@ const snap=(k,x,y,s2=s)=>{const K=ITEMS[k],w=K.w/2;x=clamp(x,w-4,RW-w+4);if(K.m=
 const addNew=k=>{const K=ITEMS[k],ys=K.m==='floor'?[RH]:K.m==='ceil'?[0]:[240,300,180,120,360,80];for(const y of ys)for(let n=0;n<40;n++){const x=200+(n%2?1:-1)*Math.ceil(n/2)*9;if(x<K.w/2-4||x>RW-K.w/2+4)continue;const t={k,x,y,f:x>230?-1:1};if(!clash(t))return place(s,k,x,y,t.f)}if(K.m==='floor')for(const h of s.R.shelf){const t={k,x:h[0],y:h[1],f:1};if(h[1]>K.h&&K.w<h[2]*2+20&&!clash(t))return place(s,k,h[0],h[1],h[0]>200?-1:1)}return null};
 const insp=()=>{const e=$('insp'),n=s.items.length;let h;if(sel){const K=ITEMS[sel.k];h='<div><strong>'+K.n+'</strong>'+K.d+(sel.k==='stomp'?' Nearest now: '+(linkOf(s,sel)?ITEMS[linkOf(s,sel).k].n:'nothing')+'.':'')+'</div><button data-a="flip">Turn</button><button data-a="away">Away</button>'}
  else if(wantK){const K=ITEMS[wantK],o=s.m.own[wantK];h='<div><strong>'+K.n+'</strong>'+(o?(count(wantK)>=maxOf(wantK)?'Already here. One room takes '+maxOf(wantK)+'.':n>=LIMIT?'The room is full: '+LIMIT+' things. Put one away.':'No space. Move something first.'):canSell(wantK)?K.d+' You have '+s.m.btn+'.':'Comes from: '+(ROOMS.find(r=>r.sell.includes(wantK)||r.give.includes(wantK))||{n:''}).n+'.')+'</div>'+(!o&&canSell(wantK)?'<button class="p" data-a="buy" '+(s.m.btn<K.c?'disabled':'')+'>Buy '+K.c+'</button>':'')}
- else h='<div><strong>'+n+' of '+LIMIT+' things here. '+BT+' '+s.m.btn+'</strong>Drag things about. Tap one below to add it.</div><button data-a="house">Reset</button><button data-a="swap">Set '+((s.m.altOn||{})[s.R.id]?'B':'A')+'</button>';
+ else h='<div><strong>'+n+' of '+LIMIT+' things here. '+BT+' '+s.m.btn+'</strong>Drag things about. Tap one below to add it.</div><button data-a="walls">Walls</button><button data-a="house">Reset</button><button data-a="swap">Set '+((s.m.altOn||{})[s.R.id]?'B':'A')+'</button>';
  e.innerHTML=h;act(e,a=>{if(a==='flip'){moveItem(sel,sel.x,sel.y,-sel.f);snd('crank')}if(a==='away'){unplace(s,sel);sel=null;snd('pop');tiles()}if(a==='buy'){const K=ITEMS[wantK];if(s.m.btn>=K.c&&!s.m.own[wantK]){s.m.btn-=K.c;s.m.own[wantK]=1;snd('buy');bits(200,200,18,'c',CONF,200,1.4);if(s.items.length<LIMIT){const i=addNew(wantK);if(i)sel=i}wantK='';keepLay(s);save();tiles()}}
   if(a==='house'){for(const i of[...s.items])unplace(s,i);for(const[k,x,y,f]of roomOf(s.R.id).house)place(s,k,x,y,f);snd('stack');tiles()}
+  if(a==='walls')walls();
   if(a==='swap'){const m=s.m,id=s.R.id;keepLay(s);m.altOn=m.altOn||{};const cur=m.lay[id],oth=m.alt[id]||roomOf(id).house.map(q=>[...q]);m.alt[id]=cur;m.lay[id]=oth;m.altOn[id]=m.altOn[id]?0:1;for(const i of[...s.items])unplace(s,i);for(const[k,x,y,f]of oth)if(m.own[k])place(s,k,x,y,f);snd('stack');save();tiles()}insp()})};
+const walls=()=>{const m=s.m,id=s.R.id,cur=m.paper[id]||id;show('Walls for the '+roomOf(id).n,'<p class="h">Only for looks. You have '+BT+' '+m.btn+'.</p><div class="rooms">'+ROOMS.map(R=>{const own=m.papers[R.id]||R.id===id;return'<button class="room '+(cur===R.id?'here':'')+'" data-a="p" data-v="'+R.id+'"><canvas data-wall="'+R.id+'"></canvas><div style="min-height:0"><strong>'+PNAME[R.id]+'</strong>'+(cur===R.id?'On the wall':own?'Yours. Hang it':BT+' '+PAPER[R.id])+'</div></button>'}).join('')+'</div>',(a,v)=>{if(a!=='p')return;if(v!==id&&!m.papers[v]){if(m.btn<PAPER[v]){snd('no');return}m.btn-=PAPER[v];m.papers[v]=1;snd('buy')}else snd('stack');if(v===id)delete m.paper[id];else m.paper[id]=v;save();walls();insp()})};
+const PNAME={shop:'Gingham',bath:'Tiles',loft:'Quilt',nap:'Night sky',yard:'Clouds',bake:'Buns',parl:'Flowers',hall:'Velvet stripe'};
+const paintWall=(c,id)=>paint(c,170,84,()=>{const W=WALL[id];g.scale(.42,.42);g.fillStyle=W.a;g.fillRect(0,0,410,210);PATS[W.pat](W);FR(-8,150,430,70,0,W.low,{st:0});FR(-8,144,430,9,3,W.trim,{st:0})});
 const moveItem=(i,x,y,f)=>{s.balls=s.balls.filter(b=>!i.mine.includes(b));s.crates=s.crates.filter(b=>!i.mine.includes(b));i.mine=[];i.x=x;i.y=y;i.f=f;if(ITEMS[i.k].init){const a=i.a;ITEMS[i.k].init(i,s);if(a!==undefined)i.a=a}};
 const buildDown=(e,p)=>{const i=itemAt(s,p.x,p.y,8);wantK='';if(i){sel=i;bdrag={id:e.pointerId,i,dx:i.x-p.x,dy:i.y-p.y,x:i.x,y:i.y,moved:0};snd('ui')}else sel=null;insp()};
 const buildMove=(e,p)=>{if(!bdrag||bdrag.id!==e.pointerId)return;const b=bdrag,i=b.i,K=ITEMS[i.k];const cy=K.m==='floor'?p.y+b.dy-K.h*.45:p.y+b.dy,[x,y]=snap(i.k,p.x+b.dx,cy);if(!b.moved&&hyp(p.x+b.dx-b.x,p.y+b.dy-b.y)<5)return;b.moved=1;if(x!==i.x||y!==i.y){if(y!==i.y)snd('tick');moveItem(i,x,y,i.f)}bad=clash(i)};
