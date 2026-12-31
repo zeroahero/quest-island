@@ -16,6 +16,7 @@ A tiny doctor for landscapes that feel ill.
 
 - No outside reviewer yet. The builder looked at pictures of every kind of screen, at 390 x 844, 360 x 640 or 1280 x 800, and one at 1920 x 950.
 - A bot that sends pointer events to the real page, with the clock sped up and 0.2 to 0.4 seconds between taps, reached the ending and went eight patients past it in every run, at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, and in one run at 1920 x 950. About 20 reloads in each. No page errors. A reload on the map opens the visit that was under way; nothing won was lost.
+- Computer windows: 39 kinds of visit, 8 shuffles each, plus the map, casebook and ending were measured at 1024 x 700, 1280 x 800, 1366 x 650, 1440 x 560, 1920 x 950, 2560 x 1300 and 3440 x 1300. Nothing important is cut off, and a visit uses at least 84% of the width. From 1280 x 760 up, everything grows with the window.
 - Real touches in a copy of the feed, at 390 x 844: a swipe up from five places, a swipe down, and a quick stroke out of a hold left the game from the first patient, a visit, the map, the casebook, the gift and the moon's last scenes. A visit was also tried at 360 x 640. Coming back, everything stood as it was; a hold longer than a quarter of a second keeps the sign it had already found.
 - 60 shuffles of every patient: each had exactly one explanation. Someone who reasons needs no wrong remedy. Treating whatever looks ill costs about 7 wrong ones a patient, guessing about 14.
 
@@ -43,6 +44,7 @@ One HTML file: styles, markup, then one script inside a single function, so noth
 
 - `Page.own({save, button:'#snd', muted:()=>!!B.mute, mute:()=>setMute(!B.mute), still:()=>true, rest:()=>scr==='case'?0:48, tell:told})`. It is safe with `still`.
 - In `own.json`, `uses` was `save`, `setMute`, `B`, `scr` and `told`.
+- Everything is laid out in units of `Z` screen points (`size`): 1 on phones, more on large computer windows. Pointer positions are divided by it.
 - Script order: rules (`/* SIM` to `/* END SIM */`: rules, then patients and words), drawings (`ART`, `TOOL`, `THING`), sound, the paper and layout (`paper`, `lay`), play and time (`down`, `tick`), the picture (`draw`).
 - Save key: `moon-cough-1`. Saved after every tap, remedy and choice, when hidden and on page close. Works with storage blocked.
 - To stop: `pause()` ends the loop and the sound, `resume()` starts them. One animation frame, no timers.
