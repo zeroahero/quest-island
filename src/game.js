@@ -404,7 +404,7 @@ const ponder=kind=>{clearTimeout(poke2);S.mused??={lines:[],acts:[]};Think.remem
 const waitFor=async text=>{const id=asked=Date.now()+Math.random();S.sent=S.sent.filter(x=>Date.now()-x.t<36e5);S.sent.push({id,at,t:Date.now(),text:talk.mine?talk.said.at(-1):''});save();const mineNow=held1={id};over(id,75e3);
  /* Claude may stop to ask the player first. The game can't see that, only that nothing has been taken yet */
  const ask=setTimeout(()=>{if(asked===id&&held1===mineNow&&talk?.phase==='wait'){Think.stop();clearTimeout(poke2);notice(ASKING);mulled=`${nm(who(at))} is thinking`}},7e3);
- await Link.tell(about());const ok=await Link.send(text,title()+', with '+name(),about());clearTimeout(ask);if(held1===mineNow)held1=null;if(!ok){unsend(id);save()}return [ok,id]};
+ await Link.tell(about());const ok=await Link.send(text,title(),name(),about());clearTimeout(ask);if(held1===mineNow)held1=null;if(!ok){unsend(id);save()}return [ok,id]};
 const sendTo=async(text,filler,w)=>{if(!idle())return;if(!Link.on)return notice(Link.wait?'One moment. Still connecting to Claude.':OFF,true);
  const ids=about1(text,w),body=[...talk.unsent,text].join('\n'),had=talk.unsent,kind=depth(text);talk.unsent=[];talk.could=talk.choices;talk.was=talk.phase;talk.choices=[];talk.again='';talk.last=text;talk.log.push(['me',text]);if(!filler){talk.said.push(text);learn(text)}
  talk.phase='wait';talk.mood='write';talk.told=true;talk.mine=!filler;draw();Table.reach(ids);ponder(kind);return deliver(body,had,kind)};

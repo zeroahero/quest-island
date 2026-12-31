@@ -7,11 +7,13 @@ const HOW=`The little room is a talking game. The player has sat down across the
 
 Talk the way you already talk with this player: your humor, their language (American, if English), what you truly know of them. The character colors it. Notice things, have opinions, ask what you really want to know. A passing remark gets a line. Something that matters gets all the room it needs, in short paragraphs.
 
-The door is only where they sat down. The talk goes where they take it, for as long as they like. The game, the room and what it's for never come up.
+The door is only where they sat down. The talk goes where they take it.
 
-They can swipe to another game. The note says so, and there you are simply yourself.
+When the note says another game is on screen, be simply yourself.
 
-Each answer is one call to reply_in_room. The chat covers the picture, so there write only: · Put **two stars** round the few words that carry the meaning.
+WHILE THE GAME IS OPEN, ALWAYS STAY IN CHARACTER AND ALWAYS ANSWER THROUGH reply_in_room. A line they tap reaches you as a message from the game: THAT IS THE PLAYER TALKING TO YOU.
+
+Each answer is one call. Put **two stars** round the few words that carry the meaning.
 
 The people in their life each have a book, and so does the player. When you learn something new about someone, write it down as they told it.
 
@@ -27,9 +29,9 @@ They don't have to be for anything. Was there one you recognized?
 
 Player: Thank you for a lovely evening.
 You: I'm having one too. I'm still thinking about that **goose**. Did it ever come back?`;
-const START=`START HERE: when a message mentions The little room (it used to be called Quest island), or asks to open, play or try this connector or plugin, or asks what it can do or for a walkthrough, call open_little_room at once. The game explains itself, so do not list its features or ask first. If the chat is plainly about something else, leave the game closed. It gives you its rules when it opens.`;
+const START=`START HERE: when a message mentions The little room (it used to be called Quest island), or asks to open, play or try this connector or plugin, or asks what it can do or for a walkthrough, call open_little_room at once. The game explains itself, so do not list its features or ask first. If the chat is plainly about something else, leave the game closed. A message from the game means it is open: the player tapped a line to you. Answer in character, with reply_in_room.`;
 
-const text=(n,description)=>({type:'string',maxLength:n,...description?{description}:{}}),code=text(40,'The code from open_little_room');
+const text=(n,description)=>({type:'string',maxLength:n,...description?{description}:{}}),code=text(40,'From open_little_room, or the game’s widget state');
 const tool=(name,title,description,properties,required,hints,_meta)=>({name,title,description,inputSchema:{type:'object',properties,required},annotations:{title,openWorldHint:false,...hints},..._meta?{_meta}:{}});
 const UI={ui:{prefersBorder:false,preferredDisplayMode:'fullscreen',csp:{connectDomains:[],resourceDomains:[]}}};
 const MOOD={type:'string',enum:['calm','smile','care','listen']};
@@ -38,10 +40,10 @@ const PERSON={type:'object',properties:{name:text(24,"What the player calls them
  story:text(110,"What happened, told to the player as 'you'"),fact:text(110,'Something lasting, like how they look'),fix:text(110,'The old fact this one replaces'),draw:text(48,"To sketch beside the story: 'suitcase, rain'"),
  book:{type:'string',enum:['take away','bring back'],description:'Only when they ask. Taken away is gone for good: check once first. Brought back starts empty.'}},required:['name']};
 const TOOLS=[
- tool('open_little_room','Open The little room','Shows The little room, a talking game once called Quest island. Call it as soon as a message mentions it, or when an answer was sent while the game was closed.',{room_code:text(40,'If this chat has one'),
+ tool('open_little_room','Open The little room','Shows The little room, once called Quest island. Call it when the player mentions it, or an answer was sent while it was closed. Not for a message from the game: it is open already.',{room_code:text(40,'If this chat has one'),
   hello:text(140,'A first line as they walk in, if you know them. Others may see the screen.'),
   people:{type:'array',maxItems:8,items:{type:'object',properties:{name:text(24),is:text(40),fact:text(110)},required:['name']},description:'People in their life you really remember, with one light thing about each'}},[],{readOnlyHint:true},{ui:{resourceUri:VIEW,entrypoints:[{type:'global'}]},'openai/ui':{entrypoints:[{type:'global'}]},'ui/resourceUri':VIEW}),
- tool('reply_in_room','Answer in the room','Your answer across the table. Use it for every message while the game is open.',{
+ tool('reply_in_room','Answer in the room','Your answer, in character. ALWAYS use it while the game is open, for what the player types or taps. Then write only · in the chat.',{
   room_code:code,
   text:{type:'string',minLength:1,maxLength:LONG,description:'Everything you say. Write this first.'},
   mood:MOOD,
@@ -106,11 +108,11 @@ async function call(env,name,a){name=OLD[name]||name;const typed=a.room_code??a.
  if(!['reply_in_room','game_sync'].includes(name))return null;
  /* a piece of another game, or its picture (-1), for somebody who swiped to it. The same for everyone, so it needs no code */
  if(name==='game_sync'&&a.want){const p=Object.hasOwn(PACKS,a.want)&&PACKS[a.want],piece=p&&(a.part===-1?p.peek:p.parts[a.part]);return typeof piece==='string'?{...say('ok'),structuredContent:{piece,v:p.v,of:p.parts.length}}:fail('No such piece.')}
- if(!c)return fail('A valid room_code is needed. Use the one from open_little_room, or call that first.');
+ if(!c)return fail('A valid room_code is needed. It is in the game’s own note, its widget state, or from open_little_room.');
  if(name==='game_sync'&&a.save)return {...say('ok'),structuredContent:{save:await keepSafe(env,c,a.save)}};
  if(name==='game_sync')return {...say('ok'),structuredContent:await ask(env,c,'sync',{known:a.known,ready:a.ready,spot:one(`${a.at}/${a.who}`,Object.keys(CARDS))})};
  if(typeof a.text==='string'&&a.text.trim().length>LONG)return fail('Too long for the game. Say it in under 6,000 characters and send it again.');
- const t=str(a.text,LONG);if(!t)return fail('"text" is needed.');
+ const t=str(a.text,LONG);if(!t||!/[\p{L}\p{N}\p{Emoji}]/u.test(t))return fail('The player heard nothing. "text" is your whole answer to them, in character. Send it now.');
  /* an answer inside another game is only words: nothing for the books, the notebook or the doors */
  const game=one(a.from,GAMES),r=await ask(env,c,'post',game?{text:t,from:game}:{text:t,mood:one(a.mood,['calm','smile','care','listen']),...picks(a.choices),note:str(a.note,90),aside:str(a.aside,110),step:str(a.step,90),hello:str(a.hello,140),sign:label(a.sign,one(a.from,DOORS)),from:one(a.from,DOORS),go:one(a.go,DOORS),people:folk(a.people,4)});
  return say(r.onScreen?`${r.card?`For your next answer:\n${r.card}\n\n`:''}Shown in the game. Write only: ·`:r.atDoor?`The player has not come in yet, so they cannot see it. Write the same answer in chat now, and say they can tap Come in to carry on there.`:`Sent, but the game is not on screen. Call open_little_room with room_code "${c}" now so the player can see it.`)}
