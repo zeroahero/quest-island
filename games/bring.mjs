@@ -16,7 +16,7 @@ const NO=[[/\beval\s*\(|\bnew Function\b/,'eval'],[/\bnew (Shared)?Worker\b|serv
 /* one page in, the pieces of a game out */
 export const convert=(html,{clear=false}={})=>{
  const title=/<title>([^<]+)<\/title>/.exec(html)?.[1].trim()||stop('the page has no <title>'),style=[...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m=>m[1]).join('\n'),scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)],body=/<body([^>]*)>([\s\S]*)/.exec(html);
- if(!style)stop('no <style>');if(!body)stop('no <body>');if(!scripts.length)stop('no <script>');for(const [,a] of scripts)if(/\bsrc\s*=|type\s*=\s*["']?module/.test(a))stop('a script from another file, or a module');
+ if(!style)stop('no <style>');if(/the-page|page-(on|back|says)\b/.test(html))stop('the game uses a name that belongs to shared/page.css');if(!body)stop('no <body>');if(!scripts.length)stop('no <script>');for(const [,a] of scripts)if(/\bsrc\s*=|type\s*=\s*["']?module/.test(a))stop('a script from another file, or a module');
  if(clear&&!['both','bottom'].includes(clear))stop('"clear" in own.json is "both" or "bottom"');const code=scripts.map(m=>m[2]).join('\n;\n'),page=body[2].replace(/<script[\s\S]*?<\/script>/g,'').replace(/<style[\s\S]*?<\/style>/g,'').replace(/<\/body>[\s\S]*$/,'').trim();
  for(const [re,why] of NO){const m=re.exec(code)||re.exec(style)||re.exec(page);if(m)stop(`the game uses ${why}: “${m[0].trim()}”`)}
  if(/<[^>]+\son[a-z]+\s*=/i.test(page))stop('a tag with onclick= or the like. It can’t find the game from there');if(/\burl\((?!["']?(data:|#))/.test(style)||/<link\b/i.test(html)||/\ssrc\s*=\s*["'](?!data:)/.test(page))stop('a picture, font or style from another file');
@@ -24,11 +24,11 @@ export const convert=(html,{clear=false}={})=>{
  /* the same words mean the same thing in the style, in the page and in style written by the code */
  const both=s=>s.replace(/env\(\s*safe-area-inset-(top|bottom|left|right)\s*(,[^()]*)?\)/g,(_,k)=>k==='top'||k==='bottom'?`var(--page-${k})`:'0px').replace(/(?<![\w#.-])(-?\d*\.?\d+)[dsl]?v([wh])\b/g,'$1cq$2').replace(/(?<![\w#.-])(-?\d*\.?\d+)v(min|max)\b/g,'$1cq$2');
  const css=both(style).replace(/\/\*[\s\S]*?\*\//g,'').replace(/@media\s*([^{]*)\{/g,(all,q)=>/(width|height|orientation|aspect-ratio)/.test(q)?/\b(and|or|not|,)\b.*prefers|prefers.*\b(and|or)\b|screen|print/.test(q)?stop('an @media rule that mixes size with something else: '+q.trim()):`@container page ${q.trim()}{`:all)
-  .replace(/(^|[{};])([^{};@]+)\{/g,(_,a,sel)=>a+sel.replace(/(^|[\s,>+~(])(html|body|:root)(?![\w-])/g,'$1.page')+'{');
+  .replace(/(^|[{};])([^{};@]+)\{/g,(_,a,sel)=>a+sel.replace(/(^|[\s,>+~(])(html|body|:root)(?![\w-])/g,'$1.the-page')+'{');
  if(/(^|[\s,}])(html|body)(?=[\s,.{[:>])/.test(css.replace(/\{[^{}]*\}/g,'{}')))stop('a style for html or body that was not understood');
  const js=both(code).replace(/(?<![\w$.])(?:window\.)?inner(Width|Height)\b/g,'Page.inner$1');if(/\bvisualViewport\b|\bscreen\.(width|height)|\bouter(Width|Height)\b|documentElement\.client(Width|Height)/.test(js))stop('it measures the screen in another way than innerWidth and innerHeight');
  const at=/\bclass\s*=\s*"([^"]*)"/.exec(body[1])?.[1];
- return {title,css,js,page:`<div class="page${at?' '+at:''}" id="page-of-the-game"${clear?` data-clear="${clear}"`:''}>\n${page}\n</div>\n`}};
+ return {title,css,js,page:`<div class="the-page${at?' '+at:''}" id="page-of-the-game"${clear?` data-clear="${clear}"`:''}>\n${page}\n</div>\n`}};
 /* a page's code is often one closed function. What own.js needs is inside it, so own.js goes in at the very end */
 const OPEN=/^(?:\s|\/\*[\s\S]*?\*\/|\/\/[^\n]*\n|['"]use strict['"]|[;!])*(?:\((?:\(\)\s*=>|function\s*\(\))\s*)?\{/,SHUT=/\}(?:\)?\(\)\)?)?;?\s*$/,runs=c=>{try{new vm.Script(c);return true}catch{return false}};
 const closed=js=>OPEN.test(js)&&SHUT.test(js)&&runs(js.replace(OPEN,'').replace(SHUT,'')),inside=js=>closed(js)?js.replace(OPEN,'').replace(SHUT,''):js,together=(js,own)=>closed(js)?js.replace(SHUT,m=>`\n/* own.js */\n${own}\n${m}`):`${js}\n/* own.js */\n${own}`;
