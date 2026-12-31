@@ -18,6 +18,7 @@ Be somebody's reflexes for one ordinary day.
 
 - Gemini, on 31 December 2026: one review of the code and one of the pictures and a recording. It did not play the running game. Of its 18 findings 15 were real and 3 partly right, and all were dealt with. The worst: in the dentist's queue two of the three forms only counted a press on the wrong number.
 - After those fixes everything below was run again, except 844 x 390. Gemini has not seen the fixes.
+- Last look in a computer window, with a mouse, at 1280 x 800 and 1920 x 1080: every screen between parts, the ending, all 91 emergencies and every step of the large ones. Fixed: three arms that ended in mid-air, and small words on the screens between parts in a large window.
 - Nobody has played it on a real phone or listened to its sound.
 - A bot that sends pointer events to the real page, with the clock sped up and 0.2 to 0.4 seconds between lifting and the next tap, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom), 844 x 390 and 1280 x 800, with 11 or more reloads in each run. No page errors, nothing won was lost.
 - Keys alone finished six parts, the ending among them, at 1280 x 800 and 1920 x 1080. All 15 moves could be made with keys.
