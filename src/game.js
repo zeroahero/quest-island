@@ -49,7 +49,7 @@ const welcome=(ms=620)=>{const k=spotKey();if(opened!==k)opened='';if(!k||opened
  welcome.t=setTimeout(()=>{if(busy||opened||k!==spotKey()||Link.poster)return;opened=k;$('art').querySelectorAll('[data-door]').forEach(g=>{if(!P(g.dataset.door).soon)setTimeout(()=>{if(!busy&&g.isConnected&&opened===k){Sound.fx('creak');Doors.swing(g,Doors.OPEN,calm?0:420)}},calm?0:g.dataset.i*90)});setTimeout(learnt,calm?0:750)},calm?0:ms)};
 /* the first time a sign has a new name, the printed one turns over */
 const learnt=()=>{if(busy||view!=='room')return;const l=[...$('art').querySelectorAll('[data-sign]')].filter(g=>g.querySelector('.new'));if(!l.length&&!calm)return;l.forEach(g=>g.classList.add('learn'));if(l.length)Sound.fx('scratch');const here=P(at).doors||[];S.pages.forEach(p=>{if(here.includes(p.at))delete p.fresh});save()};
-const roomO=(v=view,env=S.env)=>({open:!!opened&&opened===spotKey()&&v==='room'&&env===S.env,who:at==='hall'?inHall(env):who(at),book:v==='room'&&at==='hall'&&env==='hall'&&guest?P(guest.at).color||'#a58fd0':'',signs:signsNow(),px:roomK(),wide:$('scene').clientWidth/roomK(),scene:v!=='mine'&&at==='hall'?env:'',time:time(),season:seasonNow(),lit:lit(),lamp:lamp(),books:v==='mine'?books():[]});
+const roomO=(v=view,env=S.env)=>({open:!!opened&&opened===spotKey()&&v==='room'&&env===S.env,who:at==='hall'?inHall(env):who(at),book:v==='room'&&at==='hall'&&env==='hall'&&guest?P(guest.at).color||'#a58fd0':'',signs:signsNow(),px:roomK(),wide:$('scene').clientWidth/roomK(),scene:v!=='mine'&&at==='hall'?env:'',time:time(),season:seasonNow(),lit:lit(),lamp:lamp(),books:v==='mine'?books():[],last:v==='mine'?lately():''});
 const roomK=()=>Math.min(($('scene').clientWidth||390)/414,(view==='talk'?496:$('art').clientHeight||496)/496)||1;
 const pane=i=>i?Room('hall',roomO('room',SPOTS[i])):Room('mine',roomO('mine'));
 /* the neighbours wait on either side, ready to be swiped in */
@@ -68,6 +68,8 @@ const GAP=18,frame=()=>{const e=$('scene'),w=e.clientWidth||390,v=k=>parseFloat(
 const shelf=id=>P(id).q?id:'hall',topics=()=>[...new Set(S.pages.map(p=>shelf(p.at)))],
 /* there is space for sixteen. After that, topics from one room share a notebook, starting with the room that has the most */
  books=()=>{let l=topics();while(l.filter(id=>id!=='hall').length>16){const n={};let k='';for(const id of l)if(P(id).q){const u=P(id).up;n[u]=(n[u]||0)+1;if(!k||n[u]>n[k])k=u}const i=l.findIndex(id=>id===k||P(id).up===k&&P(id).q);l=l.map((id,j)=>j===i?k:id).filter((id,j)=>j===i||!(id===k||P(id).up===k&&P(id).q))}return l};
+/* the notebook of the last talk. Topics that share one have the room's name on it */
+const lately=()=>{const g=S.pages.at(-1);if(!g||!P(g.at).q)return '';const l=books();return [g.at,P(g.at).up].find(id=>l.includes(id))||''};
 const idle=()=>!['busy','wait'].includes(talk.phase);
 const dress=()=>{const v=view;document.body.className=[v,time(),time()==='night'?'dark':'',talk?'m-'+talk.mood:'',hub()?'hub':'',...['going','paused','reading','spreading'].filter(c=>document.body.classList.contains(c))].join(' ');const s=SKY[time()];document.body.style.setProperty('--top',s.top);document.body.style.setProperty('--low',s.low);document.documentElement.style.setProperty('--sky',s.low);
  $('allow').hidden=!Link.below||!S.in||S.allowed;document.documentElement.classList.toggle('asks',!$('allow').hidden)};

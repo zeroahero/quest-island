@@ -104,6 +104,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - Every character may know everything, whatever room it was said in. Only the front hall is careful, because others may see the
   screen: what Claude is told there leaves out lines from the Sex life, Health and Money rooms (marked `r` in the books, by
   `wing` in `src/game.js`) and earlier talks behind the four private doors (`shy`).
+- In My room the notebook of the last talk leans out of the shelf a little (`last` in `src/rooms.js`). Nothing else on the shelf changes for it.
 - My room has space for sixteen notebooks. After that, topics from one room share a notebook (`books`).
   No page is ever lost.
 - Small rewards have no words, points or streaks: the rain eases with the mood (`light`), and
