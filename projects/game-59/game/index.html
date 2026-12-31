@@ -131,7 +131,7 @@ const SHIFTS = [
   [6, 'the last timetable', 'fan', KINDS.join(' ') + ' swift geese', 24, 2.35, { last: 1 }]
 ].map(([tw, n, map, mix, c, gap, o], i) => ({ i, tw, n, map, mix, c: i < 3 ? c : map === 'pond' || map === 'well' || map === 'line' ? c : Math.round(c * 1.25), gap, seed: 1, ...o }));
 /* seconds between two flyers, and the seed: found by tune.mjs, so that every timetable can be flown without a spill */
-const TT = [0, 0, [3.56, 1], [2.22, 1], [2.21, 1], [6.79, 6], [5.06, 4], [6.71, 9], [6.08, 7], [6.06, 8], [3.82, 4], [3.46, 8], [4.18, 5], [2.1, 1], [2.09, 3], [2.14, 8], [2.13, 6], [2.07, 1], [7.79, 3], [2.06, 7], [2.1, 9], [2.31, 2], [5.35, 6], [2.03, 9], [2.51, 3], [2.28, 9], [2.49, 5], [2.05, 9], [2.48, 6], [1.99, 1], [3.32, 4], [3.24, 5], [2.44, 4], [2.95, 10], [3.52, 5], [3.3, 4]];
+const TT = [0, 0, [3.56, 1], [2.22, 1], [2.21, 1], [6.79, 6], [5.06, 4], [6.71, 9], [6.08, 7], [6.06, 8], [3.82, 4], [3.46, 8], [4.18, 5], [2.1, 1], [2.09, 3], [2.14, 8], [2.26, 4], [2.07, 1], [7.79, 3], [2.06, 7], [2.1, 9], [2.31, 2], [5.35, 6], [2.03, 9], [2.51, 3], [2.28, 9], [2.49, 5], [2.05, 9], [2.48, 6], [1.99, 1], [3.32, 4], [3.24, 5], [2.44, 4], [2.95, 10], [3.52, 18], [3.3, 4]];
 for (const s of SHIFTS) if (TT[s.i]) [s.gap, s.seed] = TT[s.i];
 
 /* things for the window sill. They work by themselves */
@@ -160,12 +160,14 @@ const zfree = (S, f, w) => w.zs.every(z => !S.z[z.n] || S.z[z.n] === f.id) && !(
 const nextWay = (S, f) => { const r = f.i + 1 < f.r.length ? f.r[f.i + 1] : -1; return r < 0 ? null : S.M.ways[r]; };
 const way = (S, f) => S.M.ways[f.r[f.i]];
 const lvl = f => f.w < LATE[0] ? 0 : f.w < LATE[1] ? 1 : f.w < LATE[2] ? 2 : 3;
-const rank = f => FLY[f.k].cl * 10 + lvl(f) + (f.st === 'perch' ? 5 : 0);
+const rank = f => FLY[f.k].cl * 10 + lvl(f) + (f.st === 'perch' ? 40 : 0);
 const standing = f => f.st === 'hold' || (f.st === 'perch' && f.dw <= 0);
 const lampOf = (S, f) => { if (f.st === 'edge' || f.st === 'gone') return null; const w = nextWay(S, f); return w && w.man ? w : null; };
 const share = (a, b) => a.zs.some(z => b.zs.some(y => y.n === z.n));
+/* its pond is taken, and there is only one way in and out: sending it now ends in a tangle */
+const barred = (S, f) => f.st !== 'edge' && f.to[0] === 'q' && !f.done && f.i < 1 && S.fl.some(q => q !== f && q.to === f.to && (q.st === 'perch' || (!q.done && q.st !== 'edge' && (q.i > 0 || q.go === 1))));
 /* who has right of way among those standing at lamps for the same piece of sky */
-const flagged = S => { const out = []; for (const f of S.fl) { const w = lampOf(S, f); if (!w || !standing(f) || f.go) continue; let best = true, some = false; for (const o of S.fl) { if (o === f) continue; const v = lampOf(S, o); if (!v || !standing(o) || o.go || !share(w, v)) continue; if (rank(o) < rank(f)) some = true; else if (rank(o) > rank(f)) best = false; } if (best && some) out.push(f.id); } return out; };
+const flagged = S => { const out = []; for (const f of S.fl) { const w = lampOf(S, f); if (!w || !standing(f) || f.go || barred(S, f)) continue; let best = true, some = false; for (const o of S.fl) { if (o === f) continue; const v = lampOf(S, o); if (!v || !standing(o) || o.go || !share(w, v) || barred(S, o)) continue; if (rank(o) < rank(f)) some = true; else if (rank(o) > rank(f)) best = false; } if (best && some) out.push(f.id); } return out; };
 
 function plan(sh, seed) {
   const R = rng(seed * 7919 + sh.i * 131 + 17), M = MAPS[sh.map], mix = sh.mix.split(' ').flatMap(s => { const [k, n] = s.split('*'); return Array(+n || 1).fill(k); }), out = []; let t = .1, bag = [], le = '', lp = '';
@@ -175,13 +177,13 @@ function plan(sh, seed) {
     do e = M.edges[R() * M.edges.length | 0]; while (e === le && n++ < 2); n = 0;
     if (sh.one) e = 'e1'; const ps = M.perches.filter(p => M.route[e + p]);
     do p = ps[R() * ps.length | 0]; while (p === lp && n++ < 2);
-    le = e; lp = p; out.push({ k, e, p, t, w: FLY[k].w0 || (sh.i > 6 && R() < .12 ? 7 : 0) });
+    le = e; lp = p; out.push({ k, e, p, t, w: FLY[k].w0 || (FLY[k].pa && sh.i > 6 && R() < .12 ? 7 : 0) });
     const u = i / sh.c, wave = 1 + .42 * Math.sin(i * 1.15 + seed); t += sh.gap * wave * (1.18 - .32 * u);
   }
   return out;
 }
 function start(o) {
-  const sh = o.sh, M = MAPS[sh.map], S = { sh, M, t: 0, n: 0, seed: o.seed, plan: plan(sh, o.seed), pi: 0, fl: [], z: {}, ids: 1, tea: TEA, tools: o.tools || [], ease: o.ease || 0, rule: sh.rule || TOWERS[sh.tw].rule, wind: 1, down: 0, home: 0, worst: 0, spilt: 0, beads: 0, best: 0, last: -9, ev: [], log: [], over: 0, first: 1, rk: null, nr: 9, hat: 0, good: 0, sail: 0 };
+  const sh = o.sh, M = MAPS[sh.map], S = { sh, M, t: 0, n: 0, seed: o.seed, plan: plan(sh, o.seed), pi: 0, fl: [], z: {}, ids: 1, tea: TEA, tools: (o.tools || []).slice(), ease: o.ease || 0, rule: sh.rule || TOWERS[sh.tw].rule, wind: 1, down: 0, home: 0, worst: 0, spilt: 0, beads: 0, best: 0, last: -9, fine: 0, ev: [], log: [], over: 0, first: 1, rk: null, nr: 9, hat: 0, good: 0, sail: 0 };
   for (const z of M.zones) S.z[z] = 0;
   return S;
 }
@@ -205,7 +207,7 @@ function leave(S, f) { /* on to the next piece of sky */
     const o = f.wrong && S.fl.find(q => q.id === f.wrong);
     if (o && standing(o) && !o.go && o.st !== 'gone') spill(S, 1, 'wrong', o);
     if (f.st === 'fly') { S.sail++; f.boost = has(S, 'string') ? 4 : 0; say(S, 'sail', f); } else say(S, 'off', f);
-    for (const q of S.fl) if (FLY[q.k].after && q !== f && !q.go) { const v = lampOf(S, q); if (v && share(v, w) && q.st !== 'perch') { q.go = 2; q.qt = S.t; say(S, 'after', q); } }
+    for (const q of S.fl) if (FLY[q.k].after && q !== f && !q.go) { const v = lampOf(S, q); if (v && v.a[0] === 'h' && w.a[0] === 'h' && !barred(S, q)) { q.go = 2; q.qt = S.t; say(S, 'after', q); } }
   }
   f.wrong = 0; f.go = 0; f.i++; f.p = 0; f.st = 'fly'; f.hold = 0; f.nap = 0; claim(S, f, w);
 }
@@ -227,7 +229,7 @@ function tap(S, id) {
   }
   if (S.rule === 'night' && !FLY[f.k].dark) { const l = lit(S).sort((a, b) => a.at - b.at); if (l.length >= 2) { const g = l.find(q => q.go === 2) || l.find(q => q.st === 'fly' && left(S, q) > 1.1); if (!g) { say(S, 'dark', f); return 'dark'; } unask(S, g); say(S, 'shut', g); } }
   f.told = 1; f.at = S.t; f.wrong = 0; let top = rank(f);
-  if (S.sh.i > 1) for (const o of S.fl) { if (o === f || o.go || !standing(o) || o.hold < .7) continue; const v = lampOf(S, o); if (!v || !share(v, w) || rank(o) <= top) continue; if (v.zs.every(z => !S.z[z.n] || w.zs.some(y => y.n === z.n))) { f.wrong = o.id; top = rank(o); } }
+  if (S.sh.i > 1) for (const o of S.fl) { if (o === f || o.go || !standing(o) || o.hold < .7 || barred(S, o)) continue; const v = lampOf(S, o); if (!v || !share(v, w) || rank(o) <= top) continue; if (v.zs.every(z => !S.z[z.n] || w.zs.some(y => y.n === z.n))) { f.wrong = o.id; top = rank(o); } }
   if (zfree(S, f, w)) { grant(S, f, w); say(S, 'open', f); return 'open'; }
   const q = S.fl.filter(o => o.go === 2 && !FLY[o.k].after && lampOf(S, o) && share(lampOf(S, o), w)).sort((a, b) => a.qt - b.qt), cap = has(S, 'arm') ? 2 : 1;
   while (q.length >= cap) { const o = q.pop(); unask(S, o); say(S, 'shut', o); }
@@ -264,7 +266,7 @@ function step(S) {
       if (f.p >= w.len) {
         if (w.b === f.to && !f.done) {
           f.p = w.len; f.st = 'perch'; f.v = 0; f.done = 1; f.dw = K.dw * (has(S, 'cushion') ? .65 : 1); f.told = 0; f.hold = 0; for (const q of f.tail) drop(S, f, q.n); f.tail = []; f.r.push(...S.M.out[f.to]); const L = lvl(f); S.down++; S.worst = Math.max(S.worst, L); f.L = L;
-          if (L < 2) { S.good++; S.beads = S.t - S.last < 7.5 ? S.beads + 1 : 1; S.best = Math.max(S.best, S.beads); if (has(S, 'kettle') && S.beads % 6 === 0 && S.tea < TEA) { S.tea++; say(S, 'pour'); } } else { S.beads = 0; if (L > 2) spill(S, 1, 'cold', f); }
+          if (L < 2) { S.good++; S.fine++; S.beads = S.t - S.last < 7.5 ? S.beads + 1 : 1; S.best = Math.max(S.best, S.beads); if (has(S, 'kettle') && S.fine >= 6 && S.tea < TEA) { S.fine = 0; S.tea++; say(S, 'pour'); } } else { S.beads = S.fine = 0; if (L > 2) spill(S, 1, 'cold', f); }
           S.last = S.t; S.log.push([KINDS.indexOf(f.k), S.M.perches.indexOf(f.to), L]); say(S, 'land', f, S.beads);
         } else if (!nx) gone(S, f);
         else if (f.go === 1) { const over = f.p - w.len; leave(S, f); f.p = over; }
@@ -275,7 +277,7 @@ function step(S) {
       f.hold += DT; f.w += DT * pa; const nx = nextWay(S, f);
       if (!nx.man && !f.go && zfree(S, f, nx)) grant(S, f, nx);
       if (K.nap && nx.man && !f.go && !f.nap && f.hold > K.nap && !has(S, 'bell') && S.rule !== '~') { f.nap = 1; say(S, 'nap', f); }
-      if (K.bolt && nx.man && !f.go && f.hold > K.bolt * (has(S, 'broomrack') ? 2 : 1) && zfree(S, f, nx)) { grant(S, f, nx); say(S, 'bolt', f); }
+      if (K.bolt && nx.man && !f.go && f.hold > K.bolt * (has(S, 'broomrack') ? 2 : 1) && zfree(S, f, nx) && !barred(S, f)) { grant(S, f, nx); say(S, 'bolt', f); }
       if (f.go === 1) leave(S, f);
       else if (f.w > LATE[3]) { say(S, 'huff', f); spill(S, 3, 'lost', f); S.worst = 3; S.home++; gone(S, f); }
     } else if (f.st === 'perch') {
@@ -307,6 +309,9 @@ function mend(o) {
 }
 const shapes = B => Object.values(B.got).reduce((a, g) => a + (g & 1) + (g >> 1 & 1) + (g >> 2 & 1), 0), slots = B => { const n = shapes(B); return n >= 32 ? 3 : n >= 14 ? 2 : 1; };
 const artOf = S => S.log.slice(0, 40).map(([k, p, l]) => String.fromCharCode(97 + k) + p + l).join('');
+/* one new thing for the sill after each of these, however and whenever they were done */
+const GIFTS = [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 31, 33], owed = B => GIFTS.filter(i => B.got[i]).length - B.tools.length;
+const offer = (B, R) => { if (B.offer || owed(B) < 1) return; const l = Object.keys(TOOLS).filter(t => !B.tools.includes(t)), o = []; while (o.length < 3 && l.length) o.push(l.splice(R() * l.length | 0, 1)[0]); if (o.length) B.offer = o; };
 /* a sky nobody has seen: rolled until a careful program gets everybody down */
 function newSky(n) {
   for (let k = 0; k < 40; k++) {
@@ -371,7 +376,7 @@ const crown = (x, y, r) => { poly([x - r, y, x - r, y - r * 1.1, x - r * .45, y 
 const wing = (x, y, r, fl, c) => { g.save(); g.translate(x, y); g.scale(1, fl); poly([-r * .5, 0, r * .5, 0, -r * .35, -r * 1.25], c); g.restore(); };
 const KCOL = { stork: RED, swift: BLU, sparrow: ORA, pigeon: GRY, broom: YEL, geese: BLU, balloon: PNK, carpet: RED, cloud: '#a9bdd2', paper: GRN, umbrella: BLU, moth: '#a98a5a', owl: '#8a5a3a', rooster: RED, kite: YEL, zep: GRN };
 const DRAW = {
-  stork(r, fl, s, b) { line(-r * .7, r * .1, -r * 1.35, r * .35, r * .09, RED); line(-r * .6, r * .2, -r * 1.25, r * .5, r * .09, RED); wing(-r * .1, -r * .05, r * .95, fl * .8, INK); half(0, 0, r * .72, 0, WHT); g.lineWidth = r * .07; g.strokeStyle = INK; g.stroke(); quart(-r * .72, 0, r * .55, Math.PI * .5, INK); line(r * .5, r * .05, r * .82, -r * .5, r * .2, WHT); disc(r * .85, -r * .6, r * .29, WHT); g.stroke(); poly([r * 1.05, -r * .72, r * 1.85, -r * .45, r * 1.05, -r * .42], RED); eyes(r * .88, -r * .65, r * .13, s, b); wing(-r * .05, 0, r * .8, fl, INK); },
+  stork(r, fl, s, b, sit) { if (sit) { g.translate(0, -r * .42); for (const x of [-.18, .14]) { line(x * r, r * .6, x * r, r * 1.16, r * .09, RED); line(x * r, r * 1.16, (x + .2) * r, r * 1.16, r * .09, RED); } } else { line(-r * .7, r * .1, -r * 1.35, r * .35, r * .09, RED); line(-r * .6, r * .2, -r * 1.25, r * .5, r * .09, RED); } wing(-r * .1, -r * .05, r * .95, fl * .8, INK); half(0, 0, r * .72, 0, WHT); g.lineWidth = r * .07; g.strokeStyle = INK; g.stroke(); quart(-r * .72, 0, r * .55, Math.PI * .5, INK); line(r * .5, r * .05, r * .82, -r * .5, r * .2, WHT); disc(r * .85, -r * .6, r * .29, WHT); g.stroke(); poly([r * 1.05, -r * .72, r * 1.85, -r * .45, r * 1.05, -r * .42], RED); eyes(r * .88, -r * .65, r * .13, s, b); wing(-r * .05, 0, r * .8, fl, INK); },
   swift(r, fl, s, b) { poly([-r * 1.3, -r * .28, r * .9, -r * .05, -r * 1.3, r * .3, -r * .75, 0], INK); wing(-r * .2, 0, r * 1.1, fl, BLU); wing(-r * .2, 0, r * 1.0, -fl * .6, BLU); disc(r * .62, -r * .05, r * .38, BLU); poly([r * .92, -r * .18, r * 1.4, 0, r * .92, r * .12], YEL); eyes(r * .7, -r * .12, r * .15, s, b); crown(r * .55, -r * .38, r * .27); },
   sparrow(r, fl, s, b) { r *= .8; poly([-r * .5, 0, -r * 1.35, -r * .35, -r * 1.2, r * .15], INK); disc(0, 0, r * .68, ORA); half(0, 0, r * .68, 0, WHT); wing(-r * .15, -r * .05, r * .8, fl, INK); poly([r * .6, -r * .22, r * 1.05, -r * .02, r * .6, r * .12], YEL); eyes(r * .35, -r * .2, r * .17, s, b); },
   pigeon(r, fl, s, b) { poly([-r * .6, r * .05, -r * 1.35, r * .1, -r * 1.2, r * .45], '#5b5a60'); g.save(); g.scale(1.15, .85); disc(0, r * .05, r * .75, GRY); g.restore(); disc(r * .72, -r * .42, r * .36, '#5f8a7a'); wing(-r * .1, 0, r * .85, fl * .7, '#5b5a60'); poly([r * 1.02, -r * .5, r * 1.35, -r * .32, r * 1.02, -r * .25], YEL); eyes(r * .78, -r * .48, r * .16, s, b); if (!b) ring(r * .8, -r * .48, r * .25, r * .06, INK); },
@@ -391,7 +396,7 @@ const DRAW = {
 const SIZE = { sparrow: .95, geese: 1.12, zep: 1.02, cloud: 1, stork: 1 };
 function flyer(k, x, y, r, dir, t, s, o) { /* o: tilt, blink, still */
   o = o || {}; g.save(); g.translate(x, y); if (o.tilt) g.rotate(o.tilt * (dir < 0 ? -1 : 1)); g.scale(dir < 0 ? -1 : 1, 1); if (o.sq) g.scale(1 + o.sq, 1 - o.sq); const hz = { sparrow: 5, swift: 4, moth: 4.5, stork: 1.9, geese: 1.7, owl: 1.4, pigeon: 2, rooster: 3.2 }[k] || .9;
-  DRAW[k](r * (SIZE[k] || 1) * .82, o.still ? -.35 : Math.sin(t * TAU * hz), s, o.blink); if (o.soot) { g.globalAlpha = .4; disc(-r * .2, -r * .1, r * .3, INK); disc(r * .3, r * .1, r * .2, INK); g.globalAlpha = 1; } g.restore();
+  DRAW[k](r * (SIZE[k] || 1) * .82, o.still ? -.35 : Math.sin(t * TAU * hz), s, o.blink, o.still); if (o.soot) { g.globalAlpha = .4; disc(-r * .2, -r * .1, r * .3, INK); disc(r * .3, r * .1, r * .2, INK); g.globalAlpha = 1; } g.restore();
 }
 
 /* ---- sound, all made here ---- */
@@ -429,8 +434,8 @@ const THEME = [
 const VANE = { row: [1.4, 7.6], cross: [5, 8.3], well: [1.6, 7.6], pond: [5, 8.8], line: [6, 6.5], loom: [4.35, 7.9], ring: [5, 4.7], fan: [3.35, 8.1] };
 function measure() {
   const p = getComputedStyle(document.getElementById('probe')); TOP = parseFloat(p.paddingTop) || 0; BOT = parseFloat(p.paddingBottom) || 0; W = innerWidth; H = innerHeight; WIDE = W > H * 1.05;
-  PR = Math.min(2, window.devicePixelRatio || 1) * (slow > 1 ? .7 : 1); cv.width = Math.round(W * PR); cv.height = Math.round(H * PR); U = WIDE ? clamp((H - TOP - BOT) / 700, .72, 1.9) : clamp(Math.min(W / 390, (H - TOP - BOT) / 660), .74, 1.7);
-  const mx = WIDE ? Math.max(20, W * .05) : W * .025; OX = mx; SX = (W - 2 * mx) / 10; OY = TOP + 56 * U; SY = (H - BOT - 52 - OY) / 10.1; R = clamp(Math.min(SX * .62, SY * .68), 13, 46); BG = null; bgKey = '';
+  PR = Math.min(2, window.devicePixelRatio || 1) * (slow > 1 ? .7 : 1); cv.width = Math.round(W * PR); cv.height = Math.round(H * PR); U = WIDE ? clamp((H - TOP - BOT) / 700, .72, 1.9) : clamp(Math.min(W / 390, (H - TOP - BOT) / 660), .74, 1.7); document.getElementById('snd').style.top = Math.max(TOP, TOP + 28 * U - 22) + 'px';
+  const mx = WIDE ? Math.max(20, W * .05) : W * .025; OX = mx; SX = (W - 2 * mx) / 10; OY = TOP + 56 * U; SY = (H - BOT - 52 - (WIDE && H > 600 ? 74 * U : 0) - OY) / 10.1; R = clamp(Math.min(SX * .62, SY * .68), 13, 46); BG = null; bgKey = '';
 }
 /* the ways, in points on the screen */
 function lay(M) {
@@ -444,6 +449,7 @@ function lay(M) {
 function on(i, f) { const G = GEO[i], d = clamp(f, 0, 1) * G.L; let j = 1; while (j < G.c.length - 1 && G.c[j] < d) j++; const a = G.p[j - 1], b = G.p[j], s = G.c[j] - G.c[j - 1] || 1, t = (d - G.c[j - 1]) / s; return { x: mixn(a[0], b[0], t), y: mixn(a[1], b[1], t), dx: (b[0] - a[0]) / s, dy: (b[1] - a[1]) / s }; }
 function trace(i, f0, f1) { const G = GEO[i], a = on(i, f0), b = on(i, f1); g.beginPath(); g.moveTo(a.x, a.y); for (let j = 0; j < G.p.length; j++) if (G.c[j] > f0 * G.L && G.c[j] < f1 * G.L) g.lineTo(G.p[j][0], G.p[j][1]); g.lineTo(b.x, b.y); }
 const NODE = (M, n) => [X(M.at[n][0]), Y(M.at[n][1])];
+const lampAt = (M, n) => { if (n[0] !== 'q') return NODE(M, n); const [x, y] = perchAt(M, n); return [x + R * 1.5, y - R * .75]; };
 const perchAt = (M, n) => { const [x, y] = NODE(M, n); return [x, y + R * .75]; };
 /* a house under every perch, standing on the ground far below */
 function house(M, n, i, T, tw) {
@@ -480,10 +486,10 @@ function para(s, x, y, z, c, al, w, b, lh) { z = Math.max(13, z); font(z, b); co
 let bits = [], bub = [], V = {};
 function burst(x, y, n, cs, sp, z) { if (CALM) n = Math.min(n, 4); for (let i = 0; i < n && bits.length < 160; i++) { const a = Math.random() * TAU, v = (.4 + Math.random()) * sp; bits.push({ x, y, u: Math.cos(a) * v, v: Math.sin(a) * v - sp * .4, k: i % 4, c: cs[i % cs.length], r: z * (.6 + Math.random() * .7), a: Math.random() * TAU, s: (Math.random() - .5) * 8, t: 0, d: .7 + Math.random() * .5 }); } }
 const ringUp = (x, y, r, c, d) => bits.push({ x, y, k: 9, c, r, t: 0, d: d || .5 });
-function speak(id, s, d) { bub = bub.filter(b => b.id !== id); bub.push({ id, s, t: 0, d: d || 1.7 }); if (bub.length > 3) bub.shift(); }
+function speak(id, s, d, up) { bub = bub.filter(b => b.id !== id); bub.push({ id, s, up: up ? 1 : 0, t: 0, d: d || 1.7 }); if (bub.length > 3) bub.shift(); }
 
 /* ---- the lamps ---- */
-function lamp(x, y, st, t, T) { const r = Math.max(9, R * .44); disc(x, y, r + 3 * U, T.i); if (st === 'free') { disc(x, y, r, WHT); ring(x, y, r * .5, r * .28, T.i === INK ? INK : '#1b2036'); } else if (st === 'open') { disc(x, y, r, '#58b368'); poly([x, y - r * .62, x + r * .6, y + r * .1, x - r * .6, y + r * .1], WHT); box(x - r * .17, y, r * .34, r * .6, WHT); } else if (st === 'wait') { disc(x, y, r, WHT); half(x, y, r, Math.PI, YEL); box(x - r, y - r * .1, r * 2, r * .2, INK); } else { disc(x, y, r, RED); box(x - r * .62, y - r * .17, r * 1.24, r * .34, WHT); } }
+function lamp(x, y, st, t, T) { const r = Math.max(9, R * .44); disc(x, y, r + 3 * U, T.i); if (st === 'free') { disc(x, y, r, WHT); ring(x, y, r * .5, r * .28, T.i === INK ? INK : '#1b2036'); } else if (st === 'open') { disc(x, y, r, '#58b368'); poly([x, y - r * .62, x + r * .6, y + r * .1, x - r * .6, y + r * .1], WHT); box(x - r * .17, y, r * .34, r * .6, WHT); } else if (st === 'full') { disc(x, y, r, YEL); box(x - r * .16, y - r * .66, r * .32, r * .8, INK); disc(x, y + r * .46, r * .19, INK); } else if (st === 'wait') { disc(x, y, r, WHT); half(x, y, r, Math.PI, YEL); box(x - r, y - r * .1, r * 2, r * .2, INK); } else { disc(x, y, r, RED); box(x - r * .62, y - r * .17, r * 1.24, r * .34, WHT); } }
 const LCOL = ['#58b368', YEL, ORA, RED];
 function clockOf(f, x, y, r) { const w = clamp(f.w, 0, LATE[3]); if (w < 2.5) return; const L = lvl(f), p = L > 2 ? 1 + .12 * Math.sin(now * 9) : 1; r *= p; disc(x, y, r + 2 * U, INK); disc(x, y, r, WHT); g.beginPath(); g.moveTo(x, y); g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + TAU * w / LATE[3]); g.closePath(); g.fillStyle = L ? LCOL[L] : '#cdbf9f'; g.fill(); }
 function where(S, f) {
@@ -505,7 +511,7 @@ function drawSky(S, dt) {
   for (const f of S.fl) { if (f.i < 0 || f.st === 'gone' || hidden(S, f)) continue; const w = way(S, f), c = KCOL[f.k], n = nextWay(S, f); if (f.st === 'fly') { trace(w.i, f.p / w.len, 1); g.globalAlpha = .62; g.lineWidth = R * .62; g.strokeStyle = c; g.stroke(); g.globalAlpha = 1; } if (n && f.go === 1) { trace(n.i, 0, n.b === f.to && !f.done ? .8 : 1); g.globalAlpha = .62; g.lineWidth = R * .62; g.strokeStyle = c; g.stroke(); g.globalAlpha = .9; g.lineWidth = 3 * U; g.strokeStyle = WHT; g.setLineDash([5 * U, 12 * U]); g.lineDashOffset = -now * 60; g.stroke(); g.setLineDash([]); g.globalAlpha = 1; } else if (n && f.go === 2) { trace(n.i, 0, 1); g.lineWidth = 4 * U; g.strokeStyle = c; g.setLineDash([1, 11 * U]); g.lineDashOffset = -now * 20; g.stroke(); g.setLineDash([]); } }
   if (S.rk) { const [x, y] = zoneSpot(M, S.rk.z), q = S.rk.t / FUSE; if (!S.rk.on) { ring(x, y, R * 1.5, 4 * U, RED); g.beginPath(); g.moveTo(x, y); g.arc(x, y, R * 1.5, -Math.PI / 2, -Math.PI / 2 + TAU * q); g.closePath(); g.globalAlpha = .4; g.fillStyle = RED; g.fill(); g.globalAlpha = 1; const h = (1 - q) * (H - y); poly([x - R * .25, y + h, x, y + h - R * .7, x + R * .25, y + h], RED); box(x - R * .18, y + h, R * .36, R * .8, YEL); disc(x, y + h + R * .95, R * .16 + Math.sin(now * 40) * 2, ORA); } else { const k = clamp((S.rk.t - FUSE) / 2.5, 0, 1); g.globalAlpha = 1 - k * k; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, d = R * (1 + 1.9 * Math.sqrt(k)); mark(i % 3, x + Math.cos(a) * d, y + Math.sin(a) * d, R * .26); } g.globalAlpha = 1; box(x - R * .75, y - R * .14, R * 1.5, R * .28, RED); } }
   /* lamps */
-  for (const n in M.at) if (n[0] === 'h' || n[0] === 'q') { const [x, y] = n[0] === 'q' ? [perchAt(M, n)[0] + R * 1.5, perchAt(M, n)[1] - R * .75] : NODE(M, n), f = S.fl.find(f => { const w = lampOf(S, f); return w && w.a === n; }), ws = M.ways.filter(w => w.a === n), w = f ? lampOf(S, f) : null; let st = 'free'; if (f && f.go === 1) st = 'open'; else if (f && f.go === 2) st = 'wait'; else if (w ? !zfree(S, f, w) : ws.every(w => w.zs.some(z => S.z[z.n]))) st = 'shut'; if (n[0] === 'q' && !f) continue; if (st === 'free' && f && standing(f)) { const p = (now * .9) % 1; ring(x, y, R * (.5 + p * .75), 3 * U, T.i); } lamp(x, y, st, 0, T); }
+  for (const n in M.at) if (n[0] === 'h' || n[0] === 'q') { const [x, y] = lampAt(M, n), f = S.fl.find(f => { const w = lampOf(S, f); return w && w.a === n; }), ws = M.ways.filter(w => w.a === n), w = f ? lampOf(S, f) : null; let st = 'free'; if (f && f.go === 1) st = 'open'; else if (f && f.go === 2) st = 'wait'; else if (w ? !zfree(S, f, w) : ws.every(w => w.zs.some(z => S.z[z.n]))) st = 'shut'; if (st === 'free' && f && barred(S, f)) st = 'full'; if (n[0] === 'q' && !f) continue; if (st === 'free' && f && standing(f)) { const p = (now * .9) % 1; ring(x, y, R * (.5 + p * .75), 3 * U, T.i); } lamp(x, y, st, 0, T); }
   if (S.rule === 'wind') { const [a, b] = VANE[M.id], x = X(a), y = Y(b), q = vaneA; box(x - 2 * U, y, 4 * U, R * 1.3, T.i); disc(x, y, R * 1.15, WHT); ring(x, y, R * 1.15, 3 * U, T.i); g.save(); g.translate(x, y); g.scale(q, 1); box(-R * .75, -R * .1, R * 1.2, R * .2, INK); poly([R * .85, 0, R * .3, -R * .4, R * .3, R * .4], RED); half(-R * .35, -R * .1, R * .36, Math.PI, YEL); disc(-R * .02, -R * .42, R * .2, RED); g.restore(); }
   /* who is coming next */
   const see = has(S, 'glass') ? 7 : 2.2; for (const e of M.edges) { const q = S.plan.slice(S.pi).find(q => q.e === e); if (!q || q.t - S.t > see || S.rule === 'fog') continue; const w = M.ways.find(w => w.a === e), o = on(w.i, 0), a = on(w.i, .4), d = Math.sign(a.x - o.x), top = Math.abs(a.x - o.x) < 5, x = top ? o.x + R * 1.5 : d > 0 ? R * .8 : W - R * .8, y = top ? TOP + 62 * U : o.y - R * 1.5; g.globalAlpha = .5 + .3 * Math.sin(now * 6); flyer(q.k, x, y, R * .5, d || 1, 0, 0, { still: 1 }); g.globalAlpha = 1; }
@@ -525,7 +531,7 @@ function drawSky(S, dt) {
   if (S.rule === 'fog') { for (let i = 0; i < 9; i++) { const side = i % 2 ? W : 0, x = side + Math.sin(now * .25 + i * 2) * W * .05 + (i % 2 ? -1 : 1) * (i % 3) * SX * .5, y = Y(.6 + (i >> 1) * 1.25) + Math.cos(now * .3 + i) * 6; g.globalAlpha = .34; disc(x, y, Math.min(SX * 1.7, SY * 2.4), i % 3 ? '#f4f2ee' : '#dcdad6'); } g.globalAlpha = .3; for (let i = 0; i < 5; i++) disc(W * (.12 + i * .2) + Math.sin(now * .2 + i) * 14, OY - SY * .6, SY * 1.4, '#f4f2ee'); g.globalAlpha = 1; }
   /* the one that never lands */
   if (!S.sh.sky && !B.end) { const p = edgeOne(); flyer('stork', p.x, p.y, 11 * U, p.d, now, 0); }
-  drawBits(dt); for (const b of bub) { b.t += dt; const v = V[b.id] || (b.id === -1 ? edgeOne() : null); if (!v) continue; font(Math.max(13, 13.5 * U), 1); const w = g.measureText(b.s).width + 18 * U, h = 25 * Math.max(U, .95), x = clamp(v.x - w / 2, 6, W - w - 6), y = Math.max(TOP + 52 * U, v.y - R * 1.5 - h), a = clamp((b.d - b.t) * 5, 0, 1) * clamp(b.t * 12, 0, 1); g.globalAlpha = a; rbox(x, y, w, h, 4 * U, INK); poly([clamp(v.x, x + 10, x + w - 10) - 5 * U, y + h - 1, clamp(v.x, x + 10, x + w - 10) + 5 * U, y + h - 1, clamp(v.x, x + 10, x + w - 10), y + h + 7 * U], INK); text(b.s, x + w / 2, y + h * .69, 13.5 * U, WHT, 'center', 1); g.globalAlpha = 1; } bub = bub.filter(b => b.t < b.d && (V[b.id] || b.id === -1));
+  drawBits(dt); for (const b of bub) { b.t += dt; const v = V[b.id] || (b.id === -1 ? edgeOne() : null); if (!v) continue; font(Math.max(13, 13.5 * U), 1); const w = g.measureText(b.s).width + 18 * U, h = 25 * Math.max(U, .95), x = clamp(v.x - w / 2, 6, W - w - 6), y = Math.max(TOP + 52 * U, v.y - R * (1.5 + b.up * 1.6) - h), a = clamp((b.d - b.t) * 5, 0, 1) * clamp(b.t * 12, 0, 1); g.globalAlpha = a; rbox(x, y, w, h, 4 * U, INK); if (!b.up) poly([clamp(v.x, x + 10, x + w - 10) - 5 * U, y + h - 1, clamp(v.x, x + 10, x + w - 10) + 5 * U, y + h - 1, clamp(v.x, x + 10, x + w - 10), y + h + 7 * U], INK); text(b.s, x + w / 2, y + h * .69, 13.5 * U, WHT, 'center', 1); g.globalAlpha = 1; } bub = bub.filter(b => b.t < b.d && (V[b.id] || b.id === -1));
   hud(S, T);
 }
 const edgeOne = () => { const a = now * .55, x = WIDE ? W * .5 + W * .3 : W * .8, y = TOP + 74 * U; return { x: x + Math.cos(a) * 20 * U, y: y + Math.sin(a) * 9 * U, d: -Math.sin(a) > 0 ? 1 : -1 }; };
@@ -535,14 +541,14 @@ let shake = 0;
 function hud(S, T) {
   const y = TOP + 28 * U, r = 11 * U; for (let i = 0; i < 3; i++) cup(20 * U + i * 30 * U + (shake > 0 ? Math.sin(now * 60) * 3 * shake : 0), y, r, clamp(S.tea - i * 3, 0, 3), T);
   /* one bead for everybody who should come down */
-  const n = S.plan.length, x0 = 114 * U, x1 = W - 108, w = x1 - x0, two = w / n < 10 * U, rows = two ? 2 : 1, per = Math.ceil(n / rows), q = Math.min(w / per, 22 * U), z = Math.min(q * .4, 6 * U), sx = (x0 + x1) / 2 - q * (per - 1) / 2; for (let k = 0; k < rows; k++) line(sx - q * .6, y + (k - (rows - 1) / 2) * 15 * U, sx + q * (per - .4), y + (k - (rows - 1) / 2) * 15 * U, 1.6 * U, T.i);
+  const n = S.plan.length, x0 = 114 * U, x1 = W - 108, w = x1 - x0, two = w / n < 10 * U, rows = two ? 2 : 1, per = Math.ceil(n / rows), q = Math.min(w / per, 22 * U), z = Math.min(q * .4, 6 * U), sx = (x0 + x1) / 2 - q * (per - 1) / 2; g.globalAlpha = .88; rbox(sx - q * .9, y - (rows > 1 ? 18 : 12) * U, q * (per + .8), (rows > 1 ? 36 : 24) * U, 8 * U, T.p); g.globalAlpha = 1; for (let k = 0; k < rows; k++) line(sx - q * .6, y + (k - (rows - 1) / 2) * 15 * U, sx + q * (per - .4), y + (k - (rows - 1) / 2) * 15 * U, 1.6 * U, T.i);
   for (let i = 0; i < n; i++) { const k = i / per | 0, x = sx + (i % per) * q, yy = y + (k - (rows - 1) / 2) * 15 * U, l = S.log[i]; if (l) { const pop = i === S.log.length - 1 ? 1 + clamp(.4 - (S.t - S.last), 0, .4) * 2.4 : 1; disc(x, yy, z * pop + 1.2 * U, T.i); disc(x, yy, z * pop, l[2] > 1 ? GRY : MARKC[l[1]]); } else { disc(x, yy, z * .72, T.p); ring(x, yy, z * .72, 1.4 * U, T.i); } }
   const mx = W - 74; for (let i = 0; i < 4; i++) box(mx - 9 + (i % 2) * 11, y - 9 + (i >> 1) * 11, 8, 8, T.i); hot(mx - 22, y - 22, 44, 44, () => visit('map'), 'towers', 1);
-  if (S.rule === 'night') { const l = 2 - lit(S).length; for (let i = 0; i < 2; i++) { const x = 20 * U + i * 24 * U, yy = TOP + 60 * U; disc(x, yy + 3 * U, 7.5 * U, i < l ? YEL : '#3a4268'); poly([x - 6 * U, yy, x, yy - 12 * U, x + 6 * U, yy], i < l ? YEL : '#3a4268'); } }
+  if (S.rule === 'night') { const l = 2 - lit(S).length; for (let i = 0; i < 2; i++) { const x = 20 * U + i * 24 * U, yy = TOP + 60 * U; disc(x, yy + 3 * U, 7.5 * U, i < l ? YEL : '#8b93b8'); poly([x - 6 * U, yy, x, yy - 12 * U, x + 6 * U, yy], i < l ? YEL : '#8b93b8'); if (i >= l) { disc(x, yy + 3 * U, 5 * U, T.p); poly([x - 3.4 * U, yy, x, yy - 7.5 * U, x + 3.4 * U, yy], T.p); } } }
   if (S.t < 3.4 && S.sh.i > 0 && !still) { const a = clamp((3.4 - S.t) * 2, 0, 1) * clamp(S.t * 3, 0, 1), s = S.sh.n, z = 24 * U; g.globalAlpha = a; font(z, 1); const tx = Math.min(W - 40, g.measureText(s).width + 36 * U), yy = Y(4.35); box(W / 2 - tx / 2, yy - z * 1.15, tx, z * 1.75, INK); text(s, W / 2, yy + z * .02, z, WHT, 'center', 1, tx - 24 * U); g.globalAlpha = 1; }
 }
 /* a drawn hand that shows a new move once */
-function hand(x, y) { const p = Math.abs(Math.sin(now * 3)), d = (1 - p) * R * .6; ring(x, y, R * (.7 + (1 - p) * .5), 3 * U, INK); g.save(); g.translate(x + d * .5, y + d); g.rotate(-.35); const u = Math.max(9, R * .42); g.lineJoin = 'round'; g.lineWidth = 3 * U; g.strokeStyle = INK; rbox(-u * .42, 0, u * .84, u * 3, u * .42, WHT); g.stroke(); rbox(-u * .42, u * 1.7, u * 2.5, u * 2, u * .55, WHT); g.stroke(); box(-u * .36, u * 1.5, u * .72, u * 1.2, WHT); for (let i = 0; i < 2; i++) line(u * (.75 + i * .65), u * 1.75, u * (.75 + i * .65), u * 2.5, 2.2 * U, INK); rbox(-u * .3, u * 3.6, u * 2.2, u * .8, 2, BLU); g.stroke(); g.restore(); }
+function hand(x, y) { const p = Math.abs(Math.sin(now * 3)), d = (1 - p) * R * .6; ring(x, y, R * (.7 + (1 - p) * .5), 3 * U, INK); g.save(); g.translate(x + R * .45 + d * .5, y + R * .75 + d); g.rotate(-.35); const u = Math.max(9, R * .42); g.lineJoin = 'round'; g.lineWidth = 3 * U; g.strokeStyle = INK; rbox(-u * .42, 0, u * .84, u * 3, u * .42, WHT); g.stroke(); rbox(-u * .42, u * 1.7, u * 2.5, u * 2, u * .55, WHT); g.stroke(); box(-u * .36, u * 1.5, u * .72, u * 1.2, WHT); for (let i = 0; i < 2; i++) line(u * (.75 + i * .65), u * 1.75, u * (.75 + i * .65), u * 2.5, 2.2 * U, INK); rbox(-u * .3, u * 3.6, u * 2.2, u * .8, 2, BLU); g.stroke(); g.restore(); }
 
 /* ---- the state ---- */
 const KEY = 'storks-1', CALMQ = matchMedia('(prefers-reduced-motion:reduce)'); let CALM = CALMQ.matches; CALMQ.addEventListener('change', () => { CALM = CALMQ.matches; });
@@ -569,11 +575,11 @@ const EDGE = ['…', 'it nods', 'it goes on circling', 'it looks this way', 'it 
 /* what happened, seen and heard */
 function heard(e) {
   const f = e.f, v = f && V[f.id], x = v ? v.x : W / 2, y = v ? v.y : H / 2, tw = S.sh.tw, k = e.k; if (v && !['in', 'hold'].includes(k)) v.sq = k === 'land' ? -.35 : .22;
-  if (k === 'land') { const [a, b] = perchAt(S.M, f.to), i = S.M.perches.indexOf(f.to); SND.land(Math.max(1, e.x), tw); ringUp(a, b, R * (e.x > 4 ? 2 : 1.3), MARKC[i]); burst(a, b - R * .3, f.L > 1 ? 3 : e.x % 5 === 0 && e.x ? 18 : 6, [MARKC[i], WHT, INK], 90 * U, R * .2); if (e.x > 1 && e.x % 5 === 0) speak(f.id, e.x + ' in a row', 1.5); else if (f.L > 1) speak(f.id, oneOf(LINES.cold)); if (S.down === 1 && S.sh.i === 0) speak(f.id, 'thank you, tower', 2.2); }
+  if (k === 'land') { const [a, b] = perchAt(S.M, f.to), i = S.M.perches.indexOf(f.to); SND.land(Math.max(1, e.x), tw); ringUp(a, b, R * (e.x > 4 ? 2 : 1.3), MARKC[i]); burst(a, b - R * .3, f.L > 1 ? 3 : e.x % 5 === 0 && e.x ? 18 : 6, [MARKC[i], WHT, INK], 90 * U, R * .2); if (e.x > 1 && e.x % 5 === 0) speak(f.id, e.x + ' in a row', 1.5, 1); else if (f.L > 1) speak(f.id, oneOf(LINES.cold)); if (S.down === 1 && S.sh.i === 0) speak(f.id, 'thank you, tower', 2.2); }
   else if (k === 'open' || k === 'promise' || k === 'shut' || k === 'off' || k === 'sail') { SND[k](); if (k === 'sail') ringUp(x, y, R, WHT, .35); }
   else if (k === 'late') { SND.late(); speak(f.id, oneOf(LINES.late), 1.1); } else if (k === 'hi') { SND.hi(); speak(f.id, oneOf(LINES.hi[f.k]), 1.1); } else if (['wake', 'told', 'bolt', 'dark', 'nap'].includes(k)) { SND[k](); if (k !== 'nap') speak(f.id, oneOf(LINES[k]), 1.2); }
   else if (['wrong', 'knot', 'lost', 'missed', 'soot', 'cold'].includes(k)) { if (e.x) { shake = 1; for (let i = 0; i < e.x; i++) burst(20 * U + 30 * U * clamp((S.tea + i) / 3 | 0, 0, 2), TOP + 34 * U, 3, [ORA], 70 * U, 3.5 * U); } if (k !== 'cold') SND[k](); else SND.cold(); if (LINES[k]) speak(f.id, oneOf(LINES[k]), 1.6); if (k === 'knot') burst(x, y, 22, [WHT, INK, KCOL[f.k], WHT], 150 * U, R * .24); if (k === 'lost') burst(x, y, 8, [KCOL[f.k], WHT], 110 * U, R * .2); }
-  else if (k === 'huff') bits.push({ x, y, u: 0, v: -260 * U, k: 1, c: RED, r: R * .4, a: 0, s: 3, t: 0, d: 1 }); else if (k === 'in') { if (S.rule === 'fog') SND.bell(S.M.edges.indexOf(f.e)); }
+  else if (k === 'after') speak(f.id, oneOf(LINES.after), 1); else if (k === 'huff') bits.push({ x, y, u: 0, v: -260 * U, k: 1, c: RED, r: R * .4, a: 0, s: 3, t: 0, d: 1 }); else if (k === 'in') { if (S.rule === 'fog') SND.bell(S.M.edges.indexOf(f.e)); }
   else if (k === 'lift') { ringUp(x, y + R * .5, R * .8, WHT, .4); bits.push({ x, y, u: (v ? v.d : 1) * 60 * U, v: -330 * U, k: 3, c: KCOL[f.k], r: R * .45, a: 0, s: 2, t: 0, d: .8 }); puff(.2, .1, 900, 0, 1, 1800); }
   else if (k === 'fuse') SND.fuse(); else if (k === 'bang') { SND.bang(); const [a, b] = zoneSpot(S.M, e.x); burst(a, b, 26, [RED, BLU, YEL, WHT], 200 * U, R * .25); } else if (k === 'vane') SND.vane(); else if (k === 'pour') SND.pour();
   else if (k === 'fin') { finT = .01; SND.fin(tw); } else if (k === 'dry') { finT = .01; SND.dry(); }
@@ -584,7 +590,7 @@ function settle() {
   if (g0) {
     B.lost = 0; if (sh.sky) { B.skies++; B.sky++; } else { r.first = !(r.old & 1); B.got[sh.i] = r.old | g0; if (!B.art[sh.i] || pop(g0) >= pop(r.old)) B.art[sh.i] = r.art; if (B.at === sh.i) B.at++; }
     const free = FINDS.map((_, i) => i).filter(i => !B.finds.includes(i)); if (free.length && sh.i > 0 && (B.dry >= 2 || Math.random() < .5)) { r.find = free[Math.random() * free.length | 0]; B.finds.push(r.find); B.dry = 0; } else if (sh.i > 0) B.dry = Math.min(9, B.dry + 1);
-    if (r.first && [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 31, 33].includes(sh.i)) { const l = Object.keys(TOOLS).filter(t => !B.tools.includes(t)), o = []; while (o.length < 3 && l.length) o.push(l.splice(Math.random() * l.length | 0, 1)[0]); if (o.length && !B.offer) B.offer = o; }
+    offer(B, Math.random);
   } else B.lost = Math.min(99, B.lost + 1);
   if (slots(B) > s0) r.slot = slots(B); res = r; save(); show('done');
 }
@@ -617,7 +623,7 @@ const CARD = {
     const w2 = (tw - 8 * U) / 2; btn(tx, a.b - h2, w2, h2, r.lose || r.g === 7 || sh.sky ? 'towers' : 'once more', () => { SND.tap(); if (r.lose || r.g === 7 || sh.sky) visit('map'); else { B.plays++; begin(which); } }); btn(tx + w2 + 8 * U, a.b - h2, w2, h2, 'window sill', () => { SND.tap(); visit('sill'); });
   },
   offer(t) {
-    const T = sheet(2), a = area(), n = B.offer ? B.offer.length : 0; text('one of these for the window sill', W / 2, a.y + 26 * U, 21 * U, T.i, 'center', 1, a.w); const top = a.y + 48 * U, H2 = a.b - top; (B.offer || []).forEach((k, i) => { const w = WIDE ? (a.w - 28 * U * (n - 1)) / n : a.w, h = WIDE ? Math.min(H2, 360 * U) : Math.min(150 * U, (H2 - 14 * U * (n - 1)) / n), x = WIDE ? a.x + i * (w + 28 * U) : a.x, y = WIDE ? top + (H2 - h) / 2 : top + i * (h + 14 * U), c = MARKC[i % 3]; box(x + 5 * U, y + 5 * U, w, h, 'rgba(0,0,0,.18)'); box(x, y, w, h, WHT); if (WIDE) { box(x, y, w, h * .55, c); disc(x + w / 2, y + h * .275, h * .2, WHT); glyph(TOOLART[k], x + w / 2, y + h * .275, h * .014); text(TOOLS[k].n, x + w / 2, y + h * .7, 21 * U, INK, 'center', 1, w - 20); para(TOOLS[k].does, x + w / 2, y + h * .8, 15.5 * U, INK, 'center', w - 36 * U); } else { box(x, y, h * .8, h, c); disc(x + h * .4, y + h / 2, h * .3, WHT); glyph(TOOLART[k], x + h * .4, y + h / 2, h * .021); text(TOOLS[k].n, x + h * .8 + 14 * U, y + h * .36, 19 * U, INK, 'left', 1, w - h * .8 - 24 * U); para(TOOLS[k].does, x + h * .8 + 14 * U, y + h * .36 + 23 * U, 15 * U, INK, 'left', w - h * .8 - 26 * U); } hot(x, y, w, h, () => { if (!B.offer) return; B.tools.push(k); if (B.on.length < slots(B)) B.on.push(k); B.offer = null; SND.find(); save(); visit('sill'); pick = k; }, TOOLS[k].n); });
+    const T = sheet(2), a = area(), n = B.offer ? B.offer.length : 0; text('one of these for the window sill', W / 2, a.y + 26 * U, 21 * U, T.i, 'center', 1, a.w); const top = a.y + 48 * U, H2 = a.b - top; (B.offer || []).forEach((k, i) => { const w = WIDE ? (a.w - 28 * U * (n - 1)) / n : a.w, h = WIDE ? Math.min(H2, 360 * U) : Math.min(150 * U, (H2 - 14 * U * (n - 1)) / n), x = WIDE ? a.x + i * (w + 28 * U) : a.x, y = WIDE ? top + (H2 - h) / 2 : top + i * (h + 14 * U), c = MARKC[i % 3]; box(x + 5 * U, y + 5 * U, w, h, 'rgba(0,0,0,.18)'); box(x, y, w, h, WHT); if (WIDE) { box(x, y, w, h * .55, c); disc(x + w / 2, y + h * .275, h * .2, WHT); glyph(TOOLART[k], x + w / 2, y + h * .275, h * .014); text(TOOLS[k].n, x + w / 2, y + h * .7, 21 * U, INK, 'center', 1, w - 20); para(TOOLS[k].does, x + w / 2, y + h * .8, 15.5 * U, INK, 'center', w - 36 * U); } else { box(x, y, h * .8, h, c); disc(x + h * .4, y + h / 2, h * .3, WHT); glyph(TOOLART[k], x + h * .4, y + h / 2, h * .021); text(TOOLS[k].n, x + h * .8 + 14 * U, y + h * .36, 19 * U, INK, 'left', 1, w - h * .8 - 24 * U); para(TOOLS[k].does, x + h * .8 + 14 * U, y + h * .36 + 23 * U, 15 * U, INK, 'left', w - h * .8 - 26 * U); } hot(x, y, w, h, () => { if (!B.offer) return; B.tools.push(k); if (B.on.length < slots(B)) B.on.push(k); B.offer = null; SND.find(); offer(B, Math.random); save(); if (B.offer) { show('offer'); return; } visit('sill'); pick = k; }, TOOLS[k].n); });
   },
   map() {
     const T = sheet(page), a = area(), tw = TOWERS[page], nh = navRow(a, 'map'), open = page === 0 || B.at >= SHIFTS.findIndex(s => s.tw === page), z = 26 * U; text(tw.n, W / 2, a.y + 24 * U, z, T.i, 'center', 1, a.w - 110 * U); text(open ? tw.says : 'not yet', W / 2, a.y + 46 * U, 15 * U, T.i, 'center', 0, a.w); const ar = (d, x) => { const on1 = page + d >= 0 && page + d < 7; g.globalAlpha = on1 ? 1 : .2; poly(d < 0 ? [x + 10 * U, a.y + 4 * U, x + 10 * U, a.y + 30 * U, x - 9 * U, a.y + 17 * U] : [x - 10 * U, a.y + 4 * U, x - 10 * U, a.y + 30 * U, x + 9 * U, a.y + 17 * U], T.i); g.globalAlpha = 1; hot(x - 26 * U, a.y - 10 * U, 52 * U, 54 * U, () => turn(d), d < 0 ? 'tower before' : 'next tower'); }; ar(-1, a.x + 16 * U); ar(1, a.x + a.w - 16 * U);
@@ -651,7 +657,7 @@ function ending() {
   if (s === 1) { const k = ease(clamp(q / 4.5, 0, 1)), an = E.a + q * .7 * (1 - k); bx = mixn(cx + Math.cos(an) * W * .27 * (1 - k), sx, k); by = mixn(cyy + Math.sin(an) * S0 * .07, sy, k * k * (2 - k)); z = br * (.5 + .5 * k); dir = bx < sx + 2 ? 1 : -1; tilt = .3 * Math.sin(k * Math.PI); if (q > 4.6) { E.s = 2; E.t = 0; SND.land(1, 0); SND.clink(); burst(sx, sy + br, 10, [WHT, YEL], 90 * U, 4 * U); } } else if (s > 1) { bx = sx; by = sy; z = br; dir = 1; still1 = q > .7; tilt = s === 2 && q < .8 ? Math.sin(now * 38) * .13 : 0; }
   flyer('stork', bx, by, z, dir, now, 0, { tilt, still: still1, blink: (now % 3.4) < .1 }); if (s < 4) { const px = s >= 2 ? sx + br * 1.25 : bx, py = s >= 2 ? ty - S0 * .045 : by + z * 1.05, pr = z * .38; if (s < 2) line(bx, by + z * .3, px, py, 1.5 * U, PAP); if (s === 3) { const k = clamp(q * 1.5, 0, 1); box(px - pr, py - pr + pr * 2 * k * .2, pr * 2, pr * 2 * (1 - k * .8), YEL); } else { box(px - pr, py - pr, pr * 2, pr * 2, YEL); box(px - pr * .15, py - pr, pr * .3, pr * 2, RED); box(px - pr, py - pr * .15, pr * 2, pr * .3, RED); } E.px = px; E.py = py; }
   if (s === 3 && q > 1.2) { E.s = 4; E.t = 0; [0, 4, 7, 12, 16, 19].forEach((n, i) => tone(262 * 2 ** (n / 12), 1.4, .12, 'triangle', i * .16)); B.end = 1; sndB.classList.remove('night'); save(); }
-  const c = day > .5 ? INK : PAP, wy = TOP + 60 * U + S0 * .02, wd = Math.min(W - 40 * U, 560 * U); const says = s === 0 ? (q > 1.4 ? 'everybody is down. almost.' : '') : s === 1 ? '' : s === 2 ? 'for whoever looks up' : s === 4 ? 'a second cup.' : '';
+  const c = day > .5 ? INK : PAP, wy = TOP + 60 * U + S0 * .02, wd = Math.min(W - 40 * U, S0 * .5, 560 * U); const says = s === 0 ? (q > 1.4 ? 'everybody is down. almost.' : '') : s === 1 ? '' : s === 2 ? 'for whoever looks up' : s === 4 ? 'a second cup.' : '';
   const wz = Math.max(TOP + 34 * U, Math.min(wy + S0 * .13, ty - S0 * .2 - 62 * U)); if (says) { text(says, W / 2, s === 0 ? TOP + 60 * U : wz, 24 * U, c, 'center', 1, wd); } if (s === 4 && q > 1.6) para('it had been circling since your first day. nobody had ever asked it down.', W / 2, wz + 28 * U, 16 * U, c, 'center', wd);
   drawBits(0.016);
   if (s === 0) { hot(0, 0, W, H, () => { E.s = 1; E.t = 0; E.a = now * .7; wake(); SND.open(); SND.sail(); }, 'the one at the edge'); if (q > 2.4) hand(bx, by + z); }
@@ -673,7 +679,7 @@ let P = null;
 const at = (x, y, b) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
 const under = (x, y) => { for (let i = buttons.length - 1; i >= 0; i--) if (at(x, y, buttons[i])) return buttons[i]; return null; };
 function aimed(x, y) {
-  let best = null, bd = 54 * Math.max(1, U); for (const f of S.fl) { if (f.st === 'gone' || f.st === 'edge') continue; const v = V[f.id]; if (!v) continue; const can = lampOf(S, f) || f.nap || (FLY[f.k].sit && f.st === 'perch'), d = Math.hypot(v.x - x, v.y - y) + (can ? 0 : 16); if (d < bd) { bd = d; best = f; } const w = lampOf(S, f); if (w && w.a[0] === 'h') { const [a, b] = NODE(S.M, w.a), e = Math.hypot(a - x, b - y) + 3; if (e < bd) { bd = e; best = f; } } } return best;
+  let best = null, bd = 54 * Math.max(1, U); for (const f of S.fl) { if (f.st === 'gone' || f.st === 'edge') continue; const v = V[f.id]; if (!v) continue; const can = lampOf(S, f) || f.nap || (FLY[f.k].sit && f.st === 'perch'), d = Math.hypot(v.x - x, v.y - y) + (can ? 0 : 16); if (d < bd) { bd = d; best = f; } const w = lampOf(S, f); if (w) { const [a, b] = lampAt(S.M, w.a), e = Math.hypot(a - x, b - y) + 3; if (e < bd) { bd = e; best = f; } } } return best;
 }
 function act(f) { undo = { S: copy(S), seen: { ...B.seen } }; const r = tap(S, f.id); if (r) { if (r === 'wake' || r === 'told') B.seen[r] = 1; else if (r === 'open' || r === 'promise') { B.seen.tap = 1; if (f.st === 'perch') B.seen.out = 1; if (FLY[f.k].glide) B.seen.paper = 1; } } drain(); }
 function drain() { const l = S.ev; S.ev = []; for (const e of l) heard(e); }
@@ -683,10 +689,10 @@ cv.addEventListener('pointerdown', e => {
   const p = edgeOne(); if (S.rule === 'wind') { const [a, c] = VANE[S.M.id]; if (Math.hypot(X(a) - x, Y(c) - y) < Math.max(40, R * 1.5)) { undo = { S: copy(S), seen: { ...B.seen } }; vane(S); B.seen.vane = 1; drain(); return; } }
   const f = aimed(x, y); if (f) act(f); else { if (!S.sh.sky && !B.end && Math.hypot(p.x - x, p.y - y) < 34 * U) { speak(-1, oneOf(EDGE), 1.8); SND.hi(); } else ringUp(x, y, 10 * U, THEME[S.sh.tw].i, .3); }
 });
-const takeBack = () => { if (!P || P.off) return; P.off = true; pressed = null; if (undo && !panel) { S = undo.S; B.seen = undo.seen; bub = []; finT = 0; } undo = null; if (!panel && S && !S.over) still = P.was || began0; };
+const takeBack = stop => { if (!P || P.off) return; P.off = true; pressed = null; if (undo && !panel) { S = undo.S; B.seen = undo.seen; bub = []; finT = 0; } undo = null; if (!panel && S && !S.over) still = P.was || (stop === 1 && began0); };
 addEventListener('pointermove', e => { if (!P || e.pointerId !== P.id || P.off) return; const dx = Math.abs(e.clientX - P.x), dy = Math.abs(e.clientY - P.y); if (performance.now() - P.t < 250 && dy > 8 && dy > dx) takeBack(); else if (P.b && Math.max(dx, dy) > 14) pressed = null; });
 addEventListener('pointerup', e => { if (!P || e.pointerId !== P.id) return; const p = P; P = null; undo = null; pressed = null; if (p.off) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; if (panel && panel.k === 'map' && Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.3) { turn(dx < 0 ? 1 : -1); return; } if (p.b && Math.abs(dx) < 20 && Math.abs(dy) < 20) { if (!panel) SND.tap(); p.b.fn(); } });
-addEventListener('pointercancel', e => { if (!P || e.pointerId !== P.id) return; takeBack(); P = null; });
+addEventListener('pointercancel', e => { if (!P || e.pointerId !== P.id) return; takeBack(1); P = null; });
 /* keys, for a computer */
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key; if (k === 'm' || k === 'M') { if (!e.repeat) sndB.click(); return; } if (document.activeElement === sndB && (k === ' ' || k === 'Enter')) return; wake();

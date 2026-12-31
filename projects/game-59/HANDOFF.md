@@ -15,10 +15,11 @@ Traffic control for storks, one at a time. Finished and played to its ending by 
 
 ## Who has looked at it
 
-- Nobody but its maker so far. Nobody has played it on a real phone or listened to its sound.
-- A program that sends pointer events to the real page, with a pause of 0.25 seconds or more between taps and the clock sped up, reached the ending and went on into new skies at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom), 1280 x 800 and 1920 x 1080. The first three were reloaded again and again on the way. No page errors, nothing won was lost.
+- Gemini, through AI Studio, on 31 December 2026 (code, pictures and a recording): 18 findings, 10 real, 6 partly, 2 wrong or nearly so. What was real is fixed. A second review is still out.
+- Nobody has played it on a real phone or listened to its sound.
+- A program that sends pointer events to the real page, with a pause of 0.25 seconds or more between taps and the clock sped up, reached the ending and went on into new skies at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom), 1280 x 800 and 1920 x 1080. In a run just before, the first three were also reloaded again and again on the way. No page errors, nothing won was lost.
 - An earlier version, before the main rule and the timetables were corrected, also did so at 844 x 390.
-- Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game from seven places in the middle of a shift and out of a hold, and from the choice of a new thing, the towers, the window sill and the ending. Coming back, everything stood as it was. The screen after a shift was not tried this way.
+- Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game from seven places in the middle of a shift and out of a hold, and from the choice of a new thing, the towers, the window sill, the screen after a won and a lost shift, and the ending. Coming back, everything stood as it was.
 
 ## How long it is
 
@@ -26,11 +27,11 @@ Eight whole games by each kind of simulated player, by the rules alone, with 12 
 
 | Player | Time to the ending | Most losses in a row | Shifts with all three marks at the first win |
 | --- | --- | --- | --- |
-| Skilled | about 49 minutes | 0 | 28 to 33 of 36 |
-| Average | 49 to 51 minutes | 1 | 21 to 27 |
-| Careless | 52 to 63 minutes | 6 | 17 to 22 |
+| Skilled | about 49 minutes | 0 | 31 to 34 of 36 |
+| Average | 49 to 51 minutes | 1 | 23 to 27 |
+| Careless | 51 to 59 minutes | 6 | 15 to 24 |
 
-Real people may be faster or slower. These figures were taken just before two late shifts (23 and 31) were given new timetables.
+Real people may be faster or slower.
 
 ## What is still weak
 
@@ -45,6 +46,7 @@ Real people may be faster or slower. These figures were taken just before two la
 - `TT` in the rules: the gap and seed of every timetable were searched for by a program. After any change to the rules, run `test/check.mjs`; it says which can no longer be flown.
 - Only taps. No up or down input, no scrolling. The towers are pages, turned with arrows or a slide sideways.
 - A tap acts on touch down. If the finger moves 8 points up or down within a quarter of a second, or the feed takes it (`pointercancel`), the state from before the tap is put back (`undo`). Buttons between shifts act when the finger lifts.
+- A lamp turns yellow with an exclamation mark when the pond behind it is taken (`barred`). Sending somebody there anyway is allowed, and ends in a tangle.
 - A promised piece of sky (`go` is 2) is not a free one (`go` is 1).
 
 ## Notes for moving it into the app
