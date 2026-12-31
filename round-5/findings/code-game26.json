@@ -1,0 +1,6 @@
+{
+ "reviewer": "code-game26",
+ "summary": "Read the entire change.diff and verified all changed sections of round-5/game/index.html (lines 95-245 and 545-724). All six Round 4 findings are fixed and no new player-facing faults were found.",
+ "notes": "1. First tap as the Captain counted as a mistake: fixed (capTap now returns early after setting s.started=true when !s.started, so the starting tap/key never triggers cmiss or +5 mirth). 2. Ambassador's telescope came back without a warning: fixed (moveW now transitions wipe -> tell for TELL(w) seconds with a '?' badge, flickering spotlight, and warned() matching sees(), while sees() and dwell remain off during tell). 3. Sleeve card lost by Again or a reload: fixed (start() now checks meta.offer and opens offer(() => start(i, f)) before beginning or replaying any scene, and takeCard clears meta.offer so no card is lost or offered twice). 4. Sleeve cards swapped mid-scene: fixed (begin() now snapshots m.worn into wore for s.has, and sleeveCard tells the player changes count from the next scene). 5. Time running on after a swipe on duty: fixed (undo() and pause() now set waiting=CP.started in Captain mode, capTick freezes capStep while waiting, and down()/keydown resume cleanly). 6. Painter seeing in the dark: fixed (moveW now guards art's inking, w.miss increment, and take() with !s.dark).",
+ "findings": []
+}

@@ -1,0 +1,39 @@
+{
+ "reviewer": "visual-game26",
+ "summary": "In round 5, inspected all 9 provided staged pictures (staged-1 through staged-9) plus live phone (390x844) and laptop (1280x800) runs covering Day 1 Morning, ready-to-laugh state, win card, perk choice, Day 1 hub, populated Sleeve page 2 (phone), Book page 2 (laptop), and Day 1 Noon (plus live front-facing Captain stare). Did not reach live Evening or Days 2-7 stages beyond the staged pictures, or any final ending screen.",
+ "notes": "Status of all 10 round-4 findings: (1) Cut-off lower halves of guards on laptop — left on purpose (checked staged-7.png and visual-game26-1.png). (2) Captain's '?' alert and trick-catching pose hard to read — fixed: '?' is now a bold red-circled badge with yellow '?' (checked staged-9.png) and the Captain turns full-front with shockburst rays, 'What is THIS?', and the trick flying to him (checked staged-8.png). (3) Watchers blend into dark background in dark stage — fixed: bright glowing yellow eyes now show clearly through the dark and over hat props (checked staged-3.png). (4) Top amusement meter overlaps throne arch and collides with bunting; laptop HUD buttons float over bunting — partly fixed: the throne arch now sits cleanly below the bar on laptop (checked staged-7.png and visual-game26-1.png) and live 390x844 phone, but HUD buttons and bar still sit over the busy zigzag bunting on both laptop and phone, and the throne peak still slightly touches the bar/first heart in staged-1.png (visual-game26-2.png). (5) Hub dialog overlaps corner pips, crops Captain hat, crowds 'Morning' — fixed: corner pips removed, Captain's hat fits with headroom, and 'Morning' has clean padding (checked live phone and laptop hub captures). (6) Perk dialog overlaps bottom-right spade pip — fixed: corner pips removed cleanly (checked live phone and laptop perk captures). (7) 'Tap the King' hand blends into beard and full-meter hearts stay grey — fixed: hand is bright yellow and earned hearts turn bright gold (checked visual-game26-3.png and live laptop ready capture). (8) Celebration pair callout text overlaps Captain — left on purpose (checked staged-2.png). (9) Mirrored upside-down hat props clip off bottom edge on phone — not fixed: upside-down flowerpot and balloons still clip at the bottom edge of 390x844 phone (checked visual-game26-3.png and visual-game26-4.png). (10) 'A flowerpot' caption nearly flush with left red border on phone win card — fixed: wraps onto two lines with generous left margin (checked live phone win card).",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Gameplay HUD (laptop 1280x800 and staged-1.png)",
+   "line": null,
+   "title": "Top HUD buttons and amusement bar still collide with the zigzag bunting; throne peak still touches bar in staged-1",
+   "scenario": "Across the top of visual-game26-1.png (live laptop 1280x800 Day 1 Noon), although the King's throne arch now clears the bottom of the amusement bar, the bar itself along with the floating deck button (top-left of center) and sound button (top-right of center) still sit squarely over the busy red-and-white zigzag bunting with no clean header band or corner anchoring. In visual-game26-2.png (staged-1.png), the top spade peak of the King's throne arch also still touches the bottom edge of the first gold heart and bar.",
+   "pictures": [
+    "visual-game26-1.png",
+    "visual-game26-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "staged-1.png (sleeping Captain stage, phone)",
+   "line": null,
+   "title": "Stray upside-down crescent moon and green sliver appear at the bottom edge of the screen",
+   "scenario": "At the bottom edge of visual-game26-2.png (staged-1.png), under guard 4 on the red-and-white checkered floor, an upside-down yellow crescent moon with sparkles (mirroring the sleeping Captain's moon) sticks up and is clipped in half at the bottom edge, and a tiny stray green sliver appears below guard 2's mirrored red circle. Because the crescent moon belongs to the watcher rather than a playing-card guard prop, seeing a half-clipped moon poking out of the floor looks like a rendering leak.",
+   "pictures": [
+    "visual-game26-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Day 1 Morning & Painter stage (phone 390x844)",
+   "line": null,
+   "title": "Mirrored upside-down hat props still clip off the bottom edge on phone",
+   "scenario": "At the bottom edge of visual-game26-3.png (live phone 390x844 Day 1 Morning with all five guards tricked), the upside-down flowerpot mirrored below guard 2 has its flower completely cut off below the bottom of the viewport so only the brown pot shows. Similarly, at the bottom-right of visual-game26-4.png (staged-4.png), the upside-down bunch of balloons mirrored below guard 4 clips off the bottom edge of the screen.",
+   "pictures": [
+    "visual-game26-3.png",
+    "visual-game26-4.png"
+   ]
+  }
+ ]
+}

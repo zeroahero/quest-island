@@ -1,0 +1,54 @@
+{
+ "reviewer": "break-game26b",
+ "summary": "Played on phone (390x844) and laptop (1280x800) with touch, mouse, and keyboard across Day 1 (fresh start), Day 4 (The picture gallery / The painter), Day 5 (The hall of mirrors / The twins), Day 6 (The clock hall, at night / His mother), Day 7 (The birthday / Everybody), Feast days, Be the Captain, and the Row, Sleeve, and Book menus. Did not play through every Morning/Noon/Evening dare to full completion or unlock all Sleeve/Book entries.",
+ "notes": "1) First load on phone: With no title screen or text, I saw a King on a throne, a lit candle on the left, a pacing Captain behind five playing-card guards, a top bar with three grey hearts, and a yellow pointing hand on the 4th guard. I thought I was meant to tap the 4th guard. 2) First uncertainty: Tapping only made the middle guard briefly reach over and stop, while a circular ring animated around the yellow hand's fingertip; I realized it wanted a press-and-hold. Holding lit three yellow diamonds (pips) on the 4th guard's belt, put a bird's nest on his head, and made the King raise his hand to his ear with rays and a yellow segment in the top bar. 3) Second uncertainty: After releasing, a very similar yellow hand with a circular ring appeared on the King. Thinking it was another hold, I held on the King and nothing happened until I released; it was actually a tap. Tapping after one guard only nudged the red bar slightly, and it was not immediately clear without instructions that you can prank multiple guards (even reaching all the way to the 1st and 5th guards, or yourself) before tapping the King for a bigger burst, nor how the Captain's warning (?) worked until he stopped to look. 4) First time I felt I had done well: Pranking two guards in a row (4th and 2nd) and then tapping the King triggered 'MMBFFF! A FIT OF HICCUPS!', flying playing cards, and lit the first heart gold. 5) Where giving no instructions fails: The hold-on-guard and tap-on-King hand prompts look too similar at a glance, causing a tap/hold mix-up on both steps, and discovering that you can prank your own middle card (or combo multiple guards before tapping the King) relies on trial and error.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Phone gameplay — mid-hold quick swipe up",
+   "line": null,
+   "title": "Quick upward swipe in the middle of an active hold does not release the hold",
+   "scenario": "On phone (390x844), start Day 1 Morning and press and hold on the 4th guard (275,700) for 600ms–900ms until the middle guard's arm is extended and filling pips. Then perform a fast upward swipe (250px up in 75ms from y=700 to y=450, or 160px up in 80ms) before lifting the finger. Saw: While a quick swipe up at the very start of a touch cancels cleanly and a slow upward thumb drift during a long hold keeps holding as intended, a quick upward swipe mid-hold (after 600ms–900ms) does not let go at once—the guard's arm stays extended and keeps filling pips until pointerup. Expected: A quick upward swipe in the middle of a hold should let go immediately and cost nothing.",
+   "pictures": [
+    "break-game26b-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Laptop gameplay — leave and return while holding a key",
+   "line": null,
+   "title": "Leaving and returning while holding a number key leaves the guard's arm stuck extended",
+   "scenario": "On laptop (1280x800), start Day 1 Morning, press and hold key '4' (or '2') for 700ms–800ms so the middle guard reaches out to prank that guard, then switch away from the tab/window (leave) without releasing the key, wait 2 seconds, and return (without pressing any keys). Wait 1.5 seconds. Saw: Unlike touch holds (which release cleanly on leave), the keyboard hold is not cleared on leave—after returning, the middle guard's arm stays stuck reaching out and continues filling pips (with the yellow tutorial hand also reappearing on top of it), exposing the player to being caught immediately. Expected: Leaving the tab or window should cancel any active keyboard hold cleanly, matching touch behavior.",
+   "pictures": [
+    "break-game26b-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Day 1 Morning — onboarding hand prompts",
+   "line": null,
+   "title": "Hold-a-guard and tap-the-King tutorial hand prompts look nearly identical",
+   "scenario": "Start a fresh game on phone. Observe the yellow hand prompt over the 4th guard, hold until 3 pips fill, release, and observe the yellow hand prompt that appears over the King. Saw: Both prompts use the same yellow pointing hand with a circular ring around the fingertip, so after learning that the ring on the guard meant 'press and hold', holding on the King did nothing until release (it expected a tap). Expected: Distinct visual cues for 'hold' versus 'tap' so a player without text instructions can tell them apart immediately.",
+   "pictures": [
+    "break-game26b-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Laptop — The Days overlay",
+   "line": null,
+   "title": "Escape key does not dismiss The Days overlay back to the scene",
+   "scenario": "On laptop (1280x800), interact with a scene, click 'The days' button (top-left) to open The Days overlay (which shows 'Back to the scene'), and press Escape. Saw: Pressing Escape does nothing (and clicking the dimmed backdrop outside the modal card also does not close it). Expected: Pressing Escape on laptop should close The Days overlay and return to the active scene when 'Back to the scene' is available."
+  },
+  {
+   "severity": "nit",
+   "file": "Laptop viewport — Days 4–7 and Feast days",
+   "line": null,
+   "title": "Top bunting banner has visible gaps on wide laptop screens",
+   "scenario": "Open Day 4 (The picture gallery), Day 5 (The hall of mirrors), Day 6 (The clock hall, at night), or Day 7 (The birthday) on a 1280x800 laptop window and inspect the red-and-white triangular bunting along the top edge. Saw: There are missing-triangle gaps in the bunting near x=170–210 and x=1030–1080, unlike Day 1's continuous bunting. Expected: Continuous bunting across the full top edge without gaps.",
+   "pictures": [
+    "break-game26b-4.png"
+   ]
+  }
+ ]
+}
