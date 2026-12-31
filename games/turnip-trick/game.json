@@ -1,0 +1,16 @@
+{
+ "id": "turnip-trick",
+ "name": "The Turnip Trick",
+ "about": "Who is turning the guests into turnips?",
+ "order": 12,
+ "color": "#7fae5a",
+ "card": "The Turnip Trick: A garden party where one guest is turning everyone into turnips. How it is played: each round gives you a secret role. Guests watch, hide and point at the culprit; the warden catches the trickster; the trickster turns guests into silly objects while nobody is looking. A round lasts up to about 80 seconds, and everyone else is a computer character.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-10 at 2f78532"
+}

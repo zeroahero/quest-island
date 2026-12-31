@@ -4,5 +4,5 @@ Page.own({
  button:'#mute',
  muted:()=>v.mute,
  still:()=>mode!=='play',
- tell:()=>`Level ${v.lv}, ${v.rounds} rounds played. ${mode==='play'&&s?`In a round now, on the map ${s.map.n||s.map.id}.`:'Between rounds.'}`
+ tell:()=>`Level ${v.lv}, ${v.rounds} rounds played. ${s&&['play','pause','reveal'].includes(mode)?`In a round now, at ${s.map.name}.`:'Between rounds.'}`
 });
