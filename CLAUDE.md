@@ -79,6 +79,8 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   long one. "or say it your own way" comes last, in bold. They are gone while the player types.
 - A tap always means the thought that was under the finger when it came down (`aimed` in `src/game.js`). The first ones go straight to their own
   place. With a finger down nothing moves, and they rest seven beats or more (`REST`) before taking turns. They set off slowly, so a finger already on its way still gets the right one.
+  A thought that slips out from under the finger, or is put up afresh meanwhile, still gets the tap, whatever the browser says was tapped. The first ones must not move
+  on the screen when the next comes up: measure where they are seen, not only where they belong. The "put", "lost" and "steady" tests check it.
 - If there are more suggestions than fit, they take turns. Scrolling up and down over them
   shows the earlier ones. Up and down anywhere else moves between games.
 - The ending question is always bold (`rich` in `src/words.js`). Claude also marks
