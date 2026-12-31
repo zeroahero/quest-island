@@ -1,0 +1,69 @@
+{
+ "reviewer": "code-game19",
+ "summary": "Read all 812 lines of game/index.html (both the simulation up to END SIM and the rendering, audio, save/mend, UI, and input code). No other files exist in game/, and base/ and change.diff were left aside as instructed.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 715,
+   "title": "No visible exit from the second bed (and no keyboard access to the door)",
+   "scenario": "After finishing the ending (S.end === 2) and tapping the blue arch at DOORX to enter the second bed (S.side === 1), paintTile for k === 5 (line 490) draws no door or arch, tabs() (line 590) shows no return tab, and there is no HUD button to go back. The only way to return to the main bed is tapping an invisible strip at x < sx(34) on line 715 (about 34 px at the extreme left edge when panned all the way left), and keydown (line 801) has no key to enter or leave the door at all. A player who enters the second bed appears trapped with no visible way back to the main bed, catalogue, or neighbours."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 9,
+   "title": "CSS touch-action: none and overscroll-behavior: none block vertical swipes to the host app",
+   "scenario": "html, body (line 9), #field (line 11), button (line 12), and #sheet (line 36) all set touch-action: none, and line 9 sets overscroll-behavior: none. On a phone in a browser or WebView host that relies on vertical touch panning to leave the game, touch-action: none suppresses vertical scroll propagation and prevents pointercancel from firing, violating the rule that an up or down swipe leaves the game at once (touch-action: pan-y would allow vertical swipes to pass through while keeping horizontal drags and taps in the game)."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 296,
+   "title": "Damaged save with tools: null crashes the game on boot; missing ask.got softlocks an order",
+   "scenario": "In mend(o) (line 296), the type guard typeof o[k] === typeof f[k] && Array.isArray(o[k]) === Array.isArray(f[k]) accepts null for plain-object fields because typeof null === 'object'. Unlike seeds/known/seen/blue, S.tools is never sanitized, so a damaged save with tools: null passes mend() and immediately throws an uncaught TypeError in boot() -> hud(true) (S.tools.vane), leaving the game broken until localStorage is cleared. In addition, mend() (line 301) accepts an order in S.ask whose got field is missing or non-numeric, causing fits() (o.got < o.n) to always be false so that neighbour's order can never be fulfilled."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 218,
+   "title": "Teaspoon, Dinner gong, and Shoehorn say 'Comes up in threes.' but only yield one",
+   "scenario": "HABIT.many (line 139) is 'Comes up in threes.', shown in the Plant Book for Teaspoon (spoon) and its crosses Dinner gong (gong) and Shoehorn (shoehorn). In pick() (line 218), harvest count n only multiplies for shade and twos, never for k.has.many; the only read of has.many is in events() (line 746), which adds 2 extra cosmetic flying sprites to the purse animation. Picking these plants only pays 1x worth (and Dinner gong visually grows only 1 fruit), contradicting the book's description."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 650,
+   "title": "Courting notes tool puts hearts on the wrong plants in the second bed",
+   "scenario": "wants() (line 650) always checks CROSS pairs regardless of S.side. On the second bed (S.side === 1), childOf() (line 180) only crosses identical twins (a.k === b.k && !S.blue[a.k]), never CROSS recipes. When the player owns Courting notes and plants something in the second bed, hearts appear on tray/pocket items that cannot cross with it there, while the matching twin gets no heart."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 284,
+   "title": "Under the tap, a paused pour overflows water depth indefinitely",
+   "scenario": "In stretch 1 ('Under the tap'), if the player starts watering a thirsty plant and the pour is paused via waitPour(S, i, false) (e.g. from pause1() when switching away and returning, or pointercancel), p.wait becomes 1. On line 284, p.wet += dt * .075 still runs every tick, but judge(S, i) is skipped because of !p.wait. As a result p.wet grows without bound, stretching the dark wet-earth shape off the bottom of the screen and guaranteeing an instant overwatered puddle as soon as the player touches the plant again."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 801,
+   "title": "Keyboard play fails on Space/Enter until the canvas is clicked, and keys act behind open sheets",
+   "scenario": "keydown (line 801) only handles Space/Enter when e.target === cv, and boot() never focuses cv, so a laptop player pressing Space or Enter on load gets no response until they click the canvas or Tab to it. Also, while a sheet (Catalogue, Plant book, Pocket) or card is open, ArrowLeft/ArrowRight/a/d pan the bed behind the dialog instead of turning pages, and 1-9 still select or buy tray items behind the dialog."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 591,
+   "title": "Off-screen ripe pod tab can render blank",
+   "scenario": "tabs() (line 591) fetches the pod icon via CARD.get('pod') instead of calling the card('pod', ...) factory. If a pod ripens off-screen before drawPod() has rendered on the main bed in the current session (e.g. after reloading), or on the second bed where drawPod() caches under 'pod~' (BLUEINK === true), CARD.get('pod') is undefined and the edge indicator tab draws as a blank white tab."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 257,
+   "title": "Boot's 'Pests leave its neighbours alone.' habit does not stop the mole",
+   "scenario": "In callPest() (lines 253-257), safe(i) protects Boots and their neighbours from snails and magpies, but the mole filter on line 257 does not check safe(i-1) or safe(i+1), so a mole can dig beside a Boot and swap the Boot or its neighbour."
+  }
+ ]
+}

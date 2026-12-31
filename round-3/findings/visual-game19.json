@@ -1,0 +1,71 @@
+{
+ "reviewer": "visual-game19",
+ "summary": "Reviewed all 8 sent staged screenshots and live browser sessions on phone (390x844) and laptop (1280x800), covering the opening garden, planting, watering, blooming/rosettes, harvesting, discovery/unlock toasts, Catalogue, Plant book grid and specimen plate, Neighbour request modal, muted sound state, and panning to the locked wall; did not reach the open Pouch modal, Weathercock weather-switcher UI, Catalogue page 2, unlocked second/third/fourth gardens in live play (seen via staged shots), or any end/completion screen.",
+ "notes": "Three changes that would lift the look the most: (1) Anchor the Catalogue and Plant book modals below the top HUD bar (like the Neighbour modal and specimen plate) and collapse the unused bottom space in the Catalogue when it has only 1-2 items, so players can always see their coin balance while shopping and the panels never clip the top buttons. (2) Give the 'next buy' tray tile a clean bottom price strip/pill and nudge the icon up slightly so numbers like 45 or 190 never sit on top of the artwork or touch the green progress bar. (3) Add vertical breathing room / layering polish in the sky and bed: keep unlock toasts clear of the neighbour's speech bubble on laptop, lighten the fog mist over foreground plants so they stay readable, and feather the top edge of the locked-garden veil. Screens seen: opening garden (phone & laptop), watering hold & sweet-spot ring (phone & laptop), blooming/rosettes & harvest (phone & laptop), discovery & unlock toasts (phone & laptop), Catalogue (phone & laptop, plus multi-item page 1 in staged-5), Plant book grid & specimen detail plate (phone & laptop), Neighbour request modal (Mrs Crumb live on phone & laptop; Professor Loam in staged-6), Sound muted state (phone), horizontal pan to locked stone-wall garden (phone & laptop), and later gardens/weather/pests/cross-pod in staged-1..8. Screens not seen: open Pouch/pocket modal, Weathercock weather-change UI, Catalogue page 2, and any late-game or completion screen.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Catalogue and Plant book modals (phone 390x844)",
+   "line": null,
+   "title": "Catalogue and Plant book panels cover the top HUD bar on phone, hiding the coin balance while shopping",
+   "scenario": "At the very top of the 390x844 phone screen (y=0..55px), open the Catalogue or Plant book from the top-right HUD. Both modals sit ~10px from the top edge, covering the coin counter on the left and the HUD buttons on the right so only awkward slivers (and the Catalogue's red notification dot) peek out above the modal border. In the Catalogue, this hides how many coins the player has right while they are comparing item prices (22, 45, 60, 140, 190). By contrast, the Neighbour modal and Plant book specimen card sit cleanly below the HUD.",
+   "pictures": [
+    "visual-game19-1.png",
+    "visual-game19-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Unlock toast banner (laptop 1280x800)",
+   "line": null,
+   "title": "Unlock toast banners overlap the neighbour's speech bubble and head on laptop",
+   "scenario": "At top-center of the 1280x800 laptop screen (y=60..130px), buy a new item such as Bell or Button while Mrs Crumb is peeking over the brick wall. The cream toast card ('Bell / When ripe, it hurries its neighbours.') drops directly across her hair bun and covers the top half of her sock request speech bubble, making two key pieces of information collide right where the player is looking.",
+   "pictures": [
+    "visual-game19-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Bottom tray next-buy tile (phone & laptop)",
+   "line": null,
+   "title": "Price numbers on the next-buy tray tile overlap the item icon and crowd the progress bar",
+   "scenario": "In the bottom-right dashed tile of the tray (e.g., Bell 45 on phone or Boot 190 in staged-1), the dark-ink price number sits directly on top of the bottom of the icon (bell clapper, sock heel, boot sole) with no backing pill and almost touches the green progress bar below. Multi-digit prices like 190 lose contrast against the brown boot sole and make the tile feel cramped compared to the rest of the tray.",
+   "pictures": [
+    "visual-game19-4.png",
+    "visual-game19-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Fog weather and edge indicator tabs (phone 390x844, staged-2 & staged-4)",
+   "line": null,
+   "title": "Fog mist washes out mid-ground plants, and side indicator tabs and tall blooms collide with plants and neighbours on phone",
+   "scenario": "In staged-2 (phone, foggy weather), thick pale mist banks sit over the middle Mirror plant and wash its leaves almost white against the background, making it hard to read at a glance; simultaneously the white Candle edge-tab on the left (x=0..48px) overlaps the Envelope plant's top bloom. In staged-4 (phone), the tall Kite plant's top diamond overlaps the sailor neighbour's beard/chin while the Balloon plant is clipped behind the left Train edge-tab. On narrow phone screens, these overlapping layers crowd the garden.",
+   "pictures": [
+    "visual-game19-6.png",
+    "visual-game19-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Catalogue modal with 1-2 items (laptop & phone)",
+   "line": null,
+   "title": "Catalogue panel leaves a large empty cream void at the bottom when only one or two items are listed",
+   "scenario": "Open the Catalogue early in play after buying Button or Sock (when only Bell or Sock+Bell are available). The lower ~35-45% of the Catalogue card below the last item row is blank cream space, likely reserving room for the pagination bar even when there is only one page. On a player's first visit to the shop, the empty gap looks unfinished.",
+   "pictures": [
+    "visual-game19-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Lightning callout & locked-garden veil (staged-3 & phone pan)",
+   "line": null,
+   "title": "'Struck!' callout pinches against the left screen edge, and the locked-garden veil has a hard horizontal seam across the sky trees",
+   "scenario": "In staged-3 (phone, storm), the red-and-white 'Struck!' text (x=0..90px, y=315px) hugs the left viewport edge right above the stopwatch tab, pinching a dramatic moment against the screen border. In the phone pan to the locked stone-wall garden (y=255px across the painted background trees), the pale veil over the locked area ends in a crisp horizontal line rather than fading out softly, briefly breaking the hand-printed botanical-paper illusion.",
+   "pictures": [
+    "visual-game19-9.png",
+    "visual-game19-10.png"
+   ]
+  }
+ ]
+}

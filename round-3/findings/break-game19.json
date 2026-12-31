@@ -1,0 +1,83 @@
+{
+ "reviewer": "break-game19",
+ "summary": "Played Bury a Teaspoon on an upright phone (390x844, Chromium and WebKit) and a laptop (1280x800) with touch, mouse, keyboard, leave/return, reload, and viewport resizing, progressing through Teaspoon, Button, Sock, Bell, giant/prize harvests, and cross-breeding a Sock puppet for Mrs Crumb. I did not reach unlocking the padlocked second garden bed, later weather/pest events, or the remaining 60 of 65 entries in the Plant book.",
+ "notes": "First three minutes on an upright phone (in order): 1) Opening straight into the garden with three hollows, a selected Teaspoon tile, and a pointing hand over the middle hollow made it immediately clear I was meant to tap the middle hole to bury the teaspoon. 2) After burying it, a sprout popped up with a floating water-droplet icon above it; I was unsure how to water it because tapping the sprout did nothing and tapping the water-droplet icon also did nothing. Only after waiting several seconds for the red-ring hand hint to appear and pressing-and-holding did the plant burst into leaves. 3) Watching the buried teaspoon wake up underground and three teaspoons bloom on the plant—and then tapping to harvest them, triggering the coin counter, the 'Teaspoon / Cochlear minimus' plaque, and Mrs Crumb popping over the wall for a +8 bonus—was the first moment I felt I had done well. 4) I was briefly unsure what the grey bun peeking over the wall was (until Mrs Crumb stood up), what the red-and-gold rosette on one plant meant, and later why tapping the golden padlock on the right stone pillar did nothing. How far I got: unlocked and grew Teaspoon, Button, Sock, Bell, and cross-bred Button + Sock into Sock puppet (5 of 65 things in the Plant book), tested Catalogue, Plant book, audio mute persistence, leave/return, reload, phone-to-laptop resizing, and keyboard navigation. Not reached: opening the padlocked garden expansion(s), later catalogue tiers/tools, rain/pest events, other neighbours, or the remaining 60 Plant book entries.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "break-game19-1.png",
+   "line": null,
+   "title": "Unripe cross-breed pea pods look harvestable and tapping them harvests the parent plant and destroys the pod",
+   "scenario": "Steps: Plant a Sock and a Button in adjacent holes and water both until ripe. After ~5 seconds, bees buzz overhead and a large green pea pod with three circles appears between the two plants (break-game19-1.png). Tap or click the pea pod before it finishes ripening (~15–18 seconds, when it starts glowing gold). Seen: There is no progress indicator showing the pod is still ripening, and tapping directly on the pod falls through to the neighbouring ripe parent plant, harvesting it and immediately destroying the developing pod with no warning (break-game19-2.png). Expected: An unripe pod should clearly look incomplete (or show ripening progress) and absorb taps with a gentle 'not ready' cue instead of letting the tap harvest its parent and destroy the pod.",
+   "pictures": [
+    "break-game19-1.png",
+    "break-game19-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-game19-3.png",
+   "line": null,
+   "title": "On phone, the Catalogue and Plant book sheets overlap the top HUD bar and hide the coin counter while shopping",
+   "scenario": "Steps: Play on an upright phone (390x844) until you buy Button (8 pennies) so the Catalogue button appears at top-right, then tap Catalogue (and later Plant book). Seen: Both sheets start near the very top edge and span nearly the full screen width, covering the top-left coin counter and top-right buttons so only their top rims and red notification dot peek out behind the modal (break-game19-3.png, break-game19-4.png). Because the coin counter is hidden behind the Catalogue, you cannot see how many coins you have while viewing item prices (22, 45). Expected: The sheets should sit cleanly below the top HUD bar (or display the coin balance inside the Catalogue) with no peeking buttons behind them.",
+   "pictures": [
+    "break-game19-3.png",
+    "break-game19-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "First sprout watering on phone",
+   "line": null,
+   "title": "Tapping the sprout or the floating water-droplet bubble does nothing and gives no hold cue",
+   "scenario": "Steps: Start a fresh game on an upright phone (390x844) and tap the middle hole to bury a Teaspoon. When the sprout and floating circular water-droplet icon appear, tap the sprout and then tap the water-droplet icon. Seen: Neither tap waters the plant or produces any visual feedback; the player must wait several seconds for a red-ring hand hint to appear before realizing watering requires pressing and holding rather than tapping. Expected: Tapping the water-droplet icon or sprout should either give a small splash of water or immediately show a 'hold' prompt/ring so newcomers are not left wondering why the water icon ignores taps."
+  },
+  {
+   "severity": "medium",
+   "file": "break-game19-5.png",
+   "line": null,
+   "title": "Catalogue shows a blank empty box after buying Bell, and tapping the padlocked gate gives zero feedback",
+   "scenario": "Steps: Buy Button (8), Sock (22), and Bell (45), then open the Catalogue. Also pan right to the stone pillar with the golden padlock and tap or click the padlock. Seen: The Catalogue opens to a completely blank cream rectangle under 'Everything is bought once and kept.' with no message explaining whether you are sold out or need to unlock more (break-game19-5.png). Tapping the golden padlock on the gate produces no shake, tooltip, price, or requirement text. Expected: An empty Catalogue should state that nothing new is in stock yet (or hint how more items unlock), and tapping the padlock should tell the player what opens the next section of the garden.",
+   "pictures": [
+    "break-game19-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-game19-6.png",
+   "line": null,
+   "title": "On laptop, top-center notification plaques overlap Mrs Crumb's head and cross-breed speech bubble",
+   "scenario": "Steps: Play on a laptop (1280x800). Harvest a newly grown plant (Teaspoon, Button, Sock, or Bell) or buy an item while Mrs Crumb is peeking over the wall with a request bubble. Seen: The top-center white notification card (e.g. 'Bell / Tintinnabulum rusticum') sits directly on top of Mrs Crumb's hair bun and overlaps the left side of her speech bubble, partially covering the requested Button icon (break-game19-6.png). Expected: On laptop viewports, the notification card should be positioned higher or clear of Mrs Crumb and her speech bubble.",
+   "pictures": [
+    "break-game19-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-game19-7.png",
+   "line": null,
+   "title": "Persistent underground pan-hint hand appears on laptop even when all unlocked holes are already visible",
+   "scenario": "Steps: Play on a laptop (1280x800) without dragging horizontally across the bed, through buying Button, Sock, and Bell. Seen: A pointing hand with a red circle repeatedly appears in bare underground dirt above the tray and slides horizontally (break-game19-7.png), even though all 5 unlocked holes are already on screen and the adjacent bed is padlocked. Because it sits in empty soil right above the tray, it looks like a misplaced tutorial pointer. Expected: The horizontal pan hint should only appear when unlocked holes are actually off-screen (such as on a narrow phone or after expanding the bed).",
+   "pictures": [
+    "break-game19-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Laptop keyboard navigation",
+   "line": null,
+   "title": "Keyboard focus on the garden canvas has no visible hole cursor",
+   "scenario": "Steps: On a laptop (1280x800), press Tab to focus the garden canvas, press Enter to bury a Teaspoon, then press ArrowLeft/ArrowRight and Space/Enter. Seen: Keyboard actions work to bury and water, but there is no visible highlight or cursor on the bed showing which hole is currently selected (the hovering ghost item stays over the next empty hole rather than tracking the keyboard cursor). Expected: A clear focus indicator on the currently selected hole when navigating with arrow keys."
+  },
+  {
+   "severity": "nit",
+   "file": "break-game19-8.png",
+   "line": null,
+   "title": "Teaspoon's Plant book card repeats 'Comes up in threes.' verbatim",
+   "scenario": "Steps: Unlock and open the Plant book, then tap the Teaspoon entry. Seen: The flavor text reads 'Comes up in threes. Nobody has ever needed three.' and is followed immediately by the green mechanical summary 'Comes up in threes.' (break-game19-8.png). Expected: Avoid repeating the exact same phrase back-to-back on the card.",
+   "pictures": [
+    "break-game19-8.png"
+   ]
+  }
+ ]
+}
