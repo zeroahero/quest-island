@@ -91,20 +91,21 @@ const slab=(g,k,P,A,B,N,w,l,t,L,lw)=>{const top=add(P,N,t);
  if(seen(A))quad(g,k.o,add(P,A,w),N.map(x=>x*t),B.map(x=>x*l),L.edge(0),lw);
  if(seen(N))quad(g,k.o,top,A.map(x=>x*w),B.map(x=>x*l),L.top,lw)};
 const shade=(g,b,p,al=.2)=>{const k=body(b,p),w=k.w,q=[[k.a?-w*k.a:0,0],[w,0],[w,k.l],[k.a?-w*k.a:0,k.l]].map(([u,v])=>{const P=flatp(add(add(k.O,k.A,u),k.B,v));return[k.o[0]+P[0]*k.o[2]+5,k.o[1]+P[1]*k.o[2]+(p.lift||0)+4]});g.save();g.globalAlpha=al;blob(g,q,'#1b1233',6,'#1b1233');g.restore()};
-const draw=(g,b,p)=>{const k=body(b,p),lw=(p.lw||3),c=b.cover[0],edge=mix(c,-.12),cream='#f6ead0',you=isYou(b),pg=you?'#e9c56c':cream,E=al=>({fill:pg,lines:[al,edge]}),pl=c=>({fill:c});g.save();if(p.alpha!=null)g.globalAlpha=p.alpha;
- if(!k.a){const front=[[p.tex||p.live||cover(b,BW,BL,4,1),1]];
+/* p.plain: draw it with what is painted so far, and never wait. A cover in its own color, then its pattern and name, then the face */
+const draw=(g,b,p)=>{const K=p.plain?keyOf(b):'',k=body(b,p),lw=(p.lw||3),c=b.cover[0],edge=mix(c,-.12),cream='#f6ead0',you=isYou(b),pg=you?'#e9c56c':cream,E=al=>({fill:pg,lines:[al,edge]}),pl=c=>({fill:c});g.save();if(p.alpha!=null)g.globalAlpha=p.alpha;
+ if(!k.a){const front=K&&!covers[K+BW+BL+4+'b']?{fill:c}:{tex:[[p.tex||p.live||cover(b,BW,BL,4,1),1]]};
   const lying=p.pitch<20&&Math.sin(p.yaw*RAD)>.6,z=k.o[2],rib=b.loose?.length&&!p.nor?()=>{const[x,y]=point(b,p,lying?.3:.7,1,lying?.55:.5),X=x+(lying?1.5*z:0),w=9*z,h=(lying?17:14)*z;blob(g,[[X,y],[X+w,y+(lying?2:0)*z],[X+w+1*z,y+h],[X+w*.55,y+h-4.5*z],[X+.8*z,y+h+1.5*z]],'#e0503d',lw*.7)}:0;if(rib&&!lying)rib();
-  slab(g,k,k.O,k.A,k.B,k.N,k.w,k.l,k.T,{top:{tex:front},under:pl(edge),back:{tex:[[p.sp||spine(b),1]]},edge:E},lw);if(!p.tex&&seen(k.N))emblem(g,b,p,k);if(rib&&lying)rib()}
- else{const P=page(b),h=k.T/2,f=k.a*Math.PI,cs=Math.cos(f),sn=Math.sin(f),U=add(k.A.map(x=>x*cs),k.N,sn),Q=add(k.N.map(x=>x*cs),k.A,-sn),H=k.T*(1-.5*k.a),hinge=add(k.O,k.N,H-(cs>0?h*cs:0)),L={top:{tex:[[p.tex||cover(b),1]]},under:{tex:[[flipped(P),1]]},back:pl(edge),edge:E};
-  const right=()=>slab(g,k,k.O,k.A,k.B,k.N,k.w,k.l,h,{top:{tex:[[P.r,1]]},under:pl(edge),back:pl(edge),edge:E},lw),leaf=()=>slab(g,k,hinge,U,k.B,Q,k.w,k.l,h,L,lw);
+  slab(g,k,k.O,k.A,k.B,k.N,k.w,k.l,k.T,{top:front,under:pl(edge),back:K&&!spines[K]?pl(mix(c,-.1)):{tex:[[p.sp||spine(b),1]]},edge:E},lw);if(!p.tex&&seen(k.N)&&!(K&&!you&&!portraits[b.id+'|'+b.look]))emblem(g,b,p,k);if(rib&&lying)rib()}
+ else{const P=K&&!pages[b.id]?null:page(b),h=k.T/2,f=k.a*Math.PI,cs=Math.cos(f),sn=Math.sin(f),U=add(k.A.map(x=>x*cs),k.N,sn),Q=add(k.N.map(x=>x*cs),k.A,-sn),H=k.T*(1-.5*k.a),hinge=add(k.O,k.N,H-(cs>0?h*cs:0)),L={top:K&&!covers[K+BW+BL+4]?pl(c):{tex:[[p.tex||cover(b),1]]},under:!P||K&&!P.f?pl('#fffaf0'):{tex:[[flipped(P),1]]},back:pl(edge),edge:E};
+  const right=()=>slab(g,k,k.O,k.A,k.B,k.N,k.w,k.l,h,{top:P?{tex:[[P.r,1]]}:pl('#fffaf0'),under:pl(edge),back:pl(edge),edge:E},lw),leaf=()=>slab(g,k,hinge,U,k.B,Q,k.w,k.l,h,L,lw);
   right();leaf()}
  g.restore()};
 /* the inside of the front cover is seen from behind, so its picture is kept the other way round */
 const flipped=P=>{if(!P.f){P.f=mk(P.l.width,P.l.height);const g=P.f.getContext('2d');g.translate(P.f.width,0);g.scale(-1,1);g.drawImage(P.l,0,0)}return P.f};
-/* what still has to be painted before this book can be drawn, a piece at a time. Nothing: it is ready */
-const cold=(b,open)=>{const k=keyOf(b),you=isYou(b),todo=[[!you&&!portraits[b.id+'|'+b.look],()=>makeFace(b)],...open?[[!pages[b.id],()=>makePage(b)],[!pages[b.id]?.f,()=>flipped(page(b))],[!covers[k+BW+BL+4],()=>cover(b)]]:[[!covers[k+BW+BL+4+'b'],()=>cover(b,BW,BL,4,1)],[!spines[k],()=>spine(b)]]].filter(t=>t[0]);
+/* what still has to be painted before this book can be drawn, a piece at a time. Nothing: it is ready. cloth: only the outside of a closed one, without the face */
+const cold=(b,open,cloth)=>{const k=keyOf(b),you=isYou(b),todo=[[!cloth&&!you&&!portraits[b.id+'|'+b.look],()=>makeFace(b)],...open?[[!pages[b.id],()=>makePage(b)],[!pages[b.id]?.f,()=>flipped(page(b))],[!covers[k+BW+BL+4],()=>cover(b)]]:[[!covers[k+BW+BL+4+'b'],()=>cover(b,BW,BL,4,1)],[!spines[k],()=>spine(b)]]].filter(t=>t[0]);
  return todo.length?(function*(){for(const[,f]of todo){const it=f();if(it?.next)yield*it;yield}})():null};
 const forget=id=>{delete pages[id];for(const o of [covers,spines])for(const k in o)if(!id||k.startsWith(id+','))delete o[k];for(const k in portraits)if(!id||k.startsWith(id+'|'))delete portraits[k];if(!id)for(const k in pages)delete pages[k]};
 /* standing on the shelf behind: just the spine, upright */
-const upright=(g,b,x,y,lw=2.6)=>{const w=thick(b)*.74,h=70+(Ink.hash(b.id)%14),s=spine(b);g.save();g.imageSmoothingQuality='high';g.translate(x+w,y-h);g.rotate(Math.PI/2);g.drawImage(s,0,0,h,w);g.restore();blob(g,[[x,y-h],[x+w,y-h],[x+w,y],[x,y]],null,lw);return w};
+const upright=(g,b,x,y,plain,lw=2.6)=>{const w=thick(b)*.74,h=70+(Ink.hash(b.id)%14),bare=plain&&!spines[keyOf(b)];if(!bare){const s=spine(b);g.save();g.imageSmoothingQuality='high';g.translate(x+w,y-h);g.rotate(Math.PI/2);g.drawImage(s,0,0,h,w);g.restore()}blob(g,[[x,y-h],[x+w,y-h],[x+w,y],[x,y]],bare?mix(b.cover[0],-.1):null,lw);return w};
 return{cold,live,BW,BL,SE,CE,thick,draw,shade,point,leafEdge,cover,spine,paint,face,page,turn,write,nib,forget,upright,mk,blob,rows:LV.length,flat:b=>thick(b)*CE}})();

@@ -8,8 +8,8 @@ let now=null,trip=null,size='';
 const sized=()=>innerWidth+'x'+innerHeight;
 // where the room is on the screen
 const place=svg=>{const m=svg.getScreenCTM();return {w:innerWidth,h:innerHeight,k:m.a,ox:m.e,oy:m.f,head:0,all:innerHeight}};
-// the books on the desk are painted, not drawn as shapes, and a new desk is painted a moment later, book by book: so its copy is taken again each time
-const copy=c=>{const n=c.cloneNode(true);if(c.nodeName!=='CANVAS')return n;n.removeAttribute('id');const ink=()=>{if(!c.width||!c.isConnected)return;n.width=c.width;n.height=c.height;n.style.cssText=c.style.cssText;n.getContext('2d').drawImage(c,0,0)};let n0=0,seen=Desk.painted;const again=()=>{if(seen!==Desk.painted&&!Desk.cold){seen=Desk.painted;ink()}if(n0++<6||Desk.cold&&n0<400)requestAnimationFrame(again)};ink();requestAnimationFrame(again);return n};
+// the books on the desk are painted, not drawn as shapes, and a new desk is painted a moment later, book by book: so its copy is taken again, once with the plain covers and once when all is done
+const copy=c=>{const n=c.cloneNode(true);if(c.nodeName!=='CANVAS')return n;n.removeAttribute('id');const ink=()=>{if(!c.width||!c.isConnected)return;n.width=c.width;n.height=c.height;n.style.cssText=c.style.cssText;n.getContext('2d').drawImage(c,0,0)};let n0=0,seen=Desk.painted,plain=0;const again=()=>{if(seen!==Desk.painted&&(!Desk.cold||!plain++)){seen=Desk.painted;ink()}if(n0++<6||Desk.cold&&n0<400)requestAnimationFrame(again)};ink();requestAnimationFrame(again);return n};
 // a copy of the talk picture, just where it is, frame and all
 const picture=()=>{const a=art(),r=a.getBoundingClientRect(),s=getComputedStyle(a),e=document.createElement('div'),f=document.createElement('div'),b=parseFloat(s.borderTopWidth);e.className='far-side';f.className='frame';
  f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border:${s.borderTopWidth} ${s.borderTopStyle} ${s.borderTopColor};border-radius:${s.borderTopLeftRadius}`;f.append(...[...a.children].filter(c=>c.id!=='fly').map(copy));e.append(f);
