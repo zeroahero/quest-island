@@ -16,7 +16,7 @@ Keep a house for forgotten imaginary friends.
 ## Who has looked at it
 
 - Only the builder so far: pictures of the screens, bots in Node, and bots in a browser. No other reviewer yet, and no person has played it.
-- Browser bots with real touches, from a new save to the ending, game sped up, in two or three runs each: 390 x 844 (day 22), 360 x 640 with faked edges, 50 above and 140 below (day 16), 1280 x 800 with a mouse (day 17). No page errors, with reloads on the way.
+- Browser bots with real touches, from a new save to the ending, game sped up, in two or three runs each: 390 x 844 (day 22), 360 x 640 with faked edges, 50 above and 140 below (day 16, and once more on day 17 with the final rules), 1280 x 800 with a mouse (day 17). No page errors, with reloads on the way.
 - The 390 bot was slow because it hardly ever rearranged the house. Late in that game friends were made to open up a little faster when they are unhappy or still waiting in the yard; that change was played in the browser only from day 20 on.
 - In a private copy of the feed, with `still: () => true`: 24 swipes up from every kind of screen (house, door, every job, holds, cards, night, ending), at 390 x 844 and at 360 x 640. All left.
 - Over 300 damaged saves in the browser: no page errors. Those with readable rooms kept their house.
@@ -28,7 +28,7 @@ Keep a house for forgotten imaginary friends.
 
 - Never on a real phone and never by ear.
 - How hard the door and the jobs feel is tuned with bots, not hands. Some jobs (saw, drops, tune) are nearly always three stars.
-- The second street was opened and looked at, not played to its end by a bot in the browser.
+- The second street was played by a bot in the browser for its first nine days, no page errors. It has no ending of its own.
 - Moving friends needs a finger or a mouse. The keyboard can do everything else that is needed to go on.
 - Somebody who never rearranges the house takes a few days longer.
 
