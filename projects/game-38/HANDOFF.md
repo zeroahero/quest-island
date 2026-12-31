@@ -12,13 +12,14 @@ Two bunk beds, one teddy, steps on the stairs.
 
 - Open `projects/game-38/game/index.html` in a browser. Nothing to install, and nothing comes from the internet.
 - Quick check: `node projects/game-38/test/check.mjs`. It also plays a whole game to the ending with the rules alone.
-- Then play it by hand: a fresh start at 390 x 844 and at 1280 x 800, a reload in the middle, and the sound button.
+- Then play it by hand: a fresh start at 390 x 844, 1280 x 800 and 1920 x 1080, a reload in the middle, and the sound button.
 
 ## Who has looked at it
 
 - Gemini read the code of the first finished version and looked at its pictures and a recording: 15 findings. All 7 about the code were real and are fixed. Of the 8 about the look, 5 were real, 3 partly right, and all led to a change. Gemini did not run the game, and has not seen it since the fixes.
 - Nobody has played it on a real phone or listened to its sound.
-- A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, played random nights after it, and was reloaded 15 or 16 times in each run. No page errors, nothing won was lost.
+- A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom), 844 x 390, 1280 x 800 and 1920 x 1080, played random nights after it, and was reloaded 16 to 23 times in each run. No page errors, nothing won was lost.
+- On a computer window (1280 x 800 and 1920 x 1080) every room, the hand, the nights, the screen after a night and the ending were looked at in pictures and clicked through with a mouse. The room and every menu fill the window.
 - Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game as the first touch, from six places in the middle of a night, and out of a hold. Also from the screen after a night, the hand, the list of nights and the ending. Coming back, everything stood as it was.
 
 ## How long it is
@@ -63,7 +64,7 @@ One HTML file: styles, markup, then one script inside a single function, so noth
 1. **Rules**, from `/* SIM` to `/* END SIM */`. No page access, seeded chance, steps of 1/60 s. `setup(B, i)` describes a night, `start(o)` makes it, `step(S)` moves it on, `play(S, side, slot, row, column)` uses a card, `call` sends everybody to bed, `settle(B, S, i)` writes the result in the book, `mend(o)` repairs a loaded save. `S.ev` is the list of events, and it must be emptied. `think` is whoever sits in the other bed.
 2. **Puppets**: `card` cuts a shape with holes, `puppet` draws a person, `THINGART` and `LOOTART` the things.
 3. **Sound**: `wake`, `SND`, `music`.
-4. **The picture**: `fitRoom` (where everything goes), `bake` (the still background), the stairs, the field, the hand.
+4. **The picture**: `fitRoom` (where everything goes). A window wider than it is high sets `WIDE`: the room takes the whole width, `U` makes text, cards and buttons bigger, and the screens between nights come from `BROAD` instead of `CARD`. Then `bake` (the still background), the stairs, the field, the hand.
 5. **State, events (`heard`), screens between nights (`CARD`), the drawn hand (`showHint`), touch, keys, the loop.**
 
 ## Saving

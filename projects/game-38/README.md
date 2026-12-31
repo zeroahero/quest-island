@@ -8,7 +8,7 @@ Two bunk beds, one teddy, steps on the stairs.
 
 - The whole game is `game/index.html`: one file, no images, no installs, nothing from the internet. Open it in a browser.
 - The rules sit in the first part of the script, from `/* SIM` to `/* END SIM */`, and never touch the screen, so they can be run in Node.
-- Made for a phone held upright; it also works on a laptop. Keys: 1 to 4 (cards), arrows and Space (place), F (feather), B (everybody to bed), M (sound), Enter, Esc.
+- Made for a phone held upright; on a computer the room and every menu fill the window. Keys: 1 to 4 (cards), arrows and Space (place), F (feather), B (everybody to bed), M (sound), Enter, Esc.
 - Progress is saved in `localStorage`.
 - Quick checks: `node test/check.mjs`
 
