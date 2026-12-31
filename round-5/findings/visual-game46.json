@@ -1,0 +1,101 @@
+{
+ "reviewer": "visual-game46",
+ "summary": "Reviewed all 8 sent staged screenshots and played Nobody Ate the Cake live on phone (390x844) and laptop (1280x800) across the opening cake scene, blackout CHOMP, Cake Room & Garden investigation, fib-catching, spotlight accusation, confession, Win card, Parties (pages 1-2), Guests directory, and Case 2 opening. Small phone (360x640) and wide desktop (1920x1000) could not be captured because look.py only supports 390x844 and 1280x800; the out-of-bouquets failure screen and later live worlds were not reached.",
+ "notes": "Top 3 changes that would lift the look the most:\n1. Fix stage spacing, speech-bubble clamping, and z-order on narrow/crowded rooms: scale or spread the 3 guests so nobody is half-buried behind a neighbor or sliced off the viewport edge, clamp all speech bubbles inside the screen margins above guests' heads instead of over their faces, and keep floating clue badges (like music notes) above character heads and clear of room-navigation arrows.\n2. Give dense evidence trays breathing room and contrast: let 8-11 card trays scroll or wrap with clean gutters so circular room badges never overlap neighboring cards, darken pale beige/white HUD icons (clue counters, cake-crumb badges, The Swan) so they read as crisply as the characters, and stop flipping the player detective's 'you' text backwards to 'uoy'.\n3. Polish the phone Guests & Parties layouts: change phone Guests from 3x2 stretched vertical strips to a tighter 3x3 or 2x4 grid with comfortable horizontal padding around names like 'Dot Bellweather', tighten the empty lower half of phone Parties, and anchor global 'Guests' and page-arrow controls (with a page indicator) in a shared footer outside the locked columns.\n\nScreens seen:\n- Opening cake scene (phone 390x844 & laptop 1280x800)\n- Blackout 'CHOMP' sequence (phone & laptop)\n- Case 1 investigation: Cake Room & Garden, guest dialogue, prop inspection, evidence tray, card pairing, fib caught, 'It was you!' prompt (phone & laptop)\n- Spotlight accusation confirmation ('Sorry' / 'It was you!') and culprit confession (laptop)\n- Win / case-solved card with bouquets (phone & laptop live; plus staged-4.png with collectible trinket)\n- Parties screen pages 1 & 2, locked (phone & laptop live) and unlocked (staged-7.png)\n- Guests directory (phone & laptop live; plus staged-8.png full)\n- Case 2 ('The Second Cake') 3-room opening (phone & laptop)\n- Mid/late-game 6-guest rooms, 10-11 card trays, and cutscene dialogue (staged-1.png through staged-6.png)\n\nScreens not seen:\n- Small phone (360x640) and wide desktop (1920x1000) viewports (not supported by look.py)\n- Out-of-bouquets / wrong-accusation failure screen\n- Later worlds played live beyond the staged screenshots (The Night Train, The Masked Ball, Lights Out at the Theater, The Double Birthday)",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Phone gameplay — Cake Room & Theater Room",
+   "line": null,
+   "title": "Characters overlap heavily and crop off the right edge on phone, hiding faces and clues",
+   "scenario": "On the right half of visual-game46-1.png (phone 390x844, Case 1 after the blackout), Dot Bellweather is half-buried behind Bo Lumley so her left eye and half her body are obscured, while Bo Lumley's cardboard torso ('THIS W...') is sliced off at the right viewport edge. In visual-game46-2.png (staged-2.png, phone Theater Room), Dr. Nettle overlaps Madame Oriel, the left music-note clue circle is buried behind Dr. Nettle's hair, and the right music-note circle covers the right-side room-navigation arrow. This makes it easy to mis-tap suspects, miss visual clues, or hit a clue instead of switching rooms.",
+   "pictures": [
+    "visual-game46-1.png",
+    "visual-game46-2.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Dialogue & cutscene speech bubbles (phone & laptop)",
+   "line": null,
+   "title": "Speech bubbles clip off viewport edges and cover characters' faces",
+   "scenario": "On the right side of visual-game46-3.png (phone 390x844, talking to Dot), the 'Me? In the garden.' speech bubble extends past the right screen edge and sits directly over Bo Lumley's face (while the tutorial hand covers Dot's face). Left-edge clipping also occurs on laptop and phone when leftmost guests speak (see visual-game46-5.png). In visual-game46-4.png (staged-5.png, phone dialogue), the large centered speech bubble 'Every cake has two on top. Mine only had me.' sits across all three guests and completely hides their eyes and faces. Players lose the visual cue of who is reacting and see broken torn-paper borders.",
+   "pictures": [
+    "visual-game46-3.png",
+    "visual-game46-4.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Investigation gameplay — player detective avatar (phone & laptop)",
+   "line": null,
+   "title": "The player detective's 'you' label mirrors backwards to 'uoy' when facing left",
+   "scenario": "At the bottom-left of visual-game46-5.png (phone 390x844, after talking to Major Tumble; also occurs identically on laptop 1280x800), whenever the little paper detective avatar turns left, the whole sprite flips horizontally so the printed word 'you' reads backwards as 'uoy'. Because this character is on screen throughout every investigation, the mirrored text immediately breaks the handcrafted torn-paper illusion.",
+   "pictures": [
+    "visual-game46-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Guests directory (phone 390x844)",
+   "line": null,
+   "title": "Phone Guests grid stretches cards into tall 1:3 strips with zero horizontal margin around names",
+   "scenario": "Across the main grid of visual-game46-6.png (phone 390x844, opened from Parties -> Guests), the 3x2 layout stretches each card to roughly 115x310px, leaving huge empty vertical space around a small floating head while 'Dot Bellweather' touches both the left and right torn borders of its card. Unlike the balanced 8x3 laptop grid, the phone directory looks stretched and risks text clipping on any longer name.",
+   "pictures": [
+    "visual-game46-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Dense evidence tray (10-11 cards, laptop & phone)",
+   "line": null,
+   "title": "Evidence tray cards and circular sub-badges collide and shrink when a case has 10-11 clues",
+   "scenario": "Along the bottom tray of visual-game46-7.png (staged-6.png, laptop 1280x800 with 11 cards in one row; also seen in the 2x5 phone tray in visual-game46-2.png), every card's bottom-right circular room badge overlaps the card to its right, and dual-badge icons (cards 7, 9, 10, 11) shrink to ~16px. In the same laptop frame, the 6 top-left guest portraits cross the vertical seam between Room 1 and Room 2, and Major Tumble blocks half of Captain Sprat. This slows down scanning and pairing clues in the larger, harder cases where clarity matters most.",
+   "pictures": [
+    "visual-game46-7.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Cake Room prop inspection (phone 390x844)",
+   "line": null,
+   "title": "Environmental prop bubbles like 'Only sugar.' render at tiny, barely legible size on phone",
+   "scenario": "In the center of visual-game46-8.png (phone 390x844, tapping the cake topper after the blackout), the speech bubble 'Only sugar.' appears at roughly 6-7px font height. On a real phone screen this requires squinting to read and feels out of scale with the crisp serif dialogue used elsewhere.",
+   "pictures": [
+    "visual-game46-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Parties screen (laptop 1280x800 & phone 390x844)",
+   "line": null,
+   "title": "Global navigation buttons sit inside locked columns on laptop, and phone leaves a huge empty lower void",
+   "scenario": "At the bottom of visual-game46-9.png (laptop 1280x800, Parties page 1), the 'Guests' button sits inside the middle locked column ('Finish The Wedding first.') and the '>' button sits inside the right locked column, making global navigation look attached to locked worlds, with no page indicator showing how many pages exist. On phone (visual-game46-10.png), roughly 42% of the card below the five '?' circles is blank cream space, and the floating Sound button overlaps the top-right corner of the torn card edge.",
+   "pictures": [
+    "visual-game46-9.png",
+    "visual-game46-10.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "HUD clue counter, room-switch arrows, and Parties icons",
+   "line": null,
+   "title": "Pale icons lack contrast against cream/pastel backgrounds and room-switch arrows clip the viewport edge",
+   "scenario": "At the top-left of visual-game46-11.png (phone 390x844, Garden Room), the clue-counter icon below the portraits is pale beige-on-cream and barely legible, and the left room-switch button has a tiny muddy cake icon with its red pointer flush against the left screen edge. Similarly, in visual-game46-12.png (staged-7.png, right column), the white swan icon for 'The Swan' nearly vanishes against the pale green row. Players have to work harder to read HUD state at a glance.",
+   "pictures": [
+    "visual-game46-11.png",
+    "visual-game46-12.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Spotlight accusation confirmation (laptop 1280x800)",
+   "line": null,
+   "title": "'Sorry' and 'It was you!' confirmation buttons straddle the two-room seam on laptop",
+   "scenario": "Near the bottom center of visual-game46-13.png (laptop 1280x800, tapping 'It was you!' on Dot), the dramatic spotlight moment works well, but the 'Sorry' and 'It was you!' buttons are centered across the full 1280px width so 'It was you!' straddles the vertical wall divider between Room 1 and Room 2 and sits over Bo Lumley's feet. Anchoring them under the spotlighted suspect or in a centered tray bar would make the climactic accusation feel cleaner.",
+   "pictures": [
+    "visual-game46-13.png"
+   ]
+  }
+ ]
+}

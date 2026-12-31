@@ -1,0 +1,69 @@
+{
+ "reviewer": "break-game46",
+ "summary": "Played Nobody Ate the Cake on upright phone (390x844) and laptop (1280x800) across Evenings 1–4 of The Wedding, plus the Parties, Guests, and Guest Bio screens, testing vertical swipes, leave/return, reload, resize, keyboard, and wrong guesses. Did not reach the locked Party 2+ ('Not invited yet') beyond Evening 4 or the 0-bouquet game-over state.",
+ "notes": "First 3 minutes on phone (ordered): (1) 0:00 — Opened to a torn-paper wedding party with an intact cake, 3 guests, a Sound button, and a white pointing hand on the cake; no title or instructions, so I thought I was meant to tap the cake. (2) 0:15 — Tapping the cake ate it into crumbs, showed 3 portraits + 1 small badge at top-left, 3 bouquets at top-right, a garden arrow on the right edge, and '...' bubbles above guests; I thought I should tap guests with '...' to question them. (3) 0:30 — Tapping Dot gave a white speech-bubble card (garden alibi); tapping Major Tumble gave a brown tag card (cake crumbs on him); tapping Bo gave a garden alibi. I was briefly unsure when the hand pointed at Major Tumble a second time (wondered if I should accuse him or go to the garden), then tapped him and got his garden alibi card. (4) 1:00 — The hand pointed at the brown crumbs card; I was briefly unsure whether to tap it or drag it onto another card or onto Major Tumble. Tapping it highlighted it in gold, dimmed other guests' cards, and pointed at Major Tumble's garden card — I immediately understood I was pairing two contradicting cards. (5) 1:30 — Pairing them made Major Tumble sweat, put green checkmarks on the other two guests, and popped up a bright red 'It was you!' button. Tapping it brought up a spotlight confirmation ('Sorry' / 'It was you!'); confirming made Major Tumble confess ('I charged. The cake did not retreat.') and awarded 3 bouquets. I first felt I had done well when catching the contradiction and seeing Major Tumble sweat and confess.\n\nReach summary: Completed Evenings 1 ('The Wedding Cake'), 2 ('The Second Cake'), and 3 ('The Emergency Pudding') on both phone and laptop; played into Evening 4 ('The Cake for the Horse', 2-fib puzzle with cobweb, Polaroid, and innocent fibber secret) on both phone and laptop. Explored Parties screen, locked next-party screen ('Not invited yet'), Guests roster, Guest bio cards, ambient sparkle secrets (e.g. 'Confetti, used once.'), side rooms (garden, kitchen, coatroom, music room/parlor), leave/return pause overlay, mid-evening reload, phone/laptop resize, vertical swipes, wrong card pairs, wrong accusations, and laptop keyboard controls (Space, ArrowLeft/ArrowRight, Escape). Did not finish Evening 4 to unlock Party 2+ or trigger 0 bouquets remaining.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Evening 4 (The Cake for the Horse) — catching an innocent fibber",
+   "line": null,
+   "title": "Innocent fibber gets the bright red 'It was you!' button, tricking the player into accusing an innocent guest",
+   "scenario": "Play to Evening 4 ('The Cake for the Horse'), where two fibs exist (one cake eater and one innocent guest hiding an embarrassing secret). Collect the garden cobweb evidence and pair it with Dot Bellweather's garden alibi. What I saw: Dot got the fib badge on her portrait, started sweating, and her button turned bright red 'It was you!' (right under the tutorial pointing hand) — the exact same button that meant '100% proven cake eater, press to win' in Evenings 1–3. Pressing 'It was you!' and confirming caused Dot to reply 'Me?! I brought a salad!' and cost a bouquet. Only by tapping Dot's body instead of the red button did she confess her harmless secret ('I was dancing with a mop. He leads.'). What I expected: Before a fibber confesses whether their fib is harmless or cake-related (or whenever multiple fibs exist and the culprit is not yet isolated), their button should not turn bright red 'It was you!'; it should stay 'You?' or prompt the player to confront/question them.",
+   "pictures": [
+    "break-game46-1.png",
+    "break-game46-2.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Mid-evening reload (Evening 2 on phone)",
+   "line": null,
+   "title": "Reloading mid-evening restores the cake whole and uneaten while keeping all investigation progress",
+   "scenario": "Start Evening 2 ('The Second Cake'), tap the cake so it is eaten, collect clues in the rooms, clear 2 of 3 guests via card matching, and then reload the page. What I saw: All clue cards, green checkmarks, and the culprit badge on Cousin Wink were restored, but the full, intact wedding cake reappeared on the table. Tapping the cake did nothing, and I could still accuse Cousin Wink of eating a cake that was visibly sitting whole on the table. What I expected: Reloading a saved mid-evening investigation should render the eaten cake crumbs on the table, matching the restored game state.",
+   "pictures": [
+    "break-game46-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Start-of-evening cake screen (Evenings 1 and 3 on phone)",
+   "line": null,
+   "title": "A vertical swipe up on the opening cake screen starts the evening and triggers the intro",
+   "scenario": "On the start-of-evening screen (with the intact cake or pudding), perform a vertical swipe up anywhere on screen — even starting on the empty dark striped bar at the bottom (swipe from 50,750 to 50,200) or on the pudding (195,520 to 195,200). What I saw: The swipe up immediately triggered the cake-eating intro and started the evening, changing game state. (During gameplay, vertical swipes on guests, cards, 'You?', and Guests screens were properly ignored.) What I expected: Because the game sits in a vertical feed where swiping up anywhere leaves the game, the start-of-evening screen should ignore vertical swipes and only start on a tap/click with minimal movement.",
+   "pictures": [
+    "break-game46-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Win screen after Evening 2 (phone) and Evening 3 (laptop)",
+   "line": null,
+   "title": "Win screen awards 2 bouquets when the HUD showed only 1 bouquet remaining",
+   "scenario": "During Evening 2 or Evening 3, make 2 wrong accusations (giving away 2 bouquets so the top-right HUD displays 2 wilted stems and 1 remaining bouquet), then accuse the real culprit to win. What I saw: On the win card, the game displayed 2 full bouquets and 1 wilted stem ('You had to give flowers away.') despite only 1 bouquet remaining in the HUD moments earlier. Reproduced on both phone (Evening 2) and laptop (Evening 3). What I expected: The win card should display 1 bouquet (matching the HUD) or use a clearly distinct rating icon so the player does not appear to gain a bouquet back upon winning.",
+   "pictures": [
+    "break-game46-5.png",
+    "break-game46-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Phone portrait gameplay (Evenings 1 and 2)",
+   "line": null,
+   "title": "Guest speech bubbles cover the left and right room-navigation arrow buttons on phone",
+   "scenario": "On an upright phone (390x844) in Evening 1 or 2, tap a guest standing near the left or right side of the cake room (e.g., Major Tumble on the left or Madame Oriel on the right). What I saw: Their wide speech bubble extends to the screen edge and completely hides the circular room-navigation arrow button (kitchen on the left or coatroom/garden on the right) until the bubble fades. What I expected: Speech bubbles should render below the room-navigation arrows or stay clear of them so players can always see and tap room exits.",
+   "pictures": [
+    "break-game46-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Evening 3 garden (phone portrait)",
+   "line": null,
+   "title": "Wandering guests stop in front of room evidence and intercept taps meant for the clue",
+   "scenario": "In Evening 3 ('The Emergency Pudding') on phone, go to the garden where a Polaroid clue peeks out from behind the statue on the right. Wait for a wandering guest (e.g., the newspaper-dress guest) to walk into the right side of the garden, then tap the Polaroid at 305,490. What I saw: The guest walked directly in front of the Polaroid and intercepted the tap, opening her dialogue instead of collecting the evidence. What I expected: Room evidence should remain easily tappable even when guests wander near it (either higher tap priority on visible evidence or keeping guests from stopping directly over clues).",
+   "pictures": [
+    "break-game46-8.png"
+   ]
+  }
+ ]
+}

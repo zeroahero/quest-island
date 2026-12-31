@@ -1,0 +1,55 @@
+{
+ "reviewer": "code-game46",
+ "summary": "Read all 878 lines of game/index.html (including the full SIM block, rendering, audio, save/reload, and input code) and ran read-only Node checks against the SIM solver across all 29 evenings and endless evenings; did not read base/ or change.diff (excluded), and files/ was not present.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 620,
+   "title": "Reloading an evening in progress leaves Z.ate unset, restoring the uneaten cake and hiding unfound clues, crumbs, finds, and bite marks",
+   "scenario": "Start any evening, wait for the lights to come back on (entering play phase), then reload the page. resumeEvening() sets Z.ph='play' but never sets Z.ate=2 (unlike lights() on line 682), leaving Z.ate undefined. Because drawCake (lines 739-743), drawRoom (line 742: seen=(c||gift)&&Z.ate>1), and drawGuest (line 728: &&Z.ate) all check Z.ate, the player sees the whole uneaten cake back on the table, unfound clues and shiny finds stop peeking out and twinkling behind furniture, uncollected crumbs on guests disappear, and uncollected bite clues on the cake stop drawing."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 134,
+   "title": "At the Fib Club, eliminating a guest via a bite card or wrong accusation leaves them unmarked in the HUD, fails to mark them as a fibber, and can cost the 3rd bouquet",
+   "scenario": "In Dinner at the Fib Club (party 6, evenings 24-27 and endless Fib Club), pair a 'bite' card with an innocent guest's card ('NOT THIS MOUTH') or accuse the wrong guest. apply() (line 152) and verdict() (line 682) set K.safe[g]=1 without setting K.fib[g]=1. settle() (lines 133-139) does not infer K.fib[g]=1 from K.safe[g]=1 when E.party.fibs is true, and hudIn() (line 780) checks only E.party.fibs ? (K.fib[g0] ? 'tick' : 0), ignoring K.safe[g0]. The player sees no tick or cross on that guest's portrait, their 'I ate it!' card stays in the tray, their other cards are not negated into facts, the fib counter does not advance, and winning without separately contradicting them awards only 2 bouquets ('A fib got away.')."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 790,
+   "title": "At the Fib Club, the accuse button says 'It was you!' in red for every guest before any cards prove it",
+   "scenario": "In any Dinner at the Fib Club evening, tap any guest on the first turn to collect their 'me' card (with zero deductions made). In drawAccuse() (line 790), the condition if(Z.K.fib[s]||E.party.fibs||hot) is always true when E.party.fibs is set, so the game shows the red 'It was you!' button instead of 'You?' for every un-cleared guest, violating the rule that what the game says it knows (including 'It was you!') is never more than the cards found so far prove."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 207,
+   "title": "In 'Few looks' evenings, the look counter can never run out, and a wrong accusation throws a flower before ending the evening",
+   "scenario": "Play any 'Few looks' evening (dare=1). make() (line 207) sets E.looks = E.cards.length + 2, and look() (lines 650, 654, 661, 743) is only called when collecting an uncollected card in E.cards (never on empty furniture, gifts, or guests with no more cards). Because there are only E.cards.length cards total, Z.looks can never drop below 2, so the look limit never actually restricts the player. In addition, accusing the wrong guest in verdict() (lines 682-683) still animates a thrown bouquet (Z.flowers starts at 3) before calling lost() and ending the evening with 'A dare has no flowers to spare.'"
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 543,
+   "title": "'so' deduction cards bust the sprite cache on every moving frame, leaking offscreen canvases and causing torn-edge jitter",
+   "scenario": "Combine two fact cards to produce a yellow 'SO!' card ({k:'so', g, r, s}, line 148). Because 'so' cards have c.i === undefined, cardPic() (line 543) uses JSON.stringify(c) as the memoization key in spr. However, toTray() (line 638) mutates c.fly.t every frame while flying and drawTray() (line 764) mutates c.px and c.py every frame while sliding or dragging the tray. Every frame produces a new key, re-baking a new torn-paper canvas (up to 280x336px) and leaking it into spr until the evening ends."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 735,
+   "title": "Catching the culprit before collecting their 'me' card hides both their '...' indicator and the 'It was you!' button",
+   "scenario": "In a non-Fib-Club evening, mark the culprit as a fibber before tapping them for their 'me' card (by catching them crossing their fingers, catching them sneaking a clue, or proving all honest guests via settle()). drawGuest() (line 735) suppresses their '...' speech dots because of !Z.K.fib[i]. Tapping them once makes them squirm (Z.conf[cul]=1), but drawAccuse() (line 790) still hides 'It was you!' because !gotMe(s) is true; the player has no visual prompt that they must tap the culprit a second time to collect (and immediately tear up) their 'me' card before 'It was you!' appears."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 775,
+   "title": "Proving a non-'me' saying true stamps the green tick on the fact card instead of the guest's card",
+   "scenario": "Lift a thing/fact card first (p.a, left) and pair it with a guest's non-'me' card such as 'saw' or 'alone' (p.b, right) that proves the guest told the truth ({k:'true'}). drawPair() (line 775) places the tick stamp at W/2 + (p.b.k === 'me' ? gap : -gap), which evaluates to -gap because p.b.k is not 'me', stamping the green tick onto the left fact card instead of the guest's card on the right."
+  }
+ ]
+}
