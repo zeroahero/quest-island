@@ -17,6 +17,7 @@ Drum the horses off the cave wall.
 ## Who has looked at it
 
 - Gemini read the code and looked at pictures and a sped-up recording. It did not play the game. It reported 18 things: 9 about the code, which held up (one in part), and 9 about the pictures (2 real, 5 in part, 2 wrong). What was real is fixed. It has not seen the fixes.
+- In a computer window (1280 x 800, 1366 x 768 and 1920 x 1080) every screen and the ending were looked at, also with a box over the bottom. A real mouse woke the horse, drummed, and pressed its way through every screen. On a big window everything is drawn larger (`K` in `size`); a phone has `K` 1 and is as it was.
 - Nobody has played it on a real phone or listened to its sound.
 - A bot that sends pointer events to the real page, with the clock sped up, went from the first tap to the last wall at 390 x 844. Others began at later rides, at 360 x 640 (50 points taken at the top, 140 at the bottom) and at 1280 x 800, and got to the last wall too. The ending and two long nights were then played at all three sizes. 22 reloads on the way to the last wall lost nothing that had been won. No page errors.
 - Real touches at 390 x 844: three taps, a first ride drummed on the beat, and a touch taken away in the middle.
