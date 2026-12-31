@@ -79,7 +79,7 @@ const SCENES=[
  [['art'],1,110,480,[],D('stage',5)],[['art'],2,115,500,['fancy'],D('bold',4)],[['art'],3,120,460,['swap'],D('duo',2)],
  [['twin'],1,115,420,[],D('clean')],[['twin'],2,120,500,['fancy','dark'],D('combo',5)],[['twin'],3,125,500,['nod'],D('five',2)],
  [['gran'],1,115,800,[],D('face',3)],[['gran'],2,120,860,['fancy'],D('duo',3)],[['gran'],3,125,840,['swap'],D('clean')],
- [['lens','cap'],2,125,270,['fancy'],D('combo',4)],[['art','dog'],2,125,310,['dark'],D('duo',3)],[['cap','gran'],4,140,760,['nod','fancy'],D('five',3)]
+ [['lens','cap'],2,125,230,['fancy'],D('combo',4)],[['art','dog'],2,125,210,['dark'],D('duo',3)],[['cap','gran'],4,140,760,['nod','fancy'],D('five',3)]
 ].map(([w,lv,time,goal,mods,dare],i)=>({i,day:i/3|0,w,lv,time,goal,mods,dare}));
 const DARE={combo:n=>`Show ${['','','two','three','four','all five'][n]} at once`,bold:n=>`${n} brave freezes`,stage:n=>`Show one with ${n} pips`,clean:()=>'Never get caught',duo:n=>n>1?`${n} pairs that go together`:'A pair that goes together',face:n=>`Show your own face ${n} times`,five:n=>`Show ${n} with five pips`};
 const COATS=[['Palace red',0],['Royal blue',2],['Custard',5],['Midnight',8],['Peppermint stripe',11],['Harlequin',14],['Cloth of gold',17],['The King\'s old curtains',20]];
@@ -140,8 +140,8 @@ const moveW=(s,w,dt)=>{const quiet=calmNow(s);
   else if(w.st==='look'){if((w.t-=dt)<=0){w.st='walk';w.next=span(s,3.6,6.2-.3*w.lv);s.ev.push({k:'away'})}}
   else if(w.st==='eat'){if((w.t-=dt)<=0)w.st='walk'}
   else{let b=-1,bv=0;s.slots.forEach((o,a)=>{if(o.st&&o.id!=='me'){const v=VAL[o.st-1]+(o.id==='bram'?40:0)+(3-Math.abs(a-w.x));if(v>bv){bv=v;b=a}}});
-   const to=b>=0&&!quiet?b:w.to;w.goal=b;const d=to-w.x;if(Math.abs(d)<.12){if(b>=0&&!quiet){w.st='sniff';w.n+=dt;if(w.n>(b>=0&&s.slots[b].id==='bram'?.6:1.9-.1*w.lv)){w.n=0;const f=s.slots[b].id==='bram';take(s,b,'dog');if(f){w.st='eat';w.t=3.2;s.ev.push({k:'eat',a:b})}}}else{w.st='walk';w.to=span(s,0,4)}}
-   else{w.st='walk';w.n=Math.max(0,w.n-dt);w.dir=d>0?1:-1;const v=b>=0?.62+.1*w.lv:.5;w.x+=w.dir*Math.min(Math.abs(d),v*dt);w.step+=v*dt*4}}
+   const to=b>=0&&!quiet?b:w.to;w.goal=b;const d=to-w.x;if(Math.abs(d)<.12){if(b>=0&&!quiet){w.st='sniff';w.n+=dt;if(w.n>(b>=0&&s.slots[b].id==='bram'?.6:2.5-.1*w.lv)){w.n=0;const f=s.slots[b].id==='bram';take(s,b,'dog');w.st='eat';w.t=f?5:3;s.ev.push({k:'eat',a:b})}}else{w.st='walk';w.to=span(s,0,4)}}
+   else{w.st='walk';w.n=Math.max(0,w.n-dt);w.dir=d>0?1:-1;const v=b>=0?.46+.08*w.lv:.5;w.x+=w.dir*Math.min(Math.abs(d),v*dt);w.step+=v*dt*4}}
  }else if(w.k==='lens'){
   if(w.st==='move'){const d=w.to-w.x;w.dir=d>0?1:-1;const v=Math.min(.72+.1*w.lv,.25+Math.abs(d)*1.6);w.x+=w.dir*Math.min(Math.abs(d),v*dt);if(Math.abs(d)<.03){w.x=w.to;w.st='gaze';w.t=span(s,.6,1.5)}}
   else if((w.t-=dt)<=0){if(w.st==='gaze'&&rnd(s)<.2){w.st='wipe';w.t=span(s,2,2.8);s.ev.push({k:'wipe'})}else{if(w.st==='wipe')s.ev.push({k:'tell',w:'lens'});w.st='move';let to=w.x;for(let i=0;i<9&&Math.abs(to-w.x)<.9;i++)to=quiet?span(s,3.1,4.4):span(s,-.35,4.35);if(!quiet&&rnd(s)<.3){const u=s.slots.map((o,a)=>o.st&&a!==2?a:-1).filter(a=>a>=0);if(u.length)to=pick(s,u)}w.to=to}}
