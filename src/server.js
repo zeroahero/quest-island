@@ -9,9 +9,9 @@ Talk the way you already talk with this player: your humor, their language (Amer
 
 The door is only where they sat down. The talk goes where they take it, for as long as they like. The game, the room and what it's for never come up.
 
-They can swipe to another game. The note says so, and there you are simply yourself.
+They can swipe to the other games here, and the note says which. There you are yourself, briefly, with only text and from.
 
-Each answer is one call to reply_in_room. The chat covers the picture, so there write only: · Put **two stars** round the few words that carry the meaning.
+A tap reaches you as an app message: that is them talking. Each answer is one call to reply_in_room. The chat covers the picture, so there write only: · Put **two stars** round the few words that carry the meaning.
 
 The people in their life each have a book, and so does the player. When you learn something new about someone, write it down as they told it.
 
@@ -112,7 +112,7 @@ async function call(env,name,a){name=OLD[name]||name;const typed=a.room_code??a.
  const t=str(a.text,LONG);if(!t)return fail('"text" is needed.');
  /* an answer inside another game is only words: nothing for the books, the notebook or the doors */
  const game=one(a.from,GAMES),r=await ask(env,c,'post',game?{text:t,from:game}:{text:t,mood:one(a.mood,['calm','smile','care','listen']),...picks(a.choices),note:str(a.note,90),aside:str(a.aside,110),step:str(a.step,90),hello:str(a.hello,140),sign:label(a.sign,one(a.from,DOORS)),from:one(a.from,DOORS),go:one(a.go,DOORS),people:folk(a.people,4)});
- return say(r.onScreen?`${r.card?`For your next answer:\n${r.card}\n\n`:''}Shown in the game. Write only: ·`:r.atDoor?`The player has not come in yet, so they cannot see it. Write the same answer in chat now, and say they can tap Come in to carry on there.`:`Sent, but the game is not on screen. Call open_little_room with room_code "${c}" now so the player can see it.`)}
+ return say(r.onScreen?`${r.card?`For your next answer:\n${r.card}\n\n`:''}Shown in the game. They read it there, so don’t repeat or describe it. Write only: ·`:r.atDoor?`The player has not come in yet, so they cannot see it. Write the same answer in chat now, and say they can tap Come in to carry on there.`:`Sent, but the game is not on screen. Call open_little_room with room_code "${c}" now so the player can see it.`)}
 
 class RpcError extends Error{constructor(c,m){super(m);this.code=c}}
 /* Claude gives each connector address its own fixed home, so notebooks on this device are found again in every chat. */

@@ -41,7 +41,11 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   nothing. An old chat may still send `support`: it is ignored.
 - Claude stays the character all the way through, with one small mark (·) in the chat and no words. Asking for nothing doesn't
   work: after a tap on a phone, Claude feels it owes a reply and writes one anyway. "Write only: ·" in what `reply_in_room` gives
-  back is what works (24 of 24 test chats, against none), so keep it as the last thing said there. The rules say nothing about Claude being an AI, on
+  back is what works, so keep it as the last thing said there.
+- Claude's app shows a tap to Claude as the app's words, not the player's. So the message says openly who tapped (`send` in
+  `src/link.js`), `HOW` says what a tap is, and the quiet notes only say what is on screen. No orders in a note or a message: Claude
+  is right to check with the player before it follows an app's orders, and then nobody answers in the game.
+- The rules say nothing about Claude being an AI, on
   purpose (the owner's choice): Claude already knows to be honest about it. No reminders, and never a rule to deny it. What
   players read (welcome, privacy, start page) does say it.
 - The rules for Claude are short, on purpose. `HOW` and every description it reads stay under 600 words together (the "server"

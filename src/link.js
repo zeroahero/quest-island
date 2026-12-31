@@ -22,7 +22,7 @@ const begin=(code,since,first)=>{const s=seen().find(x=>x.code===code);L.code=co
 /* what Claude is told quietly, and what the player says out loud */
 L.tell=async t=>{t=`The little room. room_code: ${L.code}.\n${t}`;if(!L.on||t===told||!caps().updateModelContext)return;told=t;try{await app.updateModelContext({content:[{type:'text',text:t}]})}catch{told=''}};
 L.send=async(text,where,extra)=>{touched=Date.now();try{const quiet=caps().updateModelContext,t=text.replace(/\n{4,}/g,'\n\n\n').replace(/[ \t]{65,}/g,' ');
- const r=await app.sendMessage({role:'user',content:[{type:'text',text:`${t}\n(The little room: ${where}${quiet?'':`. room_code ${L.code}. ${extra}`})`}]});clearTimeout(timer);poll();return !r?.isError}catch{return false}};
+ const r=await app.sendMessage({role:'user',content:[{type:'text',text:`${t}\n(The player tapped this to say it, in The little room: ${where}${quiet?'':`. room_code ${L.code}. ${extra}`})`}]});clearTimeout(timer);poll();return !r?.isError}catch{return false}};
 
 /* the size of the game inside Claude, and the parts Claude's own buttons cover */
 const fit=m=>{const c=app.getHostContext()||{},i=c.safeAreaInsets||{},d=document.documentElement,v=c.styles?.variables||{};d.classList.toggle('cdark',c.theme==='dark');
