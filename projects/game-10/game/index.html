@@ -887,8 +887,12 @@ let s=null,mode='home',sc=1,vw=400,vh=800,cam={x:0,y:0},shake=0,slow=0,clock=0,l
 function size(){const w=innerWidth,h=innerHeight,cw=Math.min(w,Math.max(320,h*.6)),r=Math.min(devicePixelRatio||1,2);stage.style.width=cw+'px';cv.width=Math.round(cw*r);cv.height=Math.round(h*r);vw=400;sc=cv.width/vw;vh=cv.height/sc;const sd=$('side');if(w-cw>80){sd.hidden=false;garden(sd,Math.round(w*r),Math.round(h*r),cw*r)}else{sd.hidden=true;sd.width=sd.height=1}}
 function fit(){const n=innerWidth+'x'+innerHeight+'x'+devicePixelRatio;if(n!==seen){seen=n;size();if(s)snap()}}
 const lim=(q,a,view,pad0,pad1)=>a+pad0+pad1<view?(a-view)/2+(pad1-pad0)/2:clamp(q,-pad0,a-view+pad1);
-function aim(){const y=mode==='ending'&&focus>=0?(s.chars[focus]):s.chars[0],K=T.tile;return[lim(y.x-vw/2,s.map.w*K,vw,0,0),lim(y.y-vh*.5,s.map.h*K,vh,70,70)]}let focus=-1;
-function snap(){const a=aim();cam.x=a[0];cam.y=a[1]}
+/* How much of the screen the bars cover, in game units: the portraits, count and one line of talk above; the hint and the button below. */
+let padT=190,padB=150;function bars(){const k=stage.clientWidth/vw,n=$('need').getBoundingClientRect(),top=stage.getBoundingClientRect().top;if(n.height)padT=(n.bottom-top+50)/k;padB=136/k}
+/* The camera may run past the map's edge, just far enough that nobody ends up behind the bars. It also leans toward people near enough to act on. */
+function aim(){const y=mode==='ending'&&focus>=0?(s.chars[focus]):s.chars[0],K=T.tile;let X=lim(y.x-vw/2,s.map.w*K,vw,0,0),Y=lim(y.y-padT-(vh-padT-padB)*.52,s.map.h*K,vh,padT,padB);const keep=o=>{X=clamp(X,o.x+26-vw,o.x-26);Y=clamp(Y,o.y+32+padB-vh,o.y-52-padT)};
+  if(mode==='play'){const q=s.chars.filter(o=>o.i&&!o.out&&s.vis[o.i]&&hyp(o.x-y.x,o.y-y.y)<T.pointRange).sort((a,b)=>(a.i===s.tgt)-(b.i===s.tgt)||hyp(b.x-y.x,b.y-y.y)-hyp(a.x-y.x,a.y-y.y));for(const o of q)keep(o)}keep(y);return[X,Y]}let focus=-1;
+function snap(){bars();const a=aim();cam.x=a[0];cam.y=a[1]}
 const SUIT=['#ffd76a','#ff8fb3','#8fd6ff','#9be38a','#c9a5ff','#fff'];
 function burst(x,y,n,cols,sp,o){if(calm){n=Math.min(n,8);sp*=.4}for(let i=0;i<n&&bits.length<230;i++){const a=Math.random()*TAU,q=sp*(.35+Math.random()*.9);bits.push({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q-(o?.up||0),g:o?.g??0,t:(o?.t||.6)*(.6+Math.random()*.6),m:o?.t||.6,c:cols[i%cols.length],r:(o?.r||3)*(.6+Math.random()*.8),k:o?.k||0,a:Math.random()*6})}}
 const puff=(x,y,cols)=>{burst(x,y-6,16,cols||['#e9d4ff','#c79bff','#fff'],110,{r:6,t:.55})};
@@ -905,7 +909,7 @@ let plan={};
 function startRound(o){s=fresh(o);mode='play';bits=[];marks=[];floats=[];says=[];ghosts=[];arrows=[];eyes=[];gard=null;anim=s.chars.map(()=>({w:Math.random()*6,mv:0,b:Math.random()*4,pop:0}));turnSeen={};stick=null;keys={};shake=slow=acc=0;focus=-1;endT=0;banner=0;hudT=0;lastTurn=0;coach='';coachT=0;step0={};skipping=false;$('banner').hidden=true;look(s);snap();paintMap(s.map);buildStrip();show('');hud(true)}
 function buildStrip(){const d=s.chars.length;$('strip').innerHTML=s.chars.slice(1).map(c=>`<span id="p${c.i}"><canvas width="88" height="88"></canvas><i></i></span>`).join('');$('strip').className=d>8?'many':'';for(const c of s.chars)c.stamp=''}
 function portrait(cn,k,o){const x=cn.getContext('2d'),W=cn.width;x.clearRect(0,0,W,W);x.save();critter(x,W/2,W*.98,W/42,k,{fy:1,t:0,...o});x.restore()}
-function hud(force){if(!s)return;const y=s.chars[0],r=y.out?'out':y.horn?'warden':y.role,R0=y.out?{n:'Turnip',c:'#c65aa0'}:ROLE[r];
+function hud(force){if(!s)return;if(mode==='play')bars();const y=s.chars[0],r=y.out?'out':y.horn?'warden':y.role,R0=y.out?{n:'Turnip',c:'#c65aa0'}:ROLE[r];
   const rl=$('role');if(rl.dataset.r!==r||force){rl.dataset.r=r;rl.innerHTML=ic(y.out?'turnip':RI[r],19)+'<b>'+(y.hero&&y.horn?'Hero':R0.n)+'</b>';rl.style.background=R0.c}
   const left=Math.max(0,Math.ceil(s.dur-s.t)),tm=$('time');if(tm.textContent!==left+'s'){tm.textContent=left+'s';tm.classList.toggle('hot',left<=10)}
   $('coins').textContent=s.st.buttons;const need=s.quota-s.down;const nd=s.final?`Unmasked ${s.act-1} of 3, turnips ${s.down} of ${s.quota}`:s.role0==='trick'?`${s.down} of ${s.quota} tricked`:`Turnips ${s.down} of ${s.quota}`;if($('need').textContent!==nd)$('need').textContent=nd;
