@@ -16,7 +16,7 @@ Two mosaic floors at war. Send geese.
 
 - It opens straight onto a night. A drawn hand shows each new move once it is needed. No instructions.
 - Only taps, so a swipe can always leave. A tap that turns out to be a swipe is taken back.
-- The neighbour is played by the computer. It pays the same prices and gets the same income, and every floor is the same from both ends.
+- The neighbour is played by the computer. It pays the same prices and gets the same income, and every floor is the same from both ends, apart from the Twins and their two homes.
 - After a lost night the neighbour is a little slower, and the game says so.
 - Something too dear can be ordered: it is built as soon as there are stones enough.
 - No real money, no streaks, no luck in what you win. Whoever loses falls into loose stones.

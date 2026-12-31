@@ -4,7 +4,7 @@ NOT READY
 
 Two mosaic floors at war. Send geese.
 
-Finished by its builder and played to the ending by a bot. Waiting for its first outside review.
+Finished by its builder and played to the ending by a bot. One outside review is dealt with, a second one is still out.
 
 **How it plays:** tap floor that isn't yours to send everybody there, tap your own floor to build. Keys: arrows and Space, 1 to 9, T (tool), M (sound), Enter, Esc.
 
@@ -18,27 +18,30 @@ Finished by its builder and played to the ending by a bot. Waiting for its first
 
 ## Who has looked at it
 
-- Nobody but its builder, in pictures. No review yet. Nobody has played it on a real phone or listened to its sound.
-- A bot that sends pointer events to the real page, with the clock sped up and pauses between taps, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom), 844 x 390, 1280 x 800 and 1920 x 1080, and was reloaded 21 to 37 times in each run. No page errors, nothing won was lost.
+- One outside review read the code and looked at pictures: 18 findings, 11 real, 5 partly, 2 wrong. Fixed: rams that could not fight, houses with the strength of their animal, the computer seeing hidden buildings in the dark, palace gates that stayed shut, a reward lost when a touch was taken away as a night ended, a keyboard cursor off the board, cement that did not hold, look-alike houses, dark purples.
+- A second review, where somebody plays it, is still out.
+- Nobody has played it on a real phone or listened to its sound.
+- A bot that sends pointer events to the real page, with the clock sped up and pauses between taps, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom), 844 x 390, 1280 x 800 and 1920 x 1080, and was reloaded 22 to 30 times in each run. No page errors, nothing won was lost.
 - Real touches in a copy of the feed: a swipe up left the game as the first touch, from six places in the middle of a night and out of a hold (390 x 844 and 360 x 640), and from the screen after a night, the box, the street and the ending (390 x 844). Coming back, everything stood as it was.
 - The feed's own tests for a computer window and a phone (`every.mjs`) passed in that copy.
 
 ## How long it is
 
-Twelve whole games, four by each kind of simulated player, with 16 seconds counted between nights. Every one reached the ending:
+Fifteen whole games, five by each kind of simulated player, with 16 seconds counted between nights. Every one reached the ending:
 
 | Player | Time to the ending | Most losses in a row |
 | --- | --- | --- |
-| Skilled | 36 to 46 minutes | 2 |
-| Average | 40 to 70 minutes | 3 |
-| Careless | 58 to 71 minutes | 3 |
+| Skilled | 41 to 57 minutes | 4 |
+| Average | 52 to 60 minutes | 3 |
+| Careless | 68 to 80 minutes | 5 |
 
-One kind of animal alone is not enough: the same good player won 78 in 100 nights with a mixed box, and 33 to 56 in 100 with only geese, dogs, foxes, owls or tortoises. These bots think with the same function as the neighbour. Real people may be faster or slower.
+One kind of animal alone is not enough: the same good player won 70 in 100 nights with a mixed box, and 19 to 48 in 100 with one kind only. These bots think with the same function as the neighbour. Real people may be faster or slower.
 
 ## What is still weak
 
 - Never tried on a real phone or by ear.
-- In a big fight many animals stand close together and hide each other.
+- In a big fight many animals stand close together. From six on a patch there is a number for each side.
+- The Twins begin with four patches against three. The player has the nearer fountain, and each of their homes is weaker.
 - The palace (night 22) and some nights with weeds or gates nearly always last until sunrise.
 - A reload drops the night in progress.
 
@@ -46,7 +49,7 @@ One kind of animal alone is not enough: the same good player won 78 in 100 night
 
 - The save key, `v: 1`, the ids of things, and the order of nights: saves refer to them.
 - Only taps. No up or down input, no scrolling. Pages turn with buttons or a slide sideways.
-- A tap acts on touch down. If the finger moves 8 points up or down within a quarter of a second, or the feed takes it (`pointercancel`), the state from before the tap is put back (`back`). After 1.2 seconds of holding, the night only stands still, so nothing that happened meanwhile is undone.
+- A tap acts on touch down. If the finger moves 18 points up or down within a quarter of a second, or the feed takes it (`pointercancel`), the state from before the tap is put back (`back`), the book `B` included. After 1.2 seconds of holding, the night only stands still, so nothing that happened meanwhile is undone.
 - A night whose touch was taken away stands still (`still`) until the next touch.
 - The neighbour pays the same prices, gets the same income, and in the dark sees no more than the player would.
 - First-time hints are a drawn hand, never sentences.
