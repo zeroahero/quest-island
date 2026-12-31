@@ -1,6 +1,6 @@
 NOT READY
 
-Where it stands on 31 December 2026: finished by its builder and tested past its ending. Left to do: an outside review, and the fixes from it.
+Where it stands on 31 December 2026: finished, reviewed from outside once (code and pictures), and mended.
 
 # After You, Duck (game-27)
 
@@ -12,9 +12,12 @@ Where it stands on 31 December 2026: finished by its builder and tested past its
 
 ## Who has looked at it
 
-Only the builder, with bots and pictures. No reviewer, no person and no real phone yet, and nobody has heard the sound.
+The builder, with bots and pictures, and an outside reviewer who read the code and looked at pictures. No person and no real phone yet, and nobody has heard the sound.
 
-- Rules in Node, every third or fourth flight, three times each. In time for a dry place: never touching it 0 in 100, holding all the time about 10, careless about 17, average about 67, skilled about 90.
+- The review's 8 findings in the code were all real and are mended: a weather vane that did nothing, training that did not help Bertha and Mirabel, Tobias in the dark, taken rewards mixed up by a reload, a reload on the finishing line, the last map without its buttons, the space bar after the sound button, and a second meal that replaced the first. Of the 7 about the look, the fold in the paper is softer, nobody flies off the side of a phone, the line at the top keeps clear of the sound button, and the ducks on the last pond keep apart. A thick flock in a narrow valley stays thick, on purpose.
+- The page fills the whole window at 1024 x 600, 1280 x 800, 1366 x 640, 1920 x 1080 and 2560 x 1300, with every page inside it.
+
+- Rules in Node, every third or fourth flight, three times each. In time for a dry place: never touching it 0 in 100, holding all the time about 10, careless about 20, average 70 to 90, skilled about 90.
 - A browser bot with real touches, its clock sped up, went from a new save through the ending (after about 45 minutes of play) and into the way home: 38 flights, 22 reloads in the middle of things, no page errors. It reacts in a quarter of a second and sees every soft place, and it came first almost every time. After that the later rivals were made smarter; against those it wins by a tenth of a second or loses.
 - In a throwaway copy of the real feed, the feed's own tests for a game passed (phone, small, life, wander), and a swipe up left at once from play, a hold, every page and the ending.
 - Damaged, old and blocked saves, a finger taken away, strokes up and down, edges of 50 and 140 pixels were tried.
