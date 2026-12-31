@@ -2,9 +2,11 @@ READY
 
 Where it stands on 31 December 2026: finished, tested to its ending, reviewed twice (gemini-review/game-15), and its fixes are in. It is made for the feed: a thumb that goes straight up or down does nothing in here, so it can always leave.
 
-# Mouse O’Clock (game-15)
+# Half Past Cheese (game-15)
 
 A mouse family moves into a broken clock.
+
+Called Mouse O’Clock until 31 December 2026; another game has that name. The saves keep their old keys (`mouse-oclock-save-1`, `mouse-oclock-options`) on purpose, so nobody loses progress: do not rename them.
 
 ## Run it and test it
 
