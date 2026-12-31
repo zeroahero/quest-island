@@ -197,7 +197,7 @@ const seasonNight=(s,go=0)=>{const base=NIGHTS.find(n=>n.id===s.of),r=rng(s.seed
  const jobs=base.jobs.map((j,i)=>{const o={id:j.id,n:j.n,who:j.who,say:'',mix:j.free?null:T[i%T.length]};if(j.free){o.free=1;o.pots=['poppy','sun','sea','chalk','rose','king','plum'];return o}
   let pots=Object.keys(o.mix);const rest=POTS.map(p=>p.id).filter(p=>p!=='glit'&&!pots.includes(p));while(pots.length<6)pots.push(rest.splice(Math.floor(r()*rest.length),1)[0]);pots.sort((a,b)=>PI[a]-PI[b]);
   o.tw=TWISTS[Math.floor(r()*TWISTS.length)];if(j.parts){o.tw='grad';const m=o.mix,k={...m,chalk:0},q={...m,chalk:1},z={...m,chalk:4};o.parts=[k,q,z];o.mix=null;if(!pots.includes('chalk'))pots[5]=pots.includes('chalk')?pots[5]:'chalk'}else if(j.tw==='pair'){o.tw='pair';o.gap=.05+r()*.03}
-  if(o.tw==='near')o.by=[{king:2},{poppy:3},{sun:3},{plum:3,chalk:1}][Math.floor(r()*4)];if(o.tw==='glit'){o.glit=2+Math.floor(r()*5);o.add='glit'}o.pots=pots;if(r()<.35)o.dare=['few','nodab','ninety'][Math.floor(r()*3)];return o});
+  if(o.tw==='near')o.by=[{king:2},{poppy:3},{sun:3},{plum:3,chalk:1}][Math.floor(r()*4)];if(o.tw==='glit'){o.glit=2+Math.floor(r()*5);o.add='glit'}o.pots=pots;if(r()<.35)o.dare=['few','nodab','ninety'][Math.floor(r()*3)];if(o.parts&&o.dare==='few')o.dare='ninety';return o});
  return{id:s.id,n:s.n,of:s.of,season:1,jobs}};
 /* a job ready to play */
 const ready=(j,seed)=>{const parts=(j.parts||(j.mix?[j.mix]:[])).map(m=>{const c=vec(m),l=labOf(mixLin(c)),w=j.tw==='dry'?dried(l,c):l;return{c,lab:w,lin:j.tw==='dry'?linOf(w):mixLin(c)}});if(j.tw==='pair')parts.push(null);
@@ -442,7 +442,7 @@ const music=(key)=>{if(!on()||AC.currentTime<musT)return;const now=AC.currentTim
  if([.9,.1,.5,.25,.7,.15,.45,.3][i]>Math.random())pluck(k+S[(Math.random()*S.length)|0]+(bar%4===3?-3:0),0,.17,MUS);musI++;musT=now+.42};
 
 /* ---- The drawer ---- */
-const KEY='wet-paint-1',fresh=()=>({v:1,mute:false,n:0,j:0,art:{},st:{},best:{},finds:[],since:0,brush:0,eye:[],seen:[],stains:[],wall:[],wash:[],drops:0,jobs:0,cur:null,end:0,told:{}});
+const KEY='wet-paint-1',fresh=()=>({v:1,mute:false,n:0,j:0,art:{},st:{},best:{},finds:[],since:0,brush:0,eye:[],seen:[],stains:[],wall:[],wash:[],drops:0,jobs:0,cur:null,done:null,end:0,told:{}});
 const num=(x,a,b,d)=>typeof x==='number'&&isFinite(x)?clamp(x,a,b):d,isO=x=>x&&typeof x==='object'&&!Array.isArray(x),lab3=l=>Array.isArray(l)&&l.length===3&&l.every(v=>typeof v==='number'&&isFinite(v)&&Math.abs(v)<=1.2);
 const okArt=a=>isO(a)&&lab3(a.l)?{l:a.l,s:(Array.isArray(a.s)?a.s:[]).filter(lab3).slice(0,7),u:num(a.u,0,1,0),b:Math.floor(num(a.b,0,BRUSHES.length-1,0)),e:Math.floor(num(a.e,0,1e9,1)),n:num(a.n,0,100,50),g:Math.floor(num(a.g,0,40,0)),k:String(a.k||'').slice(0,60)}:null;
 const mend=d=>{const o=fresh();if(!isO(d)||d.v!==1)return o;for(const k of ['n','j','since','drops','jobs','end'])o[k]=Math.floor(num(d[k],0,1e7,0));o.mute=!!d.mute;o.brush=Math.floor(num(d.brush,0,BRUSHES.length-1,0));
@@ -451,6 +451,7 @@ const mend=d=>{const o=fresh();if(!isO(d)||d.v!==1)return o;for(const k of ['n',
  if(Array.isArray(d.finds))o.finds=d.finds.filter(f=>Array.isArray(f)&&FINDS[f[0]]&&lab3(f[1])).filter((f,i,a)=>a.findIndex(g=>g[0]===f[0])===i);
  if(Array.isArray(d.eye))o.eye=d.eye.filter(v=>typeof v==='number'&&isFinite(v)).slice(-10);if(Array.isArray(d.seen))o.seen=d.seen.filter(p=>POTS[p]);if(Array.isArray(d.wash))o.wash=d.wash.filter(s=>typeof s==='string').slice(0,20);
  const nums=(a,n)=>Array.isArray(a)&&a.length>=n&&a.every(v=>typeof v==='number'&&isFinite(v));if(Array.isArray(d.stains))o.stains=d.stains.filter(a=>nums(a,6)).slice(-36);if(Array.isArray(d.wall))o.wall=d.wall.filter(a=>nums(a,8)&&BRUSHES[a[3]]).slice(-260);if(isO(d.told))for(const k in d.told)o.told[k]=num(d.told[k],0,1e6,1);
+ if(isO(d.done))o.done={n:num(d.done.n,0,1e7,-1),j:num(d.done.j,0,99,-1),l:lab3(d.done.l)?d.done.l:null,f:!!d.done.f,s:!!d.done.s};
  if(isO(d.cur)&&nums(d.cur.c,POTS.length)&&d.cur.c.every(v=>v>=0&&v<=CAP))o.cur={n:num(d.cur.n,0,1e6,0),j:num(d.cur.j,0,20,0),c:d.cur.c,u:num(d.cur.u,0,1,0),k:num(d.cur.k,0,1e4,0),g:num(d.cur.g,0,99,0),part:Math.floor(num(d.cur.part,0,2,0)),first:lab3(d.cur.first)?d.cur.first:null,left:isO(d.cur.left)?d.cur.left:null,dab:!!d.cur.dab,got:Array.isArray(d.cur.got)?d.cur.got.filter(v=>typeof v==='number'):[]};
  return o};
 let D=fresh();try{const t=localStorage.getItem(KEY);if(t)D=mend(JSON.parse(t))}catch(e){D=fresh()}
@@ -619,12 +620,12 @@ const laid=()=>{const nk=keyOf(NIGHT),id=q.j.id;D.art[nk]??={};D.art[nk][id]??=[
  const n=Math.round(got.reduce((a,b)=>a+b,0)/got.length*10)/10,fr=q.j.free;res.n=n;res.stars=fr?2:starsOf(n);res.dare=null;if(q.j.dare){res.dare=q.j.dare==='few'?bowl.n<=q.few+.01:q.j.dare==='nodab'?!dabbed:n>=90}if(q.rival)res.beat=n>q.rival;
  const w=fr?'free':n>=98?'best':n>=94?'good':q.rival&&n>=70?(res.beat?'beat':'lost'):n>=90&&res.o.why!=='stripy'?'near':res.o.why,L=SAY[w]||SAY.near;res.word=w;res.line=L[Math.floor(rnd()*L.length)];res.mood=fr?'good':n>=98?'best':n>=90?'good':n>=80?'ok':n>=66?(['loud','pink','green','glitmore'].includes(w)?'shock':'odd'):['dark','loud','cold'].includes(w)?'shock':'meh';
  const st=D.st[nk]??={},be=D.best[nk]??={};res.new=!(id in st);res.up=Math.max(0,res.stars-(st[id]||0));st[id]=Math.max(st[id]||0,res.stars);res.record=!fr&&be[id]!==undefined&&n>be[id];if(!fr)be[id]=Math.max(be[id]||0,n);if(!fr&&res.new)D.eye=[...D.eye,n].slice(-10);D.jobs++;
- state='show';stT=0;shown=0;aim();res.st=0;speak(res.line,99);addStain();D.cur=null;res.saved=false;save()};
+ state='show';stT=0;shown=0;aim();res.st=0;speak(res.line,99);addStain();D.cur=null;if(!visit)D.done={n:D.n,j:D.j,l:res.a.l,f:res.new,s:res.dare===true||res.beat===true};save()};
 const NOTSAME=['And the other one? Nearly, but not quite.','Now its twin. A little different.'];
 const burst=(r,n)=>{const b=boxOf(r.it.parts[r.p]),[x,y]=toS(clamp(b[0]+b[2]/2,0,400),clamp(b[1]+b[3]/2,-60,320));for(let i=0;i<n*(RM?.3:1);i++)bit(x+(rnd()-.5)*50,y+(rnd()-.5)*40,shade(r.a.l,(rnd()-.4)*.2),n>30?9:5,n>30?2+rnd()*6:0)};
 /* the next customer, or something rattles in a tin */
 const onward=()=>{if(visit){visit=null;state='look';openLook();return}
- if(res&&res.new&&!res.dug){res.dug=1;const sure=res.dare===true||res.beat===true,i=dig(D.finds.map(f=>f[0]),D.since,sure,FINDS,rnd);if(i>=0){D.since=0;D.finds.push([i,res.a.l]);res.find=i;state='tin';stT=0;say=null;SND.tin();save();return}if(D.finds.length<FINDS.length)D.since++}
+ if(res&&res.new&&!res.dug){res.dug=1;if(D.done)D.done.f=false;const sure=res.dare===true||res.beat===true,i=dig(D.finds.map(f=>f[0]),D.since,sure,FINDS,rnd);if(i>=0){D.since=0;D.finds.push([i,res.a.l]);res.find=i;state='tin';stT=0;say=null;SND.tin();save();return}if(D.finds.length<FINDS.length)D.since++}
  D.cur=null;D.j++;if(D.j>=NIGHT.jobs.length)dusk();else{start();save()}};
 const again=()=>{const b=bowl,mix=undo();start(1);bowl=b;left={...q.left};if(q.parts.length>1){bowl=newBowl();wet()}state='job';save()};
 /* the night is done: the rest of the picture fills itself with thin washes of your own paints, and then it is morning */
@@ -660,7 +661,7 @@ const wallOp=(c,w)=>{const[x,y,x2,b,l,m,k,e]=w,z=26,a={l:[l,m,k],u:0,b};c.save()
  else{const p=Math.min(x,x2)-8,r=Math.max(x,x2)+8;c.beginPath();c.roundRect?c.roundRect(p,y-15,r-p,30,13):c.rect(p,y-15,r-p,30);c.clip();for(const o of strokesFor([p-4,y-16,r-p+8,32],b,e))lay(c,o,a)}c.restore()};
 const wallMake=()=>{const px=pxu();wallC=mk(EX.w*px,EX.h*px);const c=wallC.getContext('2d');c.setTransform(px,0,0,px,-EX.x*px,-EX.y*px);c.strokeStyle='rgba(60,64,90,.13)';c.lineWidth=1;for(let y=EX.y,i=0;y<EX.y+EX.h;y+=22,i++){c.beginPath();c.moveTo(EX.x,y);c.lineTo(EX.x+EX.w,y+Math.sin(i)*1.5);c.stroke();for(let x=EX.x+(i%2)*24;x<EX.x+EX.w;x+=48){c.beginPath();c.moveTo(x,y);c.lineTo(x+1,y+22);c.stroke()}}for(const w of D.wall)wallOp(c,w)};
 const wallTap=(x,y,x2)=>{if(!bowl.t){for(const p of list())potHop[p]=.7;SND.hop();return}const[a,b]=toU(x,y),[c]=toU(x2,y),l=labOf(lin(bowl)),w=[f1(a),f1(b),f1(c),D.brush,...l.map(f3),(rnd()*1e7)|0];D.wall.push(w);if(D.wall.length>260)D.wall.shift();const g=wallC.getContext('2d');wallOp(g,w);dirty=true;SND.swish();const[sx,sy]=[x2,y];for(let i=0;i<5;i++)bit(sx,sy,l,3);save()};
-const goWall=()=>{panel('');keepCur();visit=null;if(state==='job')save();state='wall';q=null;bowl=newBowl();wet();wallPage=0;wallMake();aim(1);bar();dirty=true};
+const goWall=()=>{panel('');keepCur();visit=null;if(state==='job')save();state='wall';say=null;$('wb').textContent=BRUSHES[D.brush].n;q=null;bowl=newBowl();wet();wallPage=0;wallMake();aim(1);bar();dirty=true};
 const leaveWall=()=>{state='job';wallC=null;bar();start()};
 
 /* ---- Drawing the table ---- */
@@ -802,7 +803,7 @@ const lookTap=(x,y)=>{const u=toU(x,y),c=X;for(let k=pic.items.length-1;k>=0;k--
 const act=(a,i)=>{wake();SND.page();if(a==='next')nextNight();else if(a==='close'||a==='home'){const redo=a==='home';panel('');if(redo||state==='look'){visit=null;state='job';pic=null;start();dirty=true}}else if(a==='tab'){tab=i;pg=0;book()}else if(a==='pg'){pg=(pg+(+i)+2)%2;book()}else if(a==='brush'){D.brush=+i;save();book()}else if(a==='find'){const f=FINDS[+i];$('tell').textContent=f.n+'. '+f.t}else if(a==='look'){if(state==='job')save();if(state==='show'||state==='tin'){settle()}openLook(+i)}else if(a==='wall'){if(state==='show'||state==='tin')settle();goWall()}
  else if(a==='wbrush'){const ok=BRUSHES.filter(b=>b.at<=starsAll()).length;D.brush=(D.brush+1)%ok;$('wb').textContent=BRUSHES[D.brush].n}else if(a==='wpots'){const n=Math.ceil(D.seen.length/7);wallPage=(wallPage+1)%n;for(const p of list())potHop[p]=1}else if(a==='wnew'){const b=$('wn');if(b.dataset.sure){D.wall=[];delete b.dataset.sure;b.textContent='New wall';wallMake();dirty=true;save()}else{b.dataset.sure=1;b.textContent='Really?';}}else if(a==='wdone')leaveWall()};
 /* a result that was still on the table counts, whatever is opened next */
-const settle=()=>{if(state==='show'&&!visit){D.cur=null;D.j++;if(D.j>=NIGHT.jobs.length){const nk=keyOf(NIGHT);if(!D.wash.includes(nk))D.wash.push(nk);D.j=0;D.n++}}else if(state==='tin'&&!visit){D.cur=null;D.j++;if(D.j>=NIGHT.jobs.length){const nk=keyOf(NIGHT);if(!D.wash.includes(nk))D.wash.push(nk);D.j=0;D.n++}}visit=null;state='job';save()};
+const settle=()=>{if((state==='show'||state==='tin')&&!visit)catchUp();visit=null;state='job';save()};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a]');if(b&&!b.disabled)act(b.dataset.a,b.dataset.i)});
 $('panel').addEventListener('pointerup',e=>{if(state==='look'&&!e.target.closest('.card'))lookUp(e)});let lookP=null;$('panel').addEventListener('pointerdown',e=>{lookP=[e.clientX,e.clientY]});const lookUp=e=>{if(lookP&&Math.hypot(e.clientX-lookP[0],e.clientY-lookP[1])<9)lookTap(e.clientX,e.clientY)};
 const drawMute=()=>{const b=$('snd');b.setAttribute('aria-label',mute?'Turn sound on':'Turn sound off');b.innerHTML=`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/>${mute?'<path d="M16 9.5l5 5m0-5l-5 5"/>':'<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'}</svg>`};
@@ -813,7 +814,9 @@ const resume=()=>{if(!stopped)return;stopped=false;lastT=performance.now();if(!r
 document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());window.addEventListener('pagehide',()=>save());
 const told=()=>`Night ${D.n+1}: ${NIGHT?NIGHT.n:''}. ${state==='wall'?'Painting the free wall.':q?`Mixing the colour for the ${q.j.n}.`:'Looking at the picture.'} ${D.jobs} things painted, ${starsAll()} drops earned${D.eye.length?`, the last ones ${Math.round(D.eye.reduce((a,b)=>a+b,0)/D.eye.length)} out of 100 on average`:''}.`;
 window.addEventListener('resize',()=>{const p=pic;size();if(state==='wall')wallMake();else if(p&&Math.abs(p.px-pxu())>.4&&!p.job){pic=new Pic(p.nk,p.pk,pxu());aim(1)}dirty=true;if(panelOn&&panelEl().classList.contains('full'))book();if(stopped)paint()});
-wet();drawMute();NIGHT=nightAt(D.n);pic=new Pic(keyOf(NIGHT),picOf(NIGHT),2);size();pic=null;start();bar();lastT=performance.now();raf=requestAnimationFrame(frame);
+/* the page was closed on a result: it counts, and so does its tin */
+const catchUp=()=>{const d=D.done;D.done=null;if(!d||d.n!==D.n||d.j!==D.j)return;const N0=nightAt(D.n);if(d.f&&d.l){const i=dig(D.finds.map(f=>f[0]),D.since,d.s,FINDS,rnd);if(i>=0){D.since=0;D.finds.push([i,d.l])}else D.since++}D.cur=null;if(++D.j>=N0.jobs.length){if(!D.wash.includes(N0.id))D.wash.push(N0.id);D.j=0;D.n++;if(N0.last)D.end=1}};
+catchUp();wet();drawMute();NIGHT=nightAt(D.n);pic=new Pic(keyOf(NIGHT),picOf(NIGHT),2);size();pic=null;start();bar();lastT=performance.now();raf=requestAnimationFrame(frame);
 })();
 </script>
 </body>
