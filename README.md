@@ -28,7 +28,7 @@ Three small things answer the talk without words. Where it rains, the rain on th
 
 ## The books
 
-On every desk is a stack of small books, one for each person in your life, and at the bottom one for you. A book appears quietly the first time you mention someone. The cover, the portrait and the sketches come from what you say. When you talk about someone, the character reaches for their book, opens it and writes. Two people, two books. Claude writes every line: what happened and when, and things that last, like how someone looks. Older books may also have loose ends, which stick out as ribbons.
+On every desk is a stack of small books, one for each person in your life, and at the bottom one for you. A book appears quietly the first time you mention someone. The cover, the portrait and the sketches come from what you say. Everyone has a face from the start: what nobody has told yet is soft pencil, and what you say (red hair, freckles, a beard, a green cardigan) is inked and painted in. Nothing is guessed, and only you are drawn from behind. When you talk about someone, the character reaches for their book, opens it and writes. Two people, two books. Claude writes every line: what happened and when, and things that last, like how someone looks. Older books may also have loose ends, which stick out as ribbons.
 
 Tap a book to open it. Tap the corner or swipe to turn a page. Pull a line to the right to tear it out, and tap the scrap to tape it back. Tap the edge of the stack, or the shelf, to see everyone at once. If something is wrong, say so: the old line is crossed out and stays, with the new one below. To take a whole book away, tell the character, who checks once. That person's book doesn't come back unless you ask.
 
