@@ -13,7 +13,7 @@ A duel of nerve over one full teacup, painted on blue and white china. Finished 
 
 - Bots in Node, 120 whole careers for each kind of player: ending after 43 minutes (skilled), 55 (average) or 71 (careless), counting 7 seconds between duels. They win 70, 53 and 43 in 100 duels. A duel lasts 48 seconds. The longest wait for something new was 6 minutes for a typical average player. Small changes to the finds came after this measurement.
 - Good reading with a poor hand reaches the ending sooner (55 minutes) than a good hand with poor reading (61).
-- A bot on the real page, through pointer events with the clock sped up, reached the ending from an empty save five times: at 390x844 twice, 360x640 and 1280x800 among them, with about 20 reloads each. It went on into the second and third season. No page errors. The last small changes (a button on the party and after-ending cards, the arm on wide screens) came after that and had only short checks.
+- A bot on the real page, through pointer events with the clock sped up, reached the ending from an empty save four times: twice at 390x844, once at 360x640 and once at 1280x800, with about 20 reloads each. It went on into the second and third season. No page errors. The last small changes (a button on the party and after-ending cards, the arm on wide screens) came after that and had only short checks.
 - Real touches in Chromium: strokes up in a press, in a pour, on the tray, on every button of every page and in the last scene. The same inside a copy of the feed, with `still:()=>true`: each left at once, and nothing was lost.
 - 20,000 damaged saves in Node, and seven good, old, damaged or blocked ones on the page.
 - Not tested: a real phone, the sound by ear, real people.
