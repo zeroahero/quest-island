@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # Horses on the Wall (game-42)
 
@@ -11,15 +11,16 @@ Drum the horses off the cave wall.
 ## Run it and test it
 
 - Open `projects/game-42/game/index.html` in a browser. Nothing to install, and nothing comes from the internet.
-- Quick check: `node projects/game-42/test/check.mjs`. It drums every ride with the rules alone, takes a touch away, makes a foal and loads damaged saves.
+- Quick check: `node projects/game-42/test/check.mjs`. It drums every ride with the rules alone, takes a touch and a slide away, makes a foal, lets a horse stay shy and loads damaged saves.
 - Then play it by hand: a fresh start at 390 x 844 and at 1280 x 800, a reload in the middle, and the sound button.
 
 ## Who has looked at it
 
-- Only the builder's bots and pictures so far. Gemini has not seen it yet. Nobody has played it on a real phone or listened to its sound.
+- Gemini read the code and looked at pictures and a sped-up recording. It did not play the game. It reported 18 things: 9 about the code, which held up (one in part), and 9 about the pictures (2 real, 5 in part, 2 wrong). What was real is fixed. It has not seen the fixes.
+- Nobody has played it on a real phone or listened to its sound.
 - A bot that sends pointer events to the real page, with the clock sped up, went from the first tap to the last wall at 390 x 844. Others began at later rides, at 360 x 640 (50 points taken at the top, 140 at the bottom) and at 1280 x 800, and got to the last wall too. The ending and two long nights were then played at all three sizes. 22 reloads on the way to the last wall lost nothing that had been won. No page errors.
 - Real touches at 390 x 844: three taps, a first ride drummed on the beat, and a touch taken away in the middle.
-- Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game as the first touch, five times in a ride, in the middle of a long touch, from the rest screen, the herd, paint, foal, wall and pouch screens, and three times at the last wall. It was not tried there during a leap, a swim or a turn. A ride that was left stands still until a touch, and is then counted in again with four knocks.
+- Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game as the first touch, five times in a ride, in the middle of a long touch, from the rest screen, the herd, paint, foal, wall and pouch screens, and three times at the last wall. At a leap, a swim and a turn it was tried too: where the game waits for the move, with the finger held down, just after letting go, and right after a slide. A ride that was left stands still until a touch, and is then counted in again with four knocks.
 
 ## How long it is
 
@@ -38,7 +39,7 @@ Real people may be far less even than these bots.
 - Never tried on a real phone or by ear. The delay of the sound is taken from what the browser reports, and what is left is learned from the player's own taps.
 - A ride always ends, however badly it is drummed: skill shows in the herd, the hands and the lion, not in failing.
 - A reload drops the ride in progress.
-- Drawing took about 17 ms a frame with seven horses and no graphics card.
+- Drawing took 17 to 19 ms a frame with seven horses and no graphics card.
 
 ## What must not change
 
