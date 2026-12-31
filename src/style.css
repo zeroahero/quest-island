@@ -8,6 +8,7 @@ button,textarea,input{font:inherit;color:inherit}button{cursor:pointer}
 header{display:flex;align-items:center;gap:8px;padding:10px 12px 6px;position:relative;z-index:5}
 @media(max-width:379px){header h1{font-size:13.5px!important}header{gap:6px!important}}
 header h1{flex:1;min-width:0;margin:0;font-size:16px;line-height:1.15;font-weight:700}
+/* the one line of the first visit lies where the game's name comes after it, so nothing moves */.foot.hint{position:absolute;left:12px;right:12px;bottom:20px;display:block!important}
 .evening .foot{color:var(--ink)}
 body.dark header h1,body.dark #panel .foot{color:#fff}
 .b{min-height:44px;padding:8px 15px;border:3px solid var(--ink);border-radius:14px;background:#fff;font-weight:700;font-size:15.5px;line-height:1.2;box-shadow:0 3px 0 var(--ink);color:var(--ink)}
@@ -91,23 +92,24 @@ dialog .sheet h2{font-size:31px}dialog .sheet+.sheet{margin-top:12px}
 .talk header h1,.talk.dark header h1{flex:0 1 auto;margin-right:auto;padding:5px 12px 6px;border:2.6px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);font-size:15px}.wide.talk header h1{margin-left:max(0px,calc(50vw - var(--aw)/2 - 54px))}
 .room:not(.hub) #scene{touch-action:pan-y}
 .talk #art{margin:0;transform:none;translate:0;inset:var(--at,0px) auto 0 50%;margin-left:calc(var(--aw,0px)*-.5)}
-.talk #bubble{top:auto;bottom:calc(100% - var(--by) + 2px);min-height:0}.talk #bubble span,.talk #bubble.long span{max-height:calc(var(--by) - var(--hd) - 56px)}.talk #bubble.long{bottom:calc(100% - var(--by) - 24px)}.talk #bubble.long span{max-height:calc(var(--by) - var(--hd) - 30px)}
+.talk #bubble{top:auto;bottom:calc(100% - var(--by) + 2px);min-height:0}.talk #bubble span,.talk #bubble.long span{max-height:calc(var(--by) - var(--hd) - 56px)}.talk #bubble.long{bottom:calc(100% - var(--by) - 24px)}.talk #bubble.long span{max-height:calc(var(--by) - var(--hd) - 30px)}.talk #bubble.long.high{bottom:calc(100% - var(--by) + 2px)}.talk #bubble.long.few{width:max-content;min-width:190px;max-width:min(430px,calc(100% - 20px));text-align:center}
 .talk #panel{position:absolute;left:0;right:0;width:min(620px,100%,var(--aw,100%));bottom:var(--sb,0px);max-height:calc(100% - var(--sb,0px) - var(--hd,0px) - 120px);padding:0 12px 6px;gap:6px;pointer-events:none;overflow:visible}.talk #panel>*{pointer-events:auto}
 /* thoughts look like Claude's text box, because that is where they come from */
 :root{--cb:var(--c-bg,#fff);--ci:var(--c-ink,#1f1e1d);--cl:var(--c-line,#1f1e1d2e);--cs:light}.cdark{--cb:var(--c-bg,#30302e);--ci:var(--c-ink,#faf9f5);--cl:var(--c-line,#faf9f540);--cs:dark}
 .t,#tail i,#tail button,#tail span{color-scheme:var(--cs);background:linear-gradient(var(--cb),var(--cb)),#fff;color:var(--ci);border:1px solid var(--cl);box-shadow:0 4px 18px #0000002e}.cdark :is(.t,#tail i,#tail button,#tail span){background:linear-gradient(var(--cb),var(--cb)),#30302e}
 /* a little stream of them. It reaches down behind the line below, so they can rise from the text box; older ones fade out at the top and can be scrolled back */
 @property --hi{syntax:'<length>';inherits:false;initial-value:0px}@property --lo{syntax:'<length>';inherits:false;initial-value:-14px}
-#panel #th{--pitch:58px;--hi:0px;--lo:-14px;scroll-snap-type:y proximity;scroll-padding-bottom:50px;position:relative;display:flex;flex-direction:column;gap:10px;height:calc(var(--rows)*var(--pitch) + 62px);margin:0 -12px -46px;padding:0 12px 50px;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;pointer-events:none;
+#panel #th{--pitch:58px;--hi:0px;--lo:-14px;scroll-snap-type:y proximity;scroll-padding-bottom:50px;position:relative;display:flex;flex-direction:column;--gap:10px;gap:var(--gap);/* it ends just above the top thought: an older one waiting up there can't be touched */height:calc(var(--rows)*var(--pitch) + 58px - var(--gap));margin:0 -12px -46px;padding:0 12px 50px;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;pointer-events:none;
  -webkit-mask-image:linear-gradient(#0000 calc(var(--hi) - 12px),#000 var(--hi),#000 calc(100% - var(--lo) - 14px),#0000 calc(100% - var(--lo)));mask-image:linear-gradient(#0000 calc(var(--hi) - 12px),#000 var(--hi),#000 calc(100% - var(--lo) - 14px),#0000 calc(100% - var(--lo)))}
-#panel #th.more{pointer-events:auto}#panel #th.hid{--hi:21px}#panel #th.up{--lo:42px}#th::-webkit-scrollbar{display:none}
-.t{position:relative;flex:none;scroll-snap-align:end;align-self:flex-start;margin-left:3%;max-width:min(86%,350px);min-height:46px;padding:7px 18px;border-radius:23px;font:500 16px/1.25 system-ui,sans-serif;text-align:left;pointer-events:auto;animation:lift .7s both cubic-bezier(.25,1.2,.4,1),drift 4.6s .7s infinite ease-in-out;transform-origin:50% 100%}.t:first-child{margin-top:auto}
-.tight #bubble:not(.mull),.tight #bubble.long{font-size:14.5px;line-height:1.28;padding:6px 13px 7px}.tight #bubble b{font-size:13px;line-height:1.2}.tight.talk #bubble span{max-height:calc(var(--by) - var(--hd) - 38px)}
-.tight .t{min-height:42px;padding:5px 16px;font-size:15.5px}.tight #panel #th{gap:6px}.wide #panel #th{gap:7px}
+#panel #th.more{pointer-events:auto}#panel #th.hid{--hi:7px}#panel #th.up{--lo:42px}#th::-webkit-scrollbar{display:none}
+.t{position:relative;flex:none;scroll-snap-align:end;align-self:flex-start;margin-left:3%;max-width:min(86%,350px);min-height:46px;/* two lines are as high as one, so every thought has its place */padding:2px 18px;border-radius:23px;font:500 16px/1.2 system-ui,sans-serif;text-align:left;pointer-events:auto;animation:lift .7s both cubic-bezier(.25,1.2,.4,1),drift 4.6s .7s infinite ease-in-out;transform-origin:50% 100%}.t:first-child{margin-top:auto}
+.tight #bubble:not(.mull),.tight #bubble.long{font-size:14.5px;line-height:1.28;padding:6px 13px 7px}.tight #bubble.long{line-height:1.25}.tight #bubble b{font-size:13px;line-height:1.2}.tight.talk #bubble span{max-height:calc(var(--by) - var(--hd) - 38px)}
+.tight .t{min-height:42px;padding:1px 16px;font-size:15.5px;line-height:1.17}.tight #panel #th{--gap:6px}.wide #panel #th{--gap:7px}
 .t[data-r="2"]{margin-left:9%}.t:is([data-r="1"],[data-r="3"]){align-self:flex-end;margin:0 3% 0 0}.t[data-r="3"]{margin-right:8%}.t:is([data-r="1"],[data-r="3"]):first-child{margin-top:auto}
 .t>i{position:absolute;bottom:-9px;left:38px;width:12px;height:12px;border-radius:50%;background:inherit;border:1px solid var(--cl)}.t:is([data-r="1"],[data-r="3"])>i{left:auto;right:38px}
 .t:active{scale:.96}.t.gone{position:absolute;scroll-snap-align:none;margin:0!important;animation:lose .42s both;pointer-events:none}
-@keyframes lift{0%{transform:translateY(56px) scale(.15);opacity:0}30%{opacity:1}}@keyframes drift{50%{transform:translate(3px,-5px)}}@keyframes lose{100%{transform:translateY(-26px) scale(.9);opacity:0}}
+.t.late{animation-delay:.5s,1.2s}.spare{flex:none}
+@keyframes lift{0%{transform:translateY(var(--up,56px)) scale(.15);opacity:0}30%{opacity:1}}@keyframes drift{50%{transform:translate(3px,-5px)}}@keyframes lose{100%{transform:translateY(-26px) scale(.9);opacity:0}}
 #tail{position:relative;z-index:1;height:34px;display:grid;place-items:center}
 #tail i{position:absolute;bottom:-8px;left:calc(50% + (var(--n) - 1)*13px);width:calc(8px + var(--n)*3px);height:calc(8px + var(--n)*3px);border-radius:50%;animation:bub 2.7s calc(var(--n)*.9s) infinite ease-out;opacity:0}
 @keyframes bub{0%{transform:translateY(12px) scale(.4);opacity:0}25%{opacity:1}100%{transform:translate(calc((var(--n) - 1)*16px),-40px);opacity:0}}
