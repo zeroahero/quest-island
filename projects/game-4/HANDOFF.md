@@ -18,7 +18,8 @@ Lead a shoal of glowing fish and relight nine waters.
 
 - Gemini, two rounds with three reviewers each: one read the code, one played it, one judged how it looks. Round 1 brought 20 findings, all real and all fixed. Round 2 brought none.
 - After round 2 came a last polish that Gemini has not seen: the diver stays visible at the bell, boulders are slid round, a weak bubble no longer shortens a strong one, tall panels fade, and the ending can no longer be missed by closing the page. It passed the builder's tests and a short hand-driven play on a phone size, with a reload.
-- The later waters, bosses and the ending were tested by automated play and pictures, not reached by the reviewers.
+- The builder's bot then played the final version twice from a new save, past the ending and into the second tide, on phone sizes, with 36 reloads at awkward moments. It found nothing. The laptop size was not played through.
+- The reviewers themselves did not reach the later waters, bosses or the ending.
 
 Nobody has played it on a real phone or listened to its sound yet. Please do both before it goes live.
 
