@@ -306,7 +306,11 @@ function letGo(s){const b=s.b;if(!b.hold)return false;b.hold=0;const c=b.ch;if(c
 function quills(s,c){for(let i=0;i<6;i++){const a=-.25-i*.45,q=s.b.dir;s.pr.push({k:'quill',x:s.b.x,y:ground(s,s.b.x)-s.b.z-s.r*1.4,vx:Math.cos(a)*q*(330+s.r*2),vy:Math.sin(a)*(330+s.r*2),r:3+s.r*.12,P:POW(s)*.8,c,t:0,life:110,pierce:1})}s.ev.push(['quills'])}
 function abort(s){s.b.mv=0} // the finger was taken away: nothing is lost
 function walk(s,v){const b=s.b;if(busy(s)||b.act)return;b.mv=clamp(v,-1,1);b.go=null;if(v)b.dir=v>0?1:-1}
-function tapAt(s,x){const b=s.b;if(busy(s)||b.act)return false;const d=x-b.x,reach=s.r*2.3;if(b.net||Math.abs(d)<reach)return bump(s,Math.abs(d)<s.r*.3?b.dir:Math.sign(d));if(s.sun<=0&&!s.free)return false;b.go={x:clamp(x-Math.sign(d)*s.r*1.5,0,s.L),dir:Math.sign(d)};b.mv=0;return true}
+function tapAt(s,x){const b=s.b;if(busy(s)||b.act)return false;const d=x-b.x,reach=s.r*2.3;if(b.net||Math.abs(d)<reach)return bump(s,Math.abs(d)<s.r*.3?b.dir:Math.sign(d));if(s.sun<=0&&!s.free)return false;const any=something(s,x,s.r*2.6);b.go={x:clamp(any?x-Math.sign(d)*s.r*1.5:x,s.r,s.L-s.r),dir:any?Math.sign(d):0};b.mv=0;return true}
+/* is there anything there to bump into? On bare ground it only walks, and that is free */
+function something(s,x,R){for(const p of s.ps)if(p.st!==3&&!(p.deco&&p.st===0)&&p.x1>x-R&&p.x0<x+R)return true;for(const d of s.def)if(!d.gone&&Math.abs(d.x-x)<R+d.w/2)return true;return!!(s.boss&&!s.boss.gone&&Math.abs((s.boss.k==='cat'&&s.boss.paw>0?s.boss.px:s.boss.x)-x)<R+120)}
+/* the nearest thing still standing */
+function nearest(s){let q=null;for(const b of s.bs)if(!b.fell&&b.k!=='matt'){const d=Math.max(b.x0-s.b.x,s.b.x-b.x1);if(!q||d<q.d)q={d,b,x:(b.x0+b.x1)/2}}return q}
 /* what follows each move: parts with a mind of their own, then the village */
 function after(s){const b=s.b;b.n=(b.n||0)+1;if(has(s,'hiccup')&&b.n%5===0)b.hic=26;if(has(s,'wag')&&s.rnd()<.45)b.wag=20;
  if(has(s,'hum')){const R=s.r*5;around(s,b.x-R,b.x+R,p=>{if(p.st===0&&p.hp>p.hp0*.45){p.hp-=p.hp0*.12;p.shk=5}});s.ev.push(['hum',R])}
@@ -317,7 +321,7 @@ function guard(s,d){const b=s.b,g=Math.abs(d.x-b.x);if(d.k==='net'){if(g<d.reach
 function step(s){s.t++;if(s.pick)return;const b=s.b,m=s.m;const r0=RAD(m.g);s.r=s.r||r0;if(s.r<r0)s.r=Math.min(r0,s.r+r0*.012);const r=s.r;
  if(s.grow&&!b.act&&b.z<=0&&(++s.gw>200||s.moving<2&&s.gw>40)){s.grow=0;s.gw=0;offer(s);if(s.pick)return}
  if(b.hold)b.ch=Math.min(1,b.ch+DT/.75);
- const sp=(105+r*3.1)*(has(s,'many')?1.45:1);let want=0;if(!b.act&&!b.hold&&!b.net){if(b.go){const d=b.go.x-b.x;if(Math.abs(d)<sp*DT*1.5){b.x=b.go.x;const q=b.go.dir;b.go=null;bump(s,q)}else{want=Math.sign(d)*sp;b.dir=Math.sign(d)}}else want=b.mv*sp}
+ const sp=(105+r*3.1)*(has(s,'many')?1.45:1);let want=0;if(!b.act&&!b.hold&&!b.net){if(b.go){const d=b.go.x-b.x;if(Math.abs(d)<Math.max(sp*1.5,Math.abs(b.vx)*1.05)*DT){b.x=b.go.x;const q=b.go.dir;b.go=null;if(q)bump(s,q)}else{want=Math.sign(d)*sp*clamp(Math.abs(d)/500,1,3);b.dir=Math.sign(d)}}else want=b.mv*sp}
  b.vx+=(want-b.vx)*.22;if(!b.act)b.x+=b.vx*DT;b.walk+=Math.abs(b.vx)*DT/r;b.sq*=.86;
  if(!b.act&&Math.abs(b.vx)>20)kick(s,.6);
  if(b.act)act(s);else if(b.z>0||b.vz){b.vz-=GRAV*1.5*DT;b.z+=b.vz*DT;if(b.z<=0){land(s,1)}}
@@ -331,7 +335,7 @@ function step(s){s.t++;if(s.pick)return;const b=s.b,m=s.m;const r0=RAD(m.g);s.r=
  world(s);shots(s);folk(s);
  for(const c of s.chains)if(c.open){c.t+=DT;if(c.t>2.4){c.open=0;if(c.n>=2){s.ev.push(['chain',c.n,c.val,c.names]);if(c.n>s.m.best)s.m.best=c.n}}}
  if(s.t%60===0)s.chains=s.chains.filter(c=>c.open||c.t<6||b.act&&b.act.c===c);
- if(s.sun<=0&&!s.free&&!b.act&&!s.done&&!s.pick&&!s.grow){s.over=s.moving?0:s.over+1;if(s.over>50)endDay(s)}else s.over=0}
+ if(s.sun<=0&&!s.free&&!b.act&&!s.done&&!s.pick&&!s.grow){s.over=s.moving?0:s.over+1;s.dusk=(s.dusk||0)+1;if(s.over>50||s.dusk>540)endDay(s)}else{s.over=0;s.dusk=0}}
 function endDay(s){if(s.done)return;s.done=1;s.b.hold=0;s.b.mv=0;s.b.go=null;s.ev.push(['evening'])}
 function kick(s,f){const b=s.b,r=s.r,g=ground(s,b.x)-b.z;const lim=r*r*1.1;around(s,b.x-r,b.x+r,p=>{if(p.st===0||p.area>lim||near(p,b.x,g-r*.7)>r*.8)return;if(p.st===2)loose(s,p,p.c,p.gen||0);if(p.kt>s.t)return;p.kt=s.t+14;if(f<1)p.soft=s.t+90;p.rest=0;p.vx=lerp(p.vx,b.dir*(70+r*2)*f,.8);p.vy-=(50+s.rnd()*70+r)*f;p.va+=(s.rnd()-.5)*8;if(has(s,'hungry')&&p.area<lim*.7)eat(s,p)})}
 function eat(s,p){p.st===2&&gridOut(s,p);p.st=3;p.eaten=1;s.eat=(s.eat||0)+(has(s,'The snack run')?2:1);s.ev.push(['eat',p.x,p.y,p.id]);if(s.eat>=10){s.eat-=10;s.sun=Math.min(s.sunMax,s.sun+1);s.ev.push(['sunup'])}}
@@ -370,7 +374,7 @@ function world(s){nCon=0;const A=[];let mv=0;const b=s.b,r=s.r;
   if(q===EARTH&&c.pn>a.m*150&&s.t>(a.snd||0)){a.snd=s.t+12;s.ev.push(['drop',c.x,c.y,a.mat,a.m,c.pn/a.m]);if(has(s,'jelly')&&a.r===undefined&&!a.jb&&a.c){a.jb=1;a.vy=-Math.abs(a.pw)*.6}}
   if(q.st===2&&a.st===1&&c.pn>q.m*110){loose(s,q,a.c,a.gen);q.vx+=c.nx*c.pn/q.m*.4;q.vy+=c.ny*c.pn/q.m*.4}else if(a.st===2&&q.st===1&&c.pn>a.m*110){loose(s,a,q.c,q.gen);a.vx-=c.nx*c.pn/a.m*.4}}
  for(let i=0;i<nCon;i++){const c=CON[i];for(const q of[c.a,c.b])if(q.st===0&&q.J){const J=q.J,a=q.by;q.J=0;q.by=null;if(!a||a===EARTH||J<q.hp*.3||a.soft>s.t)continue;if(q.fixed){s.ev.push(['boing',a.x,a.y]);continue}if(J>=q.hp){const l=Math.hypot(a.pv,a.pw)||1,dx=a.pv/l,dy=a.pw/l;const k=1-Math.min(.75,q.hp/J*.7);a.vx=lerp(a.vx,a.pv,k*.85);a.vy=lerp(a.vy,a.pw,k*.5);const ch=a.c;if(ch&&Math.abs(a.pv)>25)ch.dir=Math.sign(a.pv);snap(s,q,dx,dy*.4,clamp(J/q.m*.5,30,260)*fade(a.gen),ch,(a.gen||0)+1)}else if(J>q.hp*.5&&s.t>(q.ct||0)){q.ct=s.t+10;q.hp-=J*.35;q.crack=(q.crack||0)+1;q.shk=6}}}
- for(const p of A){if(p.st!==1)continue;p.x+=p.vx*DT;p.y+=p.vy*DT;p.a+=p.va*DT;place(p);const v=Math.abs(p.vx)+Math.abs(p.vy)+Math.abs(p.va)*p.R*.6;if(v>34)mv++;if(p.r&&Math.abs(p.vx)>6&&v<60)p.vx*=.985;
+ for(const p of A){if(p.st!==1)continue;p.x+=p.vx*DT;p.y+=p.vy*DT;p.a+=p.va*DT;place(p);const v=Math.abs(p.vx)+Math.abs(p.vy)+Math.abs(p.va)*p.R*.6;if(v>34)mv++;if(p.r&&Math.abs(p.vx)>6&&v<240){const k=v<60?.985:.991;p.vx*=k;p.va*=k}/* a ball stops rolling some day */
   if(v<(p.r?9:20)&&!p.bub){if(++p.rest>22){p.st=2;p.vx=p.vy=p.va=0;p.lie=s.t;gridAdd(s,p)}}else p.rest=Math.max(0,p.rest-2);
   if(p.x<-400||p.x>s.L+400||p.y>400)p.st=3}
  s.moving=mv;s.nl=A.length;
@@ -735,7 +739,11 @@ function words(g){if(says&&view==='day'){const f=says.f,x=clamp(SX(f.x),90,w-90)
  if(title){const t=title;t.t++;const life=t.n>=5?130:85,a=Math.min(1,(life-t.t)/14),z=Math.min(w*.92/(t.s.length*.62),24+Math.min(t.n,12)*2.6)*(t.t<10?.4+t.t*.07:1.05);if(t.t>=life)title=null;else{g.globalAlpha=clamp(a,0,1);const y=topY()+(gy-topY())*.2;g.save();g.translate(w/2,y);g.rotate(-.035);inkText(g,t.s,0,0,z,t.n>=5?'#ffd23e':'#fff');if(t.v)inkText(g,'×'+t.n+'  +'+t.v,0,z*.95+4,Math.max(15,z*.5),'#fff6dc');g.restore();g.globalAlpha=1}}}
 /* a drawn hand shows a new move once, with no words */
 const hint={t:0,k:null};
-function hand(g){if(view!=='day'||s.pick||s.done||card)return;hint.t++;let k=null;if(M.tut===0&&hint.t>50)k='tap';else if(M.tut===1&&hint.t>150)k='slide';else if(M.tut===2&&hint.t>190&&M.g>0)k='hold';if(!k||s.b.act||s.moving>3)return;
+/* everything here is down, and more stands further on: a small sign at the edge says which way. A tap on it runs there */
+let sign2=null,far2=0;function wayOn(g){sign2=null;if(s.pick||s.done||card||M.tut<2||s.b.act||s.sun<=0&&!s.free){far2=0;return}const q=nearest(s);if(!q||s.boss&&!s.boss.gone){far2=0;return}const x0=SX(q.b.x0),x1=SX(q.b.x1);if(x1>24&&x0<w-24){far2=0;return}for(const b of s.bs)if(!b.fell&&b.k!=='matt'&&SX(b.x1)>24&&SX(b.x0)<w-24){far2=0;return}if(++far2<50)return;
+ const d=q.x>s.b.x?1:-1,x=d>0?w-34:34,y=gy-(gy-topY())*.36,o=calm?0:Math.sin(tick*.12)*4;sign2={x,y,to:q.x};g.save();g.globalAlpha=Math.min(1,(far2-50)/14);g.translate(x+o*d,y);g.lineWidth=2.4;g.strokeStyle='#4a2a35';g.fillStyle='#fff7e2';g.beginPath();g.moveTo(-d*24,-15);g.lineTo(d*8,-15);g.lineTo(d*25,0);g.lineTo(d*8,15);g.lineTo(-d*24,15);g.closePath();g.fill();g.stroke();
+ /* a tiny house on it */g.lineWidth=1.8;g.fillStyle='#e2573f';g.beginPath();g.moveTo(-d*8-11,-1);g.lineTo(-d*8,-10);g.lineTo(-d*8+11,-1);g.closePath();g.fill();g.stroke();g.fillStyle='#f3c24f';g.fillRect(-d*8-8,-1,16,10);g.strokeRect(-d*8-8,-1,16,10);g.restore()}
+function hand(g){wayOn(g);if(view!=='day'||s.pick||s.done||card)return;hint.t++;let k=null;if(M.tut===0&&hint.t>50)k='tap';else if(M.tut===1&&hint.t>150)k='slide';else if(M.tut===2&&hint.t>190&&M.g>0)k='hold';if(!k||s.b.act||s.moving>3)return;
  const y0=gy-s.r*cam.k,x0=k==='tap'?SX(s.b.x+s.b.dir*s.r*2.4):w/2,c=hint.t%(k==='hold'?130:90);let x=x0,y=k==='slide'?gy-150:y0-10,d=0;if(k==='tap')d=c>34&&c<52?1:0;else if(k==='slide'){d=c>14?1:0;x=x0-60+clamp((c-20)/55,0,1)*120}else{d=c>20&&c<92?1:0;x=SX(s.b.x+s.b.dir*s.r*2.6)}
  if(d){g.lineWidth=3;g.strokeStyle='rgba(255,255,255,.9)';const q=k==='hold'?10+(c-20)*.35:k==='tap'?10+(c-34)*1.2:15;ell(g,x,y,q,q);g.stroke()}if(k==='slide'){g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(x0-60,y);g.lineTo(x,y);g.stroke()}
  glove(g,x+3,y+4+(d?0:9))}
@@ -888,7 +896,7 @@ function move(e){if(!TC||e.pointerId!==TC.id)return;const dx=e.clientX-TC.x,dy=e
  if(TC.v)return;if(TC.m==='?'&&Math.abs(dx)>9){TC.m='walk';TC.ax=TC.x+Math.sign(dx)*5;if(M.tut===1)TC.tut=1}
  if(TC.m==='walk'){const v=e.clientX-TC.ax;if(Math.abs(v)>58)TC.ax=e.clientX-Math.sign(v)*58;if(Math.abs(v)>4){walk(s,Math.sign(v)*(.35+Math.min(1,Math.abs(v)/44)*.65));if(TC.tut){M.tut=2;hint.t=0;TC.tut=0}}}
  else if(TC.m==='hold'){const d=e.clientX-SX(s.b.x);if(Math.abs(d)>s.r*cam.k*.4)s.b.dir=d>0?1:-1}}
-function up(e){if(!TC||e.pointerId!==TC.id)return;const q=TC;TC=null;if(q.v){if(q.v===view)viewRelease[view](e.clientX);return}if(q.m==='?'&&Math.abs(e.clientY-q.y)>16){s.b.mv=0;return}/* a stroke, not a tap */if(q.m==='walk')walk(s,0);else if(q.m==='hold'){if(day()){if(letGo(s)&&M.tut>=2)M.tut=3}}else if(day()){const x=WX(q.x);if(s.b.act)buf={x,t:22};else{tapAt(s,x);if(M.tut===0)M.tut=1}hint.t=0}}
+function up(e){if(!TC||e.pointerId!==TC.id)return;const q=TC;TC=null;if(q.v){if(q.v===view)viewRelease[view](e.clientX);return}if(q.m==='?'&&Math.abs(e.clientY-q.y)>16){s.b.mv=0;return}/* a stroke, not a tap */if(q.m==='walk')walk(s,0);else if(q.m==='hold'){if(day()){if(letGo(s)&&M.tut>=2)M.tut=3}}else if(day()){const x=sign2&&Math.hypot(q.x-sign2.x,q.y-sign2.y)<42?sign2.to:WX(q.x);if(s.b.act)buf={x,t:22};else{tapAt(s,x);if(M.tut===0&&(s.b.act||s.b.go&&s.b.go.dir))M.tut=1}hint.t=0}}
 /* the finger was taken away by the feed, or went up or down: let go of everything, spend nothing */
 function drop(){if(!TC)return;const q=TC;TC=null;if(q.v){if(q.v===view)viewCancel[view]();return}if(!s)return;s.b.mv=0;if(q.m==='hold'){s.b.hold=0;s.b.keep=240}}
 cv.addEventListener('pointerdown',down);window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',e=>{if(TC&&e.pointerId===TC.id)drop()});window.addEventListener('blur',drop);cv.addEventListener('contextmenu',e=>e.preventDefault());
