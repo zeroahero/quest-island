@@ -1,0 +1,78 @@
+{
+ "reviewer": "break-game67",
+ "summary": "Played Mind Your Own Floor on upright phone (Chromium and iPhone WebKit) and laptop (1280x800, mouse and keyboard) for about 25 minutes total, clearing Night 1 (winning with 1 and 2 bonus tiles), unlocking Dogs, inspecting What you bring and The street (pages 1–5), playing and losing Night 2, and testing reload, resize, and leave/return. Did not beat Night 2 or reach Night 3+, later neighbors along The street, gilding, or the remaining 17 unlockable units/items.",
+ "notes": "1. Opened on an upright phone and was dropped straight onto a mosaic floor with no title screen or text instructions: a red house with 3 geese at the bottom, a blue house with a blue goose at the top, two ponds in the middle, a cream hand pointing at the lower pond, a top territory bar with a sun icon, and bottom counters (45, +1.2, and a goose icon with 3). 2. Thought I was meant to tap the lower pond where the hand pointed; tapping it marched my 3 geese up, planted a red flag, turned the border red, raised income from +1.2 to +2.0, and grew the red top bar—this was the first moment I felt I had done well. 3. Next the hand moved to my empty bottom-left red tile; tapping it opened a 2-icon popup (a red flag and a goose shed costing 35). I was briefly unsure what the flag vs shed did with no labels, guessed the shed spawned geese, tapped it, and immediately saw a 4th goose walk out (felt great again). 4. After claiming the upper pond (+2.7) and sending my geese onto the blue enemy house, I became unsure again: my goose count dropped from 4 to 2 while attacking, defending blue geese were mostly hidden behind my red geese on the house tile, the enemy house appeared to have no visible health bar (only a tiny obscured sliver at its base), and I wasn't sure what the two yellow squares above my coop meant, what the bottom goose button did, or what would happen when the sun finished moving across the top bar.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Active night HUD (phone and laptop)",
+   "line": null,
+   "title": "No way to pause, restart, or exit a match in progress",
+   "scenario": "Start any night on phone or laptop and look for a pause, restart, or menu control, or press Escape or P. The only on-screen button during a match is Sound; Escape and P do nothing. Even though the game already has a pause overlay (which appears automatically when you switch tabs/apps via leave and return), there is no way for a player to pause manually, restart a doomed night, or return to What you bring / The street without reloading the browser page or waiting up to ~2 minutes for the night to end. Expected a visible pause/menu button (and P/Escape shortcut on laptop) during matches.",
+   "pictures": [
+    "break-game67-7.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Night 2 unit bar (phone)",
+   "line": null,
+   "title": "Tapping a unit button with 0 units selects it and silently ignores your active army",
+   "scenario": "Win Night 1, take Dogs, and start Night 2. Before building a Dog kennel (while the bottom bar shows Geese 3 and dimmed Dogs 0), tap the Dogs (0) button and then tap any tile on the board. Dogs becomes selected (bright card with a red dashed border) and tapping the upper pond plants a Dog-only rally flag while your Geese do not move at all. Expected a unit button with 0 units to be non-selectable (or to warn the player) so an accidental tap on a phone doesn't leave a player wondering why their geese stopped responding.",
+   "pictures": [
+    "break-game67-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Night 1 and Night 1 victory screen (phone)",
+   "line": null,
+   "title": "Night 1 bonus objectives are hidden beforehand and 'Hold three quarters of the floor' stays unchecked even when the whole board turns red on victory",
+   "scenario": "Start a fresh game on Night 1 (unlike Night 2, there is no pre-night card listing the two bonus objectives). Claim 7 of the 12 tiles (~58%) and destroy the Baker's blue house. The moment the blue house shatters, every remaining tile flips red and the top territory bar fills to 100% red, yet seconds later the victory screen shows 'Hold three quarters of the floor' unchecked (costing +1 gold tile). Expected Night 1's bonus objectives to be visible before or during the match, and for the visual victory state not to contradict the 3/4 territory check.",
+   "pictures": [
+    "break-game67-2.png",
+    "break-game67-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Active night siege on enemy house (phone)",
+   "line": null,
+   "title": "Enemy house health bar and defending geese are obscured by attacking geese",
+   "scenario": "On Night 1, send 3–5 red geese to attack the blue enemy house. The house's health bar is drawn along its bottom edge right where attacking geese stand, so the red geese's sprites and their own health bars cover it; defending blue geese on the house tile are also largely hidden behind the red stack, making it unclear whether the house is taking damage or why your geese are dying. Expected building health bars to be drawn clearly above or separated from standing units.",
+   "pictures": [
+    "break-game67-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Active night with multiple coops (phone and laptop)",
+   "line": null,
+   "title": "Newly spawned geese stay idle at home instead of joining an active rally flag",
+   "scenario": "Build 2–3 coops on Night 1, tap the enemy house to plant a red rally flag there, and wait 10–15 seconds as coops spawn new geese. Newly spawned geese sit idle on top of the coops at the bottom of the board instead of marching to the active flag, forcing repeated re-tapping of the target to pull reinforcements into the fight. Expected newly spawned units to march to the active rally flag automatically.",
+   "pictures": [
+    "break-game67-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "What you bring screen (phone)",
+   "line": null,
+   "title": "'Leave home' looks active when down to 1 unit and silently does nothing",
+   "scenario": "After winning Night 1 and unlocking Dogs, open 'What you bring'. Tap 'Leave home' on Geese so the header reads 'You bring 1 of 3', then select Dogs and tap 'Leave home'. Unlike 'Gild: 3' (which is greyed out when unaffordable), 'Leave home' remains styled as an active cream button, and tapping it silently does nothing with no feedback. Expected 'Leave home' to be visually disabled when only 1 unit remains.",
+   "pictures": [
+    "break-game67-6.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Auto-pause overlay after tab switch (phone and laptop)",
+   "line": null,
+   "title": "Open tile build popup remains visible on top of the paused board",
+   "scenario": "Tap an empty owned tile during a night to open its build popup, then switch away to another app/tab and return. The game auto-pauses with a central Play button over the dimmed board, but the tile's build popup stays open and bright on top of it (tapping it safely resumes rather than buying, which is good, though it looks clickable while paused). Expected auto-pause to close any open tile popup.",
+   "pictures": [
+    "break-game67-7.png"
+   ]
+  }
+ ]
+}

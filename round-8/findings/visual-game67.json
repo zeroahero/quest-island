@@ -1,0 +1,104 @@
+{
+ "reviewer": "visual-game67",
+ "summary": "Reviewed all 8 provided staged screenshots and played live on phone (390x844) and laptop (1280x800) via look.py (which only provides those two sizes; sideways phone was skipped per the general note). Saw Night 1 gameplay, build/upgrade popovers, muted sound state, combat/sieges, Victory ('The floor is yours') before and after claiming a reward, Night 2 pre-night briefing, 'What you bring', and 'The street', plus late-game multi-animal boards and the 'Take down the walls' finale in the staged pictures; did not reach a Defeat/loss screen or live play beyond Night 2.",
+ "notes": "Three changes would lift the look the most: (1) Improve combat readability during sieges by giving units slight separation/layering around buildings, keeping building health bars drawn above overlapping animals, and adding a small inner margin so edge units never clip off-screen. (2) Give every overlay ('The floor is yours', 'What you bring', 'The street') its own clean backdrop or dark scrim instead of letting the gameplay mosaic frieze slice awkwardly behind cards, and keep the reward card framed after claiming instead of leaving a lone sprite in a dark void. (3) Reposition the pre-night briefing card on phone so it never hides the enemy house and starting animals, and add a clear 'Start' cue and consistent button sizing across phone and laptop.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Victory screen after resizing from laptop to phone",
+   "line": null,
+   "title": "Resizing narrower while on the Victory screen shrinks the entire game into the top-left corner",
+   "scenario": "Reach the Victory ('The floor is yours') screen, view at laptop width (1280x800), then resize back to phone width (390x844). The entire game collapses into the top-left ~40% of the viewport while the right 60% and bottom 60% become empty dark brown void because the overlay button ('Dogs', 720x360 px) does not shrink to fit the narrower viewport, making the screen tiny and effectively unplayable.",
+   "pictures": [
+    "visual-game67-1.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Night 2 pre-night briefing (phone 390x844)",
+   "line": null,
+   "title": "Pre-night briefing card completely covers the enemy house and starting animals on phone",
+   "scenario": "After Night 1 victory, tap 'Next night' on phone (390x844). The 'The Baker' briefing card sits across the entire top row of the vertical board, completely hiding the enemy's house and starting geese (only the bottom edge of one blue base ring peeks out beneath the card). Players cannot scout what they are up against before opening 'What you bring', and there is no button or prompt showing how to dismiss the card and begin.",
+   "pictures": [
+    "visual-game67-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Mid/late-game combat and sieges (staged-2.png and Night 1 siege on phone)",
+   "line": null,
+   "title": "Edge units clip off the right side of the screen and dense siege piles bury building health bars",
+   "scenario": "During heavy combat on phone (top-right tile of visual-game67-3.png and top-center enemy house in visual-game67-4.png), a teal enemy animal on the rightmost column is sliced off at the right screen edge, and 5 to 8 animals stack directly over the enemy house and each other. In the most exciting moment of a match, the player cannot read the house's health bar or tell how many animals remain on each side.",
+   "pictures": [
+    "visual-game67-3.png",
+    "visual-game67-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Victory screen after claiming reward (laptop 1280x800 and phone 390x844)",
+   "line": null,
+   "title": "Claiming the reward leaves a lone unframed sprite floating in a huge empty void",
+   "scenario": "Tap the 'Dogs' reward card on the Victory screen (visual-game67-5.png on laptop, visual-game67-6.png on phone). The card border, title, and caption disappear, leaving just a solitary mosaic dog floating in a vast blank dark brown area above 'Next night'. On laptop, the left illustration panel also has ~30% blank flat blue space between the 'The floor is yours' banner and the Baker's hat, making the celebration screen feel unfinished.",
+   "pictures": [
+    "visual-game67-5.png",
+    "visual-game67-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Gameplay bottom HUD with full loadout (phone 390x844, staged-3.png)",
+   "line": null,
+   "title": "Bottom unit bar is cramped on phone and two-digit unit counts overlap the animal art",
+   "scenario": "On phone with 4 animals and the slipper tool unlocked (bottom bar of visual-game67-7.png), the stone counter, four animal buttons, and slipper squeeze edge-to-edge across 390 px with minimal margins. The '10' count on the Goose button collides with the goose's feet/tail, making counts harder to read at a glance.",
+   "pictures": [
+    "visual-game67-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Gameplay top HUD bar (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Night-timer sun overlaps the player portrait at night start and sits over the busy top frieze on laptop",
+   "scenario": "At the start of any night (top-left of visual-game67-8.png on phone and visual-game67-9.png on laptop), the yellow sun icon sits directly on top of the circular goose portrait's upper-right border. On laptop, both the sun track and territory bar rest directly on top of the patterned mosaic frieze rather than a clean header band, reducing legibility.",
+   "pictures": [
+    "visual-game67-8.png",
+    "visual-game67-9.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "'The street' and 'What you bring' overlays (laptop 1280x800)",
+   "line": null,
+   "title": "Gameplay frieze peeks behind overlay cards, laptop street cards stretch into tall pillars, and disabled labels have low contrast",
+   "scenario": "Open 'The street' (visual-game67-10.png) or 'What you bring' (visual-game67-11.png) on laptop. The gameplay board's decorative mosaic border slices awkwardly behind the cards and buttons rather than framing them. On laptop 'The street', the three night cards stretch into overly tall, narrow 147x375 px pillars with huge empty vertical space, and locked night '3' as well as the disabled 'Gild: 3' button have muted grey-on-grey text with low contrast.",
+   "pictures": [
+    "visual-game67-10.png",
+    "visual-game67-11.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Laptop gameplay and 'What you bring' (laptop 1280x800 vs phone 390x844)",
+   "line": null,
+   "title": "Sound toggle sits isolated in the far top-right corner on laptop, and 'The street' shortcut disappears in 'What you bring'",
+   "scenario": "On laptop (visual-game67-9.png and visual-game67-11.png), the Sound button sits alone in the far top-right corner (1246,31) over dark background tiling, visually disconnected from the centered mosaic frame. Meanwhile, phone 'What you bring' (visual-game67-12.png, bottom-left) provides a direct 'The street' button that is completely absent on laptop (visual-game67-11.png).",
+   "pictures": [
+    "visual-game67-9.png",
+    "visual-game67-11.png",
+    "visual-game67-12.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Victory banner and 'What you bring' grid (phone 390x844)",
+   "line": null,
+   "title": "'The floor is yours' wraps awkwardly on phone for the Baker, and the 19-card grid leaves an empty corner slot",
+   "scenario": "On phone Night 1 Victory (top-left of visual-game67-13.png), the 'The floor is / yours' badge narrows next to the Baker's chef hat and wraps onto two lines with a single orphan word, unlike other neighbours where it fits on one line. In 'What you bring' (visual-game67-12.png), the 19 items in a 5x4 grid leave an empty 20th slot in the bottom-right corner.",
+   "pictures": [
+    "visual-game67-13.png",
+    "visual-game67-12.png"
+   ]
+  }
+ ]
+}

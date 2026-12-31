@@ -1,0 +1,70 @@
+{
+ "reviewer": "code-game67",
+ "summary": "Read all 602 lines of game/index.html (both the simulation/AI/save logic and the renderer, procedural Web Audio synthesizer, UI cards, and pointer/keyboard handlers). Did not read briefs/, change.diff, or base/.",
+ "notes": "Pacing: An average player should reach the ending in roughly 50-75 minutes (within or slightly toward the upper end of the 40-70 minute target): 22 nights average a 158s sunrise cap (120s/150s/165s), typically ending in ~1.8-2.2 min each (~40-48 min for wins), plus ~7-15 min for retries (softened by the -0.07/loss AI slowdown, max -0.30) and ~7-12 min between nights picking offers, adjusting loadout, and gilding. Aggressive home rushes (Rams, Horn, Breakfast) shorten the run; stalled late-game wall/weed nights (16-18) and the 400 HP Tortoise house bug lengthen it. Balance: Breakfast is far too strong late-game (gilded, it spawns 2 free units per animal house every 30s, ignoring caps); gilded Cement grants 100% uptime (24s duration on a 24s cooldown), allowing a player to keep their home permanently invulnerable; Straw Barn (gilded) is a massive army multiplier; Tortoise is overtuned partly because its house inherits 400 HP. Owl is notably weak for its cost (50 stones for cap 1, 52 HP, 14.5 DPS, and 0.45x vs Tortoises, compared to 35 stones for cap 2 Geese/Dogs/Foxes at ~90 HP and 15 DPS each).",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 120,
+   "title": "Destroying your own home with The Sandal awards you the win",
+   "scenario": "With The Sandal equipped and ready, aim and drop it on your own home tile (canTool allows any non-hole tile, and useTool calls hurtB(S, i, 90, s) with s=0). When your home's HP drops to 0—either after 6 drops or while trying to crush enemies attacking your low-HP home—hurtB calls end(S, s), which passes s=0 instead of 1-b.s, immediately declaring you the winner of the night."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 108,
+   "title": "Animal houses use the animal's HP instead of 125 HP (40 HP hare houses, 400 HP tortoise houses)",
+   "scenario": "In build(), building HP is computed as `const hp=TH[k].hp||125;`. Because every animal entry defines `hp` for the unit itself (and all four non-animal buildings also define `hp`), the `||125` fallback is never reached. Hare houses spawn with 40 HP and Owl houses with 52 HP (collapsing almost instantly), while Tortoise houses spawn with 400 HP (460 when enlarged—tougher than a Twins home at 286 HP and more than double a 190 HP Statue). This also breaks the gilded Ram description ('The first butt brings half a house down', +60 bonus for 108 total), which one-shots most animal houses but barely dents a Tortoise house."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 538,
+   "title": "Cancelled gameplay touch rolls back the floor without undoing saved progress in B",
+   "scenario": "In back(u), B and localStorage are only restored when `s = u.p || panel` is truthy (a menu panel is open). If a player with The Sandal aimed touches down on a home with <=90 HP to start a vertical feed swipe, useTool() ends the night on pointerdown; if one animation frame runs before onMove (>8px vertical) or pointercancel fires, tick() processes the 'over' event (line 532), mutating B (win, gold, dares, next night, offer) and saving to localStorage. When back(down.u) runs, S is restored to before the hit, leaving the night running while the win and rewards are permanently saved. Likewise, tutorial flags (B.seen.built/tool/chip) set on pointerdown are not reverted when a gameplay touch is cancelled."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 562,
+   "title": "Keyboard cursor is never reset between nights and can get permanently trapped off-board",
+   "scenario": "Play a 5x6 night (such as Night 15) using arrow keys, leaving the cursor near the top (e.g. tile 28 or 29), then move to a smaller floor such as Night 16 (4x6, 24 tiles) or Night 1 (3x4, 12 tiles) via The Street. Because began() (line 513) does not reset `cur`, `cur` stays 2+ rows outside the new board. Every arrow key press computes `cellAt(CX(cur)+mv[0]*Z, CY(cur)+mv[1]*Z)` which returns -1, so `cur` never updates and Enter/Space does nothing—soft-locking keyboard play until a mouse/touch input or reload."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 192,
+   "title": "On dark nights, the computer reads hidden player buildings and tile ownership",
+   "scenario": "On Astronomer's roof nights (rule === 'dark', Nights 7-9, and dark random floors), enemy buildings outside the player's vision are completely hidden. In think(), while `them` and `face` check `seen(S, s, ...)`, `tp(i)` (line 192), the target-scoring loop (line 194), and magpie targeting (line 196) directly read `S.b[i]` and `S.own[i]` without checking `seen(S, s, i)`, allowing the computer to locate the player's unseen statues, houses, and unguarded patches."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 166,
+   "title": "On Night 22 (The Palace), the gates always lock permanently closed at 53 seconds",
+   "scenario": "In start() (line 87), rule === 'all' places one pair of open gates (value 1). In hazard(), the first third of the 165s night runs 'gates' starting with H.t=9 and toggling every 11s (closing at 9s, 31s, and 53s). At 55s (S.T/3), the rule switches permanently to 'flood' and then 'weeds', leaving the gate tiles locked shut for the remaining 112 seconds of the night."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 81,
+   "title": "In The Twins' hall, the computer starts with 4 owned patches to the player's 3",
+   "scenario": "On Nights 13-15 (rule === 'two'), the player starts with 1 home and 2 adjacent patches (3 owned patches, 520 home HP), while the Twins start with 2 corner homes each claiming an adjacent patch (4 owned patches, 572 combined home HP, and 2 home turrets), giving the computer an immediate income and sunrise-tiebreak advantage."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 123,
+   "title": "Gilded Geese do not gain defensive damage reduction against Rams",
+   "scenario": "The gilded Goose card states 'Rams run from them too.' In mult(), a gilded Goose deals 2.1x damage to a Ram, but when the Ram hits back, the defensive check `D.beats && D.beats.includes(a.k)` only checks `['dog']`, so Rams still deal full 1.0x damage instead of the 0.65x counter penalty."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 169,
+   "title": "Weeds and volcanic cracks ignore Cement protection, and weeds leave queued ghost buildings behind",
+   "scenario": "Cement states 'Nobody can take or break this patch for a while.' Neither the 'weeds' hazard (line 169) nor the 'quake' hazard (lines 170-171) checks `S.hard[i]`, so weeds can unclaim a cemented empty patch and a volcano crack can drop a cemented patch and its building. In addition, if weeds unclaim a patch with a queued building in S.want, case 'weed' (line 530) does not clear S.want, leaving a ghost building drawn on the neutral weed tile until the player has enough stones for tick() to prune it."
+  }
+ ]
+}
