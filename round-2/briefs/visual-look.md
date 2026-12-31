@@ -1,0 +1,35 @@
+This is round 2 of Moon crumbs. Last round you reported the findings below, and changes were made. Look again, on a phone (390 x 844) and a laptop (1280 x 800), taking new pictures.
+
+For each finding, say whether it is really settled. Then look for anything the changes broke or made worse, and for anything serious that was missed before. Report only what still matters to a player, worst first, with the exact steps. An empty list is a good answer when nothing serious is left. End with what you think is now the best thing about the game, and the one thing you would still change.
+
+# What you reported
+
+visual-look: 8 findings. Reviewed all four staged pictures (staged-1.png through staged-4.png) and live captures on phone (390x844) and laptop (1280x800) covering Clover Rise (start, spire hitting, double fall, crumb pickup, and fog 'Run!' state), the road home, Home screen (Pebble moon, locked Amber Bank preview, First crack badge popup, and post-trip tip), Menu, Upgrades, Gear, Book (Moonlings, Traits, Rivals, Badges), and Goals. Later biomes, evolved moons, and Keeper boss fights were seen only in the staged pictures (Whistling Tor and The Choirmaster), while moon level-up/moonling arrival animations and the final Moonrise ending screen were not reached.
+  high: staged-1.png (Panel 1) / road-home live (phone):? Road-home tutorial banner overlaps and slices off rival speech bubbles and incoming shards
+    At the top-center of the road-home screen just below the 'Carrying' pill, the dark instruction box ('Slide to steer. Tap to hop / Bump into something and you drop a crumb') sits directly over the upper lane. In staged-1.png Panel 1 it cuts off the top half of the rival's white 'Ow, my nose!' speech bubble; live on phone (topple a spire, grab a crumb, and walk down through the gate onto the road) it also covers incoming blue shards as they scroll onto the road. This clips rival personality moments mid-sentence and obscures pickups right as they enter view.
+  medium: staged-2.png / Home screen live (phone & laptop):? Top-right moon level header collides with the bright cottage and touches post-trip tooltips
+    At the top of the Home screen under the Sound and Menu buttons, the cottage sits directly behind the top-right HUD. In staged-1.png Panel 2, staged-2.png Panels 1-4, and staged-4.png Panels 2-3, the moon-level text ('Level 13, new look at 18', 'Level 21, new look at 27') has no dark pill backdrop and sits right over the pale beige house wall, reducing contrast. Live on phone after finishing the first trip (visual-look-4.png), the moon bar has a dark backdrop, but the cottage is still chopped behind the HUD and the 'Spend your shards on might' tip sits flush against the bottom edge of the moon bar with zero gap. This makes the top of the home yard look crowded and harder to scan at a glance.
+  medium: Home & Gameplay live (laptop 1280x800):? Laptop layout leaves 61% of the screen as unstyled flat sidebars and bottom sheets lose their edges
+    On a 1280x800 laptop (open the game at laptop size, open Menu -> Leave, then open Upgrades/Gear/Book/Goals), the game is centered in a narrow ~496 px portrait strip flanked by 392 px of flat solid dark-navy background on each side with no frame, shadow, or atmospheric art. When any dark-purple sheet (Upgrades, Gear, Book, Goals, Menu) is open, its left and right edges blend almost invisibly into the dark-navy sidebars, and gameplay prompts still use touch-only wording ('Tap when the ring meets the circle'). This makes the laptop version feel like an unframed phone embed rather than a finished desktop presentation.
+  medium: staged-1.png (Panel 4 — Whistling Tor):? White timing ring loses contrast against the pale ice boss
+    In the center of staged-1.png Panel 4 (Whistling Tor keeper fight), the shrinking white timing ring and inner target circle sit directly over the boss's pale ice-blue body and white mouth/teeth, with only a thin outline separating them, while also overlapping the player's hat below. Compared to darker arenas like The Choirmaster (staged-4.png Panel 4), the pale-on-pale overlap makes the most important timing cue in a boss fight harder to track cleanly at speed.
+  low: Home screen live (phone) / staged-1.png (Panel 2):? Milestone badge popup looks too plain for a celebratory moment
+    At the bottom third of the Home screen after completing the first trip (topple a spire and ride the road home), the 'Badge / First crack / Topple a spire. 20 shards. / Tap to go on' popup appears as four lines of plain centered text on a flat dark-purple box with no star/medal icon, glow, or decorative framing. Compared to the expressive moon and world art above it, earning a milestone feels understated and easy to overlook.
+  low: Road-home live (phone) / staged-1.png (Panel 1):? Road-home progress bar grazes the right edge of the phone screen
+    Along the right edge of the phone viewport during the road-home run (middle-right to lower-right), the vertical progress bar and the tiny smiley-moon marker at its bottom sit with only ~1-2 px of right margin. This looks cramped against the viewport edge and risks clipping on phones with rounded bezels or cases.
+  low: staged-2.png / Bottom sheets live (phone & laptop):? Scrollable sheets clip items at the bottom edge with no scroll indicator or fade
+    At the bottom edge of the Upgrades, Gear, and Book sheets (staged-2.png Panels 1-3, and live on phone/laptop), cards and section headers ('Keen eye', 'A mount carries you on the road home.', and the third row of Moonlings) clip abruptly at the sheet boundary with no scrollbar or bottom gradient fade. Players may miss that Gear continues into mounts below the hammers or that additional upgrades lie below the fold.
+  nit: staged-1.png (Panel 3):? Floating 'Striped crumb' label overlaps the player sprite
+    In the center-left of staged-1.png Panel 3, the pink-outlined 'Striped crumb' floating callout sits directly on top of the player character while a rival stands immediately beside them. This briefly hides the player sprite during a close encounter.
+
+# What was done about it
+
+## visual-look
+- Road help covered speech and shards: fixed. Road help is now painted on the ground, so it covers nobody.
+- Moon bar over the cottage, tips touching it: fixed. The bar has a dark backing, the cottage is lower and slightly smaller, and there is a gap above the tips.
+- Plain laptop sides, sheets losing their edges: fixed. A still night landscape is drawn at the sides, with a frame and shadow around the game, and mouse wording.
+- Timing ring weak on pale keepers: fixed. Both rings have a thicker dark edge and the circle is darker inside.
+- Plain badge card: fixed. It has a drawn medal with ribbons and a small burst.
+- Road progress bar at the screen edge: fixed. Moved inwards.
+- Sheets cut off with no sign of more: fixed. The bottom fades until the end is reached.
+- "Striped crumb" label over the player: fixed. Pick-up labels now sit above the carried stack.
