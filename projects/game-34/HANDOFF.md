@@ -20,6 +20,7 @@ Surf hills that roll, on a front door.
 - The main fixes: the mountain is offered right after the seventh named hill, a slide leaves a fold while the tide goes out, a hill that ducked no longer takes half a minute to cross, the turning hint stays rare, and a held key stays held.
 - Nobody has played it on a real phone or listened to its sound.
 - A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, went on after it, and was reloaded about 20 times in each run. No page errors, nothing bought or won was lost.
+- On a computer, 1280 x 800 and 1920 x 1080: played with a real mouse from the start through every card, and photographed on every kind of screen up to the ending. It fills the window. From 1100 x 700 up, everything is drawn larger (`U` in `size`), so words and cards stay readable. Phones are drawn as before.
 - Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game from the cards, from inside a fold and from the last card. At 390 x 844 also from the opening, seven moments of a ride, the middle of a long hold and the top of the mountain. Coming back, everything stood still until a touch.
 
 ## How long it is
@@ -64,7 +65,7 @@ One HTML file: styles, markup, then one script inside a single function, so noth
 1. **Rules**, from `/* SIM` to `/* END SIM */`. No page access, seeded chance, steps of 1/60 s. `start(B, {land, mode, seed})` makes a ride, `go` begins it, `step(S)` moves it on, `flip` turns, `mend(o)` repairs a loaded save. `S.ev` is the list of events, and it must be emptied. `B` is what is saved, `S` the ride.
 2. **Drawing**: letters made of strokes (`GL`), things (`DRAWN`), people (`person`), what stands on the hills, the horse.
 3. **Sound**: `wake`, `SND`, `hum`.
-4. **The picture**: camera (`follow`), `ground`, `tubeDraw`, `hud`, `draw`.
+4. **The picture**: all sizes are in the game's own points, which are `U` CSS pixels each (1 on a phone). Camera (`follow`), `ground`, `tubeDraw`, `hud`, `draw`.
 5. **State, events, cards (`CARD`), the hand (`teach`), touch, keys, the loop.**
 
 ## Saving
