@@ -1,6 +1,6 @@
-NOT READY
+READY
 
-Finished by its builder and tested to its ending. Left to do: an outside review, and the fixes from it.
+Finished, tested to its ending, reviewed from outside, and the real findings mended.
 
 # Wet Paint, Good Morning (game-28)
 
@@ -12,12 +12,15 @@ Finished by its builder and tested to its ending. Left to do: an outside review,
 
 ## Who has looked at it
 
-Only the builder, with bots and pictures. No reviewer, no person and no real phone yet, and nobody has heard the sound.
+The builder with bots and pictures, and Gemini (code and pictures, commit bd1791d; it did not play). No person and no real phone yet, and nobody has heard the sound.
+
+- Gemini's 14 findings: all six about the code were real and are mended (a season's sky could ask for a pot that wasn't there, three more kinds of damaged save, numbers rounded up, no finds from the second year of seasons on, keys dead after the sound button, a job in several parts blamed on its last part). Of eight about the look, five were real and are mended (marks against the customer, customers over the edge, squashed pots, a hard edge in the lamplight, a crowded ending), one was mended before (the dashed line through the tiger, on an old picture) and two were partly right: the pair's scale was moved off the stick and the row of spots is tighter, but on a 360 x 640 screen with big edges the button that empties the bowl still touches the bowl's rim.
+- Full computer windows at 1920 x 1000, 1366 x 640, 1280 x 800 and 1024 x 768: the picture and the table fill the window, and nothing that matters is cut off.
 
 - Rules in Node: somebody who mixes well scores 95 on average, an average player about 90, a careless one about 84. Counting only the moves, the eight nights take 19 to 22 minutes; with looking, comparing and doubting, 35 to 50 is a guess.
 - Somebody who sees no colour, with only the marks and the two needles: 98 on average, 155 of 156 drops.
 - Browser bots with real touches played from a new save to the ending at 390 x 844, at 1280 x 800, and at 360 x 640 with edges of 50 and 140 pixels, clock sped up, with strokes up, touches taken away in the middle of a pour, and reloads. No page errors, nothing lost.
-- In a throwaway copy of the feed its own tests passed (phone, small, life, two wanders), and a flick up left at once from eleven moments: mixing, from a pot, while pouring, two menus, while painting, a result, the evening, the night's card, the ending and the last card.
+- In a throwaway copy of the feed its own tests passed (phone, small, fold, life, wanders), and a flick up left at once from eleven moments: mixing, from a pot, while pouring, two menus, while painting, a result, the evening, the night's card, the ending and the last card.
 - Damaged saves of six kinds, blocked storage and reduced motion were tried.
 
 ## What is still weak
