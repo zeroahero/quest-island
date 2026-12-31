@@ -1,0 +1,77 @@
+{
+ "reviewer": "code-game66",
+ "summary": "Read all 643 lines of game/index.html (both the SIM rules/levels/AI up to /* END SIM */ and the art, sound, save, input, and screen code). Did not inspect files/ or pictures/, and left change.diff and base/ aside as instructed.",
+ "notes": "Pacing: An average player should reach the ending in roughly 40-55 minutes (28 duels averaging ~5-8 turns each at ~1.5 min/duel plus ~34 card/desk-thing picks and deck edits, with the tea-lady +2/+4/+6 heart pity bonus preventing long stalls). What makes it shorter: taking Five Inks after floor 5 (+5 coloured sheets on turn 1, giving 7 total sheets) combined with Good Cup (+1/+2) and Desk Bell (quick) turns floors 6-7 (the final 8 duels, 16-25 HP) into 3-4 turn stomps, cutting ~8-10 minutes off the endgame. What makes it longer: early/mid difficulty spikes at Mrs. Parcel (foe 3, The Late Post draws 2/turn and can deck out a 16-card starter deck) and The Index (foe 11, 16 HP with 3-creature cap and Queen of Notes), plus unskippable ~0.5-0.8s per-action enemy animation delays unless the player taps to speed them up. Balance standouts: Desk things — Five Inks (inks) is far too strong (+5 sheets on turn 1 dwarfs every other perk and trivialises the last two floors), and Good Cup (cup) strongly outperforms Paperweight; Long Ruler (ruler, +1 health to tokens only) is nearly useless unless building specifically around the 4 Yellow token-makers. Cards — Carbon Copycat (y2, 3 sheets for two 2/3 bodies generating 2 yellow sheets/turn, and two 3/5s with Good Cup) is overtuned; Sticky Moth (k7, 3/1 quick brief) and Unsigned Elephant (k8, 6-cost vanilla 6/8) are very weak; and all 5 place cards (r0, b0, g0, y0, v0) are unplayable dead draws on every floor boss, The Minister, and the entire Overtime second round because nail locks the place.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 605,
+   "title": "Tapping any unowned place card (Open Window, Potted Jungle, Overtime, or Lights Out) in My cards permanently freezes the game",
+   "scenario": "Open 'My cards', switch to the Flying (b), Growing (g), Many (y), or Sly (v) tab, and tap the 10th card silhouette (b0, g0, y0, or v0) before owning it. None of the 28 foes include those four cards in their deck string FOES[n][4], so owner(id) (line 597) returns -1. On line 605, G.won.length >= -1 - 3 is always true, so FOES[-1][0] throws an uncaught TypeError inside draw0() (called from tick() at line 625) before requestAnimationFrame(tick) is scheduled on line 626. Because running stays true, no further taps restart the loop and the game is frozen until reload."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 174,
+   "title": "The computer looks at the player's hidden hand and both decks' top cards in plan(S)",
+   "scenario": "Against The Deputy's Deputy (noise 0.6), The Minister (0.5), The Draught (0.3), and all 28 foes in Overtime (noise 0.3), think2() (line 562) calls plan(S). plan(S) clones S with S.s[0].hand, S.s[0].deck, and S.s[1].deck intact, then runs while(!T.over && T.who!==w && n++<30) act(T, think(T, 0)), which simulates the player's response using the player's exact hidden hand and next drawn card. During its own turn rollout it also plays the exact cards drawn from S.s[1].deck after draw effects. This breaks the rule that the computer never looks at the player's hand."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 87,
+   "title": "Potted Jungle says 'Your creatures gain +1 health each turn' but buffs both sides",
+   "scenario": "When Potted Jungle (g0) is active (either played by the player or nailed in Sir Steep's duel), its text on line 87 says 'Your creatures gain +1 health each turn' (unlike symmetrical places that say 'Both...' or 'Every creature...'). However, startTurn() on line 152 runs the +1 health buff for whichever side's turn is starting (w = 0 and w = 1), so the opponent's creatures also gain +1 health every turn."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 634,
+   "title": "Keyboard play cannot target multi-target action cards, choose attack targets, edit the deck, or start Overtime duels",
+   "scenario": "Using only the keyboard: (1) Lifting a targeted action card (Paper Clip, Eraser, Final Notice, Return to Sender, Watering Can, Turn It Over, Into the Basket) with 1-8 and pressing the key again refuses to play whenever 2+ valid targets exist, and no key selects a target (ArrowLeft/ArrowRight drops the held card and cycles friendly attackers). (2) Pressing Space to strike always attacks t.includes(0) ? 0 : t[0] (line 635), so the player cannot choose which enemy creature to hit or hit a creature instead of the person with a flyer. (3) In 'My cards', arrows only switch tabs with no keys to select cards or press +/-. (4) In Overtime (openN() === 28), Enter/Space on the floor screen tries tap('p28') (line 636), which does nothing."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 387,
+   "title": "Damaged or old saves with an unknown duel.place or malformed pending gift freeze the game on load",
+   "scenario": "If localStorage contains an old or damaged save where duel.place is a non-null unknown string, sound(S) (line 390) does not validate S.place and returns true; openDuel() resumes the duel and drawSlip() (line 523) throws an uncaught TypeError on card(V.place).name every frame, freezing the loop. Similarly, good(g) (line 387) validates a pending 'thing' reward using only GIFTS.some(q=>q.includes(p.ids?.[0])) without checking p.ids[1], so a damaged second ID passes validation and crashes drawPick() (line 591) on THINGS[id][0]."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 134,
+   "title": "Poaching Owl prevents stolen creatures from striking at once even under Fire Drill or with quick",
+   "scenario": "Play Poaching Owl (v8) while Fire Drill (r0, 'Every creature may strike at once') is active, or steal a creature with quick. Line 134 sets T.wait = 1 unconditionally without checking S.place === 'r0' || has(T, 'quick'), so the stolen creature cannot strike on the turn it joins you."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 151,
+   "title": "The Draught never blows back a lone creature, and full-hand returns silently delete non-token cards",
+   "scenario": "The Draught place text (line 88) says 'Every other turn the weakest creature blows back to its hand', but line 151 requires q.f.length > 1, so a single creature on a side is never blown back. Additionally, in goHand() (line 121), if a player already holds 8 cards (HANDMAX), any non-token creature returned by The Draught, Return to Sender, or Whale of a File is silently discarded instead of returning to hand."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 502,
+   "title": "Tapping an enemy creature to inspect it during the computer's turn while holding a targeted action card buzzes and fails",
+   "scenario": "During the computer's turn (S.who === 1), lift a targeted action card from your hand (e.g. Eraser) and tap an enemy creature to read its description. tapFoe() (line 502) does not check S.who === 0 before checking needs(id), so it evaluates canPlay(S, held) and picks(S, id) against S.who === 1 (the computer's hand and side), fails, and calls refuse() instead of showing the enemy creature's info slip."
+  },
+  {
+   "severity": "nit",
+   "file": "game/index.html",
+   "line": 559,
+   "title": "Idle hint hand points off to the left of the hand when all 3+ cards in hand are playable non-creatures",
+   "scenario": "After turn 2, if the player has never used the basket (!G.seen.bin), has no creatures ready to attack and no playable creatures in hand, and all 3+ cards in hand are playable actions or places, q.hand.findIndex((id,k)=>!canPlay(S,k)) returns -1 and cardAt(-1) draws the hint hand pointing at empty space left of the leftmost card."
+  },
+  {
+   "severity": "nit",
+   "file": "game/index.html",
+   "line": 93,
+   "title": "Pay Rise says 'Your others' despite being an action card that buffs all your creatures",
+   "scenario": "Inspecting Pay Rise (y7) shows 'Your others get +1 power and +1 health' because it shares FX.cheer with creature cards (Team Leader Goose, Union Badger), even though Pay Rise is an action card and buffs all of the player's creatures."
+  }
+ ]
+}

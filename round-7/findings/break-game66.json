@@ -1,0 +1,90 @@
+{
+ "reviewer": "break-game66",
+ "summary": "Played Please Do Not Fold for about 45 minutes across upright phone (Chromium and WebKit) and laptop (including reduced motion), testing Wilf's match (down to 1 HP and full defeat/retry with the +2 hearts biscuit bonus), The Post Room hub, the My cards deckbuilder, keyboard input, drag/swipe, resizing, leave/return, and reload. Did not reach the post-victory reward screen, the remaining 3 opponents in The Post Room, or the other 6 locked rooms.",
+ "notes": "Dropped straight into a match against Wilf (6 HP) with no title screen or rules, seeing 16 HP, 2 brown pips, a bin icon, a Done tab, and 4 cards with an animated pointing hand over Urgent Hare (partly hiding its name and health). Assumed I should play Urgent Hare; tapped it to see its description, a dashed diamond slot on the table, and two red polka-dot squares on the bin icon (unsure what the bin meant). Tapped the diamond to summon Urgent Hare, then tapped Urgent Hare on the table and it lunged at Wilf for -2 HP with a surprised face—that was when I first felt I had done well. Next I tried to play Memo Snail with my last pip, briefly unsure when my tap missed after the hand re-centered and again when tapping the center of the table inspected Urgent Hare instead of placing Memo Snail on the new diamond to its right. After placing Memo Snail and tapping Done, Wilf played creatures and Turn 2 gave me a red polka-dot pip (whose rule I was unsure about) and another Urgent Hare; I tried tapping Urgent Hare then tapping Wilf to win directly, saw nothing happen while yellow -2 diamonds appeared only on Wilf's creatures, and realized I had to clear his creatures first.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Match screen (phone, 8-card hand)",
+   "line": null,
+   "title": "Large hands on phone overlap heavily, hiding card health and cutting off names",
+   "scenario": "On upright phone (390x844), pass turns against Wilf until you hold 8 cards. Saw: cards 1 through 7 overlap so tightly that every card's red health heart is completely covered by the card to its right and card names are truncated to 3–5 letters ('Urge', 'Men', 'Door', 'Envel', 'Pap'), leaving only the rightmost card readable. Expected: all cards in hand to keep their health and names readable (as they do on laptop) or fan/scroll cleanly.",
+   "pictures": [
+    "break-game66-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Match screen (card selection on phone and laptop)",
+   "line": null,
+   "title": "Selecting a card lifts it over the recycling bin, paper pips bar, or player heart",
+   "scenario": "On upright phone, tap the rightmost card in a 4-card hand (Envelope Duck) or the leftmost card (Urgent Hare); on laptop (1280x800), press '1' or click Urgent Hare. Saw: on phone, the raised rightmost card covers the lower half of the recycling bin (the target you need to tap to recycle it) and the adjacent card's health, while the leftmost card overlaps the player's own 16-HP heart; on laptop, the raised card covers the filled pips on the paper bar. Expected: the selected card to lift cleanly without obscuring the bin target, pips, or hearts.",
+   "pictures": [
+    "break-game66-2.png",
+    "break-game66-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Match screen (card play and recycling)",
+   "line": null,
+   "title": "Dragging/swiping a card onto the table does nothing",
+   "scenario": "On upright phone, drag Urgent Hare from the hand onto the green table (swipe from 50,770 to 195,545). Saw: the gesture is completely ignored—the card is neither played nor selected. Expected: dragging a card onto the table (or bin) to play or recycle it, or at least select it, since card-game players instinctively drag cards on touchscreens and with a mouse."
+  },
+  {
+   "severity": "medium",
+   "file": "Match screen (navigation)",
+   "line": null,
+   "title": "No way to leave a match, restart, or open My cards mid-match",
+   "scenario": "Launch the game (which drops straight into Wilf's match) or start any match and look for a back, menu, concede, or deck button. Saw: the only persistent button on screen is the top-right Sound toggle; there is no way to reach The Post Room or My cards without playing until you win or lose. Expected: a menu or leave/concede button so a player can exit a match or inspect their cards at any time."
+  },
+  {
+   "severity": "low",
+   "file": "Defeat dialog (phone)",
+   "line": null,
+   "title": "Leave button on defeat dialog sits in the exact position of the Done button",
+   "scenario": "On upright phone, tap Done repeatedly at (335,420) until Wilf reduces your health to 0, then tap (335,420) once more. Saw: the defeat dialog places 'Leave' directly over the 'Done' button's coordinates (335,420), so an eager tap on Done immediately exits to The Post Room instead of letting you read Wilf's line or choose 'Again'. Expected: 'Leave' to be offset from 'Done' or briefly guarded so an accidental tap does not dismiss the defeat screen."
+  },
+  {
+   "severity": "low",
+   "file": "Match screen (first-turn onboarding and targeting)",
+   "line": null,
+   "title": "Core mechanics lack explanation and tapping a blocked opponent gives no feedback",
+   "scenario": "Start a fresh match on phone: observe the pointing hand on Urgent Hare, select a card to see colored squares on the bin, and on Turn 2 (while Wilf has creatures on the board) tap Urgent Hare on the board and then tap Wilf. Saw: the pointing hand partially covers Urgent Hare's name and health; nothing explains the once-per-turn bin recycle (+2 matching pips), what colored paper pips do, or why Wilf cannot be attacked while he has creatures; tapping Wilf gives zero feedback (no shake, message, or deselection). Expected: clearer visual cue or brief hint when tapping a blocked opponent, and a non-obscuring tutorial cue."
+  },
+  {
+   "severity": "low",
+   "file": "My cards -> The Post Room transition (phone)",
+   "line": null,
+   "title": "Deckbuilder minimum-size error banner leaks onto The Post Room hub",
+   "scenario": "On upright phone, open My cards, tap Memo Snail (at 16 cards), tap '-' to trigger 'A pile needs 16 cards. Put another in first', then immediately tap Done. Saw: the yellow warning banner stays visible on The Post Room screen, overlapping the bottom locked '?' opponent cards until its timer fades out. Expected: screen-specific banners to clear immediately when leaving My cards.",
+   "pictures": [
+    "break-game66-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Match screen (window resize)",
+   "line": null,
+   "title": "Tutorial pointing hand reappears over an already-selected card after resizing",
+   "scenario": "On laptop (1280x800), press '1' (or click Urgent Hare) so the pointing hand disappears and the card lifts up. Resize the window to phone size (390x844) and back to laptop size (1280x800). Saw: the tutorial pointing hand reappears directly on top of the already-selected Urgent Hare card. Expected: the hand not to reappear once the card is already selected.",
+   "pictures": [
+    "break-game66-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "All screens (accessibility / screen text)",
+   "line": null,
+   "title": "Canvas-only UI exposes only the Sound button and leaves stale opponent text on other screens",
+   "scenario": "Inspect page controls during Wilf's match, on the defeat dialog, on The Post Room hub, and inside My cards. Saw: the only DOM control is the 'Sound' button, and the page text reported to assistive tools remains stuck on 'Wilf. Sorts the post by mood' even after leaving the match to The Post Room or opening My cards. Expected: accessible controls or live text that updates to match the current screen."
+  },
+  {
+   "severity": "nit",
+   "file": "My cards (phone vs laptop)",
+   "line": null,
+   "title": "Phone My cards omits the '10 of 60 found' counter and card names shown on laptop",
+   "scenario": "Open My cards on laptop (1280x800) and compare with upright phone (390x844). Saw: laptop displays '10 of 60 found' beside Done and prints each card's name on its grid tile; phone omits both the collection counter and the grid card names (requiring tapping each card to learn its name), and the 'Growing' tab text nearly touches its tab edges. Expected: phone to also show collection progress and readable tab padding."
+  }
+ ]
+}

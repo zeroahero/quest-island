@@ -1,0 +1,124 @@
+{
+ "reviewer": "visual-game66",
+ "summary": "Saw Battle (opening, card selection, targeting, combat, up to 5 animals on board and 8 cards in hand), Defeat, Office Map (The Post Room and Filing), and My cards (grid and card detail) on phone (390x844) and laptop (1280x800), plus Card Reward on both sizes, Victory on laptop, and Ending on phone via the sent pictures. Did not see small phone (360x640) or large window (1920x1080) because look.py only provides --phone (390x844) and --laptop (1280x800), nor Victory on phone, Ending on laptop, or later departments beyond those shown.",
+ "notes": "1) Rework phone hand layout and card-selection spacing (e.g., compact fanned/scrollable hand with visible name/HP tabs, and keep raised selected cards below the player heart/resource bar) so 5-8 card hands remain readable at a glance. 2) Restore card titles and the 'X of 60 found' counter on the phone My cards screen, and give the 6 top tabs breathing room below or centered clear of the sound button. 3) Tighten polish on big moments: constrain the laptop card-description strip to a natural reading width, hide the leftover Wait button behind win/loss modals with a clear defeat heading, brighten floating combat damage numbers, and stage the ending animal parade so silhouettes stay separated and clear of the sound button.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Battle screen (phone, 5-8 cards in hand)",
+   "line": null,
+   "title": "Large hands on phone hide card HP hearts, truncate names, and obscure artwork",
+   "scenario": "Across the bottom hand tray on 390x844 phone (seen in staged-2.png with 7 cards and reached by passing 5 turns against Wilf in visual-game66-1b.png with 8 cards). Cards overlap tightly left-to-right so every card except the rightmost has its red HP heart completely covered by the next card, its title cut down to fragments ('Deadli', 'Air', 'Wate', 'Mer', 'Pa', 'Into t', 'hal' or 'Urge', 'Mer', 'Door', 'Envel', 'Pap'), and most of its folded-animal art hidden. Players cannot scan their hand to check names or health without tapping cards one by one.",
+   "pictures": [
+    "visual-game66-1a.png",
+    "visual-game66-1b.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "My cards screen (phone)",
+   "line": null,
+   "title": "Card names and collection progress counter disappear on phone",
+   "scenario": "Across the 4-column card grid and bottom footer of the 390x844 phone 'My cards' screen (reached by losing to Wilf or leaving to The Post Room and tapping 'My cards'). Unlike on laptop, every card in the phone grid omits its white name banner completely, and the '10 of 60 found' counter beside the Done button is missing. Phone players cannot tell what any card is called without tapping each one, and cannot see their overall collection progress.",
+   "pictures": [
+    "visual-game66-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Battle screen & The Post Room map (phone and laptop)",
+   "line": null,
+   "title": "Tutorial pointing hand covers card names, HP hearts, and opponent names",
+   "scenario": "Bottom-left of the opening battle screen on both phone (390x844) and laptop (1280x800), and upper-left of The Post Room map on phone (reached after leaving the first battle). The oversized white paper hand sits directly over the word 'Hare' and the red '1' HP heart on Urgent Hare, and covers almost all of 'Wilf' on the Post Room nameplate (leaving only 'W' visible). On a player's very first look, the tutorial cue blocks the exact names and stats it is trying to highlight.",
+   "pictures": [
+    "visual-game66-3a.png",
+    "visual-game66-3b.png",
+    "visual-game66-3c.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Battle screen (phone and laptop)",
+   "line": null,
+   "title": "Selected card rises into the player's heart badge and paper-resource bar",
+   "scenario": "Bottom-left and bottom-center of the battle screen when tapping a card in hand (tapping Urgent Hare on phone, or Doorstop Dog on laptop). Lifting the selected card makes its top edge overlap the cream resource bar right above it: on phone it cuts across the bottom of the red '16' heart badge, and on laptop it covers three of the brown resource squares. This hides the player's own resources or health right when they are checking whether to play the card.",
+   "pictures": [
+    "visual-game66-4a.png",
+    "visual-game66-4b.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Battle screen (phone, targeting 3-5 animals)",
+   "line": null,
+   "title": "Targeting diamonds touch and clip the phone screen edges and overlap neighbors",
+   "scenario": "Upper enemy row across the full width of the 390x844 phone battle screen when selecting an attacker against 3 to 5 enemy creatures (seen in staged-2.png and reached on turn 2 against Wilf in visual-game66-5b.png). The outer yellow targeting diamonds hit or clip against the left and right viewport edges (x=0 and x=390), neighboring diamonds intersect, and with 5 creatures the lethal red X markers and stat badges pack tightly together. Full-table turns feel cramped and slightly cut off on phone.",
+   "pictures": [
+    "visual-game66-1a.png",
+    "visual-game66-5b.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Battle screen (laptop, card selected)",
+   "line": null,
+   "title": "Card description banner stretches across most of the laptop screen with empty space",
+   "scenario": "Middle-left of the 1280x800 laptop battle screen when tapping a card in hand (Doorstop Dog in visual-game66-4b.png). The cream note stretches roughly 800 px wide from the left margin to the Done button, leaving over 70% of the box blank while two short lines of text sit huddled on the far left. It reads like a phone strip stretched wide rather than a banner proportioned for a laptop.",
+   "pictures": [
+    "visual-game66-4b.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Ending screen (phone, staged-5.png)",
+   "line": null,
+   "title": "Ending animal parade stacks into a tangled heap and passes behind the sound button",
+   "scenario": "Vertical center column and top-right corner of the 390x844 phone ending screen ('The Ministry is closed until further notice. Nobody has asked why.'). Dozens of animals pile directly on top of one another down the center so silhouettes blend into a cluttered mass, while animals at the top edge clip half off-screen and pass right behind the sound toggle button and top text banner. The finale loses visual clarity and feels accidental instead of celebratory.",
+   "pictures": [
+    "visual-game66-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Defeat modal (laptop and phone)",
+   "line": null,
+   "title": "Defeat modal lacks an outcome heading, sits over peeking enemy stats, and leaves the Wait button visible",
+   "scenario": "Center and right side of the battle screen after reaching 0 hearts (reached by passing 5-6 turns against Wilf on both laptop and phone). Unlike the Victory modal ('You win!'), the defeat card jumps straight into 'The tea lady brings a biscuit: +2 hearts' with no defeat title; on laptop, enemy HP hearts peek behind the modal's top edge and the grey 'Wait' button remains sitting off to the right. The end-of-match moment feels slightly unfinished.",
+   "pictures": [
+    "visual-game66-8a.png",
+    "visual-game66-1b.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "My cards screen (phone)",
+   "line": null,
+   "title": "Top category tabs on phone are shifted off-center and tightly cramped",
+   "scenario": "Top navigation bar of the 390x844 phone 'My cards' screen (visual-game66-2.png). The six paper-type tabs ('Plain', 'Fast', 'Flying', 'Growing', 'Many', 'Sly') are pushed left to clear the top-right sound button, misaligning them with the centered 4-column card grid below, and the word 'Growing' nearly touches both side edges of its narrow tab. The header looks squeezed on phone.",
+   "pictures": [
+    "visual-game66-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Battle screen (phone, combat damage popups)",
+   "line": null,
+   "title": "Floating combat damage numbers have weak contrast against the desk and wall",
+   "scenario": "Above damaged creatures on the teal desk ('-1' in visual-game66-10a.png) and beside Wilf's cap ('-2' in visual-game66-10b.png) during combat on phone. The floating damage numbers use a muted dark fill and thin outline that blend into both the dark teal desk and tan wall, looking much dimmer than the crisp targeting previews. Combat hits feel less punchy and harder to spot at a glance.",
+   "pictures": [
+    "visual-game66-10a.png",
+    "visual-game66-10b.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Card reward screen (phone, staged-4.png)",
+   "line": null,
+   "title": "Reward screen on phone leaves a large empty gap between the cards and detail panel",
+   "scenario": "Lower-middle region of the 390x844 phone 'Take one with you' screen (staged-4.png). The three reward cards sit tightly side-by-side high on the desk (with the selected Deadline Dragon border nearly touching the right edge), while a ~250 px empty band separates them from the bottom description/Take it panel. The vertical rhythm feels slightly disconnected on tall phones.",
+   "pictures": [
+    "visual-game66-11.png"
+   ]
+  }
+ ]
+}
