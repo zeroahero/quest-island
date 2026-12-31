@@ -59,15 +59,15 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const K={
 teapot:['S',56,42,'teapot'],cup:['S',30,22,'cup'],clock:['S',42,48,'clock',1],candle:['S',26,52,'candlestick',1],vase:['S',34,54,'vase',1],bust:['S',40,58,'bust'],
 bottle:['S',20,54,'bottle',1],jar:['S',32,40,'jar',1],cheese:['S',50,32,'cheese'],pie:['S',52,28,'pie',1],bread:['S',54,30,'loaf',1],cake:['S',46,44,'cake',1],scales:['S',54,48,'scales',1],
-bowl:['S',54,34,'fruit bowl',1],tureen:['S',62,44,'soup pot',1],phone:['S',46,42,'telephone',1],hat:['S',50,28,'hat',1],box:['S',42,32,'box',1],books:['S',46,34,'books'],
-duck:['S',46,42,'duck'],drum:['S',42,34,'drum',1],top:['S',36,44,'spinning top',1],blocks:['S',50,48,'blocks'],train:['S',66,42,'train'],bear:['S',46,58,'bear',1],jack:['S',36,60,'jack-in-the-box',1],
-globe:['S',46,60,'globe'],typer:['S',58,42,'typewriter',1],inkpot:['S',34,46,'inkpot'],glassh:['S',30,48,'hourglass',1],boat:['S',62,62,'boat'],camera:['S',42,40,'camera'],
-cactus:['S',36,54,'cactus'],can:['S',62,44,'watering can'],flower:['S',36,64,'flower'],lantern:['S',34,54,'lantern',1],snow:['S',38,44,'snow globe',1],gram:['S',62,72,'gramophone'],
+bowl:['S',54,34,'fruit bowl',1],tureen:['S',62,44,'soup pot',1],phone:['S',46,42,'telephone',1],hat:['S',50,28,'hat',1],box:['S',42,32,'box',1],books:['S',46,34,'books',1],
+duck:['S',46,42,'duck'],drum:['S',42,34,'drum',1],top:['S',36,44,'spinning top',1],blocks:['S',50,48,'blocks',1],train:['S',66,42,'train'],bear:['S',46,58,'bear',1],jack:['S',36,60,'jack-in-the-box',1],
+globe:['S',46,60,'globe'],typer:['S',58,42,'typewriter',1],inkpot:['S',34,46,'inkpot'],glassh:['S',30,48,'hourglass',1],boat:['S',62,62,'boat'],camera:['S',42,40,'camera',1],
+cactus:['S',36,54,'cactus',1],can:['S',62,44,'watering can'],flower:['S',36,64,'flower',1],lantern:['S',34,54,'lantern',1],snow:['S',38,44,'snow globe',1],gram:['S',62,72,'gramophone'],
 lamp:['S',44,62,'lamp',1],
-chair:['F',56,92,'chair'],stool:['F',52,42,'footstool',1],wool:['F',56,42,'wool basket',1],fern:['F',70,88,'fern',1],standl:['F',52,136,'standing lamp',1],stand:['F',56,142,'coat stand',1],umbs:['F',38,78,'umbrella stand'],boots:['F',52,46,'boots'],
+chair:['F',56,92,'chair',1],stool:['F',52,42,'footstool',1],wool:['F',56,42,'wool basket',1],fern:['F',70,88,'fern',1],standl:['F',52,136,'standing lamp',1],stand:['F',56,142,'coat stand',1],umbs:['F',38,78,'umbrella stand',1],boots:['F',52,46,'boots',1],
 sack:['F',62,66,'sack',1],barrel:['F',60,72,'barrel',1],horse:['F',92,84,'rocking horse'],dollh:['F',78,92,'dollhouse',1],scope:['F',76,104,'telescope'],bin:['F',42,46,'paper bin',1],
 tree:['F',70,120,'orange tree',1],barrow:['F',96,60,'wheelbarrow'],trunk:['F',90,60,'trunk',1],form:['F',52,124,'dress form',1],wheel:['F',84,96,'spinning wheel'],suitc:['F',66,50,'suitcase',1],
-pic:['W',62,54,'picture',1],oval:['W',46,58,'oval picture',1],portrait:['W',104,78,'family portrait',1],fish:['W',74,38,'fish'],map:['W',84,60,'map'],plate:['W',42,42,'plate',1],coat:['W',50,92,'coat',1],pan:['W',34,64,'frying pan'],ham:['W',36,66,'ham'],garlic:['W',26,60,'garlic',1],kite:['W',56,84,'kite',1],bell:['W',34,46,'bell',1],horns:['W',72,46,'antlers',1],net:['W',40,96,'butterfly net'],
+pic:['W',62,54,'picture',1],oval:['W',46,58,'oval picture',1],portrait:['W',104,78,'family portrait',1],fish:['W',74,38,'fish'],map:['W',84,60,'map',1],plate:['W',42,42,'plate',1],coat:['W',50,92,'coat',1],pan:['W',34,64,'frying pan',1],ham:['W',36,66,'ham',1],garlic:['W',26,60,'garlic',1],kite:['W',56,84,'kite',1],bell:['W',34,46,'bell',1],horns:['W',72,46,'antlers',1],net:['W',40,96,'butterfly net',1],
 cage:['C',50,74,'birdcage',1],mobile:['C',76,64,'mobile',1],chand:['C',112,66,'chandelier',1],basket:['C',58,66,'hanging basket',1]};
 // items: [kind, x, y (its foot, or its top when it hangs), size, from which level of the room]
 // free: empty places [type,x,y]; folk: where people sit or stand; guests: what it likes to be here
@@ -93,7 +93,7 @@ const OPENS=[0,0,1,2,3,5,7,99];// night on which each plain way is first used
 const NEED=[0,0,16,42,74,110,152,198],LASTNEED=248;// catches that open each room, and the last evening
 const LMAX=4,LOOK=[2.6,1.5],DARK=.72;
 const FIND=10,FINDMAX=12;// a keepsake: 1 in 10, and never later than the 12th catch
-const SHADES=[['Plain shade','Nothing special. Honest.',0],['Reading shade','Lifts higher: a much closer look.',7],['Bell shade','Its bell leans to the side where something is off.',15],['Patched shade','One mistake in each room costs nothing.',24],['Long wick','Six flames, but no help from the dog.',34],['Firefly shade','Four right in a row give back two flames.',46]];
+const SHADES=[['Plain shade','Nothing special. Honest.',0],['Reading shade','Hold, and it lifts higher: a much closer look.',7],['Bell shade','Its bell leans to the side where something is off.',15],['Patched shade','One mistake in each room costs nothing.',24],['Long wick','Six flames, but no help from the dog.',34],['Firefly shade','Four right in a row give back two flames.',46]];
 const MARKS=['ears','feet','tail','eyes','arms','whisk'];
 const zoneX=x=>x<140?0:x<262?1:2,zoneY=(k,y,s)=>{const c=midY(k,y,s);return c<235?0:1};
 const hang=k=>K[k][0]==='W'||K[k][0]==='C';
@@ -106,7 +106,7 @@ const shadeOpen=(m,i)=>booked(m)>=SHADES[i][2];
 const allowed=(m,r)=>WAYS.filter((w,i)=>i<7?m.night>=OPENS[i]:(r<2?m.night>=1:1));
 const base=(r,l)=>ROOMS[r].items.filter(i=>(i[4]||1)<=l).map((i,n)=>({id:n,k:i[0],x:i[1],y:i[2],s:i[3]}));
 // a new thing must not hide behind another, nor hide one
-const clear=(items,k,x,y,s,not)=>{const[,w,h]=K[k],a=[x-w*s/2,midY(k,y,s)-h*s/2,w*s,h*s];return items.every(i=>{if(i.id===not)return true;const[,p,q]=K[i.k],b=[i.x-p*i.s/2,midY(i.k,i.y,i.s)-q*i.s/2,p*i.s,q*i.s],o=Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));return o<.27*Math.min(a[2]*a[3],b[2]*b[3])})};
+const clear=(items,k,x,y,s,not)=>{const[,w,h]=K[k],a=[x-w*s/2,midY(k,y,s)-h*s/2,w*s,h*s];return a[0]>=0&&a[0]+a[2]<=400&&items.every(i=>{if(i.id===not)return true;const[,p,q]=K[i.k],b=[i.x-p*i.s/2,midY(i.k,i.y,i.s)-q*i.s/2,p*i.s,q*i.s],o=Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));return o<.27*Math.min(a[2]*a[3],b[2]*b[3])})};
 // Everything it could do in this room now
 function options(m,r,items,only){const R=ROOMS[r],o=[],ways=only||allowed(m,r),ms=Math.max(.9,1.2-m.night*.018);
  const put=(way,i,c)=>o.push({way,i,...c});
@@ -151,9 +151,11 @@ function night(m,start,seed){const op=openRooms(m),s={m,rand:rng(seed??(m.seed*7
  for(const w of['pair','hop','hum','bob']){const f=FOLK[w].from;if(m.night===f||m.night>f&&s.rand()<.42){const c=s.plan.filter((p,i)=>i>1&&p.who==='what'&&!p.big);if(c.length)c[Math.floor(s.rand()*c.length)].who=w}}
  s.leg=0;m.been[start]++;m.seen[start]=1;enter(s,1);return s}
 function enter(s,neu){const p=s.plan[s.round];s.r=s.path[p.room];if(neu){s.free=1;s.novel=s.m.been[s.r]<=1}s.items=base(s.r,lvl(s.m,s.r));s.ph='look';s.t=0;s.fresh=neu;s.p=p;
- s.look=neu?(s.novel&&!s.first?3.6:s.round?LOOK[0]:s.first?1.15:LOOK[0]+.3):LOOK[1];
+ // the room has got a new thing for good: say so, or it looks like a trick
+ const b=s.m.been[s.r],a=neu&&(b===2||b===4)&&s.items.find(i=>ROOMS[s.r].items[i.id][4]===lvl(s.m,s.r));s.added=a?1:0;if(a)s.ev.push({e:'added',it:a,name:K[a.k][3]});
+ s.look=neu?(s.novel&&!s.first||s.added?3.6:s.round?LOOK[0]:s.first?1.15:LOOK[0]+.3):LOOK[1];
  // from the sixth evening on it is sometimes there already when you come in: then it is about knowing the room
- s.already=neu&&s.round>0&&s.m.night>=6&&s.m.been[s.r]>=2&&s.rand()<.5;
+ s.already=neu&&!s.added&&s.round>0&&s.m.night>=6&&s.m.been[s.r]>=2&&s.rand()<.5;
  if(s.already)begin(s)}
 function begin(s){const p=s.p;s.n++;s.items=base(s.r,lvl(s.m,s.r));const k=p.who==='pair'?2:p.n||1;s.cs=[];
  for(let i=0;i<k;i++){let c;
@@ -165,14 +167,14 @@ function begin(s){const p=s.p;s.n++;s.items=base(s.r,lvl(s.m,s.r));const k=p.who
   // two at once must not lie on each other
   for(let g=0;g<30&&s.cs.some(o=>{const a=where(o,s.items),b=where(c,s.items);return Math.hypot(a[0]-b[0],midY(a[2],a[1],a[3])-midY(b[2],b[1],b[3]))<58});g++)c=choose(s,s.items,['mark','extra','size'].filter(w=>allowed(s.m,s.r).includes(w)));
   apply(s.items,c,i);s.cs.push(c);const w=where(c,s.items);s.last.unshift(w[2]+Math.round(w[0]));s.lastWay=c.way}
- s.last.length=Math.min(s.last.length,7);s.left=k;s.hops=p.who==='hop'?2:0;s.ph='find';s.t=0;s.miss=0;s.step=0;s.touched=0;s.ev.push({e:'on',already:s.already})}
+ s.last.length=Math.min(s.last.length,7);s.left=k;s.hf=0;s.hops=p.who==='hop'?2:0;s.ph='find';s.t=0;s.miss=0;s.step=0;s.touched=0;s.ev.push({e:'on',already:s.already})}
 const hintAt=s=>s.m.shade===4?1e9:s.first&&s.round<2?2.2:s.m.night<2?7:s.m.night<8?10:13;
 function step(s,dt){if(s.over)return;s.t+=dt;
  if(s.ph==='look'&&s.t>=s.look){s.ph='dark';s.t=0;s.ev.push({e:'off'})}
  else if(s.ph==='dark'&&s.t>=DARK){begin(s)}
  else if(s.ph==='find'){for(const it of s.items){if(it.grow&&it.me){it.gs=1+.62*clamp(s.t/9,0,1)}
    if(it.creep&&it.me){const n=Math.min(4,Math.floor(s.t/3));if(n>s.step){s.step=n;s.ev.push({e:'blink'});const b=ROOMS[s.r].items[it.id];it.y=b[2]+[0,18,38,60,84][n]*(K[it.k][0]==='F'?.45:1);it.x=b[1]+(200-b[1])*.09*n;it.s=b[3]*(1+.1*n)}}}
-   if(!s.hinted&&s.t>hintAt(s)){s.hinted=1;s.ev.push({e:'hint'})}}
+   if(!s.hinted&&s.t-s.hf>hintAt(s)){s.hinted=1;s.ev.push({e:'hint'})}}
  else if(s.ph==='got'&&s.t>=(s.p.big?1.7:1.15)){s.hinted=0;s.round++;
    if(s.round>=s.plan.length)return finish(s,1);
    if(s.plan[s.round].room!==s.p.room){s.ph='follow';s.t=0;s.dir=s.dirs[s.p.room];s.ev.push({e:'follow',d:s.dir})}else enter(s,0)}
@@ -205,8 +207,8 @@ function caught(s,it){const m=s.m,c=it.c,t=s.t,w=WAYS.indexOf(c.way),e={e:'got',
  if(s.row%4===0&&s.light<s.max){s.light=Math.min(s.max,s.light+(m.shade===5?2:1));e.up=1}
  // the room as it should be
  const real=base(s.r,lvl(m,s.r)).find(q=>q.id===it.id),j=s.items.indexOf(it);if(real)s.items[j]=real;else s.items.splice(j,1);
- s.left--;
- if(s.hops>0){s.hops--;s.left=1;const c2=choose(s,s.items,['mark','size']);apply(s.items,c2,5);s.cs.push(c2);s.t=0;e.hop=s.items.find(q=>q.me);s.hinted=0}
+ s.left--;s.hf=t;s.hinted=0;
+ if(s.hops>0){s.hops--;s.left=1;s.hf=0;const c2=choose(s,s.items,['mark','size']);apply(s.items,c2,5);s.cs.push(c2);s.t=0;e.hop=s.items.find(q=>q.me);s.hinted=0}
  else if(s.left<=0){s.ph='got';s.t=0;e.last=1}
  s.ev.push(e);return it}
 function follow(s,d){if(s.ph!=='follow'||d!==s.dir)return false;s.m.been[s.path[s.plan[s.round].room]]++;s.m.seen[s.path[s.plan[s.round].room]]=1;enter(s,1);return true}
@@ -240,7 +242,9 @@ function repair(o){const f=fresh(1);if(!o||typeof o!=='object'||o.v!==1)return n
 /* ---- hiding: when it is you who pretends ---- */
 // You stand beside a thing and look like it. A light goes over the room. Under the light you must hold still, and nobody can hold a breath for ever. Biscuits lie about.
 function hide(h,o={}){const n=o.n??h.n,rand=rng(o.seed??(n*7717+91)),r=o.r??n%8,s={h,rand,r,n,items:base(r,3).filter(i=>i.k!=='portrait'),t:0,ph:'wait',ev:[],breath:1,hold:0,sus:0,at:null,look:-60,from:-1,pass:0,passes:o.passes??Math.min(7,5+Math.floor(n/6)),crumbs:[],ate:0,lives:o.lives??3,over:0,o,who:['gran','pa','girl','ma'][n%4],x:200,y:440,go:null,stop:0};
- s.places=s.items.filter(i=>K[i.k][0]!=='C').map(i=>({it:i,x:clamp(i.x+(i.x<200?1:-1)*(K[i.k][1]*i.s*.5+16),24,376),y:hang(i.k)?i.y+K[i.k][2]*i.s:i.y}));
+ // you stand on the side where there is more room
+ const side=i=>{const w=K[i.k][1]*i.s,h=K[i.k][2]*i.s,f=d=>{const x=clamp(i.x+d*(w*.5+16),24,376);return[s.items.reduce((a,q)=>{const p=K[q.k];if(q===i)return a;return a+Math.max(0,Math.min(x+w/2,q.x+p[1]*q.s/2)-Math.max(x-w/2,q.x-p[1]*q.s/2))*Math.max(0,(h+p[2]*q.s)/2-Math.abs(midY(i.k,i.y,i.s)-midY(q.k,q.y,q.s)))},0)+Math.max(0,30-Math.abs(x-i.x))*60,x]},d=i.x<200?1:-1,a=f(d),b=f(-d);return b[0]<a[0]-40?b[1]:a[1]};
+ s.places=s.items.filter(i=>K[i.k][0]!=='C').map(i=>({it:i,x:side(i),y:hang(i.k)?i.y+K[i.k][2]*i.s:i.y}));
  const f=ROOMS[r].free.filter(q=>q[0]==='F'||q[0]==='S'),want=o.want??Math.min(9,3+Math.floor(n/2));for(let i=0;i<want;i++){const q=f[i%f.length],j=Math.floor(i/f.length);s.crumbs.push({x:clamp(q[1]+j*26,20,380),y:q[2],on:1})}
  s.want=want;s.speed=(o.slow?.72:1)*(82+Math.min(70,n*5));s.wide=o.slow?56:62+Math.min(34,n*2.4);s.gap=o.slow?3.6:Math.max(1.05,3-n*.13);s.wait=s.gap+.8;s.at=null;return s}
 const HRUN=370;
@@ -552,6 +556,7 @@ let lineN=0,folkPose=0;
 /* ---------- night ---------- */
 function startNight(r,seedN){MODE='night';H1=LS=null;closeCard();fx=[];actors=[];later=[];slide=null;drag=0;lens=null;label=null;bubble=null;hint=null;handAt=null;dogUp=0;S=night(m,r,seedN);black=0;iris=9;nav();save()}
 function events(){for(const e of S.ev.splice(0)){
+ if(e.e==='added'){label={t:0,l:2.6,s:'New in here: '+e.name};sparks(e.it.x,midY(e.it.k,e.it.y,e.it.s),7)}
  if(e.e==='off'){snd('off');black=1;hint=null;label=null;bubble=null;lens=null;folkPose^=1}
  if(e.e==='on'){black=0;iris=e.already?9:0;if(!e.already)snd('on');else label={t:0,l:2.6,s:'It is already here.'};if(m.shade===2){const me=S.items.filter(i=>i.me);after(.5,()=>snd('bell',clamp((me[0].x-200)/200,-1,1)))}}
  if(e.e==='blink'){black=1;snd('press');after(.16,()=>{black=0;iris=RM.matches?9:0})}
@@ -644,7 +649,7 @@ function keepDraw(g){const f=fx.find(q=>q.k==='keep');if(!f)return;const p=Math.
 function lensDraw(g){const R=(m.shade===1?98:78),x=clamp(lens.x,X0+R*.6,X1-R*.6),y=Math.max(Y0+R+54/sc,lens.y-R-34),z=m.shade===1?2.1:1.75,q=Math.min(1,lens.t*7);g.save();g.beginPath();g.arc(x,y,R*q,0,7);g.save();g.clip();g.translate(x-lens.x*z,y-lens.y*z);g.scale(z,z);scene(g,S.r,S.items,{zoom:1,light:1.2,lx:lens.x,ly:lens.y});g.setTransform(sc*D,0,0,sc*D,ox*D,oy*D);g.globalCompositeOperation='multiply';const gr=g.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,'#fffdf6');gr.addColorStop(1,'#fff0c0');g.fillStyle=gr;g.fillRect(x-R,y-R,R*2,R*2);g.restore();g.lineWidth=6;g.strokeStyle=INK;g.stroke();g.lineWidth=2;g.strokeStyle=PAPER;g.stroke();g.strokeStyle=INK;g.lineWidth=2;g.setLineDash([4,5]);g.beginPath();g.arc(lens.x,lens.y,R/z*.6,0,7);g.stroke();g.restore()}
 // a drawn hand that shows the move
 function hand(g,h){const c=h.t%1.7;let x=h.x,y=h.y,p=0;if(h.how==='tap'){p=c>.5&&c<.75?1:0;y+=p?0:10*Math.min(1,Math.abs(c-.62)*3)}if(h.how==='hold')p=c>.35?1:0;if(h.how==='slide'){const q=clamp((c-.3)/.8,0,1);x-=h.d*130*(1-(1-q)**2);p=c>.2&&c<1.2?1:0}
- g.save();g.globalAlpha=Math.min(1,h.t*3)*(h.how==='slide'&&c>1.3?clamp((1.7-c)*2.5,0,1):1);G=g;seed(12);if(p&&h.how==='hold'){const q=clamp((c-.35)*5,0,1);g.save();g.beginPath();g.arc(x,y-78,46*q,0,7);g.fillStyle='rgba(255,253,246,.75)';g.fill();g.lineWidth=5;g.strokeStyle=INK;g.stroke();g.beginPath();g.moveTo(x+32*q,y-46);g.lineTo(x+46*q,y-32);g.lineWidth=8;g.stroke();g.restore()}if(p){g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.arc(x,y,h.how==='hold'?14+((c-.35)*18):15,0,7);g.stroke()}g.translate(x,y);g.rotate(-.35);g.scale(1.15,1.15);
+ g.save();g.globalAlpha=Math.min(1,h.t*3)*(h.how==='slide'&&c>1.3?clamp((1.7-c)*2.5,0,1):1);G=g;seed(12);if(p&&h.how==='hold'&&S){const q=clamp((c-.35)*5,0,1);g.save();g.beginPath();g.arc(x,y-78,46*q,0,7);g.fillStyle='rgba(255,253,246,.75)';g.fill();g.lineWidth=5;g.strokeStyle=INK;g.stroke();g.beginPath();g.moveTo(x+32*q,y-46);g.lineTo(x+46*q,y-32);g.lineWidth=8;g.stroke();g.restore()}if(p){g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.arc(x,y,h.how==='hold'?14+((c-.35)*18):15,0,7);g.stroke()}g.translate(x,y);g.rotate(-.35);g.scale(1.15,1.15);
  B(0,-5,6,-5.5,-2,0,-5,5.5,-2,6,22,14,20,18,25,25,26,27,32,27,46,19,60,0,60,-8,48,-19,36,-16,30,-8,32,-5,34);C(9,26,10,34);C(17,28,18,36);Q(-1,58,22,10,2);g.restore()}
 function wrap(g,s,w){const o=[];let l='';for(const q of s.split(' ')){const t=l?l+' '+q:q;if(g.measureText(t).width>w&&l){o.push(l);l=q}else l=t}o.push(l);return o}
 const FONT=(n,b)=>`${b?'italic 700':'italic'} ${n}px Georgia,'Times New Roman',serif`;
@@ -662,7 +667,7 @@ function hideEvents(){const s=H1;for(const e of s.ev.splice(0)){
  if(e.e==='gasp'){snd('gasp');puff(s.x,s.y-40,5,.5)}
  if(e.e==='seen'){snd('wrong');say1({x:s.x,y:s.y-70},e.k?`We only have one ${K[e.k][3]}!`:'There! Toes!',1.2);puff(s.x,s.y-20,14)}
  if(e.e==='end'){save();if(s.o.end)after(.6,()=>s.o.end(e.won));else{snd(e.won?'end':'out');after(.8,()=>hideCard(s))}}}}
-function drawHide(g){const s=H1,ex={y:s.y+1,d(g){g.save();g.translate(s.x,s.y);if(s.at){const it=s.at.it,b=s.hold?0:Math.sin(clock*9)*.035,p=s.posed?clamp((clock-s.posed)/.3,0,1):1,h=K[it.k][2]*it.s;if(hang(it.k))g.translate(0,-h);g.scale(1-b*.6+Math.sin(p*9)*.15*(1-p),1+b);put(g,sprite(it.k,it.s,{mark:s.hold?undefined:'feet',ms:.9}))}else{g.scale(.5,.5);if(s.go)g.translate(0,-Math.abs(Math.sin(clock*18))*14);lampYou(g,clock,{bare:0,shade:m.shade,light:.7,feet:1,face:'open',look:[s.go?Math.sign(s.go.x-s.x):0,0]})}g.restore()}};
+function drawHide(g){const s=H1,ex={y:s.y+1,d(g){g.save();g.translate(s.x,s.y);if(s.at){const it=s.at.it,b=s.hold?0:Math.sin(clock*9)*.035,p=s.posed?clamp((clock-s.posed)/.3,0,1):1,h=K[it.k][2]*it.s;if(hang(it.k))g.translate(0,-h);{const q=Math.max(K[it.k][1]*it.s,h)*.72,m2=hang(it.k)?h/2:-h/2,r=g.createRadialGradient(0,m2,q*.45,0,m2,q);r.addColorStop(0,'rgba(255,246,214,.92)');r.addColorStop(1,'rgba(255,246,214,0)');g.fillStyle=r;g.beginPath();g.arc(0,m2,q,0,7);g.fill()}g.scale(1-b*.6+Math.sin(p*9)*.15*(1-p),1+b);put(g,sprite(it.k,it.s,{mark:s.hold?undefined:'feet',ms:.9}))}else{g.scale(.5,.5);if(s.go)g.translate(0,-Math.abs(Math.sin(clock*18))*14);lampYou(g,clock,{bare:0,shade:m.shade,light:.7,feet:1,face:'open',look:[s.go?Math.sign(s.go.x-s.x):0,0]})}g.restore()}};
  const cr=s.crumbs.filter(c=>c.on).map(c=>({y:c.y+2,d(g){g.save();g.translate(c.x,c.y-9+Math.sin(clock*3+c.x)*2);G=g;seed(c.x|0);E(0,0,11,10,5);for(const[x,y]of[[-4,-3],[4,-2],[0,4]])dot(x,y,1.7);g.restore()}}));
  scene(g,s.r,s.items,{noFolk:1,plain:1,more:[ex,...cr]});fxDraw(g);
  const d=duskArt();g.save();g.globalAlpha=.75;g.drawImage(d.c,200-900,300-900,1800,1800);g.restore();
@@ -676,7 +681,7 @@ function drawHide(g){const s=H1,ex={y:s.y+1,d(g){g.save();g.translate(s.x,s.y);i
  if(s.sit)s.sit(g);if(handAt)hand(g,handAt);
  // the lamp stands where you used to stand. It is not you
  g.save();g.translate(LX,LY+4);g.scale(.68,.68);lampYou(g,clock,{shade:m.shade,light:.5});g.restore();G=g;g.fillStyle=INK;for(const q of[-1,1]){L(LX+q*8,LY+3,LX+q*9,LY+9);dot(LX+q*10,LY+9,3.5)}}
-function hideHud(g){const s=H1,y=ST+28;G=g;seed(3);LW=1.6;Q(6,y-16,s.want*22+s.lives*20+22,32,0);for(let i=0;i<s.want;i++){g.beginPath();g.arc(20+i*22,y,8,0,7);g.fillStyle=i<s.ate?LAMP:PAPER;g.fill();g.lineWidth=1.8;g.strokeStyle=INK;g.stroke()}const x0=20+s.want*22+12;for(let i=0;i<s.lives;i++){g.save();g.translate(x0+i*20,y+9);g.scale(.4,.4);G=g;whatnot(g,1,{r:20});g.restore()}g.font=FONT(15,1);g.fillStyle=INK;g.textAlign='left';g.textBaseline='middle';const left=s.passes-s.pass;const t=left?`${left} more look${left>1?'s':''}`:'last look';const w=g.measureText(t).width;const x=16,b=ST+62;g.fillStyle=PAPER;g.fillRect(x-6,b-12,w+12,24);g.fillStyle=INK;g.fillText(t,x,b)}
+function hideHud(g){const s=H1,y=ST+28;G=g;seed(3);LW=1.6;const st=Math.min(22,(W-116-s.lives*20-22)/s.want),rr=Math.min(8,st*.42);Q(6,y-16,s.want*st+s.lives*20+22,32,0);for(let i=0;i<s.want;i++){g.beginPath();g.arc(20+i*st,y,rr,0,7);g.fillStyle=i<s.ate?LAMP:PAPER;g.fill();g.lineWidth=1.8;g.strokeStyle=INK;g.stroke()}const x0=20+s.want*st+12;for(let i=0;i<s.lives;i++){g.save();g.translate(x0+i*20,y+9);g.scale(.4,.4);G=g;whatnot(g,1,{r:20});g.restore()}g.font=FONT(15,1);g.fillStyle=INK;g.textAlign='left';g.textBaseline='middle';const left=s.passes-s.pass;const t=left?`${left} more look${left>1?'s':''}`:'last look';const w=g.measureText(t).width;const x=16,b=ST+62;g.fillStyle=PAPER;g.fillRect(x-6,b-12,w+12,24);g.fillStyle=INK;g.fillText(t,x,b)}
 /* ---------- the last evening ---------- */
 // One evening it is you who are pretending
 const TALK=[['pa','There you are. The soup is getting cold.'],['you','You knew?'],['gran','Dear. Lamps do not giggle.'],['ma','We set a plate for you every single night.'],['girl','Can the other one stay, too?'],['pa','What other one? I only see a cushion.'],['cush','Eep.']];
