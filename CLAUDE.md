@@ -20,7 +20,7 @@ Read README.md first for how it plays. This file is how to work on it.
    a failure and then passes on its own a few seconds later, so look twice.
 
 Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.mjs` for the books and the safe copy,
-`tests/feed.mjs` for swiping, or a game's own `test.mjs`.
+`tests/feed.mjs` for swiping, or a game's own `test.mjs`. `tests/every.mjs` runs by itself for every game.
 
 ## Decisions already made. Do not undo them without asking
 - One place to type: Claude's own text box. No text box in the game.
@@ -158,6 +158,9 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - The big play button belongs to a game's first scene only. A game they have begun waits just as they left it, with "Keep playing".
 - Behind everything is the sky color (`--sky`), so nothing can flash white. The names hide while a room changes (`going`).
 - Each game is one folder in `games/`, found by its `game.json`. See `games/README.md`. Never keep a list of games elsewhere.
+- A finished one-file game comes in with `node games/bring.mjs N`, and again for each newer copy (`games/README.md`). Only `own.json`, `own.js` and `own.css` in its folder are
+  written by hand. Fix a fault in the game itself on its own branch, never in the files that `bring.mjs` writes.
+- Only the picture of the first game after the room travels with the opening page. The others come when they are one swipe away or the favorites open (`picture` in `feed/feed.js`).
 - The room's animations are paused one by one while the slides move (`hush` in `feed/feed.js`). No style rule for everything in the room there: it makes the phone look at all of it again.
 - Only the game on screen runs. One sound switch for all. Other games load only when somebody goes to them.
 - In another game Claude answers as itself (`from` is the game's id), in that game's bubble. An answer meant for the room waits there.

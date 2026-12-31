@@ -1,0 +1,70 @@
+// For a game that was made as a page of its own (games/bring.mjs). It runs just before the game's code, in the same place, and gives it back what a page has:
+// a body, a window with a size, sound, and listeners that hear what they expect. Then the game's own.js calls Page.own({…}) and that is all the feed needs.
+//   save()     writes the game's save                         needed
+//   button     where the game's own sound button is           needed, '#mute' for example
+//   mute()     turns the game's own sound on or off           when a press on that button doesn't always do it
+//   muted()    is the game's own sound off?                   needed
+//   still      what has to be on screen for a flick anywhere to change games: '#sheet, #menu', or a function
+//   play()     the big play button was tapped                 if the game waits for something
+//   tell()     one or two lines for Claude on how it is going
+const Page=(()=>{
+const w=window,d=document,root=d.getElementById('page-of-the-game'),shell=d.body,ears={},calls=new Map(),songs=new Set();let host,own={},off=true,away=false,late=false,W=0,H=0;
+const now=k=>{for(const f of [...ears[k]||[]])try{f.call(w,new Event(k))}catch(e){console.error(e)}};
+/* the size the game thinks its window has: the whole screen, or with "clear" in own.json only the part Claude leaves free. It keeps that while it is paused,
+   so a keyboard coming up squeezes nothing */
+const px=k=>parseFloat(getComputedStyle(root).getPropertyValue(k))||0,clear=root.dataset.clear;/* 'both' or 'bottom' */
+const measure=()=>{const b=shell.getBoundingClientRect(),was=W+'x'+H,gap=clear==='both'?px('--st'):0;W=Math.round(b.width);H=Math.max(200,Math.round(b.height-(clear?gap+px('--sb'):0)));root.style.top=gap+'px';root.style.width=W+'px';root.style.height=H+'px';return was!==W+'x'+H};
+
+/* Where the game's picture doesn't reach (beside it on an open foldable, behind Claude's box with "clear"), its outermost dots are drawn on to the edge of the screen.
+   Small and soft, a few times a second. It costs next to nothing, and nothing at all where the picture fills the screen */
+const back=d.createElement('canvas'),bx=back.getContext('2d'),K=1/5;back.className='page-back';back.setAttribute('aria-hidden','true');back.style.background=getComputedStyle(root).backgroundColor;root.after(back);root.classList.add('page-on');/* the game can see that it is in the feed, which shows its name and a play button already */root.dataset.feed='';
+let tick=0;const spread=()=>{const c=root.querySelector('canvas');if(!c?.width||!c.height)return;const s=shell.getBoundingClientRect(),b=c.getBoundingClientRect(),X=[0,b.left-s.left,b.right-s.left,s.width],Y=[0,b.top-s.top,b.bottom-s.top,s.height],on=X[1]>1||Y[1]>1||X[2]<X[3]-1||Y[2]<Y[3]-1;back.hidden=!on;if(!on||!b.width)return;
+ const w=Math.ceil(s.width*K),h=Math.ceil(s.height*K);if(back.width!==w||back.height!==h){back.width=w;back.height=h}const U=[[0,2],[0,c.width],[c.width-2,2]],V=[[0,2],[0,c.height],[c.height-2,2]];
+ try{for(let i=0;i<3;i++)for(let j=0;j<3;j++){const A=X[i+1]-X[i],B=Y[j+1]-Y[j];if((i!==1||j!==1)&&A>0&&B>0)bx.drawImage(c,U[i][0],V[j][0],U[i][1],V[j][1],X[i]*K-(i>1),Y[j]*K-(j>1),A*K+1,B*K+1)}}catch{}};
+
+/* ---- What the page sees ---- */
+for(const k of ['body','documentElement'])Object.defineProperty(d,k,{get:()=>root,configurable:true});
+Object.defineProperty(d,'activeElement',{get:()=>root.getRootNode().activeElement||root,configurable:true});
+/* the feed does the pausing: the game is never told that it is hidden, or it would put its own pause screen in the way */
+Object.defineProperty(d,'hidden',{get:()=>false,configurable:true});Object.defineProperty(d,'visibilityState',{get:()=>'visible',configurable:true});
+/* outside the game a touch seems to land on the whole game, not on the button inside it. Here it lands where it did. What happens outside the game is not told */
+const listen=(o,add,drop)=>{const kept=new Map();return [(k,f,x)=>{if(!f)return;if(k==='blur'||k==='pagehide'||k==='resize')(ears[k]??=new Set()).add(f);if(k==='visibilitychange'||k==='pagehide')return;
+  const g=e=>{const p=e.composedPath?.()||[],mine=p.includes(root);if(!mine&&/^(pointer|mouse|touch|click|wheel|contextmenu)/.test(k))return;if(!mine&&/^key/.test(k)&&![shell.ownerDocument.body,shell.ownerDocument.documentElement].includes(p[0]))return;
+   if(mine)Object.defineProperty(e,'target',{value:p[0],configurable:true});try{f.handleEvent?f.handleEvent(e):f.call(o,e)}finally{if(mine)delete e.target}};
+  if(!kept.has(f))kept.set(f,{});kept.get(f)[k]=g;add(k,g,x)},(k,f,x)=>{ears[k]?.delete(f);const g=kept.get(f)?.[k];if(g)drop(k,g,x)}]};
+[w.addEventListener,w.removeEventListener]=listen(w,w.addEventListener,w.removeEventListener);[d.addEventListener,d.removeEventListener]=listen(d,d.addEventListener,d.removeEventListener);
+addEventListener=w.addEventListener;removeEventListener=w.removeEventListener;
+/* the frame it waits for is remembered, so a paused game can draw itself once more when the phone turns */
+const raf=w.requestAnimationFrame,unraf=w.cancelAnimationFrame;requestAnimationFrame=w.requestAnimationFrame=f=>{const k=raf(t=>{calls.delete(k);f(t);if(!(++tick%6))spread()});calls.set(k,f);return k};cancelAnimationFrame=w.cancelAnimationFrame=k=>{calls.delete(k);unraf(k)};
+const redraw=()=>{for(const [k,f] of [...calls]){cancelAnimationFrame(k);try{f(performance.now())}catch(e){console.error(e)}}spread()};
+/* all its sound goes through one tap. While sound is off it is shut, and asleep */
+const Real=w.AudioContext;if(Real)AudioContext=webkitAudioContext=w.AudioContext=w.webkitAudioContext=class extends Real{
+ constructor(...a){super(...a);this.tap=this.createGain();this.tap.gain.value=off?0:1;this.tap.connect(super.destination);songs.add(this);if(off)super.suspend().catch(()=>{})}
+ get destination(){return this.tap||super.destination}
+ resume(){return off?Promise.resolve():super.resume()}};
+const hush=v=>{off=v;for(const s of songs){if(s.state==='closed')continue;s.tap.gain.value=v?0:1;if(v)s.suspend().catch(()=>{});else if(!away)s.resume().catch(()=>{})}};
+
+/* ---- One sound switch for every game: the game's own button shows it and works it ---- */
+const button=()=>typeof own.button==='function'?own.button():root.querySelector(own.button);
+/* only a change made inside the game counts. A game that couldn't follow just now is asked again later */
+let was;const follow=()=>{if(!!own.muted()!==off){own.mute?own.mute():button().click()}was=!!own.muted()};
+const agree=()=>setTimeout(()=>{if(away||!host)return;if(!!own.muted()!==was)host.sound(!own.muted());else if(was!==off)follow()},0);
+root.addEventListener('click',agree);root.addEventListener('pointerup',agree);addEventListener('keyup',agree);
+
+/* ---- What Claude says: a small bubble. Its words are only ever shown as words ---- */
+const say=d.createElement('div');say.className='page-says';say.hidden=true;say.setAttribute('role','log');say.innerHTML='<button aria-label="Close what Claude said">×</button><div></div>';root.after(say);say.firstChild.onclick=()=>{say.hidden=true};
+const hear=m=>{const o=say.lastChild;o.replaceChildren(...String(m.text).split(/\n{2,}/).map(t=>{const p=d.createElement('p');for(const [i,s] of t.replace(/\[([^\]]+)\]\(https?:[^)]+\)/g,'$1').split(/\*\*([^*]+)\*\*/).entries())p.append(i%2?Object.assign(d.createElement('strong'),{textContent:s}):s);return p}));o.scrollTop=0;say.hidden=false};
+
+const seen=s=>[...root.querySelectorAll(s)].some(e=>e.checkVisibility?.({visibilityProperty:true})??e.offsetParent!==null);
+measure();
+return {get innerWidth(){return W},get innerHeight(){return H},root,
+ own(o){own=o;for(const k of ['save','muted'])if(typeof o[k]!=='function')throw Error('own.js needs '+k+'()');if(!button())throw Error('own.js: there is no sound button at '+o.button);was=!!o.muted();
+  window.Game={
+   start(h){host=h;let n=0;/* the second frame has everything in it */const f=()=>++n<3?raf(f):host.ready();raf(f)},
+   play(){own.play?.()},
+   /* a finger that was down is let go, as when somebody leaves a page */
+   pause(){now('blur');away=true},resume(){away=false;if(late){late=false;measure();now('resize')}hush(off)},
+   save(){own.save()},sound(on){hush(!on);follow()},stop(){own.stop?.()},
+   size(){if(shell.ownerDocument.documentElement.classList.contains('keys'))return void(late=true);if(!measure())return;now('resize');if(away)redraw()},
+   still:()=>typeof own.still==='function'?!!own.still():!!own.still&&seen(own.still),
+   tell:()=>own.tell?.()||'',hear,/* for the tests */get beats(){return tick},get own(){return own},get silent(){return off},get songs(){return [...songs].map(s=>s.state)}}}}})();

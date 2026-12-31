@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tap the Lamps</title>
+<style>
+:root{--ink:#223;--gold:#fc5}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#345;color:#fff;font:600 16px system-ui}body.night #stage{outline:0}
+#stage{position:relative;height:100%;margin:auto}canvas{display:block;width:100%;height:100%;touch-action:none}button{min-height:44px;font:inherit}
+#top{position:absolute;inset:0 0 auto;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 0;display:flex;gap:8px}#low{position:absolute;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#sheet{position:absolute;inset:auto 0 0;max-height:80vh;background:var(--ink);padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}[hidden]{display:none!important}
+@media (max-height:700px){#low{left:20px}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body class="day">
+<div id="stage"><canvas id="c"></canvas><div id="top"><b id="n">0</b><button id="mute">Sound</button><button id="menu">Menu</button></div><button id="low">Light one</button><div id="sheet" hidden><p>Lamps wait for you.</p><button id="shut">Close</button></div></div>
+<script>
+{
+/* END SIM */
+const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d'),KEY='tap-the-lamps';let S={n:0,mute:false},t=0,W=0,H=0,AC,drags=0,key='';
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch{}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function beep(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();g.gain.value=S.mute?0:.1;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.05)}
+function light(){S.n++;$('n').textContent=S.n;beep();save()}
+function frame(now){if(W!==innerWidth||H!==innerHeight){W=innerWidth;H=innerHeight;$('stage').style.width=Math.min(W,H*.62)+'px';cv.width=Math.min(W,H*.62);cv.height=H}t=now/1000;x.fillStyle='#345';x.fillRect(0,0,cv.width,H);x.fillStyle='#fc5';x.beginPath();x.arc(cv.width/2+Math.sin(t*2)*60,H*.4,30+S.n,0,7);x.fill();requestAnimationFrame(frame)}
+$('low').onclick=light;$('mute').onclick=()=>{S.mute=!S.mute;save()};$('menu').onclick=()=>{$('sheet').hidden=false};$('shut').onclick=()=>{$('sheet').hidden=true};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);beep()});cv.addEventListener('pointermove',()=>drags++);
+addEventListener('keydown',e=>{key=e.target.tagName+' '+(document.activeElement===document.body);document.body.classList.add('night')});document.addEventListener('visibilitychange',()=>{if(document.hidden)$('sheet').hidden=false});
+$('n').textContent=S.n;requestAnimationFrame(frame);
+}
+</script></body></html>
