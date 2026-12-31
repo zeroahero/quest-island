@@ -1,0 +1,14 @@
+{
+ "reviewer": "code",
+ "summary": "Read change.diff and verified all changed sections and line numbers in round-2/game/index.html, including all eight round-1 fixes and the new sitting-still penalty, d.calm guard, drawFin rows, wide-screen coil, and #sheet.tall.",
+ "notes": "1. Fixed (lines 109, 993): G.second no longer has a price, existing saves keep it via mend(), and card() hides the prize banner when m.own[r.prize] is already set. 2. Fixed (lines 1061-1062): #trick delays touch activation by 80ms, cancels on >5px vertical move or pointercancel, fires immediately on pointerup, and uses 0ms for mouse. 3. Fixed (lines 110, 306): G.gold walk raised to 12.5 against T.DRAIN 10.5, giving a net +2/s wind while running. 4. Fixed (lines 306, 308): if(a.oil>0)a.spr=a.cap now runs in both the moving and standing-still branches of move(). 5. Fixed (line 913): events() case 'hit' now raises v.lost from remaining HP quarters and only spawns the flying hat once when v.lost===0 and B.hp<=B.mhp*.75. 6. Fixed (lines 895-900): teach() now checks going = me.nav || hyp(I.mx,I.my)>.1 so keyboard movement clears both run and dodge prompts. 7. Fixed (line 885): onKey() Escape now queries '.x,[data-a=on]' and clicks 'Carry on' to unpause. 8. Fixed (line 64): #fin now has pointer-events:none with #fin button { pointer-events:auto }, so holding on the ending prompt winds Old Brass while buttons still work.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 300,
+   "title": "Hopping away does not clear the standing-still penalty",
+   "scenario": "In move() (line 300), while a.air > 0 (during a Hop trick), the function returns early without resetting a.still = 0. If the player stands still for 4.5s (triggering the red sitting-still ring and up to 2.4x incoming damage in hurt(), line 177) and then taps Hop to leap ~108 px across the room without tapping the floor to walk, they land at the new spot with a.still still above T.SIT—keeping the red target ring, extra damage, and enhanced rival aim active until they take a walking step."
+  }
+ ]
+}
