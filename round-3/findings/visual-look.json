@@ -1,0 +1,6 @@
+{
+ "reviewer": "visual-look",
+ "summary": "In Round 3, checked on both phone (390x844) and laptop (1280x800): Market Square and surrounding streets (daytime, outside Home, and riding), Menu, Wardrobe, Scrapbook, Town map, Hats drawer, and Your house. Did not reach live in Round 3: Parcel dash (unlocks at town level 2), daily town events, Marvel celebration banners, nighttime street lighting, or late-game districts (Levels 4/7/10).",
+ "notes": "Verification since Round 2: Centered laptop modals (Menu, Wardrobe, Scrapbook, Town map) are now completely settled—no top-left or bottom HUD buttons peek out behind the modal frame anymore. Parcel dash glowing doors and event marker offsets were not directly reached live (unlock at later levels/times), and no regressions appeared anywhere on phone or laptop. Best thing about the game now: the cohesive storybook diorama art direction across both portrait phone and full-width laptop—every screen (from Market Square to the side-by-side Your house and clean centered modals) reads immediately and feels finished. One thing I would still change: in the Wardrobe modal on laptop, add a subtle bottom scroll fade or slightly tighter vertical spacing so the last row of Extras ('Backpack / Cape / Bee wings') doesn't rest clipped right at the bottom curve of the card.",
+ "findings": []
+}
