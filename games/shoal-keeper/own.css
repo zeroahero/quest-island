@@ -1,0 +1,6 @@
+/* the ending and the cards stand clear of Claude's box, and what doesn't fit can be scrolled to */
+.the-page #over.fin{padding-bottom:calc(16px + var(--page-bottom))}
+.the-page #over:not(.fin){padding:calc(8px + var(--page-top)) 20px calc(4px + var(--page-bottom));justify-content:safe center;overflow-y:auto}
+.the-page #over:not(.fin) canvas{flex:none;max-height:min(46cqh,calc(100cqh - var(--page-top) - var(--page-bottom) - 300px));min-height:64px}
+.the-page #hx{min-height:0!important}
+.bar span span{white-space:nowrap}

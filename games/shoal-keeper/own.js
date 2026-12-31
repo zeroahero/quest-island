@@ -3,6 +3,6 @@ Page.own({
  save,
  button:'#mute',
  muted:()=>opt.mute,
- still:'#sheet, #over',
+ still:'#sheet, #over.fin', // a gift card opens in the middle of steering, so a stroke must not change the game there
  tell:()=>`In ${AREAS[s.m.area].n}, water ${s.m.area+1} of ${AREAS.length}. ${s.m.shoal} fish follow them, of ${Object.keys(s.m.sp).length} kinds. ${Object.keys(s.m.beat).length} big ones beaten.`
 });
