@@ -1,6 +1,6 @@
 NOT READY
 
-Where it stands on 31 December 2026: feature complete, played to its ending twice by a bot on this version. Out for an outside review.
+Where it stands on 31 December 2026: feature complete, played to its ending by a bot on this version. The first outside review is fixed, the second look is under way.
 
 # Lost and Legged (game-12)
 
@@ -18,10 +18,11 @@ Run off with the luggage that runs.
 
 ## Who has looked at it
 
-- A bot played this version from the first tap to the ending and into the second round trip, with real touches at 390 x 844 (feed insets faked: 50 above, 140 below) and with mouse clicks at 1280 x 800. Three reloads in the middle of each, no page errors, nothing lost but the run in progress.
-- The rules alone, average player, 14 runs of two round trips: all finished. The first ending comes after about 30 minutes of bot play (a person will be slower), a second after about 58. Longest wait between rewards 81 seconds.
-- A swipe up leaves at once from the hall, from the strip at the bottom, from on top of a button and from the open book: real touches in a trial copy of the feed.
-- The outside review has not come back yet.
+- A bot played this version from the first tap to the ending and into the second round trip: with real touches at 390 x 844 (feed insets faked: 50 above, 140 below; 38 minutes of game time, 4 reloads) and with mouse clicks at 1280 x 800 (31 minutes, 1 reload). No page errors, nothing lost but the run in progress.
+- The rules alone, average player, 12 runs of two round trips: all finished, in about 61 minutes of bot play (a person will be slower). Longest wait between rewards 88 seconds.
+- A swipe up leaves at once from the hall, from the strip at the bottom, from on top of a button from the open book and from the ending: real touches in a trial copy of the feed as it is on 31 December.
+- Outside review, round 1 (play, code, look): 27 findings. Fixed: swipes that cost a dash, the shutter or a tool; no travel buddy after the ending; ice using up a promised sticker; a case stuck overhead; stands and doors that did not say what they are; a book that jumped; price tags in a pile; and smaller ones. `test/check.mjs` has a test for four of them.
+- Left as they are, on purpose: the hall is taller than a phone, so bays pass under the board as you walk; the sticker card covers two stands for two seconds; a full rug is crowded; the empty band under the buttons is where the chat box lies.
 
 ## What is weak
 
@@ -59,12 +60,12 @@ One HTML file: one style, markup, one script that is a single closed function. N
 - Sound: button `#snd`, flag `muted`, switch `sound()`.
 - State: `S`. For a line about how it is going: `S.m.hall` (0 to 5), `S.m.lap`, `S.m.ends`, `Object.keys(S.m.led).length` of 42, `HALL[S.m.hall].n`.
 - `still:()=>true` in `own.js`: the game uses taps only, so a flick anywhere may change games, in the hall, in the book and in the ending. Checked with real touches in a trial copy of the feed.
-- A touch that turns into a slide in its first 250 ms, or a `pointercancel` at any time, takes back the run it began. Only a dash or a slam by a button stays done.
+- A touch that turns into a slide or is cancelled in its first 250 ms takes back the run it began. A dash, a slam, a tool or the book waits until the finger lifts, or has rested 250 ms (`press`, `later`), so a swipe never costs anything. A mouse acts at once.
 - Nothing scrolls up or down. `.pick` (who comes along) moves sideways. `over` is `''` when the hall is running.
 - In the feed (`document.documentElement.dataset.feed`) the board leaves out the game's name.
 
 **Saving:** one key, `lost-and-legged-save`: `{v:1, mute, game}`. Every 4 s of play, at each job, panel and hall, on `pause()`, `pagehide` and when hidden. Works with storage blocked. A reload puts every case that was on the move back with its owner.
 
-**What must stop:** the frame loop (`raf`), the audio context `AC`. Two short `setTimeout`s only move focus. Listeners on `window`: keydown, keyup, blur, pagehide, resize; on `document`: visibilitychange; on the reduced-motion query: change. Keys are ignored while paused.
+**What must stop:** the frame loop (`raf`), the audio context `AC`. Short `setTimeout`s move focus, and one of 250 ms (`fire`) does nothing while paused. Listeners on `window`: keydown, keyup, blur, pagehide, resize; on `document`: visibilitychange; on the reduced-motion query: change. Keys are ignored while paused.
 
 **Window:** measured by `innerWidth` and `innerHeight` in `size()`; insets are read there from `#probe`.
