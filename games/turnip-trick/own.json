@@ -9,7 +9,8 @@
   "save",
   "v",
   "mode",
-  "s"
+  "s",
+  "ui"
  ],
  "patches": [
   {
