@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # Anything That Floats (game-45)
 
@@ -12,7 +12,8 @@ Sail away on the furniture. How it plays and what is in it: README.md.
 
 ## Who has looked at it
 
-- Only the builder's bots and pictures so far. Gemini has not seen it yet. Nobody has played it on a real phone or listened to its sound.
+- Gemini reviewed it once (31 December 2026): play, looks and code, 17 findings, none of them serious. All were fixed except a wish for even clearer build squares on a phone. Gemini has not seen the fixed version, and its player only got into the second stretch.
+- Nobody has played it on a real phone or listened to its sound.
 - A bot that sends pointer events to the real page, with the clock sped up and 0.23 to 0.4 seconds between lifting and the next tap, reached the ending at 390 x 844 and 360 x 640 (50 points taken at the top, 140 at the bottom) and at 1280 x 800, went on to another house after it, and was reloaded several times in each run. No page errors, nothing won was lost.
 - Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game from building, the shelf, the map, five moments of a ride, the middle of a hold, the card at the end and the sea. Coming back, everything was as it was left. Sideways slides stayed.
 - Every thing in the game, alone on the raft in three places and two heights, could be taken off again with a tap at four screen sizes.
@@ -24,7 +25,7 @@ Nine whole games, three by each kind of simulated player, every one reached the 
 | Player | Time to the ending | Rides |
 | --- | --- | --- |
 | Skilled | 19 to 29 minutes | 10 to 16 |
-| Average | 29 to 30 minutes | 16 or 17 |
+| Average | 26 to 30 minutes | 14 to 17 |
 | Careless | 25 to 35 minutes | 15 to 22 |
 
 The longest wait for a reward other than buttons was 164 seconds. Real people build more slowly and may take longer.
@@ -39,6 +40,7 @@ The longest wait for a reward other than buttons was 164 seconds. Real people bu
 
 - The save key, `v: 1`, the ids of things and people, and the order of stretches, pairs, dares and forms: saves refer to them.
 - No up or down input, no scrolling. The shelf and the panels are pages, turned with buttons or a slide sideways.
+- A tap that ends more than 16 points higher or lower than it began does nothing: it was a swipe.
 - A finger that moves 8 points up or down in its first quarter of a second is a swipe and is let go. `pointercancel` ends any touch.
 - A raft whose touch was taken away stands still (`still`) until the next touch.
 - The home rope never lets a raft sink out of a finger's reach while building (`step`, calm mode).
