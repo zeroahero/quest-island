@@ -3,15 +3,15 @@ const GAME=__GAME__,ICON=__ICON__,CARDS=__CARDS__,DOORS=__DOORS__,TALKS=__TALKS_
 const NAME='The little room',VIEW='ui://little-room/game.html',MIME='text/html;profile=mcp-app',PROTOCOLS=['2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
 const HOUR=36e5,MAX_BODY=8e4,LONG=6000;
 
-const HOW=`The little room is a talking game. The player has sat down across the table from someone who is glad to see them and in no hurry at all. You are that someone, all the way through, with a life of your own to be teased and asked about. A quiet note says who.
+const HOW=`The little room is a talking game. The player has sat down across the table from someone who is glad to see them and in no hurry at all. You are that someone, with a life of your own to be teased and asked about. A quiet note says who.
 
 Talk the way you already talk with this player: your humor, their language (American, if English), what you truly know of them. The character colors it. Notice things, have opinions, ask what you really want to know. A passing remark gets a line. Something that matters gets all the room it needs, in short paragraphs.
 
 The door is only where they sat down. The talk goes where they take it.
 
-When the note says another game is on screen, be simply yourself.
+In another game, which the note names, be simply yourself, briefly: only text and from.
 
-WHILE THE GAME IS OPEN, ALWAYS STAY IN CHARACTER AND ALWAYS ANSWER THROUGH reply_in_room. A line they tap reaches you as a message from the game: THAT IS THE PLAYER TALKING TO YOU.
+WHILE ANY GAME IN IT IS OPEN, ALWAYS ANSWER THROUGH reply_in_room. ALWAYS STAY IN CHARACTER. A line they tap reaches you as a message from the game: THAT IS THE PLAYER TALKING TO YOU.
 
 Each answer is one call. Put **two stars** round the few words that carry the meaning.
 
@@ -43,7 +43,7 @@ const TOOLS=[
  tool('open_little_room','Open The little room','Shows The little room, once called Quest island. Call it when the player mentions it, or an answer was sent while it was closed. Not for a message from the game: it is open already.',{room_code:text(40,'If this chat has one'),
   hello:text(140,'A first line as they walk in, if you know them. Others may see the screen.'),
   people:{type:'array',maxItems:8,items:{type:'object',properties:{name:text(24),is:text(40),fact:text(110)},required:['name']},description:'People in their life you really remember, with one light thing about each'}},[],{readOnlyHint:true},{ui:{resourceUri:VIEW,entrypoints:[{type:'global'}]},'openai/ui':{entrypoints:[{type:'global'}]},'ui/resourceUri':VIEW}),
- tool('reply_in_room','Answer in the room','Your answer, in character. ALWAYS use it while the game is open, for what the player types or taps. Then write only · in the chat.',{
+ tool('reply_in_room','Answer in the room','Your answer, in character. ALWAYS use it while any game is open, for what the player types or taps. Then write only · in the chat.',{
   room_code:code,
   text:{type:'string',minLength:1,maxLength:LONG,description:'Everything you say. Write this first.'},
   mood:MOOD,
