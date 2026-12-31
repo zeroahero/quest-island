@@ -1,0 +1,57 @@
+{
+ "reviewer": "break-game68",
+ "summary": "Played The River Keeps the Change on phone (Chromium, WebKit, reduced motion, phone keyboard, reload, leave/return) and laptop (mouse, keyboard, resize) through five pans, buying The pie tin, finding three Lost and found items, and returning Mrs. Tansy's wedding ring to reach her 'file marks / somebody upstream' story beat. Did not reach later upgrades beyond The pie tin (The coal shovel, The ridged pan, etc.), the remaining 28 of 31 Lost and found items, or later upstream chapters.",
+ "notes": "First three minutes (blind newcomer on phone): (1) Opening screen showed a folk-art riverbank with a sad woman by a house, a 0 gold counter, a Sound button, and a round pan full of muddy sand with a pointing hand and yellow ring on the lower right. Because it was a gold pan with glinting nuggets and a hand cue, I thought I was meant to slide sideways across the pan to rock and wash away the sand. (2) Four sideways swipes cleared the muddy water and revealed dark pan bottom, grey/black pebbles, and bright yellow nuggets. (3) After eight swipes, big nuggets were sitting clearly at the bottom, so I tapped directly on a nugget expecting to pick it up; nothing happened except a tiny yellow ring appeared in the center of the pan (which I later realized is the settle ripple), leaving me unsure how to collect the gold. (4) I kept swiping sideways (around 16-20 swipes total) until the remaining gravel washed out; the pan automatically cashed in '+47' gold and the top-left counter jumped from 0 to 47 — this was the first moment I felt I had done well. (5) Tapping the pan then revealed three vertical river-sediment columns with a gold layer near the bottom and a round shop button below; I was unsure again when quick taps on a column did nothing, until I later discovered you must press and hold on a column to drive the shovel down to the gold layer. Beyond the first three minutes: played on phone and laptop across 5 pans, opened The barrow (browsed The pie tin, The ridged pan, and The coal shovel; bought The pie tin for 70 gold and confirmed double-tap does not double-buy), opened Lost and found (31 slots across 3 pages), found 'A foot with claws', 'A monocle', and 'A wedding ring', returned the ring to Mrs. Tansy (she smiled, wore the ring, and unlocked the 'Somebody upstream is making it' line), and verified save/reload persistence (including reloading mid-relic-award and mute persistence), leave/return, reduced motion, phone keyboard, and window resizing. Did not reach The coal shovel (110), The ridged pan (500), further pans/shovels, the remaining 28/31 Lost and found items, or upstream story acts.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "break-game68-1.png",
+   "line": null,
+   "title": "Panning barely responds to swipes or mouse drags in WebKit (iPhone Safari engine)",
+   "scenario": "Open the game with WebKit (`--phone --webkit` or `--laptop --webkit`). Perform 24 full sideways swipes across the pan on phone (`swipe:50,580,340,580` and back) or 8 wide mouse drags on laptop (`swipe:440,550,840,550` and back). What I saw: after 24 sideways swipes on `--phone --webkit` (and after 8 wide drags on `--laptop --webkit`), the pan remained muddy and nearly completely full (`A full pan.`, `0` gold), with almost no sand washed out. By contrast, in Chromium the exact same 8 swipes washed away ~85% of the sand and 16-20 swipes completely finished Pan 1 (+47 gold). What I expected: sideways swipes and drags in WebKit should rock the pan and wash out sand at roughly the same rate as in Chromium so iPhone/Safari players can play.",
+   "pictures": [
+    "break-game68-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-game68-2.png",
+   "line": null,
+   "title": "Tapping a sediment column gives zero feedback, and the shovel hint looks like a downward swipe",
+   "scenario": "Complete Pan 1 to reach the 3-column sediment selection screen. Tap any column (e.g. `tap:440,550` or `tap:440,615` on laptop, or `tap:65,620` on phone) and observe the tutorial hint in the middle column. What I saw: a normal tap on a column produces no reaction at all (no shovel flash, bounce, or cue that you must press and hold until the shovel reaches the bottom), making the columns feel broken/unresponsive; meanwhile, the tutorial shows a pointing hand over a shovel sliding up and down the column, which easily reads as a downward swipe (which also does nothing in-game and would exit the game in a vertical-scroll feed). What I expected: either a tap should start digging, or a brief tap should give clear immediate feedback that holding is required without visually suggesting a vertical swipe.",
+   "pictures": [
+    "break-game68-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-game68-1.png",
+   "line": null,
+   "title": "Gold counter numeral '0' renders as a thick hollow ring in WebKit",
+   "scenario": "Open the game in WebKit (`--phone --webkit` or `--laptop --webkit`) with 0 gold and look at the top-left gold counter pill. What I saw: the digit `0` renders as a fat circular yellow donut with a tiny center dot instead of a clean oval numeral `0` (as it renders in Chromium). What I expected: a crisp, legible numeral `0` in WebKit matching Chromium.",
+   "pictures": [
+    "break-game68-1.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-game68-3.png",
+   "line": null,
+   "title": "'Not a speck lost: half as much again' banner text overlaps the relic icon in the pan",
+   "scenario": "Complete Pan 2 (which contains 'A foot with claws') without spilling any gold so the clean-pan bonus triggers. What I saw: the white text 'Not a speck lost: half as much again' draws directly over the golden claw-foot relic inside the pan. What I expected: the bonus text should be positioned so it does not collide with the discovered relic.",
+   "pictures": [
+    "break-game68-3.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "break-game68-4.png",
+   "line": null,
+   "title": "Lost and found cards are stretched tall on laptop, and shop/collection buttons cannot be reached via Tab",
+   "scenario": "On `--laptop` (1280x800), complete two pans, open Lost and found (`tap:680,725`), and on the 3-column screen try using `Tab` to reach The barrow or Lost and found buttons. What I saw: the 6x2 Lost and found grid stretches each card into a very tall, narrow vertical rectangle (~1:2.5 aspect ratio) with empty padding above and below the relic; also, only the canvas and Sound button are exposed as focusable controls, so keyboard-only players can pan (`ArrowLeft`/`ArrowRight`), dig (`Enter`), and close modals (`Escape`) but cannot tab to or open The barrow or Lost and found without a mouse. What I expected: balanced card proportions on laptop and keyboard access to the shop and collection buttons.",
+   "pictures": [
+    "break-game68-4.png"
+   ]
+  }
+ ]
+}

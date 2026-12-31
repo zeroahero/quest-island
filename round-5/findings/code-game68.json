@@ -1,0 +1,34 @@
+{
+ "reviewer": "code-game68",
+ "summary": "Read all 517 lines of game/index.html, including the full simulation (up to END SIM), rendering, audio, save/mend logic, UI panels, and pointer/keyboard input. Ignored change.diff and base/ as instructed.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 32,
+   "title": "The pie tin (70 gold) adds only sand and spill risk, with no extra gold",
+   "scenario": "In PANS (line 32), 'The pie tin' ('Holds more. Smells of apple.') has the exact same lip, om, rif, kn, and hold as the free saucepan lid, differing only in cap (420 vs 330). In makePan (lines 55-58), P.cap scales only the number of non-gold grains (n = Math.round(P.cap * (o.full || 1))), while gold = Math.round(L.gold * (o.rich || 1)) and worth() do not scale with P.cap at all. Meanwhile, stepPan slows mud clearing by 10% when P.cap > 400 (line 79) and multiplies rim spill probability by P.cap / 340 for all grains including gold (line 93). A player who spends 70 gold on the first pan upgrade gets the same gold per normal pan (only the rare garnet-odd pan spawns more garnets), more sand to wash, slower mud clearing, and a ~27% higher chance of spilling gold."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 415,
+   "title": "Horizontal swipe to turn pages in the Lost and found tin is blocked by item buttons",
+   "scenario": "In PANELS.tin (line 500), the 12 item cells cover almost the entire interior of the panel as buttons. In up() (line 415), if a touch starts on any button (q.b), the handler returns early before reaching the swipe-to-turn-page check (if (panel === 'tin' && Math.abs(q.x - q.sx) > 50) tinTurn(...)). When a player swipes sideways across the item grid to flip pages, nothing happens (neither turning the page nor selecting an item once moved >= 14); swiping only works if started on the narrow non-button header or footer margins, though the arrow buttons still work."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 372,
+   "title": "mend() leaves a damaged save softlocked if a person's lost item is in tin without thanks[i]",
+   "scenario": "In mend() (line 372), thanks[i] = 1 repairs tin[LOST[i]] = 1, but the reverse inconsistency is not repaired: if a damaged save has tin[LOST[i]] = 1, thanks[i] = 0, and LOST[i] not in q, mend() keeps tin[LOST[i]] = 1 and open <= i. Because scoop() only spawns LOST[L] when !B.tin[l], that lost item can never appear again, thanks[i] can never be set, and the player can never unlock the next place up the river."
+  },
+  {
+   "severity": "nit",
+   "file": "game/index.html",
+   "line": 426,
+   "title": "A/D keyboard controls stop working when Caps Lock is on",
+   "scenario": "In the keydown (line 426) and keyup (line 432) handlers, left/right checks match only lowercase 'a' and 'd' (unlike mute, which checks both 'm' and 'M'). On a laptop with Caps Lock enabled, pressing A or D neither rocks the pan nor moves button focus."
+  }
+ ]
+}

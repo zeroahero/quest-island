@@ -1,0 +1,99 @@
+{
+ "reviewer": "visual-game68",
+ "summary": "Reviewed the 8 reference pictures and played The River Keeps the Change on phone (390 x 844) and laptop (1280 x 800) across panning, gold payout, lost-object discovery, the 3-strata scoop bank, The barrow shop (before and after purchase), and Lost and found; small phone (360 x 640), later river reaches, villager return animations, the river map, and the ending screen were not reached directly.",
+ "notes": "Three changes that would lift the look the most: (1) Make wild waves and gold loss unmistakable—smooth the angular V-kinked wave crest into a true water arc, tint the wave/rim with a warning cue when rocking too hard, and replace celebratory sparkles on spilled nuggets with a distinct fading/sinking lost-gold cue. (2) Fix modal geometry and layering—give The barrow's pan preview breathing room inside its < > arrows, reshape Lost and found's laptop grid into balanced square/portrait tiles (e.g., 4x3 or a wider modal) instead of skinny 1:2.6 strips, and hide active villager speech bubbles while a modal is open. (3) Increase initial gold-vs-sand separation in a full pan—cool down the murky brown sand/water palette slightly or give submerged gold a richer metallic sheen and warmer cloisonne outline so players can spot gold before the first slosh.\n\nScreens seen live (phone 390 x 844 and laptop 1280 x 800): initial panning screen (reach 1 daytime riverbank), active panning/waves/gold payout (+N), second pan with villager speech bubble, lost-object discovery modal ('A foot with claws'), 3-strata scoop bank with bottom navigation buttons, 'The barrow' upgrade modal (unpurchased and after buying 'The pie tin'), and 'Lost and found' collection modal (grid and selected item caption).\n\nScreens NOT seen live: small phone (360 x 640, because look.py only provides --phone 390 x 844 and --laptop 1280 x 800), active strata digging/scooping animation, returning a lost object to its owner and watching copper wires turn to gold, the river map modal, later reaches (sunset clay bank, night frog bank, snowy mountain clock bank, sunset bathtub bank, gold-wired mill bank), and the final completion modal (these later reaches and the ending modal were viewed only in the developer's sent staged-1.png through staged-8.png).",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "visual-game68-1.png",
+   "line": null,
+   "title": "Wild wave forms a sharp V-kink and gives no clear visual cue that gold is being lost",
+   "scenario": "Inside the right half of the pan in visual-game68-1.png during a hard slosh. The white wave line bends into a sharp, angular V-shaped corner rather than a smooth cloisonne water crest, and there is no warning tint, rim flash, or lost-gold indicator when rocking hard enough to spill nuggets (and in the developer's own staged-5.png, gold spilling over the right rim even flashes bright celebratory-looking white sparkles identical to collection). Players cannot tell at a glance when a wild wave is costing them gold.",
+   "pictures": [
+    "visual-game68-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-game68-2.png",
+   "line": null,
+   "title": "Gold nuggets blend into warm ochre sand and murky water at the start of a pan",
+   "scenario": "Inside the full pan in visual-game68-2.png (especially near the bottom edge around center and bottom-left). Before several washes clear the water to enamel blue, the warm tan/ochre sand grains and brown murky water sit in nearly the same hue and value range as the gold nuggets. Only an occasional tiny white glint separates gold from sand, making it hard to spot where gold lies at a glance when beginning to rock the pan.",
+   "pictures": [
+    "visual-game68-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-game68-3.png",
+   "line": null,
+   "title": "Carousel arrows in The barrow overlap the pan preview rim",
+   "scenario": "Upper card ('The pie tin') inside 'The barrow' modal on both laptop (visual-game68-3.png) and phone (visual-game68-4.png). The circular '<' and '>' arrows sit directly on top of the left and right scalloped rims of the pie tin illustration, clipping its silhouette, and on phone the '<' button crowds right against the inner card border. This obscures the pan's distinctive craft detail and makes the shop card feel cramped.",
+   "pictures": [
+    "visual-game68-3.png",
+    "visual-game68-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-game68-5.png",
+   "line": null,
+   "title": "Lost and found item slots are severely stretched vertically on laptop",
+   "scenario": "Center 6x2 grid inside the 'Lost and found' modal on laptop (1280 x 800) in visual-game68-5.png. Because 6 columns are packed into a tall, relatively narrow modal, every item slot becomes a skinny vertical strip (roughly 1:2.6 width-to-height) with huge empty dark-teal space above and below each tiny '?' or found object icon. This makes the collection showcase feel awkwardly stretched rather than like a finished cloisonne display case.",
+   "pictures": [
+    "visual-game68-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-game68-3.png",
+   "line": null,
+   "title": "Villager speech bubble peeks out sliced behind The barrow modal on laptop",
+   "scenario": "Top-left behind 'The barrow' modal frame on laptop (1280 x 800) in visual-game68-3.png. The grandmother's active speech bubble ('That river used to shine, you know. All...') remains visible behind the dimmed overlay and is cut horizontally in half by the top border of the modal. Leaving active dialogue clipped behind a modal creates visual clutter and feels unfinished.",
+   "pictures": [
+    "visual-game68-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-game68-6.png",
+   "line": null,
+   "title": "Lost-object discovery caption crosses over the bright pan rim on phone",
+   "scenario": "Center of the 'A foot with claws' discovery overlay on phone (390 x 844) in visual-game68-6.png. The white description text ('The foot of something large. It has been standing in the wet.') sits directly across the pale cream upper rim of the darkened pan behind it. Although the dark text outline keeps it readable, the bright rim line cuts through the sentence and slightly weakens the visual focus of a key discovery moment.",
+   "pictures": [
+    "visual-game68-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-game68-7.png",
+   "line": null,
+   "title": "Strata scoop screen lacks a digging affordance and the tutorial hand covers the Barrow icon",
+   "scenario": "Lower half of the scoop-bank screen on phone (390 x 844) in visual-game68-7.png. The three vertical soil-strata columns appear with no visual cue (shovel icon, label, or touch hint) showing whether to tap, drag, or hold to scoop, while at the bottom center the white tutorial hand sits directly over the Barrow button's pan icon and obscures it.",
+   "pictures": [
+    "visual-game68-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-game68-7.png",
+   "line": null,
+   "title": "Speech bubble wraps with a lone widow word on phone",
+   "scenario": "Upper speech bubble above the grandmother in visual-game68-7.png. The line wraps as '\"That river used to shine, you know. All of' / 'it.\"', leaving a single two-letter word orphaned on the second line (and 'of it.' on laptop), which slightly unbalances otherwise crisp dialogue typesetting.",
+   "pictures": [
+    "visual-game68-7.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "visual-game68-3.png",
+   "line": null,
+   "title": "Large empty vertical void inside The barrow upgrade cards",
+   "scenario": "Right side of both upgrade cards inside 'The barrow' modal in visual-game68-3.png (laptop) and visual-game68-4.png (phone). The title and short description sit at the top while the price button sits near the bottom, leaving a large blank dark-teal gap between them (and wide unused space to the right of the button on laptop) that feels sparse compared to the rich cloisonne artwork elsewhere.",
+   "pictures": [
+    "visual-game68-3.png",
+    "visual-game68-4.png"
+   ]
+  }
+ ]
+}
