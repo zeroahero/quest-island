@@ -17,7 +17,7 @@ Drum the horses off the cave wall.
 ## Who has looked at it
 
 - Only the builder's bots and pictures so far. Gemini has not seen it yet. Nobody has played it on a real phone or listened to its sound.
-- A bot that sends pointer events to the real page, with the clock sped up, went from the first tap to the last wall at 390 x 844. Others began at later rides, at 360 x 640 (50 points taken at the top, 140 at the bottom) and at 1280 x 800, and got to the last wall too. The ending and two long nights were then played at all three sizes. 24 reloads on the way to the last wall lost nothing that had been won. No page errors.
+- A bot that sends pointer events to the real page, with the clock sped up, went from the first tap to the last wall at 390 x 844. Others began at later rides, at 360 x 640 (50 points taken at the top, 140 at the bottom) and at 1280 x 800, and got to the last wall too. The ending and two long nights were then played at all three sizes. 22 reloads on the way to the last wall lost nothing that had been won. No page errors.
 - Real touches at 390 x 844: three taps, a first ride drummed on the beat, and a touch taken away in the middle.
 - Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game as the first touch, five times in a ride, in the middle of a long touch, from the rest screen, the herd, paint, foal, wall and pouch screens, and three times at the last wall. It was not tried there during a leap, a swim or a turn. A ride that was left stands still until a touch, and is then counted in again with four knocks.
 
