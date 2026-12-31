@@ -73,6 +73,8 @@ There is no stop function yet; one has to be added. Call `pause()` (it only acts
 - `audio()` creates the context on the first touch or key. `AC` is null until then, and all sounds are skipped while it isn't running.
 
 ## Assumes the full window
+
+- **31 Dec 2026: on a computer the game fills the whole window.** The old strip in the middle with scenery beside it is gone (any line below that still says so is out of date). When the window is wider than a phone, the picture is as wide as the window, play stays centred with its places carried on to both sides, and panels keep a comfortable width. Phones are unchanged.
 - `size()`, `fit()` and `home()` read `innerWidth`/`innerHeight`. Swap them for the host element's size.
 - `#side`, the garden beside the play area, is `position: fixed` and fills the window.
 - `size()` sets `--w` on the root element. Styles target `html, body`, bare tags (`button`, `nav`, `h1` to `h3`, `p`, `small`) and plain ids (`c`, `hud`, `row`, `ui`, `act`, `need` and others), which may clash. `$` is `getElementById`. Scope them all under the game's own element.
