@@ -420,7 +420,7 @@ function hurt(s,pc,o={}){const p=s.p;if(s.calm||s.dead||s.stop>0)return false;
 function dot(s,pc,lv){const p=s.p;if(s.calm||s.dead||p.inv>.5||p.fly>0||p.guard>0)return;p.hp-=pc*Math.pow(T.edG,lv-1)*(perk(s,'hea',1)?.82:1);p.combat=3;E(s,'dot',{});if(p.hp<=0)down(s)}
 function down(s){const p=s.p;if(perk(s,'hea',2)&&s.t>(p.save||0)){p.save=s.t+75;p.hp=s.d.hp*.35;p.inv=1.6;E(s,'notyet',{});return}
   p.hp=0;s.dead=2.2;s.G.c.ko++;s.streak=0;p.dash=null;s.q=[];if(s.fight&&s.boss){if(!s.rank&&!s.stage)s.G.bl[s.boss.bi]++;s.lost={n:s.boss.D.n,pc:s.boss.hp/s.boss.mhp};
-    /* Even a lost try pays: brass and mastery for how far you got. */if(!s.stage){const k=1-s.lost.pc,c=Math.round(T.coin(s.A.bossLv)*(6+30*k));s.lost.c=c;s.G.coins+=c;s.G.own[s.G.eq]+=3+Math.round(9*k);const a=s.boss.bi;if(!s.G.re||s.G.re.a!==a){s.G.re={a,k:s.G.bl[a]-1};s.G.aq[a][1]=0}}}else s.lost=null;E(s,'down',{})}
+    /* Even a lost try pays: brass and mastery for how far you got. */if(!s.stage){const k=1-s.lost.pc,c=Math.round(T.coin(s.A.bossLv)*(6+30*k));s.lost.c=c;s.G.coins+=c;s.G.own[s.G.eq]+=3+Math.round(9*k);const a=s.boss.bi;if(!s.rank&&!s.G.bk[a]&&(!s.G.re||s.G.re.a!==a)){s.G.re={a,k:s.G.bl[a]-1};s.G.aq[a][1]=0}}}else s.lost=null;E(s,'down',{})}
 function revive(s){const a=s.area,st=s.stage;if(st){s.G.c.wave=Math.max(s.G.c.wave,st.w);E(s,'stageEnd',{w:st.w});enter(s,s.G.area);return}enter(s,a);E(s,'back',{})}
 
 /* ---------- Telegraphs: everything that hurts is drawn first ---------- */
