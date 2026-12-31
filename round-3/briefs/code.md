@@ -1,0 +1,14 @@
+This is round 3 of Duel for Rain. Last round you reported the findings below, and changes were made. Read the change (change.diff) and the code around it in game/index.html.
+
+For each finding, say whether it is really settled. Then look for anything the changes broke or made worse, and for anything serious that was missed before. Report only what still matters to a player, worst first, with the exact steps. An empty list is a good answer when nothing serious is left. End with what you think is now the best thing about the game, and the one thing you would still change.
+
+# What you reported
+
+code: 0 findings. Read change.diff in full and checked the updated game/index.html around every changed section, including SIM combat rules, save validation, owed-screen persistence, input handling, and UI sheets.
+  notes: Round-1 findings settlement: (1) Settings over Result/Pick skipping onward()/ending/gifts — settled: openSheet() now snapshots and restores the underlying card via back, and v.owe + payOwed() persist unseen reveals, firstPick, flawIntro, and the ending across reloads. (2) Reloading on Long Storm Result losing the gift — settled: newPick() now generates and saves v.run.pick immediately on a Long Storm win, and hub()/enterStorm() route to gifts() whenever v.run.pick is present. (3) Clicking Mute hijacking Space/Enter — settled: #mute and #pause blur on mouse click (e.detail), and canvas pointerdown blurs any focused element. (4) Mirror rain cancelling its own topple — settled: impact() now checks f.st !== 'down' before calling next(s). (5) Long Storm renown breakdown mismatch — settled: settle() now scales win, clean, and flaw individually and sets total to their sum. (6) Hidden skill point row on Long Storm goal rank-up — settled: result() now refreshes R.pts1 and R.budget1 after the second claim(). (7) Malformed rec entry crashing Book — settled: load() now sanitizes rec fields, marks, loss, seen, storm, xb, xs, owe, and run.next/g. Best thing about the game: the cleanly separated, deterministic 120Hz SIM layer with pre-input advance() and honest, readable combat rhythms paired with expressive procedural art and resilient state/save handling in one self-contained file. One thing I would still change: preserve oe.next when sanitizing v.owe in load() (line 561) so that reloading during a rank-up or area reveal still advances the hub to the newly unlocked rival instead of staying on the defeated one.
+
+# What was done about it
+
+## code
+- `next` lost from an owed reveal on loading: fixed, also for older saves.
+- Since round 2 the rules changed too: losses teach up to three small insights about that rival, and three early rivals vary their rhythm. A fault from round 1 was also found and fixed: after the first flaw was chosen, closing Build led back to the flaw card for ever.
