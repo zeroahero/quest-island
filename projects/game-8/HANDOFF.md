@@ -29,7 +29,6 @@ Nobody has played it on a real phone or listened to its sound yet. Please do bot
 - In simulation, average players sometimes wait almost 7 minutes between goals, though other rewards continue.
 - Crowded late boards overlap pieces.
 - On a short phone the first bag choice and the judges' comments need a scroll.
-- Wide screens get a drawn setting, not a two-column layout.
 
 ## What must not change
 
@@ -75,6 +74,8 @@ There is no stop function yet; one has to be added. Call `save()` first, then:
 - `wake()` creates the context on the first touch. `ac` is null until then. Coming back to a visible page resumes it.
 
 ## Assumes the full window
+
+- **31 Dec 2026: on a computer the game fills the whole window.** The old strip in the middle with scenery beside it is gone (any line below that still says so is out of date). When the window is wider than a phone, the picture is as wide as the window, play stays centred with its places carried on to both sides, and panels keep a comfortable width. Phones are unchanged.
 - `fit()` and `room()` read `innerWidth` and `innerHeight`. Swap them for the host element's size. `W` and `H` are the play area. `fit()` runs every frame and only acts on a change.
 - `#room` is `position: fixed` and fills the window behind the game on wide screens.
 - Styles target `html, body`, `button`, headings and `*`, and plain ids and classes (`app`, `cv`, `top`, `nav`, `page`, `sheet`, `card`, `row` and others), which may clash. Put a parent selector in front of every rule. `$` is `document.querySelector`; limit it to the host element.
