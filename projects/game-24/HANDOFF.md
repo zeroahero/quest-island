@@ -1,6 +1,6 @@
-NOT READY
+READY
 
-Where it stands: finished by its builder and played to its ending by bots. The outside review is still to come.
+Where it stands: finished, played to its ending by bots, reviewed twice from outside, and checked in big computer windows (1280 x 800 and 1920 x 1080).
 
 # Peas at Large (game-24)
 
@@ -12,12 +12,12 @@ Where it stands: finished by its builder and played to its ending by bots. The o
 
 ## Who has looked at it
 
-The builder, with bots and pictures, and one round of three outside reviewers (play, look, code). Their 21 points: 20 led to a change, 1 was left as it is (a swipe up in the middle of a run freezes it, and on a laptop the crowd follows the mouse, both on purpose). No person and no real phone yet, and nobody has heard the sound.
+The builder, with bots and pictures, and two rounds of outside reviewers (play, look, code). Round one: 21 points, 20 led to a change. Round two: 6 smaller points, 4 led to a change. Not changed: a swipe up in the middle of a run freezes it, on purpose (a report that it steers on an iPhone came from a tool that swipes with a mouse there). A report that the first tap on Next is ignored did not come back in 9 tries with the same touches. No person and no real phone yet, and nobody has heard the sound.
 
 - Rules in Node, whole careers from a new save, with 11 seconds counted between runs: average players reach the ending after 48 and 49 minutes with 9 and 12 lost runs, a skilled one after 46 minutes with 8 lost, a careless one after 54 minutes with 17 lost. The longest wait between rewards was 4 to 7 minutes.
 - These bots read every number at once and never get lost in a menu, so people will need longer and lose more.
 - One run at a time, with what a usual player would have bought: good steering brings the crowd home in 95 of 100 runs, average steering in 79, careless in 74, and random steering in 26 (42 runs each; runs 2, 3, 4 and 6 were made a little heavier after that).
-- A browser bot played the real page from a new save to the ending with pointer events made in the page and the clock sped up, with reloads at awkward moments. At 390 x 844: about 55 minutes of play, 46 runs, 28 reloads, then four stocktake shelves. At 1280 x 800: about 56 minutes, 44 runs, 56 reloads, then two shelves. At 360 x 640: 46 runs to the ending and four shelves. No page errors. After the first review it was played again: to the ending and four shelves at 390 x 844 (47 minutes, 18 reloads) and to run 33 at 1280 x 800 (41 reloads), without errors.
+- A browser bot played the real page from a new save to the ending with pointer events made in the page and the clock sped up, with reloads at awkward moments. At 390 x 844: about 55 minutes of play, 46 runs, 28 reloads, then four stocktake shelves. At 1280 x 800: about 56 minutes, 44 runs, 56 reloads, then two shelves. At 360 x 640: 46 runs to the ending and four shelves. No page errors. After the first review it was played again: to the ending and four shelves at 390 x 844 (47 minutes, 18 reloads) and to run 33 at 1280 x 800 (41 reloads), without errors. This very build: to the ending and four shelves at 390 x 844 (48 runs, 43 minutes), and the first 20 runs at 1920 x 1080, without errors.
 - Real browser touches: a stroke up before the first run starts nothing; in the middle of a run it freezes everything; a long hold with a drifting thumb goes on.
 - In a throwaway copy of the real feed: a swipe up left at once from the middle of a run, from before a run, from every panel, from the result and from the ending, with the crowd as it was.
 - Seventeen saves (good, cut short, wrong kinds of values, a newer version, storage blocked, less movement asked for): the game started and played with each, and showed no broken words or numbers.
@@ -27,6 +27,7 @@ The builder, with bots and pictures, and one round of three outside reviewers (p
 
 - Sound was written, never listened to. Smoothness on a real phone is unproven. Without graphics acceleration, 400 peas took 33 to 41 ms a frame.
 - A reload loses the run in progress. The run starts again; nothing else is lost.
+- On a real iPhone's browser nothing was tried at all; WebKit only by a reviewer.
 - Two runs with the same number of peas can end very differently: a multiplying label late in a run is worth a lot.
 - The crowd stops at 400. More peas than that turn into stickers, slowly.
 
