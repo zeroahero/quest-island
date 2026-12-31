@@ -18,7 +18,7 @@ Relight a sleeping hotel and wake nobody.
 
 - The builder's bot played it from a new save to the ending in a browser, by real touches, at 390 x 844, 360 x 640 and 1280 x 800, with reloads at awkward moments and about 800 swipes up and down in the middle of play. No page errors, and no swipe changed anything in the game.
 - In a copy of the real feed (`bring.mjs 13 --trial`), all six of its tests pass: phone, small phone, foldable, sound and saves, and wandering over every button. Nothing lies under the box, and a swipe up leaves.
-- Gemini: the first round is being asked for.
+- Gemini, round 1, three reviewers: one played it, one read the code, one judged how it looks. 28 findings. All were real; the bigger ones are mended and held by `test/check.mjs`. The first landing, the menus and the front desk are what they reached: not the later wings, the big guests or the ending.
 
 Nobody has played it on a real phone or listened to its sound yet. Please do both before it goes live.
 
@@ -26,7 +26,7 @@ Nobody has played it on a real phone or listened to its sound yet. Please do bot
 
 - Never tried on a real phone or by ear.
 - It is long: bots needed roughly 40 minutes to 2 hours and a half to the ending, depending on how careful they were.
-- A reload in the middle of a landing starts that landing again. Tips, candles and cards are kept.
+- A reload in the middle of a landing starts that landing again: things used on it come back, candles lost on it do not, and what was picked up on it is there again.
 - On a small phone the guests far away are off the screen; their sounds and the signs at the edge have to be enough.
 
 ## What must not change

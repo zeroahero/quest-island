@@ -15,7 +15,7 @@ if (!/<title>[^<]+<\/title>/.test(s)) bad.push('no title');
 // The rules by themselves: a player who only taps lights the first boiler, and a saved game comes back the same.
 if (!bad.length) try {
   const sim = s.slice(s.indexOf('/* SIM'), s.indexOf('/* END SIM */'));
-  const G = new Function(sim + ';return{newSave,mend,newRun,newFloor,step,order,steer,getUp,GUEST,BIG}')();
+  const G = new Function(sim + ';return{newSave,mend,newRun,newFloor,step,order,steer,getUp,finish,bank,GUEST,BIG}')();
   const run = () => {
     const S = G.newSave(), f = G.newFloor(S, G.newRun(S, 0, 7)), b = f.boil[1];
     let lit = 0;
@@ -34,6 +34,14 @@ if (!bad.length) try {
   const S = G.newSave(), T = JSON.stringify(S);
   if (JSON.stringify(G.mend(JSON.parse(T))) !== T) bad.push('a saved game does not come back the same');
   for (const x of [null, 3, 'x', [], {}, { v: 1 }, { v: 1, run: 5, star: 'x', own: null }]) G.mend(x);
+  // what the first review found, so that it stays fixed
+  { const S = G.newSave(), r = G.newRun(S, 0, 7); r.f = 1; r.cur = { seed: 9, mod: 'plain', g: ['nodd'], boss: '', case: 0 }; r.items = ['sheet']; G.newFloor(S, r); r.items = []; r.candles -= 1;
+    const back = G.mend(JSON.parse(JSON.stringify(S))); G.newFloor(back, back.run);
+    if (back.run.items.join() !== 'sheet' || back.run.candles !== r.candles) bad.push('a landing that starts again must give back what was used on it, but no candle'); }
+  { const S = G.newSave(), r = G.newRun(S, 0, 7), f = G.newFloor(S, r); f.tips = 9; f.st = 1; G.finish(f); if (r.tips !== 9 || f.tips) bad.push('tips are counted twice after a landing'); }
+  { const S = G.newSave(), r = G.newRun(S, 0, 7); r.tips = 10; G.bank(S, r, 1, true); if (S.fail[0]) bad.push('going home by choice must not count as a loss'); }
+  { const S = G.newSave(), r = G.newRun(S, 0, 7); r.f = 4; r.help = 'mabel'; r.cur = { seed: 3, mod: 'plain', g: [], boss: 'duchess', case: 0 }; const f = G.newFloor(S, r), i = { mx: 0, my: 0, run: false, hit: false, use: -1 };
+    for (let t = 0; t < 120; t += 1 / 60) { G.step(f, i, 1 / 60); f.ev.length = 0; } if (f.boil[1].on) bad.push('Mabel lit the boiler behind the crates'); if (!f.boil.some(b => b.got)) bad.push('Mabel does nothing with the Duchess'); }
   const n = [Object.keys(G.GUEST).length, Object.keys(G.BIG).length].join();
   if (n !== '10,5') bad.push('guests: ' + n);
 } catch (e) { bad.push('rules: ' + (e.stack || e).toString().slice(0, 300)); }
