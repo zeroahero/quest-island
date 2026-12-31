@@ -135,8 +135,11 @@ const inCheck=(s,t=s.t)=>falls({...s,t:-t},-t);
 const takers=(s,i)=>{const v=s.b[i],t=-sgn(v),L=[];if(!v||v===BLOCK)return L;const w=s.C.w;for(const m of gen(s,t)){const a=m>>6&63,c=m&63,p=s.b[a]*t;if(p===BEAR){const x=c%w,y=c/w|0,X=i%w,Y=i/w|0,ax=a%w,ay=a/w|0;if((x===ax&&X===x&&(Y-ay)*(Y-y)<=0)||(y===ay&&Y===y&&(X-ax)*(X-x)<=0))L.push(a)}
  else if(c===i&&!(p===HOOK&&Math.max(Math.abs(c%w-a%w),Math.abs((c/w|0)-(a/w|0)))>1)&&!(p===UNDER&&s.b[c]*t>0)&&!(p===STRONG&&fling(s,c,c%w-a%w,(c/w|0)-(a/w|0))>=0))L.push(a)}return L};
 /* ---- thinking: the same head plays every rival, gives the prompter's hints and judges your moves */
-const material=(b,t)=>{let v=0;for(let i=0;i<b.length;i++)if(b[i]&&b[i]!==BLOCK)v+=b[i]>0?VAL[b[i]]:-VAL[-b[i]];return v*t};
-const feel=(s,t)=>{const {w,h}=s.C,b=s.b;let v=0,A=-1,B=-1,mat=0;for(let i=0;i<b.length;i++){const z=b[i];if(!z||z===BLOCK)continue;const k=z>0?1:-1,p=z*k;mat+=VAL[p]*k;if(p===LEAD)k>0?A=i:B=i;const x=i%w,y=i/w|0,c=(w-1)/2-Math.abs(x-(w-1)/2)+(h-1)/2-Math.abs(y-(h-1)/2);let q=VAL[p];if(p===HAND){const up=k>0?h-1-y:y;q+=up*up*5}else if(p===LEAD)q-=c*5;else q+=c*5;v+=q*k;if(p===LEAD&&k>0&&s.C.exit>=0)v-=45*Math.max(Math.abs(x-s.C.exit%w),Math.abs(y-(s.C.exit/w|0)))}
+/* a second Lead is somebody to lose; the last one is the whole play and has no price */
+const SPARE=450;
+const material=(b,t)=>{let v=0,A=0,B=0;for(let i=0;i<b.length;i++)if(b[i]&&b[i]!==BLOCK){v+=b[i]>0?VAL[b[i]]:-VAL[-b[i]];if(b[i]===LEAD)A++;else if(b[i]===-LEAD)B++}if(A>1)v+=SPARE*(A-1);if(B>1)v-=SPARE*(B-1);return v*t};
+const feel=(s,t)=>{const {w,h}=s.C,b=s.b;let v=0,A=-1,B=-1,mat=0,nA=0,nB=0;for(let i=0;i<b.length;i++){const z=b[i];if(!z||z===BLOCK)continue;const k=z>0?1:-1,p=z*k;mat+=VAL[p]*k;if(p===LEAD){if(k>0){A=i;nA++}else{B=i;nB++}}const x=i%w,y=i/w|0,c=(w-1)/2-Math.abs(x-(w-1)/2)+(h-1)/2-Math.abs(y-(h-1)/2);let q=VAL[p];if(p===HAND){const up=k>0?h-1-y:y;q+=up*up*5}else if(p===LEAD)q-=c*5;else q+=c*5;v+=q*k;if(p===LEAD&&k>0&&s.C.exit>=0)v-=45*Math.max(Math.abs(x-s.C.exit%w),Math.abs(y-(s.C.exit/w|0)))}
+ if(nA>1)v+=SPARE*(nA-1);if(nB>1)v-=SPARE*(nB-1);
  /* well ahead: drive the other Lead to the edge, and walk your own up to it */
  if(A>=0&&B>=0&&(mat>250||mat<-250)){const k=mat>0?1:-1,L=k>0?B:A,x=L%w,y=L/w|0,m=k>0?A:B;v+=k*((Math.abs(x-(w-1)/2)+Math.abs(y-(h-1)/2))*16-Math.max(Math.abs(m%w-x),Math.abs((m/w|0)-y))*9)}return v*t};
 let NODES=0;
@@ -148,7 +151,7 @@ const hushed=(s,A,B,k)=>{NODES++;if(gone(s))return s.t<0?-9900:9900;const g=gen(
 /* from the side to move. Taking the last Lead is worth 10000 less the moves it took. No move at all is the same as being caught */
 const search=(s,d,A,B,ply)=>{if(gone(s))return s.t<0?-10000+ply:10000-ply;if(d<=0)return hushed(s,A,B,3);NODES++;const g=gen(s,s.t);for(const m of g)if(m&WIN)return 10000-ply;if(!g.length)return -9999+ply;if(s.q>=QUIET)return 0;
  const L=g.map(m=>[grab(s,m),m]);L.sort((x,y)=>y[0]-x[0]);let e=-1e5;for(const [,m] of L){const v=-search(make(s,m),d-1,-B,-A,ply+1);if(v>e){e=v;if(v>A)A=v;if(A>=B)break}}return e};
-const QUIET=22;
+const QUIET=20;
 /* a thought in small pieces: call work(ms) again and again until it is done. now() is given by whoever has a clock */
 const think=(s,depth,wide=0)=>{const L=legal(s).map(m=>({m,v:0,r:make(s,m)}));let i=0,best=-1e5,j=0,rep=null,rv=-1e5;const T={L,done:!L.length,best:null,
  work(stop){while(!T.done){const o=L[i];if(depth<=2){o.v=o.m&WIN?10000:-search(o.r,depth-1,-1e5,1e5,1);next()}
@@ -179,11 +182,14 @@ const key=s=>String.fromCharCode(...s.b.map(v=>v+60&127))+(s.t>0?'+':'-');
 /* ---- the judge. Says what a move truly was. T is the finished thought about the position before it (you to move) */
 const worth=(s,c,by)=>{/* is what stands on c a real target for by? the Lead, somebody bigger, or somebody nobody looks after */const u=Math.abs(s.b[c]);if(u===LEAD)return leads(s.b,sgn(s.b[c]))===1?2:1;if(VAL[u]>=VAL[by]+120)return 1;const b=s.b.slice(),v=b[c];b[c]=-v;const q={...s,b};return VAL[u]>=250&&!takers(q,c).length?1:0};
 const targets=(s,a,t)=>{const p=s.b[a]*t,L=[];if(p===HOOK||p===UNDER&&0)return L;const z={...s,t};for(const m of gen(z,t,a)){const c=m&63,u=s.b[c];if(u&&u!==BLOCK&&u*t<0&&takers(s,c).includes(a))L.push(c)}return L};
-const judge=(s,m,T)=>{const t=s.t,r=make(s,m),a=m>>6&63,c=m&63,p=Math.abs(s.b[a]),o=T&&T.L.find(o=>o.m===m),best=T&&T.best?T.best.v:0,v=o?o.v:0,w=s.C.w,out={k:'quiet',size:0,v,best,good:!T||v>=best-70||v>=9000,at:c,to:[]};
+/* a second, deeper look before anybody is praised */
+const judge=(s,m,T)=>{const j=verdictOn(s,m,T);if(j.size>=2&&j.v<9000&&['fork','reveal','sac','pin','skewer','sign','charge'].includes(j.k)){const w=-search(make(s,m),4,-1e5,1e5,1);if(w<material(s.b,s.t)+40)return{...j,k:j.got>0?'take':'quiet',size:j.got>0?1:0,to:[],free:false}}return j};
+const verdictOn=(s,m,T)=>{const t=s.t,r=make(s,m),a=m>>6&63,c=m&63,p=Math.abs(s.b[a]),o=T&&T.L.find(o=>o.m===m),best=T&&T.best?T.best.v:0,v=o?o.v:0,w=s.C.w,out={k:'quiet',size:0,v,best,good:!T||v>=best-70||v>=9000,at:c,to:[]};
  const reply=legal(r),chk=leads(r.b,-t)>0&&inCheck(r,-t),got=material(r.b,t)-material(s.b,t),left=leads(r.b,-t);out.check=chk;out.got=got;
  if(gone(r))return{...out,k:'exit',size:4,good:true};
  if(leads(s.b,-t)&&!left)return{...out,k:'mate',size:5,good:true};
  if(left&&!reply.length)return{...out,k:chk?'mate':'stuck',size:chk?5:3,good:true};
+ if(left<leads(s.b,-t))return{...out,k:'half',size:3,good:true};
  const me=r.b[c]*t>0?c:a,mine=Math.abs(r.b[me]),gain=v-material(s.b,t);
  if(out.good&&T){
   /* a noble exit: they can win somebody big at once, and it still pays */
@@ -238,41 +244,41 @@ const SHOW=[
 
  {p:1,k:'beats',n:'The strongman auditions',who:'S',b:[[1,'...../..l../..S../...../..L..'],['S',0],['doors',1],['S',5]]},
  {p:1,k:'fight',n:'Mind the gap',r:['r.l.n','.h.h.','.....','.H.H.','2.L1.'],doors:[11,13],d:'RS'},
- {p:1,k:'beats',n:'The understudy auditions',who:'U',b:[['U',1],['U',2],['doors',0],['U',6]]},
+ {p:1,k:'beats',n:'The understudy auditions',who:'U',b:[['U',1],['doors',0],['U',6]]},
  {p:1,k:'exit',n:'A quick way out',door:2,r:['r....','..h.h','n...b','.....','.H.H.','1.L.2'],d:'NR',doors:[12]},
- {p:1,k:'hold',n:'Hold the stage: 8 moves',hold:8,r:['r.lqr','h...h','.....','.HHH.','2.L11'],d:'RNS'},
- {p:1,k:'fight',n:'He has a second hat',star:'hats',lives:2,more:'n',r:['.bln.','.h.h.','.....','.H.H.','21L2.'],doors:[10,12,14],d:'RNA'},
+ {p:1,k:'hold',n:'Hold the stage: 7 moves',hold:7,r:['r.lqr','h...h','.....','.HHH.','2.L11'],d:'RNS'},
+ {p:1,k:'fight',n:'He has a second hat',star:'hats',lives:2,more:'h',r:['.bl..','.h.h.','.....','.H.H.','21L2.'],doors:[10,12,14],d:'RNA'},
 
  {p:2,k:'beats',n:'The stage hook auditions',who:'K',b:[['K',1],['K',0],['wave',1],['K',5]]},
  {p:2,k:'fight',n:'Damp costumes',r:['.bln.','.h.h.','.....','.....','.HHH.','21L.1'],wave:[2,3],d:'KNB'},
- {p:2,k:'beats',n:'The cannonball auditions',who:'C',b:[[1,'..l../...../..H../...../..C../.L...'],['C',4],['wave',0],['C',7]]},
- {p:2,k:'hold',n:'High tide: 9 moves',hold:9,r:['rqlr.','.....','h.h.h','.....','.HHH.','12L1.'],wave:[3,2],d:'NCB'},
- {p:2,k:'poster',n:'Posters in the rain',b:[['wave',5],['Q',5],['B',7],['K',6]]},
- {p:2,k:'fight',n:'They keep coming',star:'crowd',crowd:6,r:['.rlb.','.h.h.','.....','.....','.HHH.','12L2.'],wave:[2,3],d:'NKR'},
+ {p:2,k:'beats',n:'The cannonball auditions',who:'C',b:[[1,'..l../...../..H../...../..C../.L...'],['C',4],['C',7]]},
+ {p:2,k:'hold',n:'High tide: 8 moves',hold:8,r:['rqlr.','.....','h.h.h','.....','.HHH.','12L1.'],wave:[3,2],d:'NCB'},
+ {p:2,k:'poster',n:'Posters in the rain',b:[['wave',5],['Q',5],['K',6]]},
+ {p:2,k:'fight',n:'They keep coming',star:'crowd',crowd:7,r:['.rlb.','.h.h.','.....','.....','.HHH.','12L2.'],wave:[2,3],d:'NKR'},
 
  {p:3,k:'beats',n:'The ghost auditions',who:'G',b:[[1,'..l../..h../..h../..G../..L..'],['G',1],['spin',0],['G',5]]},
  {p:3,k:'fight',n:'Round and round',r:['r.lq.','.hh..','.....','.....','..HH.','213L.'],spin:[1,1],d:'GNQR'},
- {p:3,k:'beats',n:'The fire breather auditions',who:'F',b:[[1,'l..../...../F..../...../..L..'],['F',1],['spin',2],['F',5]]},
+ {p:3,k:'beats',n:'The fire breather auditions',who:'F',b:[[1,'l..../...../F..../...../..L..'],['F',1],['F',5]]},
  {p:3,k:'exit',n:'Off at the right moment',door:0,r:['..r...','.h.h.n','......','.b..h.','.H.H..','12..L1'],d:'NRF',spin:[1,1]},
- {p:3,k:'poster',n:'Posters on the carousel',b:[['spin',5],['N',6],['F',6],['G',7]]},
+ {p:3,k:'poster',n:'Posters on the carousel',b:[['spin',5],['F',6],['G',7]]},
  {p:3,k:'fight',n:'The jumping Lead',star:'leap',leap:1,r:['.nla.','.hh..','.....','.....','..HH.','213L2'],spin:[1,1],d:'GNQR'},
 
  {p:4,k:'beats',n:'The singer auditions',who:'D',b:[['D',0],['D',2],['D',5]]},
  {p:4,k:'fight',n:'Who goes there?',fog:1,r:['.klgn','.h.h.','.....','.....','.HHH.','12L31'],d:'NDQRF'},
- {p:4,k:'beats',n:'The pantomime horse auditions',who:'P',b:[[1,'..l../...../P..../...../..L..'],['P',1],['P',0],['P',5]]},
- {p:4,k:'hold',n:'Until the candle goes: 10 moves',hold:10,fog:1,r:['r.lqrg','......','.h.hh.','......','.HHHH.','12L2.1'],d:'NPDS'},
- {p:4,k:'poster',n:'Posters in the attic',b:[['D',4],['P',6],['U',7],['S',7]]},
+ {p:4,k:'beats',n:'The pantomime horse auditions',who:'P',b:[[1,'..l../...../P..../...../..L..'],['P',1],['P',5]]},
+ {p:4,k:'hold',n:'Until the candle goes: 8 moves',hold:8,fog:1,r:['r.lqrg','......','.h.hh.','......','.HHHH.','12L2.1'],d:'NPDS'},
+ {p:4,k:'poster',n:'Posters in the attic',b:[['D',4],['P',6],['S',7]]},
  {p:4,k:'fight',n:'Nobody stays gone',star:'haunt',haunt:1,fog:1,r:['r.lg.','.hh..','.....','.....','..HH.','12L31'],d:'RNPQB'},
 
- {p:5,k:'beats',n:'The agent auditions',who:'T',b:[['T',1],['T',0],['T',5],['T',6]]},
- {p:5,k:'fight',n:'Tough crowd',r:['.ctln','.h.h.','.....','.....','.HHH.','12L31'],tom:[12,17,11,18],d:'NRTGB'},
- {p:5,k:'beats',n:'The bear auditions',who:'E',b:[[1,'...l./...h./...h./...../...E./L....'],['E',1],['E',2],['E',5]]},
+ {p:5,k:'beats',n:'The agent auditions',who:'T',b:[['T',1],['T',0],['T',5]]},
+ {p:5,k:'fight',n:'Tough crowd',r:['..tlc','.h.h.','.....','.....','.HHH.','12L32'],tom:[12,17,11,18],d:'NRTGQ'},
+ {p:5,k:'beats',n:'The bear auditions',who:'E',b:[[1,'...l./...h./...h./...../...E./L....'],['E',1],['E',5]]},
  {p:5,k:'exit',n:'Pursued by a bear',door:3,r:['.r..n.','h...h.','..e...','......','..HH..','1.L.23'],d:'NRE',tom:[14,8,21]},
- {p:5,k:'poster',n:'The last posters',b:[['Q',6],['E',7],['T',7],['R',7],['A',7]]},
+ {p:5,k:'poster',n:'The last posters',b:[['E',7],['T',7],['U',7],['A',7]]},
  {p:5,k:'fight',n:'Two hats and a bear',star:'hats',lives:2,more:'r',r:['.eln.','.h.h.','.....','.....','.H.H.','23L21'],doors:[11,18],tom:[12,17],d:'RQPN'},
 
  {p:5,k:'fight',act:1,n:'Act One: a storm',star:'twins',by:'queenly',r:['l.qn.l','..hh..','......','......','..HH..','213L2.'],wave:[2,3],d:'RNQG'},
- {p:5,k:'fight',act:2,n:'Act Two: a mistake',star:'crowd',crowd:7,by:'trap',r:['.glqc.','..hh..','......','......','..HH..','213L22'],spin:[1,1],d:'CNQAR'},
+ {p:5,k:'fight',act:2,n:'Act Two: a mistake',star:'crowd',crowd:8,by:'trap',r:['.glqc.','..hh..','......','......','..HH..','213L22'],spin:[1,1],d:'CNQAR'},
  {p:5,k:'fight',act:3,n:'Act Three: a Rook',star:'hats',lives:2,more:'r',by:'critic',r:['.rlqr.','..hh..','......','......','.HHHH.','223L21'],doors:[13,16],d:'RPQGN'}];
 const FINAL=36;
 /* the cast: who comes with you from the start, and who joins at an audition */
@@ -290,12 +296,13 @@ const evening=(sc,o={})=>{const P={sc,by:sc.by||PLACES[sc.p].by,beat:0,past:[],s
 const stageOf=(sc,more)=>({doors:sc.doors,wave:sc.wave,spin:sc.spin,tom:sc.tom,exit:sc.door,leap:sc.leap,...more});
 const place=P=>{const r=flat(P.sc.r).map(q=>[...q]);const w=r[0].length;for(const q of P.places)r[q.i/w|0][q.i%w]=q.who||'.';P.s=setup(r.map(q=>q.join('')),stageOf(P.sc));/* a cast that already points at the Lead: then the rival begins */if(falls(P.s,1))P.s.t=-1;P.seen={};return P};
 const setBeat=(P,i)=>{const [n,r,o]=beatOf(P.sc.b[i]);P.beat=i;P.need=n;P.did=0;P.s=setup(flat(r),{...o,noup:false});P.first=P.s;P.past=[];return P};
+const bigs=(b,t)=>{let n=0;for(let i=0;i<b.length;i++)if(b[i]*t>HAND&&b[i]!==BLOCK)n++;return n};
 const crew=(b,t)=>{let n=0;for(let i=0;i<b.length;i++)if(b[i]*t>1&&b[i]!==BLOCK)n++;return n};
 /* the end of an evening, if this is it. caught: the rival has nothing left to do. w: 1 you, -1 them, 0 the audience went home */
 const verdict=P=>{const s=P.s,sc=P.sc;if(s.C.exit>=0&&s.b[s.C.exit]===LEAD)return{w:1,how:'exit'};const L=legal(s);
- if(s.t<0){if(!L.length||(leads(s.b,-1)===0&&sc.k!=='exit'))return{w:1,how:'caught'};if(leads(s.b,-1)&&P.mine>1&&crew(s.b,-1)===0&&P.lives<2&&sc.k==='fight'&&!sc.star)return{w:1,how:'alone'}}else if(!L.length)return{w:-1,how:inCheck(s,1)?'caught':'stuck'};
+ if(s.t<0){if(!L.length||(leads(s.b,-1)===0&&sc.k!=='exit'))return{w:1,how:'caught'};if(leads(s.b,-1)&&P.mine>1&&crew(s.b,-1)===0&&P.lives<2&&sc.k==='fight'&&!sc.star)return{w:1,how:'alone'};/* hopeless, and three moves gone by without anything taken: the rival director throws in the towel */if(sc.k==='fight'&&P.lives<2&&s.q>=6&&P.mine>4&&material(s.b,1)>=600&&bigs(s.b,-1)<=1&&leads(s.b,-1)===1)return{w:1,how:'bow'}}else if(!L.length)return{w:-1,how:inCheck(s,1)?'caught':'stuck'};
  if(sc.hold&&P.mine>=sc.hold&&s.t>0)return{w:1,how:'held'};
- if(s.q>=QUIET){const v=material(s.b,1);return{w:v>60?1:v<-60?-1:0,how:'bored'}}return null};
+ if(s.q>=QUIET){const v=material(s.b,1)+SPARE*Math.max(0,leads(s.b,-1)-1);return{w:v>60?1:v<-60?-1:0,how:'bored'}}return null};
 /* the star's own tricks. Called when a rival is to move or has moved. Gives what happened, for drawing */
 const trick=(P,ev)=>{const sc=P.sc,s=P.s,{w,h}=s.C;P.rm++;const say=e=>ev&&ev.push(e);
  if(sc.crowd&&P.rm%sc.crowd===0){const F=[];for(let x=0;x<w;x++)if(!s.b[x])F.push(x);if(F.length){const x=F[P.r()*F.length|0],b=s.b.slice();b[x]=-HAND;const q={...s,b};if(!inCheck(q,1)&&legal(q).length){P.s=q;say({k:'enter',at:x,p:-HAND})}}}
@@ -529,7 +536,7 @@ let hz_=null;const showHand=()=>{const e=$('hand');if(!hand){if(!e.hidden)e.hidd
 let lg=null,lgk='';const lightG=()=>{if(lgk!==set.key){lgk=set.key;lg=g.createLinearGradient(0,set.S.front+18,0,set.S.front-B.hgt);lg.addColorStop(0,'rgba(255,214,120,1)');lg.addColorStop(1,'rgba(255,214,120,0)')}return lg};
 let hand=null,movers=[];const place_=()=>PLACES[P?P.sc.p:0].id;
 /* ---- the band. It plays what you do: a quiet move brings the brush, a capture the drum, a fork the brass. Left alone it thins out again */
-let AC=null,OUT=null,MUS=null,nz=null;const wake=()=>{if(meta.mute)return;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();OUT=AC.createGain();OUT.gain.value=.8;const k=AC.createDynamicsCompressor();OUT.connect(k);k.connect(AC.destination);MUS=AC.createGain();MUS.gain.value=.5;MUS.connect(OUT);const b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;nz=b;band.next=AC.currentTime+.1}if(AC.state!=='running')AC.resume().catch(()=>{})}catch(e){}};
+let AC=null,OUT=null,MUS=null,nz=null;const wake=()=>{if(meta.mute)return;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();OUT=AC.createGain();OUT.gain.value=.8;const k=AC.createDynamicsCompressor();OUT.connect(k);k.connect(AC.destination);MUS=AC.createGain();MUS.gain.value=1;MUS.connect(OUT);const b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;nz=b;band.next=AC.currentTime+.1}if(AC.state!=='running')AC.resume().catch(()=>{})}catch(e){}};
 const on=()=>AC&&AC.state==='running'&&!meta.mute;
 const env=(t,a,d,v,to)=>{const q=AC.createGain();q.gain.setValueAtTime(.0001,t);q.gain.linearRampToValueAtTime(v,t+a);q.gain.exponentialRampToValueAtTime(.0001,t+a+d);q.connect(to||OUT);return q};
 const tone=(f,t,d,v,type='triangle',to,f2,a=.005)=>{const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);o.connect(env(t,a,d,v,to));o.start(t);o.stop(t+a+d+.05)};
@@ -556,7 +563,7 @@ const SFX=(()=>{const S={
  page(){const t=AC.currentTime;noise(t,.16,.18,2600,.7,'bandpass',null,5200)},coin(){const t=AC.currentTime;tone(hz(91),t,.07,.1);tone(hz(96),t+.06,.2,.1)},
  gasp(){const t=AC.currentTime;for(const [f,v] of [[520,.2],[900,.14],[1500,.07]])noise(t,.55,v,f,5,'bandpass',null,f*1.3,.14)},
  aww(){const t=AC.currentTime;for(const f of [440,392,330])noise(t,.9,.16,f,9,'bandpass',null,f*.76,.15)},
- stop(){if(!AC)return;band.quiet=AC.currentTime+1.05;MUS.gain.cancelScheduledValues(AC.currentTime);MUS.gain.setTargetAtTime(0,AC.currentTime,.015);MUS.gain.setTargetAtTime(.5,AC.currentTime+1.05,.03)},
+ stop(){if(!AC)return;band.quiet=AC.currentTime+1.05;MUS.gain.cancelScheduledValues(AC.currentTime);MUS.gain.setTargetAtTime(0,AC.currentTime,.015);MUS.gain.setTargetAtTime(1,AC.currentTime+1.05,.03)},
  roll(d=1){const t=AC.currentTime;for(let i=0;i<d*22;i++)noise(t+i/22,.05,.05+.12*i/(d*22),1900,.8)},
  crash(v=1){const t=AC.currentTime;noise(t,1.3*v,.34*v,6500,.4,'highpass');tone(95,t,.4,.6,'sine',null,40)},
  show(z){/* the size of the brass is the size of the thing */const t=AC.currentTime,r=band.root();if(z>=5){[0,4,7,12].forEach((n,i)=>brass(r+n,t+i*.11,.24,.13));[0,4,7,12,16].forEach(n=>brass(r+12+n-12,t+.5,1.3,.12));at(.5,()=>on()&&S.crash(1))}else if(z>=4){[0,7,12,16].forEach(n=>brass(r+n,t,.9,.12));S.crash(.7)}else if(z>=3){[7,12].forEach((n,i)=>brass(r+n,t+i*.13,i?.5:.12,.15));[4,16].forEach(n=>brass(r+n,t+.13,.5,.1))}else if(z>=2){brass(r+7,t,.1,.13);brass(r+12,t+.12,.26,.13)}else if(z>=1)tone(hz(r+24),t,.24,.12,'triangle')},
@@ -599,7 +606,7 @@ const tourScene=(n,seed)=>{const r=rng(seed+n*977),p=r()*6|0,w=n<3?5:5+(r()*2|0)
  if(p===1)o.doors=[w*2+1,w*3-2];if(p===2)o.wave=[2,3];if(p===3)o.spin=[1,1];if(p===4)o.fog=1;if(p===5)o.tom=[w*2+1,w*3+2,w*2+3,w*3+1];const z=r();if(n>1&&z<.25){o.star='crowd';o.crowd=6}else if(n>1&&z<.45){o.star='hats';o.lives=2;o.more='n'}return o};
 const newEvening=(sc,i)=>{const q=evening(sc,{have:meta.have,want:meta.want[i],seed:(Math.random()*1e9)|0,ease:clamp(meta.fails[i]||0,0,5)});q.idx=i;return q};
 /* ---- words */
-const SAYS={fork:['Two at once!','Pick one!'],sac:['A noble exit!','It was worth it!'],mate:['Bring the house down!','Curtain!'],stuck:['Stage fright!'],reveal:['Surprise entrance!','Ta-da!'],pin:['Nobody move!'],skewer:['Behind you!'],crown:['A star is born!'],sign:['Signed!'],charge:['ROAR!'],exit:['Exit, stage left!'],take:['Snip!'],check:['Look out!'],phew:['Phew!'],held:['Still standing!'],alone:['Nobody left to act!'],bored:['The curtain gets bored']};
+const SAYS={fork:['Two at once!','Pick one!'],sac:['A noble exit!','It was worth it!'],mate:['Bring the house down!','Curtain!'],stuck:['Stage fright!'],reveal:['Surprise entrance!','Ta-da!'],pin:['Nobody move!'],skewer:['Behind you!'],crown:['A star is born!'],sign:['Signed!'],charge:['ROAR!'],exit:['Exit, stage left!'],half:['One down!'],take:['Snip!'],check:['Look out!'],phew:['Phew!'],held:['Still standing!'],alone:['Nobody left to act!'],bow:['They give up!'],bored:['The curtain gets bored']};
 const DIRSAY={shy:['Oh! Was that mine?','More tea?','I was holding it upside down.'],greedy:['Give me that.','Finders keepers.','Is it lunch?'],timid:['Eek.','I would rather stay here.','Mind the scenery!'],queenly:['Not her! Take me!','Isn’t she marvellous?','My heart!'],trap:['Nothing to see here.','Oops, how careless of us.','Go on.'],stern:['Speak up.','Sloppy.','Again, with feeling.'],critic:['Hm.','One star.','I have seen better in a shoebox.']};
 const JOB={1:['The Lead','One step, any way. Caught? Then it is over.','Has never once asked how you are.'],2:['Stagehand','One forward, takes on the slant. Far side: a Queen!','Paid in biscuits.'],3:['Knight','Jumps in an L, over anybody.','The horse is mostly socks.'],4:['Bishop','Slides on the slant.','Faints beautifully. Ask anyone.'],5:['Rook','Slides straight.','Cannot find the armholes.'],6:['Queen','Slides every way.','Has forgotten her lines again.'],7:['Acrobat','Lands exactly two away, over anybody.','Says hello with both feet.'],8:['Ghost','Up to three straight, through people.','Two sheets, one lifetime guarantee.'],9:['Cannonball','Slides straight. Takes by flying over somebody.','Has insurance. Had insurance.'],10:['Stage Hook','One step, or hooks a rival in from afar.','Ends bad songs since 1891.'],11:['Understudy','One step, or swaps with any friend.','Knows everybody’s part but his own.'],12:['Strongman','One step. Shoves people clean off the stage.','Cries at weddings.'],13:['Fire Breather','Takes from two away without moving.','Do not offer mints.'],14:['Pantomime Horse','Two steps, any way. Has to be taken twice.','The front half does the talking.'],15:['Back Half','One step, any way.','Finally, some fresh air.'],16:['Singer','Two steps, takes nobody. Rivals next to her can only stare.','Glasses break. Hearts too.'],17:['Agent','One step. Whoever he takes joins you.','Read the small print.'],18:['Bear','Runs straight to the wall, through everybody. Everybody!','Not a costume. Nobody has said so.']};
 const QUIPS=['The Queen asks if this is the play. It is the rehearsal.','Gran Button wants a rematch after her nap.','The acrobat signs the contract with a foot.','Biscuits: ours. Crumbs: everywhere.','Somebody has drawn moustaches on the posters.','The hat turns out to be a tea cosy.','The strongman moves in. So do his cushions.','Three hands are still under the stage. They have tea.','The understudy has learned your part too. Just in case.','The Queen remembers one word: “Exit.” It is a start.','The Bishop faints from relief, then again for practice.','Behind the second hat was a third, but smaller.','The hook man is hired. Songs get shorter at once.','Everything smells of seaweed, even the poetry.','The cannonball lands in the contract.','The tide takes the scenery. It looks better.','The Queen remembers another word: “by.”','They are still coming. Somebody shut the door.','The ghost joins. Nobody remembers asking.','The Knight is dizzy. The horse is fine.','The fire breather toasts the bread, the butter and the table.','You left at the right moment. That is all of acting.','The Queen tries “Exit, by a horse.” Nearly.','He jumped. We clapped. He is still up there.','The singer joins. The windows do not.','It was the cleaner the whole time.','The horse has asked for two wages.','The candle lasted. The candle wants a bigger part.','The Queen remembers “pursued”. She says it to everyone.','The ghost hands in a complaint about the haunting.','The agent now owns ten percent of this sentence.','Tomatoes make very good soup. Thank you, everyone.','The bear is in. The bear is also not a costume.','You got out. The bear waves.','Tomorrow is opening night. The Queen says she knows her line.','The Grand Grand is yours. Tonight, the play.','Act One ends in applause and wet shoes.','One act left. The Queen is mouthing something.',''];
@@ -622,7 +629,7 @@ const begin=(i,o={})=>{const sc=i>=SHOW.length?tourScene(meta.tour,meta.seed):SH
  save();turn()};
 const beatOn=()=>{/* the next small position of a rehearsal slides in */busy=now+.75;const old=cast;old.forEach(q=>{q.gone=q.off=1;tween(rnd()*.1,.35,k=>{q.x-=.22;q.a=1-k},()=>q.off=0)});at(.38,()=>{P.next=P.again=false;holes=holesOpen(P.s)?1:0;fit();cast=[];sync();SFX.page();for(const q of cast){const x=q.x;q.x=x+B.w;tween(q.p/TAU*.12,.34,k=>q.x=x+(1-out(k))*B.w,()=>land(q))}header();save();turn()})};
 /* whose turn it is, and what everybody feels about it */
-const turn=()=>{sel=-1;can=[];movers=[];T=null;think2=null;lines=lines.filter(l=>l.k!=='bad');for(const q of cast){q.leanTo=0;q.star=0;if(!q.gone)q.m=0}if(!P||mode!=='play')return;if(P.over){after=after||now+.1;return}const s=P.s;
+const turn=()=>{sel=-1;can=[];movers=[];T=null;think2=null;lines=lines.filter(l=>l.k!=='bad');for(const q of cast){q.leanTo=0;q.star=0;if(!q.gone)q.m=0}if(!P||mode!=='play')return;if(P.over){if(after===null){after=now+(P.over.w>0?1.7:1);const h=P.over.how;if(P.over.w>0&&SAYS[h]&&h!=='exit'&&h!=='stuck'){banner(SAYS[h][0],4);SFX.show(4);applause(.9,2);rain(40,'conf',1);rain(10,'rose',1);flash=1;for(const q of cast)if(!q.gone){q.m=q.side>0?2:1}after=now+2.4}else if(P.over.w<0){const L=cast.find(q=>q.side>0&&q.id===LEAD&&!q.gone);if(L)leave(L,0,'faint');SFX.bad();dark=darkTo=.45;spot=L?{x:L.x,y:L.y}:null;at(1.2,()=>darkTo=0);after=now+1.9}else if(P.over.w===0)banner(SAYS.bored[0],1)}return}const s=P.s;
  for(const q of cast)if(!q.gone){q.star=frozen(s,q.i);if(q.side>0){const L=takers(s,q.i);if(L.length&&q.id!==LEAD){q.m=1}for(const a of L){const z=who(a);if(z&&!inFog(a))z.leanTo=clamp((q.x-z.x)*.5,-1,1)||.35*(z.p>3?1:-1)}}else if(takers(s,q.i).length&&s.t>0)q.m=1}
  if(s.t>0){T=think(s,P.sc.b?4:3,-1);movers=[...new Set(T.L.map(o=>o.m>>6&63))];idle=now;if(inCheck(s,1)){const L=cast.find(q=>q.side>0&&q.id===LEAD&&!q.gone);if(L){L.m=1;for(const a of takers(s,L.i)){const z=who(a);if(z)lines.push({a:z,b:L,k:'bad',t:now,e:1e9})}}}
   if(P.places&&!P.mine&&!P.past.length&&P.places.some(q=>q.who)&&meta.have.some(k=>!P.places.some(q=>q.who===k)))openBench();else shutBench()}
@@ -658,7 +665,7 @@ const up=e=>{if(!press||e.pointerId!==press.id)return;const p=press;press=null;i
   const q=p.miss>=0&&who(p.miss);if(q){tween(0,.35,k=>q.r=Math.sin(k*18)*.12*(1-k),()=>q.r=0);SFX.no();if(q.side<0&&!inFog(q.i))peek(q.i)}}};
 const peek=i=>{const L=gen({...P.s,t:-1},-1,i);for(const m of L)add({k:'reach',x:0,y:0,c:m&63,life:1.3,va:0})};
 /* ---- a move of yours */
-const act=m=>{if(!T.done)T.work();const t0=T;const s0=P.s,q=who(m>>6&63);sel=-1;can=[];movers=[];for(const z of cast){z.leanTo=0}lines=[];shutBench();$('say').hidden=true;const {ev,j}=yours(P,m,t0);if(q)q.m=2;let t=playback(ev);const you=P.s.b[m&63]>0?m&63:m>>6&63;
+const act=m=>{wantGuide=0;if(!T.done)T.work();const t0=T;const s0=P.s,q=who(m>>6&63);sel=-1;can=[];movers=[];for(const z of cast){z.leanTo=0}lines=[];shutBench();$('say').hidden=true;const {ev,j}=yours(P,m,t0);if(q)q.m=2;let t=playback(ev);const you=P.s.b[m&63]>0?m&63:m>>6&63;
  const foreseen=ev.find(e=>e.k==='hat');t=show(j,t,you,foreseen);busy=now+t;const n=seq;at(t,()=>{if(seq!==n)return;sync();header();save();if(P.next){SFX.show(2);setBeat(P,P.beat+1);beatOn()}else if(P.again){SFX.aww();setBeat(P,P.beat);say_(P.by,['Not quite. Again!','From the top!','Nearly!'][rnd()*3|0]);P.backs++;beatOn()}else turn()});header()};
 /* the size of the answer is the size of the move, and nothing is praised that the judge did not prove */
 const show=(j,t,i,hat)=>{const [x,y]=cellAt(i),me=who(i)||cast.find(q=>q.i===i),z=j.size,say=SAYS[j.k];if(z>=2)meta.show[j.k]=(meta.show[j.k]||0)+1;meta.games++;
@@ -726,7 +733,7 @@ const drawMute=()=>{$('snd').innerHTML=meta.mute?ICO.off:ICO.on;$('snd').setAttr
 let raf=0,last=0,slow=0,frames=0;
 const frame=t=>{raf=requestAnimationFrame(frame);if(!last)last=t;const dt=Math.min(.1,(t-last)/1000);last=t;frames++;if(dt>.03)slow++;if(frames>=150){if(slow>80&&lowQ>.6){lowQ=Math.max(.6,lowQ-.2);size()}slow=frames=0}tick(dt)};
 const tick=dt=>{const k=rush&&mode==='play'?2.6:1;now+=dt*k;runTweens();stepFx(dt*k);clap_=Math.max(0,clap_-dt*.45);dark+=(darkTo-dark)*Math.min(1,dt*14);if(darkTo===0&&dark<.02){dark=0;spot=null}flash=Math.max(0,flash-dt*2);shake=Math.max(0,shake-dt*3.5);drape+=clamp(drapeTo-drape,-dt*1.9,dt*1.9);if(sayT<now)$('say').hidden=true;
- if(mode==='play'&&P){if(P.over){if(after===null)after=now+(P.over.w>0?1.7:1);if(now>after&&busy<now)wrap()}
+ if(mode==='play'&&P){if(P.over){if(after!==null&&now>after&&busy<now)wrap()}
   else if(T&&busy<now){const t0=performance.now(),stop=()=>performance.now()-t0>6;if(!T.done)T.work(stop);if(P.s.t<0&&T.done&&now>think2){think2=1e12;reply()}}
   if(P.s.t>0)rush=false}
  guide();drawAll(dt);band.run()};
