@@ -1,0 +1,21 @@
+{
+ "reviewer": "code-game32",
+ "summary": "Read change.diff (all 240 lines) and the updated game/index.html around all changed sections (lines 140-195, 585-660, 715-821). Verified all 5 Round 5 findings are fixed and audited the new changes.",
+ "notes": "Round 5 #1 (Patched shade free mistake per round instead of per room): Really gone — enter(s, neu) at line 153 now sets s.free = 1 only when neu is truthy (entering a new room).\nRound 5 #2 (Resuming from pause could lock out canvas input): Really gone — the if(held) branch on pointerdown at line 723 now calls cv.setPointerCapture(e.pointerId), and lostpointercapture at line 737 no longer skips P0.dead.\nRound 5 #3 (Attic lightning and thunder ran while held after returning): Really gone — storm() at line 597 now returns immediately if(held).\nRound 5 #4 (Tapping during room slide when 'It is already here' hit destination coordinates): Really gone — pointerdown at line 725 checks !slide and tapNight() at line 739 returns early if(slide).\nRound 5 #5 (Tapping absent dog spot with Long wick still barked): Really gone — tapNight() at line 742 now guards the dog tap with m.shade !== 4.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 647,
+   "title": "Hiding mode's breath-hold tutorial hand draws a magnifying glass",
+   "scenario": "Play Hiding mode for the first time (before m.hide.taught is set), pose beside an item, and wait for the light to approach so tick() at line 760 sets handAt = {x: s.x, y: s.y+6, t: 0, how: 'hold'}. Because hand() at line 647 unconditionally draws a magnifying glass whenever h.how === 'hold', the tutorial shows a magnifying glass above the hand even though holding in Hiding mode holds your breath and there is no magnifying lens."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 679,
+   "title": "New home button overlaps the hiding HUD life icon on narrow upright phones in later hiding evenings",
+   "scenario": "On a 360px–375px wide upright phone, play Hiding mode from evening 11 onward (n >= 10, so s.want is 8 or 9 and s.lives is 3). hideHud() at line 679 draws the top pill from x=6 to width s.want*22 + s.lives*20 + 22 (right edge 264px at want=8, 286px at want=9, with the 3rd life icon at x=248 or x=270), while the new #home button (line 15, right: 60px, width: 44px) occupies x=256..300 on a 360px screen and sits over the right end of the pill and the rightmost life icon."
+  }
+ ]
+}

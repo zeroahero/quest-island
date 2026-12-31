@@ -1,0 +1,27 @@
+{
+ "reviewer": "visual-game32",
+ "summary": "Reviewed all 8 updated staged pictures (Nursery, Pantry, One caught modal, House on phone/laptop, Study hide mode, ending modal, Mirror hall) and played live on both upright phone (390x844) and laptop (1280x800) across Parlor (opening, wrong tap, bedtime, end-of-night modal with note tearing), House hub, Book, Finds, Lamps, and Dining room (with the new Home button). Did not reach Glasshouse, Study, Nursery, Pantry, Mirror hall, or the 8th room live (catch-count locked), nor a full-night clear screen, unlocked Finds items, or the other 4 lamp shades.",
+ "notes": "Round 5 fault status: (1) Phone edge clipping in Parlor & Dining room — REALLY GONE (armchair, father's newspaper, and sideboard now have clean side margins on 390x844). (2) Blank gap after tearing a note — REALLY GONE (replaced by a crisp dashed 'Torn out. It forgot.' stub). (3) Overlapping ink props & hard spotlight in Mirror hall & Study hide mode — PARTIALLY FIXED: Mirror hall's reflected vase was raised cleanly above the real vase's flowers, and Study's HUD is now cleanly boxed above a softly feathered spotlight, but the duplicate globe/creature on Study's desk STILL tangles into a dense ink knot over the real globe and typewriter (staged-5.png). (4) Unlabeled black slabs in House & buried moon on phone — REALLY GONE (all locked rooms now have drawn curtains and catch counts, and the moon sits cleanly in the sky). (5) Parlor speech bubble edge-hugging & floating bedtime tail — REALLY GONE ('Just a thing. A real one.' has clean right margin, and 'Oh. Bedtime, then.' points directly at the unlit lamp). (6) Modal footer off-center & peeking white box in staged-3.png — PARTIALLY FIXED: the peeking white box above staged-3.png is gone, but the Book/Finds/Lamps footer row ('<' '1 of N' '>' 'Close') is STILL shifted right. (7) Missing title card & unexplained '(2)'/'(3)' HUD badge — title card is intentionally omitted; the '(2)'/'(3)' badge is REALLY GONE (replaced with a clear 2- or 3-circle cluster icon). Two changes that would lift the look the most now: (1) Offset or clear a clean white halo/slot behind the duplicate prop and creature in Study hide mode so the disguise reads sharply instead of tangling with the real globe and typewriter. (2) Balance the Book, Finds, and Lamps modal footer (center the pager cleanly or justify-between with Close) so the dialog chrome matches the polish of the rest of the art.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Study hide mode (staged-5.png)",
+   "line": null,
+   "title": "Duplicate globe and creature tangle directly over the real globe and typewriter on the desk",
+   "scenario": "In Study hide mode (visual-game32-1-study-overlap.png, center desk directly below the 'We only have one globe!' speech bubble), the duplicate globe and creature draw right on top of the real globe and the typewriter behind it, collapsing into a dense knot of overlapping black ink lines. While the HUD and feathered spotlight around it now look much cleaner, this central ink collision muddies the silhouette of the exact moment the player is meant to read.",
+   "pictures": [
+    "visual-game32-1-study-overlap.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Book, Finds, and Lamps modals (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Modal footer controls remain shifted off-center toward the right edge",
+   "scenario": "Open Book, Finds, or Lamps from the House screen on either phone or laptop (visual-game32-2-book-footer.png, bottom of modal). The footer row ('<' '1 of 2' '>' 'Close') still sits noticeably right of center, leaving a wide blank margin to the left of '<' and a tight margin to the right of 'Close', with small arrow glyphs inside their rounded-square buttons. Balancing the footer alignment would bring the UI chrome up to the crisp standard of the illustrations.",
+   "pictures": [
+    "visual-game32-2-book-footer.png"
+   ]
+  }
+ ]
+}

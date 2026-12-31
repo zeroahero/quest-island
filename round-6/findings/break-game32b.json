@@ -1,0 +1,49 @@
+{
+ "reviewer": "break-game32b",
+ "summary": "Played on an upright phone (390x844) through 3 full nights and into a 4th (24 total catches, unlocking the Mirror hall, Reading shade lampshade, and 3 Finds) and on a laptop (1280x800) through Night 1 and the House menus, testing reloads, app leave/return, mid-night exits, flame-out, double-taps, keyboard shortcuts, and viewport resizing. Did not reach the 5 remaining locked rooms (requiring 18 to 174 more catches) or the remaining 4 lampshades.",
+ "notes": "1. On load, the game drops straight into a hand-drawn parlor with no title or text, and a pointing hand aimed at a teapot with cat ears; I immediately understood to tap the teapot. 2. I first felt I had done well on round 2 when I spotted an extra landscape painting overlapping the family portrait on my own without a hint hand and saw the 'One picture too many' banner. 3. After round 3, when the creature ran to the right edge with footprints across the rug, I was briefly unsure whether the moving hand over the rug was pointing at the knitting basket before realizing it was demonstrating a right-to-left swipe to pan into the dining room. 4. Immediately after swiping into the dining room for the first time, nothing looked wrong for a couple of seconds, so I was unsure whether I had missed an anomaly or was supposed to wait—then arms appeared on a wall plate and the dog looked up at it. 5. Completing the 8-catch night led cleanly to the 'Eight caught' summary with tear-out notes and 'Good night', which felt clear and rewarding.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Parlor triple-anomaly finale (break-game32b-1.png)",
+   "line": null,
+   "title": "No dog or wavy-line hint triggers in the multi-anomaly finale, and 'Books, back to front' is nearly indistinguishable from normal",
+   "scenario": "Play to the 3-anomaly finale of Night 3 in the Parlor (after the stack of books has been added to the rug). Catch two of the three anomalies (extra vase and giant knitting basket), leaving 'Books, back to front' as the last anomaly. Wait over 18 seconds without tapping. What I saw: the horizontally flipped stack of three small hatched books looks almost identical to its normal orientation even on a 1280x800 laptop, and unlike single-anomaly rounds (where the dog turns its head and wavy hint lines appear within ~5-8 seconds), neither the dog nor wavy lines ever appeared after 18+ seconds—making the round feel stuck and forcing blind guesses that cost a flame. What I expected: a clear, readable visual change on the books and the same delayed dog/wavy-line hint when a player is stuck on the final remaining anomaly.",
+   "pictures": [
+    "break-game32b-1.png",
+    "break-game32b-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Dining room Night 2 return (break-game32b-3.png)",
+   "line": null,
+   "title": "Newly added permanent room props appear silently on return visits and bait players into losing a flame",
+   "scenario": "Finish Night 1 (where the Dining room sideboard top is empty), then enter the Dining room on Night 2. A bowl of fruit is now sitting on top of the sideboard from the start, with no cue that the room permanently gained a prop (the same happens with a stack of books in the Parlor on Night 3 and a hat in the Mirror hall on visit 2). Once the round's anomaly spawns, tap the fruit bowl assuming it is an 'extra object' anomaly like the extra candle or bottle that also spawns on that exact sideboard. What I saw: tapping the fruit bowl immediately extinguished a flame. What I expected: either a brief visual/text cue when a room gains a permanent new item, or clearer separation so new permanent props do not look identical to extra-object anomalies placed on the same surface.",
+   "pictures": [
+    "break-game32b-3.png",
+    "break-game32b-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Dining room double-anomaly finale on phone (break-game32b-5.png)",
+   "line": null,
+   "title": "Extra object spawned on the right side of the Dining room sideboard is slightly clipped by the phone's right edge",
+   "scenario": "On a 390x844 phone, reach the Dining room finale when an extra soup pot spawns on the right half of the sideboard. What I saw: the right handle and edge of the soup pot are clipped off the right side of the screen (still visible and tappable, but crowded against the viewport edge). What I expected: spawned objects to stay fully inside the upright phone viewport.",
+   "pictures": [
+    "break-game32b-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Lamps menu and in-room lamp (break-game32b-6.png)",
+   "line": null,
+   "title": "Lamp-lifting mechanic ('Lifts higher: a much closer look') has no discoverable control cue on phone",
+   "scenario": "Unlock and equip the Reading shade ('Lifts higher: a much closer look') from the Lamps menu, then enter a room on phone and try tapping the lamp or swiping up from it. What I saw: neither tapping nor dragging the lamp upward produced any visible zoom or lift, and there is no on-screen cue explaining how to lift the lamp. What I expected: a clear gesture or tap/hold response with visual feedback when interacting with the lamp.",
+   "pictures": [
+    "break-game32b-6.png"
+   ]
+  }
+ ]
+}
