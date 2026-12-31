@@ -1,0 +1,92 @@
+{
+ "reviewer": "visual-game21",
+ "summary": "Reviewed all 8 staged pictures and played Terribly Overdue live on phone (390x844) and laptop (1280x800), inspecting first-run start/tutorial, mid-run gameplay (rescuing, stacking, drop-offs, junctions, book stacks, hanging signs, obstacle collisions, boss peeks, danger radar, Run 2), pause overlay, Closing time, Lost property: take one, pre-run hub, Who runs?, Lost property (Shoes/Bag/Bookmark tabs), The building, and staged boss/ending screens. Did not see small phone (360x640, as look.py only supports 390x844 and 1280x800), the Who is who screen (locked after Run 1), an out-of-time/failed run screen, or later floors live beyond the staged captures.",
+ "notes": "Three changes that would lift the look the most: (1) Give the top HUD and mid-run callouts clear breathing room—keep ceiling lamps/cords out of the HUD band, keep stack/score callouts below the overhead junction signs, and place the tiny helper icons under the timer in a readable pill. (2) Fix responsive fit and platform cues—prevent the 'Bookmarks: 2' tab from cramping/wrapping on phone, size hanging sign text ('NO UMBRELLAS') to fit its frame, and replace the overlapping touch-finger tutorial on laptop with a clean keyboard cue below the runner. (3) Polish the pause and ending beats—hide or dim the tutorial hand behind the pause scrim (with a label and restart/exit option) and adjust the ending storybook framing on upright phone so the outer wild books are not cropped and the librarian's feet connect cleanly.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Mid-run HUD & floating callouts (staged-1, staged-8)",
+   "line": null,
+   "title": "Floating stack and score callouts overlap overhead junction signs and clash with background lines",
+   "scenario": "Mid-run when stacking 3 friends on phone (staged-1) or dropping off friends on laptop (staged-8). On visual-game21-1.png (upper-center), the bold '3!' callout sits directly on top of the overhead junction sign, obscuring the left friend icon. On visual-game21-2.png (center), 'Two out!', '+15', '×10', and '+15' stack tightly over high-contrast stained-glass mullions right above the runner while a vertical lamp cord slices straight down through all four callouts. While running at speed, this hides critical junction navigation icons and turns celebratory score feedback into visual clutter.",
+   "pictures": [
+    "visual-game21-1.png",
+    "visual-game21-2.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Lost property modal (phone 390x844)",
+   "line": null,
+   "title": "'Bookmarks: 2' tab overflows to the border and wraps awkwardly inside the tab bar",
+   "scenario": "Open Lost property from the hub on phone (390x844). Even with the singular label 'Bookmark' (visual-game21-4.png, top-right tab), the bold slab-serif text nearly touches the left and right inner borders of the button. Once two bookmark slots are unlocked (visual-game21-3.png, top-right tab), 'Bookmarks: 2' crowds the colon against the right border and forces '2' onto a second line, breaking the single-line tab row and making the shop look cramped on phone.",
+   "pictures": [
+    "visual-game21-3.png",
+    "visual-game21-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "First-run tutorial on laptop (1280x800)",
+   "line": null,
+   "title": "Laptop tutorial shows a touch-finger icon placed directly over the player character",
+   "scenario": "Start a new run on laptop (1280x800) and approach the first junction. On visual-game21-5.png and visual-game21-6.png (lower-center), a giant touch-tapping hand with concentric tap rings appears on a desktop/mouse-and-keyboard viewport and sits directly on top of the runner's back and legs instead of cleanly below on the carpet as on phone. This confuses laptop players about the expected input and visually obscures the character during the opening seconds.",
+   "pictures": [
+    "visual-game21-5.png",
+    "visual-game21-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Mid-run hanging obstacle sign (phone 390x844)",
+   "line": null,
+   "title": "'NO UMBRELLAS' overhead sign clips its first and last letters inside its frame",
+   "scenario": "Mid-run in the Returns corridor when approaching the red hanging 'NO UMBRELLAS' ducking obstacle (visual-game21-7.png, center corridor above the runner). The text is wider than the sign board, clipping the leading 'N' and trailing 'S' against the sign border so it reads 'O UMBRELLA'. This breaks the otherwise sharp library-signage humor and makes the obstacle look unfinished.",
+   "pictures": [
+    "visual-game21-7.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Pause overlay (phone 390x844)",
+   "line": null,
+   "title": "Pause overlay leaves the tutorial hand bright above the scrim and lacks a label or exit option",
+   "scenario": "Pause mid-run during the tutorial on phone (visual-game21-8.png, full screen). The dark pause scrim dims the 3D library and top HUD, but the large pointing tutorial hand at bottom-center stays at full brightness on top of the scrim (z-order error). In addition, the pause screen shows only a lone play triangle with no 'Paused' heading and no restart or quit-to-hub button, leaving players with no visible way to leave a run.",
+   "pictures": [
+    "visual-game21-8.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Top HUD band during runs (phone 390x844)",
+   "line": null,
+   "title": "Ceiling lamps and hanging cords pass directly behind the passenger progress bar and word tiles",
+   "scenario": "Throughout normal runs on phone (visual-game21-9.png and visual-game21-10.png, top-center). Teal ceiling lamp shades and vertical black cords sit in the exact vertical band behind the passenger progress pill and the 'G I A N T' bonus-word tiles, slicing vertically through the HUD and poking out from behind the pill borders. This adds visual noise right where players glance for rescue progress and target letters while running.",
+   "pictures": [
+    "visual-game21-9.png",
+    "visual-game21-10.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Top-left HUD helper icons (laptop 1280x800, phone 390x844)",
+   "line": null,
+   "title": "Tiny unframed helper sprites under the timer blend into busy bookshelves",
+   "scenario": "During any run, directly beneath the top-left circular countdown timer (visual-game21-11.png on laptop and visual-game21-10.png on phone, top-left corner). Two miniature cheering character sprites float over dark, colorful book spines with no backing pill or label, making them easy to miss on laptop and unclear at a glance.",
+   "pictures": [
+    "visual-game21-11.png",
+    "visual-game21-10.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Ending storybook scene (staged-6, phone 390x844)",
+   "line": null,
+   "title": "Ending scene crops the outermost wild books at the phone edges and leaves a gap under the librarian's feet",
+   "scenario": "Ending illustration on upright phone (visual-game21-12.png). At the far left and far right of the mid-lower scene, the wolf book and spring-frog book are partially clipped by the viewport edges; in the center, the seated librarian's two black shoes sit detached with a visible gap beneath her body; and the red continue button contains only a tiny bare '>' chevron. These small details slightly undercut the polish of an otherwise charming finale.",
+   "pictures": [
+    "visual-game21-12.png"
+   ]
+  }
+ ]
+}

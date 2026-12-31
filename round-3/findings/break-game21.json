@@ -1,0 +1,78 @@
+{
+ "reviewer": "break-game21",
+ "summary": "Played Terribly Overdue on phone (390x844, Chromium and WebKit, plus reduced motion) and laptop (1280x800), completing Day 1 (Returns 1), opening the Lost property box, exploring the hub modals (Who runs?, The building, Lost property), starting Day 2 (1·2), and testing pause/resume, leave/return, reload, and feed upward swipes. Did not reach Days 1·3–1·4, the five locked upper floors in The building, unlocking additional runners (Biro/Margo), or the Who is who screen.",
+ "notes": "1. On load there is no title screen or instructions—I was dropped straight into a library corridor with a timer at 95, a 5-slot bar with a red flag, a person ahead shouting HELP, and a pointing hand on the carpet, so I assumed I should tap to start running (tapping worked and started the run). 2. Immediately upon running, a lot of unexplained HUD elements appeared at once (GIANT letter slots, two tiny green figures top-left, coins, and three overhead directional signs with faces and green lamps); I was unsure what any of them meant or whether the directional signs were tappable buttons. 3. Reaching the first HELP person automatically hoisted them onto my back ('Got you!'), and passing under the green lamp right after delivered them ('One out! +5' with stars and a smiling face in slot 1)—that was the first moment I felt I had done well. 4. At the T-junction a sliding hand showed me to swipe sideways to turn, and at the low book stack a hand with pulsing concentric rings led me to tap and jump over it. 5. Immediately after, at the hanging 'NO CAKE' banner, the tutorial showed the exact same hand-with-pulsing-rings icon; I was completely unsure what it wanted, tapped and double-tapped, and jumped straight into the banner both times without realizing it meant press-and-hold to slide. 6. After bumping the banner I swiped through a couple more corridors and picked up the 'G' of GIANT without knowing what triggered it.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Pause overlay / mid-run resume (phone)",
+   "line": null,
+   "title": "Resuming from pause after a feed swipe-up or app switch immediately triggers an unwanted jump",
+   "scenario": "On a phone (390x844), start Day 1, swipe right at the T-junction, tap to jump the book stack, then swipe up (195,650 to 195,200) or leave and return right as you approach the hanging 'NO CAKE' banner. The game pauses safely with a centered Play button. Tap the Play button (195,420) to resume. Saw: the resume tap passes through to gameplay and immediately launches the runner into a jump straight into the 'NO CAKE' banner (also reproduces when resuming after leave/return at the T-junction). Expected: tapping Play should only unpause and consume the tap so an upward feed swipe or app switch never causes a crash on resume.",
+   "pictures": [
+    "break-game21-1.png",
+    "break-game21-2.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Closing time dialog (phone)",
+   "line": null,
+   "title": "Swiping up on the Closing time dialog leaves the 'Open the lost property box' button unresponsive",
+   "scenario": "On a phone (390x844), complete Day 1 (Returns 1) until the 'Closing time' modal appears with the red 'Open the lost property box' button. Perform an upward swipe (195,650 to 195,200), wait 500 ms, then tap 'Open the lost property box' (195,547). Saw: the tap hits the button but nothing happens and the modal stays stuck on 'Closing time' until the page is reloaded (reloading then opens the pending Lost property box). Without swiping up first, tapping the exact same button opens the Lost property box immediately. Expected: an upward swipe on the results dialog must not disable its button.",
+   "pictures": [
+    "break-game21-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Day 1 tutorial ('NO CAKE' banner)",
+   "line": null,
+   "title": "Hold-to-slide tutorial prompt looks identical to tap-to-jump, misleading players into jumping into the banner",
+   "scenario": "On a phone (390x844), play Day 1 past the first book stack (which teaches tap-to-jump with a pointing hand and pulsing yellow concentric rings) to the hanging 'NO CAKE' banner. Saw: the banner shows the exact same pointing hand with pulsing concentric rings and no 'HOLD' cue or distinct hold animation; tapping or double-tapping makes the runner jump straight into the banner instead of sliding under it. Expected: the slide prompt should look unmistakably different from the tap prompt (e.g., a filling hold ring, pressed-down pose, or 'HOLD' label).",
+   "pictures": [
+    "break-game21-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Day 1 (Returns 1)",
+   "line": null,
+   "title": "Day 1 beats itself completely hands-free after a single starting tap",
+   "scenario": "Load the game on a phone (390x844), tap once (195,600) to begin Day 1, and provide zero further input for the entire 95-second run. Saw: the runner auto-turns through the library, shrugs off collisions, rescues 3 of 5 patrons (lighting the pass flag) with ~7 seconds still remaining, collects 86+ pennies, and wins the day to unlock the Lost property box and Day 2 (1·2) with no player input. Expected: passing a level should require actual player steering, jumping, or sliding.",
+   "pictures": [
+    "break-game21-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "All modal dialogs (Closing time, Lost property, Who runs?, The building)",
+   "line": null,
+   "title": "Sound mute button is covered by modal backdrops and unreachable on menus and results",
+   "scenario": "Reach the 'Closing time' screen or open any hub modal ('Who runs?', 'The building', 'Lost property') on phone or laptop, and try to tap/click the top-right Sound button. Saw: the modal backdrop covers the Sound button (reported as covered and dimmed behind the overlay), blocking audio toggling while any modal is open. Expected: the Sound button should sit above modal backdrops so players can mute or unmute at any time.",
+   "pictures": [
+    "break-game21-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Gameplay & tutorial (laptop 1280x800)",
+   "line": null,
+   "title": "No keyboard pause shortcut or pause button on laptop, and tutorial shows touch hand gestures",
+   "scenario": "Open the game on a laptop (1280x800), press Space to start, and play through the opening corridor and book stack; press Escape or P during the run. Saw: neither Escape nor P pauses the game, there is no on-screen pause button (only leaving the tab pauses), and the tutorial displays a touch hand tapping and swiping over the runner instead of keyboard prompts. Expected: Escape or P (and/or a pause button) should pause on laptop, and desktop tutorial cues should show keyboard controls.",
+   "pictures": [
+    "break-game21-7.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "In-run overhead banners (phone)",
+   "line": null,
+   "title": "Longer overhead banner text ('NO UMBRELLAS') clips at the left and right borders",
+   "scenario": "Play Day 1 on a phone (390x844) until a 'NO UMBRELLAS' hanging banner appears across the aisle. Saw: the leading 'N' and trailing 'S' are partially clipped against the red sign frame (visible in break-game21-5.png). Expected: banner text should scale or pad so all letters sit cleanly inside the frame.",
+   "pictures": [
+    "break-game21-5.png"
+   ]
+  }
+ ]
+}

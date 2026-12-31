@@ -1,0 +1,55 @@
+{
+ "reviewer": "code-game21",
+ "summary": "Read all 884 lines of game/index.html (HTML, CSS, the full simulation between SIM and END SIM, rendering, audio, save/load, UI cards, and input handling). Did not read briefs/ or any other files.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 10,
+   "title": "touch-action: none across the whole viewport blocks vertical feed swipes",
+   "scenario": "CSS sets touch-action: none on #c (line 10), button (line 13), #over (line 21), and #sheet (line 22), covering every pixel in both gameplay and cards. On a touch screen in a vertical feed, this prevents the browser from initiating vertical panning (pan-y) or firing pointercancel to hand the swipe back to the feed. In addition, taken() (line 754) never releases the pointer capture set in down() (line 749), and during the post-round celebration (mode === 'after' with endT > 1.1), down() opens the result card immediately on pointerdown before a swipe up can be detected."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 749,
+   "title": "Touching the screen in midair to steer sideways immediately fast-dives into hazards",
+   "scenario": "down() sets inp.duck = !(r.p.z > .2 && r.p.air2) immediately on pointerdown, bypassing the 130 ms hold threshold in tick() (line 866). When a player leaps over an obstacle or hunter (without Moon boots) and touches the screen to swipe sideways to steer or arm a turn, step() (line 340) sees inp.duck === true before the finger moves 7 px and slams p.vz to -11 (T.dive), dropping the player straight onto the hazard. On the ground, the same eager inp.duck = true also flashes the slide pose and plays the slide sound on every normal tap."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 755,
+   "title": "Releasing a steering key while a card is open leaves steering stuck on",
+   "scenario": "On keyboard, if the player is holding ArrowLeft/A or ArrowRight/D when a round ends (leaving keys[-1] or keys[1] set) and releases the key after the result card appears (mode === 'card'), key() returns early without clearing keys[n]. Neither over() nor newRound() resets keys. When the next round starts, heldKeys() (line 756) keeps steering continuously in that direction and arming every turn until the player presses and releases that key again during play."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 722,
+   "title": "The Cookbook can never be unlocked in Who is who, and cleanly escaped hunters stay locked",
+   "scenario": "meet(k) (which unlocks entries in the Who is who card, line 831) is only called inside case 'caught' (line 722) for mobile hunters and all six bosses. Because The Cookbook (case 'cook', line 270) runs away from the player and never calls caught(), meet('cook') is unreachable and its entry remains permanently locked as '? — You haven’t met. Yet.' no matter how often the player meets or bonks it. Similarly, any boss or mobile hunter beaten without ever getting caught by it stays locked."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 743,
+   "title": "Losing in Night Shift never makes the next try kinder",
+   "scenario": "In settle() (line 743), G.fail = w ? 0 : G.fail + 1 only runs in the else branch for the 24 main rounds (G.night < 0). During endless Night Shifts (G.night >= 0), losing never increments G.fail, so hunter speed never eases and no extra helper is ever added after repeated losses. Conversely, if a player enters Night Shift with G.fail >= 2 from a main round, winning Night Shifts never clears G.fail."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 319,
+   "title": "Losing Stage 24 after saving all 9 friends plays victory celebration then says '9 of 9 out. You need 9.'",
+   "scenario": "On the final boss (STAGES[23], boss: 5, f: 9, q: 9), winning requires saving all 9 friends and then bringing The First Loan to a lamp (r.loan). If the player saves all 9 friends and then times out or gets caught before delivering The First Loan, won(r) (line 319, r.saved >= r.need) is true while settle()'s w (line 742) is false. over() (line 740) plays the victory fanfare and applause, the character cheers, and stars spawn, and then result() (line 809) shows a purple loss card reading '9 of 9 out. You need 9.'."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 396,
+   "title": "Moving shelves on Floor 5 can wall in a friend dropped during the 3-second warning",
+   "scenario": "gates() avoids aisles with fallen friends when picking r.plan.shut, but when the 3-second warning finishes (line 396) it only checks for the player or hunters and does not re-check r.friends. If the player is caught near the flashing aisle and drop() tumbles a friend onto r.plan.shut (or a boss spills one there) during those 3 seconds, the aisle closes with the friend trapped inside and unreachable until it randomly reopens."
+  }
+ ]
+}
