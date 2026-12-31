@@ -7,6 +7,7 @@ for (const c of code) try { new Function(c); } catch (e) { bad.push('syntax: ' +
 if (/https?:\/\/|XMLHttpRequest|\bfetch\(|\bimport\(|\beval\(|new Worker/.test(s)) bad.push('reaches outside the page, or uses something the feed does not allow');
 if (/\b(alert|confirm|prompt)\(/.test(s)) bad.push('a browser dialog');
 if (!/prefers-reduced-motion/.test(s)) bad.push('reduced motion is gone');
+if (/overflow(-y)?:\s*(auto|scroll)|pan-y|ArrowUp|ArrowDown/.test(s)) bad.push('something scrolls or moves up and down: that belongs to the feed');
 if (!/<title>[^<]+<\/title>/.test(s)) bad.push('no title');
 for (const n of ['save', 'pause', 'resume', 'setMute']) if (!new RegExp(`const ${n}=`).test(s)) bad.push('no ' + n + '()');
 const a = s.indexOf('/* SIM'), b = s.indexOf('/* END SIM */');
