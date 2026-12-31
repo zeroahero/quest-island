@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # The Sea Wants Its Floor Back (game-48)
 
@@ -16,7 +16,9 @@ Fetch what the sea left. Then run.
 
 ## Who has looked at it
 
-- Only the builder's bots and pictures so far. Gemini has not seen it yet. Nobody has played it on a real phone or listened to its sound.
+- Gemini, one round through AI Studio on 0ecc931: 8 findings from the code, 8 from pictures and a recording. All 8 from the code were real; two were already fixed by the time it was read, the rest are fixed now. From the pictures: 2 real and 3 partly real, those are fixed; 1 not reproduced (a blank frame, in 456 looks); 2 left as they are on purpose (no instructions at the start, how the opening is framed).
+- Gemini has not looked at the fixes. The builder's bots, touch tests and feed tests were run again after them and passed.
+- Nobody has played it on a real phone or listened to its sound.
 - A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, twice each, and went on after it, with 15 to 20 reloads in each run. No page errors, nothing lost.
 - Real touches in a copy of the feed, at 390 x 844 only: a swipe up left the game from the opening, seven moments out on the sand, the middle of a resting hold, every card, while waiting for the wave, at the plug and from the last card. Coming back, everything stood still until a touch.
 
