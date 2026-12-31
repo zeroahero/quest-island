@@ -331,7 +331,7 @@ const think=(M,a,dt)=>{const S=M.S[a.side],b=M.b,s=a.side,run=a.c.run*a.sk.spd*(
     if(M.t>=w.t-DT&&a.st!=='dive'){if(d<a.c.reach+4){const stretch=d/a.c.reach;let miss=k===0?clamp(b.pw*.74-a.sk.dig*.52+(b.heavy?.55:0)+(s?0:-.3)-a.c.dig*.12+stretch*.16*b.pw+Math.max(0,M.rally-5)*(s?.075:.05),0,.95):0;if(S.roll>M.t&&a.i===0)miss=0;
        if(M.r()<miss){a.st='down';a.t=0;a.stun=.7;a.job='gone';b.vx*=.3;plan(M);say(M,'bowled',{side:s,i:a.i,heavy:b.heavy});return}
        let q=clamp(a.sk.dig+.25-b.pw*.4*(1-a.c.dig)-stretch*.12+(M.r()-.5)*.4,.2,1);q=q>.93?1:q>.7?.8:q>.42?.55:.3;if(S.roll>M.t&&a.i===0)q=1;a.st='swing';a.t=0;
-       if(k===0)touch(M,a,'dig',q);else if(k===1)touch(M,a,'set',s?clamp(a.sk.q+.25+(M.r()-.5)*.4,.3,1):clamp(.86+M.r()*.2,.3,1));else touch(M,a,'roll',.8,{aim:s?foeAims(M,a):'gap'});return}}
+       if(k===0)touch(M,a,'dig',q);else if(k===1)touch(M,a,'set',s?clamp(a.sk.q+.25+(M.r()-.5)*.4,.3,1):clamp(.86+M.r()*.2,.3,1));else touch(M,a,'roll',.8,{aim:s?M.atk&&M.atk.a===a?M.atk.aim:foeAims(M,a):'gap'});return}}
     else if(d>a.c.reach&&d<a.c.reach+a.c.dive*.8&&P.land-M.t<.24&&P.land-M.t>.1&&a.st!=='dive'&&!a.wrong&&M.r()<.1+a.sk.dig*.14){a.st='dive';a.t=0;a.dir=Math.sign(w.x-a.x);a.gx=w.x-a.dir*12;a.hitD=false;a.x0=a.x;say(M,'dive',{side:s,i:a.i})}}
   }else if(k===1&&S.last===a||k===0){go=X(s,k===0?150:148);if(k===1)fast=1;if(k===0&&M.who&&M.who.human)go=X(0,156);/* partner covers a sock you can't reach */
    if(a.side===0&&k===0&&M.who&&M.who.human&&M.me.st!=='dig'&&M.me.st!=='dive'){const w=when(M,LOW,0);if(w&&Math.abs(w.x-M.me.x)>(w.t-M.t)*M.me.c.run+M.me.c.reach+M.me.c.dive*.6&&Math.abs(w.x-a.x)<(w.t-M.t)*run+30){M.who=a;say(M,'mine',{i:a.i})}}}

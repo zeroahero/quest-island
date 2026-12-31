@@ -13,7 +13,7 @@ NOT READY
 Only the builder, with bots and pictures. No reviewer, no person and no real phone yet, and nobody has heard the sound.
 
 - Rules in Node, 5 seasons for each kind of player, with 16 seconds counted between matches. Average player: ending after 45 to 55 minutes, 0 to 3 lost matches. Skilled: 32 to 36 minutes, none lost. Careless: 84 to 107 minutes, 11 to 17 lost. These bots know where the sock will land and never get lost in a menu, so people will need longer.
-- A browser bot played from a new save to the ending through the page's own pointer handlers (events made in the page, clock sped up), with reloads, at 390 x 844 (twice) and 1280 x 800 (twice). Another played the whole second year at 360 x 640. No page errors. An earlier run found a dead end after choosing a new creature; it is fixed.
+- A browser bot played from a new save to the ending through the page's own pointer handlers (events made in the page, clock sped up), with reloads. The final build at 390 x 844: 79 minutes of play, 32 rounds, 11 lost, 8 reloads. An earlier build at 1280 x 800: 54 minutes, 9 reloads. An earlier build at 360 x 640: the whole second year. No page errors. The first run found a dead end after choosing a new creature; it is fixed.
 - One match was played in real time with real browser touches, flicks included.
 - Damaged and old saves, blocked storage, reduced motion, and faked edges of 50 and 140 pixels were tried.
 
@@ -23,7 +23,7 @@ Only the builder, with bots and pictures. No reviewer, no person and no real pho
 - A reload loses the match in progress. The game starts that match again.
 - The bots win the first eight matches almost without losing a point. If people do too, raise `D` in the first rows of `FOES`.
 - Creatures are not equal: with no stars an average bot wins 63 to 100 percent of four middle matches, fewest with the mouse and ladybug, most with the toad and spider.
-- A lost run of matches can mean 10 minutes or more between wins. Lost matches still pay buttons and practice.
+- A lost run of matches can mean 11 minutes or more between wins (the longest wait in that last run). Lost matches still pay buttons and practice.
 - The Duchess is the longest match, 3 to 6 minutes.
 - Wide screens show the same court in the middle, with more garden at the sides.
 
