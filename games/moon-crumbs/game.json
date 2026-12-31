@@ -1,0 +1,16 @@
+{
+ "id": "moon-crumbs",
+ "name": "Moon crumbs",
+ "about": "Topple crystal spires, feed one little moon",
+ "order": 3,
+ "color": "#1d1843",
+ "card": "Moon crumbs: Topple crystal spires, carry the crumbs home and raise one little moon. How it is played: tap as a ring meets a circle to topple crystal spires into each other, pick up the glowing crumbs, leave before the fog, steer and hop home past rivals, then feed the moon.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-1 at 2643e07"
+}
