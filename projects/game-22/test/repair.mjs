@@ -1,0 +1,4 @@
+/* a healthy save must come through repair() unchanged */
+import {load,play} from './sim.mjs';import assert from 'node:assert';const S=load();let n=0;const bad={};
+const chk=m=>{n++;const a=JSON.parse(JSON.stringify(m)),b=JSON.parse(JSON.stringify(S.repair(JSON.parse(JSON.stringify(m)))));for(const k of new Set([...Object.keys(a),...Object.keys(b)])){if(k==='last')continue;try{assert.deepStrictEqual(b[k],a[k])}catch(e){if(a[k]==null&&b[k]==null)continue;if(a[k]===undefined&&(!b[k]||!b[k].length)&&b[k]!==undefined)continue;bad[k]=bad[k]||JSON.stringify([a[k],b[k]]).slice(0,400)}}};
+const S2={...S};for(const f of ['newDay','decide','place','evening','nightDone','inspect2','setKind','tell'])S2[f]=(m,...a)=>{const r=S[f](m,...a);chk(m);return r};for(let i=1;i<=12;i++)play(S2,i*31,['careless','average','skilled'][i%3]);console.log(n,'states',bad);if(Object.keys(bad).length)process.exit(1);
