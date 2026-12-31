@@ -11,5 +11,12 @@
   "R",
   "scene",
   "ZONES"
+ ],
+ "patches": [
+  {
+   "find": "const y=clamp(118,0,vh);",
+   "put": "const y=118+Page.top*400/(stage.clientWidth||400);",
+   "why": "the keeper's name and its bar lay under the buttons at the top"
+  }
  ]
 }

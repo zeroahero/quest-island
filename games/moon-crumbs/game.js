@@ -71,7 +71,7 @@ const BADGES=[['First crack','Topple a spire',s=>s.topple>0],['Domino','Topple 3
 
 const newMeta=()=>({v:1,sh:0,up:{might:0,satchel:0,topple:0,lamp:0,boots:0,luck:0,kind:0},tools:1,tool:0,mounts:[0],mount:0,zone:0,sel:0,
   moon:{lv:1,xp:0,foods:[],tr:0,mix:Array(10).fill(0),ptr:0},lings:{},book:{},seenTr:0,pity:{r:0,m:0,t:0,n:0},goals:[],stats:{topple:0,perfect:0,home:0,chain:0,combo:0,outfox:0,haul:0,whisker:0,squash:0,keepers:0,rises:0,kinds:0,runs:0,lost:0,fox:{}},
-  badges:0,evIn:3,cycle:0,at:0,mute:false,fin:false});
+  badges:0,evIn:3,cycle:0,at:0,mute:false,fin:false,due:false});
 /* Anything unreadable falls back to a sensible value, so a damaged save can never break the game. */
 function sane(o){const m=newMeta();if(!o||typeof o!=='object'||o.v!==1)return m;
   const N=(v,d,a=0,b=1e30)=>typeof v==='number'&&isFinite(v)?clamp(v,a,b):d,I=(v,d,a,b)=>Math.floor(N(v,d,a,b)),O=v=>v&&typeof v==='object'?v:{};
@@ -83,7 +83,7 @@ function sane(o){const m=newMeta();if(!o||typeof o!=='object'||o.v!==1)return m;
   m.seenTr=I(o.seenTr,0,0,255);const p=O(o.pity);m.pity={r:I(p.r,0,0,99),m:I(p.m,0,0,99),t:I(p.t,0,0,99),n:I(p.n,0,0,99)};
   if(Array.isArray(o.goals))m.goals=o.goals.filter(g=>g&&GOALS[g.k]&&N(g.n,0)>0).slice(0,3).map(g=>({k:g.k,n:g.n,p:N(g.p,0),d:I(g.d,0,0,2)}));
   const s=O(o.stats);for(const k in m.stats)if(k!=='fox')m.stats[k]=N(s[k],0);for(const k of RIDS)m.stats.fox[k]=N(O(s.fox)[k],0);
-  m.badges=I(o.badges,0,0,65535);m.evIn=I(o.evIn,3,0,6);m.cycle=I(o.cycle,0,0,99);m.at=N(o.at,0);m.mute=!!o.mute;m.fin=!!o.fin;return m}
+  m.badges=I(o.badges,0,0,65535);m.evIn=I(o.evIn,3,0,6);m.cycle=I(o.cycle,0,0,99);m.at=N(o.at,0);m.mute=!!o.mute;m.fin=!!o.fin;m.due=m.fin&&!!o.due;return m}
 
 function need(l){return Math.round(T.xpBase*Math.pow(T.xpGrow,l-1)*(l<2?1:l<4?1.5:2))}
 const glow=M=>Math.pow(1.6,M.cycle);
@@ -199,7 +199,7 @@ const stageOf=l=>l<4?0:l<10?1:l<18?2:l<27?3:l<37?4:5;
 function birth(M){const m=M.moon,tot=m.mix.reduce((a,b)=>a+b,0)||1;let q=rnd()*tot,f=0;while(f<9&&(q-=m.mix[f])>0)f++;if(!m.mix[f])f=m.mix.indexOf(Math.max(...m.mix));
   const P=M.pity;P.r++;P.m++;const u=rnd();let t=P.m>=T.mythBy||u<T.odds[2]?2:P.r>=T.rareBy||u<T.odds[2]+T.odds[1]?1:0;if(t===2)P.m=0;if(t>0)P.r=0;
   const k=f+'-'+t,had=M.lings[k],tr=m.ptr;if(had){had.s=Math.min(9,had.s+1);had.tr|=tr}else M.lings[k]={s:1,tr};const isNew=!M.book[k];M.book[k]=1;return{f,t,isNew,s:M.lings[k].s,tr:M.lings[k].tr,rate:lingRate(M,f,t,M.lings[k])}}
-function winKeeper(M,R){const z=R.z,first=M.zone===z&&z<9,fin=z===9;M.stats.keepers=Math.max(M.stats.keepers,z+1);const c={f:z,sz:2,tr:1<<ZONES[z].native,ch:0,hot:0};R.carry=[c];const out=finish(M,R);if(first){M.zone=z+1;M.sel=z+1;out.opened=z+1}if(fin){M.stats.rises++;M.fin=true;out.finale=true;settle(M,out)}return out}
+function winKeeper(M,R){const z=R.z,first=M.zone===z&&z<9,fin=z===9&&!M.fin;M.stats.keepers=Math.max(M.stats.keepers,z+1);const c={f:z,sz:2,tr:1<<ZONES[z].native,ch:0,hot:0};R.carry=[c];const out=finish(M,R);if(first){M.zone=z+1;M.sel=z+1;out.opened=z+1}if(fin){M.stats.rises++;M.fin=M.due=true;out.finale=true;settle(M,out)}return out}
 function newMoon(M){/* a new moon: progress starts again, the book and badges stay, and everything is brighter */
   const n=newMeta();n.cycle=M.cycle+1;n.stats=M.stats;n.badges=M.badges;n.seenTr=M.seenTr;n.book=M.book;n.mute=M.mute;n.goals=[];while(n.goals.length<3)newGoal(n);return n}
 
@@ -543,7 +543,7 @@ function ask(h,p,yes,fn,cls='danger'){const B=$('body');B.innerHTML='';B.append(
 const askMoon=()=>ask('Raise a new moon?','Shards, upgrades, places and moonlings start again. The book, badges and brighter light stay.','Raise a new moon',rebirth,'plain');
 function rebirth(){M=newMoon(M);save();shown=0;moonShow={lv:1,xp:0};fin=null;scene='home';cur=null;queue=[];$('sheet').hidden=true;sheet=null;$('top').hidden=false;go(0,'grove')}
 function startFinale(){fin={t:0};hideCard();$('dock').hidden=true;$('moonbar').hidden=true;SFX.big(2);[0,2,4,7,9,7,4,9,11,12].forEach((n,i)=>tone(note(n,262),1.2,'triangle',.13,0,.6+i*.42))}
-function finCard(){const c=$('card'),s=M.stats;c.hidden=false;c.style.background='';c.innerHTML='';c.append(el('div','tag','The moon is home'),el('h2','','You raised it from a pebble'),el('p','',`${pl(s.runs,'trip')}, ${pl(s.topple,'spire')}, ${Object.keys(M.book).length} of 30 moonlings. It still comes down for supper.`));const r=el('div','row'),a=el('button','big','Keep playing'),b=el('button','plain','Raise a new moon');a.onclick=()=>{fin=null;cur=null;hideCard();$('moonbar').hidden=false;next()};b.onclick=()=>{fin=null;cur=null;hideCard();$('moonbar').hidden=false;openSheet('goals');askMoon()};r.append(a,b);c.append(r,el('div','more','A new moon makes everything worth 60% more. Your book stays.'))}
+function finCard(){M.due=false;save();const c=$('card'),s=M.stats;c.hidden=false;c.style.background='';c.innerHTML='';c.append(el('div','tag','The moon is home'),el('h2','','You raised it from a pebble'),el('p','',`${pl(s.runs,'trip')}, ${pl(s.topple,'spire')}, ${Object.keys(M.book).length} of 30 moonlings. It still comes down for supper.`));const r=el('div','row'),a=el('button','big','Keep playing'),b=el('button','plain','Raise a new moon');a.onclick=()=>{fin=null;cur=null;hideCard();$('moonbar').hidden=false;next()};b.onclick=()=>{fin=null;cur=null;hideCard();$('moonbar').hidden=false;openSheet('goals');askMoon()};r.append(a,b);c.append(r,el('div','more','A new moon makes everything worth 60% more. Your book stays.'))}
 const icoM=()=>{$('mute').innerHTML='<svg width="22" height="20" viewBox="0 0 22 20"><path d="M1 7h4l6-5v16l-6-5H1z" fill="currentColor"/>'+(M.mute?'<path d="M14 7l6 6M20 7l-6 6" stroke="#ff8370" stroke-width="3" stroke-linecap="round"/>':'<path d="M14 6q3 4 0 8M17 3q5 7 0 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>')+'</svg>'};
 function mute(){M.mute=!M.mute;wake();if(out)out.gain.value=M.mute?0:.55;icoM();save()}icoM();$('mute').onclick=mute;
 $('menu').onclick=()=>{SFX.tap();if(sheet==='menu'){closeSheet();return}if(wipe||fin||cur||endT>0)return;if(scene==='run')paused=true;openSheet('menu')};
@@ -727,7 +727,7 @@ const FOG=['#8e86bd','#b1a9d8','#d5cff0'];
 function fogBank(Y,y0){if(Y<y0-90)return;for(let k=0;k<3;k++){x.globalAlpha=[.55,.8,.97][k];x.fillStyle=FOG[k];const yy=Y+26-k*26;x.beginPath();x.moveTo(-10,y0-20);x.lineTo(-10,yy);for(let i=0;i<7;i++){const X0=i*66+(calm?0:sin(clock*.8+k*2+i)*10);x.arc(X0,yy-6+sin(i*2.3+k+clock)*6,40,2.6,.5,true)}x.lineTo(410,y0-20);x.fill()}x.globalAlpha=1;for(let i=0;i<3;i++){const X0=70+i*130+sin(clock*.6+i)*18,yy=Y-52-i%2*24;if(!blink(clock,i*2)){C('#4a3f86',X0-9,yy,4.5,6);C('#4a3f86',X0+9,yy,4.5,6)}}}
 function fogRing(e){if(e<=0)return;const cy=cam+vh*.5,rad=lerp(560,60,Math.min(1,e));for(let k=0;k<3;k++){x.globalAlpha=[.4,.6,.9][k];x.fillStyle=FOG[k];x.beginPath();x.rect(-20,cam-40,440,vh+80);const r=rad+k*28;for(let i=90;i>=0;i--){const a=i*TAU/90,q=r+abs(sin(a*9+clock*.5+k))*26;x[i===90?'moveTo':'lineTo'](200+cos(a)*q*.72,cy+sin(a)*q)}x.fill('evenodd')}x.globalAlpha=1}
 function screenUI(){const p=R.p;
-  if(R.mode==='grove'){const s=R.sp[0];if(R.kind==='keeper'&&s.st!=='gone'){if(!hintS){const y=clamp(118,0,vh);R4('#120f2edd',50,y+4,300,20,10);R4(PAL[R.z].c[1],54,y+8,292*Math.max(0,s.hp/s.max),12,6);for(let i=1;i<4;i++)R4('#120f2e',50+i*75,y+6,3,16,0);TX(KEEPERS[R.z],200,y-6,20)}}
+  if(R.mode==='grove'){const s=R.sp[0];if(R.kind==='keeper'&&s.st!=='gone'){if(!hintS){const y=118+Page.top*400/(stage.clientWidth||400);R4('#120f2edd',50,y+4,300,20,10);R4(PAL[R.z].c[1],54,y+8,292*Math.max(0,s.hp/s.max),12,6);for(let i=1;i<4;i++)R4('#120f2e',50+i*75,y+6,3,16,0);TX(KEEPERS[R.z],200,y-6,20)}}
     else{if(R.t>R.fogT-10||R.carry.length>=cap(M)||(R.tut&&ready.grab)){const y=vh-46+(calm?0:abs(sin(clock*5))*-9),late=R.t>R.fogT;x.save();x.translate(200,y);R4(late?'#ff8370':'#1d1843dd',-66,-19,132,36,18);x.restore();const c=late?'#2b0f1c':'#ffd24a';TX('Way out',186,y+6,18,c,null);L(c,5,243,y-8,243,y+4);P(c,234,y+2,252,y+2,243,y+12)}
       const n=cap(M),w=n*17;for(let i=0;i<n;i++){const c=R.carry[i],X0=200-w/2+i*17+8,y=78+0;/* satchel dots sit under the fog pill */if(hintS)break;C('#120f2ecc',X0,y,7.5);if(c)C(PAL[c.f].c[1],X0,y,5.5)}
       if(R.z===6){const y=vh-100;R4('#1d1843cc',330,y-24,56,48,14);x.save();x.translate(358,y);x.rotate(R.wind*1.2);L('#fff',5,-14,0,12,0);P('#fff',8,-9,20,0,8,9);x.restore()}}}
@@ -752,7 +752,7 @@ function drawFin(){const u=ease(clamp((fin.t-1)/3.6,0,1)),sky=clamp((fin.t-1.4)/
   const y=lerp(moonY(),vh*.3,u);halo('#fff3c8',200,y,lerp(mr*2,300,u),.7);if(!calm){x.save();x.translate(200,y);x.rotate(clock*.06);for(let i=0;i<14;i++){x.rotate(TAU/14);x.globalAlpha=.09*u;P('#fff6c8',-16,-mr,0,-360,16,-mr)}x.restore();x.globalAlpha=1}
   moon(200,y,mr*lerp(1,1.12,u),M.moon,clock,{lx:0,ly:u<1?.5:1,mouth:fin.t<1.2?.5:0});if(!calm&&fin.t>4.4&&Math.random()<.16)burst(40+Math.random()*320,cam+60+Math.random()*vh*.4,14,['#ffd24a','#ff86ba','#9ff5cf','#7fe9ff'],190)}
 /* START: the very first visit goes straight to a spire. */
-if(M.stats.runs===0){R=startRun(M,0,'grove');scene='run';cam=R.p.y-vh*.6;$('moonbar').hidden=true}else{$('moonbar').hidden=false;cam=0;const s=(Date.now()-M.at)/1000;if(M.at&&s>60)welcome(s);if(!cur)dock()}
+if(M.stats.runs===0){R=startRun(M,0,'grove');scene='run';cam=R.p.y-vh*.6;$('moonbar').hidden=true}else{$('moonbar').hidden=false;cam=0;const s=(Date.now()-M.at)/1000;if(M.due){queue=[{k:'finale'}];next()}/* the ending was cut short: show it now */if(M.at&&s>60)welcome(s);if(!cur)dock()}
 requestAnimationFrame(t=>{last=t;frame(t)});
 /* BOOT END */
 
