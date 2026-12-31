@@ -9,6 +9,45 @@
   "save",
   "P",
   "AREAS",
-  "mode"
+  "mode",
+  "endT",
+  "finish",
+  "queue",
+  "awayPay",
+  "ui",
+  "nextShow",
+  "cur"
+ ],
+ "patches": [
+  {
+   "find": "cy=H_*.66",
+   "put": "cy=Math.min(H_*.66,H_-(Page.low+100)*400/w)",
+   "why": "on a short screen the buttons lay over the new hero"
+  },
+  {
+   "find": "or two early ones",
+   "put": "or three early ones",
+   "why": "it takes three early rings to stop a captain, the hint said two"
+  },
+  {
+   "find": "within two seconds",
+   "put": "within a second and a half",
+   "why": "the real time is 1.7 seconds"
+  },
+  {
+   "find": "P=freshSave();run=null",
+   "put": "{const s=P.snd;P=freshSave();P.snd=s}run=null",
+   "why": "starting over turned the sound on again, in every game"
+  },
+  {
+   "find": "st Y=sayT>0?Math.max(116,sayB+28):116",
+   "put": "st Y=sayT>0?Math.max(116,sayB+28,Page.top*400/cw+80):Math.max(116,Page.top*400/cw+80)",
+   "why": "the name of a captain or boss was half behind the buttons at the top"
+  },
+  {
+   "find": "big?(sayT>0?Math.max(116,sayB+28):116",
+   "put": "big?(sayT>0?Math.max(116,sayB+28,Page.top*400/cw+80):Math.max(116,Page.top*400/cw+80)",
+   "why": "the name of a captain or boss was half behind the buttons at the top"
+  }
  ]
 }
