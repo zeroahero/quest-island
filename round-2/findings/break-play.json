@@ -1,0 +1,24 @@
+{
+ "reviewer": "break-play",
+ "summary": "Replayed Rag and Riddle from fresh games on an upright phone (390x844, through two contests, losing and then winning Percy Lark's duel, unlocking Canal market and testing the dye bench, pause, leave/return, and mid-pile/mid-board/mid-voting reloads) and on a laptop (1280x800, through Mabel's pile, Contest #1, and Contest #2's jumble pile).",
+ "notes": "Round 1 findings status:\n1. Pause button dead after first contest (high): SETTLED. Verified on phone after visiting Street, in Contest #2, and in Percy's duel, and on laptop in Contest #2—Pause is uncovered and pauses cleanly.\n2. Reload during rival voting loses board & repeats coins (high): SETTLED. Reloading after rating Percy saved both the submitted board and Percy's rating, returned to Street with 'Your board is in. The judges are waiting. — See how it did', and resumed at Winnie without repeating coins. Mid-pile and mid-board reloads also preserved progress cleanly.\n3. Jumble pile timer runs while away / no pause (medium): SETTLED. Timed piles now have a working Pause button and auto-pause on leave ('48 seconds left at this pile. Nobody reaches in while you wait.').\n4. Dyeing in the present colour (medium): SETTLED. Selecting white on the Plain white tee disables the button and labels it 'Already this colour'.\n5. Doubles in one pile, no owned mark (medium): SETTLED. No duplicate designs appeared, and owned pieces display an 'Owned' badge.\n6. Done button changing with 1-piece selection (low): SETTLED. Done stays consistently disabled below two pieces whether selected or deselected.\n7. Style level button does nothing (low): SETTLED. Tapping Style N opens a clear summary card showing level, XP progress, and all picked skills.\n8. 'Keep a piece' done with none kept (low): SETTLED / accepted (no repro in normal play).\n9. Small points (nit): SETTLED. The redesigned 3-column rival score breakdown fits cleanly on one screen with zero clipping; 'themes', dot explanation, waiting clock, colour-wheel tooltip, fair-rating explanation, and combined post-contest cards all work well.\n\nBest thing about the game now: The tactile, low-friction core loop—rummaging a lively pile, solving three-word riddles with immediate colour/dot feedback, and reading the punchy, personality-filled 3-column rival score breakdown (now framed by the charming boutique shelves on laptop)—feels genuinely cohesive and rewarding.\n\nOne thing I would still change: When several post-contest events stack into the combined news modal alongside a Style level-up perk choice, pin or prioritize the perk choices (or add a clear scroll fade/cue) so players never miss the second and third perk options tucked behind the sticky 'Choose one' button.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "Combined post-duel modal ('A good fight' + Style level perk picker)",
+   "line": null,
+   "title": "When multiple post-duel events stack in one modal, the 2nd and 3rd Style perk choices are hidden behind the sticky 'Choose one' button with no scroll cue",
+   "scenario": "Steps: Lose Percy Lark's duel while also triggering Mabel's gift, two rival friendship updates, and Style level 3 on an upright phone (390x844). What I saw: The combined 'A good fight' card stacks Percy's taunt, Bee-line pinafore, Percy friendship 2/4, Juno friendship 1/4, and 'Style level 3: pick one to keep'—pushing the 2nd option ('Golden pin') behind the sticky 'Choose one' button and the 3rd option ('Treasure nose') off the bottom edge with no visible scrollbar or fade cue. What I expected: Either a clear scroll indicator/fade above 'Choose one', or separating the Style level perk picker when the news card is already tall so all three perk choices are immediately visible.",
+   "pictures": [
+    "break-play-1.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Timed jumble pile (Paused modal after leave/return on phone)",
+   "line": null,
+   "title": "Returning from another app during a timed jumble pile on phone can require tapping 'Carry on' twice to dismiss the Paused modal",
+   "scenario": "Steps: On an upright phone, enter a timed jumble pile (Contest #2 'Rain on the allotment'), drag one piece so the timer starts (48s), leave the app for 5 seconds, return, and tap 'Carry on'. What I saw: The first tap on 'Carry on' registered on the button, yet the 'Paused' modal remained open over the pile until 'Carry on' was tapped a second time (after which it closed cleanly and resumed at 48s; did not reproduce on laptop). What I expected: A single tap on 'Carry on' should always dismiss the Paused modal and resume the pile."
+  }
+ ]
+}
