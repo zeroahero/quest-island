@@ -1,0 +1,102 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Reviewed the three staged screenshots (Frostglass Shelf, Drift Gardens, Midnight Drop, Shop, Shoal, Pipfin egg reveal, and the ending cutscene) and captured live gameplay on both phone (390x844) and laptop (1280x800) across Lantern Shallows, Menu (including Erase confirmation), Shop, Shoal (plus fish detail), Requests, Waters, Book (all five sub-tabs), reward claim toast, and Dabble egg hatch. Did not see live boss fights, live deeper waters (Kelp Rows through The Long Quiet), keepsake discovery popups, or offline-return summaries.",
+ "notes": "Top 3 changes that would lift the look the most: (1) Fix HUD bar readability by either switching bar text to dark ink on bright yellow/coral/mint fills, using deeper saturated fills, or placing the label and counter cleanly above/outside the fill track—plus giving the yellow CTA buttons centered text and a high-contrast coin badge. (2) Make the laptop (1280x800) presentation feel native rather than a phone strip in a blank void: either expand the ocean viewport across the window or frame the playfield and modals as distinct bordered panels over a subtle deep-water backdrop. (3) Tighten small layout details—vertically center Free/Shop labels in Shoal slots, fit Book's five tabs onto one row on phone, add gap between tutorial banners and reward toasts, and scale the finale fish spiral inside the phone viewport. Screens seen: staged-1 (Frostglass Shelf, Shop), staged-2 (ending cutscene, Midnight Drop), staged-3 (Drift Gardens, Shoal, Pipfin hatch), plus live phone and laptop captures of Lantern Shallows gameplay (initial full bag, banking, swimming/looping, reward claim), Menu and Erase confirmation, Shop, Shoal and Pipfin detail, Requests, Waters, Book (Fish, Keepsakes, Creatures, Surprises, Records), and Dabble egg hatch. Screens not seen: boss encounters, live gameplay in the other eight waters, keepsake/surprise discovery popups, and away-progress return screens.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Gameplay HUD progress bars (phone & laptop, staged-1/2/3)",
+   "line": null,
+   "title": "White text over bright yellow, coral, and mint progress bars has poor contrast",
+   "scenario": "Top HUD bars across all gameplay screens: 'Bag' and '36 / 40' sit in white text directly over the bright yellow-gold bag fill (and white 'Bag full. Back to the bell' over bright coral), while zone names like 'Drift Gardens', 'Frostglass Shelf', and 'Midnight Drop' sit in white text over the bright mint-green water-lit fill. At 36 / 40 the fill edge splits the number in two, and at 2% lit the mint sliver cuts behind the first letter. This makes the two most frequently checked meters wash out and strain the eye at a glance.",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Laptop viewport & modals (1280x800)",
+   "line": null,
+   "title": "Laptop view wastes over 60% of the screen in bare navy letterbox voids with unframed modals",
+   "scenario": "On a 1280x800 laptop window, the playfield is locked to a ~500px vertical phone strip centered between two giant featureless #0a1a28 pillars with no border or framing. Opening any modal (Shop, Shoal, Requests, Waters, Book, Menu) uses the exact same #0a1a28 background as the outer void with no card edge or backdrop separation—so sparse screens like Requests leave a single card floating in an endless blank navy screen. This makes the laptop version look like an unadapted phone wrapper instead of a finished laptop game.",
+   "pictures": [
+    "visual-look-3.png",
+    "visual-look-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Bottom floating action button (phone, laptop, staged-2)",
+   "line": null,
+   "title": "Single-label CTA buttons ('Hatch an egg', 'Claim your reward') are left-aligned and wrap awkwardly",
+   "scenario": "In the yellow floating button above the bottom nav bar, 'Hatch an egg' is shoved to the far left of the wide pill leaving two-thirds of the button empty on the right, and 'Claim your reward from Professor Ommo' in staged-2 wraps to two left-aligned lines with 'Ommo' dangling on the left. Because this is the player's primary call to action, the off-balance alignment makes the HUD look unfinished.",
+   "pictures": [
+    "visual-look-5.png",
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "New fish / Bigger bag CTA button (phone & laptop)",
+   "line": null,
+   "title": "Yellow glow-coin icon blends into the yellow CTA button background",
+   "scenario": "At the bottom of the screen after banking ('New fish 24'), the golden coin icon next to '24' is nearly the same yellow-gold hue as the button fill behind it, leaving only a faint rim visible. The currency symbol nearly disappears, making the cost harder to read at a glance.",
+   "pictures": [
+    "visual-look-7.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Reward toast & bottom HUD overlap (phone, staged-2)",
+   "line": null,
+   "title": "Reward toast touches the tutorial banner with zero gap, and bottom HUD clips world labels",
+   "scenario": "Upper-middle of the phone screen after claiming Marla Tock's reward: the cream 'Thank you from Marla Tock' toast butts directly against the bottom edge of the cream 'Draw a circle and cross your own bubbles.' banner with 0px gap, visually merging the two cards. In staged-2 (right panel, bottom-left), an in-world label ('False...') is partially clipped behind the bottom nav bar and yellow CTA pill.",
+   "pictures": [
+    "visual-look-5.png",
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Ending cutscene (staged-2 left panel)",
+   "line": null,
+   "title": "Finale fish spiral clips off the right edge of the phone screen",
+   "scenario": "Right edge of the climactic ending screen ('The sea remembers how to sing. You taught it.') in staged-2: the glowing spiral of fish orbiting the purple sea creature extends past the right border of the 390px phone viewport and crops mid-fish while leaving margin on the left. This slightly undercuts the polish of the game's biggest emotional payoff.",
+   "pictures": [
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Shoal & Book fish cards (phone, staged-3)",
+   "line": null,
+   "title": "Shoal slot labels ('Free', 'Shop') sit pinned to the top edge, and long names crowd 4-column phone cards",
+   "scenario": "In Shoal under 'Swimming with you', the labels 'Free' and 'Shop' sit jammed against the top edge of their tall rounded rectangles instead of vertically centered. In the 4-column fish grid on 390px phone (staged-3 middle), longer names like 'Gardenwick' nearly touch the left and right card borders. Together these make the collection screen feel cramped and less polished than the fish art.",
+   "pictures": [
+    "visual-look-8.png",
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Book category tabs (phone)",
+   "line": null,
+   "title": "Book filter pills wrap 'Records' onto an orphan second row on phone",
+   "scenario": "Near the top of the Book modal on 390px phone, 'Fish', 'Keepsakes', 'Creatures', and 'Surprises' fill row 1 while 'Records' wraps alone onto row 2 (on laptop all five fit cleanly on one row). This creates an awkward lopsided gap and pushes the collection grid down.",
+   "pictures": [
+    "visual-look-9.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Waters list (phone & laptop)",
+   "line": null,
+   "title": "Locked waters use completely blank placeholder squares",
+   "scenario": "Left side of the seven 'Unknown water / Further down.' rows in the Waters screen: each row shows an empty dark-blue rounded square with no silhouette, lock, or question mark, whereas Book uses silhouettes with '?' for undiscovered entries. This makes the deeper waters list feel slightly unfinished.",
+   "pictures": [
+    "visual-look-10.png"
+   ]
+  }
+ ]
+}

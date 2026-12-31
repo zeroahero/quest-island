@@ -1,0 +1,53 @@
+{
+ "reviewer": "break-play",
+ "summary": "Played Shoal keeper on phone (Chromium and WebKit) and laptop, banking blooms, buying fish and Bigger bag upgrades, claiming Marla Tock's first reward, hatching Dabble, closing a bubble loop, exploring all five bottom tabs, and stress-testing reloads, leave/return, resizing, rapid taps, keyboard input, and save erasure. Reached 5% lit in Lantern Shallows and the northern gate; did not reach Kelp Rows (600 glow), deeper waters, bosses, creatures, or the remaining four characters.",
+ "notes": "First three minutes on phone (in order): 1) Handed the phone, I saw a diver above a brown diving bell surrounded by glowing golden blooms and orange fish, with an old woman (!) to the left. Before I touched anything, the bag was already full (40 / 40, 'Bag full. Back to the bell') and a banner said 'Your bag is filling. Swim to the bell to bank it.' 2) I was unsure how to swim because no movement instructions or joystick were visible; I tapped the diving bell, which did nothing. 3) Guessing touch controls, I dragged down toward the bell, which swam the diver onto the bell, banked 44 glow, lit 1% of Lantern Shallows, and showed a 'New fish 24' button. 4) Tapping 'New fish' bought a fish, unlocked all five bottom tabs (Shop, Shoal, Requests, Waters, Book), showed 'Claim your reward from Marla Tock', and prompted 'Draw a circle and cross your own bubbles.' 5) I was unsure whether to tap the old lady (now showing a green checkmark) or swim to her; tapping her did nothing, so I dragged left to swim to her, which claimed 1 egg and 23 glow and gave her next request (close 2 loops). 6) I first felt I had done well after banking my first bag, growing my shoal, claiming Marla Tock's reward, and seeing the Shop and Shoal tabs unlock with red badges.\n\nHow far I got & what I did not reach: I progressed to 5% lit in Lantern Shallows, bought Bigger bag (capacity 120), hatched Dabble (2 of 28 fish), closed a bubble loop in the golden blooms, swam north into the pink flower and blue star beds up to the locked passage label, inspected all subtabs of Shop, Shoal, Requests, Waters, Book (Fish, Keepsakes, Creatures, Surprises, Records), and Menu (Sound/Music toggles, Erase my game). I did not unlock Kelp Rows or the seven deeper waters, did not complete Marla Tock's second loop request to hatch Tiddlewhisk, and did not encounter bosses, creatures, gilded minnows, pearls, or the other four characters.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "break-play-1.png",
+   "line": null,
+   "title": "Unbanked bag is completely lost on reload, contradicting Menu's promise that nothing is ever lost by leaving",
+   "scenario": "Steps: 1) Start the game, bank the initial bag, buy New fish, claim Marla Tock's reward, hatch Dabble, and buy Bigger bag (40 glow, capacity 120). 2) Swim north into the blooms until your bag has unbanked blooms (tested with 6 / 120, 21 / 40, and a full 120 / 120 bag at 50 glow). 3) Reload the page (simulating a browser refresh or a phone OS discarding a backgrounded tab). What I saw: The diver respawns at the bell with Bag 0 / 120 and glow unchanged at 50—all 120 gathered blooms vanish without being banked (while simple tab switch leave/return keeps them). Yet Menu -> How to play explicitly states: 'The bell is a good place to stop: everything is saved when you bank, and nothing is ever lost by leaving.' What I expected: Either unbanked blooms are saved/auto-banked on unload so nothing is lost on reload, or the help text clearly warns that unbanked bag contents are lost if the page closes or reloads.",
+   "pictures": [
+    "break-play-1.png",
+    "break-play-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-play-3.png",
+   "line": null,
+   "title": "Idle shoal fills the bag to 40/40 at spawn, overwriting the 'Drag anywhere to swim' onboarding hint before the player touches anything",
+   "scenario": "Steps: 1) Open a fresh game on phone or laptop (or use Menu -> Erase my game -> Yes, erase my game). 2) Do not touch the screen or keys for 8–15 seconds. What I saw: Because the diver spawns right against the bottom edge of the golden bloom patch, the starting fish immediately harvest nearby blooms on their own (contradicting Menu's 'The shoal rests when you do'). Within ~8 seconds the bag reaches 13 / 40, overwriting the only movement hint ('Drag anywhere to swim over the glowing blooms.') with 'Keep gathering! Your shoal helps.' Shortly after, it fills to 40 / 40, showing 'Bag full. Back to the bell 40 / 40' alongside a contradictory banner 'Your bag is filling. Swim to the bell to bank it.' On a normal initial load or brief pause, a newcomer never sees that they must drag rather than tap, and tapping the bell or Marla Tock does nothing. What I expected: The diver should spawn outside automatic harvest range (or the shoal should stay idle until the player's first move) so 'Drag anywhere to swim' remains visible until the player moves, and the banner should not say 'Your bag is filling' when the bag is already full.",
+   "pictures": [
+    "break-play-3.png",
+    "break-play-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Egg hatch overlay (laptop)",
+   "line": null,
+   "title": "Escape key does not dismiss the egg-hatching reward overlay on laptop",
+   "scenario": "Steps: 1) On laptop, claim Marla Tock's reward and click 'Hatch an egg'. 2) Wait for the hatched fish (Dabble) and 'Back to the water' button to appear. 3) Press Escape. What I saw: Nothing happens; the overlay stays open, whereas pressing Escape cleanly closes Shop, Shoal, Requests, Waters, Book, and Menu. What I expected: Pressing Escape should dismiss the egg-hatching overlay consistently with the other modals."
+  },
+  {
+   "severity": "low",
+   "file": "break-play-1.png",
+   "line": null,
+   "title": "Northern gate world label is clipped behind the top-right Sound and Menu buttons",
+   "scenario": "Steps: 1) Swim north-west into the upper pink flower and blue star bloom beds of Lantern Shallows until the northern passage text enters the top of the viewport. What I saw: The world-space label 'Opens when this water shines...' renders directly underneath the fixed top-right Sound and Menu buttons, obscuring the end of the sentence. What I expected: World-space labels should remain legible and not collide with fixed HUD buttons.",
+   "pictures": [
+    "break-play-1.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Laptop playfield margins",
+   "line": null,
+   "title": "Dragging in the dark side margins on laptop does not move the diver despite 'Drag anywhere to swim'",
+   "scenario": "Steps: 1) Open the game on laptop (1280 x 800), where the playfield is a centered vertical column flanked by dark blue margins. 2) Click and drag inside the left or right dark margin (e.g. from 150,400 to 150,560). What I saw: The diver does not move; only drags starting inside the centered column register. What I expected: Either drags anywhere in the window steer the diver, or the help text says to drag on the water."
+  }
+ ]
+}
