@@ -1,0 +1,13 @@
+{
+ "name": "game-15",
+ "round": 1,
+ "made": "2026-12-31T10:33:56Z",
+ "reviewers": [
+  "break-play",
+  "code",
+  "visual-look"
+ ],
+ "note": "The game is finished; nothing in it is waiting to be built.",
+ "sent": "3213674b45e4cd09a87ca01eaff7a0e5f0cee991c1b7b652ee3b4bebaba9dd75",
+ "changed_but_not_text": []
+}
