@@ -17,7 +17,7 @@ A hot road, a cold van, and winter is missing.
 ## Who has looked at it
 
 - The builder's bots only, so far. Simulated players reached the ending in about 45 minutes (careless, 39 to 53), 34 (average) and 33 (skilled), and were home 10 to 11 minutes later. Careless ones were towed 2 to 3 times, the others not at all.
-- A bot with real touches played the real page. In separate parts it covered every stretch, the last hill, the ending and the way home, with reloads on the way: no page errors.
+- A bot with real touches played the real page from a fresh start through the ending and home again, at 390 x 844 (22 reloads) and at 360 x 640 (15 reloads), about 33 minutes of driving each; parts were also played at 1280 x 800. The one page error it found is fixed.
 - 6000 broken saves were tried: no errors.
 - Outside reviews have not happened yet.
 
