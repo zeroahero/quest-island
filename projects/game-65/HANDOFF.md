@@ -2,7 +2,7 @@ NOT READY
 
 # The Dough Started It (game-65)
 
-Read one opponent, and answer with the right thing. Complete from the first touch to the ending. Not reviewed yet by anybody but its builder.
+Read one opponent, and answer with the right thing. Complete from the first touch to the ending. A first review has been worked through; a second is on its way.
 
 **How it plays:** tap left or right to punch on that side. Hold: mitts up, and a heavy blow gathers; let go to throw it. Slide sideways: lean that way. Keys: left and right arrows lean, F and J punch, Space (hold and let go) guards and hits heavy, M sound, Esc stands still.
 
@@ -12,6 +12,7 @@ Read one opponent, and answer with the right thing. Complete from the first touc
 
 - Open `projects/game-65/game/index.html`. Nothing to install, nothing from the internet.
 - `node projects/game-65/test/check.mjs` also plays all 24 with the rules alone.
+- `node projects/game-65/test/rules.mjs` tries the faults that reviewers found, one by one.
 - By hand: a fresh start at 390 x 844 and 1280 x 800, a reload in the middle, the sound button.
 
 ## What was tested
