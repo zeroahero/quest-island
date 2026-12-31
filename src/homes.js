@@ -2,7 +2,7 @@
 // A home holds the locked copy. A room (one chat) can hold a pointer to a home, so that chat opened on a new device finds the books again.
 //   pointer: {home, wrap, at}   wrap is the key, locked with that chat's room code. A room code alone never says which other chats belong to it
 //   home:    {door, v, id, n, wiped, moved, closed, devs, plus, at}   door is a scrambled token: only someone with the key knows the real one
-const YEARS=730*864e5,PART=48e3,PARTS=16,DAY1=864e5,NEW_DAY=5,NEW_MONTH=12;
+const YEARS=730*864e5,PART=48e3,PARTS=16,DAY1=864e5,NEW_DAY=5,FRESH=18e5,NEW_MONTH=12;
 const B64=/^[\w-]+$/,isB64=(v,a,b)=>typeof v==='string'&&v.length>=a&&v.length<=b&&B64.test(v);
 const scramble=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('door|'+t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 /* so many a minute, counted in memory. Guessing a code is hopeless anyway (110 random bits): this keeps one caller from wearing the place out */
@@ -10,8 +10,9 @@ const meter=most=>{let t=0,n=0;return()=>{const now=Date.now();if(now-t>6e4){t=n
 
 /* what a room does with its pointer */
 const roomOps={
- async find(s){const p=await s.get('home');if(p&&Date.now()-p.at>30*DAY1)await s.put('home',{...p,at:Date.now()});return {to:p||null}},
- async link(s,a){const was=await s.get('home');if(was&&was.home!==a.home&&!a.proof)return {taken:true};await s.put('home',{home:a.home,wrap:a.wrap,at:Date.now()});if(!(await s.get('mail'))?.length)await s.setAlarm(Date.now()+YEARS);return {ok:true}},
+ /* fresh: made just now, and no other device has been here. Then it is the player's own chat, and needs no question */
+ async find(s,a){const p=await s.get('home');if(p&&Date.now()-p.at>30*DAY1)await s.put('home',{...p,at:Date.now()});if(p||!a.dev||!(a.since>0))return {to:p||null};const now=Date.now(),me=await scramble(a.dev+'|'+a.since),first=await s.get('first');if(Math.abs(now-a.since)>FRESH||first&&first!==me)return {to:null};if(!first){await s.put('first',me);if(!(await s.get('mail'))?.length)await s.setAlarm(now+36e5)}return {to:null,fresh:true}},
+ async link(s,a){const was=await s.get('home');if(was&&was.home!==a.home&&!a.proof)return {taken:true};await s.put('home',{home:a.home,wrap:a.wrap,at:Date.now()});await s.delete('first');if(!(await s.get('mail'))?.length)await s.setAlarm(Date.now()+YEARS);return {ok:true}},
  /* emptied: the answers from before that go too */
  async forget(s,a){const l=await s.get('mail');if(l?.length)await s.put('mail',l.filter(m=>m.id>a.at));return {ok:true}},
  async unlink(s,a){const was=await s.get('home');if(was?.home===a.home)await s.delete('home');return {ok:true}}};
@@ -47,7 +48,7 @@ async function homeOp(s,op,a){const door=op==='about'?'':await scramble(a.door);
 
 /* the game's own calls, checked before anything is touched */
 async function keepSafe(env,c,v){const a=v&&typeof v==='object'?v:{},op=a.op,home=isB64(a.home,20,30)?a.home:'',door=isB64(a.door,40,50)?a.door:'',at=h=>env.ISLAND.get(env.ISLAND.idFromName('home:'+h)),to=async(stub,op,a)=>(await stub.fetch('https://room/',{method:'POST',body:JSON.stringify({op,a})})).json(),room=env.ISLAND.get(env.ISLAND.idFromName(c));
- if(op==='find'){const r=await to(room,'home-find',{});if(!r.to)return r.slow?r:{none:true};const h=await to(at(r.to.home),'home:about',{});return {home:r.to.home,wrap:r.to.wrap,...h}}
+ if(op==='find'){const r=await to(room,'home-find',{dev:isB64(a.dev,8,24)?a.dev:'',since:Number.isFinite(a.since)?a.since:0});if(!r.to)return r.slow?r:{none:true,...r.fresh?{fresh:true}:{}};const h=await to(at(r.to.home),'home:about',{});return {home:r.to.home,wrap:r.to.wrap,...h}}
  if(!home||!door)return {bad:true};
  if(op==='link'){if(!isB64(a.wrap,60,120))return {bad:true};if(!(await to(at(home),'home:check',{door})).ok)return {no:true};
   const o=a.old&&isB64(a.old.home,20,30)&&isB64(a.old.door,40,50)?a.old:null,now=o&&await to(room,'home-find',{}),proof=!!(o&&now.to?.home===o.home&&(await to(at(o.home),'home:check',{door:o.door})).ok);return to(room,'home-link',{home,wrap:a.wrap,proof})}

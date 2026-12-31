@@ -61,8 +61,9 @@ const write=(p,k,t,now,x={},seed='')=>{const h=print(t);if(!t||LISTS.some(q=>p[q
  /* full: the oldest goes, but a story keeps its very first line */
  while(p[k].length>MAX[k])p[k].splice(k==='story'?1:0,1);return o};
 /* entries as the server cleaned them. out tells the desk what to do: whose books, what is new, what was crossed out */
-const apply=(S,list,{now=Date.now(),first=false,seed='',wing=''}={})=>{/* a slow clock never makes a change older than what it changes */now=Math.max(now,(S.wiped||0)+1);const put=(p,k,t,now,x)=>write(p,k,t,now,{...x,r:wing},seed);const out={ids:[],born:[],fixed:[],lines:{},gone:[],full:false,at:now};
- for(const e of arr(list).map(obj)){let p=null,x=0;const name=unmy(txt(e.name,24)),is=txt(e.is,40);
+const apply=(S,list,{now=Date.now(),first=false,seed='',wing='',gentle=false}={})=>{/* a slow clock never makes a change older than what it changes */now=Math.max(now,(S.wiped||0)+1);const put=(p,k,t,now,x)=>gentle&&p[k].length>=MAX[k]?null:write(p,k,t,now,{...x,r:wing},seed);const out={ids:[],born:[],fixed:[],lines:{},gone:[],full:false,at:now};
+ /* gentle: from a chat the player hasn't said is theirs. Lines can be added, and nothing is changed or taken away */
+ for(const e of arr(list).map(obj).filter(e=>!gentle||!e.gone).map(e=>{if(!gentle)return e;const {fix,same,back,tied,look,feel,how,open,...x}=e;return x})){let p=null,x=0;const name=unmy(txt(e.name,24)),is=txt(e.is,40);
   if(e.who===ME||e.who==='you')p=me(S);
   else{if(e.who)p=ID.test(e.who)?real(S,e.who):find(S,txt(e.who,24),is)||null;
    if(!p&&e.who&&ID.test(e.who)&&own(S.gone,e.who)&&!e.back)continue;
@@ -72,9 +73,9 @@ const apply=(S,list,{now=Date.now(),first=false,seed='',wing=''}={})=>{/* a slow
    if(g.length){if(!e.back)continue;g.forEach(([,g])=>{g.n='';g.t=Math.max(now,g.t+1)})}
    const all=Object.values(S.people).filter(q=>q.id!==ME);if(all.length>=MAX.people){out.full=true;continue}
    const mark='p'+seeded(seed,name,is),id=seed&&!own(S.people,mark)&&!own(S.gone,mark)?mark:newId();p=S.people[id]=bare(id);p.cover=coverFor(id,all.sort((a,b)=>b.at-a.at).slice(0,8).map(q=>q.cover[0]));p.name=name;p.since=now;out.born.push(id)}
-  else if(name&&e.who&&name!==p.name&&p.id!==ME){if(p.name&&!called({name,also:[]},p.name)&&!p.also.includes(p.name))p.also=[p.name,...p.also].slice(0,6);p.name=name;p.also=p.also.filter(a=>a!==name)}
-  if(p.id===ME&&name)p.name=name;
-  if(is&&p.id!==ME)p.is=is;for(const a of [e.also].flat()){const n=txt(a,24);if(n&&n!==p.name&&!p.also.includes(n))p.also=[...p.also,n].slice(-6)}
+  else if(name&&e.who&&name!==p.name&&p.id!==ME&&!gentle){if(p.name&&!called({name,also:[]},p.name)&&!p.also.includes(p.name))p.also=[p.name,...p.also].slice(0,6);p.name=name;p.also=p.also.filter(a=>a!==name)}
+  if(p.id===ME&&name&&(!gentle||!p.name))p.name=name;
+  if(is&&p.id!==ME&&(!gentle||!p.is))p.is=is;for(const a of [e.also].flat()){const n=txt(a,24);if(n&&n!==p.name&&!p.also.includes(n))p.also=[...p.also,n].slice(-6)}
   if(e.same&&p.id!==ME){const q=real(S,String(e.same));if(q&&q!==p&&q.id!==ME)p=blend(S,p,q,now)}
   if(!p.since&&!p.name&&!p.look&&!lines(p).length)p.since=now;
   const look=txt(e.look,150);if(look&&(look.length>=p.look.length*.6||e.fix))p.look=look;const f=txt(e.feel,40);if(f)p.feel=f;if(HOW.includes(e.how))p.how=e.how;
@@ -111,13 +112,16 @@ const after=(p,w)=>{if(!w)return p;const o={...p};for(const k of LISTS)o[k]=p[k]
 /* the newest date anywhere, and moving every date along: for clocks that are wrong (safe.js) */
 const newest=S=>{let t=S.themAt||0;const f=x=>{if(x>t)t=x};for(const p of Object.values(S.people)){f(p.up);f(p.at);lines(p).forEach(x=>f(x.at))}for(const g of Object.values(S.gone))f(g.t);for(const p of S.pages)f(p.m||p.t);return t};
 const slide=(S,d)=>{const f=(o,k)=>{if(o[k])o[k]=Math.max(1,o[k]+d)};for(const p of Object.values(S.people)){for(const k of ['since','at','up','openAt'])f(p,k);lines(p).forEach(x=>f(x,'at'));Object.values(p.cut).forEach(c=>f(c,0))}for(const g of Object.values(S.gone))f(g,'t');for(const k in S.torn)f(S.torn,k);for(const p of S.pages)f(p,'m');f(S,'themAt')};
+/* a book that only says "Mom" and one for "Mom, your mom" are one person, when there is nobody else it could be and no such book was ever taken away. The older book stays, with every line from both */
+const pair=(P,G)=>{for(const i of Object.keys(P).sort()){const p=P[i];if(!p||i===ME||p.is||!p.name)continue;const k=word(p.name),l=Object.values(P).filter(q=>q!==p&&q.id!==ME&&(called(q,p.name)||ONLY.includes(k)&&kin(q.is)===k));if(l.length!==1||Object.values(G).some(g=>g.n&&called(p,g.n)))continue;
+ const[x,y]=older(p,l[0])?[p,l[0]]:[l[0],p];pour(x,y);G[y.id]={n:'',is:'',t:Math.max(1,x.up,y.up),to:x.id};delete P[y.id]}};
 const join=(a,b)=>{const wiped=Math.max(a.wiped,b.wiped),P={},G={},A=a.people,B=b.people;
  for(const k of new Set([...Object.keys(a.gone),...Object.keys(b.gone)])){const x=a.gone[k],y=b.gone[k],g=!x?y:!y?x:x.t!==y.t?x.t>y.t?x:y:later(x,y);if(g.t>wiped)G[k]=g}
  for(const k of new Set([...Object.keys(A),...Object.keys(B)])){const x=A[k]&&after(A[k],wiped),y=B[k]&&after(B[k],wiped);if(x||y)P[k]=x&&y?both(x,y):structuredClone(x||y)}
  for(const k of Object.keys(P).sort())if(own(G,k)){const to=G[k].to,p=P[k];delete P[k];if(to){let t=to;for(let i=0;i<6&&!own(P,t)&&G[t]?.to;i++)t=G[t].to;if(own(P,t))pour(P[t],p);else if(!own(G,t))P[t]={...p,id:t}}}
  /* the same new person started on both devices before they met */
  const only=(X,Y)=>Object.keys(P).filter(k=>k!==ME&&own(X,k)&&!own(Y,k));for(const i of only(A,B))for(const j of only(B,A)){const p=P[i],q=P[j];if(!p||!q||plain(p.name)!==plain(q.name)||kin(p.is)!==kin(q.is))continue;const[x,y]=older(p,q)?[p,q]:[q,p];pour(x,y);G[y.id]={n:'',is:'',t:Math.max(1,x.up,y.up),to:x.id};delete P[y.id]}
- Object.values(P).forEach(tidy);
+ pair(P,G);Object.values(P).forEach(tidy);
  const torn={...a.torn};for(const[k,t]of Object.entries(b.torn))torn[k]=Math.max(t,torn[k]||0);for(const k in torn)if(torn[k]<=wiped)delete torn[k];
  const m=new Map();for(const g of [...a.pages,...b.pages]){if(own(torn,g.t)||(g.m||g.t)<=wiped)continue;const o=m.get(g.t);m.set(g.t,!o?g:(g.m||0)!==(o.m||0)?(g.m||0)>(o.m||0)?g:o:later(g,o))}
  const T=a.themAt!==b.themAt?a.themAt>b.themAt?a:b:a.them>=b.them?a:b;
@@ -153,4 +157,4 @@ const HERS='mom sister daughter wife girlfriend grandma aunt niece'.split(' '),L
  OTHER=new RegExp(`\\b(an?|his|her|their|the|two|three|four|[a-z]+[’']s)( [a-z-]+){0,2} (${Object.keys(KEY).filter(k=>k!=='ma'&&k!=='pa').join('|')}|dogs?|cats?|horses?|puppy|friends|kids|children|sons|daughters|brothers|sisters)(?![a-z]|[’']s)`,'i');
 const seen=p=>[p.look,...p.facts.map(x=>x.t).filter(t=>LOOK.test(t)&&!OTHER.test(t)).reverse()].filter(Boolean).join('; '),looks=p=>[seen(p),(HERS.includes(kin(p.is).replace('in-law ',''))||HERS.includes(KEY[plain(p.name)])||/ex-(wife|girlfriend)/i.test(p.is))&&'woman'].filter(Boolean).join(', ');
 const lines=p=>LISTS.flatMap(k=>p[k]);
-return {ME,MAX,KINDS,lines,looks,load,loadGone,clean,bare,me,find,real,spot,kin,apply,remove,cutLine,mend,blend,join,newest,slide,order,note,file,bring,sign,same,fits,names,plain,print,rand,coverFor,put:write}})();
+return {ME,MAX,KINDS,lines,looks,load,loadGone,clean,bare,me,find,real,spot,kin,apply,remove,cutLine,mend,blend,join,pair,newest,slide,order,note,file,bring,sign,same,fits,names,plain,print,rand,coverFor,put:write}})();

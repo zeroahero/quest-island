@@ -2,8 +2,8 @@
 const Link=(()=>{
 const SEEN='little-room-seen',touch=matchMedia('(pointer:coarse)'),nap=ms=>new Promise(r=>setTimeout(r,ms));
 const L={on:false,code:'',big:false,below:false,tell:async()=>{},send:async()=>false};
-let tallest=0,wide=0,app,h,known=0,mode='inline',stay=false,timer=0,polling=false,touched=Date.now(),eager=0,told='',lost=0;
-const seen=()=>{try{const l=JSON.parse(localStorage.getItem(SEEN));return Array.isArray(l)?l.filter(x=>x&&typeof x.code==='string'):[]}catch{return []}},keep=()=>{try{localStorage.setItem(SEEN,JSON.stringify([{code:L.code,known},...seen().filter(x=>x.code!==L.code)].slice(0,12)))}catch{}};
+let tallest=0,wide=0,app,h,known=0,mode='inline',stay=false,timer=0,polling=false,touched=Date.now(),eager=0,told='',lost=0,unsure=false;/* unsure: nobody has said yet that this chat is the player's own (safe.js). Remembered as q */
+const seen=()=>{try{const l=JSON.parse(localStorage.getItem(SEEN));return Array.isArray(l)?l.filter(x=>x&&typeof x.code==='string'):[]}catch{return []}},keep=()=>{try{localStorage.setItem(SEEN,JSON.stringify([{code:L.code,known,...unsure?{q:1}:{}},...seen().filter(x=>x.code!==L.code)].slice(0,60)))}catch{}};
 const caps=()=>app.getHostCapabilities()||{};
 
 /* answers wait on the server until the game picks them up */
@@ -15,9 +15,9 @@ const poll=async()=>{if(polling||!L.code)return;polling=true;clearTimeout(timer)
 /* a piece of another game, over the same quiet line the answers come on (feed/feed.js) */
 L.part=async(want,part)=>{const r=await app.callServerTool({name:'game_sync',arguments:{room_code:L.code,want,part}}),d=r.structuredContent;if(r.isError||typeof d?.piece!=='string')throw Error('no piece');return d};
 /* the safe copy goes the same way, but only between the game and its server. Claude isn't part of it */
-L.save=async(save,c)=>{try{const r=await app.callServerTool({name:'game_sync',arguments:{room_code:c,save}});return r?.isError?null:r?.structuredContent?.save||null}catch{return null}};L.codes=()=>seen().map(x=>x.code);
+L.save=async(save,c)=>{try{const r=await app.callServerTool({name:'game_sync',arguments:{room_code:c,save}});return r?.isError?null:r?.structuredContent?.save||null}catch{return null}};L.codes=()=>seen().filter(x=>!x.q).slice(0,12).map(x=>x.code);L.own=c=>{if(unsure&&c===L.code){unsure=false;keep()}};
 L.poll=()=>{eager=Date.now()+18e4;clearTimeout(timer);timer=setTimeout(poll,1200)};
-const begin=(code,since,first)=>{const s=seen().find(x=>x.code===code);L.code=code;known=s?+s.known||0:since;L.on=true;told='';eager=Date.now()+18e4;keep();h.ready(code,s?null:first);poll()};
+const begin=(code,since,first)=>{const s=seen().find(x=>x.code===code);L.code=code;unsure=s?!!s.q:true;known=s?+s.known||0:since;L.on=true;told='';eager=Date.now()+18e4;keep();h.ready(code,s?null:first,{mine:!unsure,since});poll()};
 
 /* what Claude is told quietly, and what the player says out loud */
 L.tell=async t=>{t=`The little room. room_code: ${L.code}.\n${t}`;if(!L.on||t===told||!caps().updateModelContext)return;told=t;try{await app.updateModelContext({content:[{type:'text',text:t}]})}catch{told=''}};

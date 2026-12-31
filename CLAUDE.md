@@ -179,6 +179,11 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - Putting two devices together must give the same result in any order and when repeated, and never lose a line. The "join" test
   checks this. Lines have ids: don't match them by their words.
 - An answer leaves the server about half a minute after the game says it has it; what nobody picked up goes after an hour.
+- A chat goes with the books by itself only when it was opened new on this device or was here before. Any other chat asks first, with the
+  card the game already has (`claim`), and until a yes its answers can only add lines (`gentle` in `src/books.js`). The "handed" test checks this.
+- If what is on the device isn't what was last sent, the locked copy is fetched and joined before anything is sent. The "damaged" test checks this.
+- Answers that are already waiting are played after the books are in, for eight seconds at most (`arriving` in `src/safe.js`). The "early" test checks this.
+- "Mom" and "Mom, your mom" become one book only when nobody else fits (`pair` in `src/books.js`).
 - Dates in the books always move forward, even when a device's clock is wrong (`Books.newest`, `Books.slide`). A change is never
   older than what it changes.
 - The hourly clean-up of answers (`sweep` in `src/homes.js`) must never delete a home.

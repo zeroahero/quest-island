@@ -36,7 +36,7 @@ The first time the game opens, Claude can start small books for people it alread
 
 ## The safe copy
 
-The game saves on the device first, then sends a locked copy to its own server a few seconds later. There is no account and no extra question from Claude. Open the game in any earlier chat on a new phone, and it asks if the books are yours before bringing them back. Two devices are put together line by line, and a tear, a book taken away or "Empty everything" counts on both. Two people sharing a phone can keep their books apart. If the books open on a new device, My room says so once and offers to lock them.
+The game saves on the device first, then sends a locked copy to its own server a few seconds later. There is no account and no extra question from Claude. Open the game in any earlier chat on a new phone, and it asks if the books are yours before bringing them back. A chat that was started somewhere else asks before your books go with it. Until you say yes, it can add to the books but not take anything out of them. Two devices are put together line by line, and a tear, a book taken away or "Empty everything" counts on both. Two people sharing a phone can keep their books apart. If the books open on a new device, My room says so once and offers to lock them.
 
 The game says "partner" until you use a word yourself, like "my wife", and then uses yours.
 
