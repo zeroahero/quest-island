@@ -488,7 +488,7 @@ const tapOn=(b,f)=>{let d=null;b.addEventListener('pointerdown',e=>{wake();d={x:
 const btn=(t,f,c)=>tapOn(mk('button',c||'go',t),f);
 const shutCard=()=>{card=null;$('card').hidden=$('veil').hidden=true;$('card').replaceChildren()};
 function openCard(f,o={}){drop();card={...o,re(){const C=$('card');C.replaceChildren();f(C);C.hidden=$('veil').hidden=false;placeCard()}};card.re()}
-function placeCard(){const C=$('card');if(C.hidden)return;C.style.transform='none';const a=inT+8,b=h-inB-52;C.classList.toggle('tight',b-a<520);H=C.offsetHeight+6,k=min(1,(b-a)/H);C.style.transformOrigin='50% 0';C.style.top=a+max(0,(b-a-H*k)*.42)+'px';C.style.transform=`translateX(-50%) scale(${k})`}
+function placeCard(){const C=$('card');if(C.hidden)return;C.style.transform='none';const a=inT+8,b=h-inB-52;C.classList.toggle('tight',b-a<520);const H=C.offsetHeight+6,k=min(1,(b-a)/H);C.style.transformOrigin='50% 0';C.style.top=a+max(0,(b-a-H*k)*.42)+'px';C.style.transform=`translateX(-50%) scale(${k})`}
 const spoon=(x,y,k,on)=>at(x,y,k,()=>{sh('M0,-22 Q12,-20 11,-7 Q9,2 3,4 L4,24 Q0,28 -4,24 L-3,4 Q-9,2 -11,-7 Q-12,-20 0,-22z',on?1:0,0,2.6);if(on)ln('M-5,-13 Q-4,-17 0,-17',2.2,PAPER)});
 const spoonsPic=(n,W=150,H=60,k=1)=>pic(W,H,()=>{for(let i=0;i<3;i++)spoon(W/2+(i-1)*W*.3,H/2+(i===1?-2:3)*k,k,i<n)});
 const NAME={letter:'a letter',toast:'toast',bun:'a bun',fish:'a fish',cheese:'cheese',pie:'a pie',egg:'an egg',pot:'a teapot',jelly:'a jelly',soup:'soup',book:'a book',globe:'a globe',ink:'the ink',clock:'a clock',parrot:'the parrot',baby:'the baby',cushion:'a cushion',lamp:'a lamp',vase:'a vase',man:'a man',lady:'a lady',child:'a child'};
