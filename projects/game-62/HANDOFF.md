@@ -20,11 +20,11 @@ The noises of an old house argue all night. A child who can't sleep listens, and
 
 - A browser bot played the real page from a new save to the ending, with real touches or a mouse and pauses between taps: 390x844 (57 minutes of game time, 42 meetings, 2 lost, 17 reloads), 1280x800 (50 minutes, 2 lost, 17 reloads), and a player who only takes the biggest number at 360x640 with the feed's edges faked (77 minutes, 24 lost, 28 reloads). No page errors, nothing lost by a reload. After those runs only the 46 px at the bottom inside the feed changed; the 1280x800 and 360x640 runs were also before some furniture was moved.
 - The rules alone, whole stories: a careless player loses about 33 meetings on the way and still gets through, an average one 3, a careful one fewer than 1. Learned on the way: 16 to 18 of 64 things.
-- Even matches between random teams of three, 700 of them: every noise wins between 38 and 61 in 100 (six of the weakest were made a little stronger after that and not measured again). Against the cleverest others, random taps win 4 in 100, the biggest number 29, careful play 89.
+- Even matches between random teams of three, 900 of them: every noise wins between 40 and 61 in 100. Against the cleverest others, random taps win 3 in 100, the biggest number 21, careful play 85.
 - In a copy of the feed at 390x844: a swipe up leaves at once from every kind of screen except "it was louder" and the neighbours, also from a card, in the middle of a turn, during a hold, and in the ending. Coming back, everything is as it was. At 360x640 the same for the first meeting, the room, the notebook and behind the last door.
 - Damaged and half-empty saves, blocked storage, reduced movement, a turned phone: no errors. A meeting reloaded in the middle is the same to the last tooth.
 - About 1 ms of script a frame for the busiest meeting on this computer. Not measured on a phone.
-- The neighbours' houses were only looked at, not played through.
+- The bot also played two neighbours' houses through: 11 meetings, 1 lost.
 
 ## What is still weak
 
