@@ -16,7 +16,7 @@ A small beast, a cardboard village, no brakes.
 
 ## Who has looked at it
 
-- The builder's bots only, so far. One plays the real page with real touches, reloads and swipes; it reached the ending on 360 x 640 and on 1280 x 800. Simulated players (careless, average, skilled) reached the ending in 11 to 28 days, about 27 to 54 minutes.
+- The builder's bots only, so far. One plays the real page with real touches, reloads and swipes; it reached the ending on 390 x 844, 360 x 640 and 1280 x 800, and went on from a new egg. Simulated players (careless, average, skilled) reached the ending in 11 to 28 days, about 27 to 54 minutes.
 - 346 broken saves, blocked storage and five window sizes were tried: no errors.
 - Outside reviews have not happened yet.
 
