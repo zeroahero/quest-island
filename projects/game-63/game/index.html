@@ -49,7 +49,7 @@ const rnd=S=>{S.r=(S.r+0x6D2B79F5)|0;let t=Math.imul(S.r^S.r>>>15,1|S.r);t=t+Mat
 /* ---- what falls. w: half its width, h: height, wt: 0 light, 1 hits, 2 cracks a slab, 3 goes through. v: how fast it falls. c: 1 can be caught, -1 has prickles.
    soft: hurts nobody. push: can be pushed by running. m: metal. life: seconds it stays. tip: what a catch is worth */
 const K={
- cushion:{n:'A cushion',w:17,h:13,wt:0,v:150,c:1,soft:1,push:1,life:9,tip:2,say:'Lands softly, and so does whatever lands on it.'},
+ cushion:{n:'A cushion',w:17,h:13,wt:0,v:150,c:1,soft:1,push:1,life:15,tip:2,say:'Lands softly, and so does whatever lands on it.'},
  vase:{n:'A vase',w:11,h:30,wt:0,v:172,c:1,life:3,tip:4,say:'Has been in the family for years. Be under it.'},
  mattress:{n:'A mattress',w:36,h:17,wt:0,v:165,soft:1,push:1,life:17,tip:0,say:'Throws back what lands on it. Run into it and it slides.'},
  piano:{n:'The piano',w:44,h:46,wt:3,v:215,life:1,tip:0,say:'Goes through the floor. Plays one chord on the way.'},
@@ -99,31 +99,31 @@ const PID=Object.keys(PAIR),pid=(a,b)=>PAIR[a+'+'+b]?a+'+'+b:PAIR[b+'+'+a]?b+'+'
 
 /* ---- what the waiter carries: cd is the rest after it */
 const TOOL={
- parasol:{n:'Parasol',cd:4.6,cost:0,at:0,say:'Up it goes. Whatever comes down on it slides off to the side.'},
- tray:{n:'Tray',cd:1.6,cost:70,at:3,say:'One swing. Quick to use again, but you have to mean it. Sends things straight back up.'},
- whistle:{n:'Whistle',cd:4,cost:80,at:4,say:'The nearest guest picks up chair, table and cup, and moves to the other side of you.'},
- broom:{n:'Broom',cd:3,cost:90,at:6,say:'Sweeps everything beside you away, in the air or on the ground.'},
- tiles:{n:'Bag of slabs',cd:7,cost:110,at:8,say:'Mends the ground around you.'},
- butter:{n:'Butter',cd:3.4,cost:110,at:11,say:'A long quick slide. Nothing can hit you on the way.'},
- net:{n:'Fishing net',cd:7,cost:140,at:13,say:'For a moment you catch everything breakable near you.'},
- bell:{n:'Hand bell',cd:11,cost:150,at:16,say:'Upstairs, they stop to listen. Things wait at the window.'},
- pump:{n:'Garden hose',cd:5,cost:170,at:19,say:'Holds up whatever is above you, and wets the ground.'},
- balloons:{n:'Balloons',cd:5,cost:190,at:22,say:'Tied to the next thing above you. It comes down when it feels like it.'},
- pot:{n:'Coffee pot',cd:15,cost:220,at:26,say:'A refill for whoever needs it most, wherever they sit.'},
- cake:{n:'A very large cake',cd:12,cost:260,at:30,say:'Set it down. The next thing that lands there stays there.'}};
+ parasol:{n:'Parasol',cd:4.2,cost:0,at:0,say:'Up it goes. Whatever comes down on it slides off to the side.'},
+ tray:{n:'Tray',cd:1.3,cost:110,at:3,say:'One swing. Quick to use again, but you have to mean it. Sends things straight back up.'},
+ whistle:{n:'Whistle',cd:4,cost:130,at:4,say:'The nearest guest picks up chair, table and cup, and moves to the other side of you.'},
+ broom:{n:'Broom',cd:3,cost:140,at:6,say:'Sweeps everything beside you away, in the air or on the ground.'},
+ tiles:{n:'Bag of slabs',cd:4.5,cost:180,at:8,say:'Hold one up and things break on it. The rest mends the ground, and whoever fell through is back.'},
+ butter:{n:'Butter',cd:2.4,cost:180,at:11,say:'A long quick slide. Whatever you slide under is knocked back up.'},
+ net:{n:'Fishing net',cd:4.4,cost:220,at:13,say:'For a moment you catch everything near you that is not too heavy.'},
+ bell:{n:'Hand bell',cd:8.5,cost:240,at:16,say:'Upstairs, they change their minds. What is still high up goes back in.'},
+ pump:{n:'Garden hose',cd:6.2,cost:270,at:19,say:'Washes whatever is above you back up to its window. Wets the ground.'},
+ balloons:{n:'Balloons',cd:6,cost:300,at:22,say:'Tied to the nearest thing above you. Up it goes, and home.'},
+ pot:{n:'Coffee pot',cd:9.5,cost:350,at:26,say:'A refill for whoever needs it most, wherever they sit.'},
+ cake:{n:'A very large cake',cd:12,cost:420,at:30,say:'Set it down. The next thing that lands there stays there.'}};
 const TID=Object.keys(TOOL);
 /* ---- small habits, two at a time */
 const HABIT={
- arms:{n:'Long arms',cost:60,at:2,say:'You catch things from further away.'},
- feet:{n:'Light feet',cost:80,at:4,say:'You run faster.'},
- hat:{n:'A thick hat',cost:90,at:6,say:'The first thing on your head each evening does nothing.'},
- back:{n:'A strong back',cost:100,at:9,say:'What you push goes further and faster.'},
- hands:{n:'Quick hands',cost:120,at:12,say:'What you carry is ready again sooner.'},
- legs:{n:'Long legs',cost:120,at:15,say:'You jump over holes two slabs wide.'},
- ears:{n:'Good ears',cost:140,at:18,say:'You hear them at the window, so the shadows come sooner.'},
- charm:{n:'Good manners',cost:160,at:21,say:'Tips are a third bigger.'},
- calm:{n:'A calm voice',cost:180,at:24,say:'Each guest keeps the first drop they would have spilled.'},
- glue:{n:'Good cement',cost:200,at:28,say:'Every slab can take one more knock.'}};
+ arms:{n:'Long arms',cost:100,at:2,say:'You catch things from further away.'},
+ feet:{n:'Light feet',cost:130,at:4,say:'You run faster.'},
+ hat:{n:'A thick hat',cost:140,at:6,say:'The first thing on your head each evening does nothing.'},
+ back:{n:'A strong back',cost:160,at:9,say:'What you push goes further and faster.'},
+ hands:{n:'Quick hands',cost:190,at:12,say:'What you carry is ready again sooner.'},
+ legs:{n:'Long legs',cost:190,at:15,say:'You jump over holes two slabs wide.'},
+ ears:{n:'Good ears',cost:220,at:18,say:'You hear them at the window, so the shadows come sooner.'},
+ charm:{n:'Good manners',cost:260,at:21,say:'Tips are a third bigger.'},
+ calm:{n:'A calm voice',cost:290,at:24,say:'Each guest keeps the first drop they would have spilled.'},
+ glue:{n:'Good cement',cost:320,at:28,say:'Every slab can take one more knock.'}};
 const HID=Object.keys(HABIT);
 
 /* ---- who is moving out */
@@ -150,21 +150,21 @@ const ROUND=[
  R(1,'The Egyptian cat',56,2.2,'cat','cat2 mirror3 vase3 cushion2 fish2 safe2 magnet1 wardrobe1',3,'meet3'),
  R(1,'Heavy items',58,2.05,'','safe3 wardrobe3 piano2 mattress3 magnet2 vase3 rug2',3,'holes4'),
  R(1,'Closing time',62,1.95,'','safe2 wardrobe2 piano2 mattress2 vase4 mirror3 clock2 cat1 fish2',3,'dry'),
- R(2,'Roll up',54,2.1,'jack bowling','jack2 bowling2 ball3 vase4 cushion3 cat2',3,'meet2'),
+ R(2,'Roll up',54,2.2,'jack bowling','jack2 bowling2 ball3 vase4 cushion3 cat2',3,'meet2'),
  R(2,'The lady with the umbrella',56,2.05,'umbrella teaset','umbrella3 teaset2 jack2 ball2 vase3 clock2 bowling2 mattress1',3,'catch10'),
  R(2,'The strong man’s things',58,2,'','safe3 bowling3 jack3 piano2 vase3 mattress2 umbrella1 teaset1',3,'back3'),
  R(2,'Everything in the air',60,1.85,'','ball3 vase4 fish3 umbrella2 cat2 clock2 jack2 books2 teaset1',3,'fish'),
- R(2,'Last show',64,1.85,'','piano3 jack3 bowling2 ball2 vase3 mirror3 mattress2 safe1 teaset2',3,'flat'),
+ R(2,'Last show',64,1.95,'','piano3 jack3 bowling2 ball2 vase3 mirror3 mattress2 safe1 teaset2',3,'flat'),
  R(3,'Bathroom, left to right',56,2,'tub lamp','tub3 lamp3 vase4 cushion2 rug2 fish2',3,'holes4'),
- R(3,'Two calls waiting',58,1.95,'phone vacuum','phone3 vacuum2 vase4 mirror2 cushion2 tub1 lamp2 teaset1',3,'meet3'),
+ R(3,'Two calls waiting',58,1.95,'phone vacuum','phone3 vacuum3 vase4 cat3 mirror2 cushion2 tub1 lamp2 teaset1',3,'meet3'),
  R(3,'Alphabetical',60,1.9,'','books3 ball2 cushion2 fish2 lamp2 magnet2 mirror2 phone2 piano2 tub2 vase3',3,'tool6'),
  R(3,'Exactly on time',62,1.8,'','clock5 phone3 lamp2 tub2 vase3 mattress2 safe2 teaset1',4,'dry'),
  R(3,'Everything in its place',66,1.75,'','piano2 safe2 tub2 lamp2 vacuum2 vase4 mirror3 fish2 rug2 mattress2 teaset1',4,'catch12'),
- R(4,'Her kitchen',58,2,'fridge plant','fridge3 plant3 tub2 vase3 teaset2 cushion1',3,'meet3'),
- R(4,'Her socks',60,1.95,'drawers','drawers3 wardrobe2 plant2 vase3 mattress3 umbrella2 cushion2',3,'back4'),
- R(4,'Her winter things',62,1.9,'','fridge3 tub3 lamp2 fish2 vase3 wardrobe2 rug2 mattress1',4,'fish'),
- R(4,'Her toys',64,1.85,'','ball4 jack3 bowling2 mattress3 vase3 cat2 plant2 teaset1',4,'flat'),
- R(4,'Her piano',68,1.85,'','piano4 mattress4 plant2 vase3 mirror2 drawers2 fridge1 tub1 teaset2',4,'back5'),
+ R(4,'Her kitchen',58,2.17,'fridge plant','fridge3 plant3 tub2 vase3 teaset2 cushion1',3,'meet3'),
+ R(4,'Her socks',60,2.12,'drawers','drawers2 wardrobe1 plant2 vase4 mattress3 umbrella2 cushion2',3,'back4'),
+ R(4,'Her winter things',62,2.07,'','fridge3 tub3 lamp2 fish2 vase3 wardrobe2 rug2 mattress1',4,'fish'),
+ R(4,'Her toys',64,2.02,'','ball4 jack3 bowling2 mattress3 vase3 cat2 plant2 teaset1',4,'flat'),
+ R(4,'Her piano',68,2.02,'','piano4 mattress4 plant2 vase3 mirror2 drawers2 fridge1 tub1 teaset2',4,'back5'),
  R(5,'Mine, mine, mine',58,2,'fan feather','fan3 feather2 umbrella2 vase4 cushion2 books2 safe1',3,'meet4'),
  R(5,'Who had the cactus',60,1.95,'cactus paint','cactus3 paint2 ball2 mattress2 vase4 cat2 rug2 feather1',3,'catch12'),
  R(5,'Half of everything',62,1.85,'','piano2 fan2 cactus2 paint2 fish2 vase3 mirror3 vacuum2 feather2 teaset1',4,'tool7'),
@@ -172,7 +172,7 @@ const ROUND=[
  R(5,'Shaking hands on it',68,1.75,'','piano3 safe2 cactus2 jack2 feather2 paint2 vase4 fish2 mirror2 mattress2 teaset2',4,'dry'),
  R(6,'Without a sound',60,1.95,'gramophone parrot','gramophone2 parrot2 lamp3 vase4 cushion2 cat2 piano2',4,'meet4'),
  R(6,'Bats, or socks',62,1.85,'','lamp3 umbrella2 books3 drawers2 vase4 fan2 cat2 parrot2 clock2 mattress1',4,'catch14'),
- R(6,'The neighbours wake up',66,1.75,'','piano2 gramophone2 phone2 clock3 parrot2 jack2 lamp2 vase4 mirror2 tub2 teaset1',4,'flat'),
+ R(6,'The neighbours wake up',66,1.75,'','piano2 gramophone2 phone3 clock3 parrot3 jack2 lamp2 vase4 mirror2 tub2 teaset1',4,'flat'),
  R(6,'Just before the sun',70,1.7,'','safe2 fridge2 tub2 lamp3 wardrobe2 vase4 fish3 mattress3 magnet2 plant2 teaset2',4,'back5'),
  R(7,'The very last things',78,1.65,'','piano3 mattress3 clock2 books2 fish3 vase4 ball2 rug2 cushion2 cat2 gramophone1 plant2 tub2 teaset2 mirror2 jack2',4,'dry')];
 const DARE={catch:n=>'Catch '+n+' things',back:n=>n>1?'Send '+n+' things back up':'Send something back up',fish:()=>'Save every goldfish',holes:n=>'No more than '+n+' holes at the end',flat:()=>'Never get squashed',meet:n=>'See '+n+' meetings',dry:()=>'Nobody spills a drop',tool:n=>'Use what you carry '+n+' times at most'};
@@ -186,7 +186,7 @@ function fresh(n,seed){const S={r:seed|0},h=Math.floor(rnd(S)*7),all=KID.filter(
  return{h,n:pick(S,A)+' '+pick(S,B),len:60+Math.min(n,10)*2,ev:Math.max(1.35,1.95-n*.04),nw:[],k:Object.keys(k).map(q=>q+k[q]).join(' '),g:3+(rnd(S)<.6?1:0),d:pick(S,['catch12','back3','fish','holes5','flat','meet4','dry','tool7']),seed}}
 
 /* ---- begin. o: {round, seed, wide (slabs), tool, habits, ease (0-4), calm (never spoils anything: the very first)} */
-function start(o){const n=o.wide||10,Q=o.round,H=HOUSE[Q.h],S={r:(o.seed||1)|0,n,L:n*SL,t:0,Q,move:H.move,tool:o.tool||'parasol',hb:{},ease:o.ease||0,cd:0,cdm:1,ev:[],o:[],z:[],id:0,slab:[],g:[],w:{x:n*SL/2,v:0,y:0,st:'ok',t:0,f:1,hat:0},
+function start(o){const n=o.wide||10,Q=o.round,H=HOUSE[Q.h],S={r:(o.seed||1)|0,n,L:n*SL,t:0,Q,move:H.move,tool:o.tool||'parasol',roof:0,swing:0,sweep:0,hb:{},ease:o.ease||0,cd:0,cdm:1,ev:[],o:[],z:[],id:0,slab:[],g:[],w:{x:n*SL/2,v:0,y:0,st:'ok',t:0,f:1,hat:0},
   par:0,net:0,hose:0,bell:0,slide:0,cake:null,dance:0,luck:0,streak:0,next:1.2,q:[],beat:0,lane:0,hard:-9,over:'',wish:null,wt:12,
   s:{catch:0,miss:0,back:0,meet:0,flat:0,drop:0,used:0,fish:0,fishlost:0,tips:0,wish:0},met:{},hand:0,last:!!o.last,pal:[],spawned:0};
  for(const h of o.habits||[])S.hb[h]=1;S.hat=S.hb.hat?1:0;
@@ -309,7 +309,7 @@ function alive(S,o){const k=o.k,W=S.w;o.t-=DT;if(o.sq)o.sq=Math.max(0,o.sq-DT*3)
  const near=Math.abs(W.x-o.x)<o.w+13&&W.y>-10&&W.st==='ok';o.a+=DT;
  if(k==='clock'&&!o.mute){if(o.a-DT<.5&&o.a>=.5||o.a-DT<1.05&&o.a>=1.05||o.a-DT<1.6&&o.a>=1.6){ev(S,'ring',{x:o.x});for(const b of downs(S))if(b.k==='parrot'){meet(S,'clock','parrot',b.x,40)}}
   if(o.a>2.1){if((o.jumps||0)<2){o.jumps=(o.jumps||0)+1;const j=o.jumps,bad=d=>{const x=o.x+d*68;return x<20||x>S.L-20?9:S.g.some(g=>g.st==='sit'&&Math.abs(g.x-x)<30)?1:0},a=bad(1),b=bad(-1),dir=a<b?1:b<a?-1:rnd(S)<.5?-1:1;fling(S,o,dir*64,270);o.jumps=j;o.free=0;o.up=1;ev(S,'boing',{x:o.x,y:0,k})}else o.mute=1}}
- if(k==='phone'){const n=Math.floor(o.a/.8),p=Math.floor((o.a-DT)/.8);if(n>p&&n<=6)ev(S,'ring',{x:o.x,phone:1,n});const b=downs(S).find(b=>b.k==='parrot'&&Math.abs(b.x-o.x)<160);if(b&&o.a>1){meet(S,'phone','parrot',b.x,40);answer(S,o);return}
+ if(k==='phone'){const n=Math.floor(o.a/.8),p=Math.floor((o.a-DT)/.8);if(n>p&&n<=6)ev(S,'ring',{x:o.x,phone:1,n});const b=downs(S).find(b=>b.k==='parrot'&&Math.abs(b.x-o.x)<280);if(b&&o.a>1){meet(S,'phone','parrot',b.x,40);answer(S,o);return}
   if(near){answer(S,o);return}if(o.a>5.3){const g=S.g.filter(g=>g.st==='sit').sort((a,b)=>Math.abs(a.x-o.x)-Math.abs(b.x-o.x))[0];if(g)spill(S,g,1);done(S,o,'fade');return}}
  if(k==='fish'&&near){S.s.fish++;S.s.catch++;done(S,o,'caught');tip(S,3,o.x,24,'catch');return}
  if((k==='cat'||k==='parrot'||k==='umbrella')&&near&&!o.pat){o.pat=1;tip(S,2,o.x,26);ev(S,'pat',{x:o.x,k})}
@@ -329,7 +329,7 @@ function alive(S,o){const k=o.k,W=S.w;o.t-=DT;if(o.sq)o.sq=Math.max(0,o.sq-DT*3)
   for(const g of S.g)if(g.st==='sit'&&Math.abs(g.x-o.x)<18){spill(S,g,1);done(S,o,'fade');return}
   if(S.par>0&&Math.abs(W.x-o.x)<44){o.vx=sgn(o.x-W.x)*130;ev(S,'boing',{x:o.x,y:0,k})}
   for(const b of downs(S))if(b!==o&&!b.tree&&Math.abs(b.x-o.x)<b.w+8&&b.k!=='tub'&&b.k!=='fridge'&&b.k!=='wardrobe'){if(b.k==='mattress'||b.k==='rug'){o.vx=-o.vx;o.x+=o.vx*DT*4}else{toss(S,b,220,o.vx);tip(S,1,b.x,30)}}
-  for(const b of S.o)if(b.k==='vase'&&b.st==='air'&&b.y<26&&Math.abs(b.x-o.x)<24)meet(S,'bowling','vase',b.x,20);return}
+  for(const b of S.o)if(b.k==='vase'&&b.st==='air'&&b.y<70&&Math.abs(b.x-o.x)<44){meet(S,'bowling','vase',b.x,20);lost(S,b)};return}
  /* pushing */
  if(K[k].push&&W.st==='ok'&&W.y>-10&&Math.abs(W.v)>40&&Math.abs(W.x-o.x)<o.w+11&&(o.x-W.x)*W.v>0){const p=S.hb.back?1.6:1;if(k==='ball'){fling(S,o,W.v*1.25*p,170);o.free=.1;ev(S,'kick',{x:o.x});return}o.vx=W.v*(S.hb.back?1.5:1.04)}
  if(o.vx){o.x=clamp(o.x+o.vx*DT,o.w*.5,S.L-o.w*.5);o.vx*=inIce(S,o.x)?.995:.86;if(Math.abs(o.vx)<4)o.vx=0;
@@ -344,24 +344,26 @@ function fly(S,o){const d=K[o.k],W=S.w;
  if(o.st==='peek'){if(S.bell>0)return;o.t-=DT;if(o.t<=0){o.st='air';ev(S,'fall',{k:o.k,x:o.x})}return}
  if(o.free>0)o.free-=DT;
  let vm=o.v*(S.Q.sp||1);const f=inZone(S,'feather',o.x);if(f&&o.y<330)vm*=.36;
- if(o.bal>0){o.bal-=DT;vm=16;if(o.bal<=0)ev(S,'bang',{x:o.x,y:o.y})}
+ if(o.bal>0)o.vy=Math.min(o.vy+(620+260)*DT,150);
  if(o.rope&&!o.up){if(o.y>205)vm=135;else if(o.hang==null){o.hang=1.05+between(S,0,.7);ev(S,'creak',{x:o.x})}if(o.hang>0){o.hang-=DT;o.vy=0;if(o.hang<=0){o.rope=0;o.v*=1.3;ev(S,'snap',{x:o.x,y:o.y})}return}}
  if(o.string&&o.y<275&&!o.pulled){o.pulled=1;o.vy=0;o.string=2;ev(S,'yank',{x:o.x})}
  if(o.string===2){o.vy=Math.min(o.vy+300*DT,190);o.y+=o.vy*DT;if(o.y>TOP)done(S,o,'home');return}
  if(o.up){o.vy-=(o.home?620:520)*DT;if(o.home&&o.y>TOP-30){S.s.back++;done(S,o,'home');tip(S,o.wt>1?8:4,o.x,TOP-60,'back');return}if(o.vy<-vm)o.vy=-vm}
  else{o.vy=Math.max(o.vy-420*DT,-vm);if(-o.vy>vm)o.vy+= (-o.vy-vm)*.1}
- if(S.hose>0&&Math.abs(o.x-W.x)<30+o.w*.5&&o.y<260&&o.y>W.y+30){o.vy=Math.min(o.vy+1500*DT,60);o.path=0;o.vx+=(sgn(o.x-W.x))*60*DT}
+ if(S.hose>0&&Math.abs(o.x-W.x)<30+o.w*.5&&o.y<250&&o.y>W.y+30&&!catchable(o.k)){o.path=0;o.rope=0;o.string=0;o.up=1;o.home=1;o.vy=Math.min(o.vy+2300*DT,330);if(o.y>200)o.vy=Math.max(o.vy,560)}
  if(o.k==='umbrella'&&!o.up)o.x+=Math.sin(o.a+=DT*2.2)*26*DT;
  const py=o.y;o.y+=o.vy*DT;if(o.path){o.x=lerp(o.x0,o.tx,clamp((1-o.y/TOP)*1.12,0,1))}else o.x+=o.vx*DT;
  const e=o.w*.6;if(o.x<e){o.x=e;o.vx=Math.abs(o.vx)*.7}if(o.x>S.L-e){o.x=S.L-e;o.vx=-Math.abs(o.vx)*.7}
  if(o.k==='books'&&o.y<290&&!o.up){for(const dx of[-46,0,46]){const b=drop(S,'book',clamp(o.x+dx,14,S.L-14));S.spawned--;b.x=o.x;b.y=o.y;b.st='air';b.x0=o.x;b.tx=clamp(o.tx+dx,14,S.L-14);b.fan=1;b.vx=(b.tx-o.x)/(o.y/b.v);b.vy=o.vy;b.pal=dx}done(S,o,'undone');return}
  if(o.k==='drawers'&&!o.up){for(const[h,dx]of[[350,-48],[250,48]])if(py>h&&o.y<=h){const b=drop(S,'drawer',clamp(o.x+dx,16,S.L-16));S.spawned--;b.y=o.y+8;b.st='air';b.tx=b.x;b.x=o.x;b.vx=(b.tx-o.x)/1.1;b.v=270;ev(S,'creak',{x:o.x})}}
  if(o.vy<0&&o.free<=0){
-  /* the parasol, the tray, the net */
+  /* the parasol, the tray, the net, the butter */
   const dx=o.x-W.x,ad=Math.abs(dx),top=W.y+58;
   if(S.par>0&&W.st==='ok'&&ad<32+o.w*.7&&py>=top-14&&o.y<top){if(catchable(o.k)&&ad<o.w+20){got(S,o);return}const dir=ad<5?-W.f:sgn(dx);W.x-=0;fling(S,o,aside(S,o,dir),150);o.off=1;ev(S,'boing',{x:o.x,y:o.y,k:o.k,par:1});tip(S,1,o.x,o.y);return}
-  if(S.swing>0&&ad<30+o.w&&o.y<92+W.y&&o.y>18){if(catchable(o.k)){got(S,o);return}S.swing=0;toss(S,o,o.wt>1?610:580,dx*.6);o.home=1;tip(S,2,o.x,o.y);return}
-  if(S.net>0&&catchable(o.k)&&ad<112&&o.y<120){got(S,o);return}
+  if(S.roof>0&&!catchable(o.k)&&ad<36+o.w&&o.y<74+W.y){tip(S,1,o.x,o.y);done(S,o,'crash');return}
+  if(S.swing>0&&ad<42+o.w&&o.y<92+W.y&&o.y>18){if(catchable(o.k)){got(S,o);return}S.swing=0;toss(S,o,o.wt>1?610:580,dx*.6);o.home=1;tip(S,2,o.x,o.y);return}
+  if(S.net>0&&(catchable(o.k)||o.wt<2&&d.c!==-1&&!d.soft)&&ad<112&&o.y<120){got(S,o);return}
+  if(S.slide>0&&!catchable(o.k)&&ad<34+o.w&&o.y<95){toss(S,o,o.wt>1?610:580,W.f*40);o.home=1;tip(S,2,o.x,o.y);return}
   const r=(S.hb.arms?25:14)+o.w;
   if(W.st==='ok'&&d.c===1&&ad<r&&o.y<W.y+50&&o.y>W.y-6){got(S,o);return}
   if(W.st==='ok'&&d.c!==1&&!d.soft&&ad<o.w+7&&o.y<W.y+38&&py>=W.y+20&&!o.hit){o.hit=1;if(hit(S,o.wt>1?1.35:.8,'flat')&&S.streak)S.streak=0}
@@ -373,18 +375,18 @@ function fly(S,o){const d=K[o.k],W=S.w;
 /* ---- the one thing you carry. True when it was used */
 function use(S){const W=S.w;if(S.over||S.cd>0||W.st!=='ok')return false;const t=TOOL[S.tool];let ok=1;
  switch(S.tool){
- case'parasol':S.par=1.15;break;case'tray':S.swing=.34;break;
+ case'parasol':S.par=1.15;break;case'tray':S.swing=.5;break;
  case'whistle':{const g=S.g.filter(g=>g.st==='sit'&&Math.abs(g.x-W.x)<130).sort((a,b)=>Math.abs(a.x-W.x)-Math.abs(b.x-W.x))[0];if(!g){ok=0;break}const s=sgn(W.x-g.x||1);let x=(slabAt(S,W.x+s*70)+.5)*SL;const bad=x=>x<10||x>S.L-10||hole(S,x)||S.g.some(q=>q!==g&&q.st==='sit'&&Math.abs((q.to||q.x)-x)<30);if(bad(x))x=(slabAt(S,g.x-s*60)+.5)*SL;if(bad(x)){ok=0;break}g.to=x;break}
  case'broom':for(const o of S.o)if((o.st==='down'||o.st==='air')&&Math.abs(o.x-W.x)<88+o.w*.4&&o.y<130&&!o.tree&&!catchable(o.k)){const d=sgn(o.x-W.x||W.f);fling(S,o,d*(o.wt>1?170:230),190)}S.sweep=.35;S.z=S.z.filter(z=>z.k==='feather'||Math.abs(z.x-W.x)>90);break;
- case'tiles':{const c=slabAt(S,W.x);let n=0;for(let i=c-1;i<=c+1;i++){const s=S.slab[i];if(!s)continue;const full=S.hb.glue?3:2;if(s.hp<full){s.hp=full;s.p='new';n++;ev(S,'mend',{i,p:'new'})}}if(!n)ok=0;break}
- case'butter':S.slide=.5;W.v=W.f*560;break;case'net':S.net=1.7;break;case'bell':S.bell=3.4;break;case'pump':S.hose=1.5;pour(S,W.x,34,6);break;
- case'balloons':{const o=S.o.filter(o=>o.st==='air'&&o.y>40&&Math.abs(o.x-W.x)<60+o.w).sort((a,b)=>a.y-b.y)[0];if(!o){ok=0;break}o.bal=5;o.vy=0;o.rope=0;break}
+ case'tiles':{const c=slabAt(S,W.x);let n=0;for(let i=c-2;i<=c+2;i++){const s=S.slab[i];if(!s)continue;for(const g of S.g)if(g.st==='fell'&&slabAt(S,g.x)===i){g.st='sit';g.d=1;g.t=0;n++;ev(S,'refill',{x:g.x})}const full=S.hb.glue?3:2;if(s.hp<full){s.hp=full;s.p='new';n++;ev(S,'mend',{i,p:'new'})}}S.roof=.8;break}
+ case'butter':S.slide=.5;W.v=W.f*560;break;case'net':S.net=2.2;break;case'bell':S.bell=2.2;for(const o of S.o)if(o.st==='peek'&&!catchable(o.k))done(S,o,'home');else if(o.st==='air'&&o.y>150&&!catchable(o.k)){fling(S,o,0,420);o.home=1}break;case'pump':S.hose=1.5;pour(S,W.x,34,6);break;
+ case'balloons':{const o=S.o.filter(o=>o.st==='air'&&o.y>30&&!catchable(o.k)&&!o.bal&&Math.abs(o.x-W.x)<80+o.w).sort((a,b)=>a.y-b.y)[0];if(!o){ok=0;break}fling(S,o,0,60);o.bal=9;o.home=1;break}
  case'pot':if(!refill(S))ok=0;break;case'cake':if(hole(S,W.x)){ok=0;break}S.cake={x:W.x};break}
  if(!ok){ev(S,'no',{x:W.x});return false}S.cd=S.cdm=t.cd*(S.hb.hands?.72:1)*(1-S.ease*.05);S.s.used++;ev(S,'use',{k:S.tool,x:W.x});return true}
 
 /* ---- one step. aim: where the waiter should run to, or null */
 function step(S,aim){if(S.over)return;S.t+=DT;const W=S.w,len=S.Q.len;
- for(const k of['par','net','hose','bell','slide','cd','dance','swing','sweep'])if(S[k]>0)S[k]=Math.max(0,S[k]-DT);if(W.safe>0)W.safe-=DT;
+ for(const k of['roof','par','net','hose','bell','slide','cd','dance','swing','sweep'])if(S[k]>0)S[k]=Math.max(0,S[k]-DT);if(W.safe>0)W.safe-=DT;
  for(const z of S.z){z.t-=DT;if(z.live){z.live-=DT;if(z.live<=0)z.live=0;else if(Math.abs(W.x-z.x)<z.r&&W.st==='ok'&&W.y<6&&!W.safe)if(hit(S,.8,'zap'))W.safe=2.5}}S.z=S.z.filter(z=>z.t>0);
  for(const s of S.slab)if(s.ice>0)s.ice-=DT;
  for(const g of S.g){if(g.t>0)g.t-=DT;if(g.hop)g.hop=Math.max(0,g.hop-DT*1.3);if(g.to){const d=g.to-g.x;if(Math.abs(d)<4){g.x=g.to;g.to=0;if(hole(S,g.x)){const s=span(S,g.x);g.to=(s[0]>0?s[0]-.5:s[1]+1.5)*SL}}else g.x+=sgn(d)*210*DT}}
@@ -414,7 +416,7 @@ function mend(o){const B=blank();if(!o||typeof o!=='object'||o.v!==1)return B;co
  num('r',0,ROUND.length);num('tips',0,1e7);num('all',0,1e7);num('lose',0,99);num('fin',0,2);num('n',0,99999);num('best',0,99999);list('tools',TID);list('habits',HID);list('book',PID);list('seen',KID);list('hab',B.habits);B.hab=B.hab.slice(0,2);
  if(!B.tools.includes('parasol'))B.tools.unshift('parasol');B.tool=B.tools.includes(o.tool)?o.tool:'parasol';if(o.st&&typeof o.st==='object')for(const i in o.st)if(+i>=0&&+i<ROUND.length&&Number.isFinite(o.st[i]))B.st[+i]=o.st[i]&7;B.mute=o.mute===true;
  if(o.h&&typeof o.h==='object')for(const k in o.h)if(/^[a-z]{1,12}$/.test(k))B.h[k]=1;if(B.fin&&B.r<ROUND.length)B.r=ROUND.length;return B}
-const ease=B=>Math.min(4,B.lose);
+const ease=B=>Math.min(6,B.lose);
 /* writes an evening into the book; says what was new */
 function settle(B,S,i){const won=S.over==='won',s=stars(S),old=B.st[i]||0,out={won,stars:s,add:0,first:false,meets:[],tips:S.s.tips};for(const p in S.met)if(!B.book.includes(p)){B.book.push(p);out.meets.push(p)}
  if(won){out.bonus=S.g.reduce((a,g)=>a+(g.st==='sit'?g.d*3:0),0);out.tips+=out.bonus;B.lose=0;if(i>=0){out.add=bits(s&~old);B.st[i]=old|s;if(i===B.r){B.r++;out.first=true;out.tips+=10}out.tips+=out.add*5}else{B.n++;B.best=Math.max(B.best,S.s.tips)}}
@@ -653,11 +655,11 @@ function people(g,S){const s=V.s;S.g.forEach((q,i)=>{const near=S.o.filter(o=>(o
   else if(q.st==='fell'){g.translate(X(q.x),V.fy+20*s);g.scale(s,s);g.translate(0,Math.sin(T*3+i));limb(g,[-6,8,-14,0,-13+Math.sin(T*9)*3,-12],4,COAT[q.who]);face(g,{mood:3,look:Math.sin(T+i)*.8,up:1});HEAD[q.who](g)}
   else if(q.t<1){const u=(q.gt=(q.gt||0)+1/60);if(u<2.4){g.translate(X(q.x)+(q.x>S.L/2?1:-1)*u*110*s,V.fy);g.scale((q.x>S.L/2?1:-1)*s,s);const p=u*13;for(const d of[-1,1])limb(g,[d*2,-18,d*2+Math.sin(p+d*1.57)*6,-10,d*2+Math.sin(p+d*1.57)*10,-1],4.500,'i');shape(g,COAT[q.who],'M-9-15Q-10-34-1-35Q9-34 9-15Z');g.translate(0,-43);face(g,{mood:3,look:1});HEAD[q.who](g)}}
   g.restore()})}
-function me(g,S,o={}){const s=V.s,w=S.w,x=X(w.x),y=V.fy-w.y*s;const above=S.o.some(q=>q.st==='air'&&q.y<260&&Math.abs(q.x-w.x)<q.w+24),up=S.par>0||S.swing>0||S.net>0||S.hose>0||w.cheer>0;
+function me(g,S,o={}){const s=V.s,w=S.w,x=X(w.x),y=V.fy-w.y*s;const above=S.o.some(q=>q.st==='air'&&q.y<260&&Math.abs(q.x-w.x)<q.w+24),up=S.par>0||S.roof>0||S.swing>0||S.net>0||S.hose>0||w.cheer>0;
  g.save();if(w.safe>0&&(T*12|0)%2)g.globalAlpha=.55;g.translate(x,y);g.scale(s,s);
  const tool=S.tool,ready=S.cd<=0;
  waiter(g,{v:clamp(w.v/230,-1.2,1.2),run:runP,f:w.f,y:w.y,st:w.st,u:w.t,t:T,mood:w.st!=='ok'?2:above?0:w.cheer>0||S.over==='won'?1:0,look:above,arm:up?'up':S.sweep>0?'wide':'',hat:S.hat,blink:hash(Math.floor(T*2.3))>.93,
-  hold:(g,up)=>{if(tool==='parasol'&&S.par>0){const q=Math.min(1,(1.15-S.par)*9+.3);stamp1(g,'parasol',0,0,1.75*q,1.45)}else if(tool==='tray'&&S.swing>0)stamp1(g,'tray',0,2,1.5,1.3);else if(tool==='net'&&S.net>0)stamp1(g,'net',0,14,1.9,1.9);else if(tool==='parasol')stamp1(g,'parasol',2,4,.32,1,.25);else stamp1(g,tool,1,3,.52,.52)}});g.restore();
+  hold:(g,up)=>{if(!tool)return;if(tool==='parasol'&&S.par>0){const q=Math.min(1,(1.15-S.par)*9+.3);stamp1(g,'parasol',0,0,1.75*q,1.45)}else if(tool==='tray'&&S.swing>0)stamp1(g,'tray',0,2,1.5,1.3);else if(tool==='net'&&S.net>0)stamp1(g,'net',0,14,1.9,1.9);else if(tool==='tiles'&&S.roof>0)shape(g,'p','M-30-14L22-14L22-4L-30-4Z');else if(tool==='parasol')stamp1(g,'parasol',2,4,.32,1,.25);else stamp1(g,tool,1,3,.52,.52)}});g.restore();
  if(S.hose>0){g.strokeStyle=C.i;for(const[c,w1]of[[C.i,13],[C.b,8.5],[C.p,2]]){g.strokeStyle=c;g.lineWidth=w1*s;g.lineCap='round';g.beginPath();g.moveTo(x+4*s,V.fy-58*s);g.quadraticCurveTo(x+Math.sin(T*20)*4,V.fy-100*s,x+Math.sin(T*13)*5,Y(170));g.stroke()}puff('drop',x,Y(170),1,{v:120,c:['b'],l:.5})}
  /* how soon it is ready again */
  if(S.cd>0){const q=1-S.cd/S.cdm,bw=34*s;block(g,'i',x-bw/2,V.fy+17*s,bw,7*s,3.500*s,2);g.fillStyle=C.a;rr(g,x-bw/2+2,V.fy+17*s+2,(bw-4)*q,7*s-4,2*s);g.fill();me.r=0}else{me.r=(me.r||0)+1;if(me.r<22){g.strokeStyle=C.p;g.lineWidth=4;g.globalAlpha=1-me.r/22;g.beginPath();g.arc(x,y-34*s,(20+me.r*1.6)*s,0,7);g.stroke();g.globalAlpha=1}}}
@@ -712,7 +714,7 @@ try{const s=localStorage.getItem(KEY);if(s)B=mend(JSON.parse(s))}catch(e){B=blan
 function save(){try{localStorage.setItem(KEY,JSON.stringify(B))}catch(e){}}
 const playing=()=>!hidden&&!frozen&&((cur&&!cur.over&&!page)||(fin&&!page));
 let seed=(Date.now()^Math.random()*1e9)|0;
-function begin(i){fin=null;const again=i>=ROUND.length||i<0;curI=again?-1:i;const q=again?fresh(B.n,B.n*7919+B.lose+3):ROUND[i];layout();cur=start({round:q,seed:seed=(seed*31+7)|0,wide:V.n,tool:B.tool,habits:B.hab,ease:ease(B),first:i===0&&!B.st[0]});bitsOf=[];pops=[];banners=[];shownTips=0;aim=null;endT=0;acc=0;teach=null;shut();mNext=0;mStep=0;frozen=false;
+function begin(i){fin=null;const again=i>=ROUND.length||i<0;curI=again?-1:i;const q=again?fresh(B.n,B.n*7919+3):ROUND[i];layout();cur=start({round:q,seed:seed=(seed*31+7)|0,wide:V.n,tool:B.tool,habits:B.hab,ease:ease(B),first:i===0&&!B.st[0]});bitsOf=[];pops=[];banners=[];shownTips=0;aim=null;endT=0;acc=0;teach=null;shut();mNext=0;mStep=0;frozen=false;
  if(i!==0||B.st[0]){const h=HOUSE[q.h];banners.push({t:0,txt:q.n,sub:h.n+', '+h.sub.charAt(0).toLowerCase()+h.sub.slice(1)})}}
 function heard(S){for(const e of S.ev){const x=e.x!=null?X(e.x):0,y=e.y!=null?Y(e.y):V.fy,s=V.s;switch(e.e){
  case'tip':pop('+'+e.n,x,Math.min(y,V.fy-70*s)-(e.why==='meet'?26:0),e.n>9,e.why==='wish'||e.why==='meet'?'a':'');break;
@@ -773,11 +775,11 @@ function evenings(back){open('list',c=>{const hs=HOUSE.map((h,i)=>i),at=ROUND[Ma
  pages(c,hs,1,h=>{const box=el('div','house'),open1=ROUND.findIndex(r=>r.h===h)<=B.r;box.style.setProperty('--hw',PAL[HOUSE[h].id].w);put(box,el('h3','',open1?HOUSE[h].n:'Somebody else'),el('p','sub',open1?HOUSE[h].sub:'Still packing'));ROUND.forEach((r,i)=>{if(r.h!==h)return;const ok=i<=B.r,s=B.st[i]||0,b=btn('',()=>begin(i),'eve');put(b,el('b','',ok?r.n:'· · ·'),el('span','',ok?[1,2,4].map(q=>s&q?'●':'○').join(' '):''));b.disabled=!ok;if(ok)b.setAttribute('aria-label',r.n+', '+bits(s)+' of 3 cups. '+dare(r.d).say);box.append(b)});return box},at,'g1');if(B.fin)c.append(btn('An evening nobody has seen',()=>begin(99),'main'));c.append(btn('Back',back,B.fin?'':'main'))})}
 
 /* ---- the last box */
-function theEnd(){layout();cur=null;const S=start({round:ROUND[34],seed:5,wide:V.n,tool:B.tool,habits:[]});S.q=[];S.o=[];S.wt=1e9;S.t=S.Q.len;fin={S,t:0,ph:0,gx:0,door:0,girl:0,row:0,fam:[]};bitsOf=[];pops=[];banners=[];shut();aim=null;B.fin=Math.max(B.fin,1);save();frozen=false;S.w.x=S.L*.75;const c=S.L/2;fin.door=c;fin.meet=clamp(c-130,40,S.L-40);S.g.forEach(g=>{if(Math.abs(g.x-fin.meet)<44)fin.meet=clamp(g.x-SL*1.7,30,S.L-30)})}
+function theEnd(){layout();cur=null;const S=start({round:ROUND[34],seed:5,wide:V.n,tool:B.tool,habits:[]});S.q=[];S.o=[];S.wt=1e9;S.t=S.Q.len;fin={S,t:0,ph:0,gx:0,door:0,girl:0,row:0,fam:[]};bitsOf=[];pops=[];banners=[];shut();aim=null;B.fin=Math.max(B.fin,1);save();frozen=false;S.w.x=S.L*.75;const c=S.L/2;fin.door=c;fin.meet=clamp(c-130,40,S.L-40);S.g=[];S.over='won';S.tool=''}
 function endStep(dt){const f=fin,S=f.S,W1=S.w;f.t+=dt;S.next=9;const keep=S.t;S.t=1;const r=S.over;S.over='';step(S,aim);S.o=[];S.over=r;S.t=keep;S.ev.length=0;runP+=Math.abs(W1.v)*dt*.075;
  if(f.ph===0&&f.t>3.4){f.ph=1;f.t=0}else if(f.ph===1&&f.t>6.6){f.ph=2;f.t=0;f.girl=f.door;SND.star(1)}else if(f.ph===2){f.girl+=clamp(f.meet-f.girl,-70*dt,70*dt);if(Math.abs(f.girl-f.meet)<2&&Math.abs(W1.x-f.meet)<40){f.ph=3;f.t=0;W1.cheer=9;SND.wish();puff('star',X(f.meet),V.fy-70*V.s,18,{v:190,up:1,c:['a','p','b']});aim=null}}
- else if(f.ph===3&&f.t>2.2&&!page){f.ph=4;open('fin',c=>{put(c,(()=>{const q=el('div','pic');q.append(icon('box',0,74));return q})(),el('h2','','The last box'),el('p','','It was very light. In it was one cup, with your name on the bottom. They borrowed it nine years ago, the day they moved in.'),btn('Coffee for everybody',()=>{shut();f.ph=5;f.t=0;f.fam=[0,1,2,3,4].map(i=>({x:f.door,to:S.L*(.1+.2*i)+(i%2?10:-6),h:i,d:i*.5}));SND.win()},'main'))})}
- else if(f.ph===5){for(const p of f.fam)if(f.t>p.d)p.x+=clamp(p.to-p.x,-95*dt,95*dt);if(f.t>6.5&&!page){f.ph=6;B.fin=2;save();open('fin',c=>{put(c,el('h2','','The ninth floor is empty'),el('p','','Thirty-five evenings, '+total()+' cups, '+B.book.length+' meetings, and one very patient waiter.'),el('p','','There is already a sign in the window. Somebody is moving in. Then, sooner or later, out.'),btn('Another evening',()=>begin(99),'main'),nav(()=>{f.ph=5;f.t=6.4;shut()}))})}}}
+ else if(f.ph===3&&f.t>2.2&&!page){f.ph=4;open('fin',c=>{put(c,(()=>{const q=el('div','pic');q.append(icon('box',0,74));return q})(),el('h2','','The last box'),el('p','','It was very light. In it was one cup, with your name on the bottom. They borrowed it nine years ago, the day they moved in.'),btn('Coffee for everybody',()=>{shut();f.ph=5;f.t=0;f.fam=[0,1,2,3,4].map(i=>({x:f.door,to:[f.meet+40,f.meet+84,f.meet+150,f.meet+196,f.meet+240][i]*1,h:i,d:i*.5}));SND.win()},'main'))})}
+ else if(f.ph===5){f.girl+=clamp(f.meet-36-f.girl,-40*dt,40*dt);for(const p of f.fam)if(f.t>p.d)p.x+=clamp(p.to-p.x,-95*dt,95*dt);if(f.t>6.5&&!page){f.ph=6;B.fin=2;save();open('fin',c=>{put(c,el('h2','','The ninth floor is empty'),el('p','','Thirty-five evenings, '+total()+' cups, '+B.book.length+' meetings, and one very patient waiter.'),el('p','','There is already a sign in the window. Somebody is moving in. Then, sooner or later, out.'),btn('Another evening',()=>begin(99),'main'),nav(()=>{f.ph=5;f.t=6.4;shut()}))})}}}
 function endDraw(g,dt){const f=fin,S=f.S;C=PAL.last;g.setTransform(1,0,0,1,0,0);g.drawImage(back('last'),0,0);g.setTransform(DPR,0,0,DPR,0,0);const s=V.s,u=Math.min(s,1.25),cx=Math.floor(S.n/4)*2*SL+SL,wx=X(cx),cw=54*u,ch=54*u;
  const pane=(y,lit)=>{block(g,lit?'a':'i',wx-cw/2,y-ch,cw,ch,3)},girl=(x,y,z,box)=>{g.save();g.translate(x,y);g.scale(z,z);const v=f.ph===2&&Math.abs(f.girl-f.meet)>2?1:0;for(const d of[-1,1])limb(g,[d*3,-12,d*3,-6,d*3+Math.sin(T*11+d*1.57)*6*v,-1],4,'p');shape(g,'b','M-9-8L-6-27Q0-31 6-27L9-8Z');g.save();g.translate(0,-36);face(g,{mood:1,look:.4,blink:hash(Math.floor(T*2))>.92});HEADS[2](g);g.restore();if(box){limb(g,[-6,-24,-10,-16,-6,-14],3.500,'b');limb(g,[6,-24,10,-16,6,-14],3.500,'b');g.translate(0,-6);g.scale(.8,.8);print(g,ART.box,{halo:C.p})}g.restore()};
  windows(g,S);pane(V.wy,f.ph===0);if(f.ph===0){g.save();rr(g,wx-cw/2,V.wy-ch-20,cw,ch+20,2);g.clip();g.translate(wx,V.wy+4);g.scale(u,u);mover(g,{head:2,mood:f.t>1.8?1:0,look:Math.sin(f.t*2.4)*.9*(f.t>1&&f.t<2.6?1:0),coat:'b'});g.restore();stamp(g,'box',wx+4,V.wy-(f.t>2.4?(f.t-2.4)*9:0),u*.95)}block(g,'p',wx-cw/2-8*u,V.wy,cw+16*u,7*u,2);
@@ -785,7 +787,7 @@ function endDraw(g,dt){const f=fin,S=f.S;C=PAL.last;g.setTransform(1,0,0,1,0,0);
  ground(g,S);people(g,S);
  if(f.ph>=2){const x=X(f.girl);girl(x,V.fy,s,f.ph===2);if(f.ph===2&&Math.abs(f.girl-f.meet)<3){const b=Math.sin(T*5)*3;ink(g,3);g.fillStyle=C.a;g.beginPath();g.moveTo(x-9*s,V.fy-(64+b)*s);g.lineTo(x+9*s,V.fy-(64+b)*s);g.lineTo(x,V.fy-(52+b)*s);g.closePath();g.fill();g.stroke();if(f.t>4&&aim==null)hand(g,lerp(X(S.w.x),x,clamp((T*.5%1)*1.3,0,1)),V.fy-14*s,0,.8)}}
  for(const p of f.fam)if(f.t>p.d||f.ph>5){const v=Math.abs(p.to-p.x)>1?1:0;g.save();g.translate(X(p.x),V.fy);g.scale(s,s);for(const d of[-1,1])limb(g,[d*3,-18,d*3,-9,d*3+Math.sin(T*11+p.h+d*1.57)*8*v,-1],4.500,'i');shape(g,['a','b','p','b','a'][p.h],'M-10-15Q-11-36 0-37Q11-36 10-15Z');g.save();g.translate(0,-45);face(g,{mood:1,look:Math.sin(T+p.h)*.6});HEADS[[0,1,3,4,5][p.h]](g);g.restore();if(!v){limb(g,[6,-31,14,-26,13,-34],4,['a','b','p','b','a'][p.h]);shape(g,'p','M8-42L18-42Q18-34 15-34L11-34Q8-34 8-42Z',1.8)}g.restore()}
- me(g,S);if(f.ph>=3){const W1=S.w;g.save();g.translate(X(W1.x)+10*s,V.fy-72*s);g.scale(s*1.2,s*1.2);shape(g,'p','M-7-10L7-10Q7 0 3 0L-3 0Q-7 0-7-10Z',2);shape(g,'a','M-7-7L7-7L6.300-4L-6.300-4Z',.8);g.restore()}
+ me(g,S);if(f.ph>=3){const W1=S.w;g.save();g.translate(X(W1.x)+4*W1.f*s,V.fy-66*s);g.scale(s*1.2,s*1.2);shape(g,'p','M-7-10L7-10Q7 0 3 0L-3 0Q-7 0-7-10Z',2);shape(g,'a','M-7-7L7-7L6.300-4L-6.300-4Z',.8);g.restore()}
  drawBits(g,dt);frameLine(g)}
 
 /* ---- touch. A tap uses what is carried. A slide sideways, or a finger that stays, calls the waiter over. Up and down is never ours. */
