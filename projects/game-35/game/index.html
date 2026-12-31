@@ -266,7 +266,7 @@ const EXTRA={cake:{n:'The cake',slide:1,heavy:1},slice:{n:'Cake slice',wedge:12,
 
 /* ---- the claw: four things it can do ---- */
 const canHold=(S,id)=>{if(S.numb>0||S.ph!=='go')return false;if(id==='wheel')return true;if(S.slots.includes(id))return!(S.cat&&S.cat.st==='lie'&&S.cat.on===id);if(id==='wasp')return!!S.wasp&&S.wasp.st!=='jam';if(id==='thief')return!!S.thief&&S.thief.st!=='off';if(id==='cat')return!!S.cat&&S.cat.st!=='off';return!!get(S,id)};
-const grab=(S,id)=>{if(S.held)drop(S);if(!canHold(S,id))return false;S.held=id;S.heldT=0;
+const grab=(S,id)=>{if(S.held)drop(S);if(!canHold(S,id))return false;S.held=id;S.heldT=0;const g0=S.wedge;S.undo=g0?{g:g0,w:S.w,cat:S.cat&&S.cat.st,th:S.thief&&S.thief.st}:null;
  if(id==='wheel'){if(S.wedge)unwedge(S,1);S.held='wheel';S.w0=S.w}
  else if(id==='wasp'){S.wasp.st='out';S.wasp.t=0;S.wasp.again=S.wasp.n>0?6:9;S.held=null;say(S,'shoo')}
  else if(id==='thief'){const f=S.thief;f.poke=(f.poke||0)+1;S.held=null;if(f.k==='gull'||f.poke>1){f.st='off';f.t=0;say(S,'shoo',{big:1})}else say(S,'tickle')}
@@ -286,7 +286,10 @@ const drop=S=>{const id=S.held;if(!id)return;S.held=null;say(S,'drop',{id});cons
   if(h.lure){l.x=.5;say(S,'put');return}}
  l.x=free(S,l.x,l);l.hx=l.x;say(S,'put')};
 /* the feed took the finger away: everything as if the touch had not been */
-const cancel=S=>{const id=S.held;if(!id)return;S.held=null;const l=get(S,id);if(l){l.x=free(S,l.from,l)}};
+const cancel=S=>{const id=S.held;if(!id)return;S.held=null;const l=get(S,id),u=S.undo;S.undo=null;
+ /* what was stuck in the wheel goes back, when the touch was too short to mean it */
+ if(u&&!S.wedge&&S.heldT<.6&&u.g.t>S.heldT){S.wedge=u.g;S.w=u.w;const k=S.loose.find(l=>l.id===u.g.id);if(k){k.x=.5;k.pop=0}if(u.g.id==='cat'&&S.cat)S.cat.st=u.cat;if(u.g.id==='octo'&&S.thief)S.thief.st=u.th;return}
+ if(l)l.x=free(S,l.from,l)};
 const unwedge=(S,self)=>{const g=S.wedge;S.wedge=null;if(!g)return;const l=S.loose.find(l=>l.id===g.id);if(l){l.x=free(S,S.held===g.id?.5:.5+(l.from>.5?.16:-.16),l);l.pop=1}if(g.id==='octo'&&S.thief){S.thief.st='off';S.thief.t=0}if(g.id==='cat'&&S.cat){S.cat.st='off';S.cat.t=0}say(S,'pop',{self})};
 const give=(S,f,l)=>{l.gone=9;l.back=l.from;f.st='off';f.t=0;f.fed=1;S.owe=5;say(S,'give');trick(S,'feed')};
 const wipe=(S,a,b,k)=>{const lo=Math.min(a,b)-.05,hi=Math.max(a,b)+.05;let did=0;for(let i=0;i<CELLS;i++){const c=(i+.5)/CELLS;if(c>=lo&&c<=hi&&S.grime[i]>0){did+=S.grime[i]*k;S.grime[i]=Math.max(0,S.grime[i]-k)}}if(did>.05)say(S,'wipe',{did})};

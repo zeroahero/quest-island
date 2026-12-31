@@ -43,7 +43,8 @@ else {
   if (R.TRIPS.length !== 32) bad.push('there should be 32 trips');
   for (const x of [null, 5, [], {}, { v: 9 }, { v: 1, done: 7, kit: [1, 'no'], own: null, pos: { horn: 99 }, use: 77 }]) try { R.mend(x); } catch (e) { bad.push('a damaged save breaks it: ' + e.message); }
   // the hand takes nothing with it when the feed takes the finger
-  const S = R.launch(R.fresh(3), R.TRIPS[3]); for (let i = 0; i < 300; i++) R.step(S); R.grab(S, 'wheel'); R.move(S, .5); R.cancel(S); if (S.held) bad.push('a finger that was taken away still holds something');
+  const S = R.launch({ ...R.fresh(3), kit: ['sandwich'] }, R.TRIPS[3]); for (let i = 0; i < 300; i++) R.step(S); R.grab(S, 'wheel'); R.move(S, .5); R.cancel(S); if (S.held) bad.push('a finger that was taken away still holds something');
+  R.grab(S, 'sandwich'); const l = S.loose.find(l => l.id === 'sandwich'); if (l) { R.move(S, .5); R.drop(S); R.grab(S, 'wheel'); R.cancel(S); if (!S.wedge) bad.push('a swipe that began on the wheel cost the player the sandwich'); }
 }
 console.log(bad.length ? 'FAILED\n' + [...new Set(bad)].join('\n') : 'ok: ' + s.length + ' characters');
 process.exit(bad.length ? 1 : 0);
