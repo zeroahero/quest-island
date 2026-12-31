@@ -1,0 +1,60 @@
+{
+ "reviewer": "break-game29",
+ "summary": "Played One Ball of Wool on upright phone (390x844) and laptop (1280x800), reaching Day 4 (through Nights 1-3, including the two-choice wool ball, moths, and the Night 3 snagging thread) and inspecting all four pages of the Knitting Bag, reload/leave-return persistence, mute persistence, board expansion, and keyboard/mouse controls. Did not reach Night 4's climax/ending, complete any of the 25 crafting recipes, or purchase and test the 9 Knitting Bag tools in active play.",
+ "notes": "1. On the opening phone screen, I saw the pointing hand over the green ball of wool and immediately understood I should tap it. 2. Tapping the ball pulled out a Meadow tile and showed four '+1' dashed slots around the character with the hand pointing to the top slot, so I tapped it to stitch the tile on and watched my yarn counter go from 0 to 1. 3. I first felt I had done well on the second pull (Pond), when I spotted '+3' on the slots bordering Meadow compared to '+1' elsewhere, placed it for '+3', and saw the character hop over and my yarn jump to 4. 4. I was unsure what the unlabeled bottom-right wool-ball-with-arrow button did (I didn't know if it rotated, swapped, or discarded; tapping it removed the Lamp and quietly added +2 yarn). 5. I was unsure what the 4 dots under the 6 'V' stitches represented, and when dusk fell I didn't know whether the floating 'x2' purple moth could be tapped or was a warning. 6. Opening the Knitting Bag showed 9 tools starting at 40 yarn when I only had 4, and when the 6 stitches ran out and a big cream button appeared at the bottom, I wasn't sure what it would trigger until I tapped it and night began.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Day 1 to Day 4 / Nights 1-3",
+   "line": null,
+   "title": "Rewinding every tile lets a player passively farm yarn and 'Not a stitch lost' bonuses across Nights 1-3 without building or defending",
+   "scenario": "Start a new game on phone or laptop. On Day 1, tap the wool ball to pull a tile, then tap the bottom-right rewind button to convert it into +2 yarn. Repeat for all 6 stitches (12 yarn, 0 tiles placed), then tap the big cream button to start Night 1 and do nothing. Repeat on Day 2 and Day 3. What I saw: Because only the starting Heart tile exists and the character stays on it, the Heart tile survives every night unattended (including the Night 3 snagging thread), awarding 'Not a stitch lost +7' plus tile yield each morning—reaching 20 yarn by Day 2, 44 yarn by Day 3 (enough for the first tool), and 68 yarn by Day 4 without placing a tile or tapping a threat. What I expected: Rewinding every tile should not grant a flawless-defense bonus or safely out-earn/match active play while ignoring night threats.",
+   "pictures": [
+    "break-game29-1.png",
+    "break-game29-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "The knitting bag modal (phone and laptop)",
+   "line": null,
+   "title": "Pagination buttons jump vertically by 60-80 px between pages, causing a second tap in the same spot to close the bag",
+   "scenario": "Open the Knitting Bag (bottom-left basket button) on phone (390x844) or laptop. Tap the '>' (Next) button on Page 1 ('Tools', located at y=437 on phone), then tap the exact same spot again to advance to Page 3. What I saw: Because the sheet resizes to fit each page's row count, '>' jumps up 62 px to y=375 on Page 2 ('Made so far: 0 of 25'), down 80 px to y=455 on Page 3 ('Who lives here'), and back up to y=375 on Page 4 ('What is in the ball'). Tapping where '>' was on Page 1 hits the dark backdrop outside the shrunken Page 2 dialog and immediately closes the Knitting Bag (and a third tap in the same spot pulls a tile from the wool ball underneath). What I expected: A consistent modal height or fixed-position pagination bar so players can tap '>' repeatedly without it moving out from under their thumb or cursor.",
+   "pictures": [
+    "break-game29-3.png",
+    "break-game29-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Dusk / tile placement (phone)",
+   "line": null,
+   "title": "Night moth-count warning badge ('x3') overlaps the top placement slot and tutorial hand",
+   "scenario": "On phone (390x844), advance to dusk on Day 2 while still on the single starting tile (1 stitch remaining) and pull a tile so the four placement slots appear. What I saw: The translucent purple moth warning badge ('x3') floated directly behind the top dashed placement slot's '+2' pill and the pointing hand, obscuring the 'x3' label. What I expected: The night threat preview badge should be positioned clear of active placement slots and tutorial overlays.",
+   "pictures": [
+    "break-game29-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Laptop gameplay (1280x800)",
+   "line": null,
+   "title": "Keyboard controls are half-wired: Space pulls a tile, but arrow keys and Enter cannot select or place it",
+   "scenario": "Open the game on laptop (1280x800). Press Space to pull the first Meadow tile, then press ArrowUp (or other arrow keys) and Enter to try to place it on a slot. What I saw: Space pulls a tile from the ball and Escape closes the Knitting Bag, but arrow keys and Enter have no effect on placement slots or rewinding, forcing the player back to the mouse. What I expected: Either full keyboard support (moving between slots with arrows and confirming with Enter/Space, plus a rewind key) or consistent pointer-only canvas input."
+  },
+  {
+   "severity": "low",
+   "file": "Day phase (phone and laptop)",
+   "line": null,
+   "title": "Tapping empty sky when no tile is held pulls from the wool ball",
+   "scenario": "During the day with no tile held (e.g., after placing or rewinding a tile), tap empty sky away from the wool ball (such as 85,390 on phone). What I saw: The tap immediately pulls the next tile from the wool ball and spends a stitch, even though the tap was far from the ball. This also causes accidental pulls right after the Knitting Bag closes unexpectedly from the jumping Next button. What I expected: Only tapping the wool ball itself should pull a tile, while taps on empty sky should be ignored."
+  },
+  {
+   "severity": "nit",
+   "file": "Day placement phase (phone and laptop)",
+   "line": null,
+   "title": "Bottom-right rewind button has no label or '+2' yarn indicator",
+   "scenario": "Pull any tile from the wool ball and inspect the circular green-ball-with-arrow button at the bottom right. What I saw: The button has no text label, tooltip, or '+2' yarn icon, so it is unclear whether it rotates, swaps, or discards the tile until you tap it and notice the top-left yarn counter increase by 2. What I expected: A small '+2' yarn badge or brief label so newcomers immediately understand what the button does."
+  }
+ ]
+}

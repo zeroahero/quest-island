@@ -1,0 +1,91 @@
+{
+ "reviewer": "visual-game29",
+ "summary": "Reviewed all 12 staged pictures and played live on phone (390x844) and laptop (1280x800) through the initial start screen, Day 1 pulling/placing, dusk moon-button transition, Night 1 (caption, moths, unravelling), Dawn/Day 2, and all four pages of the Knitting Bag modal (Tools, Made so far, Who lives here, What is in the ball). Did not reach a loss/game-over screen (if any), purchased-tool activation states, or laptop versions of the late-game Night encounters and the 'It fits.' ending.",
+ "notes": "Three changes that would lift the look the most: (1) Reserve safe vertical camera margins on both 1280x800 laptop and late-game phone nights so tile names never collide with the top of the quilt, the giant sheep is framed cleanly below the top HUD without clipping its head, and large moth counts use a compact badge instead of a 17-circle row; (2) Give the Knitting Bag modal a fixed, vertically centered height with the red wool icon on price buttons and inline adjacency icons so pagination arrows never jump under the player's finger/cursor; (3) Polish the remaining craft seams—inset the dusk moth warning away from the screen edge and placement slots, tuck the wool ball cleanly away when the choice tray is open, and give the sheep's legs and neck on the 'It fits.' finale the same stitched/felted texture as its face and blanket.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Laptop (1280x800) late-game Day phase (staged-12.png)",
+   "line": null,
+   "title": "Selected patch label overlaps the top of the quilt on laptop",
+   "scenario": "Play to a tall late-game quilt on a 1280x800 laptop during the Day phase with a tile selected in the tray. At top-center (below the stitch counters, around y=65-85px), the white serif label 'Cuckoo clock' sits directly on top of the upper row of knitted patches (overlapping the mushroom caps and cuckoo clock roof), while the bottom fringe and '+3'/'6' slots crowd the choice tray. On laptop this makes the patch name harder to read and makes the quilt feel cramped vertically despite wide empty sky on both sides.",
+   "pictures": [
+    "visual-game29-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Phone (390x844) late-game Night phases (staged-7.png, staged-10.png)",
+   "line": null,
+   "title": "Top Night HUD crowds corner pills with 17 moth circles and cuts across the giant sheep's face",
+   "scenario": "Reach late-game Night waves on a 390x844 phone. In visual-game29-2.png (top center), the 17 white moth circles stretch nearly wall-to-wall between the score pill ('1449') and the sound button with only a few pixels to spare. In visual-game29-3.png (top center), the looming giant sheep's forehead is cropped by the top edge of the viewport and the moon-to-sun progress bar cuts straight across its eyes and snout. This diminishes the climax's big visual reveal and makes large moth counts hard to read at a glance.",
+   "pictures": [
+    "visual-game29-2.png",
+    "visual-game29-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Knitting Bag modal on phone and laptop (Pages 1-4)",
+   "line": null,
+   "title": "Knitting Bag modal changes height on every page, shifting pagination arrows under the player's finger",
+   "scenario": "Tap the bottom-left knitting bag button and page forward from 'Tools' to 'Made so far', 'Who lives here', and 'What is in the ball' (shown on phone in visual-game29-4.png vs visual-game29-5.png; identical behavior on laptop). The modal is anchored near the top and shrinks/grows with each page's grid, moving the '<' and '>' buttons vertically between y=437 (Page 1), y=375 (Page 2), y=455 (Page 3), and y=375 (Page 4). When a player taps '>' repeatedly, the button jumps 62px upward out from under their thumb or cursor so the next tap hits the dimmed backdrop and accidentally closes the bag.",
+   "pictures": [
+    "visual-game29-4.png",
+    "visual-game29-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Dusk transition on phone (390x844) and laptop (1280x800)",
+   "line": null,
+   "title": "Dusk moth preview ('x2') is clipped at the right screen edge and overlaps right-side placement slots",
+   "scenario": "Reach the last stitch of Day 1 (or the dusk moon-button state) on phone or laptop. On the mid-right edge of visual-game29-6.png (phone), the hovering 'x2' moth preview sits directly behind the active '★ +1' placement slot and has its right wing cut off by the viewport edge; even on 1280px laptop (visual-game29-7.png, far right edge), the moth's right wing is clipped off-screen. This makes the incoming night warning look cut off and visually clashes with playable board slots on phone.",
+   "pictures": [
+    "visual-game29-6.png",
+    "visual-game29-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Day phase tile choice tray on phone and laptop (staged-2.png)",
+   "line": null,
+   "title": "Ball of wool is half-cropped at the bottom edge and awkwardly buried behind the center tile",
+   "scenario": "Pull patches from the ball of wool during the Day phase on phone or laptop. At bottom-center of visual-game29-8.png (beneath the middle pink button patch), the faded ball of wool drops so its lower third is sliced off by the bottom viewport edge while its upper edge sticks out behind the center choice tile. Rather than feeling cleanly stowed away, the game's signature prop looks accidentally trapped behind the tray.",
+   "pictures": [
+    "visual-game29-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Ending screen 'It fits.' on phone (staged-11.png)",
+   "line": null,
+   "title": "Sheep's legs and neck on the finale screen look flat and untextured next to the stitched craft art",
+   "scenario": "Reach the 'It fits.' ending screen (visual-game29-9.png). Directly beneath the richly knitted blanket (center, y=510-600px) and under the sheep's stitched chin, the four legs are rendered as smooth flat brown rounded rectangles with vector highlights and the neck is a plain untextured beige crescent. At the emotional payoff of the game, this sudden drop in craft texture makes the finale feel slightly less finished than the rest of the world.",
+   "pictures": [
+    "visual-game29-9.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Knitting Bag modal: Tools and 'What is in the ball' pages",
+   "line": null,
+   "title": "Tool price button lacks the wool currency icon and adjacency icon floats far from its text",
+   "scenario": "Open the Knitting Bag to 'Tools' (visual-game29-4.png, mid-right '40' button) and 'What is in the ball' (visual-game29-10.png, lower description row). On Tools, the disabled buy button displays only a bare white '40' on tan with no red wool-loop currency icon to tie it to the top-left counter. On 'What is in the ball', '+1, and more beside' sits on the left while the blue water-drop icon it refers to floats isolated on the far right, making the sentence initially read as truncated.",
+   "pictures": [
+    "visual-game29-4.png",
+    "visual-game29-10.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Laptop (1280x800) Day phase bottom HUD (staged-12.png)",
+   "line": null,
+   "title": "Knitting bag button sits isolated in the far bottom-left corner away from the centered tray",
+   "scenario": "View the Day phase on a 1280x800 laptop (visual-game29-1.png, bottom row). While the 3-tile tray, pincushion, and reroll buttons are tightly grouped near bottom-center, the knitting bag button sits alone in the far bottom-left corner across ~440px of empty sky. Compared to the cohesive phone layout, the bottom bar feels slightly lopsided and requires a long mouse sweep to open the bag.",
+   "pictures": [
+    "visual-game29-1.png"
+   ]
+  }
+ ]
+}

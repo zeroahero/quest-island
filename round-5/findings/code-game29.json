@@ -1,0 +1,69 @@
+{
+ "reviewer": "code-game29",
+ "summary": "Read the entire single-file game game/index.html (lines 1-814), including all simulation rules, rendering, audio, save/load, and input handling; did not read briefs/, base/, or change.diff.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 144,
+   "title": "Cable pattern advertises 'Pulls come in twos, days are shorter' but only shortens days",
+   "scenario": "After completing a world and starting a Cable square (S.pat === 3), dayPulls (line 152) subtracts 2 pulls per day (4 instead of 6), but S.pat === 3 is never checked anywhere else. choices, pull, and place still hand out the normal number of choices and end the hand after sewing a single patch, so the player gets shorter days with none of the advertised double-pull rule."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 157,
+   "title": "The Sheep creature can be permanently locked out of a world",
+   "scenario": "draw (line 167) adds 'sheep' to S.seen as soon as the sheep patch enters the queue S.q, and weights (line 157) permanently removes 'sheep' from the ball once S.seen.includes('sheep'). If the player uses the sheep patch to upgrade a Green patch such as Meadow (place skips settle(S,'sheep',k) when w.up is true at line 208), tucks it, picks another patch from the same 2- or 3-patch hand (every pull on Moss/Lace/Cable since tape starts at 1), or advances past Yarn 1 while 'sheep' is still sitting in S.q (cleared in dawn), no sheep patch can ever be drawn again and CR.sheep can never move in for the rest of that world."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 738,
+   "title": "Throwing wool off the sides for The Cat animates off-screen, and wide cloths block side-edge throws",
+   "scenario": "During The Cat visitor night, tapping empty space beside the cloth (including where the hint hand points at [34, lowY()-10] or [W-34, lowY()-10]) hits the else branch of act, which passes y = -9 to tapAt whenever 0 <= c[1] <= 10. tapAt emits 'throw' and 'vgot' at (x, -9), which maps via at_ to hundreds of pixels above the top of the viewport, so the thrown wool ball, the chasing paw (D.toss), and the particle burst play off-screen. In addition, on a narrow portrait phone once the cloth spans columns 0-6, nearest (radius 56*cam.z+6) captures taps near the left/right edges as patch taps instead of off-edge throws, preventing wool throws beside edge patches."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 216,
+   "title": "Hedgehog and Hare wishes break after they move to mend a patch at night",
+   "scenario": "newWish (line 215) stores the creature's tile k: f.k in S.wish. If Hedgehog or Hare has an unfulfilled wish and then moves to a new tile f.k = b while mending at night (help, line 301), S.wish.k is never updated. The next day, critter draws the wish bubble above the creature at its new f.k, but grant (line 216) still checks adjacency to the old w.k, so sewing the requested family next to the creature does nothing."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 725,
+   "title": "Early vertical swipe during The Unpicker loses progress/HP, and swiping on the bag backdrop closes it",
+   "scenario": "On pointerdown during night (down, line 725), S.hold is set immediately before the 0.25 s vertical-swipe check in move (line 726). If The Unpicker is in its brace state (visit, line 313), step reduces V.got and advances V.b (potentially triggering hurt(S,V.c,1)) before undo() cancels the swipe, and undo() does not restore that loss. Separately, #sheet (line 763) and the HUD/bag buttons use click with touch-action: none, so an up/down swipe on the knitting bag backdrop still fires click and closes the bag (and a short vertical swipe contained inside #bag or #snd still triggers the button)."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 754,
+   "title": "Knitting bag hides the yarn requirement for Mouse, Owl, Snail, Fox, and Hare",
+   "scenario": "In the 'Who lives here' page, tapping an undiscovered creature displays only its patch count (e.g. H x6 for Mouse, T x5 for Owl, W x7 for Snail, N x6 for Fox, G x10 for Hare) without showing the yarn requirement in CR (S.y >= 2..6, lines 122-127). A player who satisfies the displayed count in an earlier yarn sees nothing happen at dawn with no indication why."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 540,
+   "title": "Damaged localStorage saves can slip past good(s) and crash the game loop",
+   "scenario": "good(s) does not check that s.plan.o is an array when s.ph === 'night', that s.since is an object and s.seen is an array, that s.y is an integer 1..7, that s.pat is 0..3, or that s.V.k is a known visitor. A partially corrupted save with any of these flaws passes good(s) and throws a TypeError in step, draw, or paint instead of falling back to fresh()."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 200,
+   "title": "Pincushion allows tucking unwanted patches from every pull for free loops",
+   "scenario": "When Pincushion is owned and empty, the player can select an unwanted patch in a 2- or 3-patch hand, tap Pin (pinIt removes it from S.hand.o into S.pin), tap Pin again to select S.pin, and tap Tuck (tuck, line 202 grants 1+S.y loops and clears S.pin without ending the hand). Repeating this for each extra patch gives free loops on every pull while still sewing the chosen patch."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 741,
+   "title": "Left/Right arrow keys throw an error when a pulled patch has no valid placements",
+   "scenario": "With a hand open after 0.24 s on a full board where offers() returns [] (no empty slots and no valid upgrade or cover), pressing ArrowLeft or ArrowRight computes (keyI + +/-1 + 0) % 0 = NaN and reads o[NaN].k, throwing an unhandled TypeError."
+  }
+ ]
+}
