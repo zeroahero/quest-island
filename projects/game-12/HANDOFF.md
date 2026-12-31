@@ -1,5 +1,7 @@
 NOT READY
 
+Where it stands on 31 December 2026: feature complete. Left to do: a full bot play to the ending on this exact version, then an outside review. Gemini has been sent nothing yet.
+
 # Lost and Legged (game-12)
 
 Run off with the luggage that runs.
@@ -16,7 +18,9 @@ Run off with the luggage that runs.
 
 ## Who has looked at it
 
-@@WHO@@
+- Only the builder and the builder's bots, on earlier versions. No outside review has happened yet.
+- The builder was stopped before writing down the last test results. Treat the times and win rates of this version as not measured, and play it to its ending once more with a bot.
+- After the stop: the page opened, took drags and reloaded at 390 x 844 and 1280 x 800 with no page errors.
 
 ## What is weak
 
