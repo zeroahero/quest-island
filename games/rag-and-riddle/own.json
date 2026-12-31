@@ -42,6 +42,11 @@
    "find": "av-Math.max(104,Math.min(132,av*.26))",
    "put": "av-Math.max(H<600?84:104,Math.min(132,av*.26))",
    "why": "on a short screen the board was only a few dots wide"
+  },
+  {
+   "find": "W=Math.round(iw>ih*.72?",
+   "put": "W=Math.round(iw>500&&iw>ih*.72?",
+   "why": "on a short phone the picture was a narrow column"
   }
  ]
 }

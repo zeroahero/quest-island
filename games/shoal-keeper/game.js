@@ -876,6 +876,7 @@ requestAnimationFrame(frame);
 // Shoal keeper: what the feed needs to know (see shared/page.js). Written by hand: bring.mjs only makes sure the names in own.json's "uses" are still in the game.
 Page.own({
  save,
+ mirror:true,
  button:'#mute',
  muted:()=>opt.mute,
  still:'#sheet, #over.fin', // a gift card opens in the middle of steering, so a stroke must not change the game there
