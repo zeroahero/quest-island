@@ -1099,8 +1099,9 @@ let saveIn=5;
 const cardsStep=dt=>{const c=cards;if(!c)return;c.t+=dt;while(c.n<3&&c.t>c.n*.17+.02){snd('card',c.v[c.n],c.n);c.n++}if(c.n===3&&c.t>.6){c.n=4;const q=c.sum;snd('pay',q);coinFly(c.pay);if(q>=12){snd('clap',q>=24?46:q>=18?26:10);clapT=q>=24?2.4:1}if(q>=20){snd('ooh');bits(200,50,(q-16)*4,'c',CONF,160+q*5,1.8)}if(q>=27){snd('fanfare',1);if(!calmFx)flash=.5}if(c.best)news('Best show in this room','A new record: '+Math.min(30,c.sum)+' points')}if(c.t>2.9)cards=null};
 
 /* ---------- hands on the room */
-/* A swipe up or down is never the game's: the moment one shows, whatever was held is let go and the touch is forgotten. A mouse has the wheel for that */
-const SLOP=8,sideways=(q,e)=>{if(q.c)return true;const dx=Math.abs(e.clientX-q.x),dy=Math.abs(e.clientY-q.y);if(Math.max(dx,dy)<SLOP)return null;if(e.pointerType!=='mouse'&&dx*.95<=dy)return false;q.c=1;return true};
+/* A swipe up or down is never the game's: the moment one shows, whatever was held is let go and the touch is forgotten. A mouse has the wheel for that.
+   Once a finger has rested a moment it is holding something, and a thumb that drifts lets nothing go: from then on only pointercancel says it was a swipe */
+const SLOP=8,RESTED=250,sideways=(q,e)=>{if(q.c)return true;const dx=Math.abs(e.clientX-q.x),dy=Math.abs(e.clientY-q.y);if(Math.max(dx,dy)<SLOP)return null;if(e.pointerType!=='mouse'&&dx*.95<=dy)return performance.now()-q.t<RESTED?false:dx>=SLOP?(q.c=1,true):null;q.c=1;return true};
 const ptr=new Map();let pressed=false,tuckId=null,grabId=null,look=null,lastXY=null;
 const chand=(p)=>s.R.chand&&hyp(p.x-200,p.y-34)<46,LEV={x:372,y:404},levHit=p=>s.demo&&ACTS[s.demo.act].lever&&hyp(p.x-LEV.x,p.y-LEV.y)<46;
 const down=e=>{if(e.button>0||sheetOn||cardOn||fin)return;wake();e.preventDefault();const p=toRoom(e);lastXY=p;try{cv.setPointerCapture(e.pointerId)}catch(q){}
@@ -1117,7 +1118,7 @@ const down=e=>{if(e.button>0||sheetOn||cardOn||fin)return;wake();e.preventDefaul
  if(q&&(q.l<3||!it)){if(!grabId){const gq=grab(s,p.x,p.y);if(gq){grabId=e.pointerId;ptr.set(e.pointerId,{k:'g',t:performance.now(),x:e.clientX,y:e.clientY,far:0,d:q.d});snd('squeak',q.d.id);return}}}
  if(it){tapItem(s,it);return}
  if(!grabId){const gq=grab(s,p.x,p.y);if(gq){grabId=e.pointerId;ptr.set(e.pointerId,{k:'g',t:performance.now(),x:e.clientX,y:e.clientY,far:0,d:gq.d||null});return}}
- if(p.y>-10&&p.y<RH+30){s.tuck=true;tuckId=e.pointerId;s.hands=s.t;ptr.set(e.pointerId,{k:'t',x:e.clientX,y:e.clientY})}};
+ if(p.y>-10&&p.y<RH+30){s.tuck=true;tuckId=e.pointerId;s.hands=s.t;ptr.set(e.pointerId,{k:'t',t:performance.now(),x:e.clientX,y:e.clientY})}};
 const move=e=>{const p=toRoom(e);lastXY=p;if(s.build){buildMove(e,p);return}const q=ptr.get(e.pointerId);if(!q)return;const w=sideways(q,e);if(w===false){cancel(e);return}if(q.k==='g'&&w){q.far=Math.max(q.far,hyp(e.clientX-q.x,e.clientY-q.y));moveGrab(s,p.x)}};
 const cancel=e=>{if(s.build){buildCancel(e);return}const q=ptr.get(e.pointerId);ptr.delete(e.pointerId);if(tuckId===e.pointerId){s.tuck=false;tuckId=null}if(q&&q.k==='g'){grabId=null;letGo(s)}};
 const up=e=>{if(s.build){buildUp(e);return}const q=ptr.get(e.pointerId);ptr.delete(e.pointerId);if(tuckId===e.pointerId){s.tuck=false;tuckId=null}if(!q||q.k!=='g')return;grabId=null;const quick=performance.now()-q.t<260&&q.far<10;if(quick&&q.d&&s.grab){const d=q.d,air=d.air>.1;s.grab=null;d.held=false;if(!air&&d.mode==='limp'&&d.ground>.02&&!d.hang&&Math.abs(d.ang)<.5&&!d.seam){d.mode='rise';d.rt=.5;d.r0=d.leg*.85}pat(s,d);if(s.m.tut===2&&d.patched)s.m.tut=3}else release(s)};
@@ -1205,7 +1206,7 @@ const moveItem=(i,x,y,f)=>{s.balls=s.balls.filter(b=>!i.mine.includes(b));s.crat
 /* the places up and down where a thing can hang or stand, lowest first. Lift takes the next free one */
 const rungs=i=>{const K=ITEMS[i.k],o=[];if(K.m==='ceil')return o;if(K.m==='floor'){o.push(RH);for(const h of s.R.shelf)if(snap(i.k,i.x,h[1]-K.h*.45)[1]===h[1])o.push(h[1])}else for(let y=RH-60;y>=60;y-=42)o.push(snap(i.k,i.x,y)[1]);return[...new Set(o)].sort((a,b)=>b-a)};
 const liftItem=i=>{const L=rungs(i),y0=i.y,n=L.findIndex(y=>y<y0-1);for(let q=0;q<L.length;q++){const y=L[((n<0?0:n)+q)%L.length];if(Math.abs(y-y0)<1)continue;moveItem(i,i.x,y,i.f);if(!clash(i))return}moveItem(i,i.x,y0,i.f);snd('no')};
-const buildDown=(e,p)=>{sure=false;const i=itemAt(s,p.x,p.y,8);wantK='';if(i){sel=i;bdrag={id:e.pointerId,i,dx:i.x-p.x,dy:i.y-p.y,x:i.x,y:i.y,moved:0,q:{x:e.clientX,y:e.clientY}};snd('ui')}else sel=null;insp()};
+const buildDown=(e,p)=>{sure=false;const i=itemAt(s,p.x,p.y,8);wantK='';if(i){sel=i;bdrag={id:e.pointerId,i,dx:i.x-p.x,dy:i.y-p.y,x:i.x,y:i.y,moved:0,q:{t:performance.now(),x:e.clientX,y:e.clientY}};snd('ui')}else sel=null;insp()};
 const buildMove=(e,p)=>{if(!bdrag||bdrag.id!==e.pointerId)return;const b=bdrag,i=b.i,K=ITEMS[i.k],w=sideways(b.q,e);if(w===false){cancel(e);return}if(!w)return;const Y=e.pointerType==='mouse'?p.y+b.dy:b.y,cy=K.m==='floor'?Y-K.h*.45:Y,[x,y]=snap(i.k,p.x+b.dx,cy);if(!b.moved&&hyp(p.x+b.dx-b.x,p.y+b.dy-b.y)<5)return;b.moved=1;if(x!==i.x||y!==i.y){if(y!==i.y)snd('tick');moveItem(i,x,y,i.f)}bad=clash(i)};
 const buildCancel=e=>{if(!bdrag||bdrag.id!==e.pointerId)return;const b=bdrag;bdrag=null;bad=false;if(b.moved)moveItem(b.i,b.x,b.y,b.i.f);insp()};
 const buildUp=e=>{if(!bdrag||bdrag.id!==e.pointerId)return;const b=bdrag;bdrag=null;if(b.moved){if(clash(b.i)){moveItem(b.i,b.x,b.y,b.i.f);snd('no')}else snd('thud',300)}bad=false;insp()};

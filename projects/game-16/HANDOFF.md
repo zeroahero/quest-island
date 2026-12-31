@@ -66,7 +66,7 @@ One HTML file: styles, markup, then one script inside a single function, so noth
 - `flop-works-save-1`, with `v: 1`. The sound choice (`mute`) is inside it. Saved every 5 s of play, after each show, on closing a panel, when hidden and on page close. Works with storage blocked.
 
 ### Swiping to another game
-- In `own.js` use `still:()=>true`: a swipe up or down anywhere, at any time, may change games. The game treats `pointercancel` as the finger taken away.
+- In `own.js` use `still:()=>true`: a swipe up or down anywhere, at any time, may change games. The game treats `pointercancel` as the finger taken away. A stroke up or down in the first quarter of a second is let go by the game itself. After that a hold stays until the feed takes the finger (a quick stroke), so a slowly drifting thumb keeps its doll. Checked with real touches in a copy of the newest feed.
 
 ### What must stop when the game is put away
 - `pause()` saves, lets go of whatever is held, stops the frame loop and suspends the sound. `resume()` starts both again and may be called twice safely. Both run by themselves when the page is hidden or shown.
