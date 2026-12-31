@@ -20,7 +20,7 @@ else try {
     X.holdKept(G);
     const r = X.run(X.prove(W, G.panes.map(p => ({ s: p.s, c: p.c, crack: p.crack })), lv.cuts));
     if (!r || r.cuts !== lv.cuts) return bad.push(name + ': the fewest cuts are not ' + lv.cuts);
-    for (const q of r.steps) { const p = G.panes.find(p => p.s === q.s && p.c.join() === q.c.join()); while ((p.ang & 3) !== q.d) X.turn(G, p); X.cutPane(G, p, q.k); }
+    for (const q of r.steps) { const p = G.panes.find(p => p.s === q.s && !!p.crack === q.crack && p.c.join() === q.c.join()); while ((p.ang & 3) !== q.d) X.turn(G, p); X.cutPane(G, p, q.k); }
     for (const q of r.places) {
       const p = X.spares(G).find(p => p.s === q.s && p.c.join() === q.c.join()), want = [...X.shift(X.turned(q.c, q.q, W.back), q.x, q.y)].sort().join();
       let f = null; for (const [x, y] of X.midOf(X.shift(X.turned(q.c, q.q, W.back), q.x, q.y))) { p.ang = q.q * 2; const g = X.placeFor(G, p, x, y); if (g && [...g.c].sort().join() === want) { f = g; break; } }
