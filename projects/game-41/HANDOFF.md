@@ -16,6 +16,7 @@ Tidy up whales, one breath at a time.
 - Only the builder's bots and pictures so far. Gemini has not seen it. Nobody has played it on a real phone or listened to its sound.
 - A bot that sends pointer events to the real page, with the clock sped up, went from nothing past the ending at 390 x 844, 360 x 640 (50 taken at the top, 140 at the bottom) and 1280 x 800, with 8 or 9 reloads each. No page errors.
 - Real touches at 390 x 844: a swipe up from a barnacle, weed, mussels, crab, net and cork gives back what it began; a touch that is taken away never counts as letting go.
+- Real touches in a copy of the feed, at 390 x 844: a swipe up left the game from a patch, a held breath, a long hold (quick flick), the blow, the result card, the bay, tools, shelf, friends, the ending and the last card. At 360 x 640: from the held breath, the result card, the bay and its cards. Coming back, everything stood as it was.
 
 ## How long it is
 
