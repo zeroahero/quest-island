@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # The Moon Has a Cough (game-58)
 
@@ -14,8 +14,9 @@ A tiny doctor for landscapes that feel ill.
 
 ## Who has looked at it
 
-- No outside reviewer yet. The builder looked at pictures of every kind of screen, at 390 x 844, 360 x 640 or 1280 x 800, and one at 1920 x 950.
-- A bot that sends pointer events to the real page, with the clock sped up and 0.2 to 0.4 seconds between taps, reached the ending and went eight patients past it in every run, at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, and in one run at 1920 x 950. About 20 reloads in each. No page errors. A reload on the map opens the visit that was under way; nothing won was lost.
+- Gemini read the code of the first finished version and looked at its pictures and a sped-up recording: 19 findings. 16 were real and 3 partly right, and all led to a change. Gemini did not run the game, and has not seen it since the fixes.
+- The builder looked at pictures of every kind of screen, at 390 x 844, 360 x 640 or 1280 x 800, and one at 1920 x 950.
+- A bot that sends pointer events to the real page, with the clock sped up and 0.2 to 0.4 seconds between taps, reached the ending and went eight patients past it in every run, at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, and in one run at 1920 x 950. About 20 reloads in each. No page errors. After the fixes the bot did it again at 390 x 844, 360 x 640 and 1920 x 950, and another bot played the whole game at 1280 x 800 with keys alone. A reload on the map opens the visit that was under way; nothing won was lost.
 - Computer windows: 39 kinds of visit, 8 shuffles each, plus the map, casebook and ending were measured at 1024 x 700, 1280 x 800, 1366 x 650, 1440 x 560, 1920 x 950, 2560 x 1300 and 3440 x 1300. Nothing important is cut off, and a visit uses at least 84% of the width. From 1280 x 760 up, everything grows with the window.
 - Real touches in a copy of the feed, at 390 x 844: a swipe up from five places, a swipe down, and a quick stroke out of a hold left the game from the first patient, a visit, the map, the casebook, the gift and the moon's last scenes. A visit was also tried at 360 x 640. Coming back, everything stood as it was; a hold longer than a quarter of a second keeps the sign it had already found.
 - 60 shuffles of every patient: each had exactly one explanation. Someone who reasons needs no wrong remedy. Treating whatever looks ill costs about 7 wrong ones a patient, guessing about 14.
@@ -27,7 +28,7 @@ The bot needs 16 to 21 minutes to the ending and eight patients more, looking at
 ## What is still weak or broken
 
 - Never tried on a real phone or by ear.
-- Nobody but bots has met the harder ideas: mist, echoes, pretenders, winds that turn at night, two illnesses at once. They are shown, not explained. After four wrong remedies a small red dot marks the ill place.
+- Nobody but bots has met the harder ideas: mist, echoes, pretenders, winds that turn at night, two illnesses at once. They are shown, with one short line for mist, not explained. Gemini found the pretender and the echo unclear; both now show more, but no newcomer has tried them. After four wrong remedies a small red dot marks the ill place.
 - Opening a different patient drops the signs found at the one left half-way.
 
 ## What must not change
