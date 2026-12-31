@@ -2,32 +2,75 @@ NOT READY
 
 # Cork and Key (game-17)
 
-Wind-up toys duel in the attic at night.
+Toy duels in the attic at night.
 
-**How it plays:** drag to run, stop or lift to aim and shoot. Shots bounce, and a line shows the bounce. Running uses up spring and standing still winds it. A second button works the trick you carry.
+**How it plays:** tap the floor and your wind-up toy runs there; stand still and it aims and shoots. Tap a rival to go after them. A finger that stays down keeps the shot until it lifts, so the spring fills and the shot is stronger. The round button works the trick you carry.
 
-**In it:** poppers, tricks, springs and feet in four slots, arenas such as a chessboard, a train set and a dolls’ house, a ladder of rivals with boss toys, duels of two against two, small dares, an ending and a ladder after it.
+**In it:** 14 rivals and pairs, 5 big toys, 12 places, 27 things to carry with 18 changes to fit, 24 dares, 16 hats and 15 paints, duels of two against two, an ending and a night ladder after it.
 
-## Where it stands on 31 December 2026
+## Run it and test it
 
-Playable from the first duel to the ending. The builder was stopped during last touches for small screens. The newest ones (shorter names for two pairs, a smaller hint on low screens) were not replayed.
+- Open `projects/game-17/game/index.html` in a browser. Nothing to install, and nothing comes from the internet.
+- Quick check: `node projects/game-17/test/check.mjs`. It also plays every rival and ten rungs of the ladder by the rules alone.
+- Then play it by hand: a fresh start at 390 x 844 and at 1280 x 800, a reload in the middle, and the sound button.
+
+## A swipe up always leaves
+
+The owner's rule: a swipe up must leave at once, whatever is going on. So nothing is dragged and nothing scrolls.
+
+- Say `still:()=>true` in `own.js`. A real finger was then swiped up in a copy of the real feed, from the first duel, in the middle of a run, from the trick button, the spring bar, the pause card, the shelves, a duel card, the kit and its second page, and the ending, also while winding. It left at once each time, with no errors. The feed's own tests for phone, small phone, life and both wanders passed too.
+- `pointercancel` takes back the run that touch began (`letGo`). Winding in the ending keeps what was wound.
+- Long menus turn pages (`turnTo`, `PG`): arrows, or a finger sideways.
+
+## Measured, with bots that can only tap
+
+| Player | Minutes to the ending | Duels | Longest wait for something new |
+| --- | --- | --- | --- |
+| Careless | 26 to 45 | 20 to 34 | about 5 minutes |
+| Average | 26 to 56 | 20 to 38 | about 5 minutes |
+| Skilled | 32 to 54 | 21 to 32 | about 5 minutes |
+
+14 climbs each, with 14 to 26 seconds added per duel for the cards. Reading and choosing take a person longer. After these climbs Mirror Mo and Captain Plug were made a little easier.
+Against Mirror Mo with the first kit, careless players win about 1 duel in 20, average ones about half and skilled ones 8 in 10. Early rivals fall to everybody.
 
 ## Who has looked at it
 
-- Only the builder's bots. One browser bot save shows a full climb to the ending and its last scene at phone size: 106 duels, 70 won, 46 reloads, no page errors.
-- Times to the ending and win rates for each kind of player are not written down anywhere, so measure them again.
-- After the stop: the page opened, took drags and reloaded at 390 x 844 and 1280 x 800 with no page errors.
+- Only the builder's bots so far. One played through real pointer events from a new save to the ending and on to rung 7 of the ladder, at 390 x 844 (39 duels, 24 won, 23 reloads at awkward moments) and at 1280 x 800 (37 duels, 24 won, 17 reloads). No page errors and nothing lost. Small changes to two rivals and one menu were made while it ran.
+- At 360 x 640 the same bot had beaten 15 of 19 when this was written.
+- Gemini: round 1 is being sent.
 
-Nobody has played it on a real phone or listened to its sound. Gemini has been sent nothing yet.
+Nobody has played it on a real phone or listened to its sound yet. Please do both before it goes live.
 
-## Left to do
+## What is still weak
 
-1. Measure win rates and the time to the ending. In that one climb some rivals took four or five tries (Skittle, Plug, Nesta), so check that this is not a wall.
-2. Play it through at 1280 x 800 and at 360 x 640.
-3. Write README.md, test/check.mjs and the full counts, and take the staged pictures. None of them exist yet.
+- Never tried on a real phone or by ear.
+- A reload loses the duel in progress, never anything won before it.
+- Mirror Mo is the hardest for careless players. Every loss after the first lends 15 more tin, up to 75.
+- The pea tube, the scatter and the rubber band ask for different distances, and the game leaves players to find that out.
 
-## Notes for whoever goes on
+## What must not change
 
-- `game/index.html` is one file: style, markup, one closed function. The rules are between `/* SIM` and `/* END SIM */` and run alone in Node.
-- Saved by `save()` under the key in `SAVE`. The muted flag `mute` is kept in the same save.
-- Look for `pause`, `resume` and `mute` near the end of the script, and write their use down here.
+- The save key `cork-and-key-1`, `v: 1`, and the ids of rivals, gear, hats, paints and dares: saves refer to them.
+- The odds shown are read from `BOX`, the same numbers that are used.
+- No written lessons at the start, no dragging, no scrolling.
+- No real money, daily streaks, goals that count time played, loss for staying away, or faked near misses.
+
+## Notes for moving it into the app
+
+- One HTML file: styles, markup, then one script inside a single function. No libraries, images or network.
+- Layout: rules (`/* SIM` to `/* END SIM */`), drawing, the big picture (`drawDuel`, `drawHud`), then saves, input, screens, ending and loop.
+- `save()`, `pause()` and `resume()` are at the top level of that function. `pause()` stops the loop and the sound and puts a duel on its pause card. `resume()` starts them again.
+- Muted: the flag `mute`, kept in the same save. `setMute(true or false)` changes it. The button is `#snd`.
+- What is going on: `scr` is `duel`, `hub` or `fin`; `panel` is the name of the open card or null; `M` is the duel; `m` is everything saved. `Object.keys(m.beat).length` of `RIV.length` are beaten. `m.end` is 1 when the ending is owed, 2 when it has been seen.
+- `own.json` could use `"uses": ["save","mute","m","scr","panel","M","RIV","RI"]`, and `own.js`:
+
+```js
+Page.own({
+ save,
+ button:'#snd',
+ muted:()=>mute,
+ still:()=>true,
+ rest:()=>panel&&panel!=='Result'?90:0,
+ tell:()=>`${Object.keys(m.beat).length} of ${RIV.length} rivals beaten, ${m.st.wins} duels won.`
+});
+```
