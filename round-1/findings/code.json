@@ -1,0 +1,69 @@
+{
+ "reviewer": "code",
+ "summary": "Read all 1,199 lines of game/index.html (both the simulation up to /* END SIM */ and the rendering, audio, persistence, UI, and input code) as well as files/README.md; did not inspect pictures or tools/look.py.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 1185,
+   "title": "save, pause, and resume are trapped inside the IIFE and not callable by the feed",
+   "scenario": "The entire script is wrapped in an IIFE (lines 84–1197) and never assigns save (line 1094), pause (line 1185), or resume (line 1186) to window. When the host feed calls window.save(), window.pause(), or window.resume(), they are undefined, so the feed cannot pause, resume, or trigger a save."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 471,
+   "title": "Hero chain attacks and counters have zero knockback due to k.kb typo",
+   "scenario": "mv() (line 93) stores knockback on property k (e.g. Clementine's buck has k: 220, Bruno's kick has k: 90, COUNT has k: 60), but heroAtk() reads k.kb (undefined) at lines 469 and 471. f.face * k.kb evaluates to NaN, which hit() turns into 0 via (o.kx || 0), so no melee chain hit, counter, guard hit, or lethal ground hit pushes foes horizontally (and Dottie's squirt falls back to hardcoded 70 knockback in things() instead of 40)."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 1078,
+   "title": "Vertical feed scroll or non-game key unfreezes the waiting bout on load",
+   "scenario": "On a returning visit (meta.tut === 1), boot() starts the bout frozen with S.wait = 0.001 until the first real input. However, down() (line 1078) clears S.wait = 0 on pointerdown before checking for vertical scrolling, and keydown() (line 1083) clears S.wait = 0 before checking if the key is a game control. Touching the canvas to scroll the feed vertically (followed by pointercancel) or pressing ArrowDown/PageDown immediately starts the fight and lets enemies attack while the player is scrolling."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 1191,
+   "title": "Clicking Mute traps Space on desktop so the player cannot strike",
+   "scenario": "Clicking #mute with a mouse leaves keyboard focus on the button. Its keydown listener (line 1191) intercepts Space and Enter, toggles mute, and calls e.stopPropagation(). When a laptop player resumes playing and presses Space to strike, it toggles mute on and off instead of attacking until they click away from the button."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 316,
+   "title": "Same-frame launch plus non-launch hit can softlock a fighter in air state on the ground",
+   "scenario": "When a grounded fighter (z === 0) is hit by a launch (o.up > 0), hit() sets st = 'air' and vz > 0 while z is still 0 until body() runs. If a second hit with o.up = 0 lands in the same step, line 316 matches b.st === 'air' and sets b.vz = (o.up || (b.z > 0 ? 210 : 0)) / ... = 0. Because z === 0 and vz === 0, body() skips gravity and never calls ground(), and neither heroStep nor foeStep handles st === 'air', leaving the fighter spinning on the ground unable to act until hit again."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 249,
+   "title": "Tree star find zaps 3 foes instead of 2 and does nothing if Lightning rod is owned",
+   "scenario": "TOP.star says 'Zaps two foes every 8th hit of a combo' but sets o.rod = Math.max(o.rod, 1). In zap() (line 334), rod === 1 hits 3 foes (a.m.rod > 1 ? 4 : 3). Worse, if the player already has the Lightning rod carving (o.rod >= 1), wearing the rare Tree star find has no effect at all."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 247,
+   "title": "Broken umbrella find does not reduce falling boss attacks ('hits from the sky')",
+   "scenario": "TOP.brolly says 'Hits from the sky and the park hurt 30% less' and sets o.env = 0.7, but hit() (line 325) only applies b.m.env when a.env is truthy. Only park hazards use s.env; boss falling zones (The General's cannonballs, The Founder's blocks, etc.) pass the boss as z.a without .env, so players take full damage from them."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 1165,
+   "title": "A find won from beating The Founder is never shown to the player",
+   "scenario": "When beating The Founder also awards a find, settle() sets meta.pend = {pick: [], join: null, top: r.top, end: 1}. lobby() checks meta.pend.end first and plays the dawn ending; when the player finishes the ending cards, endTap() (line 1165) sets meta.pend = null, wiping meta.pend.top without showing the find reveal or offering to wear it."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 1163,
+   "title": "Reloading a save with the ending pending leaves fight buttons visible over the ending",
+   "scenario": "If the page reloads while meta.pend.end is set, boot() runs size() -> fit() while mode is still 'play', making #spec, #big, and #pause visible, then calls lobby() -> startEnd(). startEnd() sets mode = 'end' without calling fit(), leaving those three inert combat buttons on screen during the dawn ending."
+  }
+ ]
+}

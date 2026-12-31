@@ -1,0 +1,66 @@
+{
+ "reviewer": "break-play",
+ "summary": "Played on portrait phone (including reduced-motion mode) and laptop with touch, mouse, and keyboard through The Rose Lawn: cleared Bout 1 (Twelve o'clock) and Bout 2 (Rakes and mates), tested Finds, Carvings, Polish upgrades, all five Hub tabs, Pause, Defeat, leave/return, reloads, and window resizing, and fought Bout 3 (Small but loud, 1v1 against Pip) down to ~2% HP. Did not finish unlocking Pip, reach Bout 4 (The Rose Lawn boss), or reach the six later night locations (The Fountain through The Empty Plinth).",
+ "notes": "1. Opened on portrait phone and landed straight in a nighttime park with Bruno facing a smiling rock ('1 foe · 2 waves to come'), a white pointing hand at the bottom, and two unlabeled circular buttons on the bottom right; no title screen or text instructions. 2. Thought I was meant to tap the rock to punch it. Tapped three times and saw Bruno lunge and build a '3 hits' combo while a tiny gold arc filled on the upper-right button, but was unsure how much damage I was doing because the rock had no health bar and didn't go down. 3. After five taps the rock popped into the air with X eyes and a yellow sideways arrow appeared beside the hand; I was unsure whether to swipe to move or dash, and unsure what the two bottom-right buttons did. 4. Tapped the lower circular button and Bruno threw an auto-aimed discus that put the button on cooldown; then swiped left in the direction of the arrow and Bruno lunged in and finished the rock ('More coming'). 5. Fought through waves 2 and 3 using taps, swipes, and discus; first felt I had done well when I cleared the bout with a 12-hit combo, earned a 'Spotless' 'Bout won' card (54 chips plus a +40 trick bonus), and then found a Traffic cone in a litter bin (+10 health) that Bruno wore on his head.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Bout 2 (Rakes and mates) after page reload",
+   "line": null,
+   "title": "Reloading after Bout 1 launches straight into Bout 2 with enemies frozen mid-air over the HUD",
+   "scenario": "Win Bout 1 (Twelve o'clock), pick a carving (and Find if offered), and then reload the page — whether from the Hub (e.g. Statues or Tricks), from Bout 2, or from the Defeat ('You cracked!') screen — without tapping or pressing a key afterward. What I saw: Instead of returning to the Hub, the game launches straight into Bout 2 (Rakes and mates), spawns the Wave 1 gnome and cobble at the top of the screen overlapping the HP/chips HUD (on laptop) or clock tower (on phone), and freezes them in mid-air indefinitely (verified for 45 seconds) while re-showing the pointing-hand tap tutorial at the bottom; they only drop once you tap or press a key. What I expected: Reloading from the Hub should stay on the Hub, and starting a bout after reload should never freeze enemies mid-fall on top of the HUD or replay the Wave 1 tap-hand prompt.",
+   "pictures": [
+    "break-play-1.png",
+    "break-play-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Bout won / Find -> Pick a carving transition",
+   "line": null,
+   "title": "Double-tapping Next blindly selects the bottom Carving underneath without showing it",
+   "scenario": "Win Bout 1 on phone (or laptop) so the 'Bout won' sheet appears with 'Next' at the bottom (195,749 on phone; 640,705 on laptop), then double-tap 'Next'. What I saw: The first tap dismissed 'Bout won' and immediately displayed 'Pick a carving', whose third carving option occupies the exact same vertical position (195,733 on phone; 640,696 on laptop), so the second tap immediately picked that third carving and jumped straight to the Hub without letting the player read or choose a carving. ('Keep it on' on a Find sheet shares the same coordinates.) What I expected: A brief input guard/debounce when a new modal sheet opens so a double-tap cannot blindly pick an unread carving or skip a Find.",
+   "pictures": []
+  },
+  {
+   "severity": "medium",
+   "file": "Hub modal (Statues) after window resize",
+   "line": null,
+   "title": "Resizing from laptop back to portrait phone while a Hub modal is open shrinks the UI into the top-left corner",
+   "scenario": "Start on a portrait phone viewport (390x844), pause -> 'Leave this bout' -> open 'Statues', resize the window to laptop (1280x800), then resize back to portrait phone (390x844). What I saw: The 'Statues' modal and the top-right Sound button shrank to roughly one-third scale in the top-left corner of the screen, making the text unreadable and leaving blank space above the canvas. What I expected: The modal and HUD should reflow cleanly back to normal portrait phone scale.",
+   "pictures": [
+    "break-play-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Laptop opening screen and Pause menu",
+   "line": null,
+   "title": "Laptop starts with touch-only prompts and shows touch instructions in Pause even when opened with Escape",
+   "scenario": "Open the game on a laptop (1280x800, mouse and keyboard) and press Escape to open the Pause menu before pressing any combat key. What I saw: Both the initial on-screen prompt (a tapping finger) and the Pause menu control guide list touch-only gestures ('Tap strike', 'Flick sideways dash', 'Hold still guard', 'Drag sideways run') and hide all keyboard controls (Space, K, L, I, U, arrows). The Pause guide only switches to keyboard bindings after you press a combat key first. What I expected: On a laptop (or as soon as any key including Escape is pressed), the game should display the keyboard controls immediately.",
+   "pictures": [
+    "break-play-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Bout 1 (Twelve o'clock) onboarding",
+   "line": null,
+   "title": "First-bout special buttons have no labels and regular enemies have no health indicator",
+   "scenario": "Start a fresh game on a portrait phone and tap the first Cobble three times. What I saw: The game drops straight into combat with two unlabeled circular icon buttons on the bottom right (Turn giant and Special: Discus) and no health bar or damage meter on regular foes, making it unclear after several punches how close the rock is to defeat or what the two circular buttons do without opening Pause or guessing. What I expected: Some visual health/damage feedback on regular foes and a brief first-time label or cue for the two special buttons.",
+   "pictures": [
+    "break-play-5.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Bout 3 (Small but loud) on laptop",
+   "line": null,
+   "title": "Rival health bar overlaps the clock tower face",
+   "scenario": "Reach Bout 3 (Small but loud, 1v1 against Pip) on a laptop (1280x800). What I saw: Pip's red health bar runs across the top of the clock tower dial in the background, partially covering the clock face. What I expected: The rival health bar to sit clear of the clock face.",
+   "pictures": [
+    "break-play-6.png"
+   ]
+  }
+ ]
+}
