@@ -4,7 +4,7 @@ A cosy talking game you play inside Claude. You tap through doors to a topic, si
 
 At the last door, you and the character both get up and walk in together, then sit down to talk. Going back, you walk out the same way. A tap hurries it.
 
-Swipe sideways to change where you are: your own room, the front hall, Bea's kitchen or Wren's garden. Each has its own host and the same four doors. The doors are Work, Health, Money and Relationships, and they swing open after the hello. Pick one and the others slam shut while you flip through it. Behind each are four more doors, and behind each of those four topics: 64 in all. Every room is its own place, from an office after hours to a beach hut. Up and down moves to other games.
+Swipe sideways to change where you are: your own room, the front hall, Bea's kitchen or Wren's garden. On a phone a slice of the places next door peeks in at the edges. Each has its own host and the same four doors. The doors are Work, Health, Money and Relationships, and they swing open after the hello. Pick one and the others slam shut while you flip through it. Behind each are four more doors, and behind each of those four topics: 64 in all. Every room is its own place, from an office after hours to a beach hut. Up and down moves to other games.
 
 It took the place of Quest island, at the same address. The old game is in this repository's history, at commit `d088751`.
 
@@ -20,7 +20,7 @@ The first things to say in each topic are ready-made lines for the player, and a
 
 If Claude can't be reached, says no or takes too long, the game says so in its own small print, never as the character, and offers "Try again". A late answer still lands.
 
-Every talk saves itself, one page a visit, in a notebook for that topic. The notebooks stand on the shelf in **My room**, one swipe from the front hall. There is space for sixteen. After that, topics from the same room share one, and no page is lost. Tap one to read it or tear out a page. Claude is sometimes told one line from a talk in another room, and may bring it up. Every character may know what you said in any room. Only in the front hall is Claude not told about private ones: others may see your screen there.
+Every talk saves itself, one page a visit, in a notebook for that topic. The notebooks stand on the shelf in **My room**, one swipe from the front hall. The one from your last talk leans out a little. There is space for sixteen. After that, topics from the same room share one, and no page is lost. Tap one to read it or tear out a page. Claude is sometimes told one line from a talk in another room, and may bring it up. Every character may know what you said in any room. Only in the front hall is Claude not told about private ones: others may see your screen there.
 
 When you come back to the game, whoever you talked to last is waiting in the front hall with your notebook. Tap them, or "Sit and talk", to carry on, or pick any door. They wait for about two months. For Partner, Sex life, Health and Money they don't name the topic out loud. Back in a topic, the first words are ones Claude wrote for this visit during the last talk, used once. If there are none, it is the question on the door, and Claude has your notebook for that topic. As the game opens, Claude can also write a first hello for the hall, from what it knows about you. The hall is on show to anyone nearby, so a hello that sounds private, or isn't in English, where the game can't tell, is not used there.
 
