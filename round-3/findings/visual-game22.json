@@ -1,0 +1,79 @@
+{
+ "reviewer": "visual-game22",
+ "summary": "Reviewed all 8 staged reference screenshots and played the live game on both phone (390x844) and laptop (1280x800) through the opening house, doorway arrivals, imposter reveal, room selection, room catalog, room upgrade, house expansion modal, the collection book (pages 1, 5, 6 and friend detail), and the first evening/night cycle; mid/late-game screens (rain-leak bucket minigame, night lantern 'Somebody is up', 10-room expanded house, and 'SOMEBODY IMAGINED YOU' payoff) were reviewed via the staged pictures and not reached live, and the mistaken-imposter-admitted outcome, unlocked 'YOU' door interior, and Day 2+ events were not seen.",
+ "notes": "Overall art direction is genuinely distinctive and charming—the colored-pencil crosshatching, warm paper palette, expressive characters, and cozy twilight room glows give Rooms for Nobody a look of its own. Three changes that would lift the look the most:\n1. Recompose the laptop (1280x800) doorway screen as a true wide hallway: bring back the hat rack (or wall props) to break up the vast blank wallpaper, anchor the speech bubble closer to the visitor (centered over or pointing toward the doorway), align the bottom action buttons with the doorway/mat, and place the imposter reveal headline ('THREE RACCOONS IN A COAT') cleanly on the wall above the doorframe like on phone.\n2. Offset the tutorial pointing hand slightly below-right of button text (pointing at the button's edge rather than dead-center) so 'Come in' and 'Morning' remain 100% legible during onboarding.\n3. Fix the sprite/canvas clipping on the far-left background town and apple tree on laptop, and keep unaffordable room cards legible by dimming only the illustration or using a subtle badge/tag instead of washing out the price and description text.\n\nScreens seen live (phone 390x844 & laptop 1280x800): Opening house view, The Book (Friends page 1 empty & populated, Friend detail card for Mr. Dennis; plus pages 5 'Not imaginary' and 6 'Found things' on laptop), Doorway screen (Mr. Dennis, disguised GLIM imposter, Pirate), Imposter caught reveal ('THREE RACCOONS IN A COAT'), Occupied house & horizontal scroll, Selected-room bottom bar & move-room mood previews, Room catalog modal & buying Lamp room, House expansion modal ('One more room', laptop), Evening transition & Night sleeping house with 'Morning' button.\nScreens seen only in staged pictures: Disguised witch imposter at door (staged-2), Multi-room phone house with hammer tutorial (staged-3), Room catalog mid-game (staged-4), Rain-leak bucket minigame (staged-5), Night lantern 'Somebody is up.' (staged-6), Milestone/ending 'SOMEBODY IMAGINED YOU' (staged-7), Fully expanded 10-room laptop house (staged-8).\nScreens not seen: Letting an imposter inside by mistake, Day 2+ morning/events live, discovered entries on Book pages 5–6, unlocked 'YOU' door interior/ending sequence beyond staged-7.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Doorway screen & imposter reveal (laptop 1280x800)",
+   "line": null,
+   "title": "Laptop doorway layout is sparse and off-balance, and the imposter reveal headline collides with the doorframe and sky cloud",
+   "scenario": "Open the front door on laptop (1280x800) for any visitor (visual-game22-2.png) and reject an imposter to trigger the reveal (visual-game22-1.png). Across the top and right third of the screen, the hat rack seen on phone is missing, leaving huge blank stretches of striped wallpaper. The speech bubble floats high near the top edge, shifted far left of the doorway with no visual link to the speaker. At the bottom, the 'Good night to you' / 'Come in' button sits at screen center (x=640) while the doorway and welcome mat sit further right, so the button awkwardly straddles the mat's left edge. Most noticeably, in visual-game22-1.png, the red punchline 'THREE RACCOONS IN A COAT' drops into the doorway instead of sitting on the wall above it: the 'T' crosses over the left wooden doorframe onto the wallpaper and 'IN A COAT' overlaps the white cloud. This weakens the game's core screen and biggest comedic reveal on laptop.",
+   "pictures": [
+    "visual-game22-1.png",
+    "visual-game22-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Onboarding buttons: Come in & Morning (phone & laptop)",
+   "line": null,
+   "title": "Tutorial pointing hand sits directly over button labels, hiding the middle letters",
+   "scenario": "In the bottom-center of visual-game22-3.png (phone night, 'Morning' button) and visual-game22-4.png (staged-1.png, 'Come in' button)—and also on laptop night—the illustrated hand pointer is anchored squarely over the center of the button text, turning 'Morning' into 'Mo[hand]ing' and 'Come in' into 'Co[hand]e in'. At the exact moments the game is guiding a new player, the cue obscures the label it is trying to highlight and looks like an accidental overlap.",
+   "pictures": [
+    "visual-game22-3.png",
+    "visual-game22-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Opening house screen (laptop 1280x800)",
+   "line": null,
+   "title": "Far-left apple tree and background house roof are sharply clipped by a rectangular boundary",
+   "scenario": "Look at the lower-left corner of visual-game22-5.png (laptop opening screen, behind the wooden bench and apple tree). The top-left green foliage circle of the apple tree has a flat vertical slice cut off its left side just above the middle lobe, and the triangular roof of the tan house directly behind the bench is chopped off along a sharp straight edge. Because this appears on the very first screen on laptop, the hard rectangular seams break the hand-drawn colored-pencil illusion.",
+   "pictures": [
+    "visual-game22-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Room catalog modal (phone & laptop)",
+   "line": null,
+   "title": "Unaffordable room cards dim the entire card to low contrast, making costs and descriptions hard to read",
+   "scenario": "Select an occupied room and tap the hammer button to open the room catalog (visual-game22-6.png, top row 'Music room' and 'Bathroom'; also visible on Bathroom in staged-4.png). Lowering the opacity of the entire locked card washes out the brown description text and turns the resource cost ('5' next to the smiley or droplet) into faint pale grey on cream. Players open this modal to see what to save up for next, so fading the price and effect makes the most useful planning info hardest to read.",
+   "pictures": [
+    "visual-game22-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "The Book modal — pages 1 to 6 (laptop & phone)",
+   "line": null,
+   "title": "Book modal height jumps between pages, shifting pagination buttons vertically, and pages 5–6 show double '?' placeholders",
+   "scenario": "Open The Book and flip from page 4 to page 5 ('Not imaginary', visual-game22-7.png) and page 6 ('Found things'). Because the modal resizes to each grid's height (3x3 on pages 1–4, 4x3 on page 5, 4x4 on page 6), the '< N / 6 >' buttons jump up by 36px on page 5 and down by 44px on page 6—repeatedly clicking '>' in the same spot misses the button on page 5. In addition, every undiscovered slot on pages 5 and 6 displays both a large '?' and a second tiny '?' directly below it, looking placeholder-like compared to the silhouettes on pages 1–4.",
+   "pictures": [
+    "visual-game22-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Selected-room bottom bar (laptop 1280x800)",
+   "line": null,
+   "title": "Selected-room info pill stretches overly wide on laptop with empty space on the right",
+   "scenario": "Click an occupied room on laptop (visual-game22-8.png, bottom center). The cream info pill ('Mr. Dennis / gives ... likes ... minds ...') stretches well past its text, leaving roughly 200px of blank cream padding on its right half before the Book and Hammer buttons. On phone the pill hugs its content cleanly; on laptop the dead space makes the bottom HUD feel loosely fitted.",
+   "pictures": [
+    "visual-game22-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Milestone screen 'SOMEBODY IMAGINED YOU' (staged-7.png, phone)",
+   "line": null,
+   "title": "Emotional payoff screen crops the roof sign and hallway character awkwardly at the left edge",
+   "scenario": "In visual-game22-9.png (staged-7.png), when the golden 'SOMEBODY IMAGINED YOU' headline appears at top center, the camera stays panned slightly right: the 'ROOMS FOR NOBODY' sign is sliced in half at the top-left edge ('OMS FOR / OBODY'), the blue character in the bottom-left hallway is cropped on the left, and the headline's right edge touches the hanging yellow moon. For a key emotional beat, the framing reads like an accidental scroll position rather than a composed tableau.",
+   "pictures": [
+    "visual-game22-9.png"
+   ]
+  }
+ ]
+}

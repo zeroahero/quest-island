@@ -1,0 +1,83 @@
+{
+ "reviewer": "code-game22",
+ "summary": "Read all 689 lines of game/index.html (both the SIM rules block and the rendering, audio, save/repair, UI, and input code) and ran read-only Node checks on the SIM data tables. Did not read base/, change.diff, briefs/, pictures/, or tools/.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 194,
+   "title": "Letting a friend go from the bench leaves them on the bench and grants infinite wonders",
+   "scenario": "Swap any friend whose story is finished (st >= 3) onto the yard bench, tap them, and open About -> 'A new child?' -> 'Let them go'. about() (line 601) enables this option whenever m.bench.includes(id), but letGo() (line 194) only clears r.who in m.rooms and never removes id from m.bench. The friend remains on the bench, can be moved back into a room, and can be let go repeatedly for +3 wonders each time plus duplicate entries in m.gone that each pay +1 every evening (line 202)."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 68,
+   "title": "Cousin Bee's item ('pot') has no renderer, so impostors disguised as Cousin Bee can be visually identical to the drawing",
+   "scenario": "Cousin Bee (bee, line 68) specifies item 'pot', which does not exist in ITEMS (line 290; 'pot' is only in HATS), so who() draws Cousin Bee with an empty hand. Because o.item is truthy, disguise() (line 155) has a 25% chance when picking 'item' to set L.item = '' and record 'item' in odd. On day 5+ (when disguise can pick 1 oddity), an impostor with odd = ['item'] and L.item = '' looks pixel-for-pixel identical to the drawing, breaking the fair-door rule; even with 2 oddities, 'item' is an invisible difference that blocks the all-found bonus. The same bug lets a real Cousin Bee's THEN/NOW card (day 3+) show identical front and back drawings."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 155,
+   "title": "Impostor 'top' disguises ('spikes', 'bear') on Mildred and Aunt Tuesday are hidden behind their hats",
+   "scenario": "TOPS is drawn before HATS (lines 318 and 324), and line 155 exempts 'mush' and 'flower' from its top-under-hat guard while never guarding 'bear'. When an impostor disguises as Mildred (hat 'mush', line 64) and disguise() picks k = 'top' with L.top = 'spikes' (or 'bear'), HATS.mush (line 284) is drawn opaquely over the head and completely hides TOPS.spikes (and nearly all of TOPS.bear); TOPS.spikes is similarly hidden under Aunt Tuesday's 'flower' hat. On day 5+ when odd has only 1 entry, the impostor has no visible difference from the drawing."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 569,
+   "title": "Tapping the right-side aura icon (or either aura on the drawing) does not register as 'aura'",
+   "scenario": "From day 4 onward, who() (line 315) draws two aura symbols around both the visitor and the drawing (upper-left and upper-right). However, doorPart() (line 569) only checks spotOf(L, 'aura') (the upper-left symbol) on the visitor and never checks the upper-right symbol or the drawing sheet (partAt has no 'aura' entry). When an impostor has a wrong aura and the player taps the upper-right aura symbol on the visitor or either aura on the drawing, it misses 'aura' and falls through to a neighbouring part or 'shade', costing one of the player's 3 pokes instead of circling the mismatch."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 628,
+   "title": "Switching back to the first street hides impostors caught and found things earned on the second street",
+   "scenario": "Open the second street (newStreet copies fk and trin from street 1), catch a new impostor or find a new trinket, then switch back to the first street via Your Room. youCard() (line 628) swaps m and alt and merges skip/fin/face, but never merges fk or trin, and book() (line 612) reads only m.fk and m.trin. The newly caught impostors and found things disappear from the Book and hall shelf on street 1, and earning a trinket on street 1 awards the same trinket index already found on street 2."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 555,
+   "title": "A friend who is away until tomorrow can be swapped onto the bench and becomes visible and selectable",
+   "scenario": "Lend a friend via a letter (MAIL[0] or MAIL[10], setting m.away[id] = m.day + 1), pick up a friend from the yard bench, and tap the away friend's room. In tapHouse() (line 561), the branch if (sel && sel.id) moveTo(s) runs before the if (m.away[id]) guard, swapping the away friend onto m.bench. Because stage() (line 430) and bench hit-testing (line 557) do not check m.away, the friend who is supposed to be away appears on the bench and can be picked up and placed back into a room."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 656,
+   "title": "Vertical swipes starting on the card backdrop close the card instead of being ignored",
+   "scenario": "Open any closeable card (such as the Book or room picker) and drag a finger straight up or down starting on the shaded #veil area outside the card. On pointerup (line 656), the horizontal-swipe check fails and the else-if branch (e.target === veil && CARD && CARD.close !== false) closes the card without checking that movement was a tap (e.g., Math.abs(dy) < 12), violating the rule that vertical finger drags are never used."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 213,
+   "title": "repair() accepts incomplete look objects and unvalidated knock fields from damaged saves",
+   "scenario": "If localStorage contains a damaged save where a knock's look/back or nightK.look is {} (missing s, eyes, body), lookOk() (line 213) still returns true because it allows every key to be undefined; fit(L) and drawDoor's vs then evaluate to NaN and break rendering. Likewise, r.knocks (line 219) spreads ...k without validating k.seen (a non-iterable value throws TypeError in openDoor(), line 565) or checking that k.odd/k.hint are valid FAKESAY keys (an unknown key throws TypeError in found(), line 567)."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 149,
+   "title": "The Inspector lock says 'Please the inspector' with no count, but requires pleasing the inspector twice",
+   "scenario": "On day 6, pass the Inspector's check ('Satisfactory', m.insp becomes 1) and then tap the locked room marked YOU. LOCKS[3] (line 149) requires m.insp > 1 (two passes), and openYou() (line 610) only shows progress counts for locks 1 and 4, so the player sees 'Please the inspector' still locked with no indication that a second inspection is required."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 202,
+   "title": "Letting a rare friend go promises evening gifts that are never sent",
+   "scenario": "Finish any rare friend's story (pay === 'w') and open About -> 'A new child?'. The card (line 601) says 'they send a little home every evening', but evening() (line 202) skips all rare friends with if (P[g].pay !== 'w') gain(m, P[g].pay, 1), so they never send anything after leaving."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 80,
+   "title": "Three character look parts have mismatched slot/renderer names and are never drawn",
+   "scenario": "The Whole Orchestra (band, line 80) uses wear 'bowtie' instead of 'bow' (WEARS.bowtie does not exist), A First Word (word, line 85) puts 'leaf' in the top slot instead of hat (HATS.leaf exists, TOPS.leaf does not), and Three Raccoons in a Coat (coons, line 91) puts 'mask' in es while face() (line 297) checks L.face === 'mask'. None of these three features ever appear on screen."
+  }
+ ]
+}

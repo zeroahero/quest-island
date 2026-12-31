@@ -1,0 +1,47 @@
+{
+ "reviewer": "break-game22",
+ "summary": "Played Rooms for Nobody on upright phone (Chromium and WebKit, including reduced motion) and laptop (1280x800) through Days 1-2, impostor rejection and admission, night lantern chases, building a 5th room, room customization, friend story envelopes, the Book, leave/return, reload, and mid-scene resizing. Reached Day 2 evening with 4-5 rooms and Mr. Dennis's first story beat; did not reach completing a friend's full story, building 10 rooms, pleasing the inspector, or unlocking the 'YOU' door.",
+ "notes": "First 3 minutes on phone (newcomer):\n1. Opening screen: Immediately clear I should tap the teal front door marked 'KNOCK' with the pointing hand; noticed the 4 resource counters (3, 3, 3, 0), Book and Sound buttons, and the locked 'YOU' door with 5 padlocks upstairs.\n2. First guest (Mr. Dennis): Tapped the door, saw the rabbit with a briefcase, his card ('He is VERY big and he is good at waiting.'), and the green 'Come in' button with the pointing hand. Tapped 'Come in'.\n3. First moment of uncertainty: The camera panned right to Mr. Dennis in his room while 3 blue feathers floated in the room above and a left-arrow appeared on the left edge. For a couple seconds I was unsure whether I needed to tap the feathers, tap Mr. Dennis, or scroll back—then the feathers auto-collected (3 -> 6) and the camera panned back to the front door with a new silhouette waiting.\n4. Second guest (Glim impostor): Opened the door and saw 'GLIM' with a bowler hat, mustache, and striped tail not in his photo, 3 red pencils at top-left of the doorway, and the pointing hand gesturing at the tail. Briefly unsure what the 3 pencils represented and whether tapping the tail would peel it off or mark it. Tapping the tail circled it on both guest and photo with angry eyebrows ('What tail? Oh. THAT tail.'); tapping the hat and mustache also circled them with funny excuses.\n5. First moment I felt I had done well: Tapped 'Not today'—the disguise dropped to reveal 'THREE RACCOONS IN A COAT' and awarded +2 resources. From there the core loop clicked immediately.\n\nReach summary: Played Days 1-2 across phone, phone WebKit+reduced motion, and laptop; tested wrong pokes (all 3 pencils depleted cleanly), rejecting real guests, letting impostors in, night lantern footprint chases, building a 5th room, room upgrades, story envelopes, filling all 4 rooms, reload/leave/return persistence (all preserved cleanly), Escape/Arrow keys, and laptop<->phone resizing. Did not reach finishing a full friend story, 10 rooms, the inspector visit, or unlocking the 'YOU' door.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Night lantern chase ('Somebody is up.') on phone",
+   "line": null,
+   "title": "Swipe direction is inverted during the night lantern chase on a phone, and dragging upward from the lantern does nothing",
+   "scenario": "Steps: On a phone (390x844), let Mr. Dennis in, let the Glim impostor in ('Come in'), let the 3rd guest (pirate) in, and tap 'Evening' to trigger 'Somebody is up.'. Try dragging upward from the lantern (195,760 to 340,400), then swipe right-to-left (340,500 to 60,500), then swipe left-to-right (60,500 to 340,500). Saw: Dragging upward from the lantern did nothing; swiping right-to-left (which pans right during the day) scrolled the house LEFT to the 'YOU' door, while swiping left-to-right scrolled RIGHT toward the pirate's room and scaffolding. Expected: Consistent pan direction with daytime touch scrolling (right-to-left pans right), or dragging the lantern moves the beam across the viewport before scrolling.",
+   "pictures": [
+    "break-game22-1.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Door-check, impostor reveal, and night chase screens",
+   "line": null,
+   "title": "'The book' button stays full-contrast and focusable but silently does nothing during door checks, reveals, and night chases",
+   "scenario": "Steps: Knock on the front door to open any guest check (e.g., Glim) on phone or laptop. Tap/click 'The book' button at top-right (309,30 phone; 1199,30 laptop), then tap/click the adjacent Sound button. Also repeat on the 'Good night to you' raccoon reveal screen and during 'Somebody is up.'. Saw: 'The book' looks identical to its active state on the house screen, receives focus on click/tap, and silently does nothing with no feedback, while the adjacent Sound button toggles normally. Expected: Either allow opening the Book to reference friends/impostors while checking a guest, or visibly hide/disable the button when it cannot be opened.",
+   "pictures": [
+    "break-game22-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "The book modal (page 4 to page 5)",
+   "line": null,
+   "title": "Book pager buttons jump 36px upward when flipping from page 4 ('Friends') to page 5 ('Not imaginary'), causing repeated taps/clicks to miss",
+   "scenario": "Steps: Open 'The book' on laptop (1280x800) and click 'Next page' (>) repeatedly at the same position (695,576) to flip through pages 1 -> 2 -> 3 -> 4 -> 5 -> 6. Saw: On pages 1-4 ('Friends', 3x3 grid), 'Next page' sits at y=576. On page 5 ('Not imaginary', 4x3 smaller tiles), the modal shrinks vertically and 'Next page' jumps up to y=540, so the next click at (695,576) hits empty card padding instead of advancing to page 6. Expected: Keep a consistent modal height across pages so the pager buttons stay in one place while flipping.",
+   "pictures": [
+    "break-game22-3.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "House exterior (laptop) and night lantern spotlight",
+   "line": null,
+   "title": "Far-left apple tree foliage is vertically clipped on its left edge, and the night lantern glow has a flat horizontal cutoff across the roof",
+   "scenario": "Steps: Open the game on laptop (1280x800) and look at the green apple tree on the far left of the yard. Also enter the night lantern chase ('Somebody is up.') and look where the warm spotlight meets the roof tiles. Saw: The leftmost canopy circle of the apple tree is cleanly cut off along a straight vertical line, and the lantern spotlight cuts off along a flat horizontal line across the roof. Expected: Unclipped tree foliage and a smooth radial falloff on the lantern glow.",
+   "pictures": [
+    "break-game22-4.png"
+   ]
+  }
+ ]
+}
