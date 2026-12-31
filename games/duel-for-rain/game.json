@@ -1,0 +1,16 @@
+{
+ "id": "duel-for-rain",
+ "name": "Duel for Rain",
+ "about": "Duels of timing, to win back the rain",
+ "order": 4,
+ "color": "#e8b878",
+ "card": "Duel for Rain: One-on-one duels of timing, to win back the weather. How it is played: tap to strike, press as a ring closes to parry, swipe to dodge, then choose powers and flaws for the next duel.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-2 at 8d91c59"
+}
