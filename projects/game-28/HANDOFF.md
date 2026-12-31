@@ -16,7 +16,7 @@ Only the builder, with bots and pictures. No reviewer, no person and no real pho
 
 - Rules in Node: somebody who mixes well scores 95 on average, an average player about 90, a careless one about 84. Counting only the moves, the eight nights take 19 to 22 minutes; with looking, comparing and doubting, 35 to 50 is a guess.
 - Somebody who sees no colour, with only the marks and the two needles: 98 on average, 155 of 156 drops.
-- Browser bots with real touches played from a new save to the ending at 390 x 844 and at 360 x 640 with edges of 50 and 140 pixels, clock sped up, with strokes up, touches taken away in the middle of a pour, and reloads. No page errors, nothing lost.
+- Browser bots with real touches played from a new save to the ending at 390 x 844, at 1280 x 800, and at 360 x 640 with edges of 50 and 140 pixels, clock sped up, with strokes up, touches taken away in the middle of a pour, and reloads. No page errors, nothing lost.
 - In a throwaway copy of the feed its own tests passed (phone, small, life, two wanders), and a flick up left at once from eleven moments: mixing, from a pot, while pouring, two menus, while painting, a result, the evening, the night's card, the ending and the last card.
 - Damaged saves of six kinds, blocked storage and reduced motion were tried.
 
