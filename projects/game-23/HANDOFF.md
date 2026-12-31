@@ -34,7 +34,7 @@ Nobody has played it on a real phone or listened to its sound. Please do both be
 - The luck of a matchbox matters early on: two players can have quite different rings after ten minutes.
 - Careless players spend long in the middle skies. The tube grows after every flight there, so they always get through in the end.
 - Tickets pile up near the end for players who do not buy the pier.
-- The very first frame of a new sky can take up to about 0.2 seconds on a busy computer without graphics help, while its pictures are made.
+- Speed was only measured on a computer: the script takes under 1 ms for most frames there and 9 ms for the first one. How long a phone takes to paint them is not known.
 - On a tour the skies come in the same order as on the tower, only without the tube.
 - A flight is dropped when the page is closed in the middle of it. Its matchboxes and tickets are kept, but not its height, its dares, or the show's pay.
 
