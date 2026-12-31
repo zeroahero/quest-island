@@ -39,7 +39,7 @@ const lower=id=>P(id).name.toLowerCase();
 /* The last person they talked to waits in the front hall, but not for ever */
 const expect=()=>{const g=S.pages.at(-1);guest=g&&Date.now()-g.t<60*DAY&&g.said.length?{at:g.at,who:g.who,t:g.t}:null;return !!guest};
 /* what each door's sign has learned: the newest page that still has a name wins */
-const signsNow=()=>{const o={};for(const p of S.pages)if(p.sign&&tagged(p.at))o[p.at]={t:p.sign,fresh:!!p.fresh&&!calm};return o};
+const left=t=>Object.values(S.gone).some(g=>g.n&&Books.plain(g.n)===Books.plain(t))&&!Books.find(S,t),signsNow=()=>{const o={};for(const p of S.pages)if(p.sign&&tagged(p.at)&&!left(p.sign))o[p.at]={t:p.sign,fresh:!!p.fresh&&!calm};return o};
 
 /* ---- drawing the screen ---- */
 const face=(w,mood)=>`<svg viewBox="20 0 260 290" aria-hidden="true">${Portrait(w,mood||'calm')}</svg>`;
@@ -111,7 +111,7 @@ const fold=()=>{const T=turn,b=$('bubble'),{L}=T,n=L.s.length,e=b.querySelector(
  e.style.maxHeight='none';if(!fits(0,n)){b.classList.add('parts');const at=[...cuts(L),[n,2]];
   const go=most=>{const l=[];let a=0;while(a<n){const ok=at.filter(([i])=>i>a&&i-a<=most&&fits(a,i));let z=ok.at(-1)?.[0];if(z&&z<n){const p=ok.findLast(([i,k])=>k===2&&i-a>(z-a)*.5);if(p)z=p[0]}
     /* one sentence that is too long by itself: cut after a comma, or between words */
-    if(!z){const far=at.find(([i])=>i>a)[0],w=[...L.s.slice(a,far).matchAll(/\s+/g)].map(m=>a+m.index+m[0].length).filter(i=>i<far);let lo=0,hi=w.length;while(lo<hi){const m=lo+hi+1>>1;fits(a,w[m-1])?lo=m:hi=m-1}const k=w.slice(0,lo),c=k.findLast(i=>/[,;:—–]\s+$/.test(L.s.slice(a,i))&&i-a>(k.at(-1)-a)*.45);z=c||k.at(-1)||far}
+    if(!z){const far=at.find(([i])=>i>a)[0],w=stops(L.s,a,far);let lo=0,hi=w.length;while(lo<hi){const m=lo+hi+1>>1;fits(a,w[m-1])?lo=m:hi=m-1}const k=w.slice(0,lo),c=k.findLast(i=>/[,;:—–]\s+$|[，、；：]$/.test(L.s.slice(a,i))&&i-a>(k.at(-1)-a)*.45);z=c||k.at(-1)||far}
     l.push(trim(a,z));a=z}return l};
   /* even parts read better than full ones with a crumb at the end */
   const l=go(1e9),even=[1,1.12,1.25,1.4,1.6].map(k=>go(n/l.length*k)).find(x=>x.length<=l.length);T.parts=even||l}
@@ -279,9 +279,10 @@ const mine=()=>S.pages.find(p=>p.t===talk.page);
 const learn=t=>{if(at==='exes'||SERIOUS.test(t)||/\b(ex|exes|former|late|first|divorc\w*|separated|widow\w*|died|dead|passed away|left me|broke up|used to be)\b/i.test(t))return;
  const l=[...new Set([...t.matchAll(/(?:(\S+\s+)|^|[^“"‘'\p{L}])my\s+(boyfriend|girlfriend|husband|wife|partner)\b(?!\s*[-–]?\s*(?:at work|in crime|to be|in law))/giu)].filter(m=>!/^(not|never|isn.t|wasn.t|aren.t|no|longer|like|call(s|ed)?)\s/i.test(m[1]||'')).map(m=>m[2].toLowerCase()))];
  if(l.length===1&&(l[0]!=='partner'||!S.them)&&S.them!==l[0]){S.them=l[0];S.themAt=Date.now()}};
-/* every talk saves itself, one page a visit, a line at a time */
+/* every talk saves itself, one page a visit, a line at a time. A page has space for this many: after that the first one and the newest stay */
+const LINES=30;
 const keepIt=()=>{const p=P(at);let g=mine();if(!talk.said.length&&!g)return;if(!g){g={at,who:who(at),t:talk.page};S.pages.push(g)}
- g.said=talk.said.slice(-8);g.asides=talk.asides;if(talk.hello)g.hello=talk.hello;if(talk.sign&&tagged(at)&&g.sign!==talk.sign){if(signsNow()[at]?.t!==talk.sign)g.fresh=true;g.sign=talk.sign}if(talk.stepped&&g.step!==talk.stepped){g.step=talk.stepped;g.tried=false}if(p.q){const said=topic()||S.mem[at]?.said||g.said[0];S.mem[at]={said,step:g.step,tried:g.tried,t:g.t}}};
+ g.said=talk.said.length>LINES?[talk.said[0],...talk.said.slice(1-LINES)]:[...talk.said];g.asides=talk.asides;if(talk.hello)g.hello=talk.hello;if(talk.sign&&tagged(at)&&g.sign!==talk.sign){if(signsNow()[at]?.t!==talk.sign)g.fresh=true;g.sign=talk.sign}if(talk.stepped&&g.step!==talk.stepped){g.step=talk.stepped;g.tried=false}if(p.q){const said=topic()||S.mem[at]?.said||g.said[0];S.mem[at]={said,step:g.step,tried:g.tried,t:g.t}}};
 const leave=()=>{const p=P(at);room(p.q?p.up:at)};
 const spotAt=(x,y)=>{const a=$('art').getBoundingClientRect();return [a.left+(x-F.x)*F.k,a.top+(y-F.y)*F.k]};
 
@@ -441,7 +442,7 @@ const pump=()=>{if(mail.length&&(Stroll.busy||Travel.busy)){Stroll.skip();Travel
   const last=S.sent.findLast(x=>x.done);S.sent=S.sent.filter(x=>!x.done||x===last);
   if(aside)jot(aside);
   talk.phase='claude';talk.mood=MOODS.includes(m.mood)?m.mood:'care';lighten(talk.mood);Sound.fx('ding');talk.log.push(['them',text]);heard();speak(tidy(m.text),who(at),true);
- const yay=talk.cheer;talk.mine=talk.cheer=false;draw();m.people=arr(m.people).filter(e=>Object.keys(obj(e)).length).map(e=>Object.fromEntries(Object.entries(e).filter(([k,v])=>typeof v==='string'||v===true||Array.isArray(v))));if(m.people.length){Table.take(Books.apply(S,m.people,{seed:m.id,wing:wing(at)||'',gentle:!Safe.tied}));save();share()}if(yay)cheer()};
+ const yay=talk.cheer;talk.mine=talk.cheer=false;draw();m.people=arr(m.people).filter(e=>Object.keys(obj(e)).length).map(e=>Object.fromEntries(Object.entries(e).filter(([k,v])=>typeof v==='string'||v===true||Array.isArray(v))));if(m.people.length){const out=Books.apply(S,m.people,{seed:m.id,wing:wing(at)||'',gentle:!Safe.tied});/* a book went away: nothing about them waits for the next visit */for(const p of out.away){if(talk.sign&&Books.about(p,talk.sign))talk.sign='';if(talk.hello&&Books.about(p,talk.hello))talk.hello='';if(S.starts?.hello&&Books.about(p,S.starts.hello))S.starts.hello=''}Table.take(out);save();share()}if(yay)cheer()};
 setInterval(pump,400);
 /* the small print, one tap from the welcome */
 $('about').addEventListener('click',()=>card($('small').innerHTML,1));
@@ -449,9 +450,11 @@ addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{S=load(e.n
 
 /* a hello in the front hall is on show for anyone nearby, so nothing private gets through */
 const GRIM=t=>SERIOUS.test(t)||/\b(hits?|hitting|hurts?|hurting|beats?|beating|threat\w*|unsafe|safe|die|dying)\b/i.test(t);
-const HUSH=/\b(sex\w*|affair|cheat\w*|divorc\w*|break.?up|died|death|depress\w*|therap\w*|medic\w*|diagnos\w*|debt|pregnan\w*|drink\w*|fight\w*|ex|gambl\w*|cancer|chemo|ill|illness|sick|period|periods|menopause|hospital|grie\w+|funeral|anxi\w*|panic\w*|salary|loan\w*|owe\w*|owing|bankrupt\w*|fired|laid off|redundan\w*)\b/i,PAIN=/\b(cancer|ill|sick\w*|hospital|surgery|dement\w*|alzheimer\w*|passed away|funeral|grie\w*|abus\w*|addict\w*|alcohol\w*|rehab|jail|prison|arrest\w*|estranged|miscarr\w*|autis\w*|bipolar|anxi\w*|stroke|disease|fired|laid off|lawsuit|custody|not speaking|cut off|late (mother|father|mom|dad|husband|wife|brother|sister))\b/i;
+const HUSH=/\b(sex\w*|affair|cheat\w*|divorc\w*|break.?up|died|death|depress\w*|therap\w*|medic\w*|diagnos\w*|debt|pregnan\w*|drink\w*|fight\w*|ex|gambl\w*|cancer|chemo|ill|illness|sick|period|periods|menopause|hospital|grie\w+|funeral|anxi\w*|panic\w*|salary|loan\w*|owe\w*|owing|bankrupt\w*|fired|laid off|redundan\w*)\b/i,PAIN=/\b(cancer|ill|sick\w*|hospital|surgery|dement\w*|alzheimer\w*|passed away|funeral|grie\w*|abus\w*|addict\w*|alcohol\w*|rehab|jail|prison|arrest\w*|estranged|miscarr\w*|autis\w*|bipolar|anxi\w*|stroke|disease|fired|laid off|lawsuit|custody|not speaking|cut off|late (mother|father|mom|dad|husband|wife|brother|sister)|abortion\w*|clinic|overdos\w*|hiv|stds?|biops\w*|tumou?r|scan|results?|positive|bed|naked|court)\b/i;
+/* these lists only know English. A hello that isn't plainly English stays out of the hall, and the ordinary one is said */
+const ENGLISH=t=>/\b(the|your?|yours|you['’]\w+|how|what|that|this|with|and|it|good|again|there|did|have|been|where|who)\b/i.test(t)&&!/(^|[^\p{L}])(wie|und|ist|der|das|nicht|le|les|des|est|une|que|los|las|el|del|het|een|hoe|wat|che|il|della|não|como|está)(?!\p{L})/iu.test(t)&&!/[^\p{Script=Latin}\P{L}]/u.test(t),PLAIN=t=>ENGLISH(t)&&!GRIM(t)&&!HUSH.test(t)&&!PAIN.test(t);
 /* pick a talk back up if the screen was reloaded, or file it if it is an old one */
-const ready=(code,first,how)=>{Link.wait=false;Safe.enter(code,()=>meet(first),how);if(first&&(first.hello||arr(first.openings).length)){const h=clean(first.hello||'');S.starts={code,t:Date.now(),hello:h&&h.length<=140&&!GRIM(h)&&!HUSH.test(h)?h:'',openings:arr(first.openings).filter(x=>has(PLACES,x.room)&&PLACES[x.room].q&&!GRIM(x.text)).map(x=>({...x,choices:nodes(x.choices)}))}}else if(S.starts?.code!==code)S.starts=null;
+const ready=(code,first,how)=>{Link.wait=false;Safe.enter(code,()=>meet(first),how);if(first&&(first.hello||arr(first.openings).length)){const h=clean(first.hello||'');S.starts={code,t:Date.now(),hello:h&&h.length<=140&&PLAIN(h)?h:'',openings:arr(first.openings).filter(x=>has(PLACES,x.room)&&PLACES[x.room].q&&!GRIM(x.text)).map(x=>({...x,choices:nodes(x.choices)}))}}else if(S.starts?.code!==code)S.starts=null;
  try{resume(code)}catch{S.live=null;at='hall';view='room';talk=null;speak(hello1(),who(at))}
  if((expect()||S.starts?.hello)&&view==='room'&&at==='hall'){if(guest)S.env='hall';speak(hello1(),who(at))}draw();Feed.hello()};
 /* The very first time, Claude may bring the people it already knows about, a light line for each. Only then: books the player emptied or tore up never come back this way */

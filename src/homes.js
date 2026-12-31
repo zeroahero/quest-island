@@ -2,11 +2,15 @@
 // A home holds the locked copy. A room (one chat) can hold a pointer to a home, so that chat opened on a new device finds the books again.
 //   pointer: {home, wrap, at}   wrap is the key, locked with that chat's room code. A room code alone never says which other chats belong to it
 //   home:    {door, v, id, n, wiped, moved, closed, devs, plus, at}   door is a scrambled token: only someone with the key knows the real one
-const YEARS=730*864e5,PART=48e3,PARTS=16,DAY1=864e5,NEW_DAY=5,FRESH=18e5,NEW_MONTH=12;
+const YEARS=730*864e5,PART=48e3,PARTS=16,GROW_DAY=4000,GROW_HOUR=1000,DAY1=864e5,NEW_DAY=5,FRESH=18e5,NEW_MONTH=12;
 const B64=/^[\w-]+$/,isB64=(v,a,b)=>typeof v==='string'&&v.length>=a&&v.length<=b&&B64.test(v);
 const scramble=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('door|'+t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 /* so many a minute, counted in memory. Guessing a code is hopeless anyway (110 random bits): this keeps one caller from wearing the place out */
 const meter=most=>{let t=0,n=0;return()=>{const now=Date.now();if(now-t>6e4){t=now;n=0}return ++n<=most}};
+
+/* how much all homes together may grow in a day, in pieces. Every player reaches this server through Claude, so counting callers or networks would shut out the
+   wrong people. An ordinary home grows by one piece in weeks. When it is too much, a game keeps everything on the device and tries again later */
+const grow=async(s,k)=>{const now=Date.now(),g=await s.get('grown')||{};if(!(now-g.day<DAY1))Object.assign(g,{day:now,d:0});if(!(now-g.hour<36e5))Object.assign(g,{hour:now,h:0});if(g.d+k>GROW_DAY||g.h+k>GROW_HOUR)return {slow:true};g.d+=k;g.h+=k;await s.put('grown',g);return {ok:true}};
 
 /* what a room does with its pointer */
 const roomOps={
@@ -26,19 +30,21 @@ const shape=m=>({v:m.v,n:m.n,wiped:m.wiped,...m.moved?{moved:m.moved}:{},...m.cl
 /* the token is worked out before anything is read: from then on, nothing else can slip in between */
 async function homeOp(s,op,a){const door=op==='about'?'':await scramble(a.door);let m=await s.get('meta');const now=Date.now();
  if(op==='about')return m?{full:m.n>0||!!m.moved,closed:!!m.closed,wiped:m.wiped}:{full:false};
- if(m&&m.door!==door)return {no:true};if(op==='check')return {ok:!!m};
- if(!m){if(op!=='put'&&op!=='wipe')return {none:true};/* plus is kept free for a supporter's mark later */m={door,v:0,id:'',n:0,wiped:0,moved:'',closed:false,devs:[],plus:null,at:now}}
+ if(m&&m.door!==door)return {no:true};if(op==='check')return {ok:!!m,n:m?.n||0};
+ if(!m){if(op!=='put'&&op!=='wipe')return {none:true};if(!a.may&&!a.i)return {slow:true};/* plus is kept free for a supporter's mark later */m={door,v:0,id:'',n:0,wiped:0,moved:'',closed:false,devs:[],plus:null,at:now}}
  if((m.closed||m.moved)&&op!=='get')return shape(m);
  /* a device this home hasn't seen before is let in and written down, a few a day at most */
  if(!m.devs.some(d=>d.i===a.dev)){const n=t=>m.devs.filter(d=>now-d.t<t).length;if(m.devs.length&&(n(DAY1)>=NEW_DAY||n(30*DAY1)>=NEW_MONTH))return {slow:true};m.devs=[...m.devs,{i:a.dev,t:now}].slice(-24);if(op==='get')await s.put('meta',m)}
  const devs=m.devs.map(d=>({i:d.i,t:d.t}));
  if(op==='get'){if(now-m.at>30*DAY1){m.at=now;await s.put('meta',m);await s.setAlarm(now+YEARS)}const i=Math.max(0,a.i|0);if(a.have===m.v&&!i)return {...shape(m),same:true,devs};return {...shape(m),devs,data:i<m.n?await s.get(`c:${m.id}:${i}`)||'':''}}
- if(op==='put'){if(a.base!==m.v)return {clash:true,v:m.v};
+ if(op==='put'){if(a.base!==m.v)return {clash:true,v:m.v};if(!a.i&&!a.may)return {slow:true};
+  /* a copy in pieces says at the first one how many there will be, and keeps to it */
+  if(a.n>1){if(!a.i)await s.put('going',{id:a.id,n:a.n});else{const g=await s.get('going');if(g?.id!==a.id||g.n!==a.n)return {clash:true,v:m.v}}}
   /* pieces of a save that was broken off go when the next one starts, or after a day if this home never got a whole one */
   if(!a.i&&a.n>1){const l=[...(await s.list({prefix:'c:'})).keys()].filter(k=>!k.startsWith(`c:${m.id}:`));if(l.length)await s.delete(l.slice(0,100))}
   await s.put(`c:${a.id}:${a.i}`,a.data);if(a.i<a.n-1){if(!m.v)await s.setAlarm(now+DAY1);return {part:true,v:m.v}}
   const all=await s.list({prefix:'c:'}),mine=[...all.keys()].filter(k=>k.startsWith(`c:${a.id}:`));if(mine.length!==a.n)return {clash:true,v:m.v};
-  Object.assign(m,{v:m.v+1,id:a.id,n:a.n,at:now});await s.put('meta',m);const old=[...all.keys()].filter(k=>!mine.includes(k));for(let i=0;i<old.length;i+=100)await s.delete(old.slice(i,i+100));await s.setAlarm(now+YEARS);return {ok:true,v:m.v,devs}}
+  Object.assign(m,{v:m.v+1,id:a.id,n:a.n,at:now});await s.put('meta',m);await s.delete('going');const old=[...all.keys()].filter(k=>!mine.includes(k));for(let i=0;i<old.length;i+=100)await s.delete(old.slice(i,i+100));await s.setAlarm(now+YEARS);return {ok:true,v:m.v,devs}}
  /* emptied, moved or closed: the locked copy goes, and only a date (or the new address, locked) is left so other devices know */
  const clear=async x=>{const all=[...(await s.list({prefix:'c:'})).keys()];for(let i=0;i<all.length;i+=100)await s.delete(all.slice(i,i+100));Object.assign(m,{v:m.v+1,n:0,id:'',at:now},x);await s.put('meta',m);await s.setAlarm(now+YEARS);return {ok:true,v:m.v}};
  if(op==='wipe'){const at=when(a,now);return {...await clear({wiped:Math.max(m.wiped,at)}),at}}
@@ -54,9 +60,11 @@ async function keepSafe(env,c,v){const a=v&&typeof v==='object'?v:{},op=a.op,hom
   const o=a.old&&isB64(a.old.home,20,30)&&isB64(a.old.door,40,50)?a.old:null,now=o&&await to(room,'home-find',{}),proof=!!(o&&now.to?.home===o.home&&(await to(at(o.home),'home:check',{door:o.door})).ok);return to(room,'home-link',{home,wrap:a.wrap,proof})}
  if(op==='unlink')return (await to(at(home),'home:check',{door})).ok?to(room,'home-unlink',{home}):{no:true};
  const dev=isB64(a.dev,8,24)?a.dev:'';if(!dev)return {bad:true};
+ /* more space than this home has now is asked for first */
+ const may=async n=>{const h=await to(at(home),'home:check',{door}),k=h.no||h.slow?0:h.ok?Math.max(0,n-h.n):n;return !k||!!(await to(env.ISLAND.get(env.ISLAND.idFromName('gate')),'grow',{k})).ok};
  if(op==='get')return to(at(home),'home:get',{door,dev,have:Number.isInteger(a.have)?a.have:-1,i:Number.isInteger(a.i)?a.i:0});
- if(op==='put'){const {i,n,id,base}=a;if(![i,n,base].every(Number.isInteger)||n<1||n>PARTS||i<0||i>=n||base<0||!isB64(id,6,20)||!isB64(a.data,1,PART))return {bad:true};return to(at(home),'home:put',{door,dev,i,n,id,base,data:a.data})}
- if(op==='wipe'){const r=await to(at(home),'home:wipe',{door,dev,at:a.at,now:a.now,top:a.top});if(r.ok)await to(room,'home-forget',{at:Math.min(r.at,Date.now())});return r}
+ if(op==='put'){const {i,n,id,base}=a;if(![i,n,base].every(Number.isInteger)||n<1||n>PARTS||i<0||i>=n||base<0||!isB64(id,6,20)||!isB64(a.data,1,PART))return {bad:true};return to(at(home),'home:put',{door,dev,i,n,id,base,data:a.data,may:i?false:await may(n)})}
+ if(op==='wipe'){const r=await to(at(home),'home:wipe',{door,dev,at:a.at,now:a.now,top:a.top,may:await may(1)});if(r.ok)await to(room,'home-forget',{at:Math.min(r.at,Date.now())});return r}
  if(op==='move')return isB64(a.to,60,120)?to(at(home),'home:move',{door,dev,to:a.to}):{bad:true};
  if(op==='close')return to(at(home),'home:close',{door,dev});
  return {bad:true}}

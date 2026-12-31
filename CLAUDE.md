@@ -65,7 +65,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   never to scroll. Each part gets a bubble its own size, off the hair when the words leave room (`high`, `few`). Suggestions wait for the last part.
 - As the game opens, Claude may add a hello (`hello`) in the same call. First words for a room (`openings`) are no longer asked
   for. An old chat may still send them, and they work.
-  Nothing private in the hall (`HUSH` in `src/game.js`).
+  Nothing private in the hall (`PLAIN` in `src/game.js`: three word lists, and only English, because the lists know no other language).
 - When Claude can't be reached, the game says so in its own small print (`notice`), with no name on
   it, and offers "Try again". Never a stand-in line from a character. A message Claude is still
   holding is never sent twice.
@@ -186,6 +186,8 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - "Mom" and "Mom, your mom" become one book only when nobody else fits (`pair` in `src/books.js`).
 - Dates in the books always move forward, even when a device's clock is wrong (`Books.newest`, `Books.slide`). A change is never
   older than what it changes.
+- The server limits how much all copies together may grow in a day (`grow` in `src/homes.js`), never by network: every player comes through Claude's.
+- A book taken away takes its name on a door and any hello about them along.
 - The hourly clean-up of answers (`sweep` in `src/homes.js`) must never delete a home.
 - Never get around Claude's permission questions in a hidden way.
 - If what is stored or shown to Claude changes, update the privacy wording in the welcome
