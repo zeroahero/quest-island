@@ -1,0 +1,48 @@
+{
+ "reviewer": "code-game24",
+ "summary": "Read all 690 lines of game/index.html, including the simulation (SIM..END SIM), rendering, audio, save handling, input, finale, and UI panels; left base/ and change.diff aside as instructed.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 613,
+   "title": "Pressing Escape on the result or ending card permanently softlocks the game",
+   "scenario": "On a laptop, finish any run so the result card opens (mode==='end', panel==='res'), or finish the ending sequence so 'The End' card opens (mode==='fend', panel==='res'), then press Escape. keydown calls sheet('') directly, hiding the dialog while leaving mode stuck in 'end' or 'fend' and panel empty. Pointer input is ignored when mode is 'end' or 'fend' (line 609), keyboard input is ignored or cannot leave 'fend' (lines 613, 563), and the bottom dock stays hidden (line 640), so the player is trapped with only the sound button until they reload. Also, pressing Escape to close Trolley or Team while waiting skips the again() rebuild that the X button performs (line 663), so newly bought upgrades or team changes do not apply to the ready run."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 270,
+   "title": "Entering a green 10-to-1 sprout gate with fewer than 10 peas immediately loses the run or wastes Spare Pod",
+   "scenario": "In any run with a '10 > 1' swap gate (e.g. Aisle 1 Run 4, Aisle 3 Run 5, or Stocktake), steer a crowd of 1 to 9 peas (with no sprouts) through the gate. cross() (line 212) marks each entering pea dead and decrements R.n while holding them in g.bag for a 0.7s refund timer (line 263). On the frame the last pea crosses, R.n hits 0 before the 0.7s timer elapses, so line 270 immediately burns Spare Pod (if owned) or sets R.over='lost' ('Swept up!') instead of returning the peas."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 207,
+   "title": "'Use two sauces in one run' ignores sauces from golden tins and is impossible in all 42 main runs",
+   "scenario": "The shopping list item sauce2 ('Use two sauces in one run', line 312) checks (R.sauces||0)>=2. R.sauces is only incremented when picking up a floor sauce bottle from a 'pay' stretch (line 260), and no run in PLAN (lines 125-131) has two 'pay' stretches. When a golden tin awards a sauce in open() (line 207), it activates R.sauce and R.sauceT but never increments R.sauces, so getting a bottle plus a golden-tin sauce (or two golden-tin sauces in Stocktake) never completes the list item or pays its 15 stickers."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 207,
+   "title": "Golden-tin topping odds and 3-in-a-row guarantee fail when a Stocktake run has multiple golden tins",
+   "scenario": "The Toppings panel promises '1 in 3 has a new one, and the third in a row always does' (line 649). In Stocktake (shelf(), line 185), a shelf can generate two or more golden tins. Because R.hat is a single per-run boolean, once the first golden tin drops a topping (R.hat=1), any later golden tin in that run skips the roll (0% chance instead of 1 in 3), and over() (line 590) unconditionally resets D.dry=0, discarding the dry count from those extra tins."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 265,
+   "title": "Peas added by golden tins or Mo Mushroom do not update peak crowd size R.best",
+   "scenario": "R.best is only updated when kids.length>0 (gates and sunbeams, line 265), not when open() spawns bonus peas from a golden tin (line 207), when Mo Mushroom spawns peas (line 280), or when Spare Pod triggers (line 270). If a player's crowd reaches 100 or 400 peas from a golden tin or Mo Mushroom and then loses peas or finishes without passing another gate or sunbeam, 'Have 100 peas at once' (n100) or 'Have 400 peas at once' (full) is not awarded."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 251,
+   "title": "Peas shoved back across a gate by crowd separation can trigger the same label twice",
+   "scenario": "Gate crossing checks only p.pz<o.z && p.z>=o.z (line 251) without tracking which peas already crossed gate o. Because p.pz is saved before crowd separation (line 240) and x2/x3 spawns new peas immediately ahead of o.z (line 210), dense crowds entering a narrow x3 corridor (line 155) can push recently crossed peas back behind o.z in one step; on a subsequent step they roll across o.z again and get multiplied (or subtracted/swapped) a second time."
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "reviewer": "visual-game24",
+ "summary": "Reviewed the 8 developer-sent staged shots and played Peas at Large live on phone (390x844) and laptop (1280x800), capturing Tins 1 start, active gameplay, sauce power-ups, tin-wall finish, the Through! victory modal, Trolley, Shopping list, and Tins 2 start and gameplay. Did not capture the 360x640 small-phone viewport (not exposed by look.py), a defeat/game-over screen, later aisles/boss fights live (seen only in staged shots), or the sunrise garden ending live (seen only in staged-8.png).",
+ "notes": "Top three changes that would lift the look the most:\n1. Clean up HUD and in-world layering overlaps: move the active sauce timer bar clear of the pea-count badge (e.g. beside the sauce bottle or tucked below/above the badge), draw the checkered finish line strictly on the floor behind the tin-wall starburst, and move the opening swipe-hand guide below the FROZEN PEAS bag so the opening premise reads cleanly on both phone and laptop.\n2. Polish modal framing and UI consistency: vertically center the Trolley and Shopping list modals instead of pinning them to the top edge, give Spare pod proper bottom padding, distinguish non-clickable Shopping list reward pills from clickable Trolley purchase buttons, and use the red circular '!' badge on the victory modal's Trolley button instead of plain text 'Trolley !'.\n3. Fix laptop framing and shelf crispness: bring the '1 TINS' overhead sign safely inside the top of the 1280x800 viewport, add horizontal padding inside the red '← DOOR →' sign so its arrows never bleed off the edges, and anti-alias or raise the resolution of the foreground shelf textures on wide laptop screens so they match the crisp pop-art vector characters.\n\nScreens seen:\n- Live on phone (390x844): Tins 1 start screen, Tins 1 active gameplay (gates, pies, tins, stickers, tin-wall finish), Through! victory modal, Trolley upgrade modal, Shopping list modal, Tins 2 start screen (with Trolley and List buttons), Tins 2 active gameplay (golden tin, mustard sauce power-up, mini-boss pie).\n- Live on laptop (1280x800): Tins 1 start screen, Tins 1 active gameplay, Through! victory modal, Trolley upgrade modal, Shopping list modal, Tins 2 start screen.\n- Sent staged pictures only (not reached live): later aisles (Cleaning / Bakery / Produce / Reduced), boss fights (Monday fridge/lettuce, >90% basket, robot, bread loaf), multi-unlock Out of here! victory card, and the sunrise garden ending.\n\nScreens NOT seen:\n- Small phone (360x640): look.py only supports --phone (390x844) and --laptop (1280x800).\n- Defeat / game-over / Spare pod revival screen.\n- Live playthroughs of Aisles 2–6, boss fights, helper unlocks, and the sunrise garden ending.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "visual-game24-1.png",
+   "line": null,
+   "title": "Active sauce timer bar overlaps and obscures the pea-count badge",
+   "scenario": "Bottom-left of the aisle on phone during Tins 2 gameplay: when the yellow mustard sauce power-up is active, its red-and-white horizontal timer bar is drawn directly across the top half of the jagged white pea-count badge ('54'). This covers the player's current pea count right when they need to read it at a glance to choose between upcoming gates and enemies.",
+   "pictures": [
+    "visual-game24-1.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "visual-game24-2.png",
+   "line": null,
+   "title": "Start-screen swipe tutorial hand and arrow obscure the 'FROZEN PEAS' bag label",
+   "scenario": "Bottom center of the opening screen on both phone (visual-game24-2.png) and laptop (visual-game24-3.png): on phone, the white cartoon hand sits directly over 'FRO' so the bag reads '…ZEN PEAS' while the double-headed arrow cuts through the bag's torn edge and '6' badge; on laptop, the arrow slices straight through the middle of 'FROZEN PEAS' and the hand covers 'AS'. This muddies the game's opening visual gag and makes the first screen feel cluttered.",
+   "pictures": [
+    "visual-game24-2.png",
+    "visual-game24-3.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "visual-game24-3.png",
+   "line": null,
+   "title": "Overhead '1 TINS' aisle sign is clipped at the top edge on laptop",
+   "scenario": "Top center of the 1280x800 laptop start screen: the yellow '1 TINS' overhead sign sits too high in the viewport and has its top border and upper edge cut off by the top of the screen. This immediately makes the laptop framing look cropped and uncalibrated.",
+   "pictures": [
+    "visual-game24-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-game24-5.png",
+   "line": null,
+   "title": "Trolley and Shopping list modals are pinned to the top edge, with cramped card padding and ambiguous reward pills",
+   "scenario": "Top half of the screen on both phone (visual-game24-5.png) and laptop (visual-game24-6.png): both the Trolley and Shopping list modals sit flush against the top of the viewport, covering the top HUD on phone and leaving the bottom half of the screen empty. In Trolley, the wrapped second line of 'Spare pod' ('all are gone') nearly touches the bottom border of its card; in Shopping list, the non-interactive yellow reward pills ('10', '12', '20') use the exact same button styling as Trolley's clickable price buttons, misleading players into thinking they can tap them.",
+   "pictures": [
+    "visual-game24-5.png",
+    "visual-game24-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-game24-4.png",
+   "line": null,
+   "title": "Arrows on the red '← DOOR →' overhead sign bleed outside the sign borders",
+   "scenario": "Upper center of the aisle on the red '← DOOR →' sign (clearly visible in visual-game24-4.png and visual-game24-1.png): the white left and right arrows sit directly on and extend past the left and right edges of the red sign box. Because this sign sits right at the vanishing point the player watches continuously, the clipped arrows stand out as a polish flaw.",
+   "pictures": [
+    "visual-game24-4.png",
+    "visual-game24-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-game24-7.png",
+   "line": null,
+   "title": "Checkered finish line renders on top of the final tin-wall HP starburst",
+   "scenario": "Center of the aisle at the end of Tins 1: the black-and-white checkered finish line draws in front of the yellow starburst badge ('3') on the tin-wall barrier, slicing a checkered stripe right across the upper half of the badge. This looks like a layering bug during the climax of the run.",
+   "pictures": [
+    "visual-game24-7.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-game24-1.png",
+   "line": null,
+   "title": "Distant rows of enemies stack their HP number plates into an unreadable cluster",
+   "scenario": "Upper-middle of the aisle just beyond the '+40 / +15' gates in visual-game24-1.png: multiple rows of approaching leftovers pile their white HP boxes directly on top of one another ('29', '22', '25', '22', '25', '9'), overlapping into a tangled stack. Players cannot read the upcoming enemy numbers early enough to plan their lane.",
+   "pictures": [
+    "visual-game24-1.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-game24-8.png",
+   "line": null,
+   "title": "Victory modal uses plain-text 'Trolley !' instead of the red notification badge, with stray shots behind the card",
+   "scenario": "Bottom-left white button of the 'Through!' victory modal: instead of the red circular '!' badge shown on the Trolley button on the Aisle 2 start screen, the button renders plain black text reading 'Trolley !' with a space before the exclamation mark, which looks like a typo. In the dimmed background behind the card, stray green pea shots remain suspended in mid-air while the pea icon on the top progress bar has disappeared.",
+   "pictures": [
+    "visual-game24-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-game24-3.png",
+   "line": null,
+   "title": "Foreground supermarket shelves show heavy pixel stair-stepping on laptop next to crisp vector sprites",
+   "scenario": "Left and right edges of the 1280x800 laptop viewport: the low-resolution pixel-art shelf textures scale up heavily in perspective, creating thick jagged stair-steps along the diagonal shelf rails and blocky product shapes right next to razor-sharp vector-outlined peas, gates, and HUD elements. On a wide laptop screen this style mismatch makes the side walls look like stretched phone assets.",
+   "pictures": [
+    "visual-game24-3.png"
+   ]
+  }
+ ]
+}
