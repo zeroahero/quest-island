@@ -6,7 +6,7 @@ const Feed=(()=>{
 const GAMES=__GAMES__,KEY='little-room-feed',PULL=58,STRIP=46,LINGER=4200,KEEP=75e3;
 const html=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)'),finger=matchMedia('(pointer: coarse)'),home=GAMES.findIndex(g=>g.home),px=k=>parseFloat(html.style.getPropertyValue(k))||0;
 const make=(tag,cls,inner='')=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=inner;return e},esc=t=>String(t).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
-let room=null,at=home,near=null,y=0,p=0,glide=null,dragging=false,hideT=0,loud=true,begun=new Set(),box={fav:[]},started=false,typed=0,since=0,restT=0;
+let room=null,at=home,near=null,y=0,p=0,glide=null,dragging=false,hideT=0,loud=true,begun=new Set(),box={fav:[]},started=false,typed=0,since=0,restT=0,owed=false,bound=-1;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s?.fav))box=s}catch{}const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(box))}catch{}};
 /* one sound switch for every game. On, until somebody turns it off: then this device remembers */
 loud=!box.mute;const setLoud=v=>{loud=!!v;box.mute=!loud;save()};
@@ -45,24 +45,24 @@ const stopGlide=()=>{if(!glide)return false;const g=glide,k=g.l[0]?.effect.getCo
 const glideTo=(y1,p1,v,done)=>{stopGlide();dragging=false;const y0=y,p0=p,gap=Math.max(Math.abs(y1-y0),Math.abs(p1-p0)*PULL);if(gap<1||calm.matches){y=y1;p=p1;draw();return done?.()}
  const ms=v?Math.max(190,Math.min(430,4.1*gap/Math.abs(v))):Math.min(400,230+gap*.3),a=spots(y0,p0),b=spots(y1,p1),l=a.map(([e,s],i)=>e.animate([s,b[i][1]],{duration:ms,easing:'cubic-bezier(.22,.9,.3,1)',fill:'both'}));
  const g=glide={l,y0,y1,p0,p1};if(sliding()){html.classList.add('fd-move','fd-go');hush()}html.classList.toggle('fd-bar',p1>0);overs[at].hidden=false;
- const end=()=>{if(glide!==g)return;glide=null;y=y1;p=p1;if(done)done();draw();l.forEach(a=>a.cancel())};l[0].onfinish=end;g.t=setTimeout(end,ms+400)};
+ const end=()=>{if(glide!==g)return;clearTimeout(g.t);glide=null;y=y1;p=p1;if(done)done();draw();l.forEach(a=>a.cancel())};g.end=end;l[0].onfinish=end;g.t=setTimeout(end,ms+400)};
 
 /* ---- Moving between games ---- */
 const commit=i=>{/* i is the one on screen now, even if it is still sliding in */const was=at;if(i===was)return;at=i;clearTimeout(restT);
  if(GAMES[was].home){html.inert=false;room.pause()}else quiet(was);typed=0;since=Date.now();label()};
 /* it has come to rest: now it may start */
-const settle=()=>{beside(0);slides.forEach((_,i)=>{if(i!==at)away(i)});const talk=GAMES[at].home&&room.talking();const g=GAMES[at];y=0;html.classList.toggle('fd-away',!g.home);if(document.activeElement&&document.activeElement!==document.body&&!over().contains(document.activeElement))document.activeElement.blur?.();
+const settle=()=>{owed=false;beside(0);slides.forEach((_,i)=>{if(i!==at)away(i)});const talk=GAMES[at].home&&room.talking();const g=GAMES[at];y=0;html.classList.toggle('fd-away',!g.home);if(document.activeElement&&document.activeElement!==document.body&&!over().contains(document.activeElement))document.activeElement.blur?.();
  if(g.home){room.resume(loud);/* in a front room the bar stays until they do something. In a talk it only looks in */clearTimeout(hideT);if(talk)linger(room.grave()?1:1700);else if(small())linger(LINGER)}else{cover(at,true);clearTimeout(restT);restT=setTimeout(()=>wake(at),120)}
  dot();room.share();gripSoon();around()};
 const step=d=>{if(!ok())return;if(glide&&near)land();stopGlide();shutFaves();if(at===home)room.leave();freeze();clearTimeout(hideT);beside(d);if(!near)return;const i=near.i;glideTo(-d*far(),1,0,()=>{commit(i);settle()})};
-/* a glide that is nearly there counts as there, so the next flick starts from the new game */
-const land=()=>{stopGlide();if(!near||Math.abs(y)<far()*.5)return;const {i,d}=near,D=far();y+=d*D;const was=at;commit(i);near={i:was,d:-d};slides[at].style.zIndex=d>0?11:10;slides[was].style.zIndex=d>0?10:11;draw()};
+/* a glide that is nearly there counts as there, so the next flick starts from the new game. It still has to come to rest there: that is owed */
+const land=()=>{stopGlide();if(!near||Math.abs(y)<far()*.5)return;const {i,d}=near,D=far();y+=d*D;const was=at;commit(i);owed=true;near={i:was,d:-d};slides[at].style.zIndex=d>0?11:10;slides[was].style.zIndex=d>0?10:11;draw()};
 const goTo=i=>{shutFaves();if(i===at)return bar(false);const d=i>at?1:-1;if(at===home)room.leave();stopGlide();freeze();beside(0);clearTimeout(hideT);near={i,d};if(GAMES[i].home)html.classList.remove('fd-away');else slides[i].hidden=false;slides[at].style.zIndex=d>0?10:11;slides[i].style.zIndex=d>0?11:10;glideTo(-d*far(),1,0,()=>{commit(i);settle()})};
 /* the bar. It goes away by itself, or as soon as they play */
 const linger=ms=>{clearTimeout(hideT);hideT=setTimeout(()=>{if(!faves.hidden||over().contains(document.activeElement)&&document.activeElement.matches(':focus-visible'))return linger(1500);bar(false)},ms)};
-let greeted=false;const bar=(on,v=0,stay)=>{clearTimeout(hideT);if(on){freeze();label();glideTo(0,1,v,()=>{beside(0);if(!stay||small())linger(LINGER);gripSoon()})}else{shutFaves();glideTo(0,0,v,()=>{beside(0);if(!GAMES[at].home&&!covered(at))unfreeze();gripSoon()})}};
+let greeted=false;const bar=(on,v=0,stay)=>{clearTimeout(hideT);if(on){freeze();label();glideTo(0,1,v,()=>{if(owed)return settle();beside(0);if(!stay||small())linger(LINGER);gripSoon()})}else{shutFaves();glideTo(0,0,v,()=>{if(owed)return settle();beside(0);if(!GAMES[at].home&&!covered(at))unfreeze();gripSoon()})}};
 /* the bar jumps out of the way at once, for a tap that is about to move the room */
-const barNow=()=>{if(!p&&!glide)return;stopGlide();clearTimeout(hideT);shutFaves();const e=over(),o=p;y=0;p=0;beside(0);draw();gripSoon();if(!calm.matches){e.hidden=false;const a=e.animate([{opacity:o},{opacity:0}],180);a.onfinish=a.oncancel=()=>{if(!p&&!glide)e.hidden=true}}};
+const barNow=()=>{if(!p&&!glide)return;stopGlide();clearTimeout(hideT);shutFaves();const e=over(),o=p;y=0;p=0;beside(0);draw();gripSoon();if(owed&&!dragging)settle();if(!calm.matches){e.hidden=false;const a=e.animate([{opacity:o},{opacity:0}],180);a.onfinish=a.oncancel=()=>{if(!p&&!glide)e.hidden=true}}};
 
 /* ---- Games that are not the room ---- */
 const code={},live={},fetching={};
@@ -85,7 +85,7 @@ const wake=async i=>{const g=GAMES[i];if(at!==i||g.home)return;if(live[i]){clear
  note(i,'<i class="fd-dots"><u></u><u></u><u></u></i>');let pack;try{pack=await fetchPack(i)}catch{if(at===i)note(i,'It couldn’t load just now. Tap to try again.');slides[i].dataset.state='failed';return}
  if(at!==i||live[i])return;if(dragging||glide)return void(restT=setTimeout(()=>wake(i),150));
  let first=true;const shown=()=>{if(!first)return;first=false;slides[i].classList.add('drawn');slides[i].dataset.state='ready';note(i,'');/* a few frames, so it stands there alive behind its name. Then it waits to be played */setTimeout(()=>{if(at===i&&covered(i))live[i]?.pause()},900)};
- try{const l=Plug.open(g.id,pack,slides[i].querySelector('.fd-live'),{ready:shown,share:()=>room.share(),sound:v=>{setLoud(v);live[i]?.game?.sound(loud)},broke:()=>{},touch:finger.matches});live[i]=l;l.shell.classList.toggle('covered',covered(i));l.shell.classList.toggle('named',p>0);if(slides[i].dataset.want){delete slides[i].dataset.want;play()}flush(i)}
+ try{const l=Plug.open(g.id,pack,slides[i].querySelector('.fd-live'),{ready:shown,share:()=>room.share(),sound:v=>{setLoud(v);live[i]?.game?.sound(loud)},loud:()=>loud,broke:()=>{},touch:finger.matches});live[i]=l;l.shell.classList.toggle('covered',covered(i));l.shell.classList.toggle('named',p>0);if(slides[i].dataset.want){delete slides[i].dataset.want;play()}flush(i)}
  catch(e){console.error(e);note(i,'This one can’t run here. Swipe up or down for another.');slides[i].dataset.state='failed'}};
 /* they tapped the cover: this is where play starts, and the bar goes */
 const play=()=>{const i=at,l=live[i];if(GAMES[i].home||glide&&near)return;if(Link.poster)return Link.full();if(!l){if(slides[i].dataset.state==='failed'){delete slides[i].dataset.state;wake(i)}slides[i].dataset.want=1;return}
@@ -111,8 +111,9 @@ let gripT=0;const gripSoon=()=>{clearTimeout(gripT);grip.classList.remove('on');
 addEventListener('pointerdown',e=>{if(!e.composedPath().includes(grip))gripSoon()},true);
 
 /* ---- Claude's answers: which game are they for? ---- */
-const late={},hear=(i,m)=>{const l=live[i];if(!l||at!==i)return void(late[GAMES[i].id]=m);begun.add(i);cover(i,false);l.game.play?.();l.game.hear?.({text:String(m.text)});if(p)bar(false)};
-const flush=i=>{const m=late[GAMES[i].id];if(m&&live[i]){delete late[GAMES[i].id];hear(i,m)}};
+/* what comes while they are away, or while the slides move, waits. If there is more than one, they are shown together, oldest first */
+const late={},hear=(i,m)=>{const l=live[i];if(!l||at!==i||near)return void(late[GAMES[i].id]??=[]).push(m);begun.add(i);cover(i,false);l.game.play?.();l.game.sound(loud);l.game.hear?.({text:String(m.text)});if(p)bar(false)};
+const flush=i=>{const l=late[GAMES[i].id];if(l&&live[i]){delete late[GAMES[i].id];hear(i,{text:l.map(m=>m.text).join('\n\n')})}};
 const take=list=>list.filter(m=>{const g=GAMES.findIndex(x=>x.id===m.from&&!x.home);
  /* the room asked, or its name is on it and nothing was typed over here: it waits in the room */
  const forRoom=g<0&&(at===home||(m.from?room.asking()||!typed:room.asking()));
@@ -136,19 +137,19 @@ const swipes={mode,wheel:()=>Link.big||parent===window,moving:()=>!!(glide||drag
  /* they went sideways in the room: they are playing, so the bar goes */
  side(){if(at===home&&p)bar(false)},
  /* caught in the middle of a slide: it stops under the finger and goes on from there */
- hold(){if(!glide)return false;const was=!!near;land();if(!was&&!near)return false;dragging=true;from=y;fromP=p;clearTimeout(hideT);draw();return true},
+ hold(){if(!glide)return false;const was=!!near;bound=near&&glide.y1?near.i:at;land();if(!was&&!near)return false;dragging=true;from=y;fromP=p;clearTimeout(hideT);draw();return true},
  move(d,start){if(start){if(at===home)room.leave();stopGlide();dragging=true;from=0;fromP=p;clearTimeout(hideT);freeze();shutFaves();label()}
   y=from+d;const s=Math.sign(y);beside(s?-s:near?.d||0);p=Math.max(fromP,Math.min(1,Math.abs(y)/90));if(!near)y*=.25;draw()},
  drop(d,v,tapped){dragging=false;const D=far(),n=near;
-  if(tapped)v=0;/* a clear push, or a quick flick, goes on. Pulling back at the end changes your mind */
-  const dir=-Math.sign(y),back=v&&Math.sign(v)===dir&&Math.abs(v)>.15,go=n&&!back&&(Math.abs(y)>54||Math.abs(v)>.2&&Math.abs(y)>8);
-  if(go){const i=n.i;glideTo(-n.d*D,1,v,()=>{commit(i);settle()})}else{const h=at===home;glideTo(0,fromP&&h?1:covered(at)&&!h?1:0,0,()=>{beside(0);if(!h&&!covered(at)&&!p)unfreeze();if(h&&!p)room.share();if(p&&h)linger(LINGER);if(!h&&covered(at))clearTimeout(restT),restT=setTimeout(()=>wake(at),120);gripSoon()})}},
+  if(tapped)v=0;/* only a tap: it goes on to where it was going. A clear push, or a quick flick, goes on. Pulling back at the end changes your mind */
+  const dir=-Math.sign(y),back=v&&Math.sign(v)===dir&&Math.abs(v)>.15,go=n&&(tapped?n.i===bound:!back&&(Math.abs(y)>54||Math.abs(v)>.2&&Math.abs(y)>8));
+  if(go){const i=n.i;glideTo(-n.d*D,1,v,()=>{commit(i);settle()})}else{const h=at===home;glideTo(0,owed||fromP&&h?1:covered(at)&&!h?1:0,0,()=>{if(owed)return settle();beside(0);if(!h&&!covered(at)&&!p){unfreeze();flush(at)}if(h&&!p)room.share();if(p&&h)linger(LINGER);if(!h&&covered(at))clearTimeout(restT),restT=setTimeout(()=>wake(at),120);gripSoon()})}},
  pull(d,k,v=0){if(k==='start'){if(at!==home)room.share();stopGlide();dragging=true;freeze();label();clearTimeout(hideT)}if(k==='end'){dragging=false;return bar(d>18||v>.25,0)}p=Math.max(0,Math.min(1,d/PULL));draw()}};
 
 return {get away(){return at!==home},get game(){return GAMES[at].id},get p(){return p},get y(){return y},get moving(){return !!(glide||dragging)},live:i=>live[GAMES.findIndex(g=>g.id===i)],GAMES,
  take,step,bar,fetch:id=>fetchPack(GAMES.findIndex(g=>g.id===id)),
  /* what Claude is told while another game is on screen, and who should get the answer */
- told(){if(at===home)return '';const g=GAMES[at];let t='';try{t=live[at]?.game.tell?.()||''}catch{}return `On screen now: ${g.name}, not the little room.\n${g.card}\nThey may type to you here. Answer as yourself, their own Claude, not as a character, in a sentence or two: it shows in a small bubble in the game. Use reply_in_room with from set to ${g.id}, and leave out mood, choices, note, aside, step, hello and sign. Bring up what was said in the little room only if they do.${t?'\n'+t:''}`},
+ told(){if(at===home)return '';const g=GAMES[at];let t='';try{t=live[at]?.game.tell?.()||''}catch{}return `On screen now: ${g.name}, not the little room.\n${g.card}\nThey may type to you here. Answer as yourself, their own Claude, not as a character, in a sentence or two: it shows in a small bubble in the game. Use reply_in_room with from set to ${g.id}, and leave out mood, choices, note, aside, step and hello. Bring up what was said in the little room only if they do.${t?'\n'+t:''}`},
  spot:()=>at===home?null:{at:GAMES[at].id,who:'you'},
  asking:()=>at!==home&&typed&&Date.now()-typed<12e4,
  /* the size changed, or the keyboard came or went */
@@ -157,7 +158,8 @@ return {get away(){return at!==home},get game(){return GAMES[at].id},get p(){ret
   /* a tap in the room while the names are out: they are gone before it hears about it */
   document.body.addEventListener('click',()=>{if(at===home&&(p||glide))barNow()},true);
   document.addEventListener('visibilitychange',()=>{if(at===home)return;if(document.hidden){freeze();clearTimeout(live[at]?.bye);const i=at;if(live[i])live[i].bye=setTimeout(()=>{if(document.hidden){drop(i);cover(i,true)}},KEEP)}else{clearTimeout(live[at]?.bye);if(!live[at])wake(at);else if(!covered(at)&&!p)unfreeze()}});
-  addEventListener('resize',()=>{if(glide){stopGlide();if(near)land();beside(0);y=0;settle()}draw();setTimeout(()=>live[at]?.game?.size?.(),60)});gripSoon()},
+  /* the size changed in the middle of a slide or a fade: it ends at once, where it was going */
+addEventListener('resize',()=>{glide?.end();draw();setTimeout(()=>live[at]?.game?.size?.(),60)});gripSoon()},
  /* they have just come in: the bar is there for a moment, like in any feed */
  hello(){if(!greeted&&ok()&&at===home&&!p&&!glide&&!dragging){greeted=true;if(!room.talking()&&!room.busy())bar(true,0,true)}},
  /* a talk opened by itself, without a tap: the names make room for the suggestions */

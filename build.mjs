@@ -1,7 +1,7 @@
 // Puts everything into worker.js, the one file that goes online. Run: node build.mjs
 // src/ is the little room, feed/ is the swiping between games, shared/ is what every game plugs into, and each folder in games/ with a game.json is a game.
 import {readFileSync,writeFileSync,existsSync,readdirSync} from 'node:fs';import vm from 'node:vm';import {gzipSync} from 'node:zlib';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';
-const put=(s,k,v)=>s.replaceAll(k,()=>v),safe=(s,n)=>{if(/<\/script/i.test(s))throw Error(n+' would end the page early');return s};
+const put=(s,k,v)=>s.replaceAll(k,()=>v),safe=(s,n)=>{if(/<\/script/i.test(s))throw Error(n+' would end the page early');if(/\(\?<[=!]/.test(s))throw Error(n+' has a pattern that looks behind. iPhones before iOS 16.4 can’t read it, and the whole game would not start');return s};
 /* anything bigger might be put away in a file by Claude's app instead of reaching the game, so a game travels in pieces */
 const PIECE=9e4;
 

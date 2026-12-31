@@ -203,4 +203,5 @@ const look=t=>{const p=t.split(/\*\*([^*\n]{1,40})\*\*/),marks=[];let s='',n=0;p
 const paint=({s,marks,q:[from,to]},a=0,z=s.length)=>{const on=i=>i>=from&&i<to?1:marks.some(([x,y])=>i>=x&&i<y)?2:0;let h='',i=a;while(i<z){const b=on(i);let j=i;while(j<z&&on(j)===b)j++;h+=b?`<strong${b>1?' class="it"':''}>${esc(s.slice(i,j))}</strong>`:`<em>${esc(s.slice(i,j))}</em>`;i=j}return h};
 const rich=t=>paint(look(t));
 /* where a long answer may be cut: after a paragraph (2) or a sentence (1), and never inside the ending question or after it */
-const cuts=({s,q:[from,to]})=>[...s.matchAll(/\n\s*|(?<!\b(?:Mr|Mrs|Ms|Dr|St|vs|e\.g|i\.e)|(?:^|\n)\d{1,2})[.!?…]+["”’)]*\s+(?=\S)/g)].map(m=>[m.index+m[0].length,m[0].includes('\n')?2:1]).filter(([i])=>!to||i<=from);
+const SHORT=/\b(?:Mr|Mrs|Ms|Dr|St|vs|e\.g|i\.e)$|(?:^|\n)\d{1,2}$/;
+const cuts=({s,q:[from,to]})=>[...s.matchAll(/\n\s*|[.!?…]+["”’)]*\s+(?=\S)/g)].filter(m=>/^[.!?…]{2}|\n/.test(m[0])||!SHORT.test(s.slice(0,m.index))).map(m=>[m.index+m[0].length,m[0].includes('\n')?2:1]).filter(([i])=>!to||i<=from);
