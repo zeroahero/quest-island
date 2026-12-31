@@ -1,0 +1,17 @@
+{
+ "reviewer": "break-play",
+ "summary": "Replayed Bellfolk and the Hush from a fresh save upright on a phone (390x844) through Stage 1-2 and then on a laptop (1280x800) through Stage 1-10 (Grandmother Wool) into Dripping Cellar (2-1), verifying all 8 Round 1 fixes and checking for regressions.",
+ "notes": "Round 1 finding status: (1) Battle keeps running on app leave/return — SETTLED: leaving during 1-2 auto-paused the fight with zero elapsed damage/charge, and tapping 'Back to the fight' showed a crisp 'Ready' beat before resuming. (2) Late tap right as fight ends restarts combat — SETTLED: the 0.6s post-battle input lock blocked an immediate tap on button#go while allowing normal taps right after. (3) Leave button immediately aborts with no confirmation — SETTLED: first tap turns the bar red ('Tap again to leave') and resets cleanly after ~2.5s; two quick taps leave as expected. (4) Singular 'Star left:' when 2 stars are missing — SETTLED: 1-star clears on 1-6 and 1-10 now read 'Stars left: nobody falls, and 3 chords or gold interrupts.' (5) First launch onboarding, Fizz Tanner arrival, gold wind-up guidance, and swallowed first hub tap — SETTLED: 1-1 now waits patiently with 'Tap the glowing bell to ring it.', explains auto-fighting after the first ring, reveals Fizz Tanner on a full join screen, shows 'Ring now!' plus 'Now!' on ready cards during gold wind-ups, and responds to the first hub level-up tap immediately. (6) Space after closing a modal with Escape re-opens the tab — SETTLED: Team -> Escape -> Space now starts the fight. (7) Hub scenery stays Thimble Meadow after unlocking Dripping Cellar — SETTLED: beating 1-10 immediately updates the hub scene to Dripping Cellar's brick-and-pipes background. (8) Fizz Tanner's antenna overlapping Puddle's Lv label on laptop and damage numbers overlapping 'Interrupt' — SETTLED: Fizz's antenna clears Puddle's Lv text on laptop, and damage numbers sit cleanly above 'Ring now!'. Best thing about the game now: the moment-to-moment combat clarity and rhythm — waiting for 'Ring now!' / 'Now!' cards in the gold wind-up and chaining two bells into a chord feels super tactile, and the new laptop side panels (hanging bells, element wheel, and keyboard legend) make it feel like a polished complete game. One thing I would still change: blur hub buttons (especially the goal bar after clicking 'Collect') so pressing Space on a laptop always starts the next fight as advertised on the side legend instead of opening the Goals panel.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "Hub on laptop (Space after clicking Collect on goal bar)",
+   "line": null,
+   "title": "Pressing Space after clicking Collect on the goal bar opens Goals instead of starting the fight",
+   "scenario": "1. On laptop (1280x800), clear a goal so the green goal bar shows 'Collect' and click it (button#goalc). 2. Optionally click hero cards on the canvas to level them up (canvas clicks do not clear button focus). 3. Press Space (advertised on the right side panel as 'Space fight'). Saw: button#goalc retained focus after collecting, so Space activated it and opened the Goals modal instead of starting the next fight (break-play-1.png). Expected: clicking Collect (or tapping the canvas) should blur button#goalc so Space reliably starts the next fight.",
+   "pictures": [
+    "break-play-1.png"
+   ]
+  }
+ ]
+}
