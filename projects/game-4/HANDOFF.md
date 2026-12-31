@@ -74,6 +74,8 @@ There is no stop function yet; one has to be added. Call `save()` first, then:
 - `wake()` creates the context on the first touch or key. `AC` is null until then. Coming back to a visible page resumes it.
 
 ## Assumes the full window
+
+- **31 Dec 2026: on a computer the game fills the whole window.** The old strip in the middle with scenery beside it is gone (any line below that still says so is out of date). When the window is wider than a phone, the picture is as wide as the window, play stays centred with its places carried on to both sides, and panels keep a comfortable width. Phones are unchanged.
 - `size()`, `fit()` and `backdrop()` read `innerWidth`/`innerHeight`. Swap them for the host element's size.
 - `size()` puts the class `framed` on `body` for wide windows. `#back` is `position: fixed`.
 - `water(e)` accepts drags that start on `body` or `html`, so the side margins steer.
