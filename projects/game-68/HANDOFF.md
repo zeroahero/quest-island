@@ -39,7 +39,7 @@ The wild player is quicker because wild waves empty the pan sooner. Real people 
 ## What is still weak or broken
 
 - Never tried on a real phone or by ear.
-- A reviewer found that 24 very quick strokes hardly moved the pan in the engine of Safari. Strokes quicker than a picture were lost in every browser. Now they count, but that was only tested in Chromium: try it on an iPhone first.
+- A reviewer found that 24 very quick strokes hardly moved the pan in the engine of Safari. The cause is not known: in Chromium the same strokes washed most of it away, before and after the review, also when the browser was slowed down six times. Safari's engine was never tried by the builder. Try an iPhone first.
 - Quick strokes with the finger lifted each time take about 20 seconds for a pan. Rocking without lifting takes about 10.
 - Without a graphics card, a frame took 16 to 20 ms on a phone-sized screen, and 45 to 57 ms at 1920 x 1080 while washing.
 - A finger that is already sliding sideways must be lifted before a swipe up can leave. That is the feed's own rule for every game. A finger that has rested a quarter of a second can flick away at once.
