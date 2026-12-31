@@ -1,0 +1,6 @@
+{
+ "reviewer": "code-game24",
+ "summary": "Read all 180 lines of change.diff and verified every modified section of game/index.html against the round-3 findings and surrounding code.",
+ "notes": "All 6 earlier findings are gone and verified fixed with no regressions: (1) Escape on result/ending and other panels now clicks the card's own [data-next] or .x button, eliminating the softlock and ensuring upgrades/team changes rebuild the waiting run; (2) 10-to-1 sprout gates now return held peas immediately when R.n<=0 so small crowds no longer die or burn Spare Pod; (3) open() now increments R.sauces for golden-tin sauces, making 'Use two sauces in one run' completable; (4) Stocktake shelf() now caps golden tins at one per run so the 1-in-3 odds and 3-in-a-row guarantee hold everywhere; (5) R.best is now updated every step after fire(); (6) per-pea gz prevents a pea shoved backward by crowd separation from crossing the same gate twice.",
+ "findings": []
+}

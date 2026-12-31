@@ -1,0 +1,18 @@
+{
+ "reviewer": "break-game24",
+ "summary": "Re-tested Peas at Large on an upright phone (Chromium and WebKit) and a 1280x800 laptop across Tins 1-3, checking every earlier finding plus the newly inspected Aisles modal and Swept up! lose screen. All five visual, modal, UI, and difficulty fixes are confirmed working with no regressions, but a pure vertical swipe up mid-run on iPhone WebKit still steers the peas sideways while the run keeps going.",
+ "notes": "Earlier findings status: (1) Sound button blocked on modals: GONE — verified active and toggling cleanly above the backdrop on Win ('Through!'), Lose ('Swept up!'), Trolley, Shopping list, and Aisles modals on both phone and laptop. (2) Pause slide-hint overlapping the pea counter badge: GONE — now sits cleanly below the starburst pea count. (3) Shopping list reward badges looking like buy buttons & early Trolley jargon/stale '!' badge: GONE — Shopping list now shows green '+10'/'+' rewards without button boxes; Trolley hides 'Child seat' and 'Sauce rack' until relevant, rewords 'Hold hands' clearly to 'Peas at the back can lag 12% more', and hides the bottom bar behind modals. (4) First three runs beatable hands-free: GONE — Tins 3 played with a single swipe right and no further steering now loses ('Swept up!'). (5) '1 TINS' sign slightly clipped at top on 1280x800 laptop: GONE — now fits cleanly with top margin. (6) Swipe up mid-run: Chromium phone pausing on swipe-up and laptop mouse steering were noted as intentional by the builder, HOWEVER the iPhone WebKit bug is NOT GONE — on phone WebKit, a pure vertical swipe up mid-run still actively steers the peas across the aisle instead of ignoring the swipe or freezing the run. Newly checked and clean: Aisles modal layout and swipe-up ignore, and 'Swept up!' lose screen. Not reached: stages beyond Tins 3 (Tins 4-5, boss The Dent, later aisles, or sauces).",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "break-game24-2.png",
+   "line": null,
+   "title": "On iPhone WebKit, a pure vertical swipe up mid-run still steers the peas sideways and keeps the run moving",
+   "scenario": "Steps: Open the game on phone WebKit (--phone --webkit, 390x844). Start Tins 1 by swiping left (195,700 to 110,700) and wait 3s so the peas are running along the far left of the aisle (break-game24-1.png). Then perform a pure vertical swipe up on the right side of the screen (300,700 to 300,200) and wait 2s. Saw: Instead of ignoring the swipe up (or freezing the run as Chromium phone does), the peas are actively steered all the way across to the right side of the aisle and continue running through the '+12' gate (break-game24-2.png). Expected: On iPhone WebKit, a vertical swipe up to leave the feed must never steer the peas; at most it should freeze the run without moving the crowd sideways.",
+   "pictures": [
+    "break-game24-1.png",
+    "break-game24-2.png"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "reviewer": "break-game24b",
+ "summary": "Played Peas at Large on phone (Chromium, WebKit, reduced motion) and laptop, clearing all six stages of Aisle 1 (Tins 1 through the boss, The Dent) while seeing upgrades, Shopping list, Aisles, golden tin toppings, mustard sauce, helper Carla Carrot, Team, and a lost run (Swept up!). Did not reach Aisle 2+ (stages 7–42), the other six helpers, or testing Spare pod's revive.",
+ "notes": "First 3 minutes on phone (newcomer): (1) Loaded straight into Aisle 1 ('1 TINS') with 6 peas spilling out of a FROZEN PEAS bag, a '+12' gate ahead, and a clear horizontal hand-and-arrow prompt—immediately understood I should slide sideways to start and steer. (2) Slid right; peas rolled forward and auto-shot straight ahead. First felt I had done well when hitting '+12' (6 -> 18) and then 'x2' (18 -> 36) and watching the swarm shred the red tomato tins ahead. (3) Realized yellow '%' stickers dropped by enemies feed the top-left currency counter, switched left for the next 'x2', blasted through the end-of-aisle wall of tins (26), and reached 'Through!' with 2 stars and +31–34 stickers. (4) Moments of uncertainty: tapping 'Trolley' on 'Through!' did nothing on the first tap even though the button looked active; inside Trolley, 'Hold hands: Peas at the back can lag 12% more' made me unsure what lagging meant or why more lag was good; closing Trolley left me on Tins 2 with 'Trolley' and 'List' at the bottom and no explicit Play prompt (worked out quickly that sliding starts the run). How far I got: cleared Tins 1–6 including The Dent boss (3 stars, 249 peas), unlocked golden-tin toppings (Sale sticker, chef hats, Top hat), picked up mustard sauce in Tins 4, unlocked helper Carla Carrot in Tins 3 and inspected Team/Aisles/List, experienced a lost run ('Swept up!') on Tins 4, and verified swipe-up (passed on start, mid-run, Through!, Tins 2 Trolley button, and List), leave/return pause, reload persistence, mute persistence, phone/laptop resize, and keyboard controls (Arrows/Escape). Not reached: Aisle 2 and beyond (stages 7–42), the remaining 6 helpers, and triggering Spare pod.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "End-of-run card (Through! / Clean sweep!)",
+   "line": null,
+   "title": "First touch tap on Next or Trolley is frequently ignored on phone, and an extra tap immediately launches the next run",
+   "scenario": "On phone (Chromium, 390x844), finish Tins 1 or Tins 2 so the 'Through!' or 'Clean sweep!' card appears (reproduced 6 times, including after waiting 45 seconds and with prefers-reduced-motion enabled). Tap directly on 'Next' (262,456) or 'Trolley' (86,456). Saw: the tap hits the button but nothing happens; the card stays on screen until a second tap 600–800 ms later. Additionally, once 'Next' dismisses the card onto Tins 2, a plain stationary tap on the canvas (262,456) starts the run immediately without any sideways drag, so double-tapping an unresponsive 'Next' button can accidentally start the next run before the player can open Trolley. Expected: the first tap on an enabled end-of-run button should always register, and starting the next run should require a sideways slide (matching the control prompt) rather than an accidental tap.",
+   "pictures": [
+    "break-game24b-1.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Team modal",
+   "line": null,
+   "title": "'Take a rest' (unequip) is styled as the primary red button, and '★ for 45' doesn't explain what upgrading does",
+   "scenario": "After unlocking Carla Carrot in Tins 3, tap 'Team' on the Tins 4 pre-run screen. Saw: the red primary CTA button is 'Take a rest' (removing your only helper from the team), while the upgrade button ('★ for 45') is a plain white button with no text indicating what the star upgrade actually improves. Expected: upgrading or keeping a helper should not be visually subordinated to unequipping them, and the upgrade button/panel should state what the upgrade increases (e.g., faster shots or more damage).",
+   "pictures": [
+    "break-game24b-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Trolley modal",
+   "line": null,
+   "title": "'Hold hands' upgrade wording ('Peas at the back can lag 12% more') is unclear for newcomers",
+   "scenario": "Finish Tins 1 and open 'Trolley'. Read the third upgrade: 'Hold hands — Peas at the back can lag 12% more'. Saw: phrasing sounds at first glance like a penalty (making peas lag more) rather than explaining that trailing peas have more leeway before getting left behind/lost. Expected: clear positive phrasing such as 'Straggling peas stay with the group 12% longer' or 'Trailing peas can fall 12% further back before being lost'.",
+   "pictures": [
+    "break-game24b-3.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Tins 2 victory card",
+   "line": null,
+   "title": "'Clean sweep!' headline shown even for a bare 1-star finish",
+   "scenario": "Complete Tins 2 staying in one lane so only 19 peas get through (1 star) and enemies in the other lane are left untouched. Saw: the victory card displays the headline 'Clean sweep!' above a single gold star. Expected: 'Clean sweep!' should be reserved for a 3-star or full-clear finish, with a more fitting headline for a 1-star scrape-through.",
+   "pictures": [
+    "break-game24b-4.png"
+   ]
+  }
+ ]
+}

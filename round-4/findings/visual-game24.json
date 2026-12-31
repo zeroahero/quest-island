@@ -1,0 +1,17 @@
+{
+ "reviewer": "visual-game24",
+ "summary": "Reviewed the second-round build of Peas at Large on both upright phone (390x844) and laptop (1280x800) across the opening screen, Aisle 1 and Aisle 2 runs, wall of tins, win/lose cards, Trolley, Shopping list, and all 11 staged screenshots.",
+ "notes": "Gone/fixed: (1) Opening hand and horizontal arrow now sit cleanly above the peas on both phone and laptop. (2) Finish line is now drawn cleanly under/behind the wall of tins. (3) Numbers on far-away leftovers stay hidden until they approach and fade in cleanly. (4) Win, lose, Trolley, and Shopping list cards sit well below the top-left sticker counter and top-right sound button on both phone and laptop. (5) Shopping list rewards now render as plain green +N text next to the sticker icon, clearly distinct from Trolley's boxed price buttons. (6) The red '!' badge on the Trolley button sits cleanly on its top-right corner on win, lose, and idle screens without clipping or colliding. (7) Shelves on laptop render smoothly without jagged stair-stepping. (8) Sauce icon and timer bar are moved to the top-left below the sticker counter, away from the crowd number (verified in staged-11.png on laptop; not reached live on phone). Partially remaining: hanging signs fit their own boards and aisle-name signs sit cleanly between shelves, but on phone the red '<- DOOR ->' sign still gets its lower corners and arrow tips clipped behind the diagonal top edges of the left and right shelves at mid-to-upper depth. Not reached live: later boss aisles and ending screen (reviewed via staged-1 through staged-11 pictures) and live sauce pickup on phone.",
+ "findings": [
+  {
+   "severity": "nit",
+   "file": "visual-game24-1.png",
+   "line": null,
+   "title": "Red '<- DOOR ->' hanging sign arrows are clipped by the shelves on phone",
+   "scenario": "Near the top center of the phone screen (390x844) during Aisle 1 and Aisle 2 runs — especially noticeable when stopped in front of the Aisle 1 wall of tins where the sign stays still — the red '<- DOOR ->' hanging sign is drawn behind the left and right shelf tops and is slightly wider than the gap between them. The diagonal upper edges of both shelves cut across the sign's bottom-left and bottom-right corners, slicing off the outer tips of the '<-' and '->' arrows and making the sign look slightly wedged into the shelves.",
+   "pictures": [
+    "visual-game24-1.png"
+   ]
+  }
+ ]
+}
