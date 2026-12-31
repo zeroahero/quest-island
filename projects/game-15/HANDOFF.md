@@ -1,6 +1,6 @@
-NOT READY
+READY
 
-Where it stands on 31 December 2026: finished by its builder and tested to its ending, then changed for the feed: a thumb that goes straight up or down does nothing in here, so it can always leave. The outside review (gemini-review/game-15) had its first round, on the version before that change; its real findings are fixed and a second round looks at the fixes.
+Where it stands on 31 December 2026: finished, tested to its ending, reviewed twice (gemini-review/game-15), and its fixes are in. It is made for the feed: a thumb that goes straight up or down does nothing in here, so it can always leave.
 
 # Mouse O’Clock (game-15)
 
@@ -14,14 +14,16 @@ A mouse family moves into a broken clock.
 
 ## Who has looked at it
 
-- Gemini, round 1: three reviewers (code, playing it, looks), 21 findings. All fixed or already gone, but for one that could not be made to happen again: a first tap on a baby name that did nothing (12 of 12 worked).
+- Gemini, round 1: three reviewers (code, playing it, looks), 21 findings on the version before the change for the feed. All real ones fixed.
+- Gemini, round 2, on the fixes: nearly all hold. 8 findings, all answered since, but nobody has looked at those last changes except the builder.
+- Not settled: in the reviewer's browser the first tap on a baby name (and once on the cross) often did nothing. It worked every time here, also with the reviewer's own tool and steps (6 of 6). As a safeguard a press on a button now counts when the finger lifts, even if the browser sends no click. Try it on a real phone.
 - The builder: pictures of the screens, bots in Node, and bots in a browser. No person has played it.
 - Browser bots pressed the real buttons and drew the real gestures, with the clock sped up and reloads at awkward moments: see the numbers below.
 - Checked too: storage blocked, damaged and old saves, reduced motion, the first steps with the keyboard, hiding and showing the page.
 
-- After the change for the feed, by browser bots with reloads: 390 x 844 from a new save to the ending on day 12; 360 x 640 with faked edges (50 above, 140 below) to the ending on day 11. No page errors.
+- After the change for the feed, by browser bots with reloads: 390 x 844 from a new save to the ending on day 14; 360 x 640 with faked edges (50 above, 140 below) to the ending on day 13. No page errors.
 - In a private copy of the feed, with `still: () => true`: 84 swipes up from 28 screens (house, pages, cards, every small game, the night, the ending). All 84 left at once, and no small game had moved on or counted a mistake. `tests/every.mjs` passed there for phone, small, life and wander-phone.
-- Laptop, 1280 x 800, mouse: a second family from day 2 to its own ending on day 12, no page errors.
+- Laptop, 1280 x 800, mouse: a second family from day 2 to its own ending on day 10, no page errors.
 - Before that change: three days after the ending on a laptop, and all of it on phone size to day 16.
 - All five endings were set up by hand and looked at in pictures.
 - In Node (6 games each), time to the ending: average player 46 minutes (41 to 50), skilled 46, one who only works 55, careless 103, one who stays home and buys everything 117. All 30 games ended. Longest average wait between rewards of any kind: about 2 to 2.5 minutes.
