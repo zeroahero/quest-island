@@ -36,8 +36,9 @@ Against Mirror Mo with the first kit, careless players win about 1 duel in 20, a
 ## Who has looked at it
 
 - Only the builder's bots so far. One played through real pointer events from a new save to the ending and on to rung 7 of the ladder, at 390 x 844 (39 duels, 24 won, 23 reloads at awkward moments) and at 1280 x 800 (37 duels, 24 won, 17 reloads). No page errors and nothing lost. Small changes to two rivals and one menu were made while it ran.
-- At 360 x 640 the same bot had beaten 15 of 19 when this was written.
-- Gemini: round 1 is being sent.
+- At 360 x 640 the same bot also reached the ending: 41 duels, 24 won, 25 reloads, no page errors, nothing lost.
+- Gemini: round 1 is sent, no findings yet.
+- A thumb that has rested a quarter of a second may drift without breaking the hold. A quick flick still leaves at once.
 
 Nobody has played it on a real phone or listened to its sound yet. Please do both before it goes live.
 
