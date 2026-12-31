@@ -111,10 +111,10 @@ const HUNT={
 const BOSS=[
  {name:'The Bestseller',rule:'It can’t take corners either.',how:'corner',v:11.4},
  {name:'The World Atlas',rule:'Ticklish underneath.',how:'under',v:7},
- {name:'The Epic',rule:'So long that you can leap over the end of it.',how:'over',v:7.6},
+ {name:'The Epic',rule:'So long that you can leap over the end of it.',how:'over',v:6.5},
  {name:'The Unabridged',rule:'Any noise wakes it. Then be round the corner.',how:'charge',v:18},
  {name:'The Whodunnit',rule:'Stands still while you see it. Leap right over it.',how:'stare',v:12},
- {name:'The First Loan',rule:'A corner. Then under. Then over.',how:'all',v:10.2}];
+ {name:'The First Loan',rule:'A corner. Then under. Then over.',how:'all',v:9.5}];
 /* the words you can spell. w: how often each comes (the higher, the more often) */
 const WORDS={
  QUICK:{w:5,t:8,say:'as fast as you can go'},MAGNET:{w:5,t:11,say:'everything comes to you'},GIANT:{w:4,t:8,say:'nothing stands in your way'},
@@ -191,7 +191,7 @@ const turnBack=w=>{w.i+=DX[w.d];w.j+=DY[w.d];w.d=mod4(w.d+2);w.s=SP-w.s;w.l=-w.l
 const has=(r,id)=>r.gear.includes(id);
 const makeRound=(st,{seed=1,gear=[],page='dot',first=false,hard=0,night=0}={})=>{
  const R=rng(seed),r={R,st,w:st.w,h:st.h,F:st.F,gear,page,first,hard,night,t:0,left:st.t,need:st.q,total:st.f,saved:0,open:[],down:[],props:[],friends:[],lamps:[],pen:[],hunt:[],bait:[],ink:[],ev:[],late:[],
-  n:{most:0,words:0,topple:0,under:0,best:0,ride:0,bump:0,caught:0,phone:0,train:0,tale:0,stun:0,leap:0,trips:0},pennies:0,over:'',helpers:st.boss===5?3:2,noise:0,flowT:0,gate:[],wind:R()*4|0,storm:0,word:'',got:0,tile:null,fx:{},lines:0,seq:0};
+  n:{most:0,words:0,topple:0,under:0,best:0,ride:0,bump:0,caught:0,phone:0,train:0,tale:0,stun:0,leap:0,trips:0},pennies:0,over:'',helpers:st.boss===5?4:2,noise:0,flowT:0,gate:[],wind:R()*4|0,storm:0,word:'',got:0,tile:null,fx:{},lines:0,seq:0};
  if(has(r,'receipt'))r.helpers++;
  const n=r.w*r.h;for(let e=0;e<2*n;e++){const a=ends(r,e);r.open[e]=edge(r,a.i,a.j,a.d)===e;r.down[e]=0}
  /* a few aisles are walled up, so that every crossing asks something */
@@ -296,7 +296,7 @@ function boss(r,h,dt,back,same){const p=r.p,how=h.how==='all'?['corner','under',
   if(h.turn){h.turn=0;const o=[-1,1].filter(q=>isOpen(r,h.i+DX[h.d],h.j+DY[h.d],h.d+q));if(h.s>SP-4&&o.length)bend(h,o[0])}
   back();h.v=lerp(h.v,V,dt*2.2);walk(r,h,h.v*dt,w=>{const q=toward(r,h)(w);if(q&&q!==2&&h.near<13&&h.v>7.5&&!h.cool){h.go=1.1;return 0}return q});if(h.near<1.6&&!h.go)caught(r,h)}
  else if(how==='under'){back();h.v=lerp(h.v,Math.min(V,7.4),dt*3);walk(r,h,h.v*dt,toward(r,h));if(h.near<1.7&&same){if(p.duck){if(!h.cool){dodged(r,'under',h);paid(2);h.stun=1.8}}else if(!h.cool)caught(r,h)}}
- else if(how==='over'){back();h.v=lerp(h.v,Math.min(V,9.4),dt*3);walk(r,h,h.v*dt,toward(r,h));where(h);h.body.unshift([h.x,h.y,h.a]);if(h.body.length>190)h.body.pop();if(h.near<1.4)caught(r,h);else for(let k=1;k<12;k++){const b=h.body[k*15];if(!b)break;if(Math.hypot(b[0]-p.x,b[1]-p.y)<1.15){if(p.z>.4){if(!h.cool){dodged(r,'over',h);paid(1);h.cool=.7}}else if(!h.cool){bump(r,'tail');h.cool=.8}break}}}
+ else if(how==='over'){back();h.v=lerp(h.v,Math.min(V,9.4),dt*3);walk(r,h,h.v*dt,toward(r,h));where(h);h.body.unshift([h.x,h.y,h.a]);if(h.body.length>190)h.body.pop();if(h.near<1.4)caught(r,h);else for(let k=1;k<12;k++){const b=h.body[k*15];if(!b)break;if(Math.hypot(b[0]-p.x,b[1]-p.y)<1.15){if(p.z>.4){if(!h.cool){dodged(r,'over',h);paid(h.how==='all'?1:2);h.cool=.7}}else if(!h.cool){bump(r,'tail');h.cool=.8}break}}}
  else if(how==='charge'){if(h.st==='sleep')return;if(h.st==='wake'){h.tm-=dt;if(h.tm<=0)h.st='';return}if(charge(r,h,dt,V)){h.st='sleep'}else if(h.st===''){h.tm-=dt;if(h.tm<-9){h.tm=0;h.st='sleep'}}}
  else if(how==='stare'){const vx=h.x-p.x,vy=h.y-p.y,L=h.near,fa=Math.sin(p.a)*vx+Math.cos(p.a)*vy;h.seen=L<44&&fa>L*.6&&sees(r,p.x,p.y,h.x,h.y)?1:0;if(h.seen){h.v=0;if(h.near<1.5&&!h.cool){if(p.z>.4){dodged(r,'over',h);paid(2);h.tm=5;h.hop=1;ev(r,'vanish',{h});const D=r.dist;let c=[];for(let q=0;q<D.length;q++)if(D[q]===2||D[q]===3)c.push(q);const q=c[r.R()*c.length|0]||0;h.i=q%r.w;h.j=q/r.w|0;h.q=0;h.s=3;h.asked=false;h.d=[0,1,2,3].find(d=>isOpen(r,h.i,h.j,d));h.stun=2}else{bump(r,'boss');h.cool=1}}return}/* unseen for a while: it steps out of the shelves somewhere ahead */h.tm-=dt;if(h.tm<=0&&!p.q&&p.s>4&&p.s<11){h.tm=6.5;let i=p.i+DX[p.d],j=p.j+DY[p.d];if(isOpen(r,i,j,p.d)&&!r.lamps.some(l=>l.e===edge(r,i,j,p.d))){h.i=i;h.j=j;h.d=p.d;h.s=9;h.q=0;h.l=0;h.asked=false;h.v=0;h.over=0;ev(r,'vanish',{h});where(h);h.near=gap(h,p);return}h.tm=.5}back();h.v=lerp(h.v,V*.86,dt*3);walk(r,h,h.v*dt,toward(r,h));if(h.near<1.3&&!h.cool)caught(r,h)}}
 
@@ -821,7 +821,7 @@ const cast2=(n=PAGES.findIndex(p=>p.id===G.page))=>{const N=PAGES.length;cardN=(
  const b=el('div','btns');if(own)b.append(btn(G.page===q.id?'Running':'Run as '+q.name,()=>{G.page=q.id;save();SND.yes();closeCard()},'main'));else if(q.price){const c=btn(`${q.price} pennies`,()=>{if(G.pen<q.price){SND.no();return}G.pen-=q.price;G.pages.push(q.id);G.page=q.id;save();SND.word();cast2(cardN)},'main');if(G.pen<q.price)c.classList.add('poor');b.append(c)}else b.append(el('p','say',q.stamps?`Comes by when you have ${q.stamps} stamps. You have ${stamps()}.`:'At the desk, for now.'));
  const h=head('Who runs?');h.insertBefore(purse(),h.lastChild);showCard('cast',h,mid,el('h3','',hid?'?':q.name),el('p','feel',hid?'Somebody who used to be late for everything.':q.feel),b)};
 /* what you wear */
-let kind='shoes',pick='';const bag=(k=kind)=>{kind=k;const h=head('Lost property');h.insertBefore(purse(),h.lastChild);const tabs=el('div','tabs');for(const q of ['shoes','bag','mark'])tabs.append(btn(KIND[q]+(q==='mark'&&G.open>=12?'s: 2':''),()=>{SND.tick();pick='';bag(q)},q===k?'on':''));const g=el('div','grid'+(k==='mark'?' small':''));const L=GEAR.filter(i=>i.k===k),worn=i=>Object.values(G.wear).includes(i);if(!L.some(i=>i.id===pick))pick=G.wear[k]||L[0].id;
+let kind='shoes',pick='';const bag=(k=kind)=>{kind=k;const h=head('Lost property');h.insertBefore(purse(),h.lastChild);const tabs=el('div','tabs');for(const q of ['shoes','bag','mark'])tabs.append(btn(KIND[q]+(q==='mark'&&G.open>=12?'s':''),()=>{SND.tick();pick='';bag(q)},q===k?'on':''));const g=el('div','grid'+(k==='mark'?' small':''));const L=GEAR.filter(i=>i.k===k),worn=i=>Object.values(G.wear).includes(i);if(!L.some(i=>i.id===pick))pick=G.wear[k]||L[0].id;
  for(const it of L){const own=G.gear.includes(it.id),b=el('button','slot'+(worn(it.id)?' worn':'')+(it.id===pick?' pick':'')+(own?'':' no'));b.type='button';b.setAttribute('aria-label',it.name);b.append(pix(gearPic(it.id),k==='mark'?40:50));b.addEventListener('click',()=>{const same=pick===it.id;pick=it.id;if(own){if(worn(it.id)){if(same)for(const s in G.wear)if(G.wear[s]===it.id)G.wear[s]=''}else if(k==='mark'&&G.open>=12&&G.wear.mark&&!G.wear.mark2)G.wear.mark2=it.id;else if(k==='mark'&&G.open>=12&&G.wear.mark){G.wear.mark=G.wear.mark2;G.wear.mark2=it.id}else G.wear[k]=it.id;SND.yes();save()}else SND.tick();bag(k)});g.append(b)}
  const it=GEAR.find(i=>i.id===pick),own=G.gear.includes(pick),price=gearPrice(),info=el('div','info'),t=el('div');t.append(el('b','',it.name),el('span','',it.say));info.append(t);if(!own){const c=btn(price+'',()=>{if(G.pen<price){SND.no();return}G.pen-=price;G.gear.push(pick);G.wear[k==='mark'&&G.wear.mark&&!G.wear.mark2&&G.open>=12?'mark2':k]=pick;save();SND.word();bag(k)},'buy');c.prepend(pix(thing('penny'),20));if(G.pen<price)c.classList.add('poor');info.append(c)}else info.append(el('i','',worn(pick)?'on':'off'));showCard('bag',h,tabs,g,info)};
 const gearPrice=()=>120+G.gear.length*25;
