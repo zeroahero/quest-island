@@ -1,5 +1,7 @@
 NOT READY
 
+Where it stands on 31 December 2026: finished by its builder, who was stopped during last touches. The newest change makes two orders easier (one flip instead of two, `l6` and `n5`) and has not been replayed. Left to do: run the checks and one full bot play, then an outside review. Gemini has been sent nothing yet.
+
 # Flop Works (game-16)
 
 Brave rag dolls test your silly inventions.
