@@ -1,0 +1,16 @@
+{
+ "id": "shoal-keeper",
+ "name": "Shoal keeper",
+ "about": "Lead a glowing shoal and relight the sea",
+ "order": 6,
+ "color": "#12525c",
+ "card": "Shoal keeper: Lead a shoal of glowing fish and relight nine waters. How it is played: drag a diver; fish follow and skim the blooms. Cross your own bubble trail to scoop up what is inside, then bank it at the bell and go deeper.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-4 at 8883eea"
+}
