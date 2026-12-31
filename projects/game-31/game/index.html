@@ -608,7 +608,7 @@ const THING=[[38,-50],[166,-62],[240,-46],[304,-58],[202,-158]],ZONE=[0,97,197,2
 const airX=a=>toX(350-a.p*350),airY=a=>toY(-150-(a.y*26)+sin(a.p*9)*8+(a.p>.4&&a.p<.62?6:0)),CX=i=>30+i*66;
 function shown(){return s.ph==='drive'||s.ph==='boss'}
 /* arriving somewhere new in the day */
-function enter(){sel=null;TC=null;free(s);hint.t=0;sceneT=0;forkX=0;V.show=null;closePanel();paintCard();if(s.ph==='drive'&&(M.k===0)&&s.x<.5)hail();if(s.ph==='stop'){if(s.stop.old)hello(s);panel()}else if(s.ph==='halt')showHalt();else if(s.ph==='town')showTown();else if(s.ph==='boss'){if(s.b.pay)tollPanel();toast(BIGN[s.b.k][0],BIGN[s.b.k][1])}else if(s.ph==='end')startEnd();else if(s.ph==='card')showCrossed()}
+function enter(){sel=null;TC=null;if(s.ph==='stop'||s.ph==='halt'||s.ph==='town')fx=fx.filter(f=>f.k!=='p');free(s);hint.t=0;sceneT=0;forkX=0;V.show=null;closePanel();paintCard();if(s.ph==='drive'&&(M.k===0)&&s.x<.5)hail();if(s.ph==='stop'){if(s.stop.old)hello(s);panel()}else if(s.ph==='halt')showHalt();else if(s.ph==='town')showTown();else if(s.ph==='boss'){if(s.b.pay)tollPanel();toast(BIGN[s.b.k][0],BIGN[s.b.k][1])}else if(s.ph==='end')startEnd();else if(s.ph==='card')showCrossed()}
 const BIGN={camel:['Five Thirsty Camels','They heard the word “ice”.'],dust:['The Big Dust','Somebody left a desert open.'],mirage:['The Mirage','Better than the real thing.'],bridge:['The Nervous Bridge','It feels every step.'],sun:['The Sun Has Sat Down','It only wants a cone.'],hill:['The Last Hill','The engine says no. You say yes.']};
 function hail(){const L=LAND[M.l],a=M.home?'It is snowing on':'Greetings from',b=L.n.toUpperCase();hello2={...letters(a,b),a,b,X:null}}
 /* ---------- the picture while driving */
