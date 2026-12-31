@@ -18,6 +18,7 @@ Someone dropped Tuesday. Fish the sky for it.
 
 - The builder's bots. In Node, eight whole games for each kind of player: skilled 25 to 32 minutes to the ending, average 39 to 53, careless 65 to 100. That is play only; reading cards and shopping comes on top. Lost reels: 2, 7 and 14 in 100.
 - The builder's browser bot played through the page itself, with the clock sped up and reloads at awkward moments: 390 x 844 (average player), 1280 x 800 (skilled) and 360 x 640 (careless), each from a new save past the ending, without a page error. Of the last three runs none lost anything but the reel in progress. In an earlier run of about 280 fast reloads the page twice opened as a new game and found the save again at the next reload; the cause was not found and it did not come back. Since then the game looks a second time before it first writes, and takes the longer save (tested with a storage that fails at the start).
+- By real mouse clicks: the panels, calling the first big one, its card, the next sky, and both cards of the ending. The browser bot presses buttons by code, so it cannot see one that is covered.
 - By script: blocked storage, damaged saves, reduced motion, the keyboard, pause and resume, the sound button after a reload.
 - Pictures of the screens at 390 x 844, 360 x 640 (both with false phone edges of 50 and 140) and 1280 x 800.
 - No person has played it. No reviewer outside the builder has seen it.
