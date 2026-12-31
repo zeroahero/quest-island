@@ -1,5 +1,73 @@
 NOT READY
 
+Where it stands on 31 December 2026: finished by its builder, and the bots reached the ending. Not yet reviewed from outside. A person still has to play it on a real phone and listen to it.
+
 # Smells by Appointment (game-33)
 
-First playable version. Balance, polish and reviews are still to do.
+Catch smells in jars. Sell people their memories.
+
+**How it plays:** hold to open the jar and let a ribbon of smell curl in; let go before the muck arrives. Tap a jar to offer it to the person on the quay: their wish goes round their head as a ribbon. Slide sideways to set the price, watch the eyebrow, let go to agree.
+
+**In it:** 7 quarters and one that shows only at low water, 46 smells (14 blends), 24 regulars with three wishes each, 4 rival merchants, 8 festivals, 11 rooms for the boat, 12 ornaments, an ending, and changing ports at sea after it.
+
+## Run it and test it
+
+- Open `projects/game-33/game/index.html` in a browser. Nothing to install, and nothing comes from the internet.
+- Quick check: `node projects/game-33/test/check.mjs`. It also plays six short days without a screen.
+- Then play it by hand: a fresh start on a phone size (390 x 844) and on a laptop (1280 x 800), a reload in the middle, and the sound button.
+- `pictures/staged-1` to `staged-8` were set up on purpose, not met in play: first moment, a catch, a regular, the map, the evening, the last scene, High Water on a laptop, dusk in Paper Row.
+
+## Who has looked at it
+
+Only the builder and the builder's bots so far:
+- A bot played the page itself through real touches (a mouse on the laptop size), on a sped-up clock, from a new save past the ending: at 360 x 640 with pretend phone edges and 4 reloads, and at 1280 x 800, both on this version; at 390 x 844 with 3 reloads on the first version (this version was stopped there on day 18, one thread short, without a fault). No page errors. The bot does not see: it knows where things are. Another run started after the ending and spent 6 days going from port to port.
+- Bots on the rules alone, 12 games each: all 36 reached the ending. Average player 51 minutes, skilled 54, careless 69. Longest wait between rewards: 0.9, 0.7 and 4.1 minutes. The times are estimates, with a few seconds counted for each tap and choice and nothing for reading.
+- Real touches in a copy of the feed, on a phone size: a swipe up left the game from the jar, a held jar, a customer, the shelf, the price (just touched, and held), the stops, the book, the map, the evening and three cards of the ending. Nothing had changed on coming back. A slowly drifting thumb keeps its hold.
+- Every panel and page was measured at 360 x 640 with pretend phone edges (50 above, 140 below), 390 x 844 and 1280 x 800: all of it fits, and nothing scrolls.
+- Also tried by script: 6,000 damaged saves, blocked storage, reduced motion, pause and resume, the keys, and reloads in awkward moments.
+
+## What is still weak or broken
+
+- No person has played it. Whether the hold feels right under a real thumb, whether the hums and the waltz sound good, and whether people understand the first minute is unproven.
+- Drawing takes about 8 to 12 ms a frame on a computer without graphics help. Arriving in a quarter paints its houses once, which can stop the picture for a moment.
+- Skilled players are not faster to the ending than average ones; they get richer.
+- Low Water and the rivals are easy to miss. Neither is needed for the ending.
+- A reload drops the jar being filled, a price being set, and a jar waiting for a place on a full shelf.
+
+## What must not change
+
+- No stroke up or down does anything, and nothing scrolls. A touch that turns out to be one takes back what it began (`moved`, `lost`, `psOff`). Lists are cut into pages (`pages`).
+- The save key, `v: 1`, and the ids of smells, regulars, rivals, rooms and the order of quarters and ornaments: saves refer to them.
+- `fin` is set only by filling the last jar. `finSeen` is set by the last card; until then the ending plays at the next opening.
+- A regular's wish is only shown when everything it needs can be had in open quarters (`wishOf`). Without that the town can lock.
+- A gift comes after every nine hearts and a golden jar at the latest after about fourteen catches (`gift`, `newCatch`).
+- No real money, daily streaks, goals that count time, loss for staying away, or faked near misses.
+
+## Notes for moving it into the app
+
+One HTML file: styles, markup, then one script inside a single function, so nothing is global. No libraries, images or network.
+
+### Layout of the script, in order
+1. **Rules**, from `/* SIM */` to `/* END SIM */`: the tables (`S` smells, `Q` quarters, `REG` regulars, `RIV`, `FEST`, `ROOM`), then `fresh(seed)`, `planDay`, `sail`, `newCatch` and `stepCatch` (1/60 s), `offer`, `sell`, `blend`, `sleep`, `mend`. `m` is what is saved.
+2. **Drawing**: ribbons, small pictures, bottles, people, houses (painted once for each quarter), the boat.
+3. **Sound**: `wake`, `SND`, `hold` (the hum of a jar), `music`.
+4. **The page**: `lay` (where everything goes), `hud`, moving, catching, dealing, rivals.
+5. **Panels**: map, book, evening, the ending.
+6. **The picture**, then **touch and keys**, then **the loop**: `tick(dt)`, `frame(now)`, `pause`, `resume`.
+
+### Saving
+- `smells-by-appointment-1`, with `v: 1`. The sound choice (`mute`) is inside it. Saved after every catch, sale, purchase and move, when hidden and on page close. Works with storage blocked.
+
+### Swiping to another game
+- In `own.js` use `still:()=>true`: a swipe up or down anywhere, at any time, may change games. Checked with real touches in a copy of the feed.
+
+### What must stop when the game is put away
+- `pause()` saves, lets go of whatever is held, stops the frame loop and suspends the sound. `resume()` starts both again. Both may be called twice safely, and run by themselves when the page is hidden or shown.
+- Listeners on `window`: keydown, keyup, blur, resize, pagehide. On `document`: visibilitychange. On the reduced-motion query: change. The rest sit on the game's own elements.
+- A few short timers only show a notice.
+
+### Sound on and off in code
+- `muted` is the one flag. `mute()` turns it over, updates the button and saves. For a temporary silence use `pause()`.
+
+### Assumes the full window
+- `size()` reads `innerWidth` and `innerHeight`, and the phone edges from the element `#probe`. Styles target `html, body` and plain ids (`c`, `ui`, `top`, `day`, `panel` and others).
