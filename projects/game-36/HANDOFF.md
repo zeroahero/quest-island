@@ -16,6 +16,7 @@ A duel of nerve over one full teacup, painted on blue and white china. Finished 
 - Good reading with a poor hand reaches the ending sooner (55 minutes) than a good hand with poor reading (65).
 - A bot earned every one of the 32 dares, a few of them rarely.
 - A bot on the real page, through pointer events with the clock sped up, reached the ending of the final version from an empty save at 390x844 and at 1280x800, with 21 and 25 reloads, and went on into the second season. An earlier version also at 360x640. No page errors.
+- Last check in a computer window, 1280x800 and 1920x1080, after the review: start, play, a spill, both result cards, every page and the ending, looked at in pictures. It fills the window and nothing is cut off. Two changes came out of it: above 700 wide the table, cards, pages and buttons grow with the window (the CSS variable `--z` and `V.z`), and the button for the guests comes back after the ending (it stayed hidden). A bot then reached the ending again at both sizes, before that last button fix. Sizes up to 700 wide are laid out as before.
 - Real touches in Chromium: strokes up in a press, in a pour, on the tray, on every button of every page and in the last scene. The same inside a copy of the feed, with `still:()=>true`: each left at once, and nothing was lost.
 - 20,000 damaged saves in Node, and seven good, old, damaged or blocked ones on the page.
 - Not tested: a real phone, the sound by ear, real people.
