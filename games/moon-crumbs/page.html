@@ -1,0 +1,14 @@
+<div class="the-page" id="page-of-the-game">
+<canvas id="side" aria-hidden="true" hidden></canvas>
+<div id="stage"><canvas id="c" aria-label="Game"></canvas>
+<div id="top"><div class="pill" id="sh"><svg width="18" height="20" viewBox="0 0 18 20"><path d="M9 0l8 7-5 13H6L1 7z" fill="#7fe9ff"/><path d="M9 0l8 7-5 13-3-13z" fill="#38b4e6"/></svg><span id="shn">0</span></div><div id="mid"><div class="pill" id="fog" hidden><svg width="22" height="16" viewBox="0 0 22 16"><path d="M5 15a5 5 0 1 1 1-9 6 6 0 0 1 11 2 4 4 0 0 1 0 7z" fill="currentColor"/></svg><span id="fogn"></span></div></div>
+<button class="ib" id="mute" aria-label="Sound"></button><button class="ib" id="menu" aria-label="Menu"><svg width="20" height="18" viewBox="0 0 20 18"><path d="M1 2h18M1 9h18M1 16h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+<div id="moonbar" hidden><div><span id="mname"></span><span id="mlv"></span></div><i><b id="mxp"></b></i></div>
+<div id="hint" role="status" hidden><span id="hintt"></span></div>
+<div id="dock" hidden><div class="zone"><button class="arr" id="prev" aria-label="Earlier place"><svg width="14" height="20" viewBox="0 0 14 20"><path d="M12 2L3 10l9 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><h2 id="zn"></h2><p id="zt"></p></div><button class="arr" id="next" aria-label="Later place"><svg width="14" height="20" viewBox="0 0 14 20"><path d="M2 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="go"><button class="big" id="go">Go</button><button class="key" id="keep"></button></div>
+<div class="tabs"><button data-s="up"><svg width="22" height="20" viewBox="0 0 22 20"><path d="M11 1l9 10h-5v8H7v-8H2z" fill="#6fe3b4"/></svg>Upgrades</button><button data-s="gear"><svg width="22" height="20" viewBox="0 0 22 20"><path d="M9 8h4v12H9z" fill="#c98d4f"/><path d="M2 1h18v8H2z" fill="#9fb4ff"/></svg>Gear</button><button data-s="book"><svg width="22" height="20" viewBox="0 0 22 20"><path d="M1 3c4-2 7-1 10 1v15c-3-2-6-3-10-1z" fill="#ff9ec4"/><path d="M21 3c-4-2-7-1-10 1v15c3-2 6-3 10-1z" fill="#ffc3da"/></svg>Book</button><button data-s="goals"><svg width="22" height="20" viewBox="0 0 22 20"><path d="M11 0l3 7 8 .6-6 5 2 7.4-7-4-7 4 2-7.4-6-5L8 7z" fill="#ffd24a"/></svg>Goals</button></div></div>
+<div id="card" hidden></div>
+<div id="sheet" hidden role="dialog"><header><h2 id="stitle"></h2><button class="ib" id="close" aria-label="Close" style="background:var(--ink3)"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></header><div id="body"></div></div>
+</div>
+</div>

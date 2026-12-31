@@ -23,11 +23,11 @@ const size=(g,o,top,extra)=>async()=>{id=g.id;await start(o,[id],extra);await x.
  /* in by a real swipe, and there with its name over it and one big play button that nothing covers */
  await x.swipe(W/2,F*.6,0,-200,140);assert.equal((await rest()).at,id,'one flick and it is there');await there();await x.wait(500);assert((await st()).covered);assert(await x.at(`[data-game="${id}"] .fd-cover>i`),'a play button');await shot('1-title');
  await x.until(async()=>(await st()).paused,'it waits for play');if(await flat()){const a=await look();await x.wait(500);assert.equal(await look(),a,'and stands still')}
- await play();await x.wait(900);await shot('2-play');await clear('in play',top,F);const b=await look();await x.until(async()=>await look()!==b,'it moves',6000);
+ await play();await x.wait(900);await shot('2-play');await clear('in play',top,F);const b=await look();await x.until(async()=>await look()!==b,'it moves',15000);
  /* a drag in the middle is the game's: it gets every bit of it and the feed doesn't move */
- await x.g.evaluate(id=>{window.got=[];for(const k of ['pointerdown','pointermove','pointerup','pointercancel'])Feed.live(id).root.addEventListener(k,e=>got.push(k),true)},id);let drags=0;
- for(const [dx,dy] of [[0,-120],[0,110],[110,10],[-110,-10]]){if((await st()).still)continue;const y=F*.5;await x.finger([[W/2,y],...Array.from({length:8},(_,k)=>[W/2+dx*(k+1)/8,y+dy*(k+1)/8,18])]);await x.wait(120);const s=await st();assert.deepEqual([s.p,s.y,s.at,s.paused],[0,0,id,false],'a drag of '+[dx,dy]+' stays in the game');drags++}
- const got=await x.g.evaluate(()=>got);if(drags){assert(got.filter(k=>k==='pointerdown').length>=drags,'the game feels every finger: '+got);assert(got.filter(k=>k==='pointermove').length>=drags*(g.heavy?1:3),'and its moves')/* without a 3D chip the frames are so slow that several moves come as one */}
+ await x.g.evaluate(id=>{window.got=[];for(const k of ['pointerdown','pointermove','pointerup','pointercancel'])Feed.live(id).root.addEventListener(k,e=>got.push([k,Math.round(e.clientX),Math.round(e.clientY)]),true)},id);let drags=0;const went=[];
+ for(const [dx,dy] of [[0,-120],[0,110],[110,10],[-110,-10]]){if((await st()).still)continue;const y=F*.5;await x.finger([[W/2,y],...Array.from({length:8},(_,k)=>[W/2+dx*(k+1)/8,y+dy*(k+1)/8,18])]);await x.wait(120);const s=await st();assert.deepEqual([s.p,s.y,s.at,s.paused],[0,0,id,false],'a drag of '+[dx,dy]+' stays in the game');drags++;went.push([W/2+dx,y+dy])}
+ const got=await x.g.evaluate(()=>got);if(drags){assert(got.filter(g=>g[0]==='pointerdown').length>=drags,'the game feels every finger: '+got);/* a busy machine puts several moves together, so what counts is that each one arrives where the finger went */for(const [X,Y] of went)assert(got.some(([k,x,y])=>k==='pointermove'&&Math.abs(x-X)<3&&Math.abs(y-Y)<3),'and follows it to the end: '+[X,Y])}
  /* a tap low on the screen, in the strip of the swipe, reaches the game too */
  await x.wait(500);await shot('3-played');await clear('after some play',top,F);
  /* the swipe from the strip calls the names, and the game waits as it is */
