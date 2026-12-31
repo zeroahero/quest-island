@@ -69,6 +69,8 @@ Its `env(safe-area-inset-…)` become the space Claude covers, plus the 46 px fo
   If it isn't, the patch is left out, the game comes in without it, and `bring.mjs` says so with `!!`.
 - `clear`: a picture with things to touch at its very bottom must end above Claude's box: `"bottom"`, or `"both"` to begin under the top buttons as well. The rest of the screen
   is filled by drawing the picture's edge onwards. Leave it out for a picture that can just go on behind the box.
+- `rest()` in `own.js` keeps a phone cool: behind an open menu it returns 100 (or 48 where something small still moves), and the game is drawn that rarely until somebody touches it.
+  A game that draws less sharply on a slow phone must not count those frames: `Page.resting` tells it.
 - Before the first play, and under the names, everything but the picture is hidden by itself.
 - The game can tell that it is here: `document.documentElement.dataset.feed` is then not `undefined`. It should leave out its own title there.
 
