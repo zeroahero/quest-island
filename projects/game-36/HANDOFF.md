@@ -1,8 +1,8 @@
-NOT READY
+READY
 
 # One Lump Too Many (game-36)
 
-A duel of nerve over one full teacup, painted on blue and white china. Finished by its builder. No outside review yet.
+A duel of nerve over one full teacup, painted on blue and white china. Finished by its builder, then reviewed once from outside.
 
 ## Run it and test it
 
@@ -11,9 +11,11 @@ A duel of nerve over one full teacup, painted on blue and white china. Finished 
 
 ## What was really tested (31 December 2026)
 
-- Bots in Node, 120 whole careers for each kind of player: ending after 43 minutes (skilled), 55 (average) or 71 (careless), counting 7 seconds between duels. They win 70, 53 and 43 in 100 duels. A duel lasts 48 seconds. The longest wait for something new was 6 minutes for a typical average player. Small changes to the finds came after this measurement.
-- Good reading with a poor hand reaches the ending sooner (55 minutes) than a good hand with poor reading (61).
-- A bot on the real page, through pointer events with the clock sped up, reached the ending from an empty save four times: twice at 390x844, once at 360x640 and once at 1280x800, with about 20 reloads each. It went on into the second and third season. No page errors. The last small changes (a button on the party and after-ending cards, the arm on wide screens) came after that and had only short checks.
+- Outside review: Gemini read the code of ef8f8f7 and looked at pictures and a sped-up recording of it, 17 findings. 12 were real, 4 partly, 1 wrong; all that was real is fixed. Nobody outside has looked at the fixed version, and the reviewer did not play it by hand.
+- Bots in Node on the final version, 24 whole careers for each kind of player: ending after about 42 minutes (skilled), 55 (average) or 69 (careless), counting 7 seconds between duels. They win 71, 55 and 45 in 100 duels. A duel lasts 50 seconds. The longest wait for something new was about 6 minutes for a typical average player, and 15 or more for an unlucky careless one.
+- Good reading with a poor hand reaches the ending sooner (55 minutes) than a good hand with poor reading (65).
+- A bot earned every one of the 32 dares, a few of them rarely.
+- A bot on the real page, through pointer events with the clock sped up, reached the ending of the final version from an empty save at 390x844 and at 1280x800, with 21 and 25 reloads, and went on into the second season. An earlier version also at 360x640. No page errors.
 - Real touches in Chromium: strokes up in a press, in a pour, on the tray, on every button of every page and in the last scene. The same inside a copy of the feed, with `still:()=>true`: each left at once, and nothing was lost.
 - 20,000 damaged saves in Node, and seven good, old, damaged or blocked ones on the page.
 - Not tested: a real phone, the sound by ear, real people.
