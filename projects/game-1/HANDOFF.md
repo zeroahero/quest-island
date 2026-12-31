@@ -17,8 +17,9 @@ Topple crystal spires, carry the crumbs home and raise one little moon.
 ## Who has looked at it
 
 - Gemini, two rounds with three reviewers each: one read the code, one played it, one judged how it looks. Round 1 brought 21 findings, all real and all fixed. Round 2 brought none.
-- After round 2 came a last polish that Gemini has not seen: keeper fights start within reach, the welcome-back card waits its turn, a shorter first hint, and labels that no longer cover the player. It passed the builder's tests and a short hand-driven play on a phone size, with a reload.
-- Places 5 to 10 and the later keepers were tested by the builder with prepared saves and by simulation, not reached by the reviewers.
+- After round 2 came changes that Gemini has not seen: keeper fights start within reach, the welcome-back card waits its turn, a shorter first hint, labels that no longer cover the player, and an ending that survives a reload and plays once per moon.
+- The builder's bot played the whole game from a new save through the ending into a second moon, with every panel opened and reloads at twelve kinds of moment. Two full replays after the last fix found nothing.
+- The reviewers themselves did not reach places 5 to 10 or the later keepers.
 
 Nobody has played it on a real phone or listened to its sound yet. Please do both before it goes live.
 
@@ -56,6 +57,7 @@ One file, no libraries, no network, no images. All script sits in one closure, s
 
 ## Saving
 - One key: `moon-crumbs-save` in localStorage, with `v: 1` inside. No other keys.
+- `fin` means this moon has gone home; `due` means its ending has not been shown to the last card yet, so it plays at the next start.
 - `sane()` repairs anything unreadable. Reads and writes are guarded, so blocked storage only means no saving.
 - Saved at trip start and end, at each purchase and each step of the home playback, about every 6 seconds, and on hide and page close.
 
