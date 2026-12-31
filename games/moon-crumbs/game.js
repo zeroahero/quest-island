@@ -618,7 +618,7 @@ function makeSigns(){R.signs=[];let first=!RIDS.some(k=>M.stats.fox[k]),told={};
   for(const o of R.road)if(RIVALS[o.id]&&!M.stats.fox[o.id]&&!told[o.id]){told[o.id]=1;R.signs.push(first?{y:o.y-250,a:'Rival ahead!',b:'Dodge, and their crumb is yours'}:{y:o.y-(o.id==='ollo'?230:250),a:RIVALS[o.id].n,b:SIGN[o.id]});first=false}}
 /* FRAME */
 let tick=0,half=false;
-function frame(now){const raw=now-last;if(raw>0&&raw<200){slow=clamp(slow+(raw>23?1:-1.5),0,150);if(slow>=150&&sharp>1.25){sharp-=.4;slow=0;size()}}const dt=Math.min(.05,(now-last)/1000||0);last=now;if(Page.innerWidth!==W||Page.innerHeight!==H||stage.clientWidth<10)size();clock+=dt;
+function frame(now){const raw=now-last;if(raw>0&&raw<200){slow=clamp(slow+(raw>23&&!Page.resting?1:-1.5),0,150);if(slow>=150&&sharp>1.25){sharp-=.4;slow=0;size()}}const dt=Math.min(.05,(now-last)/1000||0);last=now;if(Page.innerWidth!==W||Page.innerHeight!==H||stage.clientWidth<10)size();clock+=dt;
   if(!paused&&document.visibilityState!=='hidden')M.sh+=income(M)*dt;
   if(wipe>0){wipe+=dt*(calm?9:3.4);if(wipe>=1&&wipeTo){const f=wipeTo;wipeTo=null;f()}if(wipe>=2)wipe=0}
   shake=Math.max(0,shake-dt*1.3);zoom*=Math.exp(-9*dt);flash=Math.max(0,flash-dt);swingT+=dt;moonSq*=Math.exp(-7*dt);mouth=Math.max(0,mouth-dt*4);bannerT-=dt;
@@ -764,6 +764,7 @@ Page.own({
  muted:()=>M.mute,
  still:()=>scene==='home'||paused||!$('sheet').hidden||!$('card').hidden,
  quick:true, // it is played to a beat
+ rest:()=>scene==='run'&&paused?100:!$('sheet').hidden?48:0,
  tell:()=>`The moon is level ${M.moon.lv}. ${Object.keys(M.lings).length} moonlings found. ${scene==='run'?'They are out gathering crumbs.':'They are at home with the moon.'}`
 });
 

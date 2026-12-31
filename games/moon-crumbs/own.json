@@ -48,6 +48,11 @@
    "find": "Everything waits until you come back.",
    "put": "It waits for you. Away for long, you are home again, without the crumbs you carried.",
    "why": "a trip ends when they stay away over a minute, and the menu said it would wait"
+  },
+  {
+   "find": "slow=clamp(slow+(raw>23?1:-1.5),0,150)",
+   "put": "slow=clamp(slow+(raw>23&&!Page.resting?1:-1.5),0,150)",
+   "why": "behind an open menu frames are few on purpose, and the picture must not get softer for it"
   }
  ]
 }
