@@ -4,7 +4,7 @@ NOT READY
 
 Bury odd things and pick what comes up.
 
-**How it plays:** tap bare earth to bury what is in hand, hold a shoot to water it and let go when the water reaches the sleeping thing, tap the grown plant to pick it. Drag sideways to walk along the bed. Keys: left and right, Space (hold it to water), Esc, M for sound.
+**How it plays:** tap bare earth to bury what is in hand, hold a shoot to water it and let go when the water reaches the sleeping thing, tap the grown plant to pick it. Drag sideways to walk along the bed. Keys: left and right go from hole to hole (and turn pages), Space (hold it to water), Esc, 1 to 9 for the tray, M for sound.
 
 **In it:** 24 things to bury, 41 crosses, 5 stretches of bed (26 spots), 5 neighbours with 5 story orders each, 4 visitors, 6 kinds of weather, 8 tools, 5 pieces of a label, a locked box, an ending, and a second bed after it.
 
@@ -16,7 +16,8 @@ Bury odd things and pick what comes up.
 
 ## Who has looked at it
 
-- Only the builder's bots and pictures so far. Gemini has not seen it yet, and nobody has played it on a real phone or listened to its sound.
+- Gemini has reviewed it once: one played, one looked, one read the code. What was real is fixed. A second look at the fixes is still to come. The one who played got no further than the first stretch.
+- Nobody has played it on a real phone or listened to its sound.
 - A bot that touches the real page has reached the ending at 390 x 844, 360 x 640 (with 50 points taken at the top and 140 at the bottom) and 1280 x 800, without page errors.
 - Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game from every place tried (opening, thirsty and ripe plants, in the middle of a long hold, tray, panels, cards, ending).
 
@@ -46,6 +47,8 @@ These bots never stop to read or look around, so real people will take longer.
 - A finger that moves 8 points up or down in its first quarter of a second is a swipe and is let go. Later than that a hold stays, however the thumb drifts, and `pointercancel` ends it.
 - A pour that is taken away by a swipe waits where it was, so nothing is lost.
 - It opens in the bed. For somebody coming back, time stands still until the first touch (`resting`).
+- The second bed always shows its way back: an arch at its left end, and a tab when that is out of sight.
+- `touch-action: none` stays. The app reads the fingers itself, and the swipe tests above pass with it.
 - The first-time hints are a drawn hand, never sentences.
 - With the wide rose, a plant next door stops drinking at its own right depth, and counts as one drink (`rose`).
 - A cat asleep in catnip never takes a tap meant for a plant that is thirsty or ripe (`shy`).
