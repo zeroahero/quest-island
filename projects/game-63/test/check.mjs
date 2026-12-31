@@ -11,12 +11,19 @@ if (!/prefers-reduced-motion/.test(s)) bad.push('reduced motion is gone');
 if (!/<title>[^<]+<\/title>/.test(s)) bad.push('no title');
 /* the rules alone: every evening is begun and played by somebody who only runs under what can be caught */
 try {
-  const G = new Function(s.slice(s.indexOf('/* SIM'), s.indexOf('/* END SIM */')) + ';return{ROUND,PID,KID,start,step,use,fresh,catchable,mend,settle,blank}')();
+  const G = new Function(s.slice(s.indexOf('/* SIM'), s.indexOf('/* END SIM */')) + ';return{K,ROUND,PID,KID,start,step,use,fresh,catchable,mend,settle,blank}')();
   for (let i = 0; i < G.ROUND.length + 8; i++) {
     const S = G.start({ round: i < G.ROUND.length ? G.ROUND[i] : G.fresh(i, i * 77), seed: i + 5, wide: i % 2 ? 10 : 18, tool: 'parasol' });
     for (let n = 0; !S.over && n < 60 * 120; n++) { const o = S.o.find(o => o.st === 'air' && G.catchable(o.k)); G.step(S, o ? o.x : null); if (n % 200 === 0) G.use(S); S.ev.length = 0; }
     if (!S.over) bad.push('evening ' + (i + 1) + ' never ends');
     if (!Number.isFinite(S.w.x) || S.o.some(o => !Number.isFinite(o.x + o.y))) bad.push('evening ' + (i + 1) + ' lost its numbers');
+  }
+  /* what a mattress throws back has to reach its window */
+  for (const k of ['piano', 'clock']) {
+    const S = G.start({ round: G.ROUND[3], seed: 4, wide: 10, tool: 'parasol' }), at = (k, y, st) => ({ id: k, k, x: 200, tx: 200, x0: 200, y, vx: 0, vy: 0, st, t: 17, sc: 1, w: G.K[k].w, h: G.K[k].h, wt: G.K[k].wt, v: G.K[k].v, a: 0, n: 0, free: 0 });
+    S.q = []; S.w.x = 40; S.o = [at('mattress', 0, 'down'), at(k, 300, 'air')];
+    for (let n = 0; n < 400 && !S.s.back; n++) { S.next = 99; G.step(S, null); }
+    if (!S.s.back) bad.push('a mattress no longer sends back: ' + k);
   }
   for (const junk of [null, 5, {}, { v: 1, r: 'x', tools: 3, hab: ['nope'], st: { 2: 99 } }]) G.settle(G.mend(junk), G.start({ round: G.ROUND[0], seed: 1 }), 0);
 } catch (e) { bad.push('the rules: ' + e.message); }

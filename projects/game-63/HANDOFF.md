@@ -16,8 +16,8 @@ Save the coffee. Mind the piano.
 
 ## Who has looked at it
 
-- Only the builder's bots and pictures so far. No reviewer has seen it. Nobody has played it on a real phone or listened to its sound.
-- A bot with real touch events (one finger, 0.2 seconds and more between lifting and the next tap, clock sped up 8 to 9 times) went through the evenings in separate stretches, each from a prepared save: 1 to 9 and 28 to 33 at 390 x 844, 10 to 18 at 360 x 640, 19 to 27 at 1280 x 800, and evening 35, the ending and one evening after it at 390 x 844 and 1280 x 800. Evening 34 was played at 1280 x 800. It was reloaded 2 to 15 times in each stretch. No page errors, no finished evening lost. Not one single run from the first evening to the end. Small changes to numbers were made after the earlier stretches.
+- One outside review of the code and of still pictures, on 31 December 2026: 18 findings, 15 of them right or partly right and dealt with. The big one: what a mattress, tray, butter or bell threw back never reached its window, so nothing counted as sent back up. It does now, and `test/check.mjs` watches it. Nobody has played it on a real phone or listened to its sound.
+- The builder's bots, with real touch events: see the last lines of this part.
 - Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game as the first touch, from three places in play and out of a resting hold, and so did a swipe down. Also from the four pages between evenings (360 x 640) and from three moments of the ending (390 x 844). Coming back, everything stood as it was.
 - **One case does not leave:** a finger that is already sliding sideways and then goes up without lifting. The feed gives such a finger to the game for good (`t.side` in `feed/swipe.js`). The game itself does nothing with the upward stroke. Lift and swipe works.
 
@@ -27,9 +27,9 @@ Whole games by simulated players with the rules alone, on the phone layout, with
 
 | Player | Time to the ending | Most losses in a row | Longest wait for a won evening |
 | --- | --- | --- | --- |
-| Skilled | 50 to 60 minutes | 4 | 4.4 minutes |
-| Average | 50 to 59 minutes | 7 | 7.1 minutes |
-| Careless | 60 to 69 minutes | 7 | 6.6 minutes |
+| Skilled | 47 to 53 minutes | 2 | 3.5 minutes |
+| Average | 48 to 51 minutes | 2 | 3.2 minutes |
+| Careless | 54 to 58 minutes | 2 | 3.2 minutes |
 
 These bots only use the parasol. Real people may be faster or slower.
 
@@ -38,7 +38,7 @@ These bots only use the parasol. Real people may be faster or slower.
 - Never tried on a real phone or by ear.
 - Skill shows in single evenings more than in the time to the ending: losing makes the next try easier (`ease`).
 - The giantess (evenings 21 to 25) is the hardest stretch.
-- About 25 to 32 of the 48 meetings turn up on the way to the ending. The bowling ball and the vase need luck.
+- About 21 to 30 of the 48 meetings turn up on the way to the ending. The bowling ball and the vase need luck.
 - A reload drops the evening in progress.
 
 ## What must not change
