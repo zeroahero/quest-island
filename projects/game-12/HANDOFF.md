@@ -1,6 +1,6 @@
 NOT READY
 
-Where it stands on 31 December 2026: feature complete. Left to do: a full bot play to the ending on this exact version, then an outside review. Gemini has been sent nothing yet.
+Where it stands on 31 December 2026: feature complete, played to its ending twice by a bot on this version. Out for an outside review.
 
 # Lost and Legged (game-12)
 
@@ -18,15 +18,16 @@ Run off with the luggage that runs.
 
 ## Who has looked at it
 
-- Only the builder and the builder's bots, on earlier versions. No outside review has happened yet.
-- The builder was stopped before writing down the last test results. Treat the times and win rates of this version as not measured, and play it to its ending once more with a bot.
-- After the stop: the page opened, took drags and reloaded at 390 x 844 and 1280 x 800 with no page errors.
+- A bot played this version from the first tap to the ending and into the second round trip, with real touches at 390 x 844 (feed insets faked: 50 above, 140 below) and with mouse clicks at 1280 x 800. Three reloads in the middle of each, no page errors, nothing lost but the run in progress.
+- The rules alone, average player, 14 runs of two round trips: all finished. The first ending comes after about 30 minutes of bot play (a person will be slower), a second after about 58. Longest wait between rewards 81 seconds.
+- A swipe up leaves at once from the hall, from the strip at the bottom, from on top of a button and from the open book: real touches in a trial copy of the feed.
+- The outside review has not come back yet.
 
 ## What is weak
 
 - Never held by a person, never on a real phone, and its sound has never been listened to. All play so far is by bots, judged from pictures.
 - Drawing took 4 to 8 ms a picture without graphics acceleration on a busy computer. Smoothness on a phone is unproven.
-- Skilled players reach the ending hardly sooner than average ones. Skill shows in how much is taken from you and how often you are caught, not in minutes.
+- Skilled players reach the ending no sooner than average ones. Skill shows in how much is taken from you and how often you are caught, not in minutes.
 - On a small phone inside the feed (360 x 640 with both insets) about half the hall is in view. Arrows at the edge point to thieves.
 - After losing sight of a job, "Pay to skip" in the book is the only way round it. It is not pointed out in the hall.
 
