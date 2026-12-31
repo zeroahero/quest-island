@@ -500,10 +500,10 @@ let BACK=null,MID=null,FORE=null,BOARD=null;
 let gKey='';function garden(id='street'){if(gKey===id)return;gKey=id;const W=360,H=300;BACK=mk(W,H);let g=BACK.getContext('2d'),R=mul(4);let s=g.createLinearGradient(0,0,0,H);const sk=SKY[id];s.addColorStop(0,sk[0]);s.addColorStop(.3,sk[1]);s.addColorStop(.52,sk[2]);s.addColorStop(1,'#8fb565');g.fillStyle=s;g.fillRect(0,0,W,H);
  const wrap=(x,f)=>{f(x);if(x<70)f(x+W);if(x>W-70)f(x-W)};
  wrap(255,x=>{g.fillStyle='#e9c3a0';g.fillRect(x-44,54,88,96);g.fillStyle='#b8664c';g.beginPath();g.moveTo(x-54,58);g.lineTo(x,16);g.lineTo(x+54,58);g.fill();g.fillStyle='#fff7df';g.fillRect(x-30,76,20,24);g.fillRect(x+10,76,20,24);g.fillStyle='#7fa7b8';g.fillRect(x-27,79,14,18);g.fillRect(x+13,79,14,18)});
- for(let i=0;i<46;i++){const x=R()*W,y=118+R()*46;wrap(x,x=>{g.fillStyle=['#5d8f4a','#6fa355','#4b7a40','#84b265'][i%4];ell(g,x,y,16+R()*10,13+R()*8);g.fill()})}
- for(let i=0;i<34;i++){const x=R()*W,y=105+R()*60;wrap(x,x=>{g.fillStyle=['#f3a0b4','#fff3dc','#f6cf57','#e9705c'][i%4];ell(g,x,y,3+R()*3,3+R()*3);g.fill()})}
- s=g.createLinearGradient(0,160,0,H);s.addColorStop(0,'#9cc46a');s.addColorStop(1,'#7eaa55');g.fillStyle=s;g.fillRect(0,166,W,H);for(let i=0;i<30;i++){g.fillStyle=i%2?'rgba(255,255,200,.12)':'rgba(50,90,40,.1)';ell(g,R()*W,180+R()*110,30+R()*40,5+R()*6);g.fill()}
- for(let i=0;i<26;i++){g.fillStyle='rgba(255,252,220,'+(.05+R()*.12)+')';ell(g,R()*W,R()*170,6+R()*12,6+R()*12);g.fill()}soften(BACK,3);
+ for(let i=0;i<46;i++){const x=R()*W,y=118+R()*46,rx=16+R()*10,ry=13+R()*8;wrap(x,x=>{g.fillStyle=['#5d8f4a','#6fa355','#4b7a40','#84b265'][i%4];ell(g,x,y,rx,ry);g.fill()})}
+ for(let i=0;i<34;i++){const x=R()*W,y=105+R()*60,rx=3+R()*3,ry=3+R()*3;wrap(x,x=>{g.fillStyle=['#f3a0b4','#fff3dc','#f6cf57','#e9705c'][i%4];ell(g,x,y,rx,ry);g.fill()})}
+ s=g.createLinearGradient(0,160,0,H);s.addColorStop(0,'#9cc46a');s.addColorStop(1,'#7eaa55');g.fillStyle=s;g.fillRect(0,166,W,H);for(let i=0;i<30;i++){g.fillStyle=i%2?'rgba(255,255,200,.12)':'rgba(50,90,40,.1)';const x=R()*W,y=180+R()*110,rx=30+R()*40,ry=5+R()*6;wrap(x,x=>{ell(g,x,y,rx,ry);g.fill()})}
+ for(let i=0;i<26;i++){g.fillStyle='rgba(255,252,220,'+(.05+R()*.12)+')';const x=R()*W,y=R()*170,rx=6+R()*12;wrap(x,x=>{ell(g,x,y,rx,rx);g.fill()})}soften(BACK,3);
  /* giant flowers and garden things behind the model */
  MID=mk(420,300);g=MID.getContext('2d');R=mul(9);const stem=(x,y,h,c)=>{g.strokeStyle=c;g.lineWidth=5;g.beginPath();g.moveTo(x,300);g.quadraticCurveTo(x+8,300-h/2,x-4,y);g.stroke();g.fillStyle=c;ell(g,x+14,300-h*.4,15,5,-.5);g.fill();ell(g,x-10,300-h*.6,14,5,.5);g.fill()};
  const daisy=(x,y,r,c,m)=>{stem(x,y,300-y,'#5b8d45');g.fillStyle=c;for(let i=0;i<11;i++){const a=i*TAU/11;ell(g,x-4+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,r*.44,r*.2,a);g.fill()}g.fillStyle=m;ell(g,x-4,y,r*.33,r*.33);g.fill()};
