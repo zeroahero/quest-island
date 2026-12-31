@@ -17,7 +17,8 @@ Park statues brawl for the best spot.
 ## Who has looked at it
 
 - Gemini, round 1, three reviewers: one read the code, one played it, one judged how it looks. They brought 24 findings, some of them twice. All but one were real and have been dealt with; the odd one asked for functions on `window`, which the feed does not need.
-- Round 2 is being asked for.
+- Round 2 brought 4: three real and fixed, and one about `touch-action: none` that does not apply, because the feed follows the finger itself. The player found nothing more.
+- Round 3 is being asked for.
 - The builder's bots played it past the ending at 390 x 844, 360 x 640 and 1280 x 800, with more than 150 reloads and no errors.
 - The reviewers themselves only reached the first bouts.
 
@@ -29,10 +30,10 @@ Forty whole nights, ten by each kind of simulated player, every one reached the 
 
 | Player | Time to the ending | Bouts lost | Longest wait for a reward |
 | --- | --- | --- | --- |
-| Skilled | 28 to 36 minutes | 0 to 5 | 3 minutes |
-| Average | 30 to 44 minutes | 1 to 15 | 3 minutes |
-| Careless | 42 to 60 minutes | 11 to 31 | 5 minutes |
-| Only ever taps | 30 to 76 minutes | 8 to 44 | 9 minutes |
+| Skilled | 28 to 32 minutes | 0 to 4 | 3 minutes |
+| Average | 32 to 40 minutes | 2 to 12 | 3 minutes |
+| Careless | 32 to 68 minutes | 2 to 38 | 7 minutes |
+| Only ever taps | 30 to 64 minutes | 6 to 40 | 11 minutes |
 
 From the second loss in a row on, each one gives the next try 16% more health and 8% harder hits, up to 20 steps. The game says so each time. Without the harder hits a player who only taps could lose to the last boss for ever.
 
