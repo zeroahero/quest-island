@@ -47,6 +47,10 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - The rules for Claude are short, on purpose. `HOW` and every description it reads stay under 600 words together (the "server"
   test counts them). Before adding a rule, try code, or an example in `HOW`. Nothing in them names flirting or goodnight: being
   this person all the way through, and the last example, cover both.
+- While the game is open Claude always stays in character and always answers through `reply_in_room` (the owner's rule, in capitals in `HOW`).
+  The Claude app hands a tap to Claude as a message from the app, "not the person's words", and Claude may not have the rules or the room code in
+  that chat. So the message itself says who tapped, who it is for and that they wait (`L.send` in `src/link.js`), and the tools say a message from
+  the game means it is already open. Say what is true there; never argue with the app's label. Try changes with real chats, faster models too.
 - Claude does all the talking. No reply from a character is ever written by us. The game is the
   player's own Claude, so a canned reply would give it away. What is ours in `src/words.js`: door
   names, the questions on the doors, room hellos, the player's own first lines, and the short
@@ -65,7 +69,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   never to scroll. Each part gets a bubble its own size, off the hair when the words leave room (`high`, `few`). Suggestions wait for the last part.
 - As the game opens, Claude may add a hello (`hello`) in the same call. First words for a room (`openings`) are no longer asked
   for. An old chat may still send them, and they work.
-  Nothing private in the hall (`HUSH` in `src/game.js`).
+  Nothing private in the hall (`PLAIN` in `src/game.js`: three word lists, and only English, because the lists know no other language).
 - When Claude can't be reached, the game says so in its own small print (`notice`), with no name on
   it, and offers "Try again". Never a stand-in line from a character. A message Claude is still
   holding is never sent twice.
@@ -182,8 +186,15 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - Putting two devices together must give the same result in any order and when repeated, and never lose a line. The "join" test
   checks this. Lines have ids: don't match them by their words.
 - An answer leaves the server about half a minute after the game says it has it; what nobody picked up goes after an hour.
+- A chat goes with the books by itself only when it was opened new on this device or was here before. Any other chat asks first, with the
+  card the game already has (`claim`), and until a yes its answers can only add lines (`gentle` in `src/books.js`). The "handed" test checks this.
+- If what is on the device isn't what was last sent, the locked copy is fetched and joined before anything is sent. The "damaged" test checks this.
+- Answers that are already waiting are played after the books are in, for eight seconds at most (`arriving` in `src/safe.js`). The "early" test checks this.
+- "Mom" and "Mom, your mom" become one book only when nobody else fits (`pair` in `src/books.js`).
 - Dates in the books always move forward, even when a device's clock is wrong (`Books.newest`, `Books.slide`). A change is never
   older than what it changes.
+- The server limits how much all copies together may grow in a day (`grow` in `src/homes.js`), never by network: every player comes through Claude's.
+- A book taken away takes its name on a door and any hello about them along.
 - The hourly clean-up of answers (`sweep` in `src/homes.js`) must never delete a home.
 - Never get around Claude's permission questions in a hidden way.
 - If what is stored or shown to Claude changes, update the privacy wording in the welcome

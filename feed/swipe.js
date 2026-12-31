@@ -20,6 +20,7 @@ const down=e=>{if(!e.isTrusted||e.pointerType==='mouse')return;
  if(mode==='bar'){t.kind='maybe';t.tap=true;ours.add(t.id);mine(e);return}
  if(mode==='edge'){t.kind='edge';ours.add(t.id);mine(e);const first=e;/* on a busy phone the clock can run ahead of the finger. Two frames later every move there has been has arrived */const me=t,soon=f=>requestAnimationFrame(()=>requestAnimationFrame(f));t.rest=setTimeout(()=>soon(()=>{if(t===me&&t.kind==='edge')give({...point(first),type:'rest'})}),REST);return}
  if(mode==='pull'){t.pull=true}
+ /* a game played to a beat hears the finger at once. If it turns out to be the swipe up, the touch is taken back */if(mode==='quick')t.pull=t.quick=true;
  if(mode==='play'||mode==='keep')t=null};
 const point=e=>({clientX:e.clientX,clientY:e.clientY,pointerId:e.pointerId,pointerType:e.pointerType});
 const move=e=>{if(!e.isTrusted||!t||e.pointerId!==t.id){if(e.isTrusted&&ours.has(e.pointerId))mine(e);return}
@@ -27,12 +28,12 @@ const move=e=>{if(!e.isTrusted||!t||e.pointerId!==t.id){if(e.isTrusted&&ours.has
  if(t.kind==='edge'){mine(e);if(-dy>SLOP&&-dy>=flat*.7){clearTimeout(t.rest);t.kind='pull';/* on a busy phone the whole swipe can come as one step, so it is measured from where it began */t.y-=SLOP;f.pull(0,'start')}else if(flat>SLOP||dy>SLOP)return give(e);else return}
  else if(t.kind==='maybe'){if(Math.max(flat,up)<SLOP){if(ours.has(t.id))mine(e);return}
   /* sideways, or a list that still has somewhere to go: leave it to the game */
-  if(up<flat*.95||canScroll(t.lists,dy)){if(ours.has(t.id)){mine(e);t.kind='dead';return}t=null;if(up<flat)f.side();return}
+  if(up<flat*.95||t.quick&&dy>0||canScroll(t.lists,dy)){if(ours.has(t.id)){mine(e);t.kind='dead';return}t=null;if(up<flat)f.side();return}
   if(!ours.has(t.id)){ours.add(t.id);say('pointercancel',t.at,e)}
   mine(e);t.y+=Math.sign(dy)*SLOP;t.moved=true;if(t.pull&&dy<0){t.kind='pull';f.pull(0,'start')}else{t.kind='move';f.move(0,'start')}}
  else mine(e);
  /* in the room a long pull from the edge is just a swipe that began low */
- if(t.kind==='pull'&&t.pull&&t.y-e.clientY>92){t.kind='move';t.y=e.clientY;f.move(0,'start')}
+ if(t.kind==='pull'&&t.pull&&!t.quick&&t.y-e.clientY>92){t.kind='move';t.y=e.clientY;f.move(0,'start')}
  if(t.kind==='move')f.move(e.clientY-t.y);else if(t.kind==='pull')f.pull(t.y-e.clientY)};
 const up=e=>{if(!e.isTrusted)return;if(!t||e.pointerId!==t.id){if(ours.delete(e.pointerId))mine(e);return}
  const s=t,done=e.type==='pointerup';if(s.kind==='edge'){mine(e);if(!done){clearTimeout(s.rest);ours.delete(s.id);t=null;return}give(e);return void say('pointerup',s.at,e)}
@@ -56,5 +57,5 @@ addEventListener('click',e=>{if(e.isTrusted&&e.detail&&performance.now()-last<40
 
 /* the wheel: one step for each push, however long the wheel goes on turning */
 let sum=0,was=0,rest=0;addEventListener('wheel',e=>{const mode=f.mode(e);if(e.ctrlKey||mode==='off'||!f.wheel()||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;if(canScroll(lists(e),-e.deltaY))return;e.preventDefault();
- const n=e.timeStamp,quiet=n-was>140;was=n;if(quiet)sum=0;if(n<rest&&(!quiet||n<rest-400))return;sum+=e.deltaMode?e.deltaY*30:e.deltaY;if(Math.abs(sum)<40)return;const d=Math.sign(sum);sum=0;rest=n+900;mode==='play'||mode==='edge'?f.call():f.step(d)},{passive:false,capture:true});
+ const n=e.timeStamp,quiet=n-was>140;was=n;if(quiet)sum=0;if(n<rest&&(!quiet||n<rest-400))return;sum+=e.deltaMode?e.deltaY*30:e.deltaY;if(Math.abs(sum)<40)return;const d=Math.sign(sum);sum=0;rest=n+900;mode==='play'||mode==='edge'||mode==='quick'?f.call():f.step(d)},{passive:false,capture:true});
 addEventListener('keydown',e=>{const d={PageDown:1,PageUp:-1}[e.key];if(!d||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||!f.keys()||/INPUT|TEXTAREA/.test(e.composedPath()[0]?.tagName))return;e.preventDefault();f.step(d)},true)};

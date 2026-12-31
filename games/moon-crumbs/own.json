@@ -10,13 +10,44 @@
   "M",
   "R",
   "scene",
-  "ZONES"
+  "ZONES",
+  "paused"
  ],
  "patches": [
   {
    "find": "const y=clamp(118,0,vh);",
    "put": "const y=118+Page.top*400/(stage.clientWidth||400);",
-   "why": "the keeper's name and its bar lay under the buttons at the top"
+   "why": "what the game draws at the edges of its picture lay under Claude's box or the buttons at the top: the keeper's name and bar"
+  },
+  {
+   "find": "const y=vh-46+",
+   "put": "const y=vh-46-Page.low*400/(stage.clientWidth||400)+",
+   "why": "what the game draws at the edges of its picture lay under Claude's box or the buttons at the top: the way out and the hint to leave"
+  },
+  {
+   "find": "const y=vh-100;",
+   "put": "const y=vh-100-Page.low*400/(stage.clientWidth||400);",
+   "why": "what the game draws at the edges of its picture lay under Claude's box or the buttons at the top: the wind"
+  },
+  {
+   "find": "y=78+0;",
+   "put": "y=78+Page.top*400/(stage.clientWidth||400);",
+   "why": "what the game draws at the edges of its picture lay under Claude's box or the buttons at the top: the dots of the satchel"
+  },
+  {
+   "find": "*.0-dockH())*.5+22",
+   "put": "*.0-dockH()+Page.top*400/(stage.clientWidth||400))*.5+22",
+   "why": "what the game draws at the edges of its picture lay under Claude's box or the buttons at the top: the moon at home"
+  },
+  {
+   "find": "dockH=()=>232*400/stage.clientWidth",
+   "put": "dockH=()=>(232+Page.low)*400/stage.clientWidth",
+   "why": "what the game draws at the edges of its picture lay under Claude's box or the buttons at the top: the hero and the moonlings at home"
+  },
+  {
+   "find": "Everything waits until you come back.",
+   "put": "It waits for you. Away for long, you are home again, without the crumbs you carried.",
+   "why": "a trip ends when they stay away over a minute, and the menu said it would wait"
   }
  ]
 }

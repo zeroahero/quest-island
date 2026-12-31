@@ -4,10 +4,14 @@
 // Claude never sees the key: it is not in the chat, not in the quiet note, and the tool used here belongs to the game screen alone.
 const Safe=(()=>{
 const KEY='little-room-key',SHELF='little-room-shelf',enc=new TextEncoder(),dec=new TextDecoder(),PART=48e3,PARTS=16,nap=ms=>new Promise(r=>setTimeout(r,ms));
-let h,box=null,code='',busy=false,again=false,timer=0,last=0,stamps=null,off=0,asked=false,hold='',pulled=0,gen=0,top=0;
+let h,box=null,code='',busy=false,again=false,timer=0,last=0,stamps=null,off=0,asked=false,hold='',pulled=0,gen=0,top=0,sure='',finding=false,coming=0;
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},un64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 /* where the browser keeps nothing, or is full, the key stays in memory: otherwise every save would start a new home */
 const mem={},read=k=>{let t=mem[k];try{t??=localStorage.getItem(k)}catch{}try{const v=JSON.parse(t);return v&&typeof v==='object'?v:null}catch{return null}},write=(k,v)=>{const t=JSON.stringify(v);try{localStorage.setItem(k,t);delete mem[k];return true}catch{mem[k]=t;return false}};
+/* sure: this chat is the player's own, because it was opened new here, was here before, or they said so. Only then do the books go with it */
+const tied=c=>!!c&&(sure===c||!!box?.codes.includes(c)&&!box.shut.includes(c)),own=c=>{sure=c;h.own(c)};
+/* an answer that is already waiting is played when the books are in: before that it could start a second book for somebody who has one. Never for long */
+const arrive=()=>{coming=performance.now()+8e3},arrived=()=>{if(!finding)coming=0};
 const words=l=>(Array.isArray(l)?l:[]).filter(x=>typeof x==='string'),rnd=n=>b64(crypto.getRandomValues(new Uint8Array(n)));
 
 /* ---- keys ---- */
@@ -62,7 +66,7 @@ const pull=async()=>{const r=await fetchAll(box,box.v);if(r.closed||r.no)return 
 const lost=async()=>{write(KEY,{dev:box.dev,shut:[...box.shut,...box.codes].slice(-60)});box=null;await mineNow(true);keep()};
 /* two homes became one: the old one says where the new one is */
 const follow=async to=>{const k=b64(await unlock(box.key,to,'move'));if(box.wipe)again=true;write(KEY,{k,dev:box.dev,shut:box.shut,wipe:box.wipe,top:box.top});box=null;await mineNow();const r=await fetchAll(box);if(r.closed||r.no)return lost();if(r.devs)faces(r.devs);await take(r);box.v=r.v||0;keep()};
-const tried=new Set(),links=async()=>{/* on a shared phone the earlier chats may be somebody else's */const more=Object.keys(shelved()).length?[]:h.codes();for(const c of [code,...more]){if(!c||c===hold||tried.has(box.home+c)||box.codes.includes(c)||c!==code&&box.shut.includes(c))continue;const old=box.old,r=await call('link',{home:box.home,door:box.door,wrap:await slip(c,box.k),...old?{old:{home:old.home,door:old.door}}:{}},c);if(r.no)return;tried.add(box.home+c);if(r.ok){box.codes.push(c);keep()}}};
+const tried=new Set(),links=async()=>{/* on a shared phone the earlier chats may be somebody else's */const more=Object.keys(shelved()).length?[]:h.codes();for(const c of [tied(code)?code:'',...more]){if(!c||c===hold||tried.has(box.home+c)||box.codes.includes(c)||c!==code&&box.shut.includes(c))continue;const old=box.old,r=await call('link',{home:box.home,door:box.door,wrap:await slip(c,box.k),...old?{old:{home:old.home,door:old.door}}:{}},c);if(r.no)return;tried.add(box.home+c);if(r.ok){box.codes.push(c);box.shut=box.shut.filter(x=>x!==c);keep()}}};
 /* the server's clock decides when it was emptied. If this device's clock is wrong, what was written here since then moves along with it */
 const settle=at=>{const S=h.S(),d=at-S.wiped;if(!at||!d||S.wiped!==Math.max(box.wipe,box.top))return;Books.slide(S,d);S.wiped=at;stamps=null;stamp(S);local()};
 /* nothing else may change the key while the copy is on its way, or it would be locked with one key and put in the other's home */
@@ -71,26 +75,34 @@ const alone=async f=>{while(busy)await nap(60);busy=true;clearTimeout(timer);try
 const go=async()=>{if(!code||asked)return;if(busy){again=true;return}busy=true;clearTimeout(timer);
  try{const S=h.S();if(!await mineNow(!empty(doc(S))))return;
   if(box.wipe){const w=box.wipe,r=await call('wipe',{...mine(),at:w,now:Date.now(),top:box.top});if(r.ok){box.v=r.v;box.mark='';if(box.wipe===w){settle(r.at);box.wipe=box.top=0}keep()}else if(r.closed||r.no)await lost();else if(r.moved)await follow(r.moved)}
-  if(pulled<Date.now()-6e4&&box.v)await pull();
+  /* what is here isn't what was last sent: a save that was lost or came out older must not go over the good copy, so both are put together first */
+  if(!pulled&&box.v>0&&box.mark&&await mark(doc(h.S()))!==box.mark)box.v=-1;
+  if(pulled<Date.now()-6e4&&box.v)await pull();arrived();
   if(!empty(doc(h.S()))||box.v&&box.mark)for(let i=0;i<5;i++){const r=await send();if(r===true)break;if(r.clash){box.v=-1;await pull()}else if(r.closed||r.no)await lost();else if(r.moved)await follow(r.moved);else break}
   if(box.v>0)await links();last=Date.now();off=0}
  catch(e){if(!/offline|slow/.test(e.message))console.error(e);off=Math.min(off+1,6);timer=setTimeout(go,4e3*2**off)}
- finally{busy=false;if(again){again=false;soon()}}};
+ finally{busy=false;arrived();if(again){again=false;soon()}}};
 const soon=()=>{if(!code||asked||off)return;clearTimeout(timer);timer=setTimeout(go,document.hidden?0:Math.max(3500,15e3-(Date.now()-last)))};
 
 /* ---- opening a chat ---- */
 /* two people can share one phone. Each has their own books, and a chat brings out the ones it belongs to */
 const shelved=()=>read(SHELF)||{},swap=async(id,k,c)=>{const s=shelved(),here=await mineNow(!empty(doc(h.S())));const cur=read(KEY)||{};if(here)s[here.home]={key:cur,save:h.dump()};const to=s[id];delete s[id];/* no space to put the other books away: then nothing changes */const had=shelved();if(!write(SHELF,s)&&here&&!here.v){write(SHELF,had);throw Error('no space')}box=null;stamps=null;pulled=0;write(KEY,to?.key||{k,dev:cur.dev});await mineNow();if(c&&!box.codes.includes(c))box.codes.push(c);keep();h.restore(to?.save||null)};
 /* free: nothing was found, so what Claude already knows may start the first books */
-const enter=async(c,free)=>{code=c;asked=false;hold='';const g=++gen;stamp(h.S());await mineNow();if(box?.codes.includes(c)){free();pulled=0;return go()}
- const s=shelved();for(const id in s)if(words(s[id]?.key?.codes).includes(c)){try{await alone(()=>swap(id,'',c))}catch(e){console.error(e);hold=c;return}if(g!==gen)return;free();return go()}
- for(let n=0;;n++){try{const r=await call('find',{});if(g!==gen)return;
-   if(r.none||r.closed||!r.wrap){if(r.closed&&box){box.shut.push(c);box.codes.push(c);keep()}free();return go()}
-   let k;try{k=await unslip(c,r.wrap)}catch{free();return go()}
-   if(box&&k===box.k){box.codes.push(c);keep();free();return go()}
-   const H=await open(k),bare=empty(doc(h.S()));if(!r.full){/* emptied on another device: its key is still good */if(bare&&!box?.v){await alone(async()=>{write(KEY,{k,dev:a0().dev});box=null;await mineNow()});free();return go()}await mineNow(true);box.old=H;free();return go()}
-   asked=true;h.ask({mine:!bare,async yes(){asked=false;await alone(()=>together(k,H,c));await go()},async apart(){asked=false;await alone(()=>swap(H.home,k,c));pulled=0;box.v=-1;await go()},no(){asked=false;hold=c;free();go()}});return}
-  catch(e){if(!/offline|slow/.test(e.message))console.error(e);if(g!==gen)return;await nap(Math.min(6e4,3e3*2**n))}}};
+const enter=async(c,free,{mine:was=false,since=0}={})=>{code=c;asked=false;hold='';sure=was?c:'';finding=true;arrive();const g=++gen,on=()=>{finding=false;return go()};stamp(h.S());await mineNow();
+ if(box?.codes.includes(c)){if(tied(c))own(c);/* what was here before may only be missing, so nothing new is started over it */if(!(box.v>0))free();pulled=0;return on()}
+ const s=shelved();for(const id in s)if(words(s[id]?.key?.codes).includes(c)){try{await alone(()=>swap(id,'',c))}catch(e){console.error(e);hold=c;finding=false;arrived();return}if(g!==gen)return;own(c);free();return on()}
+ /* the player says if it is theirs. f is what a yes does */
+ const ask=(o,f)=>{finding=false;asked=true;const go2=f=>async()=>{asked=false;arrive();try{await f();own(c)}finally{arrived()}await go()};h.ask({...o,yes:go2(f),...o.apart?{apart:go2(o.apart)}:{},no(){asked=false;hold=c;arrived();free();go()}})};
+ for(let n=0;;n++){try{const r=await call('find',{dev:a0().dev,since});if(g!==gen)return;if(r.fresh)own(c);const bare=empty(doc(h.S()));
+   /* a chat that is new to this device, and books that are here already: they only go together if the player says so */
+   if(r.none){if(!tied(c)&&!bare)return ask({mine:true,here:true},async()=>{});free();return on()}
+   if(r.closed||!r.wrap){if(r.closed&&box){box.shut.push(c);box.codes.push(c);keep()}free();return on()}
+   let k;try{k=await unslip(c,r.wrap)}catch{free();return on()}
+   if(box&&k===box.k){own(c);box.codes.push(c);keep();free();return on()}
+   const H=await open(k);if(!r.full){if(!tied(c)){if(!bare)return ask({mine:true,here:true},()=>alone(()=>together(k,H,c)));free();return on()}
+    /* emptied on another device: its key is still good */if(bare&&!box?.v){await alone(async()=>{write(KEY,{k,dev:a0().dev});box=null;await mineNow()});free();return on()}await mineNow(true);box.old=H;free();return on()}
+   return ask({mine:!bare,apart:async()=>{await alone(()=>swap(H.home,k,c));pulled=0;box.v=-1}},()=>alone(()=>together(k,H,c)))}
+  catch(e){if(!/offline|slow/.test(e.message))console.error(e);if(g!==gen)return;coming=0;await nap(Math.min(6e4,3e3*2**n))}}};
 /* one set from two: the chat's key stays, and the home this device had says where everything went */
 const together=async(k,H,c)=>{/* another device may have put more in the old home: that comes along, because moving empties it */if(box?.v)await pull();if(box?.k===k)return void(c&&!box.codes.includes(c)&&box.codes.push(c),keep());const was=box,r=await fetchAll({...H});if(r.moved){const k2=b64(await unlock(H.key,r.moved,'move'));return together(k2,await open(k2),c)}if(r.closed||r.no||r.none)throw Error('gone');
  if(was?.v)await call('move',{...mine(was),to:await lock(was.key,un64(k),'move')});
@@ -107,4 +119,4 @@ return {
  get news(){return box?.news||null},calm(){if(box){box.news=null;keep()}},
  /* a new key and a new home. Earlier chats and other devices no longer open the books. This device and this chat still do */
  async shut(){if(!await alone(async()=>{let was=await mineNow();if(!was)return false;for(let i=0;i<4;i++){const r=await call('close',mine(was));if(!r.moved)break;await follow(r.moved);was=box}write(KEY,{dev:was.dev,shut:[...new Set([...was.shut,...was.codes,...h.codes()])].slice(-60)});box=null;await mineNow(true);box.old=was;box.v=0;keep();pulled=Date.now();return true}))return false;await go();return true},
- doc,/* fetch and send right away */now(){pulled=0;off=0;return go()},get asking(){return asked},get idle(){return !busy},get at(){return box?.v||0}}})();
+ doc,/* fetch and send right away */now(){pulled=0;off=0;return go()},get asking(){return asked},/* answers wait while the books are on their way */get arriving(){return asked||performance.now()<coming},/* is this chat the player's own? If not, nothing it says may take anything away */get tied(){return tied(code)},get idle(){return !busy},get at(){return box?.v||0}}})();

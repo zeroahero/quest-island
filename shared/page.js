@@ -5,6 +5,8 @@
 //   mute()     turns the game's own sound on or off           when a press on that button doesn't always do it
 //   muted()    is the game's own sound off?                   needed
 //   still      what has to be on screen for a flick anywhere to change games: '#sheet, #menu', or a function
+//   quick      true for a game played to a beat: a touch just above Claude's box counts at once, not when the finger lifts
+//   back()     they are back after being away: a breath before it goes on
 //   play()     the big play button was tapped                 if the game waits for something
 //   tell()     one or two lines for Claude on how it is going
 const Page=(()=>{
@@ -63,8 +65,8 @@ return {get innerWidth(){return W},get innerHeight(){return H},/* how much of it
    start(h){host=h;let n=0;/* the second frame has everything in it */const f=()=>++n<3?raf(f):host.ready();raf(f)},
    play(){own.play?.()},
    /* a finger that was down is let go, as when somebody leaves a page */
-   pause(){now('blur');away=true},resume(){away=false;if(late){late=false;measure();now('resize')}hush(off)},
+   pause(){now('blur');away=true},resume(){away=false;own.back?.();if(late){late=false;measure();now('resize')}hush(off)},
    save(){own.save()},sound(on){hush(!on);follow()},stop(){own.stop?.()},
    size(){if(shell.ownerDocument.documentElement.classList.contains('keys'))return void(late=true);if(!measure())return;now('resize');if(away)redraw()},
    still:()=>typeof own.still==='function'?!!own.still():!!own.still&&seen(own.still),
-   tell:()=>own.tell?.()||'',hear,/* for the tests */get beats(){return tick},get own(){return own},get silent(){return off},get songs(){return [...songs].map(s=>s.state)}}}}})();
+   tell:()=>own.tell?.()||'',hear,/* for the tests */get beats(){return tick},/* a touch low on the screen must count at once */get quick(){return !!own.quick},get own(){return own},get silent(){return off},get songs(){return [...songs].map(s=>s.state)}}}}})();
