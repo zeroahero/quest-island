@@ -658,7 +658,7 @@ addEventListener('blur',()=>{if(P&&P.id===-1)P=null;if(S)dropHand(S)});
 const tick=dt=>{clock+=dt;if(mode==='end'){endT+=dt;if(endT>27)endCard()}
  if(mode==='sit'&&S){if(!still&&!panel){acc+=dt*speed;let n=0;while(acc>=DT&&n++<8*Math.max(1,speed)){acc-=DT;if(dip<.35||S.phase!=='work')step(S);if(S.ev.length)events()}if(acc>DT*8)acc=0;if(S.phase==='work'&&S.idle>.12&&!P){const t0=now();while(now()-t0<2.5&&!ahead(S));}}
   if(dipIn>0&&(dipIn-=dt)<=0)dipTo=1;dip=dipTo>dip?Math.min(1,dip+dt*1.7):Math.max(dipTo,dip-dt*(dip>.5?1.5:1.9));
-  if(blowT>0){spout+=dt;if((blowT-=dt)<=0){blowT=0;spout=0;nextGift()}}
+  if(blowT>0){spout+=dt;if((blowT-=dt)<=0){blowT=0;spout=0;nextGift();if(!S)return}}
   allClean+=(allCleanTo-allClean)*Math.min(1,dt*5);
   for(let i=wiping.length;i--;){const w=wiping[i];w.t+=dt;wipe(w.o,.22);if(w.t>.35)wiping.splice(i,1)}
   for(const o of S.it){if(o.shake>0)o.shake=Math.max(0,o.shake-dt*2)}for(const f of S.keep)if(f.on>0)f.on-=dt;
