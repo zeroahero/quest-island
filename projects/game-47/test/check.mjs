@@ -15,6 +15,13 @@ else {
   const G = new Function('/* SIM' + sim + ';return {fresh,mend,start,step,settle,serve,waiting,left,cells,jars,ripe,offer,hatch,lead,leads,THINGS,HONEY,PEOPLE,BEES}')();
   if (Object.keys(G.THINGS).length !== 45 || Object.keys(G.HONEY).length !== 25 || Object.keys(G.PEOPLE).length !== 20 || Object.keys(G.BEES).length !== 20) bad.push('something is missing from the lists');
   for (const o of [null, 5, {}, { v: 1, q: 99, bees: 'x', stock: [1, 'a'], comb: [9] }, { v: 1, q: 6, done: true, lead: ['nobody'] }]) try { const B = G.mend(o); G.start(B); } catch (e) { bad.push('a damaged save breaks it: ' + e.message); }
+  { // a hum with no neighbour in the comb is not used up, and one in a jar is
+    const B = G.mend({ v: 1, q: 1, d: 3, days: 6, bees: ['maud'] }); B.stock = [300, 300, 0, 0, 0]; B.comb = Array(G.cells(B)).fill(-1); B.comb[0] = 0; G.serve(B); if (B.stock[0] !== 300) bad.push('keeping a hum for tomorrow uses it up');
+    B.comb = Array(G.cells(B)).fill(-1); B.comb[0] = 0; B.comb[1] = 1; const n = G.jars(B.comb).length; G.serve(B); if (n && (B.stock[0] === 300 || B.stock[1] === 300)) bad.push('a jar costs nothing'); }
+  { // sad honey for breakfast holds the rain back
+    const wet = ate => { const B = G.mend({ v: 1, q: 1, d: 3, days: 6, bees: ['maud'] }); B.ate = ate; const S = G.start(B); S.wasp = S.wind = null; S.hold = true; S.tx = -400; let l = 0; for (let i = 0; i < 1500; i++) { S.rain.x = S.x; S.load[0] = 12; S.n = 12; G.step(S); l += S.ev.filter(e => e.e === 'wash').length; S.ev.length = 0; } return l; };
+    if (!(wet('33') < wet(''))) bad.push('sad honey does nothing about the rain'); }
+  if (!/B\.hints\.comb\)key\([^)]*'Keep it for tomorrow'/.test(s)) bad.push('an evening can no longer be skipped');
   // somebody plain plays the whole game with the rules alone: goes to what is loudest, comes home when full
   let a = 7; const R = () => (a = (a * 1103515245 + 12345) % 2147483648) / 2147483648, B = G.fresh(); B.seed = 3; let days = 0;
   while (!B.done && days++ < 90) {
