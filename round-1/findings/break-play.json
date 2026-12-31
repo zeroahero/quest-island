@@ -1,0 +1,65 @@
+{
+ "reviewer": "break-play",
+ "summary": "Played Lost and Legged on phone (Chromium and WebKit) and laptop (mouse and keyboard) through Hall 1 (Arrivals): caught cases, scooped brass, bought bay upgrades, sent off a case, raided Pim's bay, inspected all four Book tabs, tested swipe-up feed-exit gestures, leave/return, reload, and window resizing. Did not reach the 600-brass transfer ticket, Halls 2–6, thief-defense tools, or returning a case to its owner.",
+ "notes": "1. On opening the game on a phone, the pointing hand on the 'free' suitcase on the carousel made it immediately clear I should tap it. 2. After tapping it, my porter carried it, a 'Catch a case ✓ +5 brass' toast appeared, the split-flap header changed to 'SCOOP UP BRASS 0 OF 6', and the hand pointed at the red circular bay below, so I tapped my bay to seat it. 3. Once seated, a 'Priority! Pays 2 times as much' tag popped up, the bottom-right button switched from a yellow dash arrow to a red shutter icon, and the hand pointed at the suitcase itself; I was briefly unsure whether tapping anywhere in my bay would scoop brass—tapping just above the suitcase did nothing, and I had to tap directly onto the suitcase to walk over it and collect brass. 4. I first felt I had done well when scooping hit 6 of 6, 'Scoop up brass ✓ +8 brass' fired, my brass jumped to 19, and the 8-brass cases on the carousel lit up as affordable. 5. Opening the Book showed the full Hall 1 task list and rival porters clearly, though I was unsure what the four icon-only upgrade pads around my bay did until I stood on one and spent brass.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Main hall — bottom-right Dash / Shutter button (phone)",
+   "line": null,
+   "title": "Swiping up from the Dash/Shutter button immediately triggers Dash or slams the Shutter",
+   "scenario": "On a phone (390x844), start a vertical swipe-up gesture on the bottom-right action button (swipe from 341,762 to 341,300), both while standing outside the bay (Dash) and while inside the bay (Shutter). What I saw: the button fires immediately on touch-down—dashing the porter onto the carousel or slamming the bay shutter shut and consuming its cooldown—even though the finger swiped up to leave the feed. What I expected: a vertical swipe-up gesture to leave the game should not activate Dash or waste the Shutter cooldown.",
+   "pictures": [
+    "break-play-1.png",
+    "break-play-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Book modal — tab bar (Work / Tags / My bay / Me)",
+   "line": null,
+   "title": "Book tab bar jumps vertically by up to ~520 px when switching tabs",
+   "scenario": "Open the Book on a phone (or laptop) and switch between Tags, Work, Me, and My bay. What I saw: the modal resizes its height to fit each tab's content, causing the tab strip to jump from y=40 (Tags) and y=66 (Work) down to y=353 (Me) and y=560 (My bay) on phone (and from y=40 to y=241, then y=292 after sending off a case, on laptop). Tapping across tabs in sequence makes subsequent taps miss the tab bar and hit the dimmed backdrop. What I expected: the Book modal to keep a consistent top/tab-bar position across tabs so switching tabs does not move the controls under the player's finger or mouse.",
+   "pictures": [
+    "break-play-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Main hall — bay upgrade pads (14, 25, 30, 40 brass)",
+   "line": null,
+   "title": "Upgrade pads give no label or tooltip before draining your brass",
+   "scenario": "Tap or walk onto any of the four upgrade pads around the player's red bay (14, 25, 30, or 40 brass) with 0 brass or with partial brass. What I saw: no name, tooltip, or description ever appears for any of the four icons, and if you have any brass, stepping onto a pad immediately starts draining your brass into it as partial payment; you only learn what an upgrade does after paying for it completely (e.g., 'One more spot!' after spending 14 brass). What I expected: tapping or stepping near an upgrade pad should show a short label explaining what it upgrades before spending brass.",
+   "pictures": [
+    "break-play-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Main hall — Pim's blue bay (top-left)",
+   "line": null,
+   "title": "Porter can get caught in a repeated bump/stun loop inside Pim's bay",
+   "scenario": "Walk into Pim's blue bay (top-left) while Pim is inside, lift one of Pim's cases, then tap your own bay at the bottom to escape. What I saw: the porter tried to walk straight down into Pim inside the curved bay rail; Pim repeatedly bumped and stunned the porter (stars, puff of smoke, 'Sorry! Sorry. Sorry.'), trapping the porter at the back of Pim's bay across multiple seconds and even after leaving and returning to the app. What I expected: after being bumped, either brief knockback/invulnerability or pathing out through the bay opening so the player is not repeatedly stun-locked inside a rival's bay.",
+   "pictures": [
+    "break-play-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Main hall — bottom-left Book button (phone)",
+   "line": null,
+   "title": "Swiping up from the Book button causes the next tap on it to be ignored",
+   "scenario": "On a phone (390x844), start a vertical swipe-up gesture on the bottom-left red Book button (swipe from 44,769 to 44,300), then wait 500 ms and tap the Book button normally (44,769). What I saw: the swipe-up did not open the Book, and the very next normal tap on the Book button was also ignored; a second tap was needed to open it. What I expected: a normal tap on the Book button after a cancelled swipe-up should open the Book on the first try."
+  },
+  {
+   "severity": "low",
+   "file": "Main hall — Transfer doors (top center)",
+   "line": null,
+   "title": "Transfer doors give no feedback when walked into or tapped without a ticket",
+   "scenario": "Walk to the top of the hall so the 'TRANSFER' double doors scroll into view, stand directly in front of them, and tap/click on the doors (640,100 on laptop) while having fewer than 600 brass. What I saw: nothing happens—no tooltip, message, or visual bump. What I expected: a brief hint such as 'Ticket: 600 brass' so players who explore up to the doors immediately understand how to use them.",
+   "pictures": [
+    "break-play-6.png"
+   ]
+  }
+ ]
+}

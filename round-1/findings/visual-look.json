@@ -1,0 +1,124 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Saw Hall 1 (Arrivals) live on phone (390x844) and laptop (1280x800), including opening onboarding, catching/seating a case, and all four Book tabs (Work, Tags with flipped tag, My bay empty and occupied, Me with reset confirmation), plus the eight author-sent shots covering later halls, night/weather events, moving walkways, gate rush, and the runway finale. Did not reach live hall-transfer animations, live thief/owner interactions, upgrade purchase popups, or the screen after tapping 'The end, and then?'.",
+ "notes": "Three changes would lift the look the most: (1) Lock the HUD and camera framing so the bottom bar stays anchored to the bottom of the screen and rival bays/terminal signs never slide underneath the top split-flap board; (2) Stagger or place carousel price tags radially outward (and keep unaffordable tags subtler) so prices stop colliding with case faces, neighboring tags, and center obstacles; (3) Give the Book drawer a fixed height across all four tabs (and tighten Work tab spacing slightly on 800 px laptop screens to eliminate the one-line page 2/2) while keeping laptop rival bays inside the lane borders and trimming clipped edge plants.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Roof leak hall (phone)",
+   "line": null,
+   "title": "Bottom HUD bar floats ~185 px above the bottom of the screen, leaving a huge empty teal void",
+   "scenario": "Bottom quarter of visual-look-1.png (sent staged-3.png during the Roof leak event). The playfield floor ends early and the entire bottom HUD bar (book, brass counter, tool, dash) sits a quarter of the way up the phone screen above a solid blank dark-teal block. It makes the layout look broken and wastes vertical play space on a cramped phone screen.",
+   "pictures": [
+    "visual-look-1.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Top HUD / rival bays (phone)",
+   "line": null,
+   "title": "Top split-flap board overlaps and clips rival bays and the top terminal door sign",
+   "scenario": "Top edge of visual-look-1.png (staged-3.png), visual-look-2.png (staged-5.png), and visual-look-3.png (Hall 1 opening on 390x844 phone). When the camera pans or in taller halls, the top-left and top-right rival bays slide straight under the fixed split-flap board and mute button, slicing off the lower half of the cases inside them. Even in Hall 1 (visual-look-3.png), the terminal door sign above the doors is buried behind the split-flap board with only a few pixels peeking out at the top edge. Players cannot clearly read what cases rivals hold or what the top door leads to.",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png",
+    "visual-look-3.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Carousel price tags (phone)",
+   "line": null,
+   "title": "Carousel price tags pile on top of neighboring tags, case faces, and center obstacles",
+   "scenario": "Center carousel in visual-look-4.png (staged-1.png), visual-look-2.png (staged-5.png), and visual-look-5.png (Hall 1 live on 390x844 phone). Horizontal white price tags frequently overlap adjacent cases and each other: in visual-look-5.png the '12' tag covers the end of the tutorial 'free' tag so it reads 'fre 12'; in visual-look-4.png tags cover neighboring cases and the clock pole; in visual-look-2.png '60' sits across the spinning propeller and '230' covers the case below it. Because players must scan prices and case types at a glance while moving, overlapping tags slow down decisions and muddy the focal point of the game.",
+   "pictures": [
+    "visual-look-4.png",
+    "visual-look-2.png",
+    "visual-look-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Book drawer tabs (phone & laptop)",
+   "line": null,
+   "title": "Book tab bar jumps vertically by 250–400 px whenever you switch tabs",
+   "scenario": "Top of the Book modal in visual-look-6.png (Tags, tab bar at y=40) vs visual-look-7.png (My bay, tab bar dropped to y=442) on 390x844 phone, and visual-look-8.png (My bay, tab bar at y=292 vs y=40 on Work/Tags) on 1280x800 laptop. Because the sheet resizes to fit each tab's content height, the four navigation tabs (Work / Tags / My bay / Me) leap up and down every time you tap a different tab, forcing the player to chase the navigation bar with their thumb or mouse.",
+   "pictures": [
+    "visual-look-6.png",
+    "visual-look-7.png",
+    "visual-look-8.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Book Work tab page 2/2 (laptop)",
+   "line": null,
+   "title": "Laptop Work tab spills a single footnote sentence onto an otherwise blank page 2/2",
+   "scenario": "Center modal in visual-look-9.png (1280x800 laptop, Book > Work > Next page). Because the laptop viewport is 800 px tall (44 px shorter than the 844 px phone), the single line 'All porters are played by the computer.' overflows onto page 2/2, leaving 95% of the sheet empty cream space. Players clicking the page arrow expecting more jobs or porters hit a jarring near-blank page.",
+   "pictures": [
+    "visual-look-9.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Widescreen hall layout (laptop)",
+   "line": null,
+   "title": "Laptop layout leaves huge repetitive side wings with edge-clipped plants and a rival bay crossing the lane border",
+   "scenario": "Left/right wings and center lane borders in visual-look-10.png (staged-7.png) and visual-look-11.png (Hall 1 on 1280x800 laptop). The playable hall occupies only the middle third of the screen while the outer thirds repeat sparse empty benches and potted plants sliced in half by the viewport edges. In visual-look-10.png, the left red rival bay sits directly across the thick purple lane divider line, breaking the spatial boundary between the hall and the decorative wings.",
+   "pictures": [
+    "visual-look-10.png",
+    "visual-look-11.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Top split-flap board (phone)",
+   "line": null,
+   "title": "Second row of the split-flap board is vertically squashed/sliced into unreadable halves",
+   "scenario": "Top-center split-flap display in visual-look-12.png (staged-2.png, night hall). While the top line 'TAKE 2 CASES' is crisp, the entire bottom amber row ('V I 2 M   0  O F  2') is horizontally sliced/squashed to half height, making the active event name and counter hard to read.",
+   "pictures": [
+    "visual-look-12.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Runway finale screen (laptop)",
+   "line": null,
+   "title": "Sun halo behind the plane has a flat horizontal clipped band at the top",
+   "scenario": "Upper-center sky behind the plane in visual-look-13.png (staged-8.png). The outermost concentric circle of the setting sun's glow is cut off along a flat horizontal line near its top edge, leaving a darker grey cap that interrupts the clean vector artwork of the game's payoff screen.",
+   "pictures": [
+    "visual-look-13.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "First case seated in bay (phone)",
+   "line": null,
+   "title": "Large 'Priority!' callout tag covers the bottom-right upgrade stalls",
+   "scenario": "Bottom-right of the hall in visual-look-14.png (390x844 phone right after seating the first case). The yellow 'Priority! Pays 2 times as much' tag extends directly over the right-hand upgrades, completely hiding the 40-brass fan upgrade and obscuring the icon of the 30-brass upgrade while its price tag peeks out underneath.",
+   "pictures": [
+    "visual-look-14.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Crowded player bay (phone)",
+   "line": null,
+   "title": "Cases and trait badges stack over each other in a full player bay",
+   "scenario": "Bottom-center red player bay in visual-look-4.png (staged-1.png). When 6+ cases occupy the rug, cases overlap each other's faces and their tiny trait icons (fragile glass, priority arrows, star) sit on top of neighboring cases, making it hard to read which case has which trait at a glance.",
+   "pictures": [
+    "visual-look-4.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Book Me tab reset confirmation (phone)",
+   "line": null,
+   "title": "Destructive 'Yes, throw it all away' button uses neutral white styling instead of warning red",
+   "scenario": "Bottom-left of the Book > Me sheet in visual-look-15.png (390x844 phone after tapping 'Start over from nothing'). The confirmation button changes its label to 'Yes, throw it all away' but keeps the exact same soft white button styling as a harmless action, offering no visual danger cue before wiping the player's save.",
+   "pictures": [
+    "visual-look-15.png"
+   ]
+  }
+ ]
+}
