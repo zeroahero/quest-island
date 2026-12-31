@@ -1,0 +1,112 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Reviewed all three provided staged composites (staged-1 to staged-3, covering bosses 1-10, 3-10, and 5-5, battle 1-2, mid-game Team, Map, Awakening, and the ending celebration) and live captures on both phone (390x844) and laptop (1280x800) across Battle 1-1, Battle 1-2, Pause/How to play, Bell reveal, Camp, Team, Listening Well, Book (Bellfolk, Chords, and The Hush), Goals, and Map. Did not see the defeat screen, away-practice return popup, endless stairs/tower, or live battles in worlds 2, 4, and 6.",
+ "notes": "Three changes that would lift the look the most: (1) Give floating combat numbers and chord callouts a clean stagger/lane system with a safe right-edge inset so big hits, chords, and perfect interrupts read cleanly instead of piling into clumps; (2) Fix vertical layout clearances across battle and modal screens—push the boss bar below multi-line tip banners, keep hero health bars and camp Lv tags clear of tall headpieces, and stop cropping the Listening Well illustration on 1280x800 laptops; (3) Frame the laptop experience intentionally with subtle atmospheric side framing or a compact reference panel (elements/chords/keys) and crisp dark badges on the 1-4 keyboard shortcut hints so desktop feels native rather than a phone column in an empty void.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "staged-2.png, staged-1.png (active combat bursts)",
+   "line": null,
+   "title": "Combat damage numbers and chord callouts pile up into unreadable clumps",
+   "scenario": "On the right half of the battlefield in staged-2.png (left panel stage 1-2: '19', '9', '73', '17' and 'No...', '28', '1', '94', '9' stacked directly over enemies; right panel stage 5-5: '2168', '543', '201', '1298' colliding at the right edge while 'Full bloom x2' overlaps '+420' and the top-left bell) and staged-1.png (left panel stage 1-10: 'Pollen jolt x2', 'Perfect!', '56', '157', '16' overlapping). Seen whenever a chord, multi-hit ring, or perfect interrupt lands on foes. This turns the game's biggest payoff moments into visual clutter and obscures enemy wind-up bars.",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "staged-1.png (stage 3-10 boss intro)",
+   "line": null,
+   "title": "Two-line boss hint banner overlaps and slices off the boss's name",
+   "scenario": "Near the top of the right panel in staged-1.png (stage 3-10, Lady Dustwing): the cream hint box ('Her moths take the hits for her. Tap a moth to aim.') wraps to two lines and covers the upper half of the 'Lady Dustwing' title above her health bar. Reached when fighting a boss with a two-line tip banner. It makes the boss introduction look broken and immediately crowds the top HUD.",
+   "pictures": [
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Listening Well screen on laptop (1280x800)",
+   "line": null,
+   "title": "The Listening Well illustration is cropped off at the bottom on laptop",
+   "scenario": "Upper center of the Listening Well modal on laptop (1280x800), directly above 'Drop a wish and someone answers...'. Open the Well tab from Camp on laptop. Unlike on phone where the full stone well and shadow are visible, the laptop layout slices off the entire stone base mid-rim, leaving the centerpiece artwork abruptly cut in half.",
+   "pictures": [
+    "visual-look-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "staged-1.png, staged-2.png (boss and edge-enemy framing)",
+   "line": null,
+   "title": "Bosses and right-side enemies are clipped by the right viewport edge",
+   "scenario": "Along the right border of the battlefield in staged-1.png (right panel stage 3-10: Lady Dustwing's right wing is cut off) and staged-2.png (right panel stage 5-5: Light Fingers' right side is clipped off-screen and damage numbers press against the edge). Seen in boss fights and wide enemy waves. Clipping diminishes the bosses' silhouette and makes the arena feel cramped.",
+   "pictures": [
+    "visual-look-2.png",
+    "visual-look-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Goals screen on phone and laptop",
+   "line": null,
+   "title": "Goal reward subtitles omit the note amount and run straight into progress text",
+   "scenario": "Inside each 'Next up' card on the Goals screen (second line under the goal title, e.g. '[note icon] [star icon] 1 so far 1 of 2' and '[note icon] so far 5 of 15'). Open the Goals tab from Camp on either phone or laptop. The note reward has no number beside its icon and the wish count runs directly into 'so far' without a divider, reading like '1 so far 1 of 2' and making goal rewards confusing at a glance.",
+   "pictures": [
+    "visual-look-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "All screens on laptop (1280x800)",
+   "line": null,
+   "title": "Laptop layout leaves over 60% of the viewport as blank dark pillars",
+   "scenario": "The left ~400 px and right ~400 px of the 1280x800 laptop screen across battle, camp, and all modals. Open the game on a laptop viewport. The centered ~480 px phone column sits in flat dark empty space with no framing, subtle scene backdrop, or desktop side panel (such as an element/chord/key reference), making the desktop presentation feel unfinished.",
+   "pictures": [
+    "visual-look-5.png",
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Battle 1-2 (phone) and Camp (laptop)",
+   "line": null,
+   "title": "Health bars and Camp level labels collide with tall hero headpieces",
+   "scenario": "In battle (visual-look-7.png, left side), Fizz Tanner's health bar cuts across his spring antenna and Toastwick's health bar sits directly over his toast slice. On laptop Camp (visual-look-6.png, upper-left field), Fizz Tanner's spring antenna pokes straight through Puddle's 'Lv 1' tag above him. Seen as soon as Fizz Tanner joins after stage 1-1. Overlapping UI bars and level tags muddy the otherwise charming character silhouettes.",
+   "pictures": [
+    "visual-look-7.png",
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Battle screen on laptop (1280x800)",
+   "line": null,
+   "title": "Keyboard shortcut numbers (1-4) on battle cards have very low contrast",
+   "scenario": "Top-left corner of each bell card in the bottom battle tray on laptop (1280x800), especially '1', '2', and '3' on the light pastel ready-to-ring cards. Open any battle on laptop. The faint pale digits nearly disappear against the bright card backgrounds right when the bell is ready and keyboard players most need the shortcut cue.",
+   "pictures": [
+    "visual-look-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Book screen on phone and laptop",
+   "line": null,
+   "title": "Undiscovered bellfolk silhouettes in the Book have very low contrast and crowd card edges",
+   "scenario": "Throughout the 'Bellfolk, 4 of 31' grid in the Book modal (especially dark charcoal silhouettes on dark slate tiles, and tall silhouettes in rows 4-5 touching the top card borders). Open the Book tab from Camp. Low contrast makes locked bellfolk shapes hard to distinguish, weakening the curiosity of the collection.",
+   "pictures": [
+    "visual-look-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Battle 1-1 (phone) and staged-3.png (Awakening & Ending)",
+   "line": null,
+   "title": "Minor art polish blemishes: overlapping cloud alphas, crowded ending row, and orphan title word",
+   "scenario": "In Thimble Meadow (visual-look-9.png, upper sky), clouds show visible overlapping translucent circle intersections. In staged-3.png (right panel, 'Morning, everyone'), the rightmost bells in row 3 (gong and red-capped bell) overlap each other near the right margin, and in the middle panel ('Clover Clank, Spring Herd'), 'Herd' wraps onto a second line by itself. These small rough edges stand out against an otherwise cohesive picture-book aesthetic.",
+   "pictures": [
+    "visual-look-9.png",
+    "visual-look-10.png"
+   ]
+  }
+ ]
+}
