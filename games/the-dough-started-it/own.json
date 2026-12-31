@@ -1,0 +1,9 @@
+{
+ "from": "game-65",
+ "name": "The Dough Started It",
+ "about": "It has risen. Knock it back.",
+ "order": 64,
+ "color": "#cda06b",
+ "card": "The Dough Started It: a boxing game about reading one opponent. The player is two oven mitts in a bakery at night, and the bread dough that was forgotten has risen and wants to fight. How it is played: tap left or right to punch on that side, hold to guard while a heavy blow gathers and let go to throw it, slide sideways to lean away. Whatever swells on the dough is what is about to hit: lean away from a big fist, keep the mitts up when they shiver, hit first when both arms open wide. A heavy blow flattens dents for good, light ones rise again. Three times flat and the dough goes in the oven.",
+ "uses": ["save","setMute","B","page","told","resume"]
+}
