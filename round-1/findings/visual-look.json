@@ -1,0 +1,127 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Reviewed Rag and Riddle from staged-1..4.png and live playthroughs on both phone (390x844) and laptop (1280x800). Saw: Mabel's jumble pile, starter bag picker, outfit-pinning board, Pause modal, rival board rating, score breakdown, contest standings/podium, rival friendship popups, Street hub (Pennyfold village hall live; Canal market, Rooftop greenhouse, Glasshouse arcade, and dimmed Old Lantern cinema in staged shots), Vote for a theme, Wardrobe, Looks (Saved looks & Board papers), Book (Find book & Word book), Rivals, Settings, plus staged timed jumble pile, Keep/Toss piece modal, and Trim modal. Did not reach live: timed jumble pile, Keep/Toss modal, Trim modal, Other shops, Rival duels, Style level breakdown modal, or later venues beyond staged-1..4.png.",
+ "notes": "Three changes that would lift the look the most: (1) Make the payoff moments feel like events—fix the clipped score breakdown list, add a real ribbon/celebration treatment to the contest podium, and remove the mid-text score-bar seam and empty vertical void. (2) Give the game a real desktop/laptop presentation (a warm patterned tabletop or theatre backdrop framing the board, or a two-column layout) instead of floating a narrow phone column in 64% flat navy emptiness. (3) Tighten contrast and surface polish across the hub and UI: put venue titles on a dark-backed or ribboned header so they never wash out over bright skies/clouds, dismiss the board tutorial banner as soon as the player pins a piece, and add soft scroll fades to horizontal pill rows.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Score breakdown (phone & laptop)",
+   "line": null,
+   "title": "First score card ('Theme fit') is clipped off under the corkboard with no scroll indicator",
+   "scenario": "Upper-middle of the score breakdown screen, directly below the mini corkboard once all judge remarks finish animating in. On phone (visual-look-1.png), the 'Theme fit' card is sliced straight through the line 'Nothing answered \"love letter\"...', while on laptop (visual-look-2.png) it is reduced to a 6 px blank white sliver above 'Colour'. There is no scrollbar or top fade cue, so players can completely miss why they lost points on the largest scoring category (30 pts).",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Street hub — venue titles (staged-3 & Pennyfold)",
+   "line": null,
+   "title": "White venue titles and subtitles wash out over bright pale skies, glass roofs, and clouds",
+   "scenario": "Top center of the Street hub below the top pills. On Rooftop greenhouse and Glasshouse arcade (visual-look-3.png), white text sits directly over pale cyan sky, white greenhouse arches, and cream marble; on Pennyfold village hall (visual-look-4.png), it sits right on top of a white puffy cloud. Relying on a soft drop shadow leaves the venue name and tagline low-contrast and hard to read at a glance.",
+   "pictures": [
+    "visual-look-3.png",
+    "visual-look-4.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Outfit-pinning board ('The last ferry')",
+   "line": null,
+   "title": "Tutorial banner stays parked dead-center over the corkboard even after pinning pieces and solving the riddle",
+   "scenario": "Dead center of the corkboard on the first pinning screen (visual-look-5.png, visual-look-6.png). Even after three garments are pinned, all three clue pills are solved, and 'Done' turns red, the dark navy pill 'Tap a piece to pin it, or drag it up. Answer all three words.' remains plastered across the middle of the outfit and active selection box, obscuring the player's own arrangement.",
+   "pictures": [
+    "visual-look-5.png",
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Starter bag picker ('Mabel packs you a bag')",
+   "line": null,
+   "title": "Floating 'New find' canvas callout renders on top of the bag-selection modal",
+   "scenario": "Center of the 'Seaside Sunday' card inside the 'Mabel packs you a bag' sheet on phone (visual-look-7.png). Triggering the modal by dragging the fourth free piece leaves the floating 'New find' text on a higher z-layer, drawing directly over the hat and sandals previews and breaking the illusion of a clean modal.",
+   "pictures": [
+    "visual-look-7.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Laptop viewport (1280x800, all screens)",
+   "line": null,
+   "title": "Two-thirds of the laptop screen is flat dark-navy void with no desktop framing or layout",
+   "scenario": "Left and right ~410 px flanks of every screen at 1280x800 (visual-look-8.png, visual-look-9.png). The game stays locked to a narrow ~460 px phone strip in the middle of raw #191d3a navy with no backdrop, border, or side-by-side adaptation, making the laptop version look like an unfinished mobile wrapper rather than a game built for laptops too.",
+   "pictures": [
+    "visual-look-8.png",
+    "visual-look-9.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Wardrobe & Book category pill rows",
+   "line": null,
+   "title": "Horizontal category pills hard-clip mid-letter at the right edge with no scroll affordance",
+   "scenario": "Filter pill bar below the header in Wardrobe on phone (visual-look-10.png, where 'Shoes 2' is sliced right through the letter 'S') and in Book on laptop (visual-look-11.png, where 'Shoes' is clipped at the right edge). Without a gradient fade or scroll cue, it looks like a broken overflow and hides Bags, Hats, and Extras off-screen.",
+   "pictures": [
+    "visual-look-10.png",
+    "visual-look-11.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Contest standings / podium",
+   "line": null,
+   "title": "Podium screen feels flat with awkward mid-text score-bar seams and a large empty gap",
+   "scenario": "Contest standings screen on phone and laptop (visual-look-12.png, visual-look-13.png). Each row's background score-bar fill terminates right behind the contestant's name ('Percy / First', 'Winnie / Second', 'You / Third'), creating an accidental vertical seam through the text. Below 'Save this look', ~180 px of dead dark-navy space sits above 'Back to the street', and the headline ('Third place') has no ribbon graphic or celebratory visual flourish for a key payoff moment.",
+   "pictures": [
+    "visual-look-12.png",
+    "visual-look-13.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Vote for a theme (phone)",
+   "line": null,
+   "title": "Orphaned commas and periods wrap onto new lines by themselves in riddle cards",
+   "scenario": "Inside the white theme cards on phone (visual-look-14.png): 'Overdue book' starts line 2 with ', and answers in a whisper .' and 'Lost property' pushes a lone '.' onto line 3 by itself. Extra spaces between each clue pill and its trailing punctuation let commas and full stops detach onto their own lines, hurting readability and polish on the game's core riddles.",
+   "pictures": [
+    "visual-look-14.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Street hub — yellow quest claim banners",
+   "line": null,
+   "title": "Yellow coin icon blends into yellow 'Claim' buttons and reads as a hollow 'O'",
+   "scenario": "Right side of the yellow 'Claim 20' / 'Claim 40' bars on the Street hub (visual-look-4.png, visual-look-15.png). Because the gold coin fill matches the yellow button fill, only its thin brown stroke shows, reading like an empty circle or the letter O ('Claim 20 O') instead of a coin.",
+   "pictures": [
+    "visual-look-4.png",
+    "visual-look-15.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Mabel's jumble pile, rival rating board, and Glasshouse arcade",
+   "line": null,
+   "title": "Off-center basket on opening screen and minor art/frame overlaps on boards",
+   "scenario": "At the bottom of Mabel's jumble pile (visual-look-16.png), the basket sits visibly left of center even though no 'Done' button is present yet. On Percy Lark's rating board on phone (visual-look-17.png), the picnic basket's right rim touches/clips the white board border, and on Glasshouse arcade (visual-look-3.png), the right-side heron's beak overlaps the corkboard frame.",
+   "pictures": [
+    "visual-look-16.png",
+    "visual-look-17.png",
+    "visual-look-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Looks (empty state) & Rivals (locked slot)",
+   "line": null,
+   "title": "Unfinished empty states: blank pale void in Looks and flat grey box in Rivals",
+   "scenario": "In Looks -> Saved looks before saving a board (visual-look-18.png), ~75% of the screen is an empty pale-grey rectangle with no empty corkboard or illustration. At the bottom of Rivals (visual-look-19.png), the 'Someone new' card uses a bare grey rounded square instead of a silhouette or mystery emblem.",
+   "pictures": [
+    "visual-look-18.png",
+    "visual-look-19.png"
+   ]
+  }
+ ]
+}

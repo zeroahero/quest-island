@@ -1,0 +1,94 @@
+{
+ "reviewer": "break-play",
+ "summary": "Played Rag and Riddle on an upright phone (390x844) through a fresh newcomer run and an extended break-play run reaching Style level 4, beating Percy Lark's duel to unlock Canal market (including the dye bench, barge bins, wardrobe, looks, board papers, word/find book, rivals, and settings), and then played through the intro and two contests on a laptop (1280x800) with mouse and keyboard. Did not reach Bram's duel, Rooftop greenhouse, or later venues and crafting benches (trim/mend).",
+ "notes": "1. Landed on Mabel's jumble pile and immediately understood I should flick clothes aside and drag four pieces into the wicker basket (0 of 4). Dragging the first item popped 'New find' and updated the basket cleanly.\n2. After taking four pieces, 'Mabel packs you a bag' offered three themed bags mentioning 'briefs'—I was briefly unsure what 'briefs' meant in this game and picked Rainy library by vibe.\n3. Entered 'The last ferry' board screen with three highlighted words (harbour, blanket, love letter), a '75' timer, three animals peeking over the corkboard, and clothes below with tiny coloured dots. Here I was unsure about four things: what the coloured dots meant, whether the animals were judges or rivals, whether the 75 timer was already running (it waited for my first pin), and what the 'Star' button and bottom-right colour-wheel icon did.\n4. Tapped 'harbour' and discovered it showed a helpful clue tooltip ('Seaside pieces, stripes, raincoats'). Pinned the pink striped sweater and saw 'harbour' and 'love letter' light up in red and purple to match the garment's dots—immediately clicking the mechanic into place.\n5. Pinned the brown cardigan and saw 'Riddle solved!' flash with all three clue words lit and the rivals reacting—this was the first moment I felt I had done well.\n6. Time ran out while I was browsing bottoms, auto-submitting my board into rival voting ('How well does it dress the words?'). I was initially unsure whether voting low would sabotage rivals to help me win, until giving Percy 2 stars returned 'Fair eye. The room says 2. +9', clarifying that honest judging earns coins.\n7. The 75/100 breakdown clearly taught Balance, Colour, Star piece, and rival tastes, and winning First place felt great. Returning to Pennyfold village hall triggered four back-to-back modals (Style level 2 perk + three rival friendship popups) before revealing the street hub.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Board-making screen (Pause button)",
+   "line": null,
+   "title": "Pause button becomes completely unclickable after the first contest on both phone and laptop",
+   "scenario": "Steps: Finish the first tutorial contest ('The last ferry') so you visit the Street hub, then start any subsequent contest or duel (e.g. Contest #2 or Percy Lark's duel) and tap/click the Pause ('||') button in the top-right of the brief card. What I saw: Tapping/clicking Pause hits an invisible 'div#tools' overlay instead of the Pause button, so nothing happens and the countdown clock keeps running (verified on both phone and laptop; only pressing Escape on laptop or switching apps on phone pauses). What I expected: Tapping or clicking the visible Pause button should always open the Pause modal and stop the clock.",
+   "pictures": [
+    "break-play-1.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Rival voting screen (reload)",
+   "line": null,
+   "title": "Reloading during rival voting wipes the submitted board while keeping voting coins (progress loss and coin exploit)",
+   "scenario": "Steps: Style and submit a board by tapping Done (with 62 coins), vote on the first rival's board (+4 coins -> 66 coins), and reload the page when the second rival's board appears. What I saw: After reloading, the game returned to the Street with 'Your clothes are ready. Style your board (75s)'—losing the entire board I had just styled and submitted—while keeping the +4 coins (66 total). Repeating submit -> vote -> reload also farms coins indefinitely. What I expected: Reloading mid-voting should resume the voting phase with my submitted board intact, not erase my board or allow repeatable voting payouts.",
+   "pictures": [
+    "break-play-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Timed jumble pile (leave / return)",
+   "line": null,
+   "title": "Jumble pile timer keeps counting down while the player switches apps, and has no Pause button",
+   "scenario": "Steps: Enter a timed jumble pile (e.g. Contest #2 'Sunday in the park', 50s), drag one piece so the clock starts (48s), leave the browser/switch apps for 5 seconds, and return. What I saw: There is no Pause button on the jumble pile, and on return the timer had dropped to 43s (contrast with the board-making screen, which auto-pauses on leave). What I expected: Switching apps should pause the jumble pile timer just like board styling, and/or provide a Pause button.",
+   "pictures": [
+    "break-play-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Wardrobe -> Dye bench",
+   "line": null,
+   "title": "Dye bench charges 12 coins to dye an undyed piece its own original colour",
+   "scenario": "Steps: Unlock Canal market, open Wardrobe, tap 'Plain white tee', tap 'Dye', select the white swatch, and tap 'Dye it 12'. What I saw: The modal says 'White, the original colour' yet enables 'Dye it 12', deducting 12 coins (395 -> 383) while leaving the tee unchanged. What I expected: Selecting a piece's current colour should keep the Dye button disabled (or clearly indicate it is already that colour) and never charge coins for a no-op.",
+   "pictures": [
+    "break-play-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Jumble pile (duplicates)",
+   "line": null,
+   "title": "Jumble pile spawns duplicate copies and already-owned pieces with no 'Owned' indicator, charging full price twice",
+   "scenario": "Steps: Enter 'Sunday in the park' jumble pile where two identical teal 'Track hoodie' items (plus already-owned tan shorts) appear with no owned badge, and drag both teal hoodies into the basket. What I saw: Both copies charged 12 coins each (191 -> 179 -> 167) and filled 2 of 4 basket slots ('You took home 2'), leaving two identical Track hoodies in the Wardrobe where selling the spare returns only 5 coins. What I expected: A single pile should not spawn identical duplicates, and items already in the player's wardrobe should show an 'Owned' indicator so players do not accidentally re-buy them.",
+   "pictures": [
+    "break-play-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Board-making screen (Done button with 1 piece)",
+   "line": null,
+   "title": "Done button on a 1-piece board toggles between enabled and disabled based on selection, and tapping it shows a misleading hint",
+   "scenario": "Steps: On the board-making screen, pin 1 piece. Notice 'Done' is bright red and enabled while the piece is selected; tap 'Done'. Then tap empty corkboard to deselect the piece. What I saw: Tapping the bright red 'Done' button does not submit and instead flashes the generic hint 'Tap a piece to pin it, or drag it up. Answer all three words.' Deselecting the exact same 1 piece turns 'Done' grey and disabled. What I expected: 'Done' should stay consistently disabled until the minimum piece count (2) is met, or explicitly tell the player 'Pin at least 2 pieces.'",
+   "pictures": [
+    "break-play-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Top header ('Style N' button)",
+   "line": null,
+   "title": "'Style N' pill is a focusable button that does nothing when tapped, leaving no way to view chosen perks",
+   "scenario": "Steps: After reaching Style level 2+ and choosing perks (e.g. Haggler, Bigger basket, Lucky thimble), tap or click the 'Style 2' / 'Style 4' button in the top-left header on Street, Wardrobe, or Book. What I saw: The button takes focus but opens nothing, and no other screen lists your active perks or XP progress. What I expected: Tapping the Style level button should open a summary of your current Style level, XP progress, and active perks (or not be styled/exposed as an interactive button).",
+   "pictures": [
+    "break-play-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Mabel's jumble pile -> Street hub tasks",
+   "line": null,
+   "title": "Flicking every item off Mabel's starter pile (taking 0 items) still completes 'Keep a piece from the pile'",
+   "scenario": "Steps: On a fresh game, flick every garment off Mabel's starter jumble pile without dragging any into the basket, pick a starter bag, and reach the Street hub. What I saw: The pile cleanly advances to 'Mabel packs you a bag' (no softlock), but the Street hub marks 'Keep a piece from the pile — Claim 20' as complete despite 0 pieces being taken from the pile. What I expected: That task should only complete once the player actually drags at least one piece from a pile into the basket."
+  },
+  {
+   "severity": "nit",
+   "file": "Score breakdown / Starter bag / Vote for a theme / Duel",
+   "line": null,
+   "title": "Minor visual and copy polish issues (clipped top score card, lingering 'New find' text, orphaned period, plural grammar)",
+   "scenario": "1) Score breakdown: After the reveal finishes, the scrollable list auto-scrolls down so the top 'Theme fit' card is clipped mid-card under the board preview with no scroll cue (break-play-8.png). 2) Mabel's starter pile: Dragging the 4th piece leaves the floating 'New find' label sitting on top of the 'Mabel packs you a bag' modal over the Seaside Sunday sandals. 3) Vote for a theme: 'Lost property' wraps an orphaned '.' onto its own line after 'whisper'. 4) Percy's duel breakdown: Winnie says 'The round reading specs has a story. I can tell.' ('specs has' instead of 'specs have').",
+   "pictures": [
+    "break-play-8.png"
+   ]
+  }
+ ]
+}
