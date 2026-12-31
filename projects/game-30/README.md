@@ -8,7 +8,7 @@ A giant's spoon, through very small villages.
 
 - The whole game is `game/index.html`: one file, no pictures, nothing to install, nothing from the internet. Open it in a browser.
 - The rules sit in the first part of the script, up to `/* END SIM */`, and never touch the screen, so they can be run in Node.
-- Made for a phone held upright; it also works on a laptop. Keys: left and right arrows (or A and D) to steer, down arrow, S or space to slow down.
+- Made for a phone held upright; it also works on a laptop. Keys: left and right arrows (or A and D) to steer, space to slow down.
 - Progress is saved in `localStorage`.
 - Quick checks: `node test/check.mjs`
 
