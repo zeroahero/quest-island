@@ -69,58 +69,60 @@ cage:['C',50,74,'birdcage',1],mobile:['C',76,64,'mobile',1],chand:['C',112,66,'c
 // items: [kind, x, y (its foot, or its top when it hangs), size, from which level of the room]
 // free: empty places [type,x,y]; folk: where people sit or stand; guests: what it likes to be here
 const ROOMS=[
-{id:'parlor',n:'The parlor',trick:'look',items:[['portrait',118,62,1.05],['clock',118,212,1],['candle',66,212,1],['vase',172,212,1],['pic',338,74,1],['teapot',306,304,1],['cup',356,304,1.05],['fern',228,350,.95],['stool',146,452,1.05],['wool',262,424,1],['books',328,446,1.15,2],['oval',250,70,.85,3]],
- free:[['S',94,212],['S',144,212],['F',205,404],['F',366,446],['W',192,96],['S',332,304]],guests:['lamp','teapot','vase','stool','cup','clock','standl','umbs','pic'],folk:[['gran',56,424]]},
+{id:'parlor',n:'The parlor',trick:'look',items:[['portrait',118,62,1.05],['clock',112,212,1],['candle',66,212,1],['vase',186,212,1],['pic',338,74,1],['teapot',300,304,1],['cup',366,304,1.05],['fern',228,350,.95],['stool',146,452,1.05],['wool',262,424,1],['books',328,446,1.15,2],['oval',250,70,.85,3]],
+ free:[['S',149,212],['F',205,404],['F',366,446],['W',192,96],['S',340,304]],guests:['lamp','teapot','vase','stool','cup','clock','standl','umbs','pic'],folk:[['gran',56,424]]},
 {id:'dining',n:'The dining room',trick:'guest',items:[['chand',200,36,1],['pic',66,84,1.05],['plate',318,82,1],['plate',364,104,.9],['tureen',200,318,1],['bottle',258,316,1],['candle',142,316,1],['bread',94,322,.95],['cup',304,322,1],['chair',62,428,1.05],['chair',148,446,1.1],['chair',254,446,1.1],['chair',340,428,1.05],['bowl',344,214,1,2],['oval',130,92,.95,3]],
  free:[['F',200,452],['S',320,214],['S',170,320],['W',262,96],['S',230,318],['S',376,214]],guests:['chair','cup','bottle','candle','teapot','plate','lamp','tureen'],folk:[['pa',30,330]]},
 {id:'hall',n:'The mirror hall',trick:'glass',mirror:[116,66,168,142,212],items:[['vase',142,256,1],['phone',200,256,1.05],['candle',252,256,1],['stand',42,392,1.12],['umbs',352,408,1.05],['boots',118,440,1.05],['pic',350,78,.95],['bell',62,72,.95],['bust',314,256,.95],['chair',290,444,1.05],['hat',98,256,.95,2],['oval',352,172,.9,3]],
  free:[['F',204,434],['S',228,256],['S',170,256],['F',372,456],['W',82,150],['F',38,458]],guests:['vase','umbs','hat','boots','lamp','candle','chair','stand'],folk:[['girl',206,400]]},
 {id:'pantry',n:'The pantry',trick:'fed',items:[['jar',54,142,1],['jar',98,142,1.05],['bottle',138,142,1],['cheese',262,142,1],['pie',326,142,1],['bread',66,226,1],['cake',130,226,1],['scales',264,226,1],['jar',334,226,1.1],['ham',192,48,1],['pan',226,54,.9],['garlic',160,52,.95],['sack',62,420,1.1],['barrel',338,414,1.08],['bowl',330,340,.95,2],['bottle',368,142,1,3]],
  free:[['S',174,142],['S',180,226],['F',250,430],['F',140,440],['S',98,226],['S',300,226]],guests:['jar','cheese','pie','bottle','barrel','sack','teapot','cake','lamp'],folk:[['ma',204,406]]},
-{id:'nursery',n:'The nursery',trick:'beat',items:[['mobile',216,40,1.05],['kite',56,60,.95],['pic',338,74,.95],['duck',60,254,1],['blocks',116,254,1],['jack',170,254,.95],['bear',330,260,1],['drum',280,260,1],['horse',88,430,1.08],['dollh',330,420,1.05],['train',188,452,1.05],['top',256,440,1],['books',368,260,.8,2],['plate',138,92,.9,3]],
- free:[['F',176,380],['S',88,254],['S',144,254],['S',304,260],['W',278,100],['F',34,466]],guests:['duck','bear','drum','top','jack','train','lamp','stool','blocks'],folk:[['girl',238,368]]},
-{id:'study',n:'The study',trick:'creep',items:[['map',200,66,1.1],['fish',72,76,1],['horns',334,60,.98],['globe',150,292,1],['typer',216,292,1],['inkpot',272,292,1],['books',62,176,1],['glassh',114,176,1],['bust',330,176,.9],['camera',368,176,.9],['scope',62,420,1.05],['bin',290,434,1.05],['stool',150,448,1.05],['suitc',352,446,1,2],['clock',290,176,.85,3]],
- free:[['F',222,440],['S',88,176],['S',182,292],['F',352,398],['W',130,100],['S',248,292]],guests:['globe','inkpot','books','bin','stool','lamp','glassh','clock','suitc'],folk:[['pa',330,384]]},
-{id:'glass',n:'The glasshouse',trick:'grow',items:[['cage',90,38,1.05],['basket',312,38,1],['cactus',52,238,1],['flower',104,238,1],['can',162,238,.95],['flower',250,238,1.05],['cactus',300,238,.92],['lantern',350,238,1],['tree',62,416,1.05],['fern',332,416,1.12],['barrow',204,446,1.05],['net',202,64,.95],['boots',120,456,.95,2],['stool',284,460,.95,3]],
- free:[['S',78,238],['S',206,238],['S',276,238],['F',140,400],['F',258,400],['W',150,120]],guests:['flower','cactus','can','lantern','fern','stool','lamp','tree'],folk:[['gran',206,374]]},
+{id:'nursery',n:'The nursery',trick:'beat',items:[['mobile',216,40,1.05],['kite',56,60,.95],['pic',338,74,.95],['duck',56,254,1],['jack',176,254,.95],['bear',318,260,1],['drum',274,260,1],['horse',88,430,1.08],['dollh',330,420,1.05],['train',176,438,1.05],['top',262,440,1],['blocks',314,474,1],['books',368,260,.8,2],['plate',138,92,.9,3]],
+ free:[['F',176,380],['S',116,254],['W',286,96],['F',36,470],['F',368,472]],guests:['duck','bear','drum','top','jack','train','lamp','stool','blocks','pic','oval'],folk:[['girl',238,368]]},
+{id:'study',n:'The study',trick:'creep',items:[['map',200,66,1.1],['fish',72,76,1],['horns',334,60,.98],['globe',130,292,1],['typer',204,292,1],['inkpot',288,292,1],['books',56,176,1],['glassh',130,176,1],['bust',330,176,.9],['camera',368,176,.9],['scope',62,420,1.05],['bin',290,434,1.05],['stool',150,448,1.05],['suitc',352,446,1,2],['clock',290,176,.85,3]],
+ free:[['F',222,440],['S',95,176],['S',167,292],['F',352,398],['W',134,84],['S',250,292]],guests:['globe','inkpot','books','bin','stool','lamp','glassh','clock','suitc','pic','oval'],folk:[['pa',352,380]]},
+{id:'glass',n:'The glasshouse',trick:'grow',items:[['cage',90,38,1.05],['basket',312,38,1],['cactus',52,238,1],['flower',104,238,1],['can',162,238,.95],['flower',250,238,1.05],['cactus',300,238,.92],['lantern',350,238,1],['tree',62,416,1.05],['fern',332,416,1.12],['barrow',204,438,1.05],['net',202,64,.95],['boots',120,456,.95,2],['stool',284,460,.95,3]],
+ free:[['S',78,238],['S',206,238],['S',276,238],['F',140,400],['F',258,400],['W',150,120]],guests:['flower','cactus','can','lantern','fern','stool','lamp','tree','plate','oval'],folk:[['gran',206,374]]},
 {id:'attic',n:'The attic',trick:'flash',items:[['trunk',84,420,1.1],['form',336,404,1.08],['gram',146,312,.95],['boat',242,312,1],['wheel',212,440,1.02],['snow',94,312,.95],['camera',292,312,1],['kite',88,96,.9],['bell',268,84,1],['suitc',326,456,1],['box',42,312,.95],['horse',112,474,.8,2],['lantern',344,312,.9,3]],
  free:[['S',194,312],['S',268,312],['S',118,312],['F',274,410],['F',156,400],['W',154,108]],guests:['box','suitc','snow','bell','lamp','trunk','lantern','bust','hat'],folk:[]}];
 const WAYS=['mark','extra','turn','size','wrong','move','none','trick'];
 const OPENS=[0,0,1,2,3,5,7,99];// night on which each plain way is first used
-const NEED=[0,0,16,40,70,104,142,184],LASTNEED=226;// catches that open each room, and the last evening
+const NEED=[0,0,16,42,74,110,152,198],LASTNEED=248;// catches that open each room, and the last evening
 const LMAX=4,LOOK=[2.6,1.5],DARK=.72;
 const FIND=10,FINDMAX=12;// a keepsake: 1 in 10, and never later than the 12th catch
-const SHADES=[['Plain shade','Nothing special. Honest.',0],['Reading shade','Lifts higher: a much closer look.',7],['Bell shade','Its bell leans to the side where something is off.',15],['Patched shade','One mistake in each room costs nothing.',24],['Long wick','Six flames, but no help from the dog.',34],['Firefly shade','Three right in a row give back two flames.',46]];
+const SHADES=[['Plain shade','Nothing special. Honest.',0],['Reading shade','Lifts higher: a much closer look.',7],['Bell shade','Its bell leans to the side where something is off.',15],['Patched shade','One mistake in each room costs nothing.',24],['Long wick','Six flames, but no help from the dog.',34],['Firefly shade','Four right in a row give back two flames.',46]];
 const MARKS=['ears','feet','tail','eyes','arms','whisk'];
 const zoneX=x=>x<140?0:x<262?1:2,zoneY=(k,y,s)=>{const c=midY(k,y,s);return c<235?0:1};
 const hang=k=>K[k][0]==='W'||K[k][0]==='C';
 const midY=(k,y,s)=>k in K?(hang(k)?y+K[k][2]*s/2:y-K[k][2]*s/2):y;
-function fresh(seed=1){return{v:1,seed,night:0,bond:0,ww:WAYS.map(()=>1),zx:[1,1,1],zy:[1,1],tw:WAYS.map(()=>0),book:ROOMS.map(()=>Array(8).fill(0)),finds:[],dry:0,shade:0,seen:[1,1,0,0,0,0,0,0],been:Array(8).fill(0),met:[],drawn:0,fin:0,caught:0,wrong:0,holds:0,torn:0,teach:0,hide:{n:0,best:0,mem:{},zx:[1,1,1],ate:0},notes:0}}
+function fresh(seed=1){return{v:1,seed,night:0,bond:0,ww:WAYS.map(()=>1),zx:[1,1,1],zy:[1,1],tw:WAYS.map(()=>0),book:ROOMS.map(()=>Array(8).fill(0)),finds:[],dry:0,shade:0,seen:[1,1,0,0,0,0,0,0],been:Array(8).fill(0),met:[],drawn:0,fin:0,caught:0,wrong:0,holds:0,torn:0,hide:{n:0,best:0,mem:{},zx:[1,1,1],ate:0}}}
 const openRooms=m=>NEED.filter(n=>m.bond>=n).length;
 const lvl=(m,r)=>m.been[r]<2?1:m.been[r]<4?2:3;
 const booked=m=>m.book.reduce((a,b)=>a+b.filter(Boolean).length,0);
 const shadeOpen=(m,i)=>booked(m)>=SHADES[i][2];
 const allowed=(m,r)=>WAYS.filter((w,i)=>i<7?m.night>=OPENS[i]:(r<2?m.night>=1:1));
 const base=(r,l)=>ROOMS[r].items.filter(i=>(i[4]||1)<=l).map((i,n)=>({id:n,k:i[0],x:i[1],y:i[2],s:i[3]}));
+// a new thing must not hide behind another, nor hide one
+const clear=(items,k,x,y,s,not)=>{const[,w,h]=K[k],a=[x-w*s/2,midY(k,y,s)-h*s/2,w*s,h*s];return items.every(i=>{if(i.id===not)return true;const[,p,q]=K[i.k],b=[i.x-p*i.s/2,midY(i.k,i.y,i.s)-q*i.s/2,p*i.s,q*i.s],o=Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));return o<.27*Math.min(a[2]*a[3],b[2]*b[3])})};
 // Everything it could do in this room now
-function options(m,r,items,only){const R=ROOMS[r],o=[],ways=only||allowed(m,r),low=.9-Math.min(.3,m.night*.02);
+function options(m,r,items,only){const R=ROOMS[r],o=[],ways=only||allowed(m,r),ms=Math.max(.9,1.2-m.night*.018);
  const put=(way,i,c)=>o.push({way,i,...c});
  for(const it of items){if(it.me)continue;const[t,w,h,,sym]=K[it.k];
-  if(ways.includes('mark'))for(const mk of MARKS){if(mk==='tail'&&w<28)continue;if(it.k==='portrait'&&mk!=='feet'&&mk!=='tail')continue;put('mark',it.id,{mark:mk,ms:Math.max(.62,low)})}
+  if(ways.includes('mark'))for(const mk of MARKS){if(mk==='tail'&&w<28)continue;if(it.k==='portrait'&&mk!=='feet'&&mk!=='tail')continue;put('mark',it.id,{mark:mk,ms})}
   if(ways.includes('turn')&&it.k!=='portrait'){if(t!=='C')put('turn',it.id,{rot:1});if(!sym)put('turn',it.id,{flip:1})}
   if(ways.includes('size')&&it.k!=='portrait'&&it.k!=='chand'){put('size',it.id,{sc:1.5});if(Math.min(w,h)*it.s>38)put('size',it.id,{sc:.55})}
   if(ways.includes('wrong')&&it.k!=='portrait')for(const g of R.guests)if(K[g][0]===t&&g!==it.k&&!(g==='chair'&&r===1))put('wrong',it.id,{k:g});
-  if(ways.includes('move')&&it.k!=='portrait')R.free.forEach((f,n)=>{if(f[0]===t&&w*it.s<72&&Math.abs(f[1]-it.x)+Math.abs(f[2]-it.y)>70)put('move',it.id,{x:f[1],y:f[2]})});
+  if(ways.includes('move')&&it.k!=='portrait')R.free.forEach((f,n)=>{if(f[0]===t&&w*it.s<72&&clear(items,it.k,f[1],f[2],it.s,it.id)&&Math.abs(f[1]-it.x)+Math.abs(f[2]-it.y)>70)put('move',it.id,{x:f[1],y:f[2]})});
   if(ways.includes('none')&&w*it.s>=30)put('none',it.id,{});
   if(ways.includes('trick')){const T=R.trick;
    if(T==='look'&&(it.k==='portrait'||it.k==='pic'||it.k==='oval'))put('trick',it.id,{look:1});
-   if(T==='glass'&&it.y===256&&it.x>120&&it.x<280)for(const g of ['bust','lamp','duck','hat'])if(g!==it.k)put('trick',it.id,{glass:g});
-   if(T==='fed'&&t==='S')put('trick',it.id,{fed:1});
+   if(T==='glass'&&it.y===256&&it.x>120&&it.x<280)for(const g of ['bear','duck','cactus','hat'])if(g!==it.k)put('trick',it.id,{glass:g});
+   if(T==='fed'&&t==='S'&&w>=32)put('trick',it.id,{fed:1});
    if(T==='beat'&&t!=='W')put('trick',it.id,{beat:1});
    if(T==='creep'&&(t==='S'||t==='F'))put('trick',it.id,{creep:1});
    if(T==='grow'&&t!=='C'&&t!=='W')put('trick',it.id,{grow:1});
    if(T==='flash'&&t!=='W')put('trick',it.id,{flash:1})}}
- if(ways.includes('extra'))R.free.forEach(f=>{for(const g of R.guests)if(K[g][0]===f[0]&&!(r===1&&g==='chair'))put('extra',-1,{k:g,x:f[1],y:f[2]})});
+ if(ways.includes('extra'))R.free.forEach(f=>{for(const g of R.guests)if(K[g][0]===f[0]&&!(r===1&&g==='chair')&&clear(items,g,f[1],f[2],1,-1))put('extra',-1,{k:g,x:f[1],y:f[2]})});
  if(ways.includes('trick')&&R.trick==='guest'){put('trick',-1,{k:'chair',x:200,y:450,s:1.1});put('trick',-1,{k:'plate',x:262,y:92});}
  return o}
 const where=(c,items)=>{const it=items.find(i=>i.id===c.i);return[c.x??it.x,c.y??it.y,c.k||it.k,c.s??it?.s??1]};
@@ -173,6 +175,8 @@ function step(s,dt){if(s.over)return;s.t+=dt;
 function boxOf(it,pad=9){const[,w,h]=K[it.k],g=(it.gs||1)*it.s,W=Math.max(46,w*g+pad*2),H=Math.max(46,h*g+pad*2);return[it.x-W/2,midY(it.k,it.y,g)-H/2,W,H]}
 function under(s,x,y){let best=null,bd=1e9;for(const it of s.items){const b=boxOf(it);let hit=x>=b[0]&&x<=b[0]+b[2]&&y>=b[1]&&y<=b[1]+b[3],d=Math.hypot((x-b[0]-b[2]/2)/b[2],(y-b[1]-b[3]/2)/b[3]);
   if(it.glass){const M=ROOMS[s.r].mirror,mx=it.x,my=M[4]-K[it.glass][2]*.36;if(Math.abs(x-mx)<27&&Math.abs(y-my)<38){hit=1;d=.1}}
+  // the empty place a thing walked away from counts as well
+  if(it.me&&it.c.way==='move'&&!hit){const o=ROOMS[s.r].items[it.id],q=boxOf({k:o[0],x:o[1],y:o[2],s:o[3]},2);if(x>=q[0]&&x<=q[0]+q[2]&&y>=q[1]&&y<=q[1]+q[3]){hit=1;d=.45}}
   if(it.me)d-=.22;if(hit&&d<bd){bd=d;best=it}}return best}
 function tap(s,x,y){if(s.ph!=='find')return null;const it=under(s,x,y);if(!it)return null;s.touched++;
  if(it.me)return caught(s,it);
@@ -193,23 +197,23 @@ function caught(s,it){const m=s.m,c=it.c,t=s.t,w=WAYS.indexOf(c.way),e={e:'got',
  const lack=KEEPS.map((k,i)=>i).filter(i=>!m.finds.includes(i)&&KEEPS[i][0]<openRooms(m));
  if(lack.length&&!s.first){m.dry++;if(s.p.who==='hum'||m.dry>=FINDMAX||s.rand()<1/FIND){const here=lack.filter(i=>KEEPS[i][0]===s.r),l=here.length?here:lack;e.find=l[Math.floor(s.rand()*l.length)];m.finds.push(e.find);s.finds.push(e.find);m.dry=0}}
  if(s.p.who==='bob'&&s.light<s.max){s.light++;e.up=1}
- if(s.row%3===0&&s.light<s.max){s.light=Math.min(s.max,s.light+(m.shade===5?2:1));e.up=1}
+ if(s.row%4===0&&s.light<s.max){s.light=Math.min(s.max,s.light+(m.shade===5?2:1));e.up=1}
  // the room as it should be
  const real=base(s.r,lvl(m,s.r)).find(q=>q.id===it.id),j=s.items.indexOf(it);if(real)s.items[j]=real;else s.items.splice(j,1);
- s.left--;s.t0=s.t;
+ s.left--;
  if(s.hops>0){s.hops--;s.left=1;const c2=choose(s,s.items,['mark','size']);apply(s.items,c2,5);s.cs.push(c2);s.t=0;e.hop=s.items.find(q=>q.me);s.hinted=0}
  else if(s.left<=0){s.ph='got';s.t=0;e.last=1}
  s.ev.push(e);return it}
 function follow(s,d){if(s.ph!=='follow'||d!==s.dir)return false;s.m.been[s.path[s.plan[s.round].room]]++;s.m.seen[s.path[s.plan[s.round].room]]=1;enter(s,1);return true}
 function finish(s,won){const m=s.m;s.over=1;s.won=won;m.night++;m.pages=notes(m);s.ev.push({e:'end',won})}
 // What it has found out about you. Every line is true: it is read from the numbers it uses.
-const HOW={mark:['ears and toes','odd ears and toes'],extra:['one thing too many','an extra thing'],turn:['things turned around','a thing the wrong way around'],size:['things too big or small','the wrong size'],wrong:['the wrong thing in the right place','some other thing'],move:['things that moved','in a new place'],none:['a thing that is gone','nothing at all'],trick:['my best trick','my best trick']};
+const HOW={mark:'ears and toes',extra:'one thing too many',turn:'things turned around',size:'things too big or small',wrong:'the wrong thing in the right place',move:'things that moved',none:'a thing that is gone',trick:'my best tricks'};
 function notes(m){const o=[],Z=['left','middle','right'],z=m.zx,hi=z.indexOf(Math.max(...z)),lo=z.indexOf(Math.min(...z));
  if(z[hi]/z[lo]>1.18)o.push({k:'zx',p:z[hi]/z[lo],t:`You are quick ${lo===1?'in':'on'} the ${Z[lo]}. I will try the ${Z[hi]}.`,z:hi});
  const y=m.zy;if(Math.max(...y)/Math.min(...y)>1.15)o.push({k:'zy',p:Math.max(...y)/Math.min(...y),t:y[0]>y[1]?'You look low first. I will climb.':'You look high first. I will stay low.',z:y[0]>y[1]?3:4});
  const w=m.ww.map((v,i)=>[v,i]).filter(([v,i])=>m.tw[i]),a=[...w].sort((p,q)=>q[0]-p[0])[0],b=[...w].sort((p,q)=>p[0]-q[0])[0];
- if(a&&a[0]>1.12)o.push({k:'w',i:a[1],p:a[0]*1.1,t:`You are slow to see ${HOW[WAYS[a[1]]][0]}. More of that!`});
- if(b&&b[0]<.88)o.push({k:'w',i:b[1],p:1/b[0],t:`You always see ${HOW[WAYS[b[1]]][0]}. I will do that less.`,less:1});
+ if(a&&a[0]>1.12)o.push({k:'w',i:a[1],p:a[0]*1.1,t:`You are slow to see ${HOW[WAYS[a[1]]]}. More of that!`});
+ if(b&&b[0]<.88)o.push({k:'w',i:b[1],p:1/b[0],t:`You always see ${HOW[WAYS[b[1]]]}. I will do that less.`,less:1});
  return o.sort((p,q)=>q.p-p.p).slice(0,3)}
 function tear(m,n){const p=m.pages&&m.pages[n];if(!p)return false;if(p.k==='zx')m.zx=[1,1,1];else if(p.k==='zy')m.zy=[1,1];else m.ww[p.i]=1;m.pages=null;m.torn++;return true}
 const cap=t=>t[0].toUpperCase()+t.slice(1),an=t=>(/s$/.test(t)&&!/scales|glass$/.test(t)?'':/^[aeiou]/.test(t)?'an ':'a ')+t;
@@ -221,32 +225,35 @@ function say(it,c,r){const n=K[it.k][3];if(c.mark)return cap(an(n))+{ears:' with
 const KEEPS=[[0,'spoon','ears','Its first spoon. It listens.'],[0,'button','eyes','A button. It blinks when you are not looking.'],[0,'cup','feet','A cup that left by itself.'],[1,'fork','arms','A fork with two arms. It waves.'],[1,'salt','whisk','Salt. Sneezes a lot.'],[1,'bread','tail','A roll. It wags.'],[2,'key','eyes','A key. It only opens its eyes.'],[2,'glove','ears','A glove for a very odd hand.'],[2,'hat','feet','A hat that walks you home.'],[3,'jar','eyes','Jam. Looks jammy. Looks at you.'],[3,'cheese','tail','Cheese, pretending to be a mouse.'],[3,'egg','feet','An egg in a hurry.'],[4,'duck','whisk','Half duck, half cat. All proud.'],[4,'button','arms','It wanted to be a wheel.'],[4,'top','feet','A top that got dizzy and sat down.'],[5,'pencil','ears','A pencil. It hears what you write.'],[5,'inkpot','tail','Ink with a tail. That explains the desk.'],[5,'key','arms','The key to a drawer that is not there.'],[6,'cactus','ears','A cactus that would love a hug.'],[6,'spoon','whisk','A garden spoon, it says.'],[6,'flower','eyes','A daisy. It picks you.'],[7,'snow','eyes','Small snow, big eyes.'],[7,'sock','feet','A sock with its own foot in it.'],[7,'lamp','feet','A tiny lamp with toes. It says this one is you.']];
 // Letting the light in: a damaged save becomes a healthy one
 function repair(o){const f=fresh(1);if(!o||typeof o!=='object'||o.v!==1)return null;const num=(v,d,a=0,b=1e6)=>typeof v==='number'&&isFinite(v)?clamp(v,a,b):d,int=(v,d,a,b)=>Math.floor(num(v,d,a,b)),arr=(v,d,g)=>d.map((x,i)=>g(Array.isArray(v)?v[i]:undefined,x));
- for(const k of['seed','night','bond','dry','caught','wrong','holds','torn','teach','drawn','notes'])f[k]=int(o[k],f[k]);f.shade=int(o.shade,0,0,5);f.fin=int(o.fin,0,0,2);
+ for(const k of['seed','night','bond','dry','caught','wrong','holds','torn','drawn'])f[k]=int(o[k],f[k]);f.shade=int(o.shade,0,0,5);f.fin=int(o.fin,0,0,2);
  f.ww=arr(o.ww,f.ww,(v,d)=>num(v,d,.3,3.4));f.zx=arr(o.zx,f.zx,(v,d)=>num(v,d,.3,3.4));f.zy=arr(o.zy,f.zy,(v,d)=>num(v,d,.3,3.4));f.tw=arr(o.tw,f.tw,(v,d)=>num(v,d,0,600));
  f.been=arr(o.been,f.been,(v,d)=>int(v,d));f.seen=arr(o.seen,f.seen,(v,d)=>int(v,d,0,1));
  f.book=f.book.map((b,r)=>b.map((_,i)=>{const q=Array.isArray(o.book)&&Array.isArray(o.book[r])?o.book[r][i]:0;if(!q||typeof q!=='object'||!(Object.keys(K).includes(q.k)))return 0;const z={k:q.k,n:String(q.n||K[q.k][3]).slice(0,60)};if(MARKS.includes(q.mark))z.mark=q.mark;for(const k of['rot','flip','gone'])if(q[k])z[k]=1;if(q.sc)z.sc=num(q.sc,1,.5,1.5);return z}));
  f.finds=[...new Set((Array.isArray(o.finds)?o.finds:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<KEEPS.length))];f.met=[...new Set((Array.isArray(o.met)?o.met:[]).filter(w=>typeof w==='string'&&Object.keys(FOLK).includes(w)))];
- const h=o.hide&&typeof o.hide==='object'?o.hide:{};f.hide.n=int(h.n,0);f.hide.best=int(h.best,0);f.hide.ate=int(h.ate,0);f.hide.zx=arr(h.zx,f.hide.zx,(v,d)=>num(v,d,.5,3));if(h.mem&&typeof h.mem==='object')for(const k in K)if(k in h.mem)f.hide.mem[k]=num(h.mem[k],0,0,3);
+ const h=o.hide&&typeof o.hide==='object'?o.hide:{};f.hide.n=int(h.n,0);if(h.taught)f.hide.taught=1;f.hide.best=int(h.best,0);f.hide.ate=int(h.ate,0);f.hide.zx=arr(h.zx,f.hide.zx,(v,d)=>num(v,d,.5,3));if(h.mem&&typeof h.mem==='object')for(const k in K)if(k in h.mem)f.hide.mem[k]=num(h.mem[k],0,0,3);
  if(!shadeOpen(f,f.shade))f.shade=0;if(f.night)f.pages=Array.isArray(o.pages)?notes(f):null;return f}
 /* ---- hiding: when it is you who pretends ---- */
 // You stand beside a thing and look like it. A light goes over the room. Under the light you must hold still, and nobody can hold a breath for ever. Biscuits lie about.
-function hide(h,o={}){const n=o.n??h.n,rand=rng(o.seed??(n*7717+91)),r=o.r??n%8,s={h,rand,r,n,items:base(r,3).filter(i=>i.k!=='portrait'),t:0,ph:'wait',ev:[],breath:1,hold:0,sus:0,at:null,look:-60,from:-1,pass:0,passes:o.passes??Math.min(8,4+Math.floor(n/3)),crumbs:[],ate:0,lives:o.lives??3,over:0,who:['gran','pa','girl','ma'][n%4],x:200,y:440,go:null,stop:0};
+function hide(h,o={}){const n=o.n??h.n,rand=rng(o.seed??(n*7717+91)),r=o.r??n%8,s={h,rand,r,n,items:base(r,3).filter(i=>i.k!=='portrait'),t:0,ph:'wait',ev:[],breath:1,hold:0,sus:0,at:null,look:-60,from:-1,pass:0,passes:o.passes??Math.min(7,5+Math.floor(n/6)),crumbs:[],ate:0,lives:o.lives??3,over:0,o,who:['gran','pa','girl','ma'][n%4],x:200,y:440,go:null,stop:0};
  s.places=s.items.filter(i=>K[i.k][0]!=='C').map(i=>({it:i,x:clamp(i.x+(i.x<200?1:-1)*(K[i.k][1]*i.s*.5+16),24,376),y:hang(i.k)?i.y+K[i.k][2]*i.s:i.y}));
- const f=ROOMS[r].free.filter(q=>q[0]==='F'||q[0]==='S'),want=o.want??Math.min(6,3+Math.floor(n/2));for(let i=0;i<want;i++){const q=f[i%f.length],j=Math.floor(i/f.length);s.crumbs.push({x:clamp(q[1]+j*26,20,380),y:q[2],on:1})}
- s.want=want;s.speed=(o.slow?.72:1)*(82+Math.min(70,n*5));s.wide=62;s.gap=o.slow?3.6:Math.max(1.7,3-n*.09);s.wait=s.gap+.8;s.at=null;return s}
-const HRUN=430;
+ const f=ROOMS[r].free.filter(q=>q[0]==='F'||q[0]==='S'),want=o.want??Math.min(9,3+Math.floor(n/2));for(let i=0;i<want;i++){const q=f[i%f.length],j=Math.floor(i/f.length);s.crumbs.push({x:clamp(q[1]+j*26,20,380),y:q[2],on:1})}
+ s.want=want;s.speed=(o.slow?.72:1)*(82+Math.min(70,n*5));s.wide=o.slow?56:62+Math.min(34,n*2.4);s.gap=o.slow?3.6:Math.max(1.05,3-n*.13);s.wait=s.gap+.8;s.at=null;return s}
+const HRUN=370;
 function hgo(s,x,y){if(s.over||s.ph==='seen')return null;let b=null,d=1e9;for(const c of s.crumbs)if(c.on){const q=Math.hypot(c.x-x,c.y-10-y);if(q<30&&q<d){d=q;b={c,x:c.x,y:c.y}}}
  if(!b)for(const p of s.places){const c=boxOf(p.it,6);if(x>=c[0]&&x<=c[0]+c[2]&&y>=c[1]&&y<=c[1]+c[3]){const q=Math.hypot(x-c[0]-c[2]/2,y-c[1]-c[3]/2);if(q<d){d=q;b={p,x:p.x,y:p.y}}}}
  if(!b)return null;s.go=b;s.at=null;s.ev.push({e:'run'});return b}
+const n1=s=>s.n>=2;
 const lit=s=>s.ph==='sweep'&&Math.abs(s.x-s.look)<s.wide;
 function hstep(s,dt){if(s.over)return;s.t+=dt;
- if(s.go){const dx=s.go.x-s.x,dy=s.go.y-s.y,d=Math.hypot(dx,dy),v=HRUN*dt;if(d<=v){s.x=s.go.x;s.y=s.go.y;if(s.go.c){if(s.go.c.on){s.go.c.on=0;s.ate++;s.h.ate++;s.ev.push({e:'ate'})}s.at=null}else{s.at=s.go.p;s.ev.push({e:'pose',k:s.at.it.k})}s.go=null}else{s.x+=dx/d*v;s.y+=dy/d*v}}
- s.breath=clamp(s.breath+(s.hold?-dt/2.7:dt/1.25),0,1);if(s.hold&&s.breath<=0){s.hold=0;s.puffed=1;s.ev.push({e:'gasp'})}
- if(s.ph==='wait'){if(s.crumbs.every(c=>!c.on)&&!s.go){return hend(s,1)}s.wait-=dt;if(s.wait<=0){if(s.pass>=s.passes)return hend(s,s.ate>=s.want);s.ph='sweep';s.from=s.rand()<.5?1:-1;s.look=s.from>0?-70:470;s.pause=0;s.done=0;s.pass++;s.ev.push({e:'sweep',d:s.from})}}
+ if(s.munch>0)s.munch-=dt;else if(s.go){const dx=s.go.x-s.x,dy=s.go.y-s.y,d=Math.hypot(dx,dy),v=HRUN*dt;if(d<=v){s.x=s.go.x;s.y=s.go.y;if(s.go.c){if(s.go.c.on){s.go.c.on=0;s.ate++;s.h.ate++;s.ev.push({e:'ate'})}s.at=null;s.munch=.4}else{s.at=s.go.p;s.ev.push({e:'pose',k:s.at.it.k})}s.go=null}else{s.x+=dx/d*v;s.y+=dy/d*v}}
+ s.breath=clamp(s.breath+(s.hold?-dt/(s.o.slow?3.2:Math.max(1.9,2.7-s.n*.05)):dt/1.25),0,1);if(s.hold&&s.breath<=0){s.hold=0;s.puffed=1;s.ev.push({e:'gasp'})}
+ if(s.ph==='wait'){if(s.crumbs.every(c=>!c.on)&&!s.go){return hend(s,1)}s.wait-=dt;if(s.wait<=0){if(s.pass>=s.passes)return hend(s,s.ate>=s.want);s.ph='sweep';s.from=s.rand()<.5?1:-1;s.look=s.from>0?-70:470;s.pause=0;s.done=0;s.back=!s.o.slow&&n1(s)&&s.rand()<Math.min(.5,.12+s.n*.03);s.pass++;s.ev.push({e:'sweep',d:s.from})}}
  else if(s.ph==='sweep'){if(s.pause>0)s.pause-=dt;else s.look+=s.from*s.speed*dt;
   // it stops where you have been found before, or where you like to stand
-  if(!s.done&&s.at&&Math.abs(s.look-s.x)<8){s.done=1;const f=(s.h.mem[s.at.it.k]||0)*.45+(s.h.zx[zoneX(s.x)]-1)*.5+s.rand()*.35;s.pause=clamp(f,0,1.5);if(s.pause>.5)s.ev.push({e:'hm'})}
-  if(lit(s)){if(s.go||!s.at)s.sus+=dt*2.1;else if(!s.hold)s.sus+=dt*1.25;else s.sus=Math.max(0,s.sus-dt*.3);if(s.sus>=1){s.ph='seen';s.wait=1.5;s.lives--;const k=s.at?.it.k;if(k)s.h.mem[k]=clamp((s.h.mem[k]||0)+1,0,3);const z=zoneX(s.x);s.h.zx=s.h.zx.map((v,i)=>clamp(i===z?v+.25:v-.08,.5,3));s.ev.push({e:'seen',k});s.go=null}}
+  if(!s.done&&s.at&&Math.abs(s.look-s.x)<8){s.done=1;const f=(s.h.mem[s.at.it.k]||0)*.45+(s.h.zx[zoneX(s.x)]-1)*.5+s.rand()*(.35+Math.min(.7,s.n*.05));s.pause=clamp(f,0,1.7);if(s.pause>.5)s.ev.push({e:'hm'})}
+  // from the third evening on it may turn around and look again
+  if(s.back&&(s.look-s.x)*s.from>s.wide+26){s.back=0;s.from*=-1;s.done=1;s.ev.push({e:'hm'})}
+  if(lit(s)){if(s.go||!s.at)s.sus+=dt*2.1;else if(!s.hold)s.sus+=dt*(s.o.slow?1.1:Math.min(2.4,1.4+s.n*.07));else s.sus=Math.max(0,s.sus-dt*.3);if(s.sus>=1){s.ph='seen';s.wait=1.5;s.lives--;const k=s.at?.it.k;if(k)s.h.mem[k]=clamp((s.h.mem[k]||0)+1,0,3);const z=zoneX(s.x);s.h.zx=s.h.zx.map((v,i)=>clamp(i===z?v+.25:v-.08,.5,3));s.ev.push({e:'seen',k});s.go=null}}
   else s.sus=Math.max(0,s.sus-dt*.5);
   if(s.look<-80||s.look>480){s.ph='wait';s.wait=s.gap}}
  else if(s.ph==='seen'){s.wait-=dt;if(s.wait<=0){s.sus=0;if(s.lives<=0)return hend(s,0);s.ph='wait';s.wait=s.gap+.4}}}
@@ -379,7 +386,7 @@ const dim=k=>K[k]?[K[k][1],K[k][2]]:SMALL[k];
 const TOPW={teapot:.55,candle:.5,vase:.5,bottle:.6,globe:.5,gram:.5,chair:.8,standl:.6,stand:.3,umbs:.8,kite:.3,cactus:.6,lamp:.6,scope:.3,wheel:.4,form:.5,horse:.35,garlic:.6,ham:.3,pan:.4,bell:.5,coat:.5,net:.4,jack:.5,boat:.3,flower:.6,wool:.8,horns:.3,can:.5};
 const EYE={teapot:[0,-.42],cup:[-.02,-.42],clock:[0,-.55],chair:[0,-.86],lamp:[0,-.76],standl:[0,-.86],flower:[.02,-.76],candle:[0,-.55],stand:[0,-.62],umbs:[0,-.3],form:[0,-.72],scope:[.1,-.62],wheel:[.17,-.58],net:[0,.74],pan:[0,.73],cage:[0,.5],chand:[0,.62],gram:[-.1,-.13],horse:[-.02,-.44],boat:[0,-.15],cactus:[0,-.6],garlic:[0,.55],coat:[0,.3],inkpot:[0,-.22],barrow:[-.04,-.52],basket:[0,.58],mobile:[0,.2],jack:[0,-.24],globe:[.02,-.58],fern:[0,-.2],portrait:[0,.46],pic:[0,.5],oval:[0,.5],tree:[0,-.76],horns:[0,.76],scales:[0,-.12],vase:[0,-.3],bottle:[0,-.6],can:[0,-.36],snow:[0,-.6],bin:[0,-.45],glassh:[0,-.8],kite:[0,.36]};
 const eyeball=(x,y,r,dx=0,dy=0)=>{G.fillStyle=PAPER;G.beginPath();G.arc(x,y,r,0,7);G.fill();G.strokeStyle=INK;G.lineWidth=1.5;G.stroke();dot(x+dx*r*.42,y+dy*r*.42,r*.5);G.fillStyle=PAPER;G.beginPath();G.arc(x+dx*r*.42-r*.16,y+dy*r*.42-r*.18,r*.16,0,7);G.fill()};
-function marked(k,mark,ms,dx=0,dy=0){const[w,h]=dim(k),hg=K[k]&&hang(k),top=hg?0:-h,bot=hg?h:0,u=clamp(Math.min(w,h)*.42,14,26)*ms,tw=w*(TOPW[k]||.86)*.5,e=EYE[k]||[0,hg?.5:-.55];
+function marked(k,mark,ms,dx=0,dy=0){const[w,h]=dim(k),hg=K[k]&&hang(k),top=hg?0:-h,bot=hg?h:0,u=clamp(Math.min(w,h)*.44,17,27)*ms,tw=w*(TOPW[k]||.86)*.5,e=EYE[k]||[0,hg?.5:-.55];
  if(mark==='ears')for(const q of[-1,1]){const x=q*Math.max(tw*.62,u*.38),y=top+(k==='oval'||k==='plate'?14:11)*Math.max(.8,ms);B(1,x-u*.36,y+2,x-u*.2+q*u*.12,y-u*.75,x+q*u*.3,y-u*1.12,x+u*.34+q*u*.1,y-u*.55,x+u*.36,y+2);C1(x,y-1,x+q*u*.17,y-u*.75)}
  if(mark==='feet')for(const q of[-1,1]){const x=q*Math.max(w*.2,u*.5);L(x,bot-3,x+q*1,bot+u*.3);B(0,x-u*.42+q*u*.16,bot+u*.62,x-u*.3+q*u*.16,bot+u*.22,x+u*.3+q*u*.2,bot+u*.22,x+u*.5+q*u*.2,bot+u*.62);for(const z of[-.14,.12])T1(x+(z+q*.18)*u,bot+u*.6,x+(z+q*.18)*u,bot+u*.42)}
  if(mark==='tail'){const x=w*.42,y=hg?h*.75:-h*.2;C(x,y,x+u*.8,y+u*.2,x+u*1.25,y-u*.5,x+u*.8,y-u*1.15,x+u*1.3,y-u*1.6);B(3,x+u*.95,y-u*1.3,x+u*1.35,y-u*2.05,x+u*1.65,y-u*1.4,x+u*1.3,y-u*1.1)}
@@ -541,34 +548,33 @@ let lineN=0,folkPose=0;
 function startNight(r,seedN){MODE='night';H1=LS=null;closeCard();fx=[];actors=[];later=[];slide=null;drag=0;lens=null;label=null;bubble=null;hint=null;handAt=null;dogUp=0;S=night(m,r,seedN);black=0;iris=9;nav();save()}
 function events(){for(const e of S.ev.splice(0)){
  if(e.e==='off'){snd('off');black=1;hint=null;label=null;bubble=null;lens=null;folkPose^=1}
- if(e.e==='on'){black=0;iris=0;if(!e.already)snd('on');else label={t:0,l:2.6,s:'It is already here.'};if(m.shade===2){const me=S.items.filter(i=>i.me);after(.5,()=>snd('bell',clamp((me[0].x-200)/200,-1,1)))}}
+ if(e.e==='on'){black=0;iris=e.already?9:0;if(!e.already)snd('on');else label={t:0,l:2.6,s:'It is already here.'};if(m.shade===2){const me=S.items.filter(i=>i.me);after(.5,()=>snd('bell',clamp((me[0].x-200)/200,-1,1)))}}
  if(e.e==='blink'){black=1;snd('press');after(.16,()=>{black=0;iris=RM.matches?9:0})}
  if(e.e==='hint'){const me=S.items.find(i=>i.me);if(!me)continue;if(S.first&&S.round<2)handAt={x:me.x,y:midY(me.k,me.y,me.s),t:0,how:'tap'};else{dogUp=1;dogLook=me.x>196?1:-1;snd('woof');hint={t:-4.5,me}}}
  if(e.e==='soft'){snd('soft');wig(e.it);if(m.shade===3)label={t:0,l:1.6,s:'The patch took that one.'}}
  if(e.e==='wrong'){snd('wrong');wig(e.it);lampPop=-1;const b=midY(e.it.k,e.it.y,e.it.s);fx.push({k:'x',x:e.it.x,y:b,vx:0,vy:0,t:0,l:.7,r:15});if(Math.random()<.4)say1({x:e.it.x,y:b-30},WRONG[lineN++%4])}
  if(e.e==='out'){snd('out');say1({x:200,y:380},'Oh. Bedtime, then.')}
  if(e.e==='got')gotIt(e);
- if(e.e==='follow'){handAt=null;after(.05,()=>{bg(S.path[S.plan[S.round].room])});m.teachT=0}
+ if(e.e==='follow'){handAt=null;after(.05,()=>{bg(S.path[S.plan[S.round].room])})}
  if(e.e==='end'){save();const s=S;after(s.won?.5:.2,()=>nightCard(s))}}}
 function gotIt(e){const it=e.it,s=it.s*(it.gs||1),y=midY(it.k,it.y,s),n=e.last&&S.plan[S.round+1]&&S.plan[S.round+1].room!==S.p.room,endr=e.last&&!S.plan[S.round+1];hint=null;handAt=null;dogUp=0;lens=null;
  snd('squeak',1+Math.random()*.15,e.who);after(.14,()=>snd('right',S?S.row:1));after(.45,()=>snd('run'));puff(it.x,y,14);sparks(it.x,y,e.neu?14:6);if(e.neu)snd('neu');if(e.up){snd('up');lampPop=1}
  const w={k:e.who,x:it.x,y:Math.max(it.y,hang(it.k)?it.y+K[it.k][2]:it.y),t:0,d:n?S.dirs[S.p.room]:it.x>200?1:-1,gone:n||endr,seed:Math.random()*9};if(e.hop){w.to=e.hop;w.hopIn=1}actors.push(w);if(e.who==='pair')actors.push({...w,x:w.x+16,t:-.12});
  label={t:0,l:e.neu?2.2:1.5,s:e.name,neu:e.neu};if(e.find!=null){after(.2,()=>{snd('find');fx.push({k:'keep',i:e.find,x:200,y:250,vx:0,vy:0,t:0,l:2.6,r:0})})}
- if(e.shade)after(1.2,()=>{label={t:0,l:2.4,s:'A new lampshade! '+SHADES[e.shade][0],neu:1}});m.lastC=undefined;save()}
+ if(e.shade)after(1.2,()=>{label={t:0,l:2.4,s:'A new lampshade! '+SHADES[e.shade][0],neu:1}});if(e.met)after(.9,()=>{label={t:0,l:2.4,s:'That was somebody else! That was '+FOLK[e.who].n+'.',neu:1}});save()}
 const wig=it=>{fx.push({k:'wig',id:it,t:0,l:.4})};
 const say1=(p,s,l=2.4)=>{bubble={x:p.x,y:p.y,s,t:0,l:l+s.length*.03}};
 /* ---------- drawing the night ---------- */
-const drawFolk=(g,r)=>{};
 function glowAt(){return S?.45+.55*S.light/S.max:1}
 function itemDraw(g,it,r,zoom){const t=clock;if(it.gone)return;const w=fx.find(f=>f.k==='wig'&&f.id===it);let k=it.k,s=it.s,gs=it.gs||1,sx=1,sy=1,a=0,dx=0;
  const by=it.y;g.save();g.translate(it.x,by);const[,,h]=K[k],hg=hang(k);
  if(ROOMS[r].trick==='beat'&&K[k][0]!=='W'){const q=Math.sin(t*2.6)*(RM.matches?.035:.06);a=it.beat?-q*1.5:q}
  if(w)a+=Math.sin(w.t*40)*.09*(1-w.t/w.l);if(pressed===it){sx=1.06;sy=.93}
- if(it.fed){sx*=1.3;sy*=1.04}if(it.me&&zoom)dx=Math.sin(t*46)*1.3;
+ if(it.fed){sx*=1.38;sy*=1.05}if(it.me&&zoom)dx=Math.sin(t*46)*1.3;
  if(it.pop){const q=clamp((t-it.pop)/.3,0,1);sy*=1+Math.sin(q*9)*.2*(1-q);sx*=1-Math.sin(q*9)*.16*(1-q)}
  g.translate(dx,0);g.rotate(a);g.scale(sx*gs,sy*gs);if(it.rot){g.translate(0,hg?h*s:-h*s);g.scale(1,-1)}if(it.flip)g.scale(-1,1);
  put(g,sprite(k,s,{mark:it.mark==='eyes'?undefined:it.mark,ms:it.ms,fed:it.fed}));
- if(it.mark==='eyes'||it.look){const e=EYE[k]||[0,hg?.5:-.55],p=eyesTo(it.x,by);const[w0,h0]=dim(k),u=clamp(Math.min(w0,h0)*.42,14,26)*(it.ms||1.05)*.42*s;G=g;const bl=(t%4.3)<.12;for(const q of[-1,1])if(!bl)eyeball((w0*e[0])*s+q*u*1.08,h0*e[1]*s,u,p[0],p[1]);else{G.strokeStyle=INK;G.lineWidth=2;G.beginPath();G.moveTo(w0*e[0]*s+q*u*1.08-u*.8,h0*e[1]*s);G.lineTo(w0*e[0]*s+q*u*1.08+u*.8,h0*e[1]*s);G.stroke()}}
+ if(it.mark==='eyes'||it.look){const e=EYE[k]||[0,hg?.5:-.55],p=eyesTo(it.x,by);const[w0,h0]=dim(k),u=clamp(Math.min(w0,h0)*.44,17,27)*(it.ms||1.05)*.42*s;G=g;const bl=(t%4.3)<.12;for(const q of[-1,1])if(!bl)eyeball((w0*e[0])*s+q*u*1.08,h0*e[1]*s,u,p[0],p[1]);else{G.strokeStyle=INK;G.lineWidth=2;G.beginPath();G.moveTo(w0*e[0]*s+q*u*1.08-u*.8,h0*e[1]*s);G.lineTo(w0*e[0]*s+q*u*1.08+u*.8,h0*e[1]*s);G.stroke()}}
  g.restore()}
 let ptr=[200,480];const eyesTo=(x,y)=>{const a=ptr[0]-x,b=ptr[1]-y,d=Math.hypot(a,b)||1;return[a/d,b/d]};
 const foot=it=>hang(it.k)?0:it.y;
@@ -604,7 +610,7 @@ function drawNight(g){const s=S,wd=W/sc;let off=drag;const nxt=s.ph==='follow'||
  fxDraw(g);
 
  // darkness for a breath
- if(black||iris<1){g.save();g.fillStyle='#14100e';if(iris<1&&!black){if(RM.matches){g.globalAlpha=1-iris;g.fillRect(X0,Y0,X1-X0,Y1-Y0)}else{const R=(1-(1-iris)**2)*Math.hypot(Math.max(LX-X0,X1-LX),LY-Y0);g.beginPath();g.rect(X0,Y0,X1-X0,Y1-Y0);g.arc(LX,LY-60,Math.max(.1,R),0,7,true);g.fill()}}
+ if(black||iris<1){g.save();g.fillStyle='#14100e';if(iris<1&&!black){if(RM.matches){g.globalAlpha=1-iris;g.fillRect(X0,Y0,X1-X0,Y1-Y0)}else{const R=(1-(1-iris)**2)*Math.hypot(Math.max(LX-X0,X1-LX),LY-Y0);g.beginPath();g.rect(X0,Y0,X1-X0,Y1-Y0);g.moveTo(LX+R,LY-60);g.arc(LX,LY-60,Math.max(.1,R),0,6.2832,true);g.closePath();g.fill()}}
   else{g.fillRect(X0,Y0,X1-X0,Y1-Y0);if(s.ph==='dark'){const t=s.t;G=g;g.fillStyle=PAPER;const n=s.plan[s.round]?.who==='pair'?2:1;for(let i=0;i<n;i++){const x=200+Math.sin(t*5+s.round*2+i*3)*60+i*50,y=300+Math.cos(t*7+s.round)*24;if(t>.12&&t<.6)for(const q of[-1,1]){g.beginPath();g.ellipse(x+q*9,y,6.5,t<.2||t>.52?1.5:7.5,0,0,7);g.fill();}}}}g.restore()}
  g.save();g.translate(142,514);g.scale(.74,.74);const dl=dogUp?dogLook:Math.sin(clock*.4)*.6;if(s.m.shade!==4)dog(g,clock,dl,dogUp);g.restore();
  g.save();g.translate(LX,LY+4);lampPop*=.94;const z=.68*(1+Math.max(0,lampPop)*.12);g.scale(z,z);let lean=lampPop<-.05?Math.sin(clock*30)*.06*-lampPop:0;if(m.shade===2&&s.ph==='find'){const me=s.items.find(i=>i.me);if(me)lean=clamp((me.x-200)/200,-1,1)*.16*Math.min(1,s.t)}lampYou(g,clock,{shade:m.shade,light:black?0:lf,lean});g.restore();
@@ -629,7 +635,7 @@ function fxDraw(g){for(const f of fx){const p=f.t/f.l,a=1-p;if(f.k==='wig')conti
   g.restore()}}
 const keepPic=(i,s)=>{const k=KEEPS[i];return sprite(k[1],s,{mark:k[2],ms:.8})};
 function keepDraw(g){const f=fx.find(q=>q.k==='keep');if(!f)return;const p=Math.min(1,f.t*4),e=1+Math.sin(p*3.14)*.25,a=clamp((f.l-f.t)*4,0,1);g.save();g.globalAlpha=a;g.translate(200,222);g.scale(e*p,e*p);G=g;seed(4);for(let i=0;i<16;i++){const q=i*.393+f.t*.5;L(Math.cos(q)*70,Math.sin(q)*70,Math.cos(q)*(i%2?84:94),Math.sin(q)*(i%2?84:94))}E(0,0,62,62,0);g.save();g.beginPath();g.arc(0,0,61,0,7);g.clip();g.fillStyle='#ffe08a';g.fillRect(-70,-70,140,140);g.restore();const k=KEEPS[f.i],[w,h]=dim(k[1]);g.translate(0,K[k[1]]&&hang(k[1])?-h*.6:h*.75);put(g,keepPic(f.i,1.4));g.restore();g.save();g.globalAlpha=a*p;tag(g,200,326,KEEPS[f.i][3],1);g.restore()}
-function lensDraw(g){const R=(m.shade===1?98:78),x=clamp(lens.x,X0+R*.6,X1-R*.6),y=Math.max(Y0+R+54/sc,lens.y-R-34),z=m.shade===1?2.1:1.75,q=Math.min(1,lens.t*7);g.save();g.beginPath();g.arc(x,y,R*q,0,7);g.save();g.clip();g.translate(x-lens.x*z,y-lens.y*z);g.scale(z,z);scene(g,S.r,S.items,{zoom:1,light:1.2,lx:lens.x,ly:lens.y});g.setTransform(sc*D,0,0,sc*D,ox*D,oy*D);g.globalCompositeOperation='multiply';const gr=g.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,'#fff0b8');gr.addColorStop(1,'#ffdf80');g.fillStyle=gr;g.fillRect(x-R,y-R,R*2,R*2);g.restore();g.lineWidth=6;g.strokeStyle=INK;g.stroke();g.lineWidth=2;g.strokeStyle=PAPER;g.stroke();g.strokeStyle=INK;g.lineWidth=2;g.setLineDash([4,5]);g.beginPath();g.arc(lens.x,lens.y,R/z*.6,0,7);g.stroke();g.restore()}
+function lensDraw(g){const R=(m.shade===1?98:78),x=clamp(lens.x,X0+R*.6,X1-R*.6),y=Math.max(Y0+R+54/sc,lens.y-R-34),z=m.shade===1?2.1:1.75,q=Math.min(1,lens.t*7);g.save();g.beginPath();g.arc(x,y,R*q,0,7);g.save();g.clip();g.translate(x-lens.x*z,y-lens.y*z);g.scale(z,z);scene(g,S.r,S.items,{zoom:1,light:1.2,lx:lens.x,ly:lens.y});g.setTransform(sc*D,0,0,sc*D,ox*D,oy*D);g.globalCompositeOperation='multiply';const gr=g.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,'#fffdf6');gr.addColorStop(1,'#fff0c0');g.fillStyle=gr;g.fillRect(x-R,y-R,R*2,R*2);g.restore();g.lineWidth=6;g.strokeStyle=INK;g.stroke();g.lineWidth=2;g.strokeStyle=PAPER;g.stroke();g.strokeStyle=INK;g.lineWidth=2;g.setLineDash([4,5]);g.beginPath();g.arc(lens.x,lens.y,R/z*.6,0,7);g.stroke();g.restore()}
 // a drawn hand that shows the move
 function hand(g,h){const c=h.t%1.7;let x=h.x,y=h.y,p=0;if(h.how==='tap'){p=c>.5&&c<.75?1:0;y+=p?0:10*Math.min(1,Math.abs(c-.62)*3)}if(h.how==='hold')p=c>.35?1:0;if(h.how==='slide'){const q=clamp((c-.3)/.8,0,1);x-=h.d*130*(1-(1-q)**2);p=c>.2&&c<1.2?1:0}
  g.save();g.globalAlpha=Math.min(1,h.t*3)*(h.how==='slide'&&c>1.3?clamp((1.7-c)*2.5,0,1):1);G=g;seed(12);if(p){g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.arc(x,y,h.how==='hold'?14+((c-.35)*18):15,0,7);g.stroke()}g.translate(x,y);g.rotate(-.35);g.scale(1.15,1.15);
@@ -655,7 +661,7 @@ function drawHide(g){const s=H1,ex={y:s.y+1,d(g){g.save();g.translate(s.x,s.y);i
  scene(g,s.r,s.items,{noFolk:1,plain:1,more:[ex,...cr]});fxDraw(g);
  const d=duskArt();g.save();g.globalAlpha=.75;g.drawImage(d.c,200-900,300-900,1800,1800);g.restore();
  // the light of whoever is looking
- g.save();g.globalCompositeOperation='multiply';g.fillStyle='#b5aa98';g.beginPath();g.rect(X0,Y0,X1-X0,Y1-Y0);if(s.ph!=='wait'){g.ellipse(s.look,250,s.wide+14,330,0,0,7,true)}g.fill();if(s.ph!=='wait'){g.beginPath();g.ellipse(s.look,250,s.wide+14,330,0,0,7);g.fillStyle='#ffdc78';g.fill()}g.restore();
+ g.save();g.globalCompositeOperation='multiply';g.fillStyle='#b5aa98';g.beginPath();g.rect(X0,Y0,X1-X0,Y1-Y0);if(s.ph!=='wait'){g.moveTo(s.look+s.wide+14,250);g.ellipse(s.look,250,s.wide+14,330,0,0,6.2832,true);g.closePath()}g.fill();if(s.ph!=='wait'){g.beginPath();g.ellipse(s.look,250,s.wide+14,330,0,0,7);g.fillStyle='#ffdc78';g.fill()}g.restore();
  // it knocks before it comes: the edge it comes from glows
  if(s.ph==='sweep'){const x=clamp(s.look-s.from*(s.wide+34),X0+34,X1-34);if(s.look-s.from*96>X0-40&&s.look-s.from*96<X1+40){g.save();g.translate(s.look-s.from*96,474);put(g,sprite(s.who,1.05,{who:s.who,b:s.who==='gran'?0:Math.floor(clock*4)&1,up:1}));g.restore()}}
  if(s.ph==='wait'&&s.wait<1.1&&s.pass<s.passes){const p=.5+.5*Math.sin(clock*12);G=g;for(const x of[X0+16,X1-16])for(let i=0;i<3;i++){g.globalAlpha=p;C(x-6,300+i*16,x,294+i*16,x+6,300+i*16)}g.globalAlpha=1}
@@ -750,7 +756,7 @@ function draw(){const g=ctx;g.setTransform(sc*D,0,0,sc*D,ox*D,oy*D);if(MODE==='h
  g.setTransform(D,0,0,D,0,0);if(S)hud(g);if(H1&&MODE==='hide')hideHud(g);
  if(held&&!card){g.setTransform(sc*D,0,0,sc*D,ox*D,oy*D);hand(g,{x:200,y:300,t:1+clock%1.7,how:'tap'})}}
 let raf=0,prev=0,acc=0,bad=0;
-function loop(now){raf=requestAnimationFrame(loop);if(asleep)return;const d=Math.min(.05,(now-prev)/1000||0);bad=now-prev>27&&now-prev<200?bad+1:Math.max(0,bad-.5);prev=now;if(bad>90&&cap2>1){cap2=cap2>1.5?1.5:1;bad=0;size()}
+function loop(now){raf=requestAnimationFrame(loop);if(asleep)return;const d=Math.min(.05,(now-prev)/1000||0);bad=!card&&now-prev>27&&now-prev<200?bad+1:Math.max(0,bad-.5);prev=now;if(bad>90&&cap2>1){cap2=cap2>1.5?1.5:1;bad=0;size()}
  if(held){clock+=d;draw();return}acc+=d*SPEED;let n=0;while(acc>=1/60&&n++<240){acc-=1/60;tick(1/60)}if(n>=240)acc=0;draw()}
 function pause(){save();asleep=true;letGo();lens=null;cancelAnimationFrame(raf);raf=0;if(AC&&AC.state==='running'){const p=AC.suspend();p&&p.catch(()=>{})}if(!card&&MODE!=='house')held=true}
 function resume(){if(!asleep)return;asleep=false;prev=performance.now();if(AC&&!muted){const p=AC.resume();p&&p.catch(()=>{})}if(!raf)raf=requestAnimationFrame(loop)}
@@ -786,6 +792,8 @@ function endCard(){seated=1;spr.clear();snd('find');openCard({name:'end',fill(c)
 function nav(){const n=$('nav'),on=MODE==='house'&&!card;n.classList.toggle('on',on);if(!on)return;n.textContent='';n.append(btn('Book',()=>bookCard()),btn('Finds',()=>keepCard()),btn('Lamps',()=>{shAt=-1;shadeCard()}));if(m.fin)n.append(btn('Hide!',()=>startHide(),'b y'))}
 // cards with pages also turn with a slide sideways
 let cs=null;$('over').addEventListener('pointerdown',e=>{cs={x:e.clientX,y:e.clientY,id:e.pointerId}});$('over').addEventListener('pointerup',e=>{if(cs&&cs.id===e.pointerId&&card&&card.turn){const d=e.clientX-cs.x;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(e.clientY-cs.y)*1.4){snd('page');card.turn(d<0?1:-1)}}cs=null});$('over').addEventListener('pointercancel',()=>{cs=null});
+// one line on how it is going, for the feed
+function told(){return `${m.bond} caught in ${m.night} evenings, ${openRooms(m)} of 8 rooms open, ${booked(m)} of 64 in the book, ${m.finds.length} of 24 keepsakes${m.fin===2?', the ending seen':''}.`}
 /* ---------- begin ---------- */
 $('mute').addEventListener('click',()=>setMute(!muted));
 {const o=store(OKEY);muted=!!(o&&o.mute);$('mute').classList.toggle('off',muted)}
