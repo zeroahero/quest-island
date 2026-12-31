@@ -1,0 +1,21 @@
+{
+ "reviewer": "code",
+ "summary": "Read the full round-2 change.diff and inspected the surrounding code in round-2 game/index.html (including lines 525–555 and all modified sections).",
+ "notes": "Round-1 findings: (1) save/pause/resume inside IIFE: settled by host integration design (the feed extracts them from the script). (2) k.kb typo: settled (fixed to k.k at lines 472 and 474). (3) Vertical scroll / non-game key unfreezing waiting bout: settled in JS (down/keydown no longer clear S.wait before a real game input), though the CSS change to touch-action: none on #c introduced a new feed-scroll regression below. (4) Mute trapping Space: settled (blur on pointer click when e.detail > 0). (5) Same-frame air softlock: settled (b.vz now always lifts by at least 210). (6) Tree star vs Lightning rod: settled (star adds 2 zaps, rod zaps 3 and doubles damage at stack 2). (7) Broken umbrella vs falling boss attacks: settled (sky flag covers ball, block, and word zones). (8) Find won on The Founder skipped: settled (endTap clears only pend.end so pend.top is shown next). (9) Fight buttons over ending on reload: settled (startEnd now calls fit() and sets S.over = 1).\n\nBest thing about the game: The cleanly separated, deterministic 60 Hz simulation (up to /* END SIM */) with remarkably tactile, varied statue kits, destructible park arenas, fair telegraphed hazards, and honest pity/odds math—all packed into a single self-contained file.\n\nOne thing I would still change: Restore touch-action: pan-y on #c so vertical feed scrolling works natively on phones, and align the boss charge wall-bonk threshold (line 553) with the new boss X clamp (line 373).",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 9,
+   "title": "Canvas touch-action changed to none, blocking vertical feed scrolling on phones",
+   "scenario": "The CSS rule for #c (which covers 100% of the viewport) was changed from touch-action: pan-y to touch-action: none. When the game sits inside a vertically scrollable feed on a touch device, touch-action: none prevents the browser from scrolling the feed whenever the player swipes up or down on the game canvas, breaking the core feed rule."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 553,
+   "title": "Charging bosses can no longer bonk the left or right walls",
+   "scenario": "body() (lines 373 and 382) now clamps bosses' x coordinate to [f.r * 1.35, AW - f.r * 1.35] (e.g. 45.9 to 574.1 for The General and The Founder), but foeAtk's charge wall check at line 553 still tests f.x <= f.r * 0.8 + 1 || f.x >= AW - f.r * 0.8 - 1 (28.2 to 591.8). When The General, The Founder, or Lady Drip charges into a side wall, they slide in place against the clamp until a.len expires and never trigger the wall bonk, 26 poise damage, or 70-frame stun."
+  }
+ ]
+}

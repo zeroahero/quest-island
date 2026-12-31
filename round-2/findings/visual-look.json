@@ -1,0 +1,28 @@
+{
+ "reviewer": "visual-look",
+ "summary": "In round 2, saw live on both phone (390x844) and laptop (1280x800): The Rose Lawn start/combat (with new desktop keycap prompts and enemy health bars), Pause, Between-bouts Hub, Statues, Bout won (laptop), and Pick a carving (laptop), plus all 8 updated staged shots (Rose Lawn, Tram Stop, Glasshouse, Empty Plinth/The Founder, Frozen Pond/Lady Drip, Tram Stop/The General, Pick a carving + Judge's wig Find, and the sunrise finale). Did not see Bout lost/defeat, active Colossus/Giant form, The Fountain or The Carousel arenas, or the post-sunrise screen after 'Tap to go on'.",
+ "notes": "Round-1 findings: (1) Boss bar over clock tower on laptop: settled—clock tower now sits cleanly to the right. (2) Stacked combat VFX burying enemy: settled—whirlwinds are semi-transparent and duplicate shouts no longer stack. (3) Touch-only cues on laptop: settled—ground shows Space and arrow+K keycaps, Discus shows [I], and Pause lists keyboard controls. (4) Frozen Pond ice bleeding past fence: settled—ice ends cleanly at the wooden fence with snow outside. (5) Judge's wig covering eyes & empty Find card: settled—Bruno's happy face is clear and golden light rays frame the rare find nicely. (6) Panels bisecting the statue: mostly settled—Hub, Bout won, and Pick a carving now perch Bruno cleanly on top of the card and tall modals hide him, though the Find reward card now shows a duplicate Bruno above the preview (reported below). (7) Sunrise victory pose on plinth: settled—Bruno stands centered on the plinth with a smiling, arm-raised victory pose. (8) Statues 'Chosen' vs 'Polish' identical styling: settled—Chosen now has a gold tick and border, and Polish shows '90 chips'. (9) Wave foes dropping over HUD: settled—incoming foes fade in smoothly. Best thing about the game now: its cohesive hand-inked, cross-hatched illustration style paired with crisp, legible UI and genuine personality in the statues' expressions and poses (especially the new sunrise victory pose and celebratory Bout won/Find moments). The one thing I would still change: give big bosses enough horizontal wall margin so they never clip behind or poke through the side fences during corner fights.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "staged-4.png, staged-5.png (The Founder on phone & Lady Drip on laptop)",
+   "line": null,
+   "title": "Big bosses still clip into and poke through the left arena wall/fence",
+   "scenario": "At the far-left edge of the arena in staged-4.png (390x844 phone, The Founder) and staged-5.png (1280x800 laptop, Lady Drip), the boss's wide body still pushes into the side boundary: the vertical brick wall slices directly across The Founder's face, mustache, and arm while his top hat and cane poke outside the wall, and the wooden picket fence slices through Lady Drip's torso while her crown and dress stick out into the snow. This breaks the spatial illusion of the arena right on the game's showcase boss characters.",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "staged-7.png (Phone Find reward: Judge's wig)",
+   "line": null,
+   "title": "Find reward modal shows a duplicate Bruno perched on top of the card above the preview",
+   "scenario": "In the right-hand panel of staged-7.png (390x844 phone, 'Found in a litter bin · rare / Judge's wig'), the new between-bouts placement puts an unwigged Bruno standing on the top border of the card (floating against the glasshouse wall) directly above the sunburst preview box that is already showing Bruno wearing the Judge's wig. Seeing two Brunos stacked vertically looks like a visual duplication glitch and pulls attention away from the rare item reveal.",
+   "pictures": [
+    "visual-look-3.png"
+   ]
+  }
+ ]
+}
