@@ -1,0 +1,18 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Seen in round 2 on phone (390x844) and laptop (1280x800): Puddle Green opening, combat, skills, dodge, level-up burst, active streak pill, right- and left-handed HUDs, and menu tabs (Grow, Play/Instruments and Madge's stall, Map, Goals, More). Not seen in round 2: later islands (arrival banners), boss arenas, and the ending celebration (no staged pictures were provided in round 2).",
+ "notes": "Round-1 findings check: (1) Laptop pillarboxed strip + phone-only prompts: SETTLED—the island now fills the full 1280x800 viewport, menus float as a clean centered sheet over the dimmed world, tutorial hints adapt to keyboard, and keycaps (M, J, K, Space) appear on buttons; one minor HUD anchoring regression remains (see finding below). (2) Stacked Goal banners & piled/clipped damage numbers: SETTLED in early live combat (hit numbers now combine cleanly and notices appear singly), though late-game boss-wave multi-goal stacks could not be re-verified without staged captures. (3) Disabled Grow '+1/+1' pair: SETTLED—now reads '+1' and '+10' on both phone and laptop. (4) Low-contrast unaffordable 'Tune up' and 'Needs X brass' buttons: SETTLED—both now use crisp, high-contrast solid fills and readable labels. (5) Island arrival title crowding ('Murk Cellar'): not re-verified in round 2 because no later-island arrival was reached live or staged. (6) Floating streak counter with no backing: SETTLED—now sits in a matching dark-navy pill with its gold bar underneath on both phone and laptop. (7) Tight 'Close' button & crowded badges: SETTLED—'Close' is now a wide 71x48 pill with generous padding, and the HUD menu notification badge moved cleanly to the top-left of the Menu button well inside the viewport. (8) Tutorial hint covering camp: SETTLED—now tucked cleanly in the bottom corner opposite the buttons on phone (even flipping cleanly in left-handed mode) and centered at the bottom on laptop, leaving Madge's stall and the tram fully visible. (9) 'Playing' reading as part of the instrument name: SETTLED—now styled as a distinct dark-navy pill tag. Best thing about the game now: the full-bleed laptop view paired with the warm storybook art direction—seeing the branching islands, water ripples, buskers, and floating cream menu sheet across the whole 1280x800 canvas makes Wake the Quiet feel genuinely polished and cohesive. One thing I would still change: dock the orphaned brass coin pill neatly into the top-right (or top-left) HUD group on laptop and give the 'M' keycap a few pixels of clearance above the streak pill.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "Laptop 1280x800 live gameplay HUD",
+   "line": null,
+   "title": "Brass coin pill floats detached in the upper-left playfield on laptop, and the 'M' keycap crowds the streak pill",
+   "scenario": "On a 1280x800 laptop screen (upper-middle-left around x=370-410, y=82 in visual-look-1.png and visual-look-2.png), the brass coin counter pill ('0', '115') floats out in open water/grass detached from both the top-left health/quest stack and the top-right Sound/Menu/Streak stack—an artifact of widening the viewport. Additionally, at the top-right in visual-look-2.png, the white 'M' keycap hanging off the bottom of the Menu button nearly touches the top edge of the '6 streak' pill below it. Reached immediately on opening and playing the game on a 1280x800 laptop. It makes the top HUD feel slightly unanchored on wide screens compared to the crisp alignment on phone.",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "reviewer": "break-play",
+ "summary": "Replayed Wake the Quiet from a fresh game on an upright phone and on a laptop through all 7 quests of Puddle Green, woke Old Mumble, claimed Long Harp, and rode the tram to Clatter Quay (Level 10, 1,592 brass), verifying every round-1 fix and checking for regressions.",
+ "notes": "Round-1 findings check: (1) AFK progression by Nettle & spawn range: Settled — 12s untouched on phone launch stayed Level 1, 0/5 Mufflets, 0 brass; 8s AFK at camp on Quest 3 stayed 0/8 Lintlings; standing still 10s cleanly enters 'Resting. Move to play on'. (2) Clatter Quay arrival title over toast: Settled — arrival title now sits on its own dark band and toasts ('Now playing Long Harp') wait until it clears. (3) Grow tab duplicate '+1' buttons & mismatched accessible names: Settled — disabled buttons now show '+1' and '+10', and active bulk buttons match their accessible names (e.g. 'Add 6 to Strike'). (4) Clipped NPC speech bubbles on 390px phone: Settled — speech bubbles, names, and numbers stayed inside the viewport. (5) Sleeping Old Mumble giving no reason: Settled — walking up on Quest 1 now displays 'Fast asleep. Finish 7 more quests to wake it'. (6) Laptop hints omitting keyboard controls: Settled — laptop now runs full-widescreen, names WASD/arrow keys/Space/K in hints, shows J/K/Space/M badges on buttons, switches back on touch, and mirrors the tutorial box cleanly in Left-side button mode. (7) Skill label touching circle border: Settled — 80x80 skill buttons wrap two-word names cleanly with padding. Bonus knockout camp notice ('Back at camp. You kept everything') also works clearly. Best thing about the game now: the joyful, frictionless combat loop and instrument variety — every weapon (Twig Sticks, Brass Horn, Hand Bells, Reed Flute, Long Harp) genuinely changes how you move and fight, and the new widescreen laptop view plus 10-second peaceful rest mode make it effortless to pick up and play. One thing I would still change: fix the stray 'Done! undefined+62 brass' string on quest completion, and consider anchoring the brass coin pill cleanly near the top-right HUD on widescreen laptops so it does not float mid-left.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Puddle Green — Quest 2 completion toast",
+   "line": null,
+   "title": "Quest completion toast displays literal 'undefined' ('Done! undefined+62 brass')",
+   "scenario": "Steps: Start a fresh game on laptop, complete Quest 1 ('Wake Mufflets'), then walk into the humming box to complete Quest 2 ('Open the humming box'). What I saw: The golden completion banner at top-center read 'Done! undefined+62 brass' (with no space after 'undefined') right above the Brass Horn unlock modal. (Other quest completions showed normal text like 'Done! A big tip. +178 brass' and 'Done! Hand Bells mastery. +105 brass'.) What I expected: A proper bonus message (or simply 'Done! +62 brass') with no raw 'undefined' text ever shown to the player.",
+   "pictures": [
+    "break-play-1.png"
+   ]
+  }
+ ]
+}
