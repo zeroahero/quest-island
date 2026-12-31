@@ -17,7 +17,8 @@ Hatch creatures, play with them and light a great tree.
 ## Who has looked at it
 
 - Gemini, two rounds with three reviewers each: one read the code, one played it, one judged how it looks. Round 1 brought 22 findings, all fixed. Round 2 brought none.
-- The builder's bot then played the whole game. It found and fixed five faults that both rounds had missed: an ending, a reveal or a keeper's win lost on a reload, a script error with a visitor, and a reward lost when going back as a game ended. After that, three full runs from a new save past the ending, at three sizes with about 30 reloads each, found nothing. Gemini has not seen these fixes.
+- The builder's bot then played the whole game. It found and fixed five faults that both rounds had missed: an ending, a reveal or a keeper's win lost on a reload, a script error with a visitor, and a reward lost when going back as a game ended. After that, three full runs from a new save past the ending, at three sizes with about 30 reloads each, found nothing.
+- Gemini has not seen those fixes. A fresh Claude reviewer read them and found three small faults (the fair's prize when going back, a wrong New tag after a reload, unchecked values in damaged saves). They are fixed, and one more full run passed.
 - The welcome-back present shows only after a few minutes away, so the bot never met it.
 
 Nobody has played it on a real phone or listened to its sound yet. Please do both before it goes live.
@@ -25,7 +26,7 @@ Nobody has played it on a real phone or listened to its sound yet. Please do bot
 ## What is still weak or broken
 
 - Never tried on a real phone or by ear. Glowing creatures and light rays are the heaviest things to draw; phone smoothness is unproven.
-- A reload drops a mini-game or fair in progress. The fair itself, and the three cards, stay.
+- A reload drops the mini-game in progress. Finished fair rounds (`S.fp`) and the three cards stay.
 - In simulation, average and skilled players finish at nearly the same time, and careless players can wait over ten minutes for a lantern, though other rewards continue.
 
 ## What must not change
