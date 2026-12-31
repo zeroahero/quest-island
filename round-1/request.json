@@ -1,0 +1,13 @@
+{
+ "name": "game-1",
+ "round": 1,
+ "made": "2026-12-31T00:11:34Z",
+ "reviewers": [
+  "break-play",
+  "code",
+  "visual-look"
+ ],
+ "note": "Pictures named staged-N jump ahead to later parts of the game, sometimes several screen sizes side by side, so counts in them may not add up.",
+ "sent": "62d7aef9618e27ebf52882b71bf4cd782dbd99bc64483843ec7f7692d85e9e97",
+ "changed_but_not_text": []
+}
