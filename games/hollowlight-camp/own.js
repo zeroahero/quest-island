@@ -4,5 +4,5 @@ Page.own({
  button:'#snd',
  muted:()=>S.mute,
  still:'#sheet',
- tell:()=>`${s?`Day ${s.day}, ${s.phase}, of a six night trip.`:'Between trips.'} ${S.runs} trips so far, ${Object.keys(S.with).length} friends and ${Object.keys(S.keep).length} keepsakes.`
+ tell:()=>`${s&&!s.ghost&&!s.banked?`Day ${s.day}, ${s.phase}, of ${s.long?'the Long night':'a six night trip'}.`:'Between trips.'} ${S.runs} trips so far, ${Object.keys(S.bond).length} friends and ${Object.keys(S.keep).length} keepsakes.`
 });

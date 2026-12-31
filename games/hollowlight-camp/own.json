@@ -9,5 +9,17 @@
   "save",
   "S",
   "s"
+ ],
+ "patches": [
+  {
+   "find": "f=e.k==='final';",
+   "put": "f=e.k==='final'&&!s.long;",
+   "why": "in the Long night the sixth night was called the last, and it isn't"
+  },
+  {
+   "find": "<button class=\"big\" id=\"ca\">Spend sparks</button><button class=\"alt\" style=\"flex:none\" id=\"ag\">Play again now</button>",
+   "put": "<div class=\"row\"><button class=\"big\" style=\"flex:1\" id=\"ca\">Spend sparks</button><button class=\"alt\" id=\"ag\">Play again now</button></div>",
+   "why": "on a small phone Play again now lay under Claude's box: side by side both can be seen"
+  }
  ]
 }
