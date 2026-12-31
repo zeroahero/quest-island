@@ -8,7 +8,7 @@ Musical chairs in a jazz club for birds.
 
 - The whole game is `game/index.html`: one file, no images, no installs, nothing from the internet. Open it in a browser.
 - The rules sit in the first part of the script, up to `/* END SIM */`, and never touch the screen, so they run in Node.
-- Made for a phone held upright; it also works on a laptop with a mouse or the keyboard (space to dawdle and to sit, arrows to choose a chair, M for sound).
+- Made for a phone held upright; it also fills a computer window, with a mouse or the keyboard (space to dawdle and to sit, arrows to choose a chair, M for sound).
 - The other birds are computer characters.
 - Progress is saved in `localStorage`.
 - Quick checks: `node test/check.mjs`

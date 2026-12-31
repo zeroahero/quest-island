@@ -9,7 +9,8 @@ Finished from the first evening to the ending, and reviewed once from outside.
 
 ## Checked so far (by the builder, with bots; no real phone, nobody has listened to the sound)
 - Rules in Node, two careers each: a careful bot reaches the ending in about 47 to 53 minutes, a middling one in 62 to 69, one that only reacts in 96 to 101 (measured before the review fixes). Before the review fixes, one that taps five times a second got there once in 162 minutes and 115 tries, 53 of them at the very last evening; careful listening takes 36 to 40 tries.
-- The whole game in a browser through pointer events, at 390x844 and at 1280x800, to the ending, with reloads in the middle (10 and 5): no page errors, no lost save.
+- The whole game in a browser through pointer events, at 390x844 and at 1280x800, to the ending, with six reloads each: no page errors, no lost save.
+- Computer windows at 1280x800, 1366x768 and 1920x1080: every club, the three breaks, every card and menu, the pause sign and the ending were looked at. From 900 px wide the floor, the stage, the words and the cards grow with the window, and the club goes on to both walls. The feed's own computer-window test passes.
 - Swipes with real touches in a copy of the feed at 390x844 and 360x640: before the first touch, while the band plays, in the middle of a hold, in the silence, while running. All left at once and all stood as before afterwards. The card after an evening, the birds, a break and the ending were swiped the same way at 360x640: all left at once.
 - Drawing 50 birds: 7.5 ms a frame with the processor slowed four times.
 
