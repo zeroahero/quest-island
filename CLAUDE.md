@@ -178,10 +178,10 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   (`src/index.html`), the start page (`src/server.js`) and README.md.
 
 ## Projects being got ready for the game
-- Each one is on its own branch, `night-N`, in `projects/night-N/`, with a `HANDOFF.md`. It never goes to `main` from there:
+- Each one is on its own branch, `game-N`, in `projects/game-N/`, with a `HANDOFF.md`. It never goes to `main` from there:
   a finished one is moved into `games/` and joins the feed.
 - This repository can be read by anyone: no passwords, keys or private details, on any branch.
-- Gemini reviews them: the owner types `/gemini-review night-N` in Antigravity, opened on this repository. Claude's side is
+- Gemini reviews them: the owner types `/gemini-review game-N` in Antigravity, opened on this repository. Claude's side is
   `.agents/skills/gemini-review/for-claude.md`; its test is `python3 -B .agents/test_gemini_handoff.py`.
 
 ## Good to know

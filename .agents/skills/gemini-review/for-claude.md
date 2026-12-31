@@ -2,7 +2,7 @@
 
 Only when the user asks for Gemini reviewers. The user types `/gemini-review NAME` in Antigravity, before or after this
 chat is ready. Each project is on the branch
-`night-N`, in `projects/night-N/`.
+`game-N`, in `projects/game-N/`.
 
 `H` is `handoff.py` of this folder; add `--repo CLONE` when it is run from anywhere but a clone. Everything goes on the
 branch `gemini-review/NAME` of this repository, nowhere else.
