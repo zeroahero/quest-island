@@ -1,0 +1,9 @@
+{
+ "from": "game-59",
+ "name": "Storks, Please Hold",
+ "about": "Traffic control for storks, one at a time",
+ "order": 66,
+ "color": "#f1e8d6",
+ "card": "Storks, Please Hold: traffic control for storks, drawn like a Bauhaus poster. How it is played: flyers circle at their lamps. Tap one and it flies on, one at a time in each piece of sky, the one with the flag first. Every wrong order spills tea. 36 shifts in seven towers, then new skies.",
+ "uses": ["save","setMute","B","panel","told"]
+}

@@ -48,7 +48,7 @@ A line at the top points up to Claude's own bar and asks the player to allow per
 
 ## Other games
 
-Swipe up or down and the next game fills the screen, like in a video feed. A talk waits exactly as it was left. There are sixty-four games, in this order:
+Swipe up or down and the next game fills the screen, like in a video feed. A talk waits exactly as it was left. There are sixty-seven games, in this order:
 
 | Game | What you do |
 | --- | --- |
@@ -116,6 +116,9 @@ Swipe up or down and the next game fills the screen, like in a video feed. A tal
 | They Are Moving Out Upstairs | You are the waiter in a café while everybody upstairs moves out through the window. Save the coffee, mind the piano |
 | Please Do Not Fold | A card battle in an office with nothing to do, with cards that fold themselves into animals |
 | The Dough Started It | You are two oven mitts, and the bread dough has risen and wants to box |
+| Something Went Creak | You can't sleep, and the noises of an old house argue. Choose what yours does next |
+| Storks, Please Hold | Traffic control for storks. Let one at a time through each piece of sky |
+| Two Parts Thunder | A smithy in a picture book. Mix ores, pour the metal and hammer what comes up |
 
 Every game fills the whole screen. Its name and one line about it lie over the picture at the bottom left, with Home, Like and Favorites on the right. They fade away when play starts. To bring them back, swipe up from just above Claude's box, or tap the small line there. While they show, a flick anywhere changes games. A game you leave in the middle waits exactly as it was, and "Keep playing" goes on. While playing, every other drag belongs to the game. On a computer, use the wheel, Page Up and Page Down, or the arrows at the side.
 
