@@ -130,6 +130,8 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   phone away ends the walk at once (`Stroll.skip()`), so nothing ever waits for it. With less movement
   asked for, or the keyboard up, it is a simple fade. Whoever waited in the hall walks you straight in.
   The books on the desk are painted ahead of time in a room (`Table.warm`), or a few thousandths of a second at a time on the way (`Desk`), never all at once.
+  Every book lies there from the first moment with what it has so far: a plain cover in its own color, then its pattern and name, then the face (`plain` in
+  `src/book.js`). On a slow phone the rest is painted after they sit down, just as slowly. Never leave a book out, and never finish them in one go.
 - Room to room (`travel.js`): never more than two rooms on screen, each one flat picture that is only moved, grown and faded. The old wall
   has a real hole where the doorway is. Work is spread over frames (`turn`), and what can wait waits until the camera lands (`later`).
   Going back, the old room only steps back a little until the next one is ready, so it is never small and alone in the sky.
