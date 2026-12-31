@@ -19,6 +19,7 @@ A hot road, a cold van, and winter is missing.
 - The builder's bots only, so far. Simulated players reached the ending in about 45 minutes (careless, 39 to 53), 34 (average) and 33 (skilled), and were home 10 to 11 minutes later. Careless ones were towed 2 to 3 times, the others not at all.
 - A bot with real touches played the real page from a fresh start through the ending and home again, at 390 x 844 (18 reloads) and at 360 x 640 (20 reloads), after the review fixes, about 33 minutes of driving each; parts were also played at 1280 x 800. No page errors in the last runs.
 - 6000 broken saves were tried: no errors.
+- On computer screens every screen was looked at in pictures at 1280 x 800, 1366 x 768 and 1920 x 1080, and a bot with a mouse played there, at 1920 x 1080 up to the very end. Above 1280 x 800 everything is drawn bigger (`Z` in `size()`); on phones nothing changed.
 - Gemini read the code and looked at pictures and a recording, on 31 December: 15 findings, 12 real and 3 partly right. All that was real is fixed. It did not play the game itself, and it has not seen the fixed version.
 
 Nobody has played it on a real phone or listened to its sound. Please do both before it goes live.
