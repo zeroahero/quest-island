@@ -1,0 +1,55 @@
+{
+ "reviewer": "code",
+ "summary": "Read all 810 lines of game/index.html (both the simulation rules up to /* END SIM */ and the rendering, audio, save/load, UI, and input code); did not read pictures/, tools/, or briefs/.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 312,
+   "title": "Duke Ollo is deleted on the second tick of his warning and never charges on the road",
+   "scenario": "On the road home in Tidewalk, Gale Ridge, Storm Crown, or The Quiet, when the player gets within 60 px of Duke Ollo, he enters 'tell' (line 337), says his line, and on the next tick sets r.y = p.y - 330. On the following tick, stepRoad's culling check `if(d<-260&&o.k!=='marl')` (line 312) sees d = -330 < -260 and splices Ollo out of R.road. The player hears the warning and sees a brief speech bubble, then Ollo disappears completely—he never charges, cannot be outfoxed on the road, and never drops his carried crumb."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 268,
+   "title": "Multi-leveling the moon from one crumb always births Zone 0 (Clover) moonlings with no traits",
+   "scenario": "In finish() (line 260), feeding a high-value crumb (such as a Keeper's giant crumb or a big/traited crumb in later zones) loops `while(m.xp>=need(m.lv))` and calls birth(M) for each level gained. The first birth() call zeroes `m.mix.fill(0); m.ptr=0;` (line 270). On the second and any further levels from that same crumb, `m.mix` is all zeros, so `m.mix.indexOf(Math.max(...m.mix))` (line 268) always picks index 0 (Clover Rise) with `tr=0`. Instead of moonlings matching the crumb's zone and traits, every extra level births a plain Clover moonling."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 258,
+   "title": "Lost moonling event still pays out and counts as a clean run when caught by the fog or quitting",
+   "scenario": "During the 'A lost moonling' event, if the player picks up the stray moonling (sets R.strayGot = true on line 293) and then gets caught by the fog (line 302) or chooses 'Go home now' -> 'Leave' in the pause menu (line 600), R.carry is cleared to [] but R.strayGot is never cleared. finish() (line 258) still pushes the stray into items, feeding it to the moon for full shards, XP, and moonlings, and increments home, trait, big, and even 'clean' ('Get home N times without a bump') despite never reaching home."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 291,
+   "title": "Tidewalk left-column spires are submerged on dry land for the first 4 seconds",
+   "scenario": "At the start of a Tidewalk (Zone 6) grove run, startRun sets R.tide = 0 and R.tideT = 4. stepGrove (line 291) immediately increments R.tideOn from t = 0 and marks column 0 spires as s.sunk = 1 whenever R.tideOn > 1.2 && R.tideOn < 4, while world() (line 726) only draws the tide band when R.t > 4. Between 1.2s and 4.0s, left-column spires appear faded on dry ground with no visible water, no beat ring, and tapping them splashes 'Under water' for zero damage."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 629,
+   "title": "Keyboard steering on the road overshoots by ~70 px after releasing Left/Right",
+   "scenario": "When playing with arrow keys or A/D on the road home, holding Left or Right sets I.tx = R.p.x + a*70 (line 629), which stepRoad stores in p.tx (line 310). The moment the player releases the key, I.tx becomes undefined, so p.tx remains 70 px ahead of the release point and the character keeps sliding ~70 px sideways (nearly a fifth of the 400 px road) before stopping, making tight weaving around snares and hazards overshoot."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 600,
+   "title": "Opening the menu and tapping 'Leave' during the post-keeper victory delay voids the win",
+   "scenario": "After defeating a Keeper, R.mode is 'won' and endT runs a 2.1s celebration before winKeeper() is called (line 704). During those 2.1s, wipe is still 0, so the menu button or Escape still opens the pause menu (line 610). If the player clicks 'Go home now' -> 'Leave' (line 600), it overwrites R.mode = 'lost' and calls finishRun(), running finish() instead of winKeeper()—losing the keeper victory, giant crumb, zone unlock, and finale."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 600,
+   "title": "'Go home now' scrolls the camera rapidly across an empty grove and stripped road",
+   "scenario": "When quitting mid-run from the grove or a keeper fight via Menu -> 'Go home now' -> 'Leave' (line 600), toHome(o) is called directly without resetting R.home or cam (unlike the fog/keeper wipe on line 704). yard is set to R.home (2210 to 4000) while cam is near 0, so the camera whips downward across the empty grove and cleared road for ~1.5 seconds before reaching the yard."
+  }
+ ]
+}

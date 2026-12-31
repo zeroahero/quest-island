@@ -1,0 +1,65 @@
+{
+ "reviewer": "break-play",
+ "summary": "Played Moon crumbs on portrait phone (390x844) and laptop (1280x800) through Runs 1 to 4 of Clover Rise, the road-home escape, home hub panels (Upgrades, Gear, Book, Goals, Menu), fog-catch, leave/return, reload, window resize, and the Old Mossback Keeper fight. Did not defeat Old Mossback or unlock Amber Bank and later places (Frost Shelf, Bramble Choir, Ember Steps, Gale Ridge, Storm Crown), mounts, or higher moon evolutions beyond Level 2.",
+ "notes": "1. Opening screen (0:00): Dropped straight into a field of green crystal spires with a character holding a mallet and a banner saying 'Tap when the ring meets the circle / Holding works too, but timing hits much harder'. I thought I was meant to tap the glowing circle on the crystal in time with the shrinking ring. I was unsure whether the 18s cloud timer at the top was already ticking down while I read, and whether I had to tap specifically on the circle or anywhere on screen.\n2. First hits and chain fall (0:30): Tapping in rhythm built a combo (3 x1.15) and showed 'Keep to the beat'. On the break, the first spire toppled along the faint arrow into the next spire, knocking both down and leaving two glowing green moon crumbs. The banner switched to 'Drag to walk. Grab the moon crumb', and a 'Way out ↓' pill appeared at the bottom when the timer got low.\n3. Walking out and road home (1:30): Dragging right picked up both crumbs (+1 each), and dragging down past the bunting gate started an auto-running escape down the sandy road ('Carrying 2/3', 'Slide to steer. Tap to hop / Bump into something and you drop a crumb'). I was unsure how to handle the spiky red-haired character (Pip Nettle) carrying a crumb ahead who shouted 'Got you!'—I expected bumping them to make me drop a crumb, so seeing my carry count jump to 3/3 after passing them was a pleasant surprise but briefly confusing.\n4. Arriving home (2:30): Reaching the bottom fed all 3 crumbs to the Pebble moon ('Haul of 3 x1.30'), leveling it to Level 2, adding clover patches to the moon, hatching my first moonling (Mopsel, 'Digs up 2.4 shards a minute'), and awarding the 'First crack' badge (+20 shards, 45 shards total). That was when I first clearly felt I had done well. At home, a prompt pointed me to Upgrades ('Spend your shards on might') with a red dot on the Upgrades button.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Home screen -> Go again / Go topple / Keeper fight (Phone and Laptop)",
+   "line": null,
+   "title": "Home bottom panel stays stuck on screen over the field and Keeper arena after starting a trip",
+   "scenario": "Steps: 1) Finish Run 1 and return to the Home screen. 2) Tap or click 'Go again' (or 'Go topple' on later runs, or 'Keeper fight' to fight Old Mossback). What I saw: The Clover Rise field or Old Mossback arena starts and the fog timer counts down, but the entire Home bottom panel ('1. Clover Rise', place arrows, 'Go again'/'Go topple', 'Keeper fight', 'Upgrades', 'Gear', 'Book', 'Goals') stays stuck over the bottom ~220px of the screen on every run (tested on Phone Run 2 and Laptop Runs 2, 3, 4, and Keeper fight). It covers the sandy exit gate and the bottom of the boss arena. Its buttons remain active mid-run: tapping 'Upgrades' opens the Upgrades sheet while the fog timer keeps ticking behind it; tapping 'Go again' a second time resets the field and timer to 33s and finally hides the panel; and on Laptop, 'Keeper fight' keeps keyboard focus so pressing Space to strike activates the focused button instead of cleanly striking Old Mossback. What I expected: Tapping 'Go again', 'Go topple', or 'Keeper fight' should immediately hide and disable the Home bottom panel and blur button focus.",
+   "pictures": [
+    "break-play-1.png",
+    "break-play-2.png",
+    "break-play-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Home -> Menu -> Start over -> Erase confirmation",
+   "line": null,
+   "title": "Destructive 'Erase everything' button is styled as the primary gold CTA",
+   "scenario": "Steps: 1) At Home, open Menu -> tap 'Erase' under Start over. What I saw: In the 'Erase your moon?' confirmation sheet, the irreversible 'Erase everything' button is styled as the large bright gold/yellow primary action button (56px tall, matching 'Go again'), while the safe 'Go back' button is smaller (50px tall) and muted dark purple. What I expected: 'Go back' should be the visually safe primary choice and 'Erase everything' should be styled as a secondary or red danger button so players do not reflexively tap the big yellow button and lose their save.",
+   "pictures": [
+    "break-play-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Run 1 opening screen (Phone and Laptop)",
+   "line": null,
+   "title": "First-run fog timer starts counting down before the player interacts, and reloading mid-Run 1 jumps it to 50s",
+   "scenario": "Steps: 1) Launch the game fresh and read the opening banner without tapping. 2) Reload the page while still in Run 1. What I saw: On a fresh load, the cloud timer is already ticking down before the first tap (showing 18s-24s after a 2s wait), cutting into a newcomer's reading time. Reloading the page mid-Run 1 restarted the field with 48s left (50s initial), inconsistent with both the fresh start and the 33s shown on Run 2 / Lamp upgrade. What I expected: On the very first tutorial run, the fog countdown should wait until the player's first tap (or consistently start at the full advertised time without losing seconds during initial load).",
+   "pictures": []
+  },
+  {
+   "severity": "low",
+   "file": "Laptop -> Home -> Menu",
+   "line": null,
+   "title": "Menu says 'Erase everything on this phone.' when playing on a laptop",
+   "scenario": "Steps: 1) Open the game on a laptop viewport (1280x800), return to Home, and open Menu. What I saw: Under 'Start over', the text reads 'Erase everything on this phone.'. What I expected: Device-neutral wording such as 'Erase everything on this device.' or 'in this browser.' when played on a laptop.",
+   "pictures": [
+    "break-play-5.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Fog-catch summary banner and Home -> Goals",
+   "line": null,
+   "title": "Singular/plural grammar errors ('1 shards', '1 trips')",
+   "scenario": "Steps: 1) Smash a spire to earn 1 shard, stay in the field until the fog catches you, and read the summary card. 2) After 1 trip, open Goals and read the bottom summary line. What I saw: The fog-catch card reads 'You still kept 1 shards.' and the Goals footer reads 'So far: 1 trips, 2 spires...'. What I expected: '1 shard' and '1 trip'.",
+   "pictures": [
+    "break-play-6.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Run 1 road home (escape path)",
+   "line": null,
+   "title": "Road-home banner does not distinguish rivals from obstacles",
+   "scenario": "Steps: 1) Leave Clover Rise on Run 1 with 2 crumbs and run down the sandy road. What I saw: The banner warns 'Bump into something and you drop a crumb' while Pip Nettle runs ahead carrying a crumb and shouts 'Got you!'. Passing/outfoxing Pip Nettle actually gave me a third crumb (2/3 -> 3/3), which was a nice surprise but initially confusing because the banner implied any collision costs a crumb. What I expected: A brief hint on the first rival encounter (or clearer cue) distinguishing rivals from logs/obstacles.",
+   "pictures": []
+  }
+ ]
+}
