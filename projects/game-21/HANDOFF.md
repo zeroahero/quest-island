@@ -15,6 +15,7 @@ Finished and tested by its builder. Waiting for its reviews.
 ## Who has looked at it
 
 - The builder's bot played the page from a new save to the ending and three night shifts, five times: at 390 x 844, 360 x 640 and 1280 x 800, with 7 to 36 reloads each time. No errors, and every save came back the same. It steers the game from inside; it does not use real touches.
+- The same bot, allowed only a finger on the glass, played nine different rounds for two to three minutes each, without errors. It finished five of them; the last boss was still running when the time was up.
 - Real touches: the first half minute, doing only what the hand on the screen shows, and swipes up to leave (below).
 - In a copy of the feed: swiping up, quickly and after a long hold, left the game from every screen, in the middle of a run too, on both phone sizes. The feed's own tests for a game passed (phone, small, fold, life, wander).
 - Blocked storage, damaged and old saves, less movement, keys, and leaving and coming back were tried.
