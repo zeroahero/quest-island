@@ -132,7 +132,7 @@ const traits=(trio,bag=[],food='',lv={})=>{const T=T0();trio.forEach((id,i)=>{co
   if(d.k==='sling')T.chg+=.35*u;if(d.k==='nimble')T.quick+=.4*u;if(d.k==='jet')T.jet+=.55*u;if(d.k==='calm')T.rec+=.18*u;if(d.k==='sprint')T.burst+=.02*u;if(d.k==='lift')T.lift+=1*u;if(d.k==='corn')T.corn+=30*u;if(d.k==='side')T.side-=.45*u/(1+.2*(lv[id]||0));if(d.k==='eyes')T.eyes+=1*u;if(d.k==='lungs')T.lungs+=.16*u;if(d.k==='bell')T.bell+=1*u});
  for(const b of bag){if(b==='goggles')T.rough*=.5;if(b==='scarf')T.hold=1.5;if(b==='spring')T.fling+=.2;if(b==='kite')T.jet+=.35;if(b==='pillow')T.rec+=.12}
  if(food==='barley')T.cost*=.87;if(food==='berries')T.fling+=.25;return T};
-const bird=(i,fl,x,y,o)=>({i,fl,x,y,v:V0*.95,vx:0,tx:x,e:0,we:0,br:.8,sh:0,lo:-1,ls:1,ch:0,sl:0,pf:0,m:'sit',mt:0,ld:0,fin:0,pl:0,w:1,eng:1,lg:1,sm:.5,who:-1,turn:8,atk:0,early:1,duck:'',wo:-1,ws:1,far:0,say:0,...o});
+const bird=(i,fl,x,y,o)=>({i,fl,x,y,v:V0*.95,vx:0,tx:x,e:0,we:0,br:.8,sh:0,lo:-1,ls:1,ch:0,sl:0,pf:0,m:'sit',mt:0,ld:0,fin:0,pl:0,w:1,eng:1,lg:1,fg:1,rc:1,sm:.5,who:-1,turn:8,atk:0,early:1,duck:'',wo:-1,ws:1,far:0,say:0,...o});
 /* P: {trio, bag, food, lv, trust} */
 const newFlight=(n,home,P)=>{
  const C=course(n,home),R=rng(7001+n*13+home*557+(P.seed||0)),s=n+home*6,q=Math.min(1,s/25),land=n>>2,B=[],bag=P.bag||[];
@@ -143,7 +143,7 @@ const newFlight=(n,home,P)=>{
  const total=n===0?6:n<3?8+n:n<8?11:n<16?12:13,cast=[land,...[0,1,2,3,4,5].filter(i=>i<land||home).sort(()=>R()-.5)].slice(0,n===0?1:n<4?2:land<2?3:4);if(land===0)cast.push(1);
  const eng=.952+.046*Math.min(1,s/14),sm=.35+.65*q;let k=0;const lead=[];
  while(B.length<total){const c=[...new Set(cast)],w=c[k%c.length],first=k<c.length||LEADERS[w].twin&&k<c.length*2,l=LEADERS[w],i=B.length;
-  B.push(bird(i,1+w,60+R()*280,150+R()*230,{who:first?w:-1,eng:Math.min(.998,eng+(first?.004:-.006-R()*.012)),sm:clamp(sm+(R()-.5)*.3+(first?.12+.2*Math.min(1,s/12):0),.1,1),turn:first?l.turn:5+R()*6,atk:first?l.atk:0,early:first?(s>7?lerp(l.early,1.12,l.early>1.5?0:.6):l.early):s>7&&k%2?1.15+R()*.45:.75+R()*.5,lg:first?1:.55+.3*q+R()*.25,br:.5+R()*.2}));k++}
+  B.push(bird(i,1+w,60+R()*280,150+R()*230,{who:first?w:-1,eng:Math.min(.998,eng+(first?.004:-.006-R()*.012)),sm:clamp(sm+(R()-.5)*.3+(first?.12+.2*Math.min(1,s/12):0),.1,1),turn:first?l.turn:5+R()*6,atk:first?l.atk:0,early:first?(s>7?lerp(l.early,1.12,l.early>1.5?0:.6):l.early):s>7&&k%2?1.15+R()*.45:.75+R()*.5,lg:first?1:.55+.3*q+R()*.25,br:.5+R()*.2,fg:1+(first?.45:.2)*clamp((s-6)/18,0,1.3),rc:1+(first?.3:.15)*clamp((s-6)/18,0,1.3)}));k++}
  /* the very first flight: one slow bird just ahead, so the first soft air is found in a moment */
  if(n===0&&!home){const b=B[B.length-1];b.x=b.tx=268;b.y=205;b.turn=16;b.m='guide';b.br=1;b.eng=.965;B.forEach((b,i)=>{if(i&&i<B.length-1)b.y+=120})}
  B.push(bird(B.length,-1,-200,-900,{m:'off',w:1.7,br:1}));/* Aunt Broom, who never leaves anyone behind */
@@ -172,20 +172,20 @@ const think=(S,b)=>{const C=S.C,p=S.B[0],left=S.L-b.y;air(C,b.x,b.y,S.t);const l
  if(b.m==='help'){const dy=b.y-p.y,s=b.hs||1;b.tx=p.x-s*27*b.w;const want=dy<GAP-6?1:dy>GAP+22?0:paceE(S,b,S.hp);b.we=want;if(dy>14&&dy<GAP+6&&want<1)b.we=paceE(S,b,Math.max(S.hp,p.v/V0+.01));if(b.br<.1||b.mt>14||left<260){b.m=left<1500?'spr':'mate';b.mt=0;say(S,b,'after')}return edge(S,b)}
  /* going away */
  if(b.m==='atk'){b.we=1;if(l&&l.twin){const o=S.B.find(q=>q!==b&&q.who===b.who);if(o&&o.y>b.y&&o.y-b.y<150)b.tx=softX(o,b.x>o.x?1:-1,GAP,lean);else b.tx=lerp(b.tx,jetX(C,b.y+80),.1)}else b.tx=lerp(b.tx,jetX(C,b.y+80),.1);if(b.br<(b.who===0?.12:.36)){b.m='sit';b.mt=0}return edge(S,b)}
- if(l&&l.atk&&!b.gone&&b.y>S.L*l.atk&&b.br>.55&&S.n>1){b.gone=1;b.m='atk';b.mt=0;say(S,b,'atk');S.ev.push(['atk',b.i]);return}
+ if(l&&l.atk&&!b.gone&&(b.sm<.9||b.br>.9)&&b.y>S.L*l.atk&&b.br>.55&&S.n>1){b.gone=1;b.m='atk';b.mt=0;say(S,b,'atk');S.ev.push(['atk',b.i]);return}
  if(l&&l.rough&&(A.h<-.1||Math.abs(A.s)>.4||A.w>.3)&&b.br>.75&&S.t-(b.last||-20)>22){b.last=S.t;b.m='atk';b.mt=0;say(S,b,'atk');S.ev.push(['atk',b.i]);return}
  if(b.m==='swing'){b.we=0;if(b.mt>1.2){wheel(S,b,lean,120,-1);if(b.wo>=0&&!taken(S,S.B[b.wo],b.ws,b,lean)||b.mt>4){b.m=b.fl===0?'mate':'sit';b.mt=0;b.ld=0}}return edge(S,b)}
  const mate=b.fl===0,near=mate&&p.y>b.y&&p.y-b.y<230?0:-1,c=wheel(S,b,lean,fog>.4?95:210,near);
  const o=b.wo>=0?S.B[b.wo]:null;
  if(l&&l.tempo&&b.y>S.L*.3){/* her own steady beat, whoever is there */if(!o||o.v<V0*(S.pace+.015)){b.we=paceE(S,b,S.pace+.012+.012*S.n/24);b.tx=lerp(b.tx,jetX(C,b.y+70),.08);if(b.br>.12)return edge(S,b)}}
  if(o&&c<170){b.ld=0;const dy=o.y-b.y;b.tx=softX(o,b.ws,GAP,lean);const gap=dy-GAP;
-  if(gap>16)b.we=b.br>.16?clamp((o.v/b.eng/V0-.93)/.37+gap*.012,0,b.br>.4?1:.55):0;else b.we=o.v>V0*b.eng*1.05?clamp((o.v/b.eng/V0-1.02)/.33+gap*.01,0,1):0;
-  /* the lively ones leap forward when they are rested */if(b.sm>.55&&b.ch>.95&&b.br>.8*b.lg&&!mate&&rand(S)<.012*b.sm)b.hop=S.t;if(b.hop&&S.t-b.hop<1.3){b.we=1;b.tx=b.x+(b.x>o.x?14:-14)}
+  if(gap>16)b.we=b.br>.16?clamp((o.v/b.eng/V0-.93-b.sh*.11*b.sm)/.37+gap*lerp(.012,.007,b.sm*b.sh),0,b.br>.4?1:.55):0;else b.we=o.v>V0*b.eng*1.05?clamp((o.v/b.eng/V0-1.02)/.33+gap*.01,0,1):0;
+  /* the lively ones leap forward when they are rested */if(b.sm>.55&&b.ch>.95&&b.br>.8*b.lg&&!mate&&(left>S.L*.38||b.sm<.75)&&rand(S)<.012*b.sm)b.hop=S.t;if(b.hop&&S.t-b.hop<1.3){b.we=1;b.tx=b.x+(b.x>o.x?14:-14)}
   return edge(S,b)}
  /* nobody ahead: in front */
  b.ld+=dt;let back=false;for(const q of S.B)if(q!==b&&q.m!=='off'&&b.y-q.y>10&&b.y-q.y<130&&Math.abs(q.x-b.x)<110){back=true;break}
  if(l&&l.turn===0){b.we=back?0:paceE(S,b,S.pace-.02);if(back&&b.ld>.6)say(S,b,'never');b.tx=lerp(b.tx,b.x>mid(C,b.y)?b.x+16:b.x-16,.2);return edge(S,b)}
- if(back&&(b.ld>b.turn||b.br<.3)){b.m='swing';b.mt=0;b.tx=b.x+(b.x>mid(C,b.y)?-1:1)*58;say(S,b,'after');return edge(S,b)}
+ if(back&&(b.ld>(b.sm>.75&&left<S.L*.42?1.5:b.turn)||b.br<.3)){b.m='swing';b.mt=0;b.tx=b.x+(b.x>mid(C,b.y)?-1:1)*58;say(S,b,'after');return edge(S,b)}
  const P=S.pace+.012*Math.sin(b.y/900+S.n)+(b.y>S.L*.75?.02:0);b.we=b.br>.08?paceE(S,b,P*(mate&&p.y<b.y&&b.y-p.y>120?.96:1)):0;b.tx=lerp(b.tx,jetX(C,b.y+60),.09+.1*b.sm);
  /* warm air is worth a small detour */for(const q of C.f)if((q.k==='lift'||q.k==='chim')&&q.y>b.y&&q.y<b.y+190&&Math.abs(q.x-b.x)<90*b.sm)b.tx=q.x;for(const q of C.f)if(q.k==='whirl'&&q.y>b.y-60&&q.y<b.y+230)b.tx=lerp(b.tx,q.x-q.s*95,.35*b.sm);edge(S,b)};
 const edge=(S,b)=>{const y=b.y+50,m=mid(S.C,y),w=wide(S.C,y)-12;b.tx=clamp(b.tx,m-w,m+w)};
@@ -206,13 +206,13 @@ const step=(S,I)=>{const B=S.B,p=B[0],C=S.C,T=S.T,dt=DT;S.t+=dt;S.tick++;
   const was=b.e;if(b.pf>0){b.pf-=dt;b.we=0;if(b.pf<=0&&b.br<.16)b.pf=.1}
   b.e+=(b.we-b.e)*Math.min(1,dt*(b.we>b.e?9:6));
   /* a fling: out of soft air, straight into a beat */
-  if(b.we>.9&&was<.45&&b.ch>.3&&b.sl<=0&&b.pf<=0){const u=b.ch;b.sl=.5+u*.95;b.v+=V0*(.05+.13*u)*(me?T.fling:1);b.sf=u;b.ch=0;if(me){S.st.sl++;S.from=b.lo;S.cht=4.5;S.ev.push(['sling',u])}else if(u>.8&&b.who>=0)S.ev.push(['go',b.i])}
+  if(b.we>.9&&was<.45&&b.ch>.3&&b.sl<=0&&b.pf<=0){const u=b.ch;b.sl=.5+u*.95;b.v+=V0*(.05+.13*u)*(me?T.fling:b.fg);b.sf=u;b.ch=0;if(me){S.st.sl++;S.from=b.lo;S.cht=4.5;S.ev.push(['sling',u])}else if(u>.8&&b.who>=0)S.ev.push(['go',b.i])}
   if(b.sl>0)b.sl-=dt;
-  const e=b.e,sh=b.sh;let vt=V0*b.eng*(.93+(.37+(me?T.burst:0))*e)*(1+sh*(.13-.07*e))+V0*(h>0?h:h*(1-.75*sh));if(b.sl>0)vt+=V0*.15*(b.sf||0)*(me?T.fling:1);if(a)vt+=V0*.1;if(b.pf>0)vt*=.95;
+  const e=b.e,sh=b.sh;let vt=V0*b.eng*(.93+(.37+(me?T.burst:0))*e)*(1+sh*(.13-.07*e))+V0*(h>0?h:h*(1-.75*sh));if(b.sl>0)vt+=V0*.15*(b.sf||0)*(me?T.fling:b.fg);if(a)vt+=V0*.1;if(b.pf>0)vt*=.95;
   const o=b.lo>=0?B[b.lo]:null;
   if(sh>.3&&e<.4&&o&&b.sl<=0)vt=Math.min(vt,Math.max(V0*.6,o.v+(o.y-b.y-GAP)*1.6));
   b.v+=(vt-b.v)*dt*(b.sl>0?1:e>.5?2.4:1.5);
-  let d=-.122*Math.pow(e,1.2)*(1-.5*sh)*(b.sl>0?.35:1)*(me?T.cost:1);if(e<.3)d+=.011+.061*sh*(me?T.rec:1);if(a)d+=.42*(me?T.lift:1);if(rough>.4)d-=.025;if(h<-.03)d+=h*.25*(1-sh);
+  let d=-.122*Math.pow(e,1.2)*(1-.5*sh)*(b.sl>0?.35:1)*(me?T.cost:1);if(e<.3)d+=.011+.061*sh*(me?T.rec:b.rc);if(a)d+=.42*(me?T.lift:1);if(rough>.4)d-=.025;if(h<-.03)d+=h*.25*(1-sh);
   const cap=me?T.lungs:b.lg;b.br=clamp(b.br+d*dt,0,cap);
   if(b.br<=0&&b.pf<=0){b.pf=2.6;if(me){if(S.flask){S.flask=0;b.br=.6;b.pf=0;S.ev.push(['flask'])}else{S.st.puff++;S.ev.push(['puffed'])}}}
   /* tucked in */
@@ -595,7 +595,7 @@ const showNext=()=>{if(D.at===24&&!D.fin||D.at>=48&&D.fin<2)return ending();scen
 ${room()<385?'':`<canvas class="pic" data-a="map:${j}" style="height:${clamp(room()-(room()<470?300:358),86,230)|0}px"></canvas>`}
 <div class="dare">${icon('fe','01')}<span>Dry places: <b>${Math.max(2,st[2]-(j>23&&n>7?1:0))}</b></span></div><div class="dare" style="margin-top:5px">${icon('fe','21')}<span>${d[0]}</span></div>${goal&&room()>=470?`<p style="font-size:14px;margin-top:7px">${f} feathers. At ${goal[1]}: ${goal[0].toLowerCase()}.</p>`:''}
 <button class="big" data-do="fly">Fly</button><div class="row" style="margin-top:11px"><button class="mid" data-do="flock">Flock</button><button class="mid" data-do="map">Map</button><button class="mid" data-do="cards">Post</button></div>`,{fly:()=>lift(j),flock:()=>{sel='';leaf=0;showFlock()},map:showMap,cards:()=>showCards(D.cards.length-1)})};
-const COST=[80,160,280];
+const COST=[100,220,400];
 const showFlock=()=>{const room=feathers()>=10?2:1,birds=leaf<2,list=birds?DUCKS.slice(leaf*6,leaf*6+6):PACKS.slice((leaf-2)*6,(leaf-2)*6+6),it=(birds?DUCKS:PACKS).find(d=>d.id===sel&&list.includes(d)),own=it&&(birds?sel in D.ducks:D.packs.includes(sel)),lv=it&&birds?D.ducks[sel]||0:0;
  const cell=d=>{const has=birds?d.id in D.ducks:D.packs.includes(d.id),t=birds?D.trio.indexOf(d.id):D.bag.includes(d.id)?0:-1;return`<button class="card${d.id===sel?' on':t>=0?' two':''}${has?'':' off'}" data-do="s_${d.id}" aria-label="${d.n}">${t>=0?`<u>${birds?t?'friend':'you':'packed'}</u>`:''}${icon(birds?'duck':'pack',d.id)}<b>${has?d.n:'?'}</b>${birds&&has&&D.ducks[d.id]?`<small>${'\u2605'.repeat(D.ducks[d.id])}</small>`:''}</button>`};
  const a={x:showNext,l:()=>{leaf=(leaf+3)%4;sel='';showFlock()},r:()=>{leaf=(leaf+1)%4;sel='';showFlock()}};for(const d of list)a['s_'+d.id]=()=>{sel=d.id;showFlock()};let foot=`<p style="min-height:62px;margin-top:9px">${birds?'You steer one duck. Two friends come along.':`The bag holds ${room===1?'one thing. Two at ten feathers.':'two things.'}`}</p>`;
