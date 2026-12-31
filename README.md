@@ -48,7 +48,7 @@ A line at the top points up to Claude's own bar and asks the player to allow per
 
 ## Other games
 
-Swipe up or down and the next game fills the screen, like in a video feed. A talk waits exactly as it was left. There are fifty-four games, in this order:
+Swipe up or down and the next game fills the screen, like in a video feed. A talk waits exactly as it was left. There are sixty games, in this order:
 
 | Game | What you do |
 | --- | --- |
@@ -97,15 +97,21 @@ Swipe up or down and the next game fills the screen, like in a video feed. A tal
 | Small Emergencies | Be somebody's reflexes for one ordinary day |
 | One Branch Too Many | Gardener to one enormous tree with a village in it |
 | The Parrot Said So | Do what the captain says, and nothing the parrot says |
+| One Ball of Wool | Knit a small world and keep the moths off it at night |
 | The Moon Has a Cough | A tiny doctor looks after ponds, hills and clouds that feel unwell |
 | Breathe Out Slowly | Blow glass by firelight, with your own breath |
 | Heating Included | A young dragon in the cellar secretly heats a block of flats |
+| Wet Paint, Good Morning | Mix the paint for the world before it wakes up |
 | Rooms for Nobody | A boarding house for made-up lodgers: choose who comes in and who lives beside whom |
 | No, Not Like That | Teach a tin butler, who learns exactly what you show him |
 | Residents May Whoop | Old people build a roller coaster at night while the train is already rolling |
 | The Picnic Will Go Ahead | A family has its picnic whatever the weather and the end of the world bring |
 | That Was Not a Lamp | Something in the house is only pretending to be furniture. Find out what, or hide as a lamp yourself |
+| Whoever Yawns First | Bat a loose yawn about at the longest lecture in history, and stay awake |
 | Anything That Floats | A flooded family sails to the sea on its own furniture |
+| Somebody Told Somebody | Machines in the cellar of a small town turn gossip into the front page |
+| Mind the Spoon | A cart carries a giant's spoon, as long as a street, through very small villages |
+| Peas at Large | Lead an army of runaway peas through a supermarket |
 
 Every game fills the whole screen. Its name and one line about it lie over the picture at the bottom left, with Home, Like and Favorites on the right. They fade away when play starts. To bring them back, swipe up from just above Claude's box, or tap the small line there. While they show, a flick anywhere changes games. A game you leave in the middle waits exactly as it was, and "Keep playing" goes on. While playing, every other drag belongs to the game. On a computer, use the wheel, Page Up and Page Down, or the arrows at the side.
 

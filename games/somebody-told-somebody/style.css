@@ -1,0 +1,47 @@
+/* Made by games/bring.mjs from the finished game. Change the game or the own files, not this one. */
+
+.the-page,.the-page{margin:0;height:100%;overflow:hidden;background:#f2ead6;color:#2b2622;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#c{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;display:block}
+#probe{position:absolute;visibility:hidden;pointer-events:none;padding-top:var(--page-top);padding-bottom:var(--page-bottom)}
+#hud{position:absolute;right:6px;display:flex;gap:2px;z-index:2}
+.rb{width:44px;height:44px;border:0;background:none;padding:0;color:#2b2622;cursor:pointer;touch-action:none}
+.rb.sp{font:700 20px Georgia,serif}.rb svg{width:34px;height:34px;display:block;margin:auto}
+.rb:active{transform:scale(.9)}
+button:focus-visible{outline:3px solid #2f86c9;outline-offset:1px}
+#over{position:absolute;inset:0;box-sizing:border-box;z-index:3;display:none;background:rgba(43,38,34,.3);align-items:center;justify-content:center;touch-action:none}
+#over.on{display:flex}
+#card{box-sizing:border-box;width:min(94%,600px);max-height:100%;background:#fbf6e8;border:2px solid #2b2622;outline:1px solid #2b2622;outline-offset:-7px;padding:12px 14px;text-align:center;box-shadow:5px 6px 0 rgba(43,38,34,.22);animation:up .3s ease-out;transform-origin:50% 50%}
+@keyframes up{from{transform:translateX(-30px) rotate(-2deg)}}
+#card h1{font-size:21px;line-height:1.1;margin:0;letter-spacing:.3px}
+#card p{margin:5px 0;font-size:15px;line-height:1.25}
+.sub{font-size:13px;border-top:1px solid #2b2622;border-bottom:1px solid #2b2622;margin:5px 0 7px;padding:2px 0;font-style:italic}
+.cols{display:flex;gap:0}
+.col{flex:1;min-width:0;padding:0 6px;border-left:1px solid #2b2622;font-size:14px;line-height:1.15}
+.col:first-child{border:0}
+.col canvas{width:62px;height:62px;display:block;margin:0 auto 2px}
+.col b{display:block;font-size:14px}
+.pick{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:4px}
+.mb{border:1.5px solid #2b2622;background:#f2ead6;padding:0;width:58px;height:58px;cursor:pointer;font:inherit;color:inherit;position:relative;touch-action:none}
+.mb canvas{width:54px;height:54px;display:block}
+.mb.sel,.tb.sel{background:#ffd770}
+.mb.none{opacity:.45}
+.tb{border:1.5px solid #2b2622;background:#f2ead6;min-height:44px;min-width:44px;padding:4px 12px;font:700 15px Georgia,serif;color:inherit;cursor:pointer;touch-action:none}
+.tb:disabled{opacity:.35}
+.row{display:flex;justify-content:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.stamp{display:inline-block;border:2px solid currentColor;color:#b5402c;padding:2px 8px;font-weight:700;font-size:14px;transform:rotate(-2deg)}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.grid .tb{padding:0;min-width:0;font-size:15px}
+.say{min-height:40px;font-size:15px;line-height:1.25;margin-top:6px}
+.big #card,.big #hud{zoom:1.5}.tight #card{padding:9px 10px}.tight #card h1{font-size:18px}.tight .col canvas{width:44px;height:44px}.tight .mb{width:46px;height:46px}.tight .mb canvas{width:42px;height:42px}.tight .col,.tight .col b{font-size:13px}.tight .grid{gap:3px}.tight .say{min-height:34px;font-size:14px}.tight .row{margin-top:5px}
+@media (prefers-reduced-motion:reduce){#card{animation:none}}
+
+/* A game that was made as a page: its page, inside the feed. bring.mjs puts this after the game's own style.
+   The game's safe areas are --page-top and --page-bottom: what Claude covers, and the strip for the swipe that calls the names. */
+.the-page.the-page{position:absolute;top:0;left:0;margin:0;overflow:hidden;container:page/size;contain:layout paint;touch-action:none;--page-top:var(--st,0px);--page-bottom:calc(var(--sb,0px) + 46px)}
+:host{isolation:isolate}.the-page.page-on{background:none}.page-back{position:absolute;z-index:-1;inset:0;width:100%;height:100%}.page-back[hidden]{display:none}
+.the-page.the-page[data-clear]{--page-bottom:46px}.the-page.the-page[data-clear=both]{--page-top:0px}
+/* the names lie over the picture, so everything but the picture makes room for them. The same before the first play */
+.the-page>*>:not(canvas:first-child){transition:opacity .2s}:host(.shell:is(.named,.covered)) .the-page>*>:not(canvas:first-child){opacity:0!important;pointer-events:none!important}
+.page-says{position:absolute;z-index:50;left:12px;right:12px;bottom:calc(var(--sb,0px) + 54px);max-width:460px;margin:auto;background:#fff;color:#17111f;border-radius:20px;box-shadow:0 6px 24px #0006;font:500 16px/1.45 Poppins,system-ui,sans-serif;touch-action:pan-y}
+.page-says[hidden]{display:none}.page-says>div{max-height:min(38vh,300px);overflow:auto;overscroll-behavior:contain;padding:14px 52px 14px 18px;user-select:text;-webkit-user-select:text}.page-says p{margin:0 0 9px}.page-says p:last-child{margin:0}
+.page-says>button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:#5b5468;font:600 24px/1 system-ui;cursor:pointer}:host(.shell:is(.named,.covered)) .page-says{visibility:hidden}

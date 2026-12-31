@@ -1,0 +1,16 @@
+{
+ "id": "one-ball-of-wool",
+ "name": "One Ball of Wool",
+ "about": "Knit a small world and keep the moths off",
+ "order": 46,
+ "color": "#8fb7ac",
+ "card": "One Ball of Wool: Pull patches out of a ball of wool, sew them into a small floating world, and keep the moths off it at night. How it is played: tap the ball, tap a glowing place to sew the patch on. What lies beside what matters. At night tap moths and paws to shake them off, hold a loose thread to pull it tight. Every few nights somebody big comes to visit. Far away, two needles are knitting.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-29 at 6f8672e"
+}

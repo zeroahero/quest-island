@@ -1,0 +1,9 @@
+{
+ "from": "game-30",
+ "name": "Mind the Spoon",
+ "about": "A giant’s spoon, through very small villages",
+ "order": 59,
+ "color": "#ecdcb3",
+ "card": "Mind the Spoon: a cart carries a giant's spoon, as long as a street, through tiny villages drawn like an old illuminated book. How it is played: the cart goes by itself, slide sideways to steer, hold to slow down. The far end sweeps across the squares: gather the gold with it, and miss the villagers or take them along. 35 deliveries for giants, all for one table.",
+ "uses": ["save", "muted", "mode", "told"]
+}

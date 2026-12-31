@@ -1,0 +1,52 @@
+/* Made by games/bring.mjs from the finished game. Change the game or the own files, not this one. */
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.the-page,.the-page{height:100%;margin:0;overflow:hidden;touch-action:none;overscroll-behavior:none;background:#17100d;color:#17100d;font:500 16px/1.32 Optima,Candara,"Gill Sans","Gill Sans MT","Trebuchet MS",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+#probe{position:absolute;visibility:hidden;width:0;padding:var(--page-top) 0 var(--page-bottom)}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid #fffaf0;outline-offset:2px}
+#sheet:focus{outline:none}
+[hidden]{display:none!important}
+.ib{position:absolute;top:calc(7px + var(--page-top));width:46px;height:46px;border-radius:50%;background:#17100d;border:2px solid #e58d49;display:grid;place-items:center}
+.ib svg{width:24px;height:24px;fill:none;stroke:#e58d49;stroke-width:2.1;stroke-linecap:square}
+#snd{right:7px}#book{left:7px}#snd .n{display:none}#snd.off .w{display:none}#snd.off .n{display:block}
+#card,#sheet{position:absolute;left:0;right:0;margin:auto;background:#e58d49;border:3px solid #17100d;box-shadow:0 0 0 3px #e58d49,0 0 0 9px #17100d,0 0 0 11px #c9692a;touch-action:none}
+#card{width:min(400px,calc(100% - 40px));bottom:calc(58px + var(--page-bottom));padding:14px;text-align:center}
+#card.under{visibility:hidden}.title{display:block;margin:3px auto 8px}.hh .title{margin:0}#card.in{animation:rise .26s ease-out}@keyframes rise{from{transform:translateY(22px);opacity:0}}
+h2,p{margin:0}h2{font-size:25px;line-height:1.12;font-weight:700}
+.lead{font-size:20px;font-weight:700;line-height:1.2;margin:2px 0 8px}.ask{font-size:16px;margin:8px 0 6px}
+.row{display:flex;align-items:center;gap:10px;text-align:left;font-size:15px;line-height:1.25;padding:6px 0;border-top:1.5px solid #17100d44}.row canvas{flex:none}.row>span{flex:1}.row .ok{flex:0 0 auto;font-weight:700;font-size:20px}
+.row.new{background:#17100d;color:#f3a96a;margin:4px 0;padding:8px 10px;border:0}.row.new canvas{background:#e58d49;border-radius:50%}
+.piece{flex-direction:column;gap:2px;text-align:center}.piece b{font-size:20px;color:#fffaf0}
+.mini{min-height:44px;padding:0 12px;background:#e58d49;color:#17100d;font-weight:700;flex:none}
+.acts{display:flex;gap:9px;margin-top:11px}
+.go,.alt{min-height:50px;padding:5px 15px;font-size:18px;font-weight:700;border:2.5px solid #17100d;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:9px}
+.go{background:#17100d;color:#f3a96a}.alt{flex:0 1 auto}.go:active,.alt:active{transform:translateY(2px)}
+.vs{display:flex}.vs canvas+canvas{margin-left:-9px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.idea{border:2.5px solid #17100d;background:#eda163;padding:9px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:14.500px;line-height:1.22;min-height:138px}.idea b{font-size:16.500px}.idea:active{background:#f8bd87}
+#sheet{width:min(720px,calc(100% - 40px));top:calc(20px + var(--page-top));bottom:calc(58px + var(--page-bottom));max-height:600px;display:flex;flex-direction:column;overflow:hidden}
+.tabs{display:flex;flex:none;background:#17100d;color:#f3a96a}.tabs button{flex:1 1 auto;min-width:45px;min-height:46px;font-size:15px;font-weight:700}.tabs .on{background:#e58d49;color:#17100d}.tabs .x{flex:0 0 46px;font-size:17px}
+.page{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;gap:5px;padding:7px 11px 11px}
+.hh{display:flex;align-items:center;justify-content:space-between;width:100%}.arrow{width:50px;height:46px;font-size:32px;line-height:1;font-weight:700}.arrow:disabled{opacity:.25}
+.sub{font-size:15.500px;font-style:italic}.stat{font-size:14px}
+.debs{display:flex;flex-direction:column;gap:6px;width:100%;max-width:430px}.deb{min-height:48px;border:2.5px solid #17100d55;display:flex;align-items:center;justify-content:center}.deb.on{border-color:#17100d;background:#f3ab6e}.deb.shut{opacity:.45}.faces{display:flex;gap:8px}.dots{font-weight:700}
+.page>.go{width:100%;max-width:430px;flex:none}.gap{height:50px}.big canvas{display:block}
+.cells{display:grid;gap:6px;justify-content:center}.cell{width:54px;height:54px;display:grid;place-items:center;border:2.5px solid transparent;font-weight:700;background:#eda163}.cell.on{background:#17100d}.cell.on canvas{background:#e58d49;border-radius:50%}.cell.see{border-color:#17100d;box-shadow:inset 0 0 0 2px #eda163,inset 0 0 0 4px #17100d}.cell.shut{opacity:.55}
+.five{grid-template-columns:repeat(5,54px)}.eight{grid-template-columns:repeat(4,54px)}.six{grid-template-columns:repeat(6,46px)}.six .cell{width:46px;height:46px}
+.desc{min-height:66px;display:flex;flex-direction:column;justify-content:center;font-size:16px;max-width:460px}.desc b{font-size:18px}
+.lines p{font-size:19px;font-weight:700;line-height:1.55}.lines .blank{opacity:.5}
+@container page (min-width:700px){.eight{grid-template-columns:repeat(8,60px)}.six{grid-template-columns:repeat(9,58px)}.six .cell,.eight .cell{width:58px;height:58px}.five{grid-template-columns:repeat(5,70px)}.five .cell{width:70px;height:70px}.debs{max-width:480px}}
+.small .page{gap:2px;padding:4px 8px 8px}.small .cell{width:44px;height:44px}.small .five{grid-template-columns:repeat(5,44px);gap:4px}.small .eight{grid-template-columns:repeat(6,44px);gap:4px}.small .six{grid-template-columns:repeat(6,44px);gap:3px}.small .six .cell{width:44px;height:42px}.small .deb{min-height:44px}.small .debs{display:grid;grid-template-columns:1fr 1fr;gap:4px}.small .faces{gap:2px}.small .faces canvas{width:31px!important;height:31px!important}.small .cell canvas{width:38px!important;height:38px!important}.small .desc{font-size:15px;min-height:56px}.small .lines p{font-size:16px;line-height:1.4}.small .tabs button{font-size:14px}.small h2{font-size:21px}.small .sub{font-size:14px}.small .lead{font-size:18px;margin-bottom:4px}.small .row{font-size:14px;padding:4px 0}.small .acts{margin-top:7px}.small .big canvas{height:84px!important;width:auto!important}
+@media (prefers-reduced-motion:reduce){#card.in{animation:none}}
+
+/* A game that was made as a page: its page, inside the feed. bring.mjs puts this after the game's own style.
+   The game's safe areas are --page-top and --page-bottom: what Claude covers, and the strip for the swipe that calls the names. */
+.the-page.the-page{position:absolute;top:0;left:0;margin:0;overflow:hidden;container:page/size;contain:layout paint;touch-action:none;--page-top:var(--st,0px);--page-bottom:calc(var(--sb,0px) + 46px)}
+:host{isolation:isolate}.the-page.page-on{background:none}.page-back{position:absolute;z-index:-1;inset:0;width:100%;height:100%}.page-back[hidden]{display:none}
+.the-page.the-page[data-clear]{--page-bottom:46px}.the-page.the-page[data-clear=both]{--page-top:0px}
+/* the names lie over the picture, so everything but the picture makes room for them. The same before the first play */
+.the-page>*>:not(canvas:first-child){transition:opacity .2s}:host(.shell:is(.named,.covered)) .the-page>*>:not(canvas:first-child){opacity:0!important;pointer-events:none!important}
+.page-says{position:absolute;z-index:50;left:12px;right:12px;bottom:calc(var(--sb,0px) + 54px);max-width:460px;margin:auto;background:#fff;color:#17111f;border-radius:20px;box-shadow:0 6px 24px #0006;font:500 16px/1.45 Poppins,system-ui,sans-serif;touch-action:pan-y}
+.page-says[hidden]{display:none}.page-says>div{max-height:min(38vh,300px);overflow:auto;overscroll-behavior:contain;padding:14px 52px 14px 18px;user-select:text;-webkit-user-select:text}.page-says p{margin:0 0 9px}.page-says p:last-child{margin:0}
+.page-says>button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:#5b5468;font:600 24px/1 system-ui;cursor:pointer}:host(.shell:is(.named,.covered)) .page-says{visibility:hidden}

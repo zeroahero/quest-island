@@ -1,0 +1,16 @@
+{
+ "id": "somebody-told-somebody",
+ "name": "Somebody Told Somebody",
+ "about": "A mill in the cellar that makes news of gossip",
+ "order": 58,
+ "color": "#f2ead6",
+ "card": "Somebody Told Somebody: a gossip mill in the cellar of a small town. How it is played: tap an empty place and choose a machine; every scrap of gossip grows as it passes. Fill the three columns of the front page. A tale that grows too tall bursts. The round switch sends gossip through again. Tap a machine and then a place to move it.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-61 at 2ecbe9a"
+}

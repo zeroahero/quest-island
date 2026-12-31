@@ -1,0 +1,16 @@
+{
+ "id": "wet-paint",
+ "name": "Wet Paint, Good Morning",
+ "about": "Mix the paint before the world wakes up",
+ "order": 50,
+ "color": "#5b6275",
+ "card": "Wet Paint, Good Morning: every night a small firm of decorators paints the world again before anybody wakes, and the player mixes the colors. How it is played: tap a pot for a drop, hold it to pour, slide sideways to stir, then tap the thing in the picture to paint it with exactly what is in the bowl. The number says how near the color is, 100 is the same to any eye. Two needles on the bowl show light to dark and cold to warm beside the wanted place. Seven nights, a last morning, then four seasons. Nothing can be lost.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-28 at e862efa"
+}
