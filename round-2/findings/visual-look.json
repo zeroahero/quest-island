@@ -1,0 +1,27 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Saw live in round 2 on phone (390x844) and laptop (1280x800): Fallow Green opening duel (Pip Tansy), Pause, Camp (before and after first win, including Bram Stook), Settings, Victory, Rank up (Drip), Pick your first power, Build (including Surprise me toast test), Tour, and Book (Rivals). Did not reach live: late-game bosses/arenas, Skills modal, or the Day 401 ending screen.",
+ "notes": "Round-1 settlement status: (1) Missing cue diagrams in Settings: settled—all six icons render crisply on phone and laptop. (2) Empty laptop sides and touch-only prompts: settled—dimmed arena backdrop fills both flanks and laptop prompts now show keyboard/mouse controls ('Space or click now!', 'K', arrow keys). (3) Squashed icon in Book > Rivals: settled—the four circular progress marks render cleanly on both sizes. (4) Toast over modal headings: settled for modals—toasts clear when opening Build/Tour/Book (one minor overlap remains on laptop Camp over the rival's speech bubble). (5) Prompt sliced by Paused sheet: settled—in-duel prompt is hidden while paused. (6) Ending cloud contrast & duplicate title: settled by the new dark header plate (verified on Camp/Duel headers; ending itself not reached live). (7) Rival names with dots: settled/clarified—no truncation on reached rivals, and phase dots were moved to health-bar notches. (8) Settings icon and Rank up scrim: settled—Settings uses a sliders icon, and Rank up is now bright and celebratory with a drawn raindrop emblem. Best thing about the game now: its cohesive paper-cutout storybook identity and joyful payoff moments—especially the redesigned Rank up screen, the lively 'Hat won!' pose, and the tactile cream-and-vermilion UI. One thing I would still change: refine the laptop side-backdrop so it extends the sky, hills, and ground seamlessly without repeating a second sun and empty duel rings on the flanks (and nudge the Camp toast up slightly on 800 px laptop height so it clears the rival's speech bubble).",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "Camp (laptop 1280x800)",
+   "line": null,
+   "title": "Toast banner overlaps the rival's speech bubble on laptop Camp",
+   "scenario": "On laptop (1280x800), win Duel 1 against Pip Tansy, advance past Victory and Rank up, and pick 'Quick wrists' on 'Pick your first power'. On the resulting Camp screen, the dark-navy 'Quick wrists is on' toast appears directly over the left half of Bram Stook's speech bubble ('Sweep the yard, then sweep you.'), obscuring the rival's first taunt right when the player meets them.",
+   "pictures": [
+    "visual-look-1.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Laptop viewport backdrop (1280x800)",
+   "line": null,
+   "title": "Dimmed laptop side panels tile a duplicate sun and empty duel rings",
+   "scenario": "Open any Camp or Duel screen on laptop (1280x800). While the dimmed Fallow Green flanks are a big improvement over blank dark bars, horizontally tiling the full arena draws a faint second sun on the right flank and two empty duel circles flanking the center arena, with a sharp vertical seam where the dimmed backdrop meets the bright center strip.",
+   "pictures": [
+    "visual-look-2.png"
+   ]
+  }
+ ]
+}
