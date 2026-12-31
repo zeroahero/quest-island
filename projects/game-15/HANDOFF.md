@@ -1,6 +1,6 @@
 NOT READY
 
-Where it stands on 31 December 2026: finished by its builder and tested to its ending, then changed for the feed: a thumb that goes straight up or down does nothing in here, so it can always leave. The outside review (gemini-review/game-15) has begun, on the version before that change. Left to do: its fixes.
+Where it stands on 31 December 2026: finished by its builder and tested to its ending, then changed for the feed: a thumb that goes straight up or down does nothing in here, so it can always leave. The outside review (gemini-review/game-15) had its first round, on the version before that change; its real findings are fixed and a second round looks at the fixes.
 
 # Mouse O’Clock (game-15)
 
@@ -14,7 +14,8 @@ A mouse family moves into a broken clock.
 
 ## Who has looked at it
 
-- Only the builder so far: pictures of the screens, bots in Node, and bots in a browser. No other reviewer yet, and no person has played it.
+- Gemini, round 1: three reviewers (code, playing it, looks), 21 findings. All fixed or already gone, but for one that could not be made to happen again: a first tap on a baby name that did nothing (12 of 12 worked).
+- The builder: pictures of the screens, bots in Node, and bots in a browser. No person has played it.
 - Browser bots pressed the real buttons and drew the real gestures, with the clock sped up and reloads at awkward moments: see the numbers below.
 - Checked too: storage blocked, damaged and old saves, reduced motion, the first steps with the keyboard, hiding and showing the page.
 
