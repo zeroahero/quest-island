@@ -31,6 +31,11 @@
    "find": "S.fr[id]=(S.fr[id]||0)+.25;",
    "put": "befriend(S,id,.25,out);",
    "why": "a heart reached by using a hat on someone did not count"
+  },
+  {
+   "find": "h/1.02);VW=clamp(",
+   "put": "h/1.02,T.W/asp);VW=clamp(",
+   "why": "on a computer the town ended before the window did, with a bright strip on each side"
   }
  ]
 }

@@ -1,0 +1,2 @@
+/* a card darkens the whole room on a computer, not only the clock in the middle */
+#sheet.dim::before{content:'';position:absolute;z-index:-1;inset:0 -100cqw;background:#1a0c0688}#sheet.dim{background:none;z-index:0}

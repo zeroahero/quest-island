@@ -652,7 +652,7 @@ let clock=0,clock0=0,calm=false;const ART={pt:9,ps:0},HUDH=58;
 let TB={x:0,y:0,r:32};
 const size=()=>{W=Page.innerWidth;H=Page.innerHeight;const q=$('probe'),s=getComputedStyle(q);it=parseFloat(s.paddingTop)||0;ib=parseFloat(s.paddingBottom)||0;bot=H-ib-46;DPR=Math.min(2,window.devicePixelRatio||1)*(LOW?LOW===1?.75:.55:1);if(DPR<1)DPR=Math.min(1,window.devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
  const top=it+4,av=bot-top-HUDH,uw=T.W+24,uh=T.H*KY+64,a=Math.min(W/uw,(av-80)/uh,1.7),b=Math.min((W-86)/uw,av/uh,1.7);side=b>a*1.06;S=side?b:a;const aw=uw*S,ah=uh*S;const free=side?W-86:W,y0=top+HUDH;ox=(side&&W<700?(free-aw)/2:(W-aw)/2)+12*S;oy=y0+Math.max(0,((side?av:av-80)-ah)*.42)+50*S;
- TB.r=side&&W<700?31:34;if(side)TB={x:Math.min(W-TB.r-10,ox+(T.W+12)*S+TB.r+10),y:oy+T.H*KY*S-TB.r-6,r:TB.r};else TB={x:W-TB.r-14,y:Math.min(bot-TB.r-2,oy+(T.H*KY+14)*S+TB.r+8),r:TB.r};
+ TB.r=side&&W<700?31:34;if(side)TB={x:Math.min(W-TB.r-10,ox+(T.W+12)*S+TB.r+10),y:oy+T.H*KY*S-TB.r-6,r:TB.r};else TB={x:Math.min(W-TB.r-14,W/2+Math.max(aw/2,230)),y:Math.min(bot-TB.r-2,oy+(T.H*KY+14)*S+TB.r+8),r:TB.r};
  ATT=attic(Math.round(W*Math.min(DPR,1.5)),Math.round(H*Math.min(DPR,1.5)));PLATE.k=null;$('app').classList.toggle('tiny',bot-it<470);const R=document.documentElement.style;R.setProperty('--it',it+'px');R.setProperty('--ib',ib+'px');R.setProperty('--w',Math.min(W,520)+'px');const b2=$('trick').style;b2.left=TB.x-TB.r-4+'px';b2.top=TB.y-TB.r-4+'px';b2.width=b2.height=TB.r*2+8+'px';HUB.dirty=1};
 
 /* ---------- bits that fly about ---------- */
@@ -763,7 +763,7 @@ const drawHud=()=>{const d=M.d,x0=Math.max(8,ox-12*S),x1=Math.min(W-8,ox+(T.W+12
  if(!boss&&d.t>T.CHIME&&M.ph==='go'){const q=Math.ceil(T.CALL-d.t);txt(q>0?'Hits count more! '+q:'',mid,y+53,13,'#ffe28a')}
  /* trick */
  const G1=G[me.kit.trick],k=TB,rd=me.cd<=0;g.save();g.translate(k.x,k.y+(press.trick>clock?3:0));circ(0,4,k.r);fill('#160e22');circ(0,0,k.r);fs(rd?'#ffd35c':'#8d7d78',2.6);circ(0,0,k.r-5);line(rd?'#d8402f':'#5d5050',1.8);if(!rd){const f=1-me.cd/(G1.cd*(d.mut.includes('tricks')?.45:1));g.beginPath();g.moveTo(0,0);g.arc(0,0,k.r-6,-Math.PI/2,-Math.PI/2+TAU*f);g.closePath();g.fillStyle='rgba(255,211,92,.55)';g.fill()}else if(HV[2]!==1&&me.cd<=0){HV[2]=1;HV[3]=clock}if(!rd)HV[2]=0;const pp=clock-HV[3]<.3?1+Math.sin((clock-HV[3])/.3*Math.PI)*.16:1;g.globalAlpha=rd?1:.6;g.translate(0,-5);g.scale(1.12*pp,1.12*pp);ICON[me.kit.trick]();g.restore();txt(G1.n,k.x,k.y+k.r-13,13,INK);
- if(!side&&bot-(oy+(T.H*KY+14)*S)>58){const sx=16,sw=TB.x-TB.r-34,sy=TB.y;coil(sx,sy,sw,me)}
+ if(!side&&bot-(oy+(T.H*KY+14)*S)>58){const sx=Math.max(16,W-TB.x-TB.r),sw=TB.x-TB.r-18-sx,sy=TB.y;coil(sx,sy,sw,me)}
  else if(side){/* a wide screen has room beside the floor, across from the trick button */const x1=ox-12*S-12,sw=Math.min(230,x1-12);if(sw>=130)coil(x1-sw,TB.y,sw,me)}
 };
 let HV=[1,1,0,-9];

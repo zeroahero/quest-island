@@ -169,6 +169,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   bottom left, and Home, Like and Favorites in a column on the right, white on a soft dark fade. They go when play starts and stay away
   in a talk. Nothing changes size when they come or go. They never cover doors, signs, faces or buttons (the "full" test checks).
   Only real things there: no counts, prices, makers or tabs. More buttons go on top of the column.
+- On a computer every game fills the window from side to side (the owner's choice, 31 Dec 2026), never a phone-shaped strip in the middle. The `-desk` tests check it.
 - The big play button belongs to a game's first scene only. A game they have begun waits just as they left it, with "Keep playing".
 - Behind everything is the sky color (`--sky`), so nothing can flash white. The names hide while a room changes (`going`).
 - Each game is one folder in `games/`, found by its `game.json`. See `games/README.md`. Never keep a list of games elsewhere.

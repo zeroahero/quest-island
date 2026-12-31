@@ -88,3 +88,6 @@ kbd{position:absolute;display:none;z-index:2;font:800 13px/22px inherit;font-fam
 .act span{padding:0 3px!important;font-size:min(13px,1em)}
 /* in the wide view the hint stays above Claude's box too */
 .wide #hint{bottom:calc(26px + var(--page-bottom))}
+/* the key names stand clear of the words on the round buttons, and just under Dodge */
+#ka{right:84px;bottom:calc(174px + var(--page-bottom))}#kb{right:176px;bottom:calc(88px + var(--page-bottom))}#kd{bottom:calc(2px + var(--page-bottom))}
+.left #ka{left:84px}.left #kb{left:176px}

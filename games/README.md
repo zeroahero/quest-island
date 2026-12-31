@@ -79,6 +79,8 @@ Its `env(safe-area-inset-…)` become the space Claude covers, plus the 46 px fo
 - Nothing from the internet, no `eval`, workers or frames: Claude's app does not allow them.
 - Fill the whole screen with the picture, behind Claude's box too. Only what must be read or tapped keeps clear: leave `var(--sb)`
   free at the bottom, plus 46 px for the swipe that calls the names, and `var(--st)` at the top.
+- On a computer the picture fills the window from side to side, never a phone-shaped strip in the middle. Play may stay centred; its place goes on to both sides, and cards keep a
+  comfortable width. A phone's picture stays as it is. The `-desk` case in `tests/every.mjs` checks it, and somebody clicks through every menu at 1366x768 and 1920x1080 before it goes live.
 - Don't draw your own title or play button: the feed does. While its names show, the game's box has the class `named`. Hide low words
   then, with `:host(.shell.named)`. Before the first play it has the class `covered`.
 - Don't write lines that pretend to be Claude.

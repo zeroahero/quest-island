@@ -736,7 +736,7 @@ const bump=v=>{if(!CALM)shake=Math.max(shake,v)};
 const CS=320,chunks=new Map(),blds=new Map();
 function sized(){const w=Page.innerWidth,h=Page.innerHeight,asp=w/h,r=Math.min(devicePixelRatio||1,2),k=w+'x'+h+'x'+r;if(k===sizeKey)return;sizeKey=k;const st=document.getElementById('stage');let cw=w;
  /* A phone sees 360 units across. Wider windows see more of the town, up to its full width. */
- if(asp<=.6)VW=360;else{const vh=Math.min(780-180*clamp((asp-.5)/.9,0,1),h/1.02);VW=clamp(vh*asp,360,T.W);cw=Math.min(w,VW/vh*h)}
+ if(asp<=.6)VW=360;else{const vh=Math.min(780-180*clamp((asp-.5)/.9,0,1),h/1.02,T.W/asp);VW=clamp(vh*asp,360,T.W);cw=Math.min(w,VW/vh*h)}
  cw=Math.round(cw);WIDE=cw>=820;st.style.width=cw+'px';st.classList.toggle('wide',WIDE);cv.width=Math.round(cw*r);cv.height=Math.round(h*r);sc=cv.width/VW;VH=cv.height/sc;chunks.clear();blds.clear();document.documentElement.style.setProperty('--w',cw+'px')}
 const GCOL=[['#9fd48c','#93cb80'],['#b4cf94','#a8c587'],['#f1e0b0','#ead59f'],['#8bcb72','#7fc066']];
 function ground(cx,cy){const c=document.createElement('canvas'),X0=cx*CS,Y0=cy*CS;c.width=c.height=Math.ceil(CS*sc)+1;

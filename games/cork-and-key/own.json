@@ -20,6 +20,16 @@
    "find": "if(dt>.026)slowN++;",
    "put": "if(dt>.026&&!Page.resting)slowN++;",
    "why": "behind an open menu frames are few on purpose, and the picture must not get less sharp for it"
+  },
+  {
+   "find": "else TB={x:W-TB.r-14,",
+   "put": "else TB={x:Math.min(W-TB.r-14,W/2+Math.max(aw/2,230)),",
+   "why": "on a big computer window the button for the trick sat in the far corner and the spring meter was as long as the window"
+  },
+  {
+   "find": "const sx=16,sw=TB.x-TB.r-34,",
+   "put": "const sx=Math.max(16,W-TB.x-TB.r),sw=TB.x-TB.r-18-sx,",
+   "why": "on a big computer window the button for the trick sat in the far corner and the spring meter was as long as the window"
   }
  ]
 }
