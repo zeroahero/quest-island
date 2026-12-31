@@ -1,6 +1,6 @@
 NOT READY
 
-Where it stands on 31 December 2026: finished by its builder and tested to its ending. Left to do: an outside review and its fixes.
+Where it stands on 31 December 2026: finished, tested to its ending, and reviewed once from outside. The fixes are in. Left to do: the reviewers check them.
 
 # Exit, Pursued by a Rook (game-20)
 
@@ -12,9 +12,9 @@ Where it stands on 31 December 2026: finished by its builder and tested to its e
 
 ## Who has looked at it
 
-Only the builder, with bots and pictures. No reviewer, no person and no real phone yet, and nobody has heard the sound.
+The builder, with bots and pictures, and three Gemini reviewers (one played, one looked, one read all the code): 22 findings, nearly all real, all answered. No person and no real phone yet, and nobody has heard the sound.
 
-- Browser bots played from a new save to the ending through the page's own touch handlers (events made in the page, clock sped up), with reloads, counting five seconds of thought for each move. Final build: 390 x 844 in 43 minutes with 1 loss, 360 x 640 in 50 minutes with 2 losses, 1280 x 800 in 44 minutes with 2 losses. No page errors. They know the best move 19 times in 20, so people will need longer.
+- Browser bots played from a new save to the ending through the page's own touch handlers (events made in the page, clock sped up), with reloads, counting five seconds of thought for each move. Final build: 390 x 844 in 45 minutes with 1 loss, 360 x 640 in 41 minutes with 2 losses, 1280 x 800 in 49 minutes with 1 loss. No page errors. They know the best move 19 times in 20, so people will need longer.
 - Rules in Node, eight seconds a move: average player 71 to 84 minutes, 0 to 2 losses. Skilled 62 to 66, 0 to 1. Careless 92 to 115, 4 to 5.
 - About 430 praised moves were checked with a deeper search: none was praised wrongly.
 - In a throwaway copy of the real feed, with real touches at 390 x 844 and 360 x 640: a swipe up left at once from play, with somebody picked, from a lit square (nobody moved), from the bench, the playbill and its tabs, a result, its button, and every page of the ending.
@@ -26,7 +26,7 @@ Only the builder, with bots and pictures. No reviewer, no person and no real pho
 - Sound was written, never listened to.
 - Ten to fifteen fights are long for a slow player. The longest are "He has a second hat", "Damp costumes" and "Tough crowd". Smaller casts in `SHOW` shorten them.
 - The new actors' moves are shown by the squares that light up and by a drawn hand, not by words. The Cast tab says them in one line. Nobody has tried whether that is enough for the Understudy and the Agent.
-- A move can't be taken back past a reload.
+- After a reload only the last twelve moves of a fight can be taken back, and a small position starts again.
 
 ## What must not change
 
@@ -53,7 +53,7 @@ Page.own({save:keep,button:'#snd',muted,mute:()=>setMute(!meta.mute),still:()=>t
 
 with `"uses": ["keep","setMute","muted","mode","told"]`.
 
-**Swipes:** `still:()=>true`, so a flick up or down changes games at any moment. A touch lets go by itself after 8 px up or down within its first 250 ms, and on `pointercancel`; `letGo()` puts back what its first touch did. Moves happen when the finger lifts.
+**Swipes:** `still:()=>true`, so a flick up or down changes games at any moment. A touch lets go by itself after 8 px up or down within its first 250 ms, and on `pointercancel`. An actor who is held longer, or pulled sideways, can be dragged to a lit square. `letGo()` puts back what its first touch did. Moves happen when the finger lifts.
 
 **The strip at the bottom:** outside the feed the game keeps 46 px free above the safe area. With `data-feed` on the page it doesn't, because the feed's safe area already counts them.
 

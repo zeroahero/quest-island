@@ -11,7 +11,14 @@ for (const n of ['save', 'pause', 'resume']) if (!new RegExp('function ' + n + '
 const a = s.indexOf('/* SIM'), b = s.indexOf('/* END SIM */');
 if (a < 0 || b < a) bad.push('the rules are no longer kept apart from the drawing');
 else try {
-  const G = new Function(s.slice(a, b) + ';return{SHOW,CAST,START,evening,yours,theirs,think,pick,setBeat,depthFor,legal,rng}')();
+  const G = new Function(s.slice(a, b) + ';return{SHOW,CAST,START,evening,yours,theirs,think,pick,setBeat,depthFor,legal,rng,PUZ,setup,make,gen,landing,WIN}')();
+  /* no small position comes twice in one scene, and none is asked for that isn't there */
+  G.SHOW.forEach((sc, i) => { if (!sc.b) return; const n = sc.b.map(e => typeof e[0] === 'string' ? e.join() : e[1]); if (new Set(n).size < n.length || sc.b.some(e => typeof e[0] === 'string' && e[1] >= G.PUZ[e[0]].length)) bad.push('scene ' + i + ' repeats a position'); });
+  /* the warning looks at where somebody stands once the stage has moved too */
+  const door = G.setup(['..l..', '.....', '..R..', '.....', '..L..'], { doors: [10], n: 3 }), tide = G.setup(['..l..', '.....', '..R..', '.....', '..L..'], { wave: [2], n: 3 });
+  if (G.landing(door, 12 * 64 + 10) !== -1) bad.push('no warning before a trapdoor'); if (G.landing(tide, 12 * 64 + 11) === 11) bad.push('the warning forgets the wave');
+  /* a bear may run through both rival Leads at once */
+  if (!G.gen(G.setup(['l.l.E', '.....', '..L..']), 1).some(m => m & G.WIN)) bad.push('the bear can not take two Leads');
   // every small position has one answer and no other
   let n = 0;
   G.SHOW.forEach((sc, i) => sc.b && sc.b.forEach((_, j) => {
