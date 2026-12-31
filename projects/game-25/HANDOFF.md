@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # Sorry About the Town (game-25)
 
@@ -18,7 +18,7 @@ A small beast, a cardboard village, no brakes.
 
 - The builder's bots only, so far. One plays the real page with real touches, reloads and swipes; it reached the ending on 390 x 844, 360 x 640 and 1280 x 800, and went on from a new egg. Simulated players (careless, average, skilled) reached the ending in 11 to 28 days, about 27 to 54 minutes.
 - 416 broken saves, blocked storage and five window sizes were tried: no errors.
-- Gemini, one round with three reviewers: one read the code, one played, one judged how it looks. 24 findings; all were judged against the code, and fixed or answered. A second round has been asked for. The reviewer who played saw the first two days.
+- Gemini, two rounds with three reviewers: one read the code, one played, one judged how it looks. The first found 24 things. The second found those put right and five smaller ones, which are fixed too: the first tap on the moon was lost on a slow phone, parts changed before the first move were not worn, a drag on a button could press it, and the small pictures of the parts and the size on the tape were hard to read. Those last five fixes were tested by the builder, not seen by Gemini. The reviewers did not play every place.
 
 Nobody has played it on a real phone or listened to its sound. Please do both before it goes live.
 
