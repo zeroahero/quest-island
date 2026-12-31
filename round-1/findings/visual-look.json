@@ -1,0 +1,82 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Reviewed Hollowlight Camp from the three staged pictures and live captures on phone (390x844) and laptop (1280x800), covering Day 1 gameplay (chopping, feeding fire, Fire 2), Night 1 with lantern and lost camper, Pause, End-trip confirm, Reset confirm, Trip over, Cabin (Next trip and Upgrades), and Book (Friends, Woods, The Hush, Goals). Dawn gift picker, later-night Mother Moth/Hush encounters, and story sheets were seen only in staged-1/2/3; did not reach final dawn/victory, Night 3+ live, Whispering woods, or the Book Keepsakes/Creatures tabs.",
+ "notes": "Three changes that would lift the look the most: (1) Expand the playable camera and HUD framing on laptop (1280x800) instead of letterboxing the game into a narrow 500px phone strip with 60% blank navy margins, and show keyboard hints on desktop. (2) Give transitions and menus clean visual ownership: hide or dim the live gameplay HUD and tutorial banner during Trip over and Dawn sheets, let full-height Cabin/Book views fill the screen cleanly without a peeking HUD sliver, and coordinate top-half notification/day-banner stacking so spark toasts, 'Day N' titles, and speech bubbles never collide. (3) Tighten UI legibility and polish: brighten unfilled upgrade/goal dots and Dawn 'Common' rarity labels for comfortable contrast, add a subtle icon to the lantern bar and clearer distinction between the two stacked Fire bars, and add a soft bottom fade on scrollable Cabin/Book lists so cards are not hard-sliced in half.\n\nScreens seen live (phone & laptop): Day 1 start and gameplay (feeding fire, chopping, Fire 2), Night 1 (lantern cone, pale eyes, lost camper), Pause, End-trip confirmation, Reset-all confirmation, Trip over summary, Cabin (Upgrades, Next trip), Book (Friends, Woods, The Hush, Goals). Screens seen only in staged pictures: Dawn gift picker, Mother Moth / Hush / later camp upgrades, 'The missing light' story sheet. Screens not seen: Final dawn / victory screen, Whispering woods, Book Keepsakes and Creatures tabs, and live Dawn/Night 2-6.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "laptop-start (1280x800)",
+   "line": null,
+   "title": "Laptop viewport is pillarboxed into a narrow phone strip with over 60% blank margin",
+   "scenario": "Left and right thirds of the 1280x800 laptop screen (open the game at 1280x800). Roughly 390px on each side is solid empty dark navy while the forest, trees, and mushrooms are hard-cropped to a ~500px vertical column in the middle, and the tutorial banner still reads 'Drag to move'. On a laptop this feels like an unadapted phone view rather than a finished desktop experience and constricts the player's view of the surrounding woods.",
+   "pictures": [
+    "visual-look-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "staged-3.png (day transition & notifications)",
+   "line": null,
+   "title": "Top-half banners, spark toasts, world title, and speech bubbles stack and collide",
+   "scenario": "Upper-center of the middle and right panels in staged-3.png (entering a new day while completing camper goals). Two cream spark-reward toasts ('Bring 1 lost camper home +5 sparks', 'Bring 8 lost campers home +15 sparks') sit directly over the 'Day 1 / Howling woods' banner, with the objective pill above and a camper speech bubble ('Soup fixes most things.') right below. Even without toasts (right panel), the brown-outlined 'Day 1' text sits directly over brown camp benches and blends in. Celebratory moments become cluttered and hard to read.",
+   "pictures": [
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "phone-ended / phone-cabin (Trip over, Dawn, Cabin, Book)",
+   "line": null,
+   "title": "Live gameplay HUD stays bright over end-of-trip/dawn sheets and peeks above Cabin and Book",
+   "scenario": "Top 15% of visual-look-3.png ('Trip over' after ending a trip, and similarly on Dawn in visual-look-6.png): the active Fire bar, hearts, resources, sound/pause buttons, and 'Drag to move. Carry your logs to the fire' prompt remain bright and un-dimmed above the summary sheet. In Cabin (visual-look-4.png) and Book (visual-look-9.png), a ~50px dimmed sliver of the gameplay HUD peeks out above the sheet's rounded top edge. This undermines the sense of transition and makes full-height screens look slightly misaligned.",
+   "pictures": [
+    "visual-look-3.png",
+    "visual-look-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Cabin Upgrades, Book Goals, and Dawn gift picker",
+   "line": null,
+   "title": "Low-contrast tier dots and 'Common' rarity labels on dark-navy cards",
+   "scenario": "Inside Cabin Upgrades (visual-look-4.png) and Book Goals (visual-look-5.png), the unfilled rank dots next to titles ('Good gloves', 'Dry store', 'Fell 20 trees', etc.) are near-black circles on a dark-navy card and are barely visible. In the Dawn gift picker (left panel of visual-look-6.png), the 'Common' rarity label above each gift title is muted slate-blue on dark navy with very low contrast. Players have to squint to read progression ranks and gift tiers.",
+   "pictures": [
+    "visual-look-4.png",
+    "visual-look-5.png",
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "phone-feed-fire (gameplay HUD)",
+   "line": null,
+   "title": "Ambiguous HUD meters: unlabeled lantern bar and two stacked bars under Fire",
+   "scenario": "Top HUD bar of visual-look-7.png (Day 1 after feeding 4 logs). The Fire panel displays 'Fire 1' and '4 / 7 wood' above a thick orange bar (fire warmth/fuel) and a thin teal bar below it (wood progress) with no icon or label tying each bar to its meaning; beside the hearts, the lantern oil bar is a plain cream capsule with no lantern icon. New players cannot immediately tell which Fire bar tracks wood or what the middle cream bar represents until nightfall.",
+   "pictures": [
+    "visual-look-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Cabin Upgrades, Cabin Next trip, and Book",
+   "line": null,
+   "title": "Scrollable cards are hard-clipped by bottom footers, and Book entries lack silhouettes",
+   "scenario": "Bottom of the scrollable lists in Cabin Upgrades (visual-look-4.png, 'Old map' and its '70' button sliced cleanly in half by the 'Next trip' footer), Cabin Next trip (visual-look-8.png, 'Tinker' description cut across text by 'Start the trip'), and Book (visual-look-9.png). In Book > Friends, all 10 undiscovered entries are identical text-only cards without silhouettes or icons. Hard-sliced text looks slightly unfinished and misses a chance to showcase the game's charming character art.",
+   "pictures": [
+    "visual-look-4.png",
+    "visual-look-8.png",
+    "visual-look-9.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "phone-feed-fire (gameplay camp & resource pill)",
+   "line": null,
+   "title": "Camper stands directly inside the campfire flames, and wood icon crowds its counter",
+   "scenario": "Center of visual-look-7.png (walking straight up to feed the fire): the camper overlaps directly on top of the burning campfire pit rather than stopping at the stone ring. In the top-right resource pill of the same screenshot, the brown log icon touches the number ('0', '4', '6') with zero gap, unlike the tin can and glow orb icons beside it which have clean spacing.",
+   "pictures": [
+    "visual-look-7.png"
+   ]
+  }
+ ]
+}
