@@ -16,10 +16,11 @@ Mix the ore, then hammer what comes up.
 
 ## Who has looked at it
 
-- No outside reviewer yet. That is why the first line says NOT READY.
-- A bot that taps the real page, with the clock sped up, reached the ending at 390 x 844, 1280 x 800 and 360 x 640 (50 points taken at the top, 140 at the bottom), went on after it, and was reloaded 3 times in each run. No page errors, nothing served was lost.
+- Gemini, 31 December 2026, one round on the code and on still pictures with a sped-up recording. It did not play the game, and it has not seen the fixes. Of 14 findings, 10 were real, 2 partly right and 2 wrong. The rule faults now have a line in `test/check.mjs`. A second review, by playing it, is still running, so the first line says NOT READY.
+- A bot that taps the real page, with the clock sped up, reached the ending at 390 x 844, 1280 x 800 and 360 x 640 (50 points taken at the top, 140 at the bottom), went on after it, and was reloaded 3 or 4 times in each run. No page errors, nothing served was lost.
 - In a copy of the feed, at 390 x 844 and 360 x 640: real touches swiping up left the game from the pot, the hammering, the counter, the book, the rock and the ending, and it was as before on return. The feed's own tests for sound, saves, wandering taps and a computer window passed too.
 - Mouse, keys, five damaged saves and blocked storage: no errors.
+- With a real mouse at 1280 x 800 and 1920 x 1080: the first piece, the rock, a mixed order, every page of the book and free making.
 - Pictures looked at from 360 x 640 to 1920 x 1080.
 - Nobody has played it on a real phone or listened to its sound.
 
