@@ -2,4 +2,73 @@ NOT READY
 
 # Heating Included (game-56)
 
-First playable version, whole game to the ending. Gemini has not seen it yet. See README.md for how it plays.
+A dragon in the cellar heats the flats.
+
+**How it plays:** hold on somebody who is cold: the dragon breathes in and the warmth climbs. Let go in the stripe of gold. Tap an open window to shut it, tap the dragon when he needs you. On flights, hold to climb, slide sideways to steer. Keys: arrows choose a room, Space (hold and let go), W window, P pat, M sound, Esc.
+
+**In it:** 34 evenings in 8 parts of the house with a rule each, 24 tenants with three lines and a gift, 5 dragons, 7 night flights, 7 repairs, 8 things in the coal, 9 things carried home, an ending, and after it a new egg or more evenings.
+
+## Run it and test it
+
+- Open `projects/game-56/game/index.html` in a browser. Nothing to install, and nothing comes from the internet.
+- Quick check: `node projects/game-56/test/check.mjs`. It also plays all 34 evenings with the rules alone.
+- Then play it by hand: a fresh start at 390 x 844 and at 1280 x 800, a reload in the middle, and the sound button.
+
+## Who has looked at it
+
+- Only the builder's bots and pictures so far. Gemini has not seen it. Nobody has played it on a real phone or listened to its sound.
+- A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, chose more evenings after it, and was reloaded about 40 times in each run. No page errors, nothing saved was lost.
+- Real touches in a copy of the feed, at 390 x 844: a swipe up left the game as the first touch, from seven moments of an evening, in the middle of a hold and from the card after an evening. Coming back, everything stood as it was. Not tried there: a flight, the house book and the ending.
+
+## How long it is
+
+45 whole games, three for each of the five dragons by each kind of simulated player, with 9 seconds counted between evenings. Every one reached the ending:
+
+| Player | Average time to the ending, by dragon | Evenings tried again | Longest wait for somebody to fall asleep |
+| --- | --- | --- | --- |
+| Skilled | 40 to 41 minutes | none | 26 seconds |
+| Average | 41 to 42 minutes | none | 28 seconds |
+| Careless | 48 to 61 minutes (longest game 80) | 0 to 5 | 42 seconds |
+
+A player who holds at random got to the 10th evening in over two hours, in an earlier tuning. The bots see every temperature exactly; real people will be slower.
+
+## What is still weak or broken
+
+- Never tried on a real phone or by ear.
+- The average bot never fails an evening, so it may be easy for a practised player; the third candle is the harder aim.
+- A reload drops the evening or flight in progress.
+- In one time through, not every tenant tells the third story. More evenings after the ending do it.
+
+## What must not change
+
+- The save key, `v: 1`, the ids of tenants, foods and repairs, and the order of evenings and finds: saves refer to them.
+- No up or down input, no scrolling. The house book has pages, turned with buttons or a slide sideways.
+- A finger that moves 8 points up or down in its first quarter of a second is a swipe and is let go. Later a hold stays however the thumb drifts, and `pointercancel` ends it. Either way the breath comes back and no puff is sent.
+- An evening whose touch was taken away stands still (`still`) until the next touch.
+- First-time hints are a drawn hand, never sentences.
+- Nobody is harmed by cold. An evening that is tried again gets milder each time.
+
+## Notes for moving it into the app
+
+One HTML file: styles, markup, then one script inside a single function, so nothing is global. No libraries, images or network.
+
+- It came through `games/bring.mjs` in a trial, untouched by hand. Nothing of the trial is on `main`.
+- `own.js`: `Page.own({save, button:'#snd', muted:()=>!!B.mute, mute:()=>setMute(!B.mute), still:()=>true, rest:()=>panel?48:0, tell:told})`. It is safe with `still`.
+- In `own.json`, `uses` was `save`, `setMute`, `B`, `panel` and `told`.
+
+## Layout of the script, in order
+
+1. **Rules**, from `/* SIM` to `/* END SIM */`: `evening(B)` makes an evening, `press`, `release`, `cancel`, `shut` and `pet` are all a player can do, `step` moves it on by 1/60 s, `settle` writes it into the book. `flight` and `fly` are the night flights. `B` is what is saved, `S` the evening, `S.ev` the events, which must be emptied.
+2. **Drawing**: the colours of warmth, `person`, `PROP`, `dragon`, `food`.
+3. **The picture**: `layout`, `bake` (everything that stands still), the heat grid (`spread`), rooms, flight.
+4. **Sound**: `SND`, and `music`, in which each warm tenant plays a part.
+5. **State, events, cards (`CARD`), the ending, touch, keys, the hand (`teach`), the loop.**
+
+## Saving
+
+`heating-included-1` in `localStorage`, always in try/catch, with `v: 1`. The sound setting is `B.mute`. A damaged save is repaired or starts afresh.
+
+## Putting it away and bringing it back
+
+- `pause()` saves, stops the loop and suspends the sound. `resume()` starts the loop again. Both can be called twice without harm.
+- Listeners outside the game's own elements: pointerdown, pointermove, pointerup, pointercancel, keydown, keyup, blur, resize and pagehide on `window`, visibilitychange on `document`, change on the reduced-motion query.
