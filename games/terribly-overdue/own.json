@@ -1,0 +1,16 @@
+{
+ "from": "game-21",
+ "name": "Terribly Overdue",
+ "about": "Run from wild library books, carry friends out",
+ "order": 22,
+ "color": "#f3d9a6",
+ "card": "Terribly Overdue: A paper page runs through a library where the overdue books have gone wild, and carries fallen friends out. How it is played: the page runs by itself. Tap to leap, hold to slide low, slide a thumb sideways to steer and take corners. Scoop up friends and carry them to a lamp: the taller the tower on the back, the more it pays and the slower the run. There are 24 rounds on 6 floors, each floor with a boss, then night shifts.",
+ "uses": [
+  "save",
+  "mute",
+  "setMute",
+  "tell",
+  "mode",
+  "go"
+ ]
+}
