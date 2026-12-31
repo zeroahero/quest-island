@@ -1,0 +1,3 @@
+This is the second round for Peas at Large. You reviewed the version before. The builder says these were changed: Escape now does what the card's own button does; peas in a 10-for-1 label come back at once when no others are left; golden tins count as sauces; one golden tin per stocktake shelf; the best crowd is measured every step; a pea can't go through the same label twice (`gz`). change.diff shows the changes since the last round.
+
+First check each finding you reported: is it really gone, and did the change break something near it? Then look for anything new. Report only what is wrong now, worst first, with exact steps and what you saw. Say in the notes which of your earlier findings are gone and which are not.
