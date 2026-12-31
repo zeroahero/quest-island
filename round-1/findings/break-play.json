@@ -1,0 +1,48 @@
+{
+ "reviewer": "break-play",
+ "summary": "Played Wickling Hollow on upright phone (390x844) and laptop (1280x800), covering starter hatching, all five early minigames (Throw and fetch, Bath time, Hide and seek, Snack time, Nap time), wishing and hatching a second Dew egg (including a twilight coat), evolving a creature to Sprout, buying Care kit upgrades (Growing tea, Picnic blanket), arranging burrow furniture, claiming a Board request, and stress-testing reloads, app switching, resizing, double-taps, keyboard controls, and localStorage recovery. Did not reach unlocking Tidepool cove (260 pips) or higher map zones, The Fair (after 8 games), combining three fully grown creatures into a glowing form, or lighting the Great Tree.",
+ "notes": "1. Starter reveal (phone): Landed immediately on Thistlewug with 15 pips and a single yellow 'Take Thistlewug home' button; it was completely clear I should tap it. 2. Burrow home screen: Saw the top goal 'Pick something to do together' (20 pips) and three large activity cards ('Throw and fetch', 'Hide and seek', 'Bath time'); clearly meant to pick an activity. 3. Throw and fetch: Prompt 'Pull back, aim ahead, let go' made the slingshot clear, though I was briefly unsure how fast the target moved and how hard to pull back; after the first throw turned a bottom-left dot into a grey star, I was unsure whether that meant a miss or a partial hit. 4. First feeling of doing well: Finishing Throw and fetch showed Thistlewug jumping happily with 1 gold star, '+10' pips (total jumping from 15 to 45), and the Hatchling growth bar advancing. 5. Bath time & evolution: Scrubbing mud off Thistlewug felt immediately intuitive, and finishing evolved Thistlewug into a Sprout with a new purple tuft. 6. Eggs sheet: Tapped 'Eggs', saw a waiting Dew egg with transparent odds and a wish mechanic, wished for a silhouette to double its chance, rubbed the egg to warm it up, and hatched a second Thistlewug in a twilight coat.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Laptop minigame start screen (Throw and fetch, Bath time, Nap time, Snack time)",
+   "line": null,
+   "title": "'Touch to start' prompt overlaps and is cut off by the top banner and timer bar on laptop",
+   "scenario": "Open the game on a laptop viewport (1280x800), start any minigame (e.g., Nap time, Bath time, Throw and fetch, or Snack time), and wait about 1 to 1.5 seconds without clicking. Saw: The 'Touch to start' prompt text renders directly behind the top instruction pill and is sliced horizontally through the middle by the yellow timer bar (and still says 'Touch to start' on a mouse/keyboard laptop). Expected: The start prompt should sit cleanly below the timer bar with clear spacing, just as it does on phone (390x844), and ideally use device-appropriate wording.",
+   "pictures": [
+    "break-play-1.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Bath time minigame with Mossop",
+   "line": null,
+   "title": "Partially scrubbed mud spots blend into Mossop's brown fur",
+   "scenario": "With Mossop as lead creature, start Bath time and scrub across Mossop until only one or two mud spots remain partially faded. Saw: The warm brown mud blobs have very low contrast against Mossop's warm brown body, making faded remnants near the cheek and chin hard to spot while the timer drains. Expected: Mud spots should have enough contrast (e.g., darker/cooler mud tone or a subtle outline/sheen) to remain clearly visible on brown-coated creatures.",
+   "pictures": [
+    "break-play-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Creatures and Burrow bottom sheets",
+   "line": null,
+   "title": "Tab bar and Close button jump vertically by over 400 px when switching tabs",
+   "scenario": "On phone (390x844), open the Creatures sheet (tab bar 'Mine | Book | Glow' sits at y=608), tap 'Book' (sheet grows taller and tab bar jumps up to y=272), then tap 'Glow' (sheet shrinks and tab bar jumps down to y=690). The same vertical jump occurs in Burrow between 'Care kit' (y=330) and 'Things' (y=272). Saw: The tab bar and Close button jump out from under your thumb/cursor on every tab switch. Expected: A consistent sheet height (or a fixed-position header/tab bar) while switching tabs within the same sheet."
+  },
+  {
+   "severity": "low",
+   "file": "Minigame results and Snack time",
+   "line": null,
+   "title": "Doing nothing until timeout still awards 1 gold star and pips, and Snack time has no penalty for wrong taps",
+   "scenario": "Start Snack time and wait without clicking anything until the timer runs out; alternatively, start Snack time and rapidly tap all four food plates in order without looking at the thought bubble. Saw: Zero input still awards 1 gold star, 'Nice try', +9 pips, and creature growth progress; blindly tapping all four plates in Snack time feeds the matching snack with no penalty or cooldown for wrong plates. Expected: While keeping the game cosy, doing zero actions or spamming wrong plates should either give reduced/no star credit or brief feedback/cooldown so playing intentionally feels meaningfully rewarded."
+  },
+  {
+   "severity": "nit",
+   "file": "Post-minigame results and egg reveal pip counter",
+   "line": null,
+   "title": "Goal completion bonus pips are added to the total without being shown on the summary card",
+   "scenario": "Complete a minigame that simultaneously finishes the top goal (e.g., first Throw and fetch completing 'Pick something to do together' for 20 pips), or hatch the second egg completing 'Hatch your second egg' for 30 pips. Saw: The summary card shows only '+10' while the pip counter jumps from 15 to 45 (or jumps from 79 to 109 on the egg reveal), and the brief top toast is easy to miss. Expected: A small line or badge on the summary card showing the goal bonus (e.g., '+20 goal') so the new total immediately makes sense."
+  }
+ ]
+}

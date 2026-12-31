@@ -1,0 +1,55 @@
+{
+ "reviewer": "code",
+ "summary": "Read all 983 lines of game/index.html (both the simulation rules up to /* END SIM */ and the rendering, audio, save/load, UI, and input shell). Did not inspect the staged pictures, other reviewer briefs, or tools/look.py.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 815,
+   "title": "Completed Book page badge appears on the Board nav button instead of Creatures",
+   "scenario": "When the player meets all 6 kinds for any egg, ready() adds pageDone(S,k) to d.board instead of d.crew. A red notification dot appears on the Board button, where there are no book pages to claim, and stays stuck there until the player opens Creatures > Book and taps Claim; meanwhile, Creatures shows no badge for the ready page reward."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 922,
+   "title": "Opening a new place can duplicate a game card in the home dock",
+   "scenario": "After waking a path keeper in endGame(), off[0] is overwritten with the newly unlocked place's game, and then if (off[1].id === off[0].id) off[1] = off[2]. If offers(S) had placed the new game in off[1], off[2] is copied into both off[1] and off[2]; if offers(S) placed the new game in off[2], it is never checked and appears in both off[0] and off[2]. Returning home shows two identical activity cards among the three choices."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 830,
+   "title": "Switching the lead creature freely rerolls offers and forces triple-pay gold games",
+   "scenario": "After 6 games (S.cares > 5), calling setLead() via Creatures > Mine > Play together (or the Play with chip) re-runs offers(S), which rolls the 21% gold chance and increments S.goldGap each time. A player can switch leads a few times between games to guarantee a 'Pays triple' card (3x pips, 2x growth) on every single run."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 304,
+   "title": "Growing-biscuits little find can trigger when no creature can grow, yielding nothing",
+   "scenario": "When the lead creature is already Grown/Glowing/Aurora and no other creatures are still growing (buddies(S) is empty), find() can still roll 'treat' (36% of finds). It resets S.findGap to 0 and the result screen announces '<name> found growing biscuits for everyone', but grow() returns null for every creature so the player receives no reward."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 895,
+   "title": "Starting again while arranging the burrow leaves arrange mode stuck on",
+   "scenario": "If the player enters Burrow > Things > Arrange the burrow (setting arr = true), then opens the Menu and confirms 'Start again', arr is never reset to false. After hatching the first egg and tapping 'Take ... home', the home screen opens in arrange mode with the goal bar and three game cards hidden and the nav bar replaced by 'Done arranging'."
+  },
+  {
+   "severity": "nit",
+   "file": "game/index.html",
+   "line": 927,
+   "title": "Result screen combine button can mislabel a Glowing trio after growing a regular creature",
+   "scenario": "In resCare(), tri checks trios(S).find(t => t.c.length > 2 && up.some(q => q.c.s === t.s && q.b === 3)) without checking t.t === 0. If the player already has 3 Glowing creatures of a kind and raises a regular one of the same kind to Grown, the result screen shows 'Combine three <Name>s' (without 'glowing') and opens the Aurora combine view for the three Glowing creatures."
+  },
+  {
+   "severity": "nit",
+   "file": "game/index.html",
+   "line": 891,
+   "title": "Visitor swap meter shows pointer in the yellow zone for valid single-creature swaps",
+   "scenario": "The swap meter's green band ends at 84% (corresponding to b = 1.7 * a), and the prompt says 'The pointer needs to sit in the green', but judge() (line 330) accepts a single offered creature up to b <= 2.2 * a as 'fair'. Offering one creature worth 1.7x-2.2x of the visitor's creature places the pointer in the yellow zone while the visitor accepts and Swap is enabled."
+  }
+ ]
+}

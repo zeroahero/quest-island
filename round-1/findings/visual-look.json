@@ -1,0 +1,112 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Reviewed all four staged screenshots and played live on both phone (390x844) and laptop (1280x800), covering the opening hatch reveal, Burrow home, Arrange the burrow mode, Menu, Eggs, Creatures (Mine, Book, Glow), Map, The Great Tree sheet, Care kit/Things/Rooms sheets, The board, four starter minigames (Throw and fetch, Hide and seek, Bath time, Nap time), and the post-game Results screen. Did not reach Snack time or later-biome minigames (such as Steam lift, Mushroom choir, or Wave riding beyond staged-1), the Fair event, Tock visitor dialogue, or live Glowing/Great Tree lighting/Everglow awakening sequences beyond staged-1 through staged-4.",
+ "notes": "Overall art direction is cohesive, warm, and genuinely charming—the rounded vector creatures, soft storybook palettes, and clear card hierarchy give Wickling Hollow a distinct look of its own. The three changes that would lift the look the most are: (1) Fix the laptop layout and framing—reposition the minigame 'Touch to start' prompt so it never collides with the top banner/timer, and frame the portrait playfield on 1280x800 with a subtle illustrated border, warm vignette, or ambient backdrop instead of flat empty dark-purple sidebars covering 60% of the screen. (2) Elevate the big celebration moments—extend the hatch/legendary sunburst rays past the viewport edges (with a soft radial fade), remove stray floating root strokes from the reveal background, and give the Great Tree's unlit lanterns clear warm silhouettes and balanced spacing so the overarching goal feels iconic. (3) Polish modal and canvas alignment details—add a soft dimming scrim behind bottom sheets so background pills don't compete or look sliced off, align the 'Arrange the burrow' selection rings to each furniture footprint, and clip the Bath time tub staves cleanly inside the barrel outline. Screens seen live (phone & laptop): First hatch reveal, Burrow home, Menu, Eggs, Creatures (Mine, Book, Glow), Map, The Great Tree sheet, Care kit, Things, Rooms, Arrange the burrow, The board, Throw and fetch, Hide and seek, Bath time, Nap time, and Results. Screens seen only in staged pictures: Wave riding (staged-1), later-stage Burrow with Tock/Fair/Steam lift/Mushroom choir (staged-1), Tidepool/Ember eggs and 3-star sprout results (staged-2), Dame Cinder 'Still dozing' and Glowing Clovermump combine reveal (staged-3), and Everglow legendary awakening (staged-4). Screens not seen: Snack time live, Steam lift, Mushroom choir, other late-biome minigames, Fair event screen, Tock dialogue, and the live Great Tree lantern-lighting animation.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Minigame start screens on laptop (1280x800)",
+   "line": null,
+   "title": "'Touch to start' prompt collides with the top instruction pill and yellow timer bar on laptop",
+   "scenario": "Top center of Throw and fetch, Hide and seek, and Nap time when opened on laptop (1280x800). The yellow 'Touch to start' text is positioned too high, tucking directly behind the bottom of the dark instruction banner and getting sliced straight through the middle by the yellow timer bar. This makes the start prompt mangled and hard to read on every minigame before play even begins.",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Hatch reveal & Everglow awakening (phone 390x844 and staged-4)",
+   "line": null,
+   "title": "Sunburst rays chop off in flat edges mid-screen during hatch and legendary reveals",
+   "scenario": "Upper third of the hatch reveal screen on phone (390x844) and the legendary 'Everglow is awake' reveal (staged-4). The rotating sunburst rays terminate abruptly along a circular arc well below the top of the viewport, leaving a dark purple gap above flat-ended ray polygons, while stray dark curved root strokes float around the pedestal edges without burrow context. Because hatching and waking Everglow are the game's marquee celebration moments, seeing finite ray polygons cut off mid-sky makes them look unfinished instead of radiant.",
+   "pictures": [
+    "visual-look-3.png",
+    "visual-look-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Laptop viewport framing (1280x800, all screens)",
+   "line": null,
+   "title": "Over 60% of the laptop screen is flat, unframed solid dark-purple sidebars",
+   "scenario": "Left and right thirds of the 1280x800 laptop viewport (~390px on each side of the ~495px portrait column) across every screen, including the Burrow, Map, Minigames, and Results. There is no subtle frame, shadow, or ambient background texture, so bright daylight scenes end in harsh vertical cuts against a blank void, making the laptop version feel like an unadapted phone column rather than a finished dual-platform game.",
+   "pictures": [
+    "visual-look-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Arrange the burrow mode (phone & laptop)",
+   "line": null,
+   "title": "Yellow selection rings float vertically above floor items instead of framing them",
+   "scenario": "Center of the Burrow floor after opening Burrow -> Things -> 'Arrange the burrow'. The bright yellow circular drag indicators sit vertically shifted above the flat Leaf bed and Moss rug—floating in empty air (and forming a halo over the creature's head) rather than surrounding each item's footprint. This makes the drag target ambiguous and the arranging mode look misaligned.",
+   "pictures": [
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Bath time minigame (phone & laptop)",
+   "line": null,
+   "title": "Wooden tub vertical stave lines poke outside the bottom edge of the barrel",
+   "scenario": "Lower center of the Bath time ('Scrub off the mud') screen on both phone and laptop, directly beneath the bottom beige hoop of the wooden tub. Roughly eight vertical brown stave lines extend past the curved lower outline of the tub like jagged bristles, breaking the otherwise clean vector illustration right in the center of the scene.",
+   "pictures": [
+    "visual-look-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Map screen — The Great Tree (phone & laptop)",
+   "line": null,
+   "title": "Unlit lanterns on the Great Tree blend into the dark foliage and clump unevenly",
+   "scenario": "Top center of the Map screen inside the Great Tree canopy. The six unlit lanterns are dark charcoal ovals against dark teal-green leaves with very low contrast, and the leftmost two lanterns nearly touch while the right side has a wide gap. Because lighting the Great Tree is the game's overarching goal, unlit slots should read immediately as waiting lanterns rather than dark berries blending into the leaves.",
+   "pictures": [
+    "visual-look-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Results (laptop), Hide and seek (phone & laptop), and Nap time (phone)",
+   "line": null,
+   "title": "HUD stars and progress indicators overlap background window and meadow flowers",
+   "scenario": "On the laptop Results screen (upper right of the play column), the third unlit star overlaps the bright round burrow window and tints the glass; in Hide and seek (lower center, beneath the three bushes), the three pale translucent progress dots have weak contrast against the green grass and collide with white daisies; and in Nap time on phone, the 'Sleepy' meter crosses over the round window. These overlaps add clutter and make progress harder to read at a glance.",
+   "pictures": [
+    "visual-look-9.png",
+    "visual-look-10.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Bottom sheets — The Great Tree, Eggs, Menu, Burrow, Board",
+   "line": null,
+   "title": "Bottom sheets open without a dimming backdrop, leaving bright background UI sliced at the top edge",
+   "scenario": "Upper half of the screen whenever a bottom sheet opens—most noticeably on 'The Great Tree' sheet over the Map (where the 'Ember springs' pill is sliced cleanly in half by the sheet's top border) and on 'Eggs' in staged-2 (where a dark completion toast collides directly over the bright quest banner behind the sheet). Without a soft scrim, inactive background elements compete for attention with the active sheet.",
+   "pictures": [
+    "visual-look-11.png",
+    "visual-look-12.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Dame Cinder 'Still dozing' screen (staged-3, left panel)",
+   "line": null,
+   "title": "Stray blue-grey artifact pokes out beneath Dame Cinder's body",
+   "scenario": "Lower center of the left panel in staged-3, directly under the bottom edge of Dame Cinder's brown body just above the word 'dozing' on the cream card. A small blue-grey T-shaped sliver sticks out from underneath the character, looking like a stray layering or clipping glitch on a boss portrait.",
+   "pictures": [
+    "visual-look-13.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "The Great Tree sheet & Map screen (phone 390x844)",
+   "line": null,
+   "title": "Pale Cloud egg icon nearly vanishes against its cream card, and 'Mushroom wood' wraps to two lines on phone Map",
+   "scenario": "Bottom-left card ('Cloud') of The Great Tree sheet, where the white-and-pale-blue egg has very low contrast against the cream card background; and mid-right of the phone Map, where 'Mushroom wood' wraps onto two lines, making its pill noticeably taller (57px) than every other biome pill (48px). Minor polish issues that slightly break visual consistency.",
+   "pictures": [
+    "visual-look-11.png",
+    "visual-look-8.png"
+   ]
+  }
+ ]
+}
