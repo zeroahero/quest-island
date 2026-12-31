@@ -1,12 +1,12 @@
 NOT READY
 
-Where it stands on 31 December 2026: finished by its builder, who was stopped during last touches. The newest change makes two orders easier (one flip instead of two, `l6` and `n5`) and has not been replayed. Left to do: run the checks and one full bot play, then an outside review. Gemini has been sent nothing yet.
+Where it stands on 31 December 2026: finished by its builder, with new controls that never use a stroke up or down. Replayed by the bots to the ending. The outside review comes next.
 
 # Flop Works (game-16)
 
 Brave rag dolls test your silly inventions.
 
-**How it plays:** drag, swing and drop floppy volunteers, tap inventions to set them off, and hold empty space to make somebody in the air tuck and spin. Three judges mark the spin, the height and the mess.
+**How it plays:** tap inventions to set them off. Hold a floppy volunteer and they go up; slide sideways to carry or swing them, and let go. Hold an empty spot to make somebody in the air tuck and spin. Three judges mark the spin, the height and the mess.
 
 **In it:** 8 rooms with their own rules, 32 inventions, 70 test orders, 37 pages in the flop book, 11 volunteers, 17 hats, 6 kinds of visitor, a Grand Demonstration in 5 acts, and jobs without end after it.
 
@@ -20,8 +20,10 @@ Brave rag dolls test your silly inventions.
 ## Who has looked at it
 
 - Only the builder and the builder's bots. No outside review has happened yet.
-- A bot played the page itself through its touch handling and its buttons, on a sped-up clock, from a new save past the ending: twice at 390 x 844 (7 reloads in all) and once at 1280 x 800 (6 reloads). No page errors, nothing lost on reload. The bot does not see: it knows where things are.
-- Bots on the rules alone, ten full games: average 34 to 44 minutes to the ending (four games), skilled 28 to 59 (three), careless 35 to 68 (three). All ten reached it. Longest wait between rewards: 1.8 minutes. Bots do not stop to read, so people will probably be slower.
+- A bot played the page itself through its touch handling and its buttons, on a sped-up clock, from a new save past the ending: once at 390 x 844 (19.9 minutes to the ending, 3 reloads) and once at 1280 x 800 (18.5 minutes, 4 reloads). No page errors. The bot does not see: it knows where things are.
+- Bots on the rules alone, six full games: average 23 and 30 minutes to the ending, skilled 27 and 28, careless 30 and 37. All six reached it. Longest wait between rewards: 2.0 minutes. Bots do not stop to read, so people will be slower.
+- Real touches in a copy of the feed, on a phone size: a swipe up left the game from a doll, a doll held up high, held empty wall, open Orders, open Crew, and building (on an invention and on the tiles). Nothing stayed held afterwards.
+- Every page of every list and every card was measured at 360 x 640 and 390 x 844 with pretend phone edges, and at 1280 x 800: all of it fits without scrolling.
 - Also tried by script: 400 randomly damaged saves, blocked storage, reduced motion, pause and resume, the keys, a reload inside an act, and closing the page just before the last scene.
 - The panels were looked at in pictures at 360 x 640 with pretend phone edges (50 above, 140 below), 390 x 844 and 1280 x 800.
 
@@ -35,11 +37,13 @@ Nobody has played it on a real phone or listened to its sound. Please do both be
 - Some orders are fiddly for the bots: several flips in a quiet room, and the loft orders. "Do this later" puts one aside.
 - Buttons pile up near the end: 3,500 to 17,000 are left over, with only wall patterns to spend them on.
 - Skilled players are not reliably faster than average ones.
+- The hardest orders (13 quiet points, 22 and 24 points, honey time) take the bots many goes. None is needed for the ending: it takes 64 of the stamps.
 - A doll can take up to about ten seconds to get up when it is wedged. "All up" helps.
 - A reload drops the show in progress, a parcel not yet opened, a visitor, and the goes used in an act.
 
 ## What must not change
 
+- No stroke up or down does anything, and nothing scrolls up or down. A touch that turns out to be one lets go of everything without a throw (`sideways`, `cancel`, `letGo`). Lists are cut into pages (`fitPages`).
 - The save key, `v: 1`, and the ids of rooms, inventions, orders, tricks, hats and volunteers: saves refer to them.
 - `fin` is set only by winning act 5. `finSeen` is set when the last scene reaches its last card; until then the scene plays at the next opening.
 - The numbers shown under Judges are read from the same tables the rules use. Keep it so. The same goes for the parcel odds and the guarantee.
@@ -60,6 +64,9 @@ One HTML file: styles, markup, then one script inside a single function, so noth
 
 ### Saving
 - `flop-works-save-1`, with `v: 1`. The sound choice (`mute`) is inside it. Saved every 5 s of play, after each show, on closing a panel, when hidden and on page close. Works with storage blocked.
+
+### Swiping to another game
+- In `own.js` use `still:()=>true`: a swipe up or down anywhere, at any time, may change games. The game treats `pointercancel` as the finger taken away.
 
 ### What must stop when the game is put away
 - `pause()` saves, lets go of whatever is held, stops the frame loop and suspends the sound. `resume()` starts both again and may be called twice safely. Both run by themselves when the page is hidden or shown.
