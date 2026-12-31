@@ -6,7 +6,7 @@ Fetch what the sea left. Then run.
 
 **How it plays:** slide sideways (or hold on one side) to run, tap a thing to fetch it, tap yourself to put down the last thing you picked up. Putting something down is also how it is used. Keys: left and right, Space (fetch), Up (climb), Down (put down), Enter, Esc, M for sound.
 
-**In it:** 7 stretches with a rule of their own, 60 finds, 6 great heavy ones, 6 kinds of tide, 5 kinds of refuge, 7 finds with a use, 11 pieces for the beach house, 3 helpers to buy, 6 levels each of boots and straps, folk and rivals all played by the computer, an ending, and a random kind of tide each time after it.
+**In it:** 7 stretches with a rule of their own, 60 finds, 6 great heavy ones, 6 kinds of tide, 5 kinds of refuge, 7 finds with a use, 10 pieces for the beach house, 3 helpers to buy, 6 levels each of boots and straps, folk and rivals all played by the computer, an ending, and a random kind of tide each time after it.
 
 ## Run it and test it
 
