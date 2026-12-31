@@ -1,0 +1,13 @@
+{
+ "name": "game-2",
+ "round": 2,
+ "made": "2026-12-31T01:15:22Z",
+ "reviewers": [
+  "break-play",
+  "code",
+  "visual-look"
+ ],
+ "note": "Careless players' longer waits between rewards are already being looked at.",
+ "sent": "801b5b52338243e1e981bb04c88703da3b550001f1453447027e54a9eb4d500a",
+ "changed_but_not_text": []
+}
