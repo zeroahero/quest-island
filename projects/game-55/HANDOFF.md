@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # The Parrot Said So (game-55)
 
@@ -16,10 +16,19 @@ Obey the captain. Not the parrot.
 
 ## Who has looked at it
 
-- The builder's bots only, so far. 60 simulated players of each kind reached the ending in about 104 minutes (careless, 92 to 123), 51 (average, 46 to 60) and 41 (skilled, 41 to 43). The average one failed about 5 watches on the way, the skilled one none.
-- A bot with real touches played all 34 watches and the ending on the real page, in four parts, at 390 x 844 and 360 x 640, with 16 reloads. Watches 1 to 8 and 21 to 27 were also played with a mouse at 1280 x 800. No page errors, nothing lost but the watch in progress.
+- The builder's bots: 60 simulated players of each kind reached the ending in about 103 minutes (careless, 85 to 121), 51 (average, 47 to 58) and 41 (skilled, 41 to 42). The average one failed about 5 watches on the way, the skilled one none.
+- After the review fixes, a bot with real touches played all 34 watches and the ending on the real page, in four parts: watches 1 to 9 at 390 x 844, 10 to 18 at 360 x 640, 19 to 34 at 1280 x 800, with 20 reloads. No page errors, nothing lost but the watch in progress.
+- Pictures at 1280 x 800, 1366 x 650, 1920 x 1080, 2560 x 1080 and 1024 x 768: the game fills the window and nothing important is cut off.
 - 8000 broken saves were tried: no errors. In 36,200 orders, two that both count never stood together.
-- Outside reviews have not happened yet.
+- Gemini reviewed commit 03f7ff1, once the code and once pictures and a film: 19 findings. 13 were real and are fixed, 5 were partly right, 1 was wrong. The main ones:
+  - The crew page could fail to open with nobody chosen.
+  - Raised feathers and the sash could not be seen on somebody behind the sail or in the barrel. Now the feathers stick out above, and the sash hangs over the front.
+  - After the ending no more bottle notes came. Now replays bring the ones still missing.
+  - Missing the first order made the next "Again!" impossible to get right.
+  - Nell's free mistake still counted against a clean watch. Now it is really free, and only for the player's own.
+  - Masts crossed the line at the top on a laptop, and speech covered faces.
+- Not changed on purpose: a press held longer than a quarter of a second is kept until the feed sends `pointercancel`, and the arm leaves the picture at the bottom.
+- The fixes were checked by the builder, not by a second outside review.
 
 Nobody has played it on a real phone or listened to its sound. Please do both before it goes live.
 
@@ -42,8 +51,8 @@ It is safe with `still: () => true`. Real strokes were tried in a copy of the fe
 
 - The save key `parrot-said-so-1`, `v: 1`, the order of the watches, and the ids of crew, tattoos and mishaps: saves refer to them.
 - The truth is always on the screen, in the speaker's body. Never only in color or sound.
-- Raised feathers never lie.
-- No clocks, streaks, loss for staying away, or faked near misses. A bottle turns up after every second new watch at the latest.
+- Raised feathers never lie, and they and the sash show even when the speaker hides.
+- No clocks, streaks, loss for staying away, or faked near misses. A bottle turns up after every second new watch at the latest. Replays bring only notes that are still missing.
 
 ## Notes for moving it into the app
 
