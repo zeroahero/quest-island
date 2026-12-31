@@ -8,7 +8,7 @@ Gardener to one enormous tree
 
 - The whole game is `game/index.html`: one file, no images, no installs, nothing from the internet. Open it in a browser.
 - The rules sit in the first part of the script, from `/* SIM` to `/* END SIM */`, and never touch the screen, so they can be run in Node.
-- It fills whatever window it gets: a phone held upright, or a laptop with a mouse or keys (left and right choose a branch, up and down a place on it, Space saws, A and D bend, Z puts it back, M for sound).
+- It fills whatever window it gets: a phone held upright, or a laptop with a mouse or keys (left and right choose a branch, up and down a place on it, Space saws, A and D bend, Z puts it back, G picks a wood to graft, B rings the bell, W opens the workshop, M for sound).
 - Progress is saved in `localStorage`, also in the middle of a morning.
 - Quick checks: `node test/check.mjs`
 
