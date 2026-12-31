@@ -76,6 +76,8 @@ One file, no libraries, no network, no images. All script sits in one closure, s
 - `wake()` creates or resumes sound and must follow a tap or key. It is safe to call often.
 
 ## What assumes the full window
+
+- **31 Dec 2026: on a computer the game fills the whole window.** The old strip in the middle with scenery beside it is gone (any line below that still says so is out of date). When the window is wider than a phone, the picture is as wide as the window, play stays centred with its places carried on to both sides, and panels keep a comfortable width. Phones are unchanged.
 - `size()` and `frame` read `innerWidth` and `innerHeight`. In a smaller box, measure the box instead.
 - The play column is at most 62% of the height wide. `sides()` paints a fixed, full-window backdrop when over 160 px is left beside it, and sets the class `wide` on the body.
 - Touch positions: across uses the canvas edge, but down uses `clientY` as is, so tapping the moon or a moonling at home is off if the game does not start at the top of the window.
