@@ -1,0 +1,48 @@
+NOT READY
+
+# The Moon Has a Cough (game-58)
+
+A tiny doctor for landscapes that feel ill.
+
+**How it plays:** slide sideways to listen, tap to knock, hold to feel the warmth; then tap something in the bag and the place it is for. More in README.md.
+
+## Run it and test it
+
+- Open `projects/game-58/game/index.html` in a browser. Nothing to install, and nothing comes from the internet.
+- Quick check: `node projects/game-58/test/check.mjs`. It also plays five whole games to the ending with the rules alone.
+- Then play it by hand: a fresh start at 390 x 844 and at 1280 x 800, a reload in the middle, and the sound button.
+
+## Who has looked at it
+
+- No outside reviewer yet. The builder looked at pictures of every kind of screen, at 390 x 844, 360 x 640 or 1280 x 800, and one at 1920 x 950.
+- A bot that sends pointer events to the real page, with the clock sped up and 0.2 to 0.4 seconds between taps, reached the ending and went eight patients past it in every run, at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, and in one run at 1920 x 950. About 20 reloads in each. No page errors. A reload on the map opens the visit that was under way; nothing won was lost.
+- Real touches in a copy of the feed, at 390 x 844: a swipe up from five places, a swipe down, and a quick stroke out of a hold left the game from the first patient, a visit, the map, the casebook, the gift and the moon's last scenes. A visit was also tried at 360 x 640. Coming back, everything stood as it was; a hold longer than a quarter of a second keeps the sign it had already found.
+- 60 shuffles of every patient: each had exactly one explanation. Someone who reasons needs no wrong remedy. Treating whatever looks ill costs about 7 wrong ones a patient, guessing about 14.
+
+## How long it is
+
+The bot needs 16 to 21 minutes to the ending and eight patients more, looking at everything and thinking 3 to 11 seconds a patient. No person has been timed. The guess is 35 to 60 minutes.
+
+## What is still weak or broken
+
+- Never tried on a real phone or by ear.
+- Nobody but bots has met the harder ideas: mist, echoes, pretenders, winds that turn at night, two illnesses at once. They are shown, not explained. After four wrong remedies a small red dot marks the ill place.
+- Opening a different patient drops the signs found at the one left half-way.
+
+## What must not change
+
+- The save key, `v: 1`, and the order of `CASES` and `FOUND`: saves refer to them by number.
+- Taps, holds and slides sideways only. Nothing uses up or down. In the first quarter of a second a touch that turns up or down, or is taken by the feed (`pointercancel`), puts everything back (`undo`).
+- `make` only hands out patients with exactly one explanation (`fits`). New rules must go through it too.
+- A cure pays out in `finish` before the card is shown, so closing the page there loses nothing.
+- The odds shown for rare finds (1 cure in 6, at the latest after nine without) are the ones in `find`.
+
+## Notes for moving it into the app
+
+One HTML file: styles, markup, then one script inside a single function, so nothing is global. No libraries, images or network. It came through `games/bring.mjs` in a trial, untouched by hand. Nothing of the trial is on `main`.
+
+- `Page.own({save, button:'#snd', muted:()=>!!B.mute, mute:()=>setMute(!B.mute), still:()=>true, rest:()=>scr==='case'?0:48, tell:told})`. It is safe with `still`.
+- In `own.json`, `uses` was `save`, `setMute`, `B`, `scr` and `told`.
+- Script order: rules (`/* SIM` to `/* END SIM */`: rules, then patients and words), drawings (`ART`, `TOOL`, `THING`), sound, the paper and layout (`paper`, `lay`), play and time (`down`, `tick`), the picture (`draw`).
+- Save key: `moon-cough-1`. Saved after every tap, remedy and choice, when hidden and on page close. Works with storage blocked.
+- To stop: `pause()` ends the loop and the sound, `resume()` starts them. One animation frame, no timers.
