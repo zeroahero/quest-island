@@ -1,0 +1,18 @@
+{
+ "from": "game-33",
+ "name": "Smells by Appointment",
+ "about": "Catch a smell in a jar and sell it",
+ "order": 29,
+ "color": "#1f5147",
+ "card": "Smells by Appointment: a merchant of smells on the canals of a storybook town. How it is played: hold to open a jar and let a ribbon of smell curl in, let go before the muck arrives. Give people the smell they long for, slide sideways to set the price and watch the eyebrow. Blend pairs into new smells, open the seven quarters, and find the smell nobody can name.",
+ "uses": [
+  "save",
+  "mute",
+  "muted",
+  "m",
+  "V",
+  "Q",
+  "wishes",
+  "strands"
+ ]
+}

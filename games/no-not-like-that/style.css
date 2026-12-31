@@ -1,0 +1,43 @@
+/* Made by games/bring.mjs from the finished game. Change the game or the own files, not this one. */
+
+.the-page{--ink:#0c4650;--teal:#0d6f7b;--pink:#ff4b91;--deep:#c41560;--paper:#f6eedc;--f:"Cooper Black","Rockwell","Bookman Old Style","Roboto Slab","Georgia",serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.the-page,.the-page{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#fbdcd9;color:var(--ink);font:600 15px/1.25 var(--f);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+#probe{position:absolute;visibility:hidden;pointer-events:none;width:0;height:0;padding-top:var(--page-top);padding-bottom:var(--page-bottom)}
+#c{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+[hidden]{display:none!important}
+#ui{transform-origin:0 0;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;--t:0px;--b:0px}
+#ui>*{position:absolute}#ui button,#card,#veil{pointer-events:auto}
+#bar{left:50%;transform:translateX(-50%);width:min(calc(100% - 16px),584px);top:calc(var(--t) + 8px);display:flex;gap:8px;height:48px;align-items:stretch}
+#bar button{flex:none;width:46px;background:var(--paper);border:2.5px solid var(--ink);border-radius:12px;box-shadow:2.5px 2.5px 0 var(--pink);display:grid;place-items:center}
+#bar svg{width:26px;height:26px}#home canvas{width:32px;height:32px}
+#cap{flex:1;min-width:0;display:flex;align-items:center;gap:7px;background:var(--paper);border:2.5px solid var(--ink);border-radius:12px;padding:1px 9px 1px 3px;overflow:hidden}
+#cap canvas{width:42px;height:42px;flex:none}#cap span{font-size:14px;line-height:1.12;font-weight:700}
+#bar button:active,.go:active,.it:active{transform:translate(2px,2px);box-shadow:none}
+#veil{inset:0;background:rgba(12,70,80,.45);touch-action:none}
+#card{left:50%;width:min(calc(100% - 26px),430px);background:var(--paper);border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--pink);padding:11px 12px 13px;text-align:center;touch-action:none}
+#card h2{margin:0 0 3px;font-size:24px;line-height:1.05;font-weight:900;text-shadow:1.6px 1.4px 0 rgba(255,75,145,.75)}#card p{margin:5px 2px;font-size:15px}
+#card canvas{display:block;margin:0 auto;max-width:100%}
+.go{display:block;width:100%;min-height:50px;border-radius:12px;border:2.5px solid var(--ink);background:var(--deep);color:#fff;font-size:19px;font-weight:900;box-shadow:3px 3px 0 var(--ink);padding:4px 8px}.go.soft{background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--teal)}
+.row{display:flex;gap:10px;margin-top:9px}.row>*{flex:1}
+.g{display:grid;gap:7px;margin-top:6px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+.it{background:#fff8ea;border:2.2px solid var(--ink);border-radius:10px;padding:3px;min-height:44px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;line-height:1.1;font-weight:700;overflow:hidden}.it.on{background:#ffd3e1;box-shadow:2.5px 2.5px 0 var(--pink)}.it.no{opacity:.5}.it.next{box-shadow:3px 3px 0 var(--pink)}
+.it b{font-size:14px}.why{display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px}#card .why canvas{margin:0;flex:none}
+.roof{height:26px;margin:0 6px -3px;background:var(--teal);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.li{display:flex;align-items:center;gap:8px;text-align:left;font-size:15px;margin-top:6px}#card .li canvas{margin:0;flex:none}
+#say{left:50%;transform:translateX(-50%);width:min(calc(100% - 28px),440px);bottom:calc(var(--b) + 56px);background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--pink);padding:10px 14px;text-align:center;font-size:17px;line-height:1.22;pointer-events:none}
+.tight .roof,.tight .tx{display:none}.tight .rooms canvas{height:19px!important;object-fit:cover}.tight .rooms .it{padding:2px;min-height:44px}.tight .g{gap:5px;margin-top:5px}.tight .row{margin-top:6px}.tight .go{min-height:44px}#card.tight{padding:8px 10px 9px}.tight .it{font-size:14px}.tight p{margin:3px 2px!important}
+.wide #bar{width:660px}.wide #cap span{font-size:17px}.wide #card{width:460px}.wide #card.big{width:660px}.wide .big .rooms{grid-template-columns:repeat(3,1fr)}.wide .big .rooms>:first-child{grid-column:1/4!important}.wide .big .it{font-size:15px}.wide #say{width:560px;font-size:19px}
+
+/* A game that was made as a page: its page, inside the feed. bring.mjs puts this after the game's own style.
+   The game's safe areas are --page-top and --page-bottom: what Claude covers, and the strip for the swipe that calls the names. */
+.the-page.the-page{position:absolute;top:0;left:0;margin:0;overflow:hidden;container:page/size;contain:layout paint;touch-action:none;--page-top:var(--st,0px);--page-bottom:calc(var(--sb,0px) + 46px)}
+:host{isolation:isolate}.the-page.page-on{background:none}.page-back{position:absolute;z-index:-1;inset:0;width:100%;height:100%}.page-back[hidden]{display:none}
+.the-page.the-page[data-clear]{--page-bottom:46px}.the-page.the-page[data-clear=both]{--page-top:0px}
+/* the names lie over the picture, so everything but the picture makes room for them. The same before the first play */
+.the-page>*>:not(canvas:first-child){transition:opacity .2s}:host(.shell:is(.named,.covered)) .the-page>*>:not(canvas:first-child){opacity:0!important;pointer-events:none!important}
+.page-says{position:absolute;z-index:50;left:12px;right:12px;bottom:calc(var(--sb,0px) + 54px);max-width:460px;margin:auto;background:#fff;color:#17111f;border-radius:20px;box-shadow:0 6px 24px #0006;font:500 16px/1.45 Poppins,system-ui,sans-serif;touch-action:pan-y}
+.page-says[hidden]{display:none}.page-says>div{max-height:min(38vh,300px);overflow:auto;overscroll-behavior:contain;padding:14px 52px 14px 18px;user-select:text;-webkit-user-select:text}.page-says p{margin:0 0 9px}.page-says p:last-child{margin:0}
+.page-says>button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:#5b5468;font:600 24px/1 system-ui;cursor:pointer}:host(.shell:is(.named,.covered)) .page-says{visibility:hidden}

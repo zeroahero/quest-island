@@ -1,0 +1,15 @@
+{
+ "from": "game-39",
+ "name": "The Lawn Must Not Know",
+ "about": "Build a grand hotel under a perfect lawn",
+ "order": 34,
+ "color": "#0b2c23",
+ "card": "The Lawn Must Not Know: a mole builds an art deco hotel under the best-kept lawn in the county. How it is played: hold the earth beside a room to dig, let go when the owner walks overhead, tap roots and stones gently, tap the sack to hide the earth in his flower beds, and choose what each room becomes so that the guests who wait get the room they want.",
+ "uses": [
+  "save",
+  "setMute",
+  "opt",
+  "panel",
+  "told"
+ ]
+}

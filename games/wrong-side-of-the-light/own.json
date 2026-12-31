@@ -1,0 +1,17 @@
+{
+ "from": "game-43",
+ "name": "Wrong Side of the Light",
+ "about": "Cut coloured glass and mend a dark town",
+ "order": 38,
+ "color": "#2c313d",
+ "card": "Wrong Side of the Light: mending the windows of a dark town with coloured glass. How it is played: tap a pane, tap the place where it goes, tap it again to turn it, slide sideways to move a cutting line over it and tap to cut. Taking back is free. When a window is whole its picture comes to life. Eight houses, 64 windows, then the round window of the tower.",
+ "uses": [
+  "save",
+  "setMute",
+  "B",
+  "calm",
+  "mode",
+  "cardT",
+  "told"
+ ]
+}

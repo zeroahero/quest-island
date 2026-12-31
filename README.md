@@ -48,7 +48,7 @@ A line at the top points up to Claude's own bar and asks the player to allow per
 
 ## Other games
 
-Swipe up or down and the next game fills the screen, like in a video feed. A talk waits exactly as it was left. There are twenty-three games, in this order:
+Swipe up or down and the next game fills the screen, like in a video feed. A talk waits exactly as it was left. There are thirty-eight games, in this order:
 
 | Game | What you do |
 | --- | --- |
@@ -75,6 +75,21 @@ Swipe up or down and the next game fills the screen, like in a video feed. A tal
 | Half Past Cheese | A mouse family moves into a broken clock, raises a little one and mends the clock hour by hour |
 | Terribly Overdue | Run through a library of wild books and carry fallen friends to the lamp |
 | Sorry About the Town | A small beast bumps through a cardboard town, and everybody glues it back together in the evening |
+| Stand Perfectly Still | You are a palace guard. Play tricks on the captain, and stand still when he looks |
+| Looking for Winter | Drive a melting ice-cream van north until there is snow |
+| Smells by Appointment | Catch smells in bottles by a canal and sell them to the people who miss them |
+| Hill Tide | Surf hills that roll like waves, on a front door |
+| The War of the Top Bunk | A shadow battle between two bunk beds after lights out |
+| The Lawn Must Not Know | A mole digs a grand hotel under a perfect lawn, quietly |
+| Horses on the Wall | Cave paintings run to the beat of your drum |
+| Wrong Side of the Light | Mend stained glass windows, and the light through them wakes the people below |
+| Bury a Teaspoon | Plant junk in a garden and see what grows |
+| Small Emergencies | Be somebody's reflexes for one ordinary day |
+| One Branch Too Many | Gardener to one enormous tree with a village in it |
+| Heating Included | A young dragon in the cellar secretly heats a block of flats |
+| Rooms for Nobody | A boarding house for made-up lodgers: choose who comes in and who lives beside whom |
+| No, Not Like That | Teach a tin butler, who learns exactly what you show him |
+| Residents May Whoop | Old people build a roller coaster at night while the train is already rolling |
 
 Every game fills the whole screen. Its name and one line about it lie over the picture at the bottom left, with Home, Like and Favorites on the right. They fade away when play starts. To bring them back, swipe up from just above Claude's box, or tap the small line there. While they show, a flick anywhere changes games. A game you leave in the middle waits exactly as it was, and "Keep playing" goes on. While playing, every other drag belongs to the game. On a computer, use the wheel, Page Up and Page Down, or the arrows at the side.
 

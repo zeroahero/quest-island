@@ -1,0 +1,16 @@
+{
+ "id": "residents-may-whoop",
+ "name": "Residents May Whoop",
+ "about": "Old people build a funfair at night",
+ "order": 53,
+ "color": "#1c1426",
+ "card": "Residents May Whoop: the residents of an old people's home build a neon roller coaster at night. How it is played: tap one of the glowing next pieces of track; it lights up while the train is already rolling. Each rider longs for a few feelings, in order.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-49 at 2c1a342"
+}

@@ -1,0 +1,45 @@
+/* Made by games/bring.mjs from the finished game. Change the game or the own files, not this one. */
+
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.the-page,.the-page{height:100%;overflow:hidden;background:#0b0810;color:#fff1dc;font:16px/1.35 "Trebuchet MS","Avenir Next",Verdana,sans-serif}
+#c{position:fixed;left:0;top:0;width:100%;height:100%;touch-action:none;display:block}
+#probe{position:fixed;visibility:hidden;left:0;top:0;width:0;padding-top:var(--page-top);padding-bottom:var(--page-bottom)}
+.tb{position:fixed;width:44px;height:44px;border-radius:14px;border:2px solid #57475f;background:#17101cdd;color:#ffe9c9;padding:0;display:grid;place-items:center;touch-action:none;cursor:pointer}
+.tb svg{width:26px;height:26px}
+#snd{right:8px}#home{left:8px}
+.tb i{position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:6px;background:#ff3d8b;display:none}.tb.new i{display:block}
+#card{position:fixed;left:50%;transform:translateX(-50%);width:min(94cqw,440px);display:none;touch-action:none;text-align:center}
+#card.on{display:block}
+#card .in{background:#150e1bf2;border:2.5px solid #ffb52e;border-radius:22px;padding:12px 14px;box-shadow:0 0 0 5px #0b0810,0 0 34px #ffb52e55,inset 0 0 22px #ffb52e22}
+#card h2{font-size:21px;line-height:1.15;color:#ffd489;font-weight:700;margin:0 0 4px}
+#card p{margin:3px 0;font-size:15.5px}
+.row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+button.go{min-height:50px;padding:8px 22px;border-radius:25px;border:2.5px solid #ff3d8b;background:#3a0c22;color:#ffe3ee;font:700 18px "Trebuchet MS","Avenir Next",Verdana,sans-serif;cursor:pointer;touch-action:none;box-shadow:0 0 18px #ff3d8b66,inset 0 0 12px #ff3d8b44}
+button.q{min-height:46px;min-width:46px;padding:6px 14px;border-radius:23px;border:2px solid #6d5a78;background:#1d1524;color:#ffe9c9;font:700 15px "Trebuchet MS","Avenir Next",Verdana,sans-serif;cursor:pointer;touch-action:none}
+button.q.on{border-color:#ffb52e;color:#ffd489;background:#33230d}
+button:active{filter:brightness(1.35)}
+button:focus-visible{outline:3px solid #fff}
+button[disabled]{opacity:.35}
+#pan{position:fixed;inset:0;display:none;background:#0c0811ee;touch-action:none}
+#pan.on{display:block}
+#pan .bx{position:absolute;left:50%;transform:translateX(-50%);width:min(100cqw,520px);display:flex;flex-direction:column;gap:8px;padding:0 10px}
+#pan .body{flex:1;min-height:0;overflow:hidden;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:8px}
+#pan h2{font-size:20px;color:#ffd489}
+#pan .tabs{display:flex;gap:6px;justify-content:center}
+#pan .tabs button{flex:1;padding:4px;position:relative}
+.gr{display:grid;gap:8px;justify-content:center}
+.cell{position:relative;border:2px solid #4b3d55;border-radius:16px;background:#17101c;color:#fff1dc;font:14px/1.2 "Trebuchet MS","Avenir Next",Verdana,sans-serif;padding:4px;cursor:pointer;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:44px;min-height:44px}
+.cell.sel{border-color:#ffb52e;box-shadow:0 0 14px #ffb52e66}.cell.lit{border-color:#46f08a}.cell[disabled]{opacity:.45}
+.cell canvas,#card canvas{display:block}
+.sm{font-size:13.5px;color:#cdbccc}
+
+/* A game that was made as a page: its page, inside the feed. bring.mjs puts this after the game's own style.
+   The game's safe areas are --page-top and --page-bottom: what Claude covers, and the strip for the swipe that calls the names. */
+.the-page.the-page{position:absolute;top:0;left:0;margin:0;overflow:hidden;container:page/size;contain:layout paint;touch-action:none;--page-top:var(--st,0px);--page-bottom:calc(var(--sb,0px) + 46px)}
+:host{isolation:isolate}.the-page.page-on{background:none}.page-back{position:absolute;z-index:-1;inset:0;width:100%;height:100%}.page-back[hidden]{display:none}
+.the-page.the-page[data-clear]{--page-bottom:46px}.the-page.the-page[data-clear=both]{--page-top:0px}
+/* the names lie over the picture, so everything but the picture makes room for them. The same before the first play */
+.the-page>*>:not(canvas:first-child){transition:opacity .2s}:host(.shell:is(.named,.covered)) .the-page>*>:not(canvas:first-child){opacity:0!important;pointer-events:none!important}
+.page-says{position:absolute;z-index:50;left:12px;right:12px;bottom:calc(var(--sb,0px) + 54px);max-width:460px;margin:auto;background:#fff;color:#17111f;border-radius:20px;box-shadow:0 6px 24px #0006;font:500 16px/1.45 Poppins,system-ui,sans-serif;touch-action:pan-y}
+.page-says[hidden]{display:none}.page-says>div{max-height:min(38vh,300px);overflow:auto;overscroll-behavior:contain;padding:14px 52px 14px 18px;user-select:text;-webkit-user-select:text}.page-says p{margin:0 0 9px}.page-says p:last-child{margin:0}
+.page-says>button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:#5b5468;font:600 24px/1 system-ui;cursor:pointer}:host(.shell:is(.named,.covered)) .page-says{visibility:hidden}

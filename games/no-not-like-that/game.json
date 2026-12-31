@@ -1,0 +1,16 @@
+{
+ "id": "no-not-like-that",
+ "name": "No, Not Like That",
+ "about": "Teach a tin butler. He learns exactly that",
+ "order": 52,
+ "color": "#fbdcd9",
+ "card": "No, Not Like That: a tin butler who really learns, and only from what he is shown. How it is played: press one of three things to hand it to him, slide sideways to show him where it goes or tap him to nod, then ring the bell and he does a row alone.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-37 at ac4faac"
+}

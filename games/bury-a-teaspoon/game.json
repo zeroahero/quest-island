@@ -1,0 +1,16 @@
+{
+ "id": "bury-a-teaspoon",
+ "name": "Bury a Teaspoon",
+ "about": "Bury odd things and pick what comes up",
+ "order": 42,
+ "color": "#f4ead2",
+ "card": "Bury a Teaspoon: a flower bed where anything buried grows. How it is played: tap bare earth to bury what is in hand, hold a plant to water it and let go when the water reaches the sleeping thing, tap it to pick. Two plants side by side may cross into a new one. Neighbours ask for things; each stretch of the bed gives a piece of the label on a locked box.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-19 at e9aa915"
+}

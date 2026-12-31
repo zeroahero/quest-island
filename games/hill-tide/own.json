@@ -1,0 +1,15 @@
+{
+ "from": "game-34",
+ "name": "Hill Tide",
+ "about": "Surf hills that roll, on a front door",
+ "order": 30,
+ "color": "#15171b",
+ "card": "Hill Tide: surfing hills that roll like waves. How it is played: hold to press down the slope, let go to fly, slide sideways in the air to turn over, slide and stay for a long look. Land in line with the slope to keep the line going. Meet the dares to wake the hill with a name.",
+ "uses": [
+  "save",
+  "setMute",
+  "B",
+  "panel",
+  "told"
+ ]
+}
