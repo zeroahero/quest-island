@@ -1,0 +1,49 @@
+{
+ "reviewer": "break-game51",
+ "summary": "Played Whoever Yawns First on phone (Chromium and WebKit, plus reduced motion) and laptop (mouse and keyboard), beating Debate 1 (Dozias) in The Porch, reaching Debate 2 (Dozias and Evenos), and testing loss/retry, all five menu tabs, swiping, leave/return, reload, and window resizing. Did not beat Debate 2 or reach Debates 3–4, later halls, or later unlockable characters, ideas, and lecture sentences.",
+ "notes": "On first opening on a phone, I saw a Greek-pottery oval arena with a philosopher at the top (1 eye underneath), my laureled character at the bottom (4 eyes underneath), a white laurel ring with a dotted upward pointer above my head, and a tapping hand icon next to my character. Because of the tapping hand and upward dotted trail, I thought I was meant to tap to shoot something upward at the top philosopher. Tapping launched a white teardrop up to him; he bounced it back down while a white ring shrank toward my laurel wreath, then paused on the wreath with the hand icon again as a large rally counter ticked up (2, 3, 4), which made the core timing-volley mechanic click immediately. After the first couple of tutorial pauses ended, I was briefly unsure how fast the volleys accelerated, whether tapping early penalized me (it causes a brief squint/whiff and costs an eye), and how many volleys it took to close the opponent's single eye. I also opened the top-left button to see the five tabs (Halls, You, Ideas, People, Lecture) and noticed the scrolling rim text colliding at the bottom-left flower. I first felt I had done well when I chained clean volleys past the tutorial pauses to rally 5 and 7 with all eyes open, and then finally put Dozias to sleep to unlock the Good Posture / Cold Water reward choice.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Victory reward card / Halls modal",
+   "line": null,
+   "title": "Opening Halls while an Idea choice card is open lets Go in start the next debate without granting the earned Idea",
+   "scenario": "Win Debate 1 (Dozias) on a phone so the victory reward card ('You are the only one still listening. / Take one with you.' with Good Posture and Cold Water) appears. Tap the top-left Halls button (30,30) — the bottom of both Idea buttons sticks out beneath the modal — then tap 'Go in' (with Debate 2 selected). I saw both overlays dismiss and Debate 2 begin immediately with no Idea equipped (confirmed in the Ideas tab: 'You have no ideas yet. It will come.'); only reloading the page brought back the pending 'You had one to choose.' prompt. I expected opening Halls to hide the reward card cleanly and either require picking the earned Idea first or keep the choice available before starting Debate 2.",
+   "pictures": [
+    "break-game51-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Loss card / Halls modal (phone and laptop)",
+   "line": null,
+   "title": "Halls modal opens over the loss or reward card without hiding or blocking it, leaving underlying buttons peeking out and clickable",
+   "scenario": "Lose Debate 1 (let all 4 eyes close) so the loss card ('Again' and 'Halls') appears, then tap the 'Halls' button on the loss card (or the top-left Halls button) on phone (390x844) or laptop (1280x800). I saw the Halls modal open with no backdrop while the loss card's 'Again' and 'Halls' buttons stuck out beneath the bottom edge of the modal (half-clipped on laptop) and stayed live — tapping 'Again' underneath the open modal immediately dismissed everything and restarted the debate. I expected opening Halls from a win or loss card to hide or disable the underlying card so only the modal is visible and interactive.",
+   "pictures": [
+    "break-game51-2.png",
+    "break-game51-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Arena oval rim text (phone and laptop)",
+   "line": null,
+   "title": "Scrolling lecture text around the oval rim overlaps itself and the flower separator at the seam",
+   "scenario": "Open the game on phone (390x844, Chromium or WebKit) or laptop (1280x800) and watch the bottom-left (~8 o'clock) of the oval border around the small flower ornament as the lecture text scrolls clockwise. I saw incoming and outgoing letters continuously collide and draw on top of each other and the flower (e.g. 'IT IS NOT 🌼\\GREED', 'WHERE IS THE GOAT?🌼 IS AN OLIVE'). I expected the rim text to loop or clip cleanly with clear padding around the flower ornament.",
+   "pictures": [
+    "break-game51-4.png",
+    "break-game51-5.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Halls modal (laptop keyboard)",
+   "line": null,
+   "title": "Opening Halls by clicking the top-left icon leaves focus on that icon so pressing Space immediately closes the modal",
+   "scenario": "On laptop (1280x800), click the top-left 'Halls, people and ideas' button (30,30) to open the modal, then press Space. I saw focus remain on the top-left trigger button (white focus ring) outside the modal, so Space immediately activated it again and closed the modal. I expected opening the modal to move keyboard focus inside the modal (for example to the active tab or close button).",
+   "pictures": [
+    "break-game51-6.png"
+   ]
+  }
+ ]
+}

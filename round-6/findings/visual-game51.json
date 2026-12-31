@@ -1,0 +1,94 @@
+{
+ "reviewer": "visual-game51",
+ "summary": "Saw all 7 sent pictures (columned, ship, darkness, cave, and garden halls, victory overlay, and ending window scene) and captured live screens on phone (390x844) and laptop (1280x800) covering the opening tutorial debate, rally play, defeat/asleep overlay, sound toggle, and all five menu tabs (Halls, You, Ideas, People, Lecture). Did not capture a 360x640 small-phone viewport (not exposed by look.py, which only offers --phone 390x844 and --laptop 1280x800) or live playthroughs of later halls and unlocked portraits/ideas beyond the staged pictures.",
+ "notes": "Three changes would lift the look the most: (1) mask or pad the scrolling rim lecture around the flower rosette so text never collides at the seam, and clip the yawn to the inner vase oval so it never spills across the Greek-key border; (2) place the defeat card in the open middle of the hall (or higher up) so the sleeping player philosopher stays in full view instead of being buried behind the dialog, and give the player's life-eye strip enough vertical room on laptop so the eyes are not pinched against the bottom rim; (3) reserve pure white strictly for the yawn (recoloring the tutorial hand, selection border, and ending cloud, and swapping the touch finger for a desktop cue on laptop) while nudging column bases and darkness-hall contrast so names and unlit opponents remain crisp.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "staged-3.png (darkness hall, phone)",
+   "line": null,
+   "title": "Yawn overflows outside the vase oval across the rim text and Greek-key border",
+   "scenario": "Mid-left edge of the screen, just above PULSIA. The white yawn's spiral head and beaded tail cross out of the inner playing field, sitting directly over the lecture text ('BUT NOT ALL THAT IS ROUND' / 'AN OLIVE') and poking across the terracotta Greek-key border. This breaks the vase frame, looks unfinished, and makes a curving yawn harder to track as it nears the edge.",
+   "pictures": [
+    "visual-game51-1-yawn-rim-overflow.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Rim lecture text (all gameplay and ending screens, phone and laptop)",
+   "line": null,
+   "title": "Scrolling rim lecture text collides with and gets overwritten by the flower separator",
+   "scenario": "Lower-left curve of the rim text loop on every screen (visible in staged-1 through staged-7 and every live capture on both 390x844 phone and 1280x800 laptop). Because the scrolling text wraps around the ellipse without leaving a clean blank buffer around the terracotta rosette, the end and start of the visible text smash into the rosette and into each other (e.g. 'IF A GOAT IS C[rosette]SO TO OLIVES' in staged-7.png, 'ON AN ISLAND, WH[rosette]ON, FOR EXAMPLE' on the phone opening screen, and 'SIMPLE WITH G[rosette]WE SHALL COME' on laptop defeat). This makes the lecture unreadable at the seam and reads as a persistent text-layout bug.",
+   "pictures": [
+    "visual-game51-2-rim-seam-ending.png",
+    "visual-game51-3-phone-open.png",
+    "visual-game51-5-laptop-defeat.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Defeat / asleep overlay (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Defeat card covers the sleeping player philosopher instead of showcasing the moment",
+   "scenario": "Bottom third of the screen after losing all eyes in Debate 1 (reached by completing the three tutorial returns and then letting four yawns hit). On phone (390x844), the bottom-docked defeat card ('You were only resting your eyes.') completely hides the sleeping player behind the box, leaving only a tiny stray 'z' poking out above the top border while the middle of the hall is empty. On laptop (1280x800), the card slices the sleeping philosopher off from the chin down. This robs the defeat moment of its visual punchline and makes the overlay feel awkwardly placed.",
+   "pictures": [
+    "visual-game51-4-phone-defeat.png",
+    "visual-game51-5-laptop-defeat.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "staged-1.png (columned hall, phone)",
+   "line": null,
+   "title": "Black column bases overlap philosopher names HYPOTENUSA and BARKIDES",
+   "scenario": "Middle-left and middle-right of the vase oval at the feet of the two black columns. The left column plinth touches the final 'A' of HYPOTENUSA, and the right column plinth sits directly behind the 'B' of BARKIDES, leaving a black letter over a black base separated only by a thin terracotta outline. This makes names harder to scan during fast rallies and crowds the middle row on phone.",
+   "pictures": [
+    "visual-game51-6-columns-overlap-names.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Player life-eye strip on laptop (1280x800)",
+   "line": null,
+   "title": "Player's life eyes are vertically squashed and clipped at the bottom rim on laptop",
+   "scenario": "Bottom-center of the vase oval, directly beneath the player's feet in live 1280x800 gameplay (and staged-4.png / staged-5.png). On phone, the four eyes sit comfortably above a decorative scalloped border; on laptop, the black strip between the floor line and the bottom rim text is so narrow that the scalloped arches disappear and the lower lids of the eyes are clipped against the rim. This makes remaining lives harder to read at a glance on desktop.",
+   "pictures": [
+    "visual-game51-7-laptop-open.png",
+    "visual-game51-8-laptop-cave.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "staged-3.png (darkness hall, phone)",
+   "line": null,
+   "title": "Unlit opponents and central rally counter are nearly invisible in the darkness hall",
+   "scenario": "Upper half (UPWARDAS, IAMBA), middle-right (HALVIA), and center ('17' rally counter) of the red-figure darkness hall. Outside the spotlight around the active speaker (PULSIA) and the player, the other philosophers fade to near-black on black and the '17' rally counter is barely distinguishable dark grey on black. While the spotlight mood is strong, unlit opponents and the rally count become too dim to read comfortably during play.",
+   "pictures": [
+    "visual-game51-1-yawn-rim-overflow.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Opening tutorial (phone and laptop) and staged-7.png (ending scene)",
+   "line": null,
+   "title": "Several non-yawn elements use bright white, and laptop shows a touch finger prompt",
+   "scenario": "Bottom-right of the player on the opening beat (phone and laptop) shows a large bright-white pointing hand icon right below the white wreath ring and white yawn; staged-7.png also places a large bright-white cloud (hard-clipped by the right shutter) inside the window frame. This weakens the art-direction rule that the yawn is the only white thing—especially on the first frame where the white hand competes with the yawn—and showing a touch finger on laptop feels unadapted to mouse/keyboard play.",
+   "pictures": [
+    "visual-game51-3-phone-open.png",
+    "visual-game51-7-laptop-open.png",
+    "visual-game51-2-rim-seam-ending.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Menu and victory/defeat modals (phone and laptop)",
+   "line": null,
+   "title": "Modal dialogs use plain modern sans-serif typography that feels slightly detached from the vase art",
+   "scenario": "Center/bottom modal panels across Halls/You/Ideas/People/Lecture tabs and the victory/defeat overlays. Everything is legible and neatly aligned, but the plain system sans-serif lettering and flat rectangular boxes contrast noticeably with the crisp geometric Greek-vase uppercase lettering and pottery detailing on the canvas behind them.",
+   "pictures": [
+    "visual-game51-9-victory-overlay.png",
+    "visual-game51-10-phone-menu-halls.png"
+   ]
+  }
+ ]
+}

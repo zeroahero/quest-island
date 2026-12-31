@@ -1,0 +1,55 @@
+{
+ "reviewer": "code-game51",
+ "summary": "Read the entire game/index.html (all 577 lines, covering both the simulation up to END SIM and the canvas renderer, WebAudio synth, touch/keyboard input, UI sheets, finale, and localStorage save/mend logic); did not read files/, pictures/, change.diff, or base/.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 482,
+   "title": "Auto-calibration offset D.off drifts against last-moment answers and desynchronizes the hit window from the ring and sound",
+   "scenario": "On every non-first-debate hit, tapDown adjusts D.off toward a target of 0.45*W (adding -0.0006 whenever r+inch(e) < 0.45*W, clamped to [-0.03, 0.03] and persisted in localStorage), then calls press(s, inch(e) - D.off). Because sharp answers require r <= 0.4*W (which is always < 0.45*W), a player who consistently aims for sharp answers drives D.off down to -0.03, adding +30ms to r. At fast speeds (W = 80ms, sharp threshold = 32ms), taps 3ms to 32ms before arrival are downgraded from sharp to line, forcing taps within 2ms of impact or into the post-impact grace period, while drawWreath and pipeAt do not apply D.off and disagree with the window that counts."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 197,
+   "title": "The Stargazer's gift expires on a 2.2s timer before the next yawn usually reaches the player",
+   "scenario": "The Stargazer's gift states 'After a last-moment answer, more time for the next.' press() sets s.calm = 2.2 on a sharp answer (line 190) and clears it on the next press, but step() (line 197) decrements s.calm every tick. In slow opening rallies (~2.4s round trip), whenever the player holds to bend a yawn, or in any multi-opponent debate where the yawn passes between opponents before returning (3–5+s), s.calm reaches 0 before the next yawn arrives, so the promised wider window is silently lost."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 206,
+   "title": "In Hall 5 (The Echo Cave), answering more than 0.12s before arrival skips the player's echo",
+   "scenario": "Hall 5's rule is 'Everything is said twice. Twice.' While opponents always receive an echo ghost when they answer (line 209), the player's echo ghost is only spawned in step() when y.to === 0 and y.D - y.u <= 0.12 (line 206). When the player answers a yawn while y.D - y.u > 0.12 (all soft answers and the earlier portion of line answers at normal/slow paces where W is 0.15–0.28s), press() changes y.st to 'held' so line 206 never runs and no echo spawns—whereas late/sharp answers (r <= 0.12) always trigger an echo."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 224,
+   "title": "Opening Halls via the book button while an idea offer is pending allows bypassing and losing an idea until reload",
+   "scenario": "After winning a debate that awards an idea (w === 'i'), award() sets D.offer and displays 'Take one with you.' Because #book (line 570) remains active while #card is open, the player can open Halls and start another debate without choosing. If they win another w === 'i' debate before choosing, line 224 overwrites D.offer with a single 2-idea offer; choosing one sets D.offer = null, leaving the player one idea short for the rest of the session until a page reload lets mend() (line 232) recover the owed offer."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 179,
+   "title": "The Wall HUD shows 3–4 eyes and The Statue's free-miss drops even though the first miss ends practice immediately",
+   "scenario": "In debate() (lines 138–139), the player starts with 3–4 eyes and (as The Statue) s.free = 2 even when d.wall is true, and draw() (line 461) renders all of those eyes and free-miss drops. However, caught() ignores s.free when s.wall is true (line 174) and immediately ends the session on the first miss (line 179), leaving 2–3 open eyes and unused free-miss drops on screen when practice abruptly ends."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 360,
+   "title": "noise() cuts off longer sound effects early due to a 1s non-looping buffer and stop time ignoring attack duration",
+   "scenario": "The shared noise buffer nb is 1 second long and n.loop is not set, yet noise() starts at a random offset up to 0.5s (n.start(t, Math.random()*.5)) and calls n.stop(t + d + .1) without adding attack time o.a. For SND.snore (a: 0.3, d: 0.5), SND.spin (a: 0.25, d: 0.7), and SND.win (a: 0.2, d: 0.6), the buffer frequently runs dry mid-sound and n.stop terminates playback 0.1–0.2s before the envelope finishes decaying."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 67,
+   "title": "Glibbias's note says he falls for a pretence, but his weakness is bent yawns and the player cannot send a feint",
+   "scenario": "Glibbias's tip reads 'Pretends, then sends. Falls for a pretence himself.' Elsewhere in the game 'pretended' refers to feint (which Glibbias sends), while holding produces bent ('bend'). The player can never send a feint (even A Mirror on line 193 converts incoming feints into bent), and Glibbias's weakness in FOLK is to: {bent: 1.8}, not feint, which can mislead a player reading his note."
+  }
+ ]
+}
