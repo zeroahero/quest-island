@@ -6,6 +6,7 @@
 //   muted()    is the game's own sound off?                   needed
 //   still      what has to be on screen for a flick anywhere to change games: '#sheet, #menu', or a function
 //   quick      true for a game played to a beat: a touch just above Claude's box counts at once, not when the finger lifts
+//   mirror     true when a wide screen should show the mirror image beside the picture, not its edge drawn on
 //   back()     they are back after being away: a breath before it goes on
 //   play()     the big play button was tapped                 if the game waits for something
 //   tell()     one or two lines for Claude on how it is going
@@ -22,7 +23,9 @@ const measure=()=>{const b=shell.getBoundingClientRect(),was=W+'x'+H,gap=clear==
 const back=d.createElement('canvas'),bx=back.getContext('2d'),K=1/5;back.className='page-back';back.setAttribute('aria-hidden','true');back.style.background=getComputedStyle(root).backgroundColor;root.after(back);root.classList.add('page-on');/* the game can see that it is in the feed, which shows its name and a play button already */root.dataset.feed='';
 let tick=0;const spread=()=>{const c=root.querySelector(':scope>*>canvas:first-child')||root.querySelector('canvas');/* not a picture the game itself puts beside it */if(!c?.width||!c.height)return;const s=shell.getBoundingClientRect(),b=c.getBoundingClientRect(),X=[0,b.left-s.left,b.right-s.left,s.width],Y=[0,b.top-s.top,b.bottom-s.top,s.height],on=X[1]>1||Y[1]>1||X[2]<X[3]-1||Y[2]<Y[3]-1;back.hidden=!on;if(!on||!b.width)return;
  const w=Math.ceil(s.width*K),h=Math.ceil(s.height*K);if(back.width!==w||back.height!==h){back.width=w;back.height=h}const U=[[0,2],[0,c.width],[c.width-2,2]],V=[[0,2],[0,c.height],[c.height-2,2]];
- try{for(let i=0;i<3;i++)for(let j=0;j<3;j++){const A=X[i+1]-X[i],B=Y[j+1]-Y[j];if((i!==1||j!==1)&&A>0&&B>0)bx.drawImage(c,U[i][0],V[j][0],U[i][1],V[j][1],X[i]*K-(i>1),Y[j]*K-(j>1),A*K+1,B*K+1)}}catch{}};
+ try{for(let i=0;i<3;i++)for(let j=0;j<3;j++){const A=X[i+1]-X[i],B=Y[j+1]-Y[j];if(i===1&&j===1||A<=0||B<=0)continue;const y=Y[j]*K-(j>1);
+  /* a picture full of small things would turn into stripes beside itself: there lies its mirror image instead */if(own.mirror&&i!==1){const n=Math.min(c.width,A*c.width/b.width);bx.save();bx.translate(X[i]*K+(i?0:A*K),y);bx.scale(-1,1);bx.drawImage(c,i?c.width-n:0,V[j][0],n,V[j][1],i?-A*K-1:-1,0,A*K+2,B*K+1);bx.restore()}
+  else bx.drawImage(c,U[i][0],V[j][0],U[i][1],V[j][1],X[i]*K-(i>1),y,A*K+1,B*K+1)}}catch{}};
 
 /* ---- What the page sees ---- */
 for(const k of ['body','documentElement'])Object.defineProperty(d,k,{get:()=>root,configurable:true});
