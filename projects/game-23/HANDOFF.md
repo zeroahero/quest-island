@@ -1,6 +1,6 @@
 NOT READY
 
-Where it stands on 31 December 2026: finished by its builder and played to the ending by the builder's bots. The outside review comes next.
+Where it stands on 31 December 2026: finished by its builder and played to the ending by the builder's bots. One round of outside review is done and its findings are dealt with; a second round checks the fixes.
 
 # Higher, Mr. Flea (game-23)
 
@@ -19,7 +19,8 @@ Send a flea up the tallest tower in the world.
 
 ## Who has looked at it
 
-- Only the builder and the builder's bots. No outside review has happened yet.
+- The builder, the builder's bots, and three outside AI reviewers (Gemini) in one round: one played it, one looked at it, one read the code. They sent 21 findings, none of which stopped the game. All were followed up except three left as they are: `touch-action: none` (the feed moves on by itself, tried in a copy of it), the 20 m sign cut by the top edge, and a target that covers part of a height sign while it moves. The outside player got to 58 m, so the later skies have only been played by bots.
+- After those fixes the bots played the page to the top again at all three sizes, with 40 to 45 reloads, and to the end of the last scene at 1280 x 800. No errors.
 - A bot played the page itself through its touch handling and its buttons, on a sped-up clock, from a new save: 390 x 844, average player, ending seen after 35 minutes without a reload; with about 40 reloads on purpose it reached the top after 18 minutes at 390 x 844, 38 minutes to the end of the last scene at 1280 x 800 (skilled; the reloads kept restarting that scene), and reached the last scene after 63 minutes at 360 x 640 with pretend phone edges (careless). No page errors and nothing lost at a reload. The bot does not see: it knows where things are.
 - Bots on the rules alone, five games each: average 24 to 31 minutes to the ending, skilled 18 to 24, careless 54 to 65. All reached it. The longest wait between rewards was 5 minutes for average, 4 for skilled, 9 for careless. That was measured before the tube was made to grow a little faster, which only helps slow players. Bots do not stop to read, so people will be slower.
 - Real touches in a copy of the feed, at 390 x 844 and (tower list, ending, held thumb) at 360 x 640: a swipe up and a swipe down both left the game from the pier, a flight, a flight with a thumb held for half a second, the net, a matchbox, a card, every list and the last scene. Nothing changed in the game and nothing stayed held.
