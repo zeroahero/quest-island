@@ -18,7 +18,7 @@ Finished by its builder and played to the ending by a bot. One outside review is
 
 ## Who has looked at it
 
-- One outside review read the code and looked at pictures: 18 findings, 11 real, 5 partly, 2 wrong. Fixed: rams that could not fight, houses with the strength of their animal, the computer seeing hidden buildings in the dark, palace gates that stayed shut, a reward lost when a touch was taken away as a night ended, a keyboard cursor off the board, cement that did not hold, look-alike houses, dark purples.
+- One outside review read the code and looked at pictures: 18 findings, 12 real, 4 partly, 2 wrong. Fixed: rams that could not fight, houses with the strength of their animal, the computer seeing hidden buildings in the dark, palace gates that stayed shut, a reward lost when a touch was taken away as a night ended, a keyboard cursor off the board, cement that did not hold, look-alike houses, dark purples.
 - A second review, where somebody plays it, is still out.
 - Nobody has played it on a real phone or listened to its sound.
 - A bot that sends pointer events to the real page, with the clock sped up and pauses between taps, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom), 844 x 390, 1280 x 800 and 1920 x 1080, and was reloaded 22 to 30 times in each run. No page errors, nothing won was lost.
