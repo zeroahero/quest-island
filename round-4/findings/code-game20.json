@@ -1,0 +1,21 @@
+{
+ "reviewer": "code-game20",
+ "summary": "Checked the entire change.diff, the updated sections of game/index.html, and verified the SIM fixes in Node.js; did not inspect pictures/ or files/. All 9 round-3 findings are fixed, and the new past-moves save/restore is solid, but the new actor-dragging code has two bugs.",
+ "notes": "1. Playbill reload wipe: FIXED — freeze() (line 603) now checks mode==='end' instead of mode!=='play', so opening the playbill and reloading, backgrounding, muting, or changing wardrobe preserves meta.live. 2. Keyboard focus trap: FIXED — arrow keys in keydown (line 751) blur any focused button before moving cur, so Enter/Space acts on the board including completing bench swaps. 3. Singer audition repeat: FIXED — SHOW[24] (line 268) now uses ['D',0], ['D',2], ['D',3], all distinct and verified solvable in Node. 4. Trapdoor + tomato countdown: FIXED — until(s, every) (line 129) takes the period explicitly and all four drawFloor() callers pass 4 or 6. 5. Risk sign stage hazards: FIXED — landing(s, m) (line 131) tracks go/charge/shove/swap plus fall/splat/wave/spin, and choose() (line 657) flags e<0 or takers(o.r, e).length>0; verified in Node. 6. Second-hat win fanfare: FIXED — yours() (line 318) overrides j to {k:'hat', size:3} ('Hat off!') when ev contains 'hat', avoiding the size-5 finale and mate stat. 7. Understudy swap onto open trapdoor: FIXED — gen() for UNDER (line 98) now checks && free(c); verified in Node. 8. Swipe clearing bench choice: FIXED — letGo() (line 668) restores bench.k, can=p.can0, and redraws the bench. 9. Bear taking two Leads in check: FIXED — gen() for BEAR (lines 85, 102) counts hit++ and sets WIN when hit&&hit===nL; verified in Node. New undo-save (freeze/thaw lines 603-608): saves up to 12 past fight states, validates every board/field on thaw, and restores undo cleanly across reload. New drag (lines 662-669, 756, 764): vertical feed-swipe guard on touch works, but mouse release outside canvas / over buttons and tab-switch during drag can leave actors glued or stranded, and dragging stationary-attack actors onto targets breaks their attack animation.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 764,
+   "title": "Dragging an actor with a mouse and releasing over a HUD/bench button or outside the window leaves it stuck to the cursor or stranded off its square",
+   "scenario": "On a laptop with a mouse, press and drag one of your actors so press.drag becomes 1 (move_(), line 665 moves q.x, q.y and sets q.z=5). Move the pointer over a button (#menu, #snd, #undo, #hint, or #bench) or outside the browser window and release the mouse button. Because pointerup is only bound to canvas #c (line 764) without setPointerCapture, up() never fires and press remains active with press.drag=1. Moving the mouse back onto the stage with no button held keeps dragging the actor with the cursor (mouse pointerId is always 1). Clicking a non-target square then overwrites press in down() (line 662) without calling home(), leaving the actor visually floating (z=5) on the wrong square until the next move or sync(). Switching tabs while dragging hits pause() (line 756), which also sets press=null without calling home(), stranding the actor visually off its square."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 669,
+   "title": "Drag-dropping a Fire Breather, Stage Hook, Agent, or Pantomime-Horse bumper onto a target collapses its attack animation onto the target square",
+   "scenario": "Drag a Fire Breather onto a rival 1-2 squares away, a Stage Hook onto a distant rival, an Agent onto an adjacent rival, or any actor onto a Pantomime Horse, and release. up() (line 669) calls act(q.m) while q.x, q.y are still at the drop square instead of calling home() first. Because burn, drag, sign, and bump in playback() (lines 461-466) animate from the actor's current q.x, q.y, the fire stream, crook line, or bump plays at zero length on top of the rival, and the actor sits on the rival's square until sync() snaps it back to its real square after the animation finishes."
+  }
+ ]
+}

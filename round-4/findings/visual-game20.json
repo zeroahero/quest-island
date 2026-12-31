@@ -1,0 +1,29 @@
+{
+ "reviewer": "visual-game20",
+ "summary": "Checked all six Round 3 fixes plus warning signs over actors on phone (390x844) and laptop (1280x800) via look.py and the Round 4 author pictures (including 360x640 staged-4.png and laptop staged-5.png). Four items and warning signs are cleanly solved, while replacing the Playbill lock emoji left locked scene cards with no lock icon at all, and floating +12/+10 clap popups are still dimmed underneath the spotlight overlay.",
+ "notes": "Round 4 verification:\n1. Bench card affordance — SOLVED. In Scene 2 ('A game after tea') on 390x844 phone, only the Bishop (who fits) appears on the bench, and tapping her card lights both valid swap squares (Knight and Rook) teal with clear teal swap-arrow badges.\n2. Tall pieces hiding pieces behind them — SOLVED. In First Rehearsal Star 4 and Scene 2 on phone (and finale staged-7.png), actors are smaller with better row separation, and pieces standing in front of a lit move or capture square turn see-through while choosing.\n3. Top sign/lamps and laptop buttons on pillars — SOLVED. No lamps hang behind the top rival pill on phone (390x844), small phone (360x640, staged-4.png), or laptop (1280x800), and on laptop the Playbill and Sound buttons sit cleanly outside the proscenium pillars.\n4. Laptop backdrop cropped at top — SOLVED. On 1280x800 laptop, the entire kitchen window, moon, cup shelf, and green frame fit cleanly below the top valence.\n5. Floating +12 / +10 clap popup — NOT FULLY SOLVED. The numerals are larger and light gold with a dark edge, but they are drawn underneath the dark spotlight veil (outside the bright circle), so +12 on phone/laptop captures and +10 in staged-3.png still look muted and brownish-grey while the spotlight is up.\n6. Lock icon and Wardrobe tab — PARTIALLY BROKEN. The Wardrobe tab now has acceptable breathing room on 390x844 phone, and the system lock emoji is gone, but no custom lock icon is visible at all on the five locked scene cards in Playbill (tested on both 390x844 phone and 1280x800 laptop). Did not reach a timed scene live to check the new hourglass icon.\nWarning signs over actors — SOLVED. Verified in Round 4 staged-4.png (360x640) and staged-5.png (1280x800): red warning triangles now draw cleanly above the Ghost's halo and the blue Stagehand, and the Ghost turns see-through over the trapdoor.\n\nNot checked live: timed-scene hourglass icon, live 360x640 viewport (checked via staged-4.png), and live trapdoor chapters (checked via staged-5.png).",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "visual-game20-1.png",
+   "line": null,
+   "title": "Locked Playbill scene cards have no lock icon at all",
+   "scenario": "Inside the Playbill modal ('Scenes' tab) on both 390x844 phone (visual-game20-1.png) and 1280x800 laptop (visual-game20-2.png), reached by tapping the top-left Playbill button from the opening screen. The lower half of all five locked scene tiles ('?' and 'Star of the evening') is completely blank where the lock icon used to sit, making locked scenes look like unfinished empty boxes instead of clearly locked stages.",
+   "pictures": [
+    "visual-game20-1.png",
+    "visual-game20-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-game20-3.png",
+   "line": null,
+   "title": "Floating +12 clap popup is drawn underneath the dark spotlight overlay",
+   "scenario": "Upper-center stage right above the spotlight circle immediately after capturing the King in First Rehearsal Star 1 on 390x844 phone (visual-game20-3.png) and 1280x800 laptop (visual-game20-4.png); also visible on '+10' in staged-3.png. Even with the larger light-gold lettering and dark outline, drawing the popup beneath the dark spotlight veil dims it to a muted brownish-grey during the spotlight beat instead of letting it shine brightly over the darkened stage.",
+   "pictures": [
+    "visual-game20-3.png",
+    "visual-game20-4.png"
+   ]
+  }
+ ]
+}
