@@ -1,0 +1,76 @@
+{
+ "reviewer": "code-game25",
+ "summary": "Read all 923 lines of game/index.html, covering both the simulation rules up to END SIM and the rendering, audio, save/load, UI cards, ending, and input code. Did not read base/, change.diff, files/, or pictures/ per the brief.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 395,
+   "title": "Growth points are deducted before a part is chosen, permanently losing a level on reload or Bedtime",
+   "scenario": "When the beast fills the growth bar, offer(s) immediately subtracts NEED(m.g) from m.pts without incrementing m.g or adding a part, and events() saves M while s.pick is not persisted. If the player reloads while the 3-part choice card is open, the points are gone, m.g is unchanged, and no part is given. The same loss happens if s.grow is already 1 when the player taps Bedtime: step(s) opens growCard during the 70-frame wait before evening(), deducting NEED(m.g), and then evening() fires from the later queue, overwriting growCard and committing the save."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 232,
+   "title": "Two of the 12 part pairs cannot ever be equipped or discovered",
+   "scenario": "M.on stores only one part per body slot, but PAIRS defines 'The flying saucer' from wings + shell (both in slot 'back') and 'The choir' from roar + hum (both in slot 'mouth'). A player can never wear both parts of either pair at the same time, so neither pair's effect can trigger and the mirror's 'Pairs found: X of 12' counter can never exceed 10 of 12."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 428,
+   "title": "The dare 'Get through the first wall' is impossible to complete",
+   "scenario": "Dare 'wall' checks kd(s, 'wall') (i.e. s.day.kinds['wall'] >= 1). However, T.wall sets b.k to o.id || 'wall', and all three walls in The New Wall pass custom IDs ('wall1', 'wall2', 'wall3'), so no building in the game ever has kind 'wall'. Knocking down the first wall (or all walls) never ticks off the dare, permanently occupying one of the 3 active dare slots and making completion of all 40 dares impossible."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 242,
+   "title": "Mid-day reload after growing scrambles the village layout and corrupts fallen state",
+   "scenario": "On High Street, The Allotments, The Railway, The Harbour, and The Fair, newDay() computes the number of building groups from Math.floor(m.g / 1.6) and shuffles them. Because M.cut does not save the day's starting m.g, growing across a 1.6 boundary (e.g. g 1 to 2) and reloading causes startDay() to regenerate a different layout and apply saved cut.gone piece IDs and cut.fell building IDs to the wrong buildings—intact houses lose random pieces while knocked-down houses reappear."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 627,
+   "title": "Mid-day reload respawns defeated guards and resets garden visitor nerve",
+   "scenario": "save() writes def (shooed guards) and boss (remaining visitor nerve) into M.cut, and startDay() has code to restore them, but mend() omits both c.def and c.boss when reconstructing m.cut. Reloading in the middle of a day brings back every guard already sent home and restores the cat, mower, or hose to full nerve."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 246,
+   "title": "Steel bands on braced houses are never drawn",
+   "scenario": "On repeat visits to a place, newDay() sets b.brace = 1 on braced buildings and multiplies their pieces' hp by 2.3, but never sets p.brace = 1 on each piece. Because sprite() checks p.brace (lines 445 and 449) to paint the steel bands, braced buildings look identical to normal ones despite being 2.3x harder to break, and the evening help 'Untie the steel bands' refers to an invisible feature."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 875,
+   "title": "One of the four ending texts is unreachable",
+   "scenario": "ENDS defines 4 ending texts (indices 0 to 3), but endCard() chooses ENDS[k===0?1:k===4?3:k<2?1:2]. Both k === 0 (bumping all 4 roofs) and k === 1 map to index 1, so ENDS[0] ('You both sat down on a hill and were very quiet for a while. Then somebody giggled.') can never be seen."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 904,
+   "title": "Keyboard controls stop working in the evening helping minigame and the ending",
+   "scenario": "The keydown and keyup listeners return early whenever !day(). On a laptop, pressing Space or Enter does nothing during the evening helping minigame (view === 'help') or the ending sequence (view === 'end'), forcing keyboard players to switch to a mouse or trackpad to continue."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 250,
+   "title": "Assembling a new part pair in the mirror suppresses its discovery toast and fanfare",
+   "scenario": "When the player equips a new pair in bodyCard and starts a day, newDay() calls wear(s) on line 247—recording the pair in s.m.pairs and pushing ['pair', p] to s.ev—then clears s.ev.length = 0 on line 250 before calling wear(s) again. Because the pair is already in s.m.pairs, the second wear(s) does not re-emit the event, so the discovery toast and sound never play."
+  },
+  {
+   "severity": "nit",
+   "file": "game/index.html",
+   "line": 810,
+   "title": "Express train warning signal has no visual cue when sound is muted",
+   "scenario": "On moves 6 and 7 at The Railway, EV.signal plays two warning tones and stores the countdown in trainSoon, but trainSoon is never drawn anywhere in draw(). Players with sound muted receive no visual warning before the express train arrives on move 8."
+  }
+ ]
+}

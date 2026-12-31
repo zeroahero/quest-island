@@ -1,0 +1,71 @@
+{
+ "reviewer": "break-game25",
+ "summary": "Played Sorry About the Town on upright phone (Chromium, WebKit, and reduced-motion) and laptop (1280x800, mouse and keyboard), reaching 5 cm, Day 2 (The Allotments), all three starter body parts (Spring legs, Horns, Shell), Upper Thimble hub, Wardrobe, Dares, Album, THE THIMBLE TIMES, and the crane rebuilding minigame. Did not reach 10 cm+ districts (The Railway, The Harbour, The Fair, Church Hill, The New Wall) or the 3-cheer town present.",
+ "notes": "1. On first load on a phone, I saw a purple eggshell-hatted creature under a striped pavilion with a large pointing hand to its right, a 4 cm ruler with a paw+ icon, a sun on an arc, a moon button, and a sound button. With no text instructions, I assumed I was meant to tap where the hand pointed. 2. Tapping right made the creature bump the pavilion, sending the golden ball into a lamppost for an 'Oops x2' combo and filling about a third of the 4 cm ruler—that was the first moment I felt I had done well and immediately understood the core loop. 3. Next I was unsure what the paw+ icon did (tapping it passed straight through to the street) and whether I could jump or dash, so I tried tapping left, swiping across, swiping up, and tapping high in the air; swiping horizontally walked without bumping or moving the sun, which briefly confused me. 4. Filling the 4 cm bar opened three part cards ('Spring legs: The big one is a leap', 'Horns: A bump goes deep, stone too', 'Shell: The big one rolls and rolls'). I was unsure what 'the big one' meant because the game had not yet shown any move besides tapping. 5. Picking Spring legs grew me to 5 cm, popped off the eggshell, and showed a horizontal drag hint; knocking over a four-story building on High Street with townspeople floating away on umbrellas felt great. 6. Tapping the moon button asked 'Call it a day?' -> 'Bedtime', which opened THE THIMBLE TIMES newspaper and the 'Lend a paw?' crane rebuilding minigame.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Growth upgrade modal / reload",
+   "line": null,
+   "title": "Reloading while the growth part-picker modal is open permanently loses your growth bar and part choice",
+   "scenario": "Steps: On a phone (or laptop), play Day 1 on High Street and tap right repeatedly until the 4 cm ruler fills completely and the 3-card part picker (Spring legs / Horns / Shell) opens (note the ruler already wraps to ~10% overflow behind the modal). Reload the page without tapping a card. Saw: The part-picker modal disappears, the creature is still 4 cm with its eggshell and no body part, and the ruler remains at ~10%—losing ~100% of the earned growth and the upgrade choice entirely. Expected: Reloading should either reopen the pending part-picker modal or keep the 4 cm ruler full so the player does not lose their growth and body-part choice.",
+   "pictures": [
+    "break-game25-1.png",
+    "break-game25-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Moon (Go to bed) button after swiping",
+   "line": null,
+   "title": "Moon ('Go to bed') button stops responding if you swipe to walk before taking your first bump of the day",
+   "scenario": "Steps: Start Day 1 on High Street (or start Day 2 in The Allotments) with 0 moves spent. Swipe horizontally across the screen to walk/look around without tapping to bump, then tap the top-left moon button ('Go to bed'). Saw: Nothing happens at all—neither the Upper Thimble map nor the 'Call it a day?' prompt opens, leaving the button dead until you spend a bump. (By contrast, tapping the moon before swiping opens Upper Thimble, and tapping it after a bump opens 'Call it a day?'.) Expected: Tapping the moon button after walking with 0 moves spent should still open Upper Thimble (or 'Call it a day?'), never silently ignore the tap.",
+   "pictures": [
+    "break-game25-3.png",
+    "break-game25-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "First growth choice and swipe hint",
+   "line": null,
+   "title": "Part-picker cards reference 'The big one' before teaching how to do it, and the post-pick swipe hint only walks",
+   "scenario": "Steps: Start fresh on a phone and tap right as shown by the opening pointing-hand hint until the 4 cm ruler fills. Saw: Two of the three starter part cards ('Spring legs: The big one is a leap' and 'Shell: The big one rolls and rolls') ask you to choose based on 'the big one' before the game has ever introduced a second move. Only after picking a card does a horizontal drag hint appear, and dragging horizontally across the phone screen only walks the creature along the street without bumping or triggering a leap. Expected: Teach how to perform 'the big one' before presenting upgrades that modify it, and make the gesture hint clearly distinguish walking from triggering the big move.",
+   "pictures": [
+    "break-game25-5.png",
+    "break-game25-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "THE THIMBLE TIMES / crane rebuild reload",
+   "line": null,
+   "title": "Reloading on THE THIMBLE TIMES newspaper or mid-crane minigame silently discards the evening's Lend-a-paw reward",
+   "scenario": "Steps: Take one or more moves on Day 1, tap Go to bed -> Bedtime to open THE THIMBLE TIMES (or pick a 'Lend a paw?' card and drop a piece in the crane minigame), then reload the page. Saw: The newspaper and crane session are gone and the game reloads back at morning on High Street; ruler progress, Dares, and Album photos are kept, but the evening's 'Lend a paw?' perk and cheer opportunity are lost. Expected: Reloading on the end-of-day newspaper or crane minigame should resume the pending evening screen so mobile tab refreshes do not discard the reward.",
+   "pictures": [
+    "break-game25-7.png",
+    "break-game25-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Laptop modals (Upper Thimble / Call it a day?)",
+   "line": null,
+   "title": "Modals ignore Escape and backdrop clicks on laptop, and Upper Thimble has no Close/Back button",
+   "scenario": "Steps: On a laptop (1280x800), click the top-left moon button before a move to open Upper Thimble (or after a move to open 'Call it a day?'), then press Escape or click the dimmed backdrop. Saw: Neither Escape nor clicking outside closes the modal, and Upper Thimble has no Close/Back button—you must click a district tile to return to the street. Expected: Pressing Escape (and a visible Close/Back button on Upper Thimble) should dismiss modals on laptop.",
+   "pictures": [
+    "break-game25-9.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "A cheer! modal",
+   "line": null,
+   "title": "Grammar error: '1 more cheers' instead of '1 more cheer'",
+   "scenario": "Steps: Earn 2 cheers (for example, complete 1 Dare and 1 'Lend a paw?' crane rebuild) so 1 cheer remains until the town's present. Saw: The 'A cheer!' modal reads '1 more cheers and they have a present for you.'. Expected: Singular '1 more cheer and they have a present for you.'.",
+   "pictures": [
+    "break-game25-10.png"
+   ]
+  }
+ ]
+}

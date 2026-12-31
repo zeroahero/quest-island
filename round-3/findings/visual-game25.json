@@ -1,0 +1,89 @@
+{
+ "reviewer": "visual-game25",
+ "summary": "Reviewed all 8 staged pictures (staged-1 through staged-8) and played live on phone (390x844) and laptop (1280x800) across High Street gameplay, growth part-choice, 'Call it a day?' bedtime confirm, 'The Thimble Times' newspaper, 'Upper Thimble' map, 'What will you wear?' wardrobe, 'I dare you' dares, and 'The best collapses' album (empty and with a Day 1 photo). Did not reach later districts (The Allotments, The Railway, The Harbour, The Fair, Church Hill, The New Wall), a populated wardrobe with unlocked pairs, or the 'Sorry about the town.' ending live (saw Harbour, Fair, Church Hill, 34 cm High Street, and the ending only in staged pictures).",
+ "notes": "Three changes that would lift the look the most: (1) Reframe the upright phone camera so the town sits slightly higher and zoomed out enough to show 2.5-3 buildings instead of 60% empty sky/dirt; (2) Give the growth/part-choice moment a proper celebratory header and aligned card typography (and add actual bubbles to the Bubbles portrait) so growing feels like an occasion; (3) Fix HUD/modal spacing by tightening the Upper Thimble map card so it never overlaps the laptop ruler bar, and restyling/separating the non-clickable red paw+ badge so it doesn't collide with the Sound button or masquerade as a button.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Upper Thimble map (laptop 1280x800)",
+   "line": null,
+   "title": "Town map modal overlaps the top HUD ruler and sun arc on laptop",
+   "scenario": "At the top center of visual-game25-1.png (y around 38-90 px on 1280x800 laptop), the top edge of the Upper Thimble modal card cuts straight across the growth ruler bar and the sun's arc line. Open Upper Thimble by tapping Go to bed -> Bedtime -> Just go to bed on a 1280x800 laptop. It makes the map screen look broken and cramped and partially hides the growth bar right when the player is checking their cm size against locked districts.",
+   "pictures": [
+    "visual-game25-1.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "High Street gameplay (phone 390x844)",
+   "line": null,
+   "title": "Upright phone framing leaves ~60% empty sky/dirt and crops the town to ~1.5 buildings",
+   "scenario": "Across the full 390x844 viewport in visual-game25-2.png, the top ~45% is empty pale sky and blurred hedge and the bottom ~15% is plain brown dirt, leaving only a narrow band where the player can see just the bandstand and the edge of one lamp post (compared to 4+ buildings in laptop visual-game25-5.png). Seen immediately on launch on an upright phone. Players cannot see upcoming chain-reaction setups ahead of them, and the charming diorama loses much of its scale.",
+   "pictures": [
+    "visual-game25-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Growth part-choice modal (phone 390x844 and staged-8)",
+   "line": null,
+   "title": "Growth choice modal lacks a header, has uneven wrapped text on phone, and 'Bubbles' shows no bubbles",
+   "scenario": "In the center of visual-game25-3.png (phone 390x844, reached by filling the ruler bar on Day 1), the three part cards float with no title explaining that you grew or asking you to pick, while the ruler at top still reads '4 cm'. On the narrow 117 px phone cards, 'Spring legs' wraps onto two lines while 'Horns' and 'Shell' stay on one, misaligning all titles/descriptions and pushing 'leap' close to the bottom border with tight side margins. In staged-8.png, the 'Bubbles' card portrait shows no bubbles at all (unlike Shell and Spring legs). This makes a major reward moment feel abrupt and visually uneven.",
+   "pictures": [
+    "visual-game25-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "High Street gameplay (laptop 1280x800, also staged-7 and staged-8)",
+   "line": null,
+   "title": "Hard vertical clipping seam in the blurred background hedge on laptop",
+   "scenario": "Near the right edge of visual-game25-4.png (about 70-80 px from the right side, above the white daisy in the blurred green hedge layer; also visible in staged-7.png and staged-8.png), there is a sharp vertical cutoff line where the blurred hedge abruptly ends/clips. Seen while walking right on a 1280x800 laptop. The visible seam breaks the painted storybook depth of the background.",
+   "pictures": [
+    "visual-game25-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Top-right HUD (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Non-interactive red paw+ badge looks like a button and collides with the Sound button",
+   "scenario": "In the top-right corner of visual-game25-2.png (phone) and visual-game25-5.png (laptop), the red paw+ badge at the right end of the ruler touches/overlaps the bottom border and shadow of the Sound button. It uses the exact same raised 3D red button styling as 'Bedtime' and 'Back', yet tapping it does nothing. Players naturally try to tap it expecting a growth/character menu, and the touching borders make the top-right HUD look crowded.",
+   "pictures": [
+    "visual-game25-2.png",
+    "visual-game25-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Ending screen (staged-6.png)",
+   "line": null,
+   "title": "Tutorial pointing hand remains stuck over the creature's eye on the ending screen",
+   "scenario": "In the bottom-left of visual-game25-6.png (staged-6.png, the 'Sorry about the town.' finale), the white pointing-hand cursor and tap ring sit directly on top of the purple creature's left eye. Leaving a tutorial prompt on top of the protagonist's face undercuts the emotional payoff of the ending scene.",
+   "pictures": [
+    "visual-game25-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "The Thimble Times newspaper (phone 390x844)",
+   "line": null,
+   "title": "Low-chain newspaper photo is a plain grey portrait box, and phone 'Lend a paw?' cards are cramped",
+   "scenario": "In visual-game25-7.png (phone 390x844, opened via Go to bed -> Bedtime after a chain of 2), the Polaroid on the upper-left shows only the creature on a blank light-grey rectangle instead of a town scene while still captioned 'A chain of 2'. Below, the three 'Lend a paw?' cards have very tight horizontal padding so lines like 'A row of pianos,' nearly touch the card borders. Quiet days look like a missing photo, and the three-column row feels squeezed on a 390 px screen.",
+   "pictures": [
+    "visual-game25-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Upper Thimble map and laptop HUD (laptop 1280x800)",
+   "line": null,
+   "title": "Inconsistent locked-district labels on the map and tiny '4 cm' ruler text on laptop",
+   "scenario": "In visual-game25-1.png (Upper Thimble map), the next locked district reads 'When you are 5 cm' while all later locked districts read only '10 cm', '19 cm', '34 cm', '64 cm', '118 cm' in plain white text directly over busy dark thumbnails. In visual-game25-5.png (laptop HUD), the '4 cm' text inside the full-width ruler bar is tiny (~10 px) in the far top-left corner, and opening any modal hides the top-left Moon button while leaving the rest of the HUD dimmed behind the veil. These small inconsistencies slightly hurt at-a-glance readability.",
+   "pictures": [
+    "visual-game25-1.png",
+    "visual-game25-5.png"
+   ]
+  }
+ ]
+}
