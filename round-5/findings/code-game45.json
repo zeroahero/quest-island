@@ -1,0 +1,41 @@
+{
+ "reviewer": "code-game45",
+ "summary": "Read all 839 lines of game/index.html, including the simulation rules up to /* END SIM */, rendering, audio, save/load, and touch/keyboard input. Left base/ and change.diff aside as instructed.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 190,
+   "title": "Orchard Lane gets harder and knots get weaker after wrecking on the first ride",
+   "scenario": "On the first ride of Orchard Lane (land 0, B.rides === 0, B.tries[0] === 0), river() computes easy = 0.65 (hard = 0.6825) and setup() (line 228) gives knot strength multiplier S.kind = 2.0. If the player wrecks on that first ride, B.rides and B.tries[0] both become 1, dropping the !B.rides discount (-0.35) and stepping [2, 1.6, 1.3][B.rides] down: on the retry, easy jumps to 0.91 (hard = 0.9555, about 40% harder obstacles) and S.kind falls to 1.704. After a second wreck, the end card tells the player 'The river has gone down a little.' (line 746), yet obstacles remain harder than ride 0 (hard = 0.861) and S.kind drops further to 1.469 (and 1.3145 after a third wreck), breaking the rule that the same stretch gets kinder after each wreck."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 343,
+   "title": "First loud sound does not halve Grandfather Crocodile's bite force once he has bitten",
+   "scenario": "On The Whispering Reeds (land 4), when Grandfather Crocodile (f.big === 1) bites a raft piece, world() (line 353) copies f.pull into b.bite, and step() (line 276) pulls the raft down using i.bite directly. If the player then taps a single loud item without a 'louder' pair (e.g., Piano alone, which is also what the tutorial hand points to on line 740), use() sets f.half = 1 and halves f.pull (f.pull *= .5) while showing 'He is listening...', but never updates S.items[f.on].bite. The crocodile keeps pulling the raft down at 100% strength until a second loud use or his 9-second timer expires."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 369,
+   "title": "Bundles caught in 'Other houses' rides vanish with no reward",
+   "scenario": "During an 'Other houses' ride (after reaching the sea), river() (line 219) still spawns 2-3 bundles and tapping them runs hook() (line 337), playing the celebration burst, showing 'Got it!', and incrementing S.hooked. When the ride ends, settle() returns early for B.house with S.prizes = [] and ignores S.hooked, so the end card shows no bundles and grants nothing (not even buttons) for the bundles the player caught."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 732,
+   "title": "Drawn hand reappears on an empty raft even after the player has already learned to build",
+   "scenario": "pickUp() records learn('first') on line 650, but teach() only checks if(!B.raft.length) without checking !B.seen.first. Whenever a returning player empties their raft (or enters 'The inventor's aunt' house, which includes the bathtub) and pauses for 1.7 seconds, the drawn hand returns to point at the bathtub slot; if the shelf is on a later page, it also points at the wrong item because i < perPage() does not check page === 0."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 812,
+   "title": "Pressing Enter or Space on an empty raft does nothing in most 'Other houses'",
+   "scenario": "On the build screen with an empty raft, pressing Enter or Space calls pickUp('tub'). Five of the six named 'Other houses' ('The piano teacher', 'The dairy', 'Nobody can sleep here', 'The garden end', 'Captain, retired') do not contain 'tub' in B.house.has, so tie() rejects it silently and nothing happens for a keyboard player unless they press a number key 1-9 instead."
+  }
+ ]
+}

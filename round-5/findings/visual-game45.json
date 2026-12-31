@@ -1,0 +1,79 @@
+{
+ "reviewer": "visual-game45",
+ "summary": "Reviewed the 8 sent screenshots and played Anything That Floats on upright phone (390x844) and laptop (1280x800) across the opening/build phase, placement grid, furniture scrapbook modal, river sailing, stage landing cards, and ending beach screen. Did not see a 1920x950 wide desktop viewport (look.py only offers 390x844 and 1280x800), the wreck/capsize screen, a filled 'Boats that made it' page, or the 'What the others had' ending modal.",
+ "notes": "Window fill & vertical swipe check: The game fills 100% of the laptop window (1280x800 canvas, scrollWidth=1280, scrollHeight=800) with nothing important cut off, and avoids any vertical swipe/scroll on both phone (390x844, scrollHeight=844) and laptop. Note that a 1920x950 wide window could not be captured because look.py only supports --phone (390x844) and --laptop (1280x800). Screens seen: Phone (390x844) opening/Stage 1 build with tutorial hand, build grid with item tooltip and 'Let go!', mid-game build (Upper Dampton with paged tray), scrapbook modal ('Boats that made it' empty + 'Who gets on with whom' pages 2-3), sailing (Stage 1 tutorials, pine forest, swamp mist with hazards), Stage victory landing card, and the final beach ending screen; Laptop (1280x800) opening/Stage 1 build, build grid and tooltip, mid-game build (The Mill), scrapbook modal pages 1-2, Stage 1 and Mill sailing, and Stage 1 landing card. Screens not seen: 1920x950 wide desktop window, wreck/capsize screen, filled 'Boats that made it' scrapbook entries, and the 'What the others had' modal from the beach ending. Three changes that would lift the look the most: (1) Give the top sailing HUD its own clean sky band (lower the sun slightly, clip overhead hazards below the HUD, and put a subtle dark pill behind the sailing button counter) so sky art and hazards never slice through the progress bar and numbers. (2) Tighten phone build-phase layering and spacing (give the 9-column grid horizontal breathing room or slight zoom-out on narrow screens, move the stage banner clear of the top build row and sun, and nudge tray pagination arrows off the shelf rule and item icons). (3) Make the Landing Card's reward state unmistakable at a glance by clearly muting/outlining missed bonus goals versus earned ones and adding a subtle tap cue to wrapped parcels.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Sailing HUD on laptop and phone (003-laptop-landing-2.png, staged-8.png, staged-3.png)",
+   "line": null,
+   "title": "Sailing progress bar and counter collide with the sun, passing birds, and overhead hazards",
+   "scenario": "Across the top of the sailing screen: on laptop (1280x800, visual-game45-1.png), the yellow progress bar slices horizontally right through the sun's top yellow and red petals in the upper right, visually merging the progress bar into the sun's crown. In The Mill on laptop (visual-game45-2.png), the trunk of an overhead hanging branch at upper-left-center extends straight up through both the progress bar and the top river map. On phone (390x844, visual-game45-3.png), the unbacked '[flower] [button] 30' counter at upper right sits directly over the sun's rays and passing white birds. This tangles HUD chrome with world art and momentarily obscures the player's progress and button count.",
+   "pictures": [
+    "visual-game45-1.png",
+    "visual-game45-2.png",
+    "visual-game45-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Phone mid-game build screen (staged-2.png)",
+   "line": null,
+   "title": "Wide raft build grid, stage banner, and tray pagination arrows crowd and overlap on phone",
+   "scenario": "On upright phone (390x844) once a larger raft is built at Upper Dampton (visual-game45-4.png), the 9-column bottom row of yellow build squares runs completely edge-to-edge with zero side margin. The top row of build squares overlaps the bottom of the 'Upper Dampton / Everyone is on the roof.' banner, which itself overlaps the sun on the right, while pale gold grid boxes over the bright cream house walls have low contrast and cover the family's faces. In the wooden furniture tray below, the golden right-hand leaf pagination arrow sits directly on top of the horizontal gold shelf line and touches the red rug, and the faded left arrow touches the Kitchen Table's selection box. This makes the phone build screen feel cramped and harder to scan accurately.",
+   "pictures": [
+    "visual-game45-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Stage landing victory card (001-laptop-card.png)",
+   "line": null,
+   "title": "Missed bonus goals look almost identical to earned goals on the Landing Card",
+   "scenario": "In the center of the Stage 1 landing card on laptop (visual-game45-5.png), three bonus goals are listed below the wrapped red parcel: 'Lose nothing on the way (+15)', 'Bring 30 buttons (+15)', and 'Arrive on three things (+15)'. Although the raft only had one item (the bathtub), the unachieved third goal uses the exact same dark text color as the earned goals and a filled reddish flower icon that is only slightly softer than the two earned red flowers. At a glance the player cannot tell which bonuses actually paid out, weakening the clarity of the reward moment; additionally, the wrapped red parcel in the dashed yellow ring has no label or tap hint explaining that it can be opened.",
+   "pictures": [
+    "visual-game45-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Phone swamp sailing screen (staged-4.png)",
+   "line": null,
+   "title": "Swamp mist warning text ('teeth, teeth') washes out and left-edge callouts stack tightly",
+   "scenario": "Mid-right in the swamp stage on phone (visual-game45-6.png), the hazard warning 'teeth, teeth' is drawn in pale off-white serif lettering with no outline or backing directly over a bright greenish-white mist glow, making the warning easy to miss right before an alligator hazard. Along the mid-left edge, six floating callouts ('The wardrobe!', 'The kitchen chair!', 'The bed!', '+10', 'Snap!', 'Snap!') stack tightly against the left viewport border and overlap the reeds and raft.",
+   "pictures": [
+    "visual-game45-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Build screen top-left HUD pill (001-phone-start.png)",
+   "line": null,
+   "title": "Unaffordable '50' rope price has low contrast on the dark teal HUD pill",
+   "scenario": "In the top-left button/rope pill on both phone (visual-game45-7.png) and laptop, when the player has fewer than 50 buttons, the '50' cost under '+1' is rendered in a muted dark salmon-red on a very dark translucent teal background. It is noticeably dimmer and harder to read at a glance than the crisp white '+1' above it, and on phone the rising chimney smoke drifts directly behind the pill.",
+   "pictures": [
+    "visual-game45-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Scrapbook modal ('Boats that made it' / 'Who gets on with whom', 001-phone-book.png)",
+   "line": null,
+   "title": "Modal close button covers the top-left corner floral ornament",
+   "scenario": "At the top-left corner inside the parchment scrapbook card on both phone (visual-game45-8.png) and laptop, the circular red 'X' close button sits directly on top of the decorative corner lotus motif, completely obscuring it while the other three corners remain visible. Moving the close button slightly outward or inward (or omitting the covered ornament) would preserve the handcrafted symmetry.",
+   "pictures": [
+    "visual-game45-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Ending beach screen (staged-6.png)",
+   "line": null,
+   "title": "Finale title banner overlaps the sun and birds, muting the gold summary text",
+   "scenario": "Near the top of the ending beach screen on phone (visual-game45-9.png), the dark semi-transparent 'Anything That Floats' card sits directly across the top half of the sun's rays and passing birds. Because the subtitle ('They never did put up walls. 9 rides, 0 wrecks, 27 things and friends, and one very good view.') is set in muted gold on a translucent dark panel, the bright sun petals bleed through behind the middle words and reduce contrast on the game's payoff screen.",
+   "pictures": [
+    "visual-game45-9.png"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "reviewer": "break-game45",
+ "summary": "Played Anything That Floats on an upright phone (390x844, Chromium and WebKit) and a laptop (1280x800, Chromium including reduced motion), clearing Stage 1 (Orchard Lane / The Garden Wall) on both, unlocking Stage 2 (The Rapids), buying the +1 rope upgrade, inspecting the boat/synergy book, and sailing into Stage 2 (reaching 19 of 100 before sinking). Did not clear Stage 2 or reach the later river stages through the sea, nor unlock the remaining silhouette items or complete the synergy pages.",
+ "notes": "First three minutes (upright phone, newcomer): 1) Saw a folk-art house on the water with a family of three, five furniture items on a wooden shelf (plus three '?' silhouettes), rope count 5, button count 0, and a white pointing hand over the bathtub; thought I was meant to tap the bathtub. 2) Tapped the bathtub and it immediately appeared on the water under the family, rope dropped to 4, and 'Let go!' appeared. 3) First unsure moment: tapped several other shelf items expecting them to auto-tie like the bathtub, and was surprised when only the bathtub launched; looking closer, every item after the first only selects on tap (showing its tooltip and yellow grid slots around the raft) and requires a second tap on a slot to tie it. 4) Second unsure moment: tapped the top-right red floral card icon ('Boats that made it') and tried tapping outside the modal to close it, which did nothing until I tapped the red X button. 5) Built a 5-piece raft with the red door tied underneath the tub; it snagged on an underwater rock and dunked the family (showing three blue wave/breath icons). 6) First felt I had done well when I rebuilt a flat 5-piece raft (bed, tub, barrel, door in a row with chair on top) and watched it glide right over the underwater rocks, collecting buttons and reaching halfway across Stage 1 (and later clearing Stage 1 with bonuses). Computer window & vertical swipe checks: On laptop (1280x800), the game fills the entire window edge-to-edge with no letterboxing and nothing important cut off. Nothing in the game requires a swipe up or down (building uses taps, sailing uses horizontal drags and taps, and the book uses left/right petal buttons); vertical swipes do not scroll or break the page. Persistence & stress checks: Progress (stage, buttons, ropes, unlocked furniture, painted boats, and built raft) survived reload; leave/return mid-build and mid-sail paused cleanly without physics explosions; mid-sail phone/laptop resizing, double-tapping 'Let go!', sound toggling, Enter-to-launch, Escape-to-close-modal, WebKit, and reduced motion all worked without errors.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "break-game45-2.png",
+   "line": null,
+   "title": "Stage 2 subtitle overflows its dark background pill on upright phone",
+   "scenario": "On an upright phone (390x844), clear Stage 1 (Orchard Lane) and tap 'On to The Rapids' to enter Stage 2. Seen: the dark rounded pill behind 'The Rapids' is narrower than the yellow subtitle 'The river has remembered something.', so 'The' on the left and 'something.' on the right spill outside the dark pill directly onto the bright yellow sun petals and sky, hurting contrast. Expected: the dark pill expands to comfortably contain both the stage title and its subtitle.",
+   "pictures": [
+    "break-game45-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-game45-1.png",
+   "line": null,
+   "title": "Sailing horizontal-drag tutorial hand clips off the left edge on upright phone",
+   "scenario": "On an upright phone (390x844), build a raft, tap 'Let go!', and watch the animated horizontal-drag tutorial hand (< O >) below the raft without swiping. Seen: as the hand oscillates left and right around the raft's x-position near the left side of the screen, its left half and left arrow slide off the left edge of the 390px viewport and get cut off. Expected: the tutorial hand's oscillation stays clamped inside the visible viewport with comfortable margin.",
+   "pictures": [
+    "break-game45-1.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-game45-3.png",
+   "line": null,
+   "title": "End-of-run summary card shows an unlabeled red-berry icon that is unclear",
+   "scenario": "Finish Stage 1 or sink on Stage 1 or Stage 2 ('Down she goes' / 'made it past The Garden Wall'). Seen: the center of the modal displays a large red spotted fruit/berry inside a yellow dashed circle with no caption or label, even on 'Down she goes' when the player sank without ever encountering or hitting one (e.g., sinking immediately on a chair-only raft). Expected: either a short caption explaining what the icon represents (e.g., a stage emblem or a tip to tap floating hazards/treats) or an icon directly tied to the run's outcome.",
+   "pictures": [
+    "break-game45-3.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Build screen (first vs second item tap)",
+   "line": null,
+   "title": "Inconsistent tap behavior between the first furniture piece and subsequent pieces",
+   "scenario": "Start a new game on phone or laptop, tap the bathtub (1st item), and then immediately tap another item on the shelf (e.g., door or bed). Seen: the first item auto-places onto the water on a single tap, whereas every subsequent item only selects on tap and waits for a second tap on a yellow grid slot, which briefly misled me into tapping several shelf items and launching with only the bathtub. Expected: either a brief visual nudge pointing to a yellow grid slot after selecting the second piece, or consistent selection behavior.",
+   "pictures": []
+  },
+  {
+   "severity": "nit",
+   "file": "Boats that made it modal",
+   "line": null,
+   "title": "Tapping outside the 'Boats that made it' modal does not dismiss it",
+   "scenario": "On the build screen (phone or laptop), tap the top-right red floral card button to open 'Boats that made it', then tap the dimmed area outside the card (or tap the card icon again). Seen: the modal stays open and ignores taps outside the card until the top-left red X button (or Escape on laptop) is pressed. Expected: tapping the dimmed backdrop outside the modal also dismisses it.",
+   "pictures": []
+  }
+ ]
+}
