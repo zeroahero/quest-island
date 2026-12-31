@@ -48,7 +48,7 @@ A line at the top points up to Claude's own bar and asks the player to allow per
 
 ## Other games
 
-Swipe up or down and the next game fills the screen, like in a video feed. There are twelve: the little room, Snipe the Animals, Moon crumbs, Duel for Rain, Wickling Hollow, Shoal keeper, Town of Many Hats, Wake the Quiet, Bellfolk and the Hush, Rag and Riddle, Hollowlight Camp and The Turnip Trick. A talk waits exactly as it was left.
+Swipe up or down and the next game fills the screen, like in a video feed. There are thirteen: the little room, Snipe the Animals, Moon crumbs, Duel for Rain, Wickling Hollow, Shoal keeper, Town of Many Hats, Wake the Quiet, Bellfolk and the Hush, Rag and Riddle, Hollowlight Camp, The Turnip Trick and Une fois par an. A talk waits exactly as it was left.
 
 Every game fills the whole screen. Its name and one line about it lie over the picture at the bottom left, with Home, Like and Favorites on the right. They fade away when play starts. To bring them back, swipe up from just above Claude's box, or tap the small line there. While they show, a flick anywhere changes games. A game you leave in the middle waits exactly as it was, and "Keep playing" goes on. While playing, every other drag belongs to the game. On a computer, use the wheel, Page Up and Page Down, or the arrows at the side.
 
