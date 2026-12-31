@@ -1,0 +1,75 @@
+{
+ "reviewer": "break-game26",
+ "summary": "Played Stand Perfectly Still on upright phone (touch) and laptop (mouse and keyboard), completing Day 1 Morning (3 hearts), choosing a sleeve card, exploring The Days hub (Row, Sleeve, Book, Days 1-2 of 7), and playing Day 1 Noon. Did not reach Day 1 Evening, Days 2-7 gameplay, or the candle timeout/loss screen.",
+ "notes": "Chronological first-three-minutes phone play: (1) On launch I saw the King on his throne, a candle, a top bar with three grey hearts, a patrolling guard pacing left and right, five playing-card guards at the bottom, and a white gloved hand with a pulsing golden ring on the 4th card guard. (2) I immediately thought I was meant to tap the 4th card guard while the patrolling guard wasn't looking. (3) Unsure #1: I tapped the 4th card guard once and nothing happened except the hand vanished and reappeared ~1.6s later. Because there are no instructions and a quick tap gives zero reaction, I had to guess by trying swipes, holds, double-taps, and tapping the King, candle, and other cards. (4) First felt I had done well: when I held/dragged on the 4th card guard, the middle guard reached out and pranked him (feather, egg, then bird's nest), lighting up 3 gold diamonds on his belt, filling the top gold bar, and radiating sunbeams behind the King; trying the other cards revealed each guard has their own 3-step gag and 'Brave!' popups. (5) Unsure #2: Even after filling the top gold bar all the way past all three hearts, none of the hearts lit up and the round didn't end; then the same pulsing-ring hand appeared on the King's nose/mustache. I wasn't sure whether to hold or tap the King, or what the red vs gold bar meant, until tapping the King cashed in the gold bar into red hearts and won the round. Where giving no instructions fails: using the exact same pulsing-ring hand for both press-and-hold (on guards) and single-tap (on the King), combined with giving zero visual feedback on a quick tap of a guard, makes the first 30-60 seconds unnecessarily confusing.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "He had to look away / One for up your sleeve",
+   "line": null,
+   "title": "Reloading on the win screen or sleeve-choice screen permanently loses your earned sleeve card",
+   "scenario": "Steps: Beat Day 1 Morning with 3 red hearts so the 'He had to look away' win modal appears (or tap Next to reach 'One for up your sleeve' showing two sleeve cards). Before choosing a sleeve card, reload the page. Open 'The days' (top-left) and tap 'Sleeve'. Saw: Day 1 Morning is saved as completed with 3 red hearts and Noon is unlocked, but 'One for up your sleeve' never returns and all 6 slots in 'Up your sleeve' say 'Not yet'. Expected: Reloading before choosing a reward should either re-show the pending sleeve-card choice or not mark the reward as claimed until a card is picked.",
+   "pictures": [
+    "break-game26-1.png",
+    "break-game26-2.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Gameplay (Laptop keyboard)",
+   "line": null,
+   "title": "Leaving the tab while holding Space leaves the guard stuck holding out their arm on return",
+   "scenario": "Steps: On a laptop, press '2' to select the 2nd guard, press and hold Space to start pranking, then switch tabs/apps (leave), release Space while away, and come back (return). Saw: Unlike a mouse/pointer hold (which cleanly releases on leave), the keyboard Space hold is not cleared when the tab loses visibility/focus. After returning with hands off the keyboard, the guard's arm stays stretched out and keeps building pips until the Captain turns and catches you ('MOVED!'). Expected: Leaving the page/window must cancel active keyboard holds immediately, just like pointer holds, so returning never causes an unfair catch.",
+   "pictures": [
+    "break-game26-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Gameplay (Laptop keyboard)",
+   "line": null,
+   "title": "Clicking the Sound button leaves it focused, so Space and Enter toggle Sound on every move",
+   "scenario": "Steps: On a laptop, click the top-right 'Sound is on' button to mute ('Sound is off'), then play with the keyboard (press Space to prank a guard, or Enter to show the King). Saw: The Sound button keeps keyboard focus, so every Space or Enter press activates the button and toggles Sound back on and off repeatedly while you play. Expected: Clicking HUD buttons ('Sound', 'The days') should blur them or keyboard gameplay handlers should prevent default button activation."
+  },
+  {
+   "severity": "medium",
+   "file": "Day 1 Morning (Opening tutorial cue)",
+   "line": null,
+   "title": "The opening hand cue looks like a tap and a quick tap gives zero feedback",
+   "scenario": "Steps: Start a fresh game on a phone. A white gloved hand with a pulsing golden ring points at the 4th card guard. Tap the 4th card guard once. Saw: The hand disappears and nothing happens on the guard; ~1.6s later the hand reappears. Later, the identical pulsing-ring hand appears on the King's face where a single tap IS expected. Expected: A hold cue should look distinct from a tap cue (e.g. a filling ring or press-and-hold motion), and a quick tap on a guard should at least twitch the player's arm so newcomers immediately see they need to hold.",
+   "pictures": [
+    "break-game26-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Gameplay (Phone touch)",
+   "line": null,
+   "title": "Dragging upward off a card does not let go until finger-up or cancel, and bottom-edge upward swipes briefly move the center guard",
+   "scenario": "Steps: On a phone, press and hold Card 4 (275,600) and drag straight up 400px to (275,200) without lifting; also test swiping up from the bottom edge (195,830 -> 195,240). Saw: pointercancel (OS app-switch interrupt) releases cleanly and costs nothing, and lifting on the King does not cash in. However, dragging upward off a card keeps the guard's arm extended and building pips until pointerup/pointercancel, and a bottom-edge upward swipe briefly starts a prank motion on the center guard before releasing. Expected: Dragging/swiping upward away from the card row should release the hold immediately.",
+   "pictures": [
+    "break-game26-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Gameplay (Laptop 1280x800)",
+   "line": null,
+   "title": "Top progress bar overlaps the peak of the King's throne arch on laptop",
+   "scenario": "Steps: Open the game in a 1280x800 laptop window. Saw: The top amusement bar and its three heart icons sit on top of the upper curve of the King's red-and-gold throne arch, covering the black spade ornament at the top of the throne. Expected: The throne should sit below the top bar with clear spacing as it does on phone.",
+   "pictures": [
+    "break-game26-6.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Hub & Modals",
+   "line": null,
+   "title": "Sound button is covered while modals are open, and modal corner pips collide with buttons/banners",
+   "scenario": "Steps: Open 'He had to look away', 'One for up your sleeve', or 'The days' ('The throne room'). Saw: The modal overlay covers the top-right Sound button so you cannot mute/unmute until you close the modal; also, the decorative bottom-right spade pip (and top-left heart pip on Day 2) is partially overlapped by the Book/card buttons and header banner. Expected: The Sound button should remain accessible above modals, and modal padding should keep corner pips clear of buttons.",
+   "pictures": [
+    "break-game26-7.png"
+   ]
+  }
+ ]
+}

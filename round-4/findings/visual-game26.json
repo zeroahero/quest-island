@@ -1,0 +1,109 @@
+{
+ "reviewer": "visual-game26",
+ "summary": "Saw all 7 provided staged pictures plus live phone (390x844) and laptop (1280x800) screens for Day 1 Morning gameplay, King's laugh celebration, round-end result card, perk choice ('One for up your sleeve'), Day 1 and locked Day 2 hub ('The throne room'), Row, Book, muted sound toggle, Day 1 Noon gameplay (including the Captain's warning and trick wipe), and Sleeve on phone. Did not reach live Evening or Days 2-7 stages (other than what appears in staged-3 through staged-7), populated Sleeve pages, or any final ending screen.",
+ "notes": "Three changes would lift the look the most: (1) Scale and frame the laptop (1280x800) viewport vertically so all five double-ended guard cards fit cleanly above the bottom edge with a checkered floor margin, and anchor the top HUD cleanly above the throne arch without colliding with the bunting. (2) Make the watcher's alert/caught states unmistakable at a glance—give the '?' warning a high-contrast badge off the yellow sunbeams, turn the Captain clearly toward the guards with a strong sightline/flash when catching a trick, and keep watchers readable in the dark candle-out stage. (3) Add inner padding to the playing-card modal dialogs so inner banners, buttons, and captions never overlap the corner suit pips or crowd card borders.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Day 1 Morning & Noon gameplay (laptop 1280x800)",
+   "line": null,
+   "title": "Bottom half of all five playing-card guards is cut off on laptop",
+   "scenario": "Along the entire bottom edge of visual-game26-1.png (taken on laptop 1280x800 after completing Day 1 Morning and entering Day 1 Noon; also visible on initial load and in staged-7.png), the viewport slices straight through the lower mirrored torsos of all five guard cards. On phone the guards read as complete double-ended court cards above a checkered floor strip, but on laptop their upside-down halves are awkwardly chopped off, breaking the playing-card framing and making the desktop layout look cropped.",
+   "pictures": [
+    "visual-game26-1.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Day 1 Noon gameplay (phone 390x844)",
+   "line": null,
+   "title": "Captain's alert warning and trick-catching pose are hard to read at a glance",
+   "scenario": "In visual-game26-2.png (middle-right, above the Captain's hat during Day 1 Noon on phone after holding on guard 3 for ~6.5s), the yellow '?' alert sits directly on top of the bright yellow sunbeam rays behind the King, giving it poor contrast right when the player's eyes are down on the guards. Half a second later in visual-game26-3.png (right side behind guard 5), the Captain wipes guard 5's clown nose while remaining in nearly the same side-profile walking pose—only a red nose puff and a tiny white puff on guard 5's hat change—so the moment of getting caught lacks an unmistakable front-facing stare or visual shock.",
+   "pictures": [
+    "visual-game26-2.png",
+    "visual-game26-3.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "staged-3.png (dark candle-out stage, phone)",
+   "line": null,
+   "title": "Watchers blend into the dark background and get hidden behind hat props in the dark stage",
+   "scenario": "Across the middle-left and middle-right of visual-game26-4.png (staged-3.png), the heavy dark tint flattens both patrolling Captains into dark silhouettes against the navy wallpaper, and the left Captain's face is almost completely covered by the sunflower on guard 1's hat. Because the game relies on reading who is looking and where at a glance, losing the watchers in darkness and behind props makes stealth timing feel unfair.",
+   "pictures": [
+    "visual-game26-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Gameplay HUD (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Top amusement meter overlaps the King's throne arch and collides with the bunting; laptop HUD buttons float over bunting",
+   "scenario": "At the top center of visual-game26-5.png (phone Day 1 Noon) and visual-game26-1.png (laptop Day 1 Noon), the dark amusement bar and its first heart sit directly over the spade emblem at the peak of the King's red throne arch while cutting across the busy red-and-white zigzag bunting. On laptop (visual-game26-1.png), the deck button (top-left of center) and sound button (top-right of center) float in mid-band squarely over the bunting instead of sitting in clean corners or a clear header band, creating visual clutter at the top of every stage.",
+   "pictures": [
+    "visual-game26-5.png",
+    "visual-game26-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "The throne room hub dialog (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Hub dialog overlaps its own corner suit pips, crops the Captain's hat, and crowds the 'Morning' label",
+   "scenario": "In visual-game26-6.png (reached on phone by finishing Day 1 Morning, clicking Next, and picking a perk; same overlap appears on laptop), the top-left red heart pip of the playing-card dialog is half-buried behind the Captain's preview banner, and the bottom-right black spade pip is half-buried behind the 'Book' button. Inside the banner, the top of the Captain's spade hat is sliced off by the top border, and inside the left stage tile the word 'Morning' nearly touches the left and right borders with almost no padding.",
+   "pictures": [
+    "visual-game26-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "One for up your sleeve perk dialog (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Bottom-right spade pip is overlapped by the right perk card",
+   "scenario": "At the bottom-right corner of the white dialog card in visual-game26-7.png (reached on phone after clicking Next on the Day 1 Morning win card; also occurs on laptop), the decorative black spade pip is tucked halfway underneath the bottom-right corner of the 'Gold thread' card button, making the dialog look misaligned.",
+   "pictures": [
+    "visual-game26-7.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Day 1 Morning ready-to-laugh state (phone 390x844)",
+   "line": null,
+   "title": "'Tap the King' hand prompt blends into the King's white beard, and full-meter hearts stay grey",
+   "scenario": "In the upper center of visual-game26-8.png (phone Day 1 Morning after filling the amusement bar across all five guards), the white black-outlined pointing hand sits directly over the King's white black-outlined beard and face with only a faint beige ring, so the prompt to tap the King is easy to overlook. At the top of the same picture, all three hearts on the meter remain flat dark grey even though the gold bar is 100% full past them, leaving it unclear until you tap the King that three hearts have actually been earned.",
+   "pictures": [
+    "visual-game26-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "King's laugh celebration (laptop 1280x800 and phone 390x844)",
+   "line": null,
+   "title": "Celebration pair callout text overlaps the Captain's hat and face",
+   "scenario": "In the middle of visual-game26-9.png (laptop Day 1 Morning right after tapping the King to trigger his laugh; also seen on phone and in staged-2.png), the tilted yellow pair title 'Spot the difference' lands directly across the top of the Captain's head and face, creating messy overlap during the game's payoff moment.",
+   "pictures": [
+    "visual-game26-9.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Day 1 Morning gameplay (phone 390x844)",
+   "line": null,
+   "title": "Mirrored upside-down hat props clip off the bottom edge of the phone screen",
+   "scenario": "At the bottom edge of visual-game26-8.png (below guard 2 on phone; also visible with the apple tree in staged-1.png), tall tricks placed on a guard's hat mirror upside down past the bottom of the 390x844 viewport, slicing off the base of the flowerpot and making the bottom margin feel slightly too tight.",
+   "pictures": [
+    "visual-game26-8.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Round-end result card (phone 390x844)",
+   "line": null,
+   "title": "'A flowerpot' caption sits nearly flush against the left red border of the win card",
+   "scenario": "On the middle-left of the cream dialog card in visual-game26-10.png (phone Day 1 Morning result card), the caption 'A flowerpot' under the first guard thumbnail has only a few pixels of breathing room from the inner red card border, looking cramped compared to the spacing on the right side.",
+   "pictures": [
+    "visual-game26-10.png"
+   ]
+  }
+ ]
+}

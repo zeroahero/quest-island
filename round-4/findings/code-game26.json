@@ -1,0 +1,48 @@
+{
+ "reviewer": "code-game26",
+ "summary": "Read all 720 lines of game/index.html, including the simulation rules (up to END SIM) and the rendering, audio, save/load, UI cards, ending, Captain mode, and touch/keyboard input handling. Nothing in game/index.html was skipped.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 232,
+   "title": "Be the Captain always penalizes the player's first tap as a false accusation",
+   "scenario": "Start 'Be the Captain' after the ending. capBegin sets started=false and all five guards to st=0, and capStep returns immediately while !s.started, so no guard can ever start a trick until the player taps. When the player follows the drawn hand and taps any guard (or presses 1-5), capTap sets s.started=true and immediately checks g.st>0, which is always false; the player is instantly penalized with 'Who, me?', the sad sound, wrong++, and +5 King mirth before the shift has even begun."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 153,
+   "title": "The Ambassador's telescope snaps back on after wiping with no advance warning",
+   "scenario": "During a scene with the Ambassador (lens), wait until he pauses to wipe his lens (w.st==='wipe', spotlight hidden, sees()=false) and hold the guard he stopped on (or any guard if he stopped near slot 2). When the wipe timer expires, w.st switches immediately from 'wipe' to 'move' on the same frame the 'tell' sound fires while w.x is still on that guard. sees() flips to true instantaneously with no warning period, forcing a wobble-pose or catching the player in 0.3 s (and immediately forcing a pose if the player has a face trick on themselves near slot 2)."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 657,
+   "title": "Clicking Again or reloading after a first-time scene win loses the offered sleeve card",
+   "scenario": "Beat a frontier scene (i===meta.open) for the first time; finish() increments meta.open, sets meta.offer, and saves. On the result card, if the player clicks 'Again' (for example, to retry for 3 hearts or the dare) or reloads the page before picking from 'One for up your sleeve', offer() is skipped and never shown again on reload or replay. The next first-time win overwrites meta.offer, and because Feast days never offer cards and scene 21 jumps straight to the ending, skipped sleeve cards can become permanently unobtainable."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 109,
+   "title": "Swapping sleeve cards mid-scene applies the new cards live, bypassing the sleeve limit",
+   "scenario": "Start a scene wearing start-of-scene cards such as 'An early start', 'A spare candle', 'A pot of glue', or '\"It was him\"', touch a guard so S.started becomes true, then tap The days -> Sleeve, swap those cards out for ongoing cards like 'Long sleeves', 'A better cough', and 'Gold thread', and click 'Back to the scene'. Because begin() defines s.has as a live lookup into meta.worn while start-of-scene bonuses are already applied to S, the player gets 5-6 sleeve card effects active in the same scene despite only having room for 2 or 3."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 610,
+   "title": "Vertical swipe or pointercancel in Be the Captain does not pause time",
+   "scenario": "During 'Be the Captain', start a touch and swipe vertically >8 px within 250 ms or trigger pointercancel. undo() returns early when CP is active, and capTick never checks waiting, so although the tap is cancelled, the 60-second timer and all five guards keep running instead of standing still until the next touch."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 160,
+   "title": "The Painter still paints and removes tricks in total darkness",
+   "scenario": "Play Day 7 Noon (Painter + Hound + dark) or a dark Feast day with the Painter. Unlike the Captain, Ambassador, and Twins—which all check !s.dark before confiscating a trick—the Painter's look phase never checks s.dark, so even while the candle is out and the room is pitch black he still paints tricks onto his easel and removes your highest trick on every third look."
+  }
+ ]
+}
