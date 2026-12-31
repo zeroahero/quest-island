@@ -4,3 +4,5 @@
 #sheet .body:last-child{padding-bottom:calc(var(--page-bottom) + 14px)}
 /* on a short screen the hint lies at the foot of the field, not over the team */
 @container page (max-height:700px){#say{top:auto;bottom:calc(var(--page-bottom) + 172px)}}
+/* on a short screen the buttons under a chosen hero can be seen */
+@container page (max-height:700px){#det{max-height:62%}}
