@@ -1,0 +1,54 @@
+{
+ "reviewer": "break-play",
+ "summary": "Played on an upright phone (Chromium and WebKit) and a 1280x800 laptop through Match 1 (The Gnomes) and Match 2 (Dew and Drop) in Back Lawn, reaching Match 3 (Parcel and Tuppence), the hub tabs (Path, Team, Basket, Towel, Train), sock rummaging, team/plan switching, losing a match, pausing, leaving/returning, reloading, and viewport resizing. Did not finish Match 3 or play the later six gardens (Bean Patch through winter), the unlocked Training minigames (Keep it up, Pot shots, Sock storm, Up the wall), or Friendly matches.",
+ "notes": "1) Start screen (phone): Saw 'The Odd Sock Cup — Volleyball with a sock, over the washing line. Tap to play', 0 buttons top-left, sound toggle top-right, and Dumpling and Thimble facing two gnomes across a washing line. Assumed I should tap anywhere on screen to start. 2) First tap launched straight into Match 1: Dumpling tossed the sock up and a banner said 'Now tap to hit it!'. Tapped again, got 'Perfect!' and 'Straight in!' (1–0) with both characters celebrating — this was the first moment I felt I had done well. 3) Next serve showed 'Tap to throw the sock. Tap again to hit.' When I tapped once and hesitated, the sock still crossed over and came back with a shrinking ring around it; I was briefly unsure why the serve prompt stayed up while the ball was already returning, until the tutorial paused the ring ('Tap when the ring closes!') and then prompted 'Tap to leap and slam!'. 4) On the final point (3–0), 'Drag to run. Lift, then tap.' appeared right as the match ended, leaving me briefly unsure how dragging worked before the victory card covered it. 5) Won 3–0, received 42 buttons, two patches, and XP bars, tapped 'On we go', and reached the garden hub with Match 2 (Dew and Drop) and the five bottom tabs (Path, Team, Basket, Towel, Train).",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Match 1 (The Gnomes) — special ready prompt",
+   "line": null,
+   "title": "Tutorial tells the player to 'Tap the round button' for their special during Match 1 when no round button exists on screen",
+   "scenario": "Start a fresh game on phone (390x844) and play Match 1 against The Gnomes until your special meter fills (for example, after several rallies/hits at 2–0). The top banner displays 'Your special is ready. Tap the round button.', but the round Special button in the bottom-left corner is hidden/absent throughout Match 1 (it only appears starting in Match 2). Expected either the round Special button to be visible when the prompt fires, or the special tutorial prompt to be suppressed during Match 1.",
+   "pictures": [
+    "break-play-1.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Match — Resting (pause) dialog",
+   "line": null,
+   "title": "Escape opens the Resting pause menu but cannot close it, and focus can remain trapped on the covered canvas",
+   "scenario": "On a laptop (1280x800), start a match, click the court canvas, and press Escape. The 'Resting' dialog ('Carry on' / 'Leave this match') opens. Press Escape a second time: nothing happens, even though Escape closes the hub sheets (such as Path). Additionally, when the canvas had focus before pressing Escape, focus stays on the covered canvas instead of moving to 'Carry on', so pressing Space does not resume either. Expected Escape to toggle/close the Resting dialog and focus to move into the dialog when opened.",
+   "pictures": [
+    "break-play-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Laptop — all tutorial prompts and match tips",
+   "line": null,
+   "title": "Laptop play only shows phone touch instructions ('Tap', 'Drag to run. Lift, then tap.', 'Flick as you tap') and never mentions mouse or keyboard controls",
+   "scenario": "Open the game on a laptop (1280x800) and play Match 1 and Match 2. Every prompt uses touch-only phrasing ('Tap to play', 'Now tap to hit it!', 'Drag to run. Lift, then tap.', 'Flick as you tap: right is deep, left is short, up is high.', 'Tip: they leave the front open. Flick left as you leap.'). Space works to serve/hit and advance, but laptop players are never told what keys or mouse gestures to use. Expected laptop-appropriate wording (click/key hints) when playing on a desktop/laptop.",
+   "pictures": [
+    "break-play-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Match 1 (The Gnomes) — tutorial banners",
+   "line": null,
+   "title": "Match 1 tutorial banners can stay up during a live return or appear on the match-winning point",
+   "scenario": "In Match 1 on phone, after scoring 1–0, tap once to toss the sock and do not tap a second time. The sock still crosses the net and the Gnomes return it; while the sock is already flying back to your side with the shrinking timing ring active, the banner still says 'Tap to throw the sock. Tap again to hit.' Similarly, 'Drag to run. Lift, then tap.' can appear right as you score the 3–0 winning point, giving no opportunity to try dragging before the victory modal covers the court. Expected serve instructions to clear as soon as the ball is in play, and movement tutorials not to fire on a match-ending point.",
+   "pictures": [
+    "break-play-4.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Match 2 (Dew and Drop) — in-match scouting toast",
+   "line": null,
+   "title": "In-match scouting toast lowercases the start of the second sentence",
+   "scenario": "Play Match 2 against Dew and Drop until you spot their gap. The in-match banner reads 'Spotted: stand far back. short is open.' with a lowercase 's' in 'short' after the period (whereas the hub card capitalizes it as 'Gap: Stand far back. Short is open'). Expected 'Spotted: stand far back. Short is open.'."
+  }
+ ]
+}

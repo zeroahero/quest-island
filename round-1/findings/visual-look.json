@@ -1,0 +1,79 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Reviewed the 8 provided staged pictures and played/captured The Odd Sock Cup on both portrait phone (390x844) and laptop (1280x800), covering the title screen, first tutorial match vs The Gnomes, pause sheet, match-won and match-lost summaries, garden hub, all five hub sheets (Path, Team, Basket plus sock rummage reveal, Towel, Train), Match 2 vs Dew and Drop, and staged views of Sprinkler Lawn, Washday Yard, Night garden, Duchess boss, and the ending celebration. Did not reach later gardens, unlocked Training minigames, Friendly matches, or new character unlock popups live.",
+ "notes": "The game already has a cohesive, charming hand-cut paper-and-linen art direction. The three changes that would lift the look the most are: (1) zoom out the portrait-phone camera ~10–15% horizontally (and tighten the ending-screen group spacing) so baseline players and the finale cast stay fully inside the 390px frame; (2) give locked Path badges solid, high-contrast pills and switch The Tea Towel on phone to a 3-column grid (with a small horizontal margin around phone modal sheets so their dark card borders aren't clipped); and (3) stage the Lost-and-Found sock rummage reveal inside a celebratory spotlight/patch frame so new socks—especially light-colored ones—pop against the cream linen and feel like a reward moment.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Phone Hub, Gameplay & Ending (390x844)",
+   "line": null,
+   "title": "Portrait phone camera clips players at the left and right edges, and slices Dumpling in half on the ending screen",
+   "scenario": "Open the game on a 390x844 phone and look at the title screen, pre-match garden hub (visual-look-1.png), active matches, and the ending celebration (visual-look-2.png). On the far left and far right of the court in visual-look-1.png, Dumpling's back and Drop's purple shell are cut off by the viewport edges; in visual-look-2.png, Dumpling on the far left is sliced vertically in half, the stag beetle on the far right is clipped, and Crumb/Hum are buried behind the Duchess's belly. During rallies this reduces baseline spatial awareness, and in the finale it undercuts the celebratory group portrait.",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Laptop Tutorial Gameplay (1280x800)",
+   "line": null,
+   "title": "Closing timing ring collides with and clips behind the tutorial prompt banner",
+   "scenario": "Start Match 1 against The Gnomes on a 1280x800 laptop and rally until a high toss triggers the large timing ring (visual-look-3.png). In the upper-center just below the score pill, the top arc of the closing timing ring passes behind the 'Drag to run. Lift, then tap.' banner. Because the player is watching that ring to time their hit, overlapping it with the prompt box breaks visual clarity at the exact moment of action (and on laptop, the banner also shows touch-only phrasing).",
+   "pictures": [
+    "visual-look-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "The garden path sheet (Phone 390x844 & Laptop 1280x800)",
+   "line": null,
+   "title": "Locked match badges (1, 2, ★) have low contrast against the busy garden banners",
+   "scenario": "Win Match 1, tap 'On we go', and open 'Path' from the bottom bar (visual-look-4.png). At the lower-right of each garden banner card (Back Lawn's locked ★, and Bean Patch / Sprinkler Lawn / Glasshouse's 1, 2, ★), the semi-transparent grey circular badges sit directly over white picket fences, flowers, and the striped paddling pool. The numbers and stars blend into the artwork behind them, making progression harder to read at a glance.",
+   "pictures": [
+    "visual-look-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "The tea towel sheet (Phone 390x844)",
+   "line": null,
+   "title": "4-column achievement grid is cramped on phone, with text touching card borders",
+   "scenario": "From the garden hub on a 390x844 phone, open 'Towel' from the bottom bar (visual-look-5.png). In rows 2–4 (especially 'Spotless', 'Special delivery', and 'Good reader'), the descriptions ('losing a point', 'straight from', '4 points into') press directly against the left and right edges of the narrow tiles with almost no horizontal padding, making the sheet look cramped and harder to scan.",
+   "pictures": [
+    "visual-look-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Lost and found sheet — Sock rummage reveal (Laptop 1280x800)",
+   "line": null,
+   "title": "New sock pull feels uncelebrated and light-colored socks fade into the cream background",
+   "scenario": "Open 'Basket' from the hub and press 'Rummage for a sock · 20' (visual-look-6.png). In the upper-center of the sheet, the newly pulled sock ('Gym class / Everyday') simply appears on the bare cream linen above the button with no reveal frame, glow, or backdrop—leaving light-colored socks with weak contrast and making a reward moment feel flat.",
+   "pictures": [
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Modal sheets on Phone (390x844)",
+   "line": null,
+   "title": "Phone modal sheets run edge-to-edge, clipping their left and right dark borders",
+   "scenario": "Open any modal sheet on a 390x844 phone—Pause, Match Won (visual-look-7.png), Match Lost, or any hub sheet. Unlike laptop where the linen cards are neatly framed on all four sides, on phone the sheet spans the full 390px width with rounded corners, so the left and right dark outline strokes get sliced off at the viewport edges.",
+   "pictures": [
+    "visual-look-7.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Laptop Title & Hub (1280x800) and Night Garden (Phone 390x844)",
+   "line": null,
+   "title": "Sun tucks behind the title/hub card on laptop, and yellow 'Perfect!' text clashes with lit night windows",
+   "scenario": "Open the title screen or hub on a 1280x800 laptop (visual-look-8.png): the sun sits directly behind the top-right corner of the center card rather than in open sky. In the Night garden match (visual-look-9.png, lower-left), a yellow 'Perfect!' callout overlaps the bright yellow lit cottage window and trailing stars, reducing its crispness against the background.",
+   "pictures": [
+    "visual-look-8.png",
+    "visual-look-9.png"
+   ]
+  }
+ ]
+}

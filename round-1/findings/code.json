@@ -1,0 +1,27 @@
+{
+ "reviewer": "code",
+ "summary": "Read all 956 lines of game/index.html (both the simulation rules up to /* END SIM */ and the rendering, audio, save/load, UI, and input code). Did not inspect pictures/, tools/, or briefs/.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 376,
+   "title": "Late leap consumes hit specials with no special effect",
+   "scenario": "Play as any creature with an on:'hit' special (Parcel, Tuppence, Flannel, Crumb, Cherry, Hum, Fidget, Major Clank, or The Duchess), activate the special button so S.arm is set, and tap slightly late to leap at a set (still within the allowed o.e < 0.15 leap window). When the rising creature meets the sock below LINE + 22 (172 px), line 376 calls useArm(M, a) (clearing S.arm and firing the special audio/burst) before checking const low = b.y < LINE + 22 and calling touch(M, a, 'roll', ...). Because the 'roll' branch in touch() (line 289) ignores the special parameter, the sock simply lobs softly over the line (b.pw = 0.1) and the player's entire special meter is wasted."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 646,
+   "title": "'First point' patch does not unlock when winning a point in a lost match without a spike or ace",
+   "scenario": "In a match you end up losing, score one or more points via a rival fault, a block, a roll, or a partner's hit (without scoring on your own spike or serve). At match end, checkSewn evaluates d.st.kill + d.st.ace + d.st.win > 0, which is still 0 because kill only counts human spikes, ace only counts human serves, and win only counts match wins. The player won points but is not awarded the 'First point' ('Win a point') patch."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 875,
+   "title": "Year 2 extra garden trick is hidden on the pre-match card when replaying matches from Path",
+   "scenario": "In Year 2 or Year 3, open Path and pick any unlocked match other than your current D.at match. pPath sets pick = {i} (without year: 1), so build() runs with y = D.year (> 1) and enables the extra Year 2 weather trick (env: EXTRA[f.g]). However, card() gates the 'Also: ...' line on y > 1 && !pick, so the pre-match card omits the extra trick even though it is active once the match starts."
+  }
+ ]
+}
