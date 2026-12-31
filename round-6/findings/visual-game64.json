@@ -1,0 +1,100 @@
+{
+ "reviewer": "visual-game64",
+ "summary": "Reviewed Two Parts Thunder across all 8 author-staged pictures and live sessions on phone (390x844) and laptop (1280x800), covering forging, delivery, ore-rock cracking, new-ore reveal, 3-order selection, Book (Alloys/Finds/Hammers), crucible mixing, bellows melting, pouring, and the staged late-game/finale screens; did not test small phone (360x640, not supported by look.py's fixed phone/laptop sizes), Make-anything sandbox mode, or mid-game unlocked Book detail views.",
+ "notes": "Three changes that would lift the look the most: (1) Give the post-order rock and new-ore reveal banners a clear visual affordance (a gentle tap/knock icon or 'Go on' arrow, and tone down 'Again' from primary gold to secondary cream so progression reads instantly). (2) De-clutter the narrow phone anvil by spacing/limiting simultaneous active bumps and keeping the smith's arm behind or clear of his face and the bumps. (3) Tighten framing on key moments—nudge the laptop showcase medallion down so its top arc never clips, unify caption heights on the 3 phone order cards, and frame the finale headline and crowd cleanly within the phone viewport. Screens seen: live on 390x844 and 1280x800 (opening spoon forging, hit/progress states, delivery result, ore rock, new-ore reveal, 3-card order picker, Book Alloys/Finds/Hammers tabs, crucible mixing, bellows temperature dial, pouring/thunder forging) plus staged pictures of late-game mixing, crowded late-game forging, supper-bell delivery/The Crack card, and the BOOM finale. Screens not seen: 360x640 small phone (look.py only supports 390x844 and 1280x800), Make-anything free-forge flow, overheated/failed melt states, and populated Book entry detail popups.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "visual-game64-1.png",
+   "line": null,
+   "title": "Post-order rock and new-ore reveal banners lack any visual cue that they are clickable to advance",
+   "scenario": "Lower half of the post-order delivery screen on both phone (visual-game64-1.png, tan box with grey rock) and laptop (visual-game64-2.png, wide 'Thunder / Never knocks once.' sunburst banner), reached right after finishing Dot's spoon. Neither the rock box nor the reveal banner shows a button label, arrow, or tap prompt—even though 'Again' directly beneath them is highlighted in bright gold like a primary CTA, and on laptop the right 60% of the reveal banner is empty cream space. A player can easily miss that they must tap the rock and then tap the banner to reach the next customers, and hit 'Again' by mistake.",
+   "pictures": [
+    "visual-game64-1.png",
+    "visual-game64-2.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "visual-game64-3.png",
+   "line": null,
+   "title": "Late-game anvil bumps, ore props, and ready ticks pile on top of each other on phone",
+   "scenario": "Lower third of the phone forging screen (visual-game64-3.png, across the entire anvil bar) during a multi-ore late-game order. Seven to eight bumps, ice blocks, feathers, dashed rings, and white radiating 'ready' ticks overlap heavily across the narrow bar and collide with the smith's blue arm and apron. In the most demanding forging moments, the player cannot tell at a glance which bump is ready to hit or where to tap cleanly.",
+   "pictures": [
+    "visual-game64-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-game64-4.png",
+   "line": null,
+   "title": "Smith's raised arm and hammer cover his own face during forging on phone",
+   "scenario": "Lower-left of the forge arch on phone (visual-game64-4.png), reached during forging (e.g., Bram's thunder spoon). Because the smith is tucked inside the forge arch behind the anvil on narrow viewports, pulling the hammer back draws his forearm and hammer head directly across his left eye, nose, and mouth, breaking his crisp 1920s silhouette.",
+   "pictures": [
+    "visual-game64-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-game64-5.png",
+   "line": null,
+   "title": "Top-row locked ore slots vanish against the dark forge interior on phone",
+   "scenario": "Bottom shelf of the phone crucible/mixing screen (visual-game64-5.png, row 1, columns 3 to 6), reached when starting an order early in the game. Because the 12-slot shelf wraps into two rows on phone, slots 3–5 sit over the black forge arch with a translucent dark fill and dark-grey '?' glyphs, making those locked slots nearly invisible compared to the sandy-ground row below.",
+   "pictures": [
+    "visual-game64-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-game64-6.png",
+   "line": null,
+   "title": "Order-requirement bars and mystery clue are ambiguous and low-contrast at a glance",
+   "scenario": "Top customer order card on the mixing screen (visual-game64-5.png and visual-game64-6.png, icon row below the dialogue). Three vertical rectangles next to an ore icon look like 'add 3 of this ore' even when 1 piece fills all three bars; in late-game orders (visual-game64-6.png), the satisfied bars and checkmarks render in muted dark grey rather than clearly distinct green, and the mystery '?' requirement's three tiny grey dots are very faint on the speckled cream paper.",
+   "pictures": [
+    "visual-game64-5.png",
+    "visual-game64-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-game64-7.png",
+   "line": null,
+   "title": "Finished-item showcase medallion is clipped at the top edge on laptop",
+   "scenario": "Top center-right of the 1280x800 delivery/result screen (visual-game64-7.png and visual-game64-2.png), reached after completing any order on laptop. The large circular badge behind the finished spoon (and similarly the bell in staged-7) extends past the top edge of the viewport and has its top arc sliced off, slightly cramping the celebratory reveal.",
+   "pictures": [
+    "visual-game64-7.png",
+    "visual-game64-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-game64-8.png",
+   "line": null,
+   "title": "Uneven caption heights and cramped text margins on the three phone order cards",
+   "scenario": "Lower half of the phone order-selection screen after cracking the rock (visual-game64-8.png). Card 1 ('A spoon for lazy porridge') wraps to two lines while Cards 2 and 3 stay on one line, giving the three white caption strips mismatched heights; Card 3 ('A key that shouts') runs almost flush against its left and right black borders.",
+   "pictures": [
+    "visual-game64-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-game64-6.png",
+   "line": null,
+   "title": "Customer portrait box stretches with empty vertical space on multi-line phone orders",
+   "scenario": "Top-left portrait frame on the phone mixing screen (visual-game64-6.png) when Thunder gives a 4-line speech. The portrait box expands vertically to match the text panel, leaving over half of the ochre frame blank above Thunder's head while the cloud puffs touch both side borders.",
+   "pictures": [
+    "visual-game64-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-game64-9.png",
+   "line": null,
+   "title": "Finale crowd is clipped at both edges with overlapping faces, and headline lacks a picture-book frame on phone",
+   "scenario": "Bottom crowd and top headline on the phone finale screen (visual-game64-9.png). On 390x844, the townsfolk stack into two rows where the leftmost and rightmost characters are sliced off by the viewport edges and front-row hats overlap back-row faces; meanwhile 'BOOM, said Thunder.' floats as outlined white text directly over busy rain instead of inside an inked cream storybook banner.",
+   "pictures": [
+    "visual-game64-9.png"
+   ]
+  }
+ ]
+}

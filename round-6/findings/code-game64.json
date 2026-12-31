@@ -1,0 +1,34 @@
+{
+ "reviewer": "code-game64",
+ "summary": "Read all 605 lines of game/index.html (both the SIM rules and the rendering, audio, save, and input layers) and ran read-only Node checks on the SIM order, recipe, progression, and song logic. Did not read base/, change.diff (ignored per brief), files/, tools/, or pictures/.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 83,
+   "title": "Hammering loops abort early on unsorted start times, hiding bumps and rejecting hits",
+   "scenario": "In song() (line 66), G.L is sorted by peak time e.r, not by appear time e.r - e.up. However, hit() (line 83), step() (line 94), and metal() (line 358) all stop iterating as soon as G.L[i].r - G.L[i].up > G.t. Whenever a bump with a short rise time (such as an echo repeat, thunder repeat, laugh kid, or pepper) precedes a bump with a longer rise time (such as mischief, butter, moon, frost, feather, or quiet), the later bump is neither drawn nor hittable until the earlier bump begins rising. For example, in Order 35 (The Grumble), mischief bumps are hidden for 0.55s (52% of their rise) and pop in only as they teleport; in Order 10, butter is hidden for 42% of its rise; in Orders 19, 22, and 23, bumps after echo repeats are hidden for 45% of their rise; and in mixes with moon or frost, those bumps lose over a second of visibility and frost cannot be cracked early. On keyboard, pressing Space/Enter (line 570) scans all of G.L and targets the live bump, but hit() (line 83) stops early and registers a clunk (slip + streak loss)."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 554,
+   "title": "Up/down swipe during melt or pour does not undo the press and can fail to pause",
+   "scenario": "In down() (line 550), P.was = snap() is saved for melt, pour, and ham before setting G.blow = 1 or G.pour = 1. When the touch becomes a vertical swipe within 250ms, letGo() (line 554) only restores p.was when p.k === 'ham', not when p.k === 'blow' or p.k === 'pour'. As a result, heat added during melt and G.on/G.poured/G.spill accumulated during pour (which wakes the goose and lowers pourQ) are not taken back. Worse, if the pot boils over or finishes pouring during the frames before dy > 8 is detected, events() (line 577) clears P.k = null, so letGo() neither restores p.was nor sets still = true, leaving the ruined melt/pour transition permanent and unpaused."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 590,
+   "title": "Bellows and pour noise loop gets stuck playing after swipe-cancel or pause",
+   "scenario": "The continuous noise gain BR.q.gain is only updated on line 590 of tick(), after the early returns for !G (line 585) and still (line 586). If the player swipes up/down (or triggers pointercancel) while holding the bellows or pouring, letGo() (line 554) either sets still = true or reverts a quick mix-to-melt press back to G = null, skipping line 590 so the bellows/pour roar keeps looping indefinitely while paused or throughout the mixing screen until the player unpauses or melts again. The same happens when switching tabs mid-blow/pour and returning: resume() resumes AudioContext while still === true, so the roar loops continuously on the pause screen."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 469,
+   "title": "Player's star total is never shown on the Hammers tab of the Book",
+   "scenario": "In book() (line 469), cap0 computes sparks(B) + ' stars' for the Hammers tab and assigns b = cap0, but the subsequent branch else if(tab==='hams'){a=HAMNAME[B.ham];b=HAMSAY[B.ham]} unconditionally overwrites b. Locked hammers display their star thresholds (9, 24, 42, 62), but the player's current star count is never shown anywhere in the UI, so the player cannot see how close they are to unlocking the next hammer."
+  }
+ ]
+}

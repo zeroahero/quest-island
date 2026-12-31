@@ -1,0 +1,57 @@
+{
+ "reviewer": "break-game64",
+ "summary": "Played Two Parts Thunder on upright phone (Chromium and WebKit) and laptop (1280x800, mouse and keyboard) through Dot's tutorial spoon, unlocking Thunder, Bram's Two Parts Thunder spoon (Grumble iron alloy), Miss Quill's and Ivo's crucible setups, the Book (Alloys, Finds, Hammers), leave/return pause, reload persistence, and mute persistence. Did not reach later ores beyond Iron and Thunder, hammer unlocks (9+ stars), Finds, or shapes beyond Spoon, Key, Horseshoe, and Bell.",
+ "notes": "1. On load, I saw Dot saying 'My spoon fell down the well.', a circle showing a spoon outline with three empty stars underneath, a blacksmith at an anvil with glowing metal, and a bright white bump with a pointing hand tapping it. I immediately understood I was meant to tap the white bump.\n2. Tapping the white bump sent sparks flying, flattened the bump, and filled in the left tip of the spoon outline — that was the first moment I felt I had done well.\n3. Next bumps rose from small red mounds to orange to glowing white with radiating lines. I was briefly unsure whether tapping an orange bump early was penalized or ignored, and why the three stars jumped from 0 to 3 gold on one run and 2 gold on another (eventually realizing white-hot timing controls the star rating, though the exact threshold wasn't immediately clear).\n4. Once the spoon filled completely, a wooden water trough appeared with the same pointing-hand tap cue on the glowing bar; tapping it quenched the spoon in steam (no up/down swipe needed) and revealed the 'A plain spoon' result card with Dot's reaction, stars, a golden-cracked rock with a tapping hand, and 'Again' / 'Book' buttons.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Bellows melting phase (break-game64-1.png)",
+   "line": null,
+   "title": "Bellows uses a tap-like hand cue instead of a hold cue, and its accessible button disappears once melting starts",
+   "scenario": "Steps: Complete Dot's spoon, crack the rock to unlock Thunder, select Bram, add 1 Iron and 2 Thunder to the pot, and tap the bellows button once (or press Space on laptop). What was seen: The temperature gauge appears and the tutorial hand on the bellows shows the exact same red-ring tap icon used for single-tap bumps and quenching, with no visual indication to hold. Repeatedly tapping the bellows (or pressing Space) barely moves the needle before it drops back down. In addition, once melting begins, the accessible 'Bellows: hold to melt' button disappears from the page controls (leaving only the canvas and Sound button). What was expected: A clear hold affordance on the bellows (e.g., pulsing/pressed hold animation or textless hold cue) and the bellows control remaining accessible during the melt phase.",
+   "pictures": [
+    "break-game64-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "New ore reveal card (break-game64-2.png)",
+   "line": null,
+   "title": "Thunder unlock card has no visible 'Continue / Go on' cue while 'Again' is styled as the bright gold primary button",
+   "scenario": "Steps: Finish Dot's spoon and knock on the cracked rock 3 times to reveal 'Thunder — Never knocks once.' What was seen: The reveal panel shows the lightning icon and 'Thunder / Never knocks once.' with no visible 'Go on', arrow, or tap prompt, while directly below it the 'Again' button is bright gold like the primary call-to-action. Tapping 'Again' replays Dot's spoon instead of advancing to the three customer orders. What was expected: Either a visible 'Go on' / tap cue on the reveal card or styling the advance action more prominently than 'Again'.",
+   "pictures": [
+    "break-game64-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Post-tutorial transition to Miss Quill (break-game64-3.png)",
+   "line": null,
+   "title": "Intermittent skip of the Thunder rock after Dot's spoon leaves Thunder locked on Miss Quill's order",
+   "scenario": "Steps: Start a fresh game on phone or laptop, finish and quench Dot's spoon (8 taps/Space presses spaced ~900-1100ms apart), wait 1.5-3.5s, and tap the center of the lower card area (195,643 on phone / 640,601 on laptop) 3-4 times. What was seen: In 4 of ~15 fresh runs (3 on phone, 1 on laptop — including a laptop run with byte-for-byte identical inputs to a run that unlocked Thunder), the game went directly to Miss Quill's crucible ('A key for the school. The class ate the last one.') with only Iron in the tray and '?' in slot 2 (Thunder still locked), bypassing the cracked rock and Thunder reveal. What was expected: Completing Dot's tutorial spoon should consistently present the cracked rock and unlock Thunder before advancing to the next customer.",
+   "pictures": [
+    "break-game64-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Laptop crucible and forging scene (break-game64-4.png)",
+   "line": null,
+   "title": "Customer clothing blends into the blue mountain on laptop, making heads appear detached",
+   "scenario": "Steps: Play on laptop (1280x800) and select Miss Quill or Bram. What was seen: Miss Quill's blue dress and Bram's blue collar/scarf match the exact blue of the mountain directly behind them, causing Miss Quill's head and white collar diamond (and Bram's head above his white apron) to look like they are floating in mid-air. What was expected: Customers should have an outline or contrasting tone so their silhouettes stay distinct from the background mountain.",
+   "pictures": [
+    "break-game64-4.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Phone Book overlay (break-game64-5.png)",
+   "line": null,
+   "title": "Sound button overlaps the top-right border of the Book panel on phone",
+   "scenario": "Steps: On an upright phone (390x844), open the Book from the result screen. What was seen: The circular Sound toggle in the top-right corner sits directly over the top-right black border line of the Book frame. What was expected: The Sound button should sit cleanly inside or clear of the Book's border.",
+   "pictures": [
+    "break-game64-5.png"
+   ]
+  }
+ ]
+}
