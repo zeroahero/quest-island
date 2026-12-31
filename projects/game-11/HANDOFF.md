@@ -1,5 +1,7 @@
 NOT READY
 
+Where it stands on 31 December 2026: finished by its builder and tested to its ending. Left to do: an outside review and its fixes. Gemini has been sent nothing yet.
+
 # Fishing for Tuesday (game-11)
 
 Someone dropped Tuesday. Fish the sky for it.
