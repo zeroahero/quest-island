@@ -17,6 +17,31 @@
    "find": "k=Math.min((W*.46)/320,(av-70)/372)",
    "put": "k=Math.max(.2,Math.min((W*.46)/320,(av-70)/372))",
    "why": "on a short screen the board on the street got a size below nothing, and drawing stopped"
+  },
+  {
+   "find": "rr(g,W-tw-10,H-118,tw,34,17)",
+   "put": "rr(g,W-tw-10,H-118-Page.low,tw,34,17)",
+   "why": "the coins lay under the Done button while shopping"
+  },
+  {
+   "find": "H-101,8,0,7)",
+   "put": "H-101-Page.low,8,0,7)",
+   "why": "the coins lay under the Done button while shopping"
+  },
+  {
+   "find": "W-tw+22,H-94)",
+   "put": "W-tw+22,H-94-Page.low)",
+   "why": "the coins lay under the Done button while shopping"
+  },
+  {
+   "find": "top=b.offsetTop+b.offsetHeight+54,safe=12,",
+   "put": "top=b.offsetTop+b.offsetHeight+(H<600?6:54),safe=12,",
+   "why": "on a short screen the board was only a few dots wide"
+  },
+  {
+   "find": "av-Math.max(104,Math.min(132,av*.26))",
+   "put": "av-Math.max(H<600?84:104,Math.min(132,av*.26))",
+   "why": "on a short screen the board was only a few dots wide"
   }
  ]
 }
