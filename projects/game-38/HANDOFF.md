@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # The War of the Top Bunk (game-38)
 
@@ -16,9 +16,10 @@ Two bunk beds, one teddy, steps on the stairs.
 
 ## Who has looked at it
 
-- Only the builder's bots and pictures so far. Gemini has not seen it yet. Nobody has played it on a real phone or listened to its sound.
-- A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, played random nights after it, and was reloaded 19 to 26 times in each run. No page errors, nothing won was lost.
-- Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game as the first touch, from six places in the middle of a night, and out of a hold. Also from the screen after a night, the hand, the list of nights and the ending (those last two only at 390 x 844). Coming back, everything stood as it was.
+- Gemini read the code of the first finished version and looked at its pictures and a recording: 15 findings. All 7 about the code were real and are fixed. Of the 8 about the look, 5 were real, 3 partly right, and all led to a change. Gemini did not run the game, and has not seen it since the fixes.
+- Nobody has played it on a real phone or listened to its sound.
+- A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, played random nights after it, and was reloaded 15 or 16 times in each run. No page errors, nothing won was lost.
+- Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game as the first touch, from six places in the middle of a night, and out of a hold. Also from the screen after a night, the hand, the list of nights and the ending. Coming back, everything stood as it was.
 
 ## How long it is
 
@@ -46,6 +47,7 @@ These bots choose their cards by simple rules and never change their hand to sui
 - A tap acts on touch down. If the finger moves 8 points up or down within a quarter of a second, or the feed takes it (`pointercancel`), the state from before the tap is put back (`undo`).
 - A night whose touch was taken away stands still (`still`) until the next touch.
 - The other side pays the same prices, gets the same feathers and never has more patches than the player.
+- What was stolen is kept by which thing it is (`has`), not only by how many (`got`).
 - First-time hints are a drawn hand, never sentences.
 
 ## Notes for moving it into the app
