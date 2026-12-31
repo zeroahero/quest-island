@@ -11,6 +11,24 @@
   "panel",
   "card",
   "mode",
-  "mute"
+  "mute",
+  "game"
+ ],
+ "patches": [
+  {
+   "find": "$('act').addEventListener('pointerdown',e=>{e.preventDefault();act()});$('act').addEventListener('click',e=>{if(e.detail===0)act()});",
+   "put": "let actHeld=0;$('act').addEventListener('pointerdown',e=>{e.preventDefault();actHeld=ctxNow&&ctxNow.main?0:1;if(actHeld)act()});$('act').addEventListener('click',e=>{if(e.detail===0||!actHeld)act();actHeld=0});",
+   "why": "the big button opened a card under the finger, and the same tap then chose a hat on it"
+  },
+  {
+   "find": "wiped=false;S=S0();",
+   "put": "wiped=false;{const m=S.mute;S=S0();S.mute=m}",
+   "why": "starting over turned the sound on again, in every game"
+  },
+  {
+   "find": "S.fr[id]=(S.fr[id]||0)+.25;",
+   "put": "befriend(S,id,.25,out);",
+   "why": "a heart reached by using a hat on someone did not count"
+  }
  ]
 }

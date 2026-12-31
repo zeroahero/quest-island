@@ -8,12 +8,12 @@
 //   play()     the big play button was tapped                 if the game waits for something
 //   tell()     one or two lines for Claude on how it is going
 const Page=(()=>{
-const w=window,d=document,root=d.getElementById('page-of-the-game'),shell=d.body,ears={},calls=new Map(),songs=new Set();let host,own={},off=true,away=false,late=false,W=0,H=0,top=0;
+const w=window,d=document,root=d.getElementById('page-of-the-game'),shell=d.body,ears={},calls=new Map(),songs=new Set();let host,own={},off=true,away=false,late=false,W=0,H=0,top=0,low=0;
 const now=k=>{for(const f of [...ears[k]||[]])try{f.call(w,new Event(k))}catch(e){console.error(e)}};
 /* the size the game thinks its window has: the whole screen, or with "clear" in own.json only the part Claude leaves free. It keeps that while it is paused,
    so a keyboard coming up squeezes nothing */
 const px=k=>parseFloat(getComputedStyle(root).getPropertyValue(k))||0,clear=root.dataset.clear;/* 'both' or 'bottom' */
-const measure=()=>{const b=shell.getBoundingClientRect(),was=W+'x'+H,gap=clear==='both'?px('--st'):0;W=Math.round(b.width);H=Math.max(200,Math.round(b.height-(clear?gap+px('--sb'):0)));root.style.top=gap+'px';top=clear==='both'?0:px('--st');root.style.width=W+'px';root.style.height=H+'px';return was!==W+'x'+H};
+const measure=()=>{const b=shell.getBoundingClientRect(),was=W+'x'+H,gap=clear==='both'?px('--st'):0;W=Math.round(b.width);H=Math.max(200,Math.round(b.height-(clear?gap+px('--sb'):0)));root.style.top=gap+'px';top=clear==='both'?0:px('--st');low=(clear?0:px('--sb'))+46;root.style.width=W+'px';root.style.height=H+'px';return was!==W+'x'+H};
 
 /* Where the game's picture doesn't reach (beside it on an open foldable, behind Claude's box with "clear"), its outermost dots are drawn on to the edge of the screen.
    Small and soft, a few times a second. It costs next to nothing, and nothing at all where the picture fills the screen */
@@ -49,7 +49,7 @@ const button=()=>typeof own.button==='function'?own.button():root.querySelector(
 /* only a change made inside the game counts. A game that couldn't follow just now is asked again later */
 let was;const follow=()=>{if(!!own.muted()!==off){own.mute?own.mute():button().click()}was=!!own.muted()};
 const agree=()=>setTimeout(()=>{if(away||!host)return;if(!!own.muted()!==was)host.sound(!own.muted());else if(was!==off)follow()},0);
-root.addEventListener('click',agree);root.addEventListener('pointerup',agree);addEventListener('keyup',agree);
+/* heard on the way in: a game may keep its clicks to itself */root.addEventListener('click',agree,true);root.addEventListener('pointerup',agree,true);addEventListener('keyup',agree);
 
 /* ---- What Claude says: a small bubble. Its words are only ever shown as words ---- */
 const say=d.createElement('div');say.className='page-says';say.hidden=true;say.setAttribute('role','log');say.innerHTML='<button aria-label="Close what Claude said">×</button><div></div>';root.after(say);say.firstChild.onclick=()=>{say.hidden=true};
@@ -57,7 +57,7 @@ const hear=m=>{const o=say.lastChild;o.replaceChildren(...String(m.text).split(/
 
 const seen=s=>[...root.querySelectorAll(s)].some(e=>e.checkVisibility?.({visibilityProperty:true})??e.offsetParent!==null);
 measure();
-return {get innerWidth(){return W},get innerHeight(){return H},/* how much of its top Claude's buttons cover, for words a game draws there itself */get top(){return top},root,
+return {get innerWidth(){return W},get innerHeight(){return H},/* how much of its top Claude's buttons cover, for words a game draws there itself */get top(){return top},/* and how much of its bottom, the strip for the swipe included */get low(){return low},root,
  own(o){own=o;for(const k of ['save','muted'])if(typeof o[k]!=='function')throw Error('own.js needs '+k+'()');if(!button())throw Error('own.js: there is no sound button at '+o.button);was=!!o.muted();
   window.Game={
    start(h){host=h;let n=0;/* the second frame has everything in it */const f=()=>++n<3?raf(f):host.ready();raf(f)},

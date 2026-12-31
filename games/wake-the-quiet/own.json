@@ -9,6 +9,19 @@
   "save",
   "s",
   "AREAS",
-  "paused"
+  "paused",
+  "scene"
+ ],
+ "patches": [
+  {
+   "find": "t=cam.y-vh*.55,",
+   "put": "t=cam.y-vh*(Page.top+.55*(Page.innerHeight-Page.top-Page.low))/Page.innerHeight,",
+   "why": "the hero stood low, behind the buttons on a small phone. Now in the middle of what can be seen"
+  },
+  {
+   "find": "if(isNew){G.own[i]=0;G.seen[i]=0}",
+   "put": "if(isNew){G.own[i]=0;G.seen[i]=0;G.stock=G.stock.filter(q=>q!==i)}",
+   "why": "the shop went on offering an instrument they had just found, with a button that did nothing"
+  }
  ]
 }
