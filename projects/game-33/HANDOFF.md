@@ -1,6 +1,6 @@
-NOT READY
+READY
 
-Where it stands on 31 December 2026: finished by its builder, and the bots reached the ending. Not yet reviewed from outside. A person still has to play it on a real phone and listen to it.
+Where it stands on 31 December 2026: finished, reviewed once from outside, and what the review found is fixed. The bots reach the ending. A person still has to play it on a real phone and listen to it.
 
 # Smells by Appointment (game-33)
 
@@ -19,9 +19,12 @@ Catch smells in jars. Sell people their memories.
 
 ## Who has looked at it
 
-Only the builder and the builder's bots so far:
-- A bot played the page itself through real touches (a mouse on the laptop size), on a sped-up clock, from a new save past the ending: at 360 x 640 with pretend phone edges and 4 reloads, and at 1280 x 800, both on this version; at 390 x 844 with 3 reloads on the first version (this version was stopped there on day 18, one thread short, without a fault). No page errors. The bot does not see: it knows where things are. Another run started after the ending and spent 6 days going from port to port.
-- Bots on the rules alone, 12 games each: all 36 reached the ending. Average player 51 minutes, skilled 54, careless 69. Longest wait between rewards: 0.9, 0.7 and 4.1 minutes. The times are estimates, with a few seconds counted for each tap and choice and nothing for reading.
+**Gemini**, once, on 31 December 2026 (commit d442309, the code and pictures): 18 findings. 12 were right, 5 partly right, 1 wrong. Fixed: the woman in gray was announced a day before she came; a jar was lost when a stop was tapped, or the page reloaded, while the full shelf asked its question; heard wishes were forgotten after a reload; the ending could be played twice; notices lay over the evening page and speech bubbles; bubbles had no tail; two buttons lay on the merchant; and smaller ones. A hold that the phone takes away now pauses until the next touch. Kept on purpose: the Baron takes no time but pays half, and the next stop peeks in at the edge. Nobody outside has looked at the fixed version yet.
+
+**The builder and the builder's bots:**
+- A bot played the page itself through real touches (a mouse on the laptop size), on a sped-up clock, from a new save past the ending, on this version: at 360 x 640 with pretend phone edges and 3 reloads, at 390 x 844, and at 1280 x 800. No page errors. The bot does not see: it knows where things are. On the first version another run started after the ending and spent 6 days going from port to port.
+- Bots on the rules alone, 12 games each: all 36 reached the ending. Average player 47 minutes, skilled 49, careless 65. Longest wait between rewards: 0.9, 0.7 and 1.9 minutes. The times are estimates, with a few seconds counted for each tap and choice and nothing for reading.
+- A small test for each fault the review found.
 - Real touches in a copy of the feed, on a phone size: a swipe up left the game from the jar, a held jar, a customer, the shelf, the price (just touched, and held), the stops, the book, the map, the evening and three cards of the ending. Nothing had changed on coming back. A slowly drifting thumb keeps its hold.
 - Every panel and page was measured at 360 x 640 with pretend phone edges (50 above, 140 below), 390 x 844 and 1280 x 800: all of it fits, and nothing scrolls.
 - Also tried by script: 6,000 damaged saves, blocked storage, reduced motion, pause and resume, the keys, and reloads in awkward moments.
@@ -32,10 +35,12 @@ Only the builder and the builder's bots so far:
 - Drawing takes about 8 to 12 ms a frame on a computer without graphics help. Arriving in a quarter paints its houses once, which can stop the picture for a moment.
 - Skilled players are not faster to the ending than average ones; they get richer.
 - Low Water and the rivals are easy to miss. Neither is needed for the ending.
-- A reload drops the jar being filled, a price being set, and a jar waiting for a place on a full shelf.
+- A reload drops the jar being filled and a price being set. A jar waiting for a place on a full shelf is kept.
+- On a small phone a notice covers the row of stops for a few seconds while somebody is speaking. Taps go through it.
 
 ## What must not change
 
+- `lastUp` puts the woman in gray in Bakers' Bend as soon as the seventh thread is tied. `m.wait` holds the jar that has no place yet.
 - No stroke up or down does anything, and nothing scrolls. A touch that turns out to be one takes back what it began (`moved`, `lost`, `psOff`). Lists are cut into pages (`pages`).
 - The save key, `v: 1`, and the ids of smells, regulars, rivals, rooms and the order of quarters and ornaments: saves refer to them.
 - `fin` is set only by filling the last jar. `finSeen` is set by the last card; until then the ending plays at the next opening.
