@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wrong Side of the Light</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#23262f;color:#f4f1e8;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;touch-action:none}
+#probe{position:absolute;visibility:hidden;pointer-events:none;width:0;height:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#glass{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#keys button{position:absolute;background:none;border:0;padding:0;margin:0;color:transparent;font-size:13px;overflow:hidden;border-radius:12px;pointer-events:none}
+#keys button:focus-visible{outline:3px solid #ffe58a;outline-offset:1px}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
+</head>
+<body>
+<div id="probe"></div>
+<canvas id="glass" tabindex="0" aria-label="A broken window and a bench of coloured glass. Tap a pane, then the place where it goes. Slide sideways to cut."></canvas>
+<div id="keys"></div>
+<div id="live" aria-live="polite"></div>
+<script>
+(function(){'use strict';
+/* SIM: the rules. No page here: seeded chance only, and everything runs in Node.
+   Glass lies on a square net whose squares are split by both diagonals into four small triangles: top 0, right 1, bottom 2, left 3.
+   A pane is a list of such triangles, so it can be cut upright, level or on the slant, and every fit is exact. */
+const at3=(x,y,t)=>((y+16)*64+(x+16))*4+t,cx=c=>((c>>2)&63)-16,cy=c=>(c>>8)-16,ct=c=>c&3;
+const rnd=seed=>{let s=(seed>>>0)||1;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
+const sorted=a=>a.sort((p,q)=>p-q);
+const shift=(a,dx,dy)=>a.map(c=>c+dx*4+dy*256);
+const bounds=a=>{let x0=99,y0=99,x1=-99,y1=-99;for(const c of a){const x=cx(c),y=cy(c);if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1}};
+const settle=a=>{const b=bounds(a);return sorted(shift(a,-b.x,-b.y))};
+const quarter=a=>a.map(c=>at3(-1-cy(c),cx(c),(ct(c)+1)&3)); /* a quarter turn, clockwise */
+const flipped=a=>a.map(c=>{const t=ct(c);return at3(-1-cx(c),cy(c),t&1?4-t:t)});
+const turned=(a,q,m)=>{if(m)a=flipped(a);for(let i=0;i<(q&3);i++)a=quarter(a);return settle(a)};
+const beside=c=>{const x=cx(c),y=cy(c),t=ct(c);return[at3(x,y,(t+1)&3),at3(x,y,(t+3)&3),t===0?at3(x,y-1,2):t===2?at3(x,y+1,0):t===1?at3(x+1,y,3):at3(x-1,y,1)]};
+/* where a small triangle lies, along the four ways a cut can run. d: 0 upright, 1 slant \, 2 level, 3 slant / */
+const MID=[[.5,1/6],[5/6,.5],[.5,5/6],[1/6,.5]];
+const along=(c,d)=>{const x=cx(c)+MID[ct(c)][0],y=cy(c)+MID[ct(c)][1];return d===0?x:d===1?x-y:d===2?y:x+y};
+const parts=a=>{const left=new Set(a),out=[];for(const c of a){if(!left.has(c))continue;const g=[c];left.delete(c);for(let i=0;i<g.length;i++)for(const n of beside(g[i]))if(left.has(n)){left.delete(n);g.push(n)}out.push(sorted(g))}return out};
+const cutLines=(a,d)=>{let lo=99,hi=-99;for(const c of a){const v=along(c,d);if(v<lo)lo=v;if(v>hi)hi=v}const o=[];for(let k=Math.ceil(lo);k<hi;k++)o.push(k);return o};
+const split=(a,d,k)=>[...parts(a.filter(c=>along(c,d)<k)),...parts(a.filter(c=>along(c,d)>k))];
+/* a cracked pane carries a line {d,k}. Any cut sets the crack off too. */
+const breakAt=(a,d,k,crack)=>{let o=split(a,d,k);if(crack)o=o.flatMap(p=>split(p,crack.d,crack.k));return o};
+const size=a=>a.length/4;
+/* outlines: corner lists in half steps, for drawing and for writing panes down */
+const CORNER=[[0,0,2,0],[2,0,2,2],[2,2,0,2],[0,2,0,0]];
+const outline=a=>{const E=new Map(),has=new Set(a),add=(x0,y0,x1,y1)=>{const k=x0+','+y0;(E.get(k)||E.set(k,[]).get(k)).push([x1,y1])};
+ for(const c of a){const x=cx(c)*2,y=cy(c)*2,t=ct(c),q=CORNER[t],n=beside(c);if(!has.has(n[2]))add(x+q[0],y+q[1],x+q[2],y+q[3]);if(!has.has(n[0]))add(x+q[2],y+q[3],x+1,y+1);if(!has.has(n[1]))add(x+1,y+1,x+q[0],y+q[1])}
+ const loops=[];while(E.size){const k0=E.keys().next().value;let k=k0,L=[],px=null;for(;;){const l=E.get(k);if(!l)break;const[x,y]=k.split(',').map(Number);let i=0;if(l.length>1&&px){/* at a pinch keep to the right, so loops stay simple */let best=-9;l.forEach((q,j)=>{const ax=x-px[0],ay=y-px[1],bx=q[0]-x,by=q[1]-y,cr=Math.atan2(ax*by-ay*bx,ax*bx+ay*by);if(cr>best&&cr<3.1){best=cr;i=j}})}
+   const q=l.splice(i,1)[0];if(!l.length)E.delete(k);L.push([x,y]);px=[x,y];k=q[0]+','+q[1]}
+  L=L.filter((p,i)=>{const a=L[(i+L.length-1)%L.length],b=L[(i+1)%L.length];return(p[0]-a[0])*(b[1]-p[1])!==(p[1]-a[1])*(b[0]-p[0])});if(L.length)loops.push(L)}
+ return loops};
+const corners=a=>outline(a).reduce((n,l)=>n+l.length,0);
+const write=a=>outline(a).map(l=>l.map(p=>p[0].toString(36)+p[1].toString(36)).join('')).join('-');
+const read=s=>{const L=s.split('-').map(l=>l.match(/../g).map(p=>[parseInt(p[0],36)/2,parseInt(p[1],36)/2])),o=[];let X=0,Y=0;for(const l of L)for(const p of l){X=Math.max(X,p[0]);Y=Math.max(Y,p[1])}
+ for(let y=0;y<Y;y++)for(let x=0;x<X;x++)for(let t=0;t<4;t++){const px=x+MID[t][0]+.013,py=y+MID[t][1]+.007;let n=0;for(const l of L)for(let i=0,j=l.length-1;i<l.length;j=i++){const a=l[i],b=l[j];if(a[1]>py!==b[1]>py&&px<(b[0]-a[0])*(py-a[1])/(b[1]-a[1])+a[0])n^=1}if(n)o.push(at3(x,y,t))}return sorted(o)};
+
+/* ---------- a window: rows of squares. "b" is a whole square of the area b; "a/b" and "a\b" are split, the first letter lies left; "." is wall.
+   NEED says what an area asks for: one list for each sheet of glass over it, each list the sorts that will do. */
+const NEED={b:['b'],y:['y'],r:['r'],g:['g'],o:['o'],v:['v'],p:['p'],w:['w'],c:['c'],t:['t'],k:['k'],m:['m']};
+const readWindow=(txt,o)=>{o=o||{};const need={...NEED,...o.need},area=new Map(),rows=txt.trim().split('\n').map(r=>r.trim().split(/\s+/));let w=0;
+ rows.forEach((r,y)=>{w=Math.max(w,r.length);r.forEach((q,x)=>{const m=q.match(/^(.)([\/\\])(.)$/);for(let t=0;t<4;t++){const l=!m?q:m[2]==='/'?(t===0||t===3?m[1]:m[3]):(t===2||t===3?m[1]:m[3]);if(l!=='.')area.set(at3(x,y,t),l)}})});
+ const W={w,h:rows.length,area,wheel:!!o.wheel,back:!!o.back,feud:o.feud||'',slant:!!o.slant,over:!!o.over,sheets:[]},by={};
+ const N=w; /* a wheel is square and turns about its middle */
+ const orbit=c=>{if(!W.wheel)return c;let m=c;for(let i=0;i<3;i++){c=at3(N-1-cy(c),cx(c),(ct(c)+1)&3);if(c<m)m=c}return m};W.orbit=orbit;
+ for(const[c,l]of area){const list=need[l.toLowerCase()]||[l.toLowerCase()];for(const s of list){(by[s]||(by[s]={sorts:s,cells:[],where:new Map(),group:new Map()})).cells.push(c)}}
+ for(const s in by){const S=by[s],idx=new Map();sorted(S.cells);for(const c of S.cells){const m=orbit(c);if(!idx.has(m))idx.set(m,idx.size);S.where.set(c,idx.get(m));S.group.set(c,W.over||o.mix?'':area.get(c))}S.n=idx.size;S.words=(S.n+31)>>5;W.sheets.push(S)}
+ return W};
+const sheetFor=(W,s)=>W.sheets.filter(S=>S.sorts.includes(s));
+
+/* every way a shape can lie in a sheet */
+const ways=(W,S,a,sort)=>{const key=sort&&W.feud.includes(sort)?'!'+a.join():a.join(),memo=S.memo||(S.memo=new Map());let r=memo.get(key);if(r)return r;r=[];const seen=new Set(),feud=key[0]==='!';
+ for(let q=0;q<4;q++){const s=turned(a,q,W.back),k=s.join();if(seen.has(k))continue;seen.add(k);const b=bounds(s);
+  for(let y=0;y<=W.h-b.h;y++)for(let x=0;x<=W.w-b.w;x++){const d=x*4+y*256,m=new Uint32Array(S.words);let ok=true,g=null,lo=1e9;
+   for(let i=0;i<s.length;i++){const c=s[i]+d,j=S.where.get(c);if(j===undefined){ok=false;break}const h=S.group.get(c);if(g===null)g=h;else if(g!==h){ok=false;break}if(m[j>>5]>>>(j&31)&1){ok=false;break}m[j>>5]|=1<<(j&31);if(j<lo)lo=j}
+   if(!ok)continue;const w={q,x,y,m,lo,s};if(feud){const e=new Uint32Array(S.words);for(const c0 of s)for(const n of beside(c0+d)){const j=S.where.get(n);if(j!==undefined&&!(m[j>>5]>>>(j&31)&1))e[j>>5]|=1<<(j&31)}w.e=e}
+   r.push(w)}}
+ if(W.wheel){/* the same ring of four can be named four ways: keep one of each */const u=new Set();r=r.filter(w=>{const k=w.m.join();if(u.has(k))return false;u.add(k);return true})}
+ r.by=[];for(const w of r)(r.by[w.lo]||(r.by[w.lo]=[])).push(w);memo.set(key,r);return r};
+
+/* can these panes fill the sheet as they are? panes: [{s,c}]. Gives the places, or null */
+const fill=(W,S,panes,count)=>{const T=new Map();for(const p of panes){const k=p.s+p.c.join();const t=T.get(k);if(t)t.n++;else T.set(k,{n:1,p,w:ways(W,S,p.c,p.s),f:W.feud.includes(p.s)})}
+ const types=[...T.values()].sort((a,b)=>b.p.c.length-a.p.c.length),used=S.base?S.base.slice():new Uint32Array(S.words),near=S.hot?S.hot.slice():new Uint32Array(S.words),out=[];let left=0,found=0;for(const t of types)left+=t.n*t.p.c.length;const need=S.n;
+ const go=(done,have)=>{if(done===need){found++;return !count||found>=count}if(have<need-done)return false;let f=0;for(let i=0;i<S.words;i++){const v=~used[i]>>>0;if(v){f=i*32+31-Math.clz32(v&-v);break}}
+  for(const t of types){if(!t.n)continue;const L=t.w.by[f];if(!L)continue;for(const w of L){let ok=true;for(let i=0;i<S.words;i++)if(used[i]&w.m[i]||t.f&&near[i]&w.m[i]){ok=false;break}if(!ok)continue;
+   const keep=t.f?near.slice():null;for(let i=0;i<S.words;i++){used[i]|=w.m[i];if(t.f)near[i]|=w.e[i]}t.n--;out.push({s:t.p.s,c:t.p.c,q:w.q,x:w.x,y:w.y});
+   if(go(done+t.p.c.length,have-t.p.c.length))return true;out.pop();t.n++;for(let i=0;i<S.words;i++)used[i]&=~w.m[i];if(keep)near.set(keep)}}
+  return false};
+ const r=go(S.held||0,left);return count?found:r?out:null};
+
+/* the fewest cuts that fill a sheet, tried in order 0, 1, 2 … so what it finds is proved. A generator, so the page can do it a little at a time */
+const DIRS=W=>W.slant?[0,1,2,3]:[0,2];
+function*fewest(W,S,panes,max,budget){const need=S.n-(S.held||0),area=panes.reduce((n,p)=>n+p.c.length,0);if(area<need)return null;const spare=area-need,ds=DIRS(W);let work=0;
+ const lies=p=>ways(W,S,p.c,p.s).length>0,kid=(p,d,k)=>breakAt(p.c,d,k,p.crack).map(c=>{const o={s:p.s,c:settle(c)};return o});
+ for(let k=0;k<=max;k++){const seen=new Set();let res=null;
+  const go=function*(ps,k,steps){const key=ps.map(p=>p.s+p.c.join()+(p.crack?'#'+p.crack.d+p.crack.k:'')).sort().join('|');if(seen.has(key+k))return false;seen.add(key+k);
+   if((++work&63)===0){if(budget&&work>budget){res='tired';return true}yield}
+   let bad=[],waste=0;for(const p of ps)if(!lies(p))bad.push(p);
+   if(!spare&&bad.length>k)return false;
+   if(!bad.length||spare){const f=fill(W,S,ps);if(f){res={cuts:steps.length,steps,places:f};return true}}
+   if(!k)return false;
+   const pick=!spare&&bad.length?[bad[0]]:ps,once=new Set();
+   for(const p of pick){const kk=p.s+p.c.join()+(p.crack?'#':'');if(once.has(kk))continue;once.add(kk);for(const d of ds)for(const at of cutLines(p.c,d)){const rest=ps.slice();rest.splice(ps.indexOf(p),1);if(yield*go([...rest,...kid(p,d,at)],k-1,[...steps,{s:p.s,c:p.c,d,k:at}]))return true}}
+   return false};
+  if(yield*go(panes,k,[]))return res}
+ return null}
+const run=g=>{let r;do r=g.next();while(!r.done);return r.value};
+/* the whole window */
+function*prove(W,panes,max,budget){let cuts=0;const steps=[],places=[];for(const S of W.sheets){const r=yield*fewest(W,S,panes.filter(p=>S.sorts.includes(p.s)),max-cuts,budget);if(!r)return null;if(r==='tired')return r;cuts+=r.cuts;steps.push(...r.steps);places.push(...r.places)}return{cuts,steps,places}}
+
+/* ---------- making the glass for a window */
+/* panes come from cutting the picture apart along straight lines, then some are joined into bigger panes that hide what is inside */
+const wrap=a=>{/* how plain a shape is: 1 for a full box, less for a ragged one */const b=bounds(a),c=corners(a);return size(a)/(b.w*b.h)-Math.max(0,c-4)*.07};
+const joinAt=(A,B,slant,R)=>{/* the plainest ways to lay B against A along one straight line */const o=[],b0=new Set(A);for(let q=0;q<4;q++){const s=turned(B,q),bb=bounds(s),ab=bounds(A);for(let y=-bb.h;y<=ab.h;y++)for(let x=-bb.w;x<=ab.w;x++){const m=shift(s,x,y);if(m.some(c=>b0.has(c)))continue;if(!m.some(c=>beside(c).some(n=>b0.has(n))))continue;
+   for(const d of slant?[0,1,2,3]:[0,2]){let a0=99,a1=-99,m0=99,m1=-99;for(const c of A){const v=along(c,d);a0=Math.min(a0,v);a1=Math.max(a1,v)}for(const c of m){const v=along(c,d);m0=Math.min(m0,v);m1=Math.max(m1,v)}
+    const k=a1<m0?Math.ceil(a1):m1<a0?Math.ceil(m1):null;if(k===null)continue;const u=[...A,...m],bx=bounds(u);if(bx.w>6||bx.h>6)continue;o.push({c:u,d,k,v:wrap(u)+R()*.12});break}}}
+ return o.sort((p,q)=>q.v-p.v)};
+const cutUp=(W,S,n,R,min)=>{/* the picture's areas, cut into about n panes. In a wheel only one of each four is kept */
+ let P;if(W.wheel){const N=W.w,all=S.cells,h=N/2;/* a random wedge: a quarter, sheared along a straight or slanting edge */const w=Math.floor(R()*2);P=all.filter(c=>{const x=cx(c)+MID[ct(c)][0]-h,y=cy(c)+MID[ct(c)][1]-h;return w?x>0&&y<0:y<0&&Math.abs(x)<-y});const g={};for(const c of P){const l=W.area.get(c);(g[l]||(g[l]=[])).push(c)}P=Object.values(g).flatMap(a=>parts(sorted(a)))}
+ else{const g={};for(const c of S.cells){const l=S.group.get(c);(g[l]||(g[l]=[])).push(c)}P=Object.values(g).flatMap(a=>parts(sorted(a)))}
+ for(let i=0;i<60&&P.length<n;i++){P.sort((a,b)=>b.length-a.length);const j=Math.floor(R()*R()*P.length),a=P[j],L=[];for(const d of DIRS(W))for(const k of cutLines(a,d))L.push([d,k]);if(!L.length)continue;const[d,k]=L[Math.floor(R()*L.length)],q=split(a,d,k);if(q.some(p=>p.length<min*4)||P.length-1+q.length>n+1)continue;P.splice(j,1,...q)}
+ return P};
+/* a few old panes are still in the window: plain ones that need no thought. They were part of the proof, so the fewest cuts stay the same */
+const keepSome=(W,b,bench,life)=>{const kept=[];b.panes=b.panes.slice();b.places=b.places.slice();const need=new Set(b.steps.map(p=>p.s));while(b.panes.length>bench){let hit=null;for(const q of b.places){const i=b.panes.findIndex(p=>p.s===q.s&&!p.crack&&p.c.join()===q.c.join());if(i<0)continue;const v=(need.has(q.s)?50:0)+(life.includes(W.area.get(turned(q.c,q.q,W.back)[0]+q.x*4+q.y*256))?200:0)+q.c.length;if(!hit||v<hit.v)hit={v,q,i}}if(!hit)break;b.panes.splice(hit.i,1);b.places.splice(b.places.indexOf(hit.q),1);kept.push(hit.q)}b.kept=kept;return b};
+/* want: {cuts, n: panes in the picture, spare: how much is left over, crack: 1, max: most panes on the bench} */
+function*make(W,want,seed,tries,budget){const R=rnd(seed);let best=null;const total=W.sheets.reduce((n,S)=>n+S.n,0);
+ for(let t=0;t<(tries||40);t++){yield;let panes=[],glued=0,ok=true;const share=W.sheets.map(S=>S.n/total);
+  const sheets=W.sheets.map((S,i)=>({S,P:cutUp(W,S,Math.max(1,Math.round(want.n*share[i]+(R()-.5))),R,want.min||1).map(c=>settle(W.back?flipped(c):c))}));
+  let list=[];for(const{S,P}of sheets){/* who is who when two sorts will do: neighbours in a feud never share a sort */
+   if(S.sorts.length>1){const a=S.sorts[0],b=S.sorts[1];P.forEach(c=>list.push({s:b,c,S}));const raw=cutUp;for(const p of list)p.s=b;/* set below, from the places */}
+   else P.forEach(c=>list.push({s:S.sorts,c,S}))}
+  if(W.feud){/* do it again with places kept */list=[];for(const S of W.sheets){const P=cutUp(W,S,S.sorts.length>1?Math.max(2,want.n-2):1,R,want.min||1);const hot=[];const ids=P.map((c,i)=>i).sort(()=>R()-.5);for(const i of ids){const set=new Set(P[i].flatMap(beside));if(S.sorts.length>1&&!hot.some(j=>P[j].some(c=>set.has(c))))hot.push(i)}P.forEach((c,i)=>list.push({s:S.sorts.length>1&&hot.includes(i)?S.sorts[0]:S.sorts[S.sorts.length-1],c:settle(W.back?flipped(c):c),S}))}}
+  if(want.spare){const p=list[Math.floor(R()*list.length)],h=want.spare,shape=[];const w=h>1?1+Math.floor(R()*2):1;for(let y=0;y<Math.round(h/w);y++)for(let x=0;x<w;x++)for(let k=0;k<4;k++)shape.push(at3(x,y,k));list.push({s:p.s,c:settle(shape),S:p.S,extra:1})}
+  for(let g=0,stop=0;glued<want.cuts&&stop<30;stop++){const i=Math.floor(R()*list.length),A=list[i],mates=list.map((p,j)=>j).filter(j=>j!==i&&list[j].s===A.s&&list[j].S===A.S&&!list[j].crack);if(!mates.length||A.crack)continue;const j=mates[Math.floor(R()*mates.length)];if(A.c.length+list[j].c.length>(want.big||12)*4)continue;
+   const J=joinAt(A.c,list[j].c,W.slant,R)[Math.floor(R()*R()*3)];if(!J||J.v<(want.plain||.5))continue;const b=bounds(J.c),c=sorted(shift(J.c,-b.x,-b.y)),k=J.d===0?J.k-b.x:J.d===2?J.k-b.y:J.d===1?J.k-b.x+b.y:J.k-b.x-b.y,o={s:A.s,c,S:A.S};
+   if(want.crack&&!g){/* a crack along this join: the next cut sets it off */const M=mates.filter(m=>m!==j);if(!M.length)continue;const m=M[Math.floor(R()*M.length)],J2=joinAt(c,list[m].c,W.slant,R)[0];if(!J2||J2.v<(want.plain||.5)-.1||c.length+list[m].c.length>(want.big||12)*4)continue;const b2=bounds(J2.c);const k2=J.d===0?k-b2.x:J.d===2?k-b2.y:J.d===1?k-b2.x+b2.y:k-b2.x-b2.y;const c2=sorted(shift(J2.c,-b2.x,-b2.y));/* the crack must only part what it should */if(!cutLines(c2,J.d).includes(k2))continue;g=1;const del=new Set([i,j,m]);list=list.filter((p,n)=>!del.has(n));list.push({s:A.s,c:c2,S:A.S,crack:{d:J.d,k:k2}});glued++;continue}
+   list=list.filter((p,n)=>n!==i&&n!==j);list.push(o);glued++}
+  if(glued<want.cuts||list.length>(want.max||9)||want.crack&&!list.some(p=>p.crack))continue;
+  panes=list.map(p=>({s:p.s,c:p.c,...(p.crack?{crack:p.crack}:{})}));
+  const r=yield*prove(W,panes,want.cuts,budget||4000);if(!r||r==='tired'||r.cuts!==want.cuts)continue;
+  /* plain panes, few of them, and nothing tiny */const v=panes.reduce((n,p)=>n+wrap(p.c),0)/panes.length*2-panes.length*.09-panes.filter(p=>size(p.c)<1).length*.3-r.places.filter(p=>size(p.c)<1).length*.12;
+  if(!best||v>best.v)best={v,panes,places:r.places,steps:r.steps,cuts:r.cuts};if(want.first&&best)break}
+ return best&&keepSome(W,best,want.bench||6,want.life||'')}
+
+/* ---------- playing a window. G is one window on the go; everything in it can be taken back */
+const unpack=t=>{const m=t.match(/^(.)([^#]+)(?:#(.)(.+))?$/),p={s:m[1],c:read(m[2])};if(m[3])p.crack={d:+m[3],k:parseInt(m[4],36)-20};return p};
+const placed=(W,t)=>{const x=+t[1],y=+t[2],c=shift(read(t.slice(3)),x,y);return{s:t[0],x,y,c}};
+const inWay=w=>shift(w.s,w.x,w.y);
+const openWindow=(W,lv,o)=>{const G={W,cuts:0,n:0,panes:[],kept:[],back:[],goal:null,cap:null,...o};G.par=lv.cuts;for(const t of lv.k||[]){const k=typeof t==='string'?placed(W,t):t,S=sheetFor(W,k.s)[0];G.kept.push({...k,S})}for(const t of lv.p){const p=typeof t==='string'?unpack(t):t;G.panes.push({id:++G.n,ang:0,at:null,s:p.s,c:p.c,crack:p.crack||null})}return G};
+/* the proof for a window with old panes in it: they stay where they are */
+const holdKept=G=>{for(const S of G.W.sheets){const[m,h]=taken({...G,panes:[]},S);S.base=m;S.hot=h;let n=0;for(const v of m)for(let b=v;b;b&=b-1)n++;S.held=n}};
+const lying=G=>[...G.kept,...G.panes.filter(p=>p.at).map(p=>p.at)];
+const taken=(G,S)=>{const m=new Uint32Array(S.words),hot=new Uint32Array(S.words);for(const a of lying(G)){if(a.S!==S)continue;for(const c of a.c){const j=S.where.get(c);m[j>>5]|=1<<(j&31)}if(G.W.feud.includes(a.s))for(const c of a.c)for(const n of beside(c)){const j=S.where.get(n);if(j!==undefined)hot[j>>5]|=1<<(j&31)}}return[m,hot]};
+/* where a pane would lie if it is put at x,y (in squares). The way it is turned comes first, then any other turn */
+const placeFor=(G,p,x,y,wide)=>{let best=null;const W=G.W,spots=[[x,y]];if(W.wheel){let a=x,b=y;for(let i=0;i<3;i++){[a,b]=[W.w-b,a];spots.push([a,b])}}
+ for(const S of sheetFor(W,p.s)){const[m,hot]=taken(G,S),f=W.feud.includes(p.s);for(const w of ways(W,S,p.c,p.s)){let ok=true;for(let i=0;i<S.words;i++)if(m[i]&w.m[i]||f&&hot[i]&w.m[i]){ok=false;break}if(!ok)continue;const c=inWay(w);if(G.goal&&W.area.get(c[0])!==G.goal)continue;
+  let mx=0,my=0;for(const t of c){mx+=cx(t)+MID[ct(t)][0];my+=cy(t)+MID[ct(t)][1]}mx/=c.length;my/=c.length;
+  for(const[a,b]of spots){let near=9;for(const t of c)near=Math.min(near,Math.hypot(cx(t)+MID[ct(t)][0]-a,cy(t)+MID[ct(t)][1]-b));if(near>(wide||.62))continue;const v=Math.hypot(mx-a,my-b)+near*2+((w.q*2-p.ang)&7?.35:0);if(!best||v<best.v)best={v,S,s:p.s,q:w.q,x:w.x,y:w.y,c}}}}
+ return best};
+const allPlaces=(G,p)=>{let n=0;for(const S of sheetFor(G.W,p.s)){const[m]=taken(G,S);for(const w of ways(G.W,S,p.c,p.s)){let ok=!G.goal||G.W.area.get(w.s[0]+w.x*4+w.y*256)===G.goal;for(let i=0;i<S.words;i++)if(m[i]&w.m[i])ok=false;if(ok)n++}}return n};
+const mark=G=>{G.back.push({panes:G.panes.map(p=>({...p})),cuts:G.cuts});if(G.back.length>80)G.back.shift()};
+const put=(G,p,a)=>{mark(G);p.at=a};
+const lift=(G,p)=>{mark(G);p.at=null};
+const turn=(G,p)=>{p.ang=(p.ang+(G.W.slant?1:2))&7};
+const cutPane=(G,p,k)=>{if(G.cap!==null&&G.cuts>=G.cap)return null;const d=p.ang&3,bits=breakAt(p.c,d,k,p.crack);if(bits.length<2)return null;mark(G);const i=G.panes.indexOf(p),out=bits.map(c=>{const b=bounds(c);return{id:++G.n,s:p.s,c:settle(c),ang:p.ang,at:null,crack:null,off:[b.x+b.w/2,b.y+b.h/2]}});G.panes.splice(i,1,...out);G.cuts++;return out};
+const undo=G=>{const b=G.back.pop();if(!b)return false;G.panes=b.panes;G.cuts=b.cuts;return true};
+const missing=G=>{let n=0;for(const S of G.W.sheets){const[m]=taken(G,S);for(const c of S.cells){if(G.goal&&G.W.area.get(c)!==G.goal)continue;const j=S.where.get(c);if(!(m[j>>5]>>>(j&31)&1))n++}}return n};
+const spares=G=>G.panes.filter(p=>!p.at);
+/* a lamp shows one place that is still right to fill, never which pane or where to cut */
+const placeToShow=(G,q)=>{const free=[];for(const t of q){const a=typeof t==='string'?placed(G.W,t):t;let ok=true;for(const S of sheetFor(G.W,a.s)){const[m]=taken(G,S);for(const c of a.c){const j=S.where.get(c);if(j===undefined||m[j>>5]>>>(j&31)&1){ok=false;break}}}if(ok)free.push(a)}return free.sort((a,b)=>b.c.length-a.c.length)[0]||null};
+/* END SIM */
+
+/* ---------- the town: eight houses, eight windows each. r the picture, p the panes on the bench, k the panes that survived, q one way to do it with the fewest cuts (used for the lamp) */
+const TOWN=[{o:{},w:[{n:"A small sun",a:"spin",s:"y",d:"E2 1.6;E3 1.6;m2.5 1.9",r:"b b/y y y\\b b\nb y y y b\nb b\\y y y/b b\no o o o o",cuts:0,p:["b004022244606","b004046062422","y2040626446260402","o00a0a202"],q:["b00004022244606","b30004046062422","y102040626446260402","o0300a0a202"],k:[]},
+{n:"A loaf, rising",a:"hop",s:"o",d:"l1.7 1.3 2.1 .8;l2.5 1.3 2.9 .8;l3.3 1.3 3.7 .8",r:"w w w w w\nw w/o o o\\w w\nw o o o w\ny y y y y\nb b B B B",cuts:0,p:["w00a0a48462422404","o204062640402","y00a0a202","b00404202","b00606202"],q:["w0000a0a48462422404","o11204062640402","y0300a0a202","b0400404202","b2400606202"],k:["w0200202202","w4200202202"]},
+{n:"A fish with plans",a:"swim",s:"oy",d:"e1.9 1.8;l1.2 2.4 1.7 2.4",r:"b b b b b b\nb b/o o o\\b b/y y\nb b\\o o o/b b\\y y\ng g g g g g",cuts:1,p:["b00c0c202","o204062442402","y2040442402","b00202202","b20422402"],q:["b0000c0c202","b31004022","b32204202","o11204062442402","y412040442402"],k:["g0300c0c202","b010040224404"]},
+{n:"One brave candle",a:"sway",s:"yw",d:"e2.3 3.2;e2.8 3.2;m2.5 3.6",r:"v v v v v\nv v v/y V V\nv v v\\y V V\nv v w V V\nv v w V V\no o o o o",cuts:1,p:["v00606202","v00404808","y202402","w00202404","v00404a280a"],q:["v0000606202","v010060426404","v3100404808","v0300404404","y21202402","w2300202404"],k:["o0500a0a202","v3000404202"]},
+{n:"Somebody's cat",a:"walk",s:"o",d:"e1.7 2.3;e2.8 2.3;m2.25 2.9;l.7 2.7 1.3 2.8;l3.2 2.8 3.8 2.7",r:"b b b b b b\nb o\\b b b/o b b\nb o o o b b\nb o o o b b/o\nb b/o o o\\b b o\nb o o o o o/b\ng g g g g g",cuts:1,p:["b00c0c6a888826444222808","b00404222","o22426066466808260600","o20240402","o00a08202","b20604202"],q:["b0000c0c6a888826444222808","b0400402202","b3400404222","b55202202","o1122426066466808260600","o5320240402","o1500a08202"],k:["g0600c0c202","b0500202202"]},
+{n:"The boat that came back",a:"sail",s:"ow",d:"l2.95 1 2.95 4.4",r:"y y y y y y\ny y y/w w y y\ny y/w w w Y Y\ny/w w w w Y Y\no\\y o o o o o/Y\nb b\\o o o o/b b\nb b b b b b",cuts:1,p:["y00c0c484826208","w60808606","o220200","o00a0642402","b00404202","y004022"],q:["y0000c0c484826208","y04002022","y54202202","w0160808606","o04220200","o1400a0642402"],k:["b0500204282a0c0c404","y4200404404"]},
+{n:"A hen, thinking",a:"hop",s:"wro",d:"e3.6 1.4;l1.5 3.4 2.5 3.6;l1.8 2.9 2.6 3.1",r:"y y y y/r r\\y y\ny y y/w w w\\y y\nw\\y y w w w/o o/y\nw w w w w y\ny\\w w w w w/y y\ny y o y o y\ng g g g g g",cuts:2,p:["w204062440402","o20402202","o00202202","o00202202","w00206468464808","y00c08486662202"],q:["y00008044462604","y042242440400","w21204062440402","w0222260400","w130080826404","o4220402202","o2500202202","o4500202202"],k:["g0600c0c202","y3500202202","y40004044240222","y4240482826062422","r30204202"]},
+{n:"Morning, delivered",a:"glow",s:"yo",d:"E2.5 3.2;E3.5 3.2;m3 3.6",r:"b b o o b b\nb\\o b b b b o/b\nb b/y y y y\\b b\nb/y y y y y y\\b\ny y y y y y\ng g g G G G",cuts:2,p:["b2220a0a2c0c682420600","o00404202","y2040440402","y0060828404","y20608202","o22240200","b00606202"],q:["b4000404202","b012220a0a2c0c682420600","o2000404202","o01002022","o51002002","y1220608202","y032040440402","y230060828404"],k:["g0500606202","g3500606202","b0000404202"]}]},{o:{twin:1},w:[{n:"Two slippers",a:"walk",s:"rRwW",d:"l1.6 2.5 2.3 2.7;l5.5 2.5 6.2 2.7",r:"b b b . b b b\nr w b . R W b\nr r r\\b . R R R\\b\nr r r . R R R\ny y y . y y y",cuts:1,p:["r0040626404","r00202242646606","w00202202","b0020424484862604"],q:["b00006066444202","b6000202604","r0100202242646606","r420040626404","w5100202202"],k:["y0400606202","y4400606202","b4000404202","r4100202202","w1100202202"]},
+{n:"Left bird, right bird",a:"fly",s:"oO",d:"e1.7 1.4;e5.3 1.4",r:"b b b . B B B\nb b/o o\\b . B/O O\\B B\no o o . O O O\nb b\\o b . B O/B B\nb b b . B B B",cuts:1,p:["b2040440402","o00202202","o20424424260402","o204262644426240402","b006064422446646808"],q:["b00006064422404","b40006064442204","b532040440402","o1120424424260402","o41204262644426240402","o0200202202"],k:["b2300202404","b4300202404","b030020424404"]},
+{n:"Tea for two",a:"hop",s:"wW",d:"e.8 2.5;e1.7 2.5;m1.2 2.9;e4.8 2.5;e5.7 2.5;m5.2 2.9",r:"p p p . p p p\np p p . p p p\nw w w . W W W\nw w p . W W p\nw w w . W W W\no o o . o o o",cuts:1,p:["p00606404","p00606404","w00202202","w00202202","w00a0a28284a4a606"],q:["p0000606404","p4000606404","w020060624244646606","w4200404606","w6200202202","w6400202202"],k:["p2300202202","p6300202202","o0500606202","o4500606202"]},
+{n:"A mitten each",a:"hop",s:"gG",d:"l.2 3.6 1.9 3.6;l4.2 3.6 5.9 3.6",r:"y/g g\\y y . y y/G G\\y\ng g y . y G G\ng g y/g . G\\y G G\ng g g/y . y\\G G G\ng g y . y G G\nw w w . w w w",cuts:2,p:["g22206064240200","g00404202","g0040426062444606","g204246280602","y00204222"],q:["y00002002","y60002022","g002042440402","g502042440402","g020040426062444606","g4222206064240200","g5400404202"],k:["w0500606202","w4500606202","y2320240402","y4322240400","y100040442622","y400040222604"]},
+{n:"One moon between them",a:"glow",s:"yY",d:"E2.5 2.1;m2.2 2.9;E4.5 2.1;m4.8 2.9",r:"v v v . v v v\nv v v/y . Y\\v v v\nv v/y y . Y Y\\v v\nv v\\y y . Y Y/v v\nv v v\\y . Y/v v v\nb b b . b b b",cuts:2,p:["v00606a0a4602","v00202808","v00404202","v00202202","y40844804","v440800"],q:["v0000202808","v1000404202","v4000606a0a4602","v11004004","v13440400","v0400202202","y11404804","y41440800"],k:["b0500606202","b4500606202"]},
+{n:"Foxes, not speaking",a:"walk",s:"oOwW",d:"e.9 1.7;e2.1 1.7;l1.3 2.9 1.7 2.9;e4.9 1.7;e6.1 1.7;l5.3 2.9 5.7 2.9",r:"o\\b b b/o . O\\b b b/O\no o o . O O O\nw\\o o o/w . W\\O O O/W\nb\\w w w/b . b\\W W W/b\nb b b . b b b\ng g g . g g g",cuts:2,p:["o224246260400","o2242606446260400","w2242606244240200","w00202202","b2242606846260800","b006042640422"],q:["b0000604222","b4000604222","b03224260640400","b43224260640400","o002242606446260400","o40224246260400","w422242606244240200"],k:["g0500606202","g4500606202","o6020240602","w022242606244240200"]},
+{n:"Two halves of a whale",a:"swim",s:"bBwW",d:"e.9 2.4;l.4 3 1.2 3.1",r:"y y y . y y y\ny y/b b . B\\y y B\ny/b b b . B B B\nb b b . B B B/y\nw w w . W W/y y\nt t t . t t t",cuts:2,p:["b00202406","b00606202","w00606202","w00402202","b40c0a2a404","y20406266460a0222"],q:["y000060624206","y4000606242442402","b0140606404","b412242460600","b6100202406","b0300606202","w0400606202","w4400402202"],k:["t0500606202","t4500606202","y53404404"]},
+{n:"The long goodbye wave",a:"sway",s:"pPoO",d:"e.9 1.4;e1.6 1.4;m1.25 1.8;e5.4 1.4;e6.1 1.4;m5.75 1.8",r:"b b b . b b b\nb/p p p\\b . b/P P P\\b\nb\\p p p/b . b\\P P P/b\no o o . O O O\no o o . O O O\no o o\\b . b/O O O\ng g g . g g g",cuts:3,p:["p204062442402","p204062442402","o00606404","o006064042202","b20402202","b220400","b20402202"],q:["b02220200","b22202202","b42220200","b62202202","b25002022","b45002002","p01204062442402","p41204062442402","o0300606404","o44006064042202"],k:["g0600606202","g4600606202","b00006064422204","b40006064422204","o0500406202","o4300606202"]}]},{o:{slant:1},w:[{n:"A kite, escaped",a:"fly",s:"rRyY",d:"l1 1 2 2;l2 2 3 3",r:"b b/r y\\b b\nb/r r y y\\b\nb\\Y Y R R/b\nb b\\Y R/b b\ng g g g",cuts:1,p:["r004004","y440400","y004044","b00404404"],q:["b20004044","b22404404","r22004004","y20440400","y02004044"],k:["g0400808202","b00004004","b02440400","r00404404"]},
+{n:"Mountain, before breakfast",a:"glow",s:"vw",d:"E1.9 2.5;E3 2.5;m2.5 2.9",r:"y y y y y y\ny y y/w w\\y y y\ny y/w w w w\\y y\ny/v v v v v v\\y\ng g g g g g",cuts:1,p:["y00c0c202","w408404","v20a0c202","g00c0c202","y00606606"],q:["y0000c0c202","y01006006","y31006066","w11408404","v0320a0c202","g0400c0c202"],k:[]},
+{n:"A paper swan",a:"sail",s:"wo",d:"e1.5 .6;l2.4 3.9 4.2 2.9",r:"p p/w w\\p p p p\no w w p p p\np p w p p p/w\np p w p p/w w\np p w w w w/p\nb b\\w w w w/b b\nb b b b b b",cuts:1,p:["w2042440402","w20404464a0a468280626","o00202202","p00202202","p00404202"],q:["p0000402202","p54202202","w102042440402","w1220404464a0a468280626","o0100202202"],k:["b0500204282a0c0c404","p0200404606","p20008084482822"]},
+{n:"The tailor's star",a:"spin",s:"yY",d:"E2.6 2.7;E3.4 2.7;m3 3.2",r:"v v v/y y\\v v v\nv v/y y y y\\v v\nv/y y y y y y\\v\nv\\y y y y y y/v\nv v\\y y y y/v v\nv v v\\y y/v v v",cuts:2,p:["y2042460a02","y440800","y404804","v00606606","v00606606"],q:["v00006006","v30006066","v03660600","v33606606","y202042460a02","y01404804","y41440800"],k:["y2340442604"]},
+{n:"Fox in a hurry",a:"walk",s:"ow",d:"e4.4 1.5;l5.2 2.2 5.6 2",r:"g g g o\\g g/o g\ng g g o o o\\g\nw\\g g g/o o o w/g\no o o o o/w g\ng\\o o o o o g\ng o/g g g\\o o g\ny y y y y y",cuts:2,p:["g006064462604","o626c4a2a0c06264440","o20224424260802","o00202404","o00202402","w00402202"],q:["g00006064462604","o10626c4a2a0c06264440","o4020224424260802","o0300202402","o4400202404","w02220200","w52002002","w43202202"],k:["g30004022","g5000202402","g0422240400","g1520406202","g5220280802","y0600c0c202"]},
+{n:"A very sharp fish",a:"swim",s:"trR",d:"e1.6 2.2;l.9 2.9 1.5 2.8",r:"b b b/r r/b b b\nb b/t t t\\b b b/R\nb/t t t t t\\b R\nb\\t t t t t/b R\nb b\\t t t/b b b\\R\ny y y y y y",cuts:2,p:["r20402202","r20280602","t0020642808","b00202202","b4046060222","t20280a02"],q:["b03440400","b3340426404","r2020402202","r5120280602","t014060684804","t3122260800","t42220400"],k:["y4500404202","y0500808202","b00006006","b30206062444602"]},
+{n:"Windmill with opinions",a:"spin",s:"rRwW",d:"",r:"b/r r r b/w w b\nb\\r r r w w b\nb b\\r r w w/b b\nb b/W W R R\\b b\nb W W R R R\\b\nb W W/b R R R/b\ng g g g g g",cuts:2,p:["r00606444","r0020644606","w00202406","w204044260602","b00202202","b00202202"],q:["b00002002","b30002002","b25202202","b55202202","r002060664602","r3300206404","w30204044260602","w2300202406"],k:["g0600c0c202","b4020404a0624","b0144262a0a00","r3500604202","w1320260602"]},
+{n:"The heron stays",a:"sway",s:"bBo",d:"e1.7 .9",r:"y y/b b\\y y y y\no b b y y y\ny y b y/b b\\y y\ny y b b b b\\y\ny y b b b b\ny y y\\b b b b/y\nt t t o t t",cuts:3,p:["b00202202","b00608284662604","o00202202","o00202202","t00a0a202","y00808202","b40606404"],q:["y5000202806","y55202202","b102042440402","b2200202202","b32204202","b2300608284662604","o0100202202","o3600202202","t0600606202","t4600404202"],k:["y0000402202","y20006066442622","y020040466808"]}]},{o:{over:1,need:{g:["b","y"],v:["b","r"],o:["y","r"],k:["b","y","r"]}},w:[{n:"Where two ponds meet",a:"glow",s:"g",d:"E1.8 1.8;E2.8 1.8;m2.3 2.3",r:"b b b w w\nb g g y y\nb g g y y\nb g g y y\nw w y y y",cuts:0,p:["b00606808","w00404202","y00808606","y00606202"],q:["b0000606808","w0400404202","y1100808606","y2400606202"],k:["w3000404202"]},
+{n:"A leaf, twice",a:"sway",s:"g",d:"l1.2 3.8 3.4 1.6",r:"b b b b y\nb b b/g g y\nb b/g g g y\nb g g g/y y\nb g g/y y y\nw w w w w",cuts:1,p:["b00808404","y00202202","y4080880804","w00a0a202","b0040480c"],q:["b0000404808","b200040460a","b0400404202","y4000202202","y114080880804","w0500a0a202"],k:[]},
+{n:"Plum with a stalk",a:"hop",s:"vg",d:"e1.9 2.6;e3 2.6;m2.45 3.1",r:"b b g g y\nb b/v v v\\r r\nb v v v r\nb v v v r\nb b\\v v v/r r\nw w w w w",cuts:1,p:["b004062664808","y00606202","r2080860602","r00808222","b00808404"],q:["b0000808202","b0100404808","b21002042462808","y2000606202","r112080860602","r1400808222"],k:["w0500a0a202"]},
+{n:"An orange evening",a:"glow",s:"o",d:"E2.4 2.3;E3.5 2.3;m2.95 2.7",r:"r r r r r r\nr r/o o o o\\r r\nr o o o o r\ny o o o o y\ny y y y y y\nb b b b b b",cuts:1,p:["r00808808","y4080a2a808042422","y00202202","b00c0c202","r00202c0c"],q:["r0000202606","r1000808808","r5000202606","y014080a2a808042422","y5400202202","b0500c0c202"],k:["y5300202202"]},
+{n:"Frog in a raincoat",a:"hop",s:"gy",d:"e1.5 1.5;e3.5 1.5;m2.5 2.5",r:"b g b g b\nb g g g b\nb\\g g g g g/b\ny y y y y\ny y y y y\nb g b g b",cuts:2,p:["b00a0a606","b00202202","b00606202","b00202202","y00a082a2a6060222","y0040426260808404"],q:["b0000a0a606","b0500606202","b3500202202","b4500202202","y100020224240606404","y0200a082a2a6060222","y1500202202","y3500202202"],k:[]},
+{n:"The parrot repeats",a:"fly",s:"grvo",d:"e2 1.5;l1.8 3.6 3.4 4.6",r:"b b/r r\\b b b b\ny y r r b b\nb b g g\\b b b\nb b g g g\\b b\nb b g g v b\nb b b b v v\nw w w w w w",cuts:2,p:["b00404808","b00404404","r20426264242202","r002022424404","y002064444606","b20c0c42402"],q:["b0000402202","b2000404222","b0200808404","b0400808404","b4400404404","r1020426264242202","r44002022424404","y22002064444606"],k:["y0100404202","w0600c0c202","b4000404808"]},
+{n:"Beetle in its Sunday coat",a:"walk",s:"gvo",d:"l3 1.2 3 4.8;e2.4 .7;e3.6 .7",r:"b b b/v v\\b b b\nb b/g g g g\\b b\nb g g o o r\nb g g o o r\ny y\\g g o o/r r\ny y y y r r",cuts:2,p:["b00606202","y202a0a02","y00406266484a0a","r00202202","b008086462404","r204244646a0a02"],q:["b3000606404","b020040462404","b2200202606","r20204202","r32006068282606","y11202a0a02","y2100406266484a0a"],k:["y0400202404","b0000606404"]},
+{n:"All three at once",a:"spin",s:"k",d:"E2.6 2.8;E3.4 2.8;m3 3.2",r:"r r r r r r\nr r o o o y\nv v k k o y\nv v k k o y\nb b g g g y\nb b b b y y",cuts:3,p:["r00202808","y004046262404","y00202808","b00808606","r00404c0c","b00202a0a","y00606606"],q:["r0000808202","r0100a0a404","r3300404202","y2100606606","y5100202808","y2400606202","y4500404202","b0200808404","b0400a0a202","b0500808202"],k:["r4000404202","r0300606202"]}]},{o:{crack:1,slant:1},w:[{n:"A cup, mostly",a:"hop",s:"w",d:"e1.6 2;e2.6 2;m2.1 2.5",r:"r r r r r\nr w w w r\nr w w w w\nr w w w r\no o o o o",cuts:1,p:["r00202202","w006062828404","w00606202","r002026464c0c#0l"],q:["r0000a0a202","r0100202606","r4100202202","r4300202202","w11006062828404","w1300606202"],k:["o0400a0a202"]},
+{n:"Snail, no rush",a:"walk",s:"oOy",d:"e4.6 2.6;l1.6 2.8 2.4 2.3;l2.4 2.3 2.7 2.9",r:"g g g g g g\ng g/o o o\\g g g\ng o o o g y\\g\ng o o o y y\ng/y y y y y y/g\nb b b b b b",cuts:1,p:["g208086646646442202","o204062660602","y424404022220","y20c0a202","g006066464206#3p"],q:["g0000202606","g10004004","g20208086646646442202","g0300202204","g54202202","o11204062660602","y42424404022220","y0420c0a202"],k:["b0500c0c202"]},
+{n:"The vase she dropped",a:"sway",s:"bBpP",d:"",r:"y y p P y y\ny p p P P y\ny y\\p p P P/y y\ny y b b y y\ny y/b b b b\\y y\ny b b b b y\nr r r r r r",cuts:1,p:["p20404626040222","p00202242442606","b00404202","b206082840402","y00806202#0m"],q:["y4000202202","y0422240400","p1020404626040222","p3000202242442606","b2300404202","b14206082840402"],k:["r0600c0c202","y4220260402","y5000202c0c","y00004042222446482a08"]},
+{n:"A bull, tiptoeing",a:"walk",s:"kw",d:"e1.6 2.3;e2.8 2.3;l1.9 3.4 2.5 3.4",r:"w y y y w y\nw\\y k k k w/y y\ny k k k y y\ny k k k k k\ny w w w k k\ny y k k k k\nr r k r r k",cuts:2,p:["w00202202","w00606202","k004048282606","y20808424260602#2l","w00202404"],q:["w0000202202","w4000202204","w01220200","w1400606202","y1000606202","y01002022","y0200202606","y0500404202","k43004048282606"],k:["r0600404202","r3600404202","y40204046060422","k3500202202","k2500202404","k3100202606","k1100404606"]},
+{n:"Hammer and sorry",a:"hop",s:"ko",d:"e2.2 1.5;e3.6 1.5;m2.9 1.85",r:"p p p p p p\np k k k k p/k\np k k k k k\np p o o p p\\k\np p o o p p\np p o o p p\nb b b b b b",cuts:2,p:["p00202c0c","p00a0a2848202","o00404606","b00c0c202","k2060628086060242#0l","p0040626606"],q:["p0000202c0c","p1000a0a2848202","p1300202606","p430020424606","k1100202404","k2100206404","k310040426066","o2300404606","b0600c0c202"],k:[]},
+{n:"Plates, still whole",a:"spin",s:"wbB",d:"l3 2.3 3 3.7",r:"v v/w w w w\\v v\nv/w w b b w w\\v\nw w b b w w\nw w b b w w\nv\\w w b b w w/v\nv v\\w w w w/v v",cuts:2,p:["w202c0a02","w00404202","w20280602","b00404606","v00804404#0m","w408082c60642"],q:["v40004044","v04440400","v44404404","w00404c0804","w2000404202","w40222a0c00","w5122260800","w2500404202","b2100404606"],k:["v00004004","b2400404202"]},
+{n:"Crab with a grievance",a:"walk",s:"roO",d:"e2.5 2.1;e3.5 2.1;m3 2.9",r:"r y y y y r\nr r\\y y y y/r r\ny r r r r y\ny r r r r y\nr/y r r r r y\\r\nr y y y y r\nb b b b b b",cuts:2,p:["r0020224484a2a0c0c4a4aa2a2404","r00202202","r00202202","y00202202","y00808404#1j","r00202202"],q:["r000020224484a2a0c0c4a4aa2a2404","r04002002","r54002022","r0500202202","r5500202202","y10008082642402","y04202202","y54220200"],k:["b0600c0c202","y0200202404","y5200202404","y1500808202"]},
+{n:"Big soft glove",a:"sway",s:"ryY",d:"l2 4 5 4;E2.9 2.6;E4 2.6;m3.45 3",r:"b b b/r r r\\b b\nb b r r r b\nr\\b b r r r b\nr r r r r b\nb\\r r r r r b\nb b y y y b\ng g g g g g",cuts:3,p:["b006042462604","b20260602","b2242440400","y00606202","r22626a0a00#2m","r20c0c202","b406064240222"],q:["b00006042462604","b400040422422","b5120260602","b042242440400","b5400202404","r2020406202","r2100606404","r0222240400","r1300606202","r4300202404","r0400808222","y2500606202"],k:["g0600c0c202"]}]},{o:{back:1,slant:1},w:[{n:"The other boot",a:"walk",s:"o",d:"l1.2 .6 1.8 .6;l1.2 1.2 1.8 1.2",r:"b o o b b\nb o o B B\nb o o o\\B B\nb o o o o\ny y y y y",cuts:0,p:["b00202808","o00404404","o408084040222","y00a0a202"],q:["b0000202808","o1000404404","o12004062828404","y0400a0a202"],k:["b3000404202","b310040442402"]},
+{n:"Seahorse, facing away",a:"sway",s:"p",d:"e2.5 .8;l2.6 2 2.6 3.8",r:"t t/p p\\t t t\nt p p p p\nt p p t t\nt t\\p p\\t t t\nt t p p t\np t/p p p/t t\np\\t p p t t",cuts:0,p:["p204246282a4c4e0e08260602","p00404202","p00202402","p00202202","p202202"],q:["p1020424626484e0e0c2a280602","p3100404202","p3400202204","p0500202202","p06220200"],k:["t06002022","t2000606222","t0000402226484a2c2a0a","t2220606a2a284644240222"]},
+{n:"A key to somewhere",a:"swim",s:"yY",d:"l1 2 1.6 2",r:"v v v v v v\nv/y y\\v v v v v\ny y y y y y\nv\\y y/v v v y v\nv v v v v v\ng g g g g g",cuts:1,p:["v004062808404","v00a0a4826404","y00202202","g00c0c202","y00606c4c44"],q:["v0000a0a4442204","v03224080840400","y012042c2c40402","y03004022","y4300202202","g0500c0c202"],k:["v5000202404","v43204044040222"]},
+{n:"Lighthouse, looking in",a:"glow",s:"wry",d:"e2.6 1.6;e3.4 1.6",r:"b b b/r r\\b b b\ny y w w b b\ny y w w b b\nb b r r b b\nb b/w w w w\\b b\nb b r r r r\nt t t t t t",cuts:1,p:["r00808202","y00404404","w00404404","w20608202","r2042440402"],q:["r20204202","r2300404202","r2500808202","y0100404404","w2100404404","w1420608202"],k:["b0000604202","b0300404224444606","t0600c0c202","b3000606a4a2822"]},
+{n:"Goose with a letter",a:"walk",s:"woy",d:"e2.4 .8;l1.4 3.6 2.6 3.4",r:"g g/w w\\g g g g\no w w g g g\ny g w g g g/w\ny g w w w w\ng g w w w w/g\ng g g o g g\nb b b b b b",cuts:2,p:["w224246260400","o00202202","o00202202","y00202404","g22424c2c280800","w2040482a080222"],q:["g02204048080424","g444044040222","w102042440402","w22002022424606","w42404426060222","o0100202202","o3500202202","y0200202404"],k:["b0600c0c202","g2500202202","g0000402202","g20008084662622"]},
+{n:"A comma in the sky",a:"fly",s:"vV",d:"e3.5 1.4",r:"y y y/v v\\y y y\ny y v v v y\ny y y\\v v v y\ny y y v v/y y\ny y/v v/y y y y\no o o o o o",cuts:2,p:["y00202a0a","y00404808062422","y00202808","v406264464828060222","v00204222","y202a0802"],q:["y0000202808","y1000402224464808","y3000606222","y5100202808","y0400402202","v20204262664828260402","v1420402202"],k:["o0500c0c202","y236064042242"]},
+{n:"The one-eared rabbit",a:"hop",s:"wp",d:"e2.3 3;e3.4 3;m2.85 3.5",r:"g w g g g g\ng w p g g g\ng w w w w g\ng w w w w g\ng w w w w g\ng w w w w g\np p p p p p",cuts:2,p:["g006062424404","g00202c0c","w408084480804","p00202202","p00c0c202","w00606404"],q:["g0000202c0c","g20006064242202","w1000202404","w12004084884804","w32004044","w14440400","p2100202202","p0600c0c202"],k:["g5320260602","g5000202608"]},
+{n:"Ship's cat, off duty",a:"sway",s:"ko",d:"E1.6 3;E2.6 3;m2.1 3.4",r:"b k\\b b/k b b b\nb k k b b b\nb k k k\\b b k\nb k k k k\\b k\nb k k k k k\no o o o o o\nr r R R R R",cuts:3,p:["k002024424606","k20280802","k20260602","o00c0c202","k222c0c00","b0040446468080422","r00c0c202"],q:["b10004022","b30006064444804","k1022280800","k2020280802","k3222260600","k42204046060224","k1400404202","o0500c0c202","r0600404202","r2600808202"],k:["b0400202202","b0000202808"]}]},{o:{feud:"r",slant:0,mix:1,need:{x:["rw"],z:["rw"],y:["y"],b:["b"]}},w:[{n:"A checked blanket",a:"sway",s:"x",d:"",r:"b b b b\nx x x x\nx x x x\ny y y y",cuts:0,p:["b00808202","r00808202","w00808202","y00808202"],q:["b0000808202","r0100808202","w0200808202","y0300808202"],k:[]},
+{n:"Two chairs, one table",a:"hop",s:"x",d:"",r:"b b b b b\nx b b b x\nx x x x x\nx b x b x\ny y y y y",cuts:0,p:["b00a0a28284242202","w00202606","r0060624244242202","w00202606","y00a0a202"],q:["b0000a0a28284242202","w0100202606","w4100202606","r120060624244242202","y0400a0a202"],k:["b1300202202","b3300202202"]},
+{n:"A flag for neither side",a:"sway",s:"x",d:"",r:"b y b b b b\nb y x x x x\nb y x x x x\nb y x x x x\nb y b b b b\ng y g g g g",cuts:1,p:["b00202a0a","r00606202","w00606404","w00202606","b00808404"],q:["b0000202a0a","b2000808202","b2400808202","w2100606404","r5100202606","w2300606202"],k:["g0500202202","g2500808202","y1000202c0c"]},
+{n:"Rooster and rooster",a:"walk",s:"x",d:"e1.4 1.4",r:"y x x y y y\nx x x y y x\ny x x x x x\ny x x x x x\ny y x x x y\nb b b b b b",cuts:1,p:["w00a0a404","r00606202","r206064040222","r00202202","y4060664648080242"],q:["y30006062424404","y02002024444606","r00206064040222","r5100202202","w1200a0a404","r2400606202"],k:["b0500c0c202","y0000202202","y5400202202"]},
+{n:"A wall, being polite",a:"hop",s:"x",d:"",r:"b b b b b b\nb x x b x x\nb x x x x x\nx x x x x x\nx x x x x x\ng g g g g g",cuts:1,p:["b00c0c282846462222606","w00808606","w00202606","r00404202","g00c0c202","r00808202"],q:["b0000c0c282846462222606","w1100404808","r4100202808","w5100202808","w3200202606","r0300202404","g0500c0c202"],k:[]},
+{n:"Big tent, small argument",a:"glow",s:"x",d:"E2.4 3.6;E3.6 3.6;m3 4.1",r:"b b x x b b\nb x x x x b\nx x x x x x\nx x x x x x\nx x b b x x\ny y y y y y",cuts:2,p:["w008082a2a606","r00202202","r00404202","w00202606","r00404202","b00404a0a06262202"],q:["b00004042222404","b40004044242202","b2400404202","r2000404202","w11008082a2a606","w0200202606","r1400202202","r4400404202"],k:["y0500c0c202"]},
+{n:"Handshake, attempted",a:"swim",s:"x",d:"",r:"y y y y y y\nx x x y y y\nx x x x x x\ny x x x x x\ny y y x x x\nb b b b b b",cuts:2,p:["y00c0c4646202","r00404404","w00202606","w00202606","w00404404","r00808202"],q:["y0000c0c4646202","r0100606202","w0200606202","w3200404404","w5200202606","r1300404202","r3400404202"],k:["y03002022626404","b0500c0c202"]},
+{n:"A bridge of sorts",a:"walk",s:"x",d:"",r:"y y y y y y y\ny x x x x x y\nx x x x x x x\nx x b x b x x\nx b b x b b x\nb b b x b b b",cuts:2,p:["y00e0e4c4c2222404","w00e0e202","r00a0a202","r00202202","b0020224244646606","r00202808","w00404404"],q:["y0000e0e4c4c2222404","r1100a0a202","w0200a0a202","w5200404404","w0300404202","r3300202606","r0400202202","r6400202202","b430020224244646606"],k:["b034060660604242242"]}]},{o:{wheel:1,slant:1},w:[{n:"Four petals",a:"spin",s:"p",d:"E1.6 1.8;E2.4 1.8;m2 2.2",r:"b p p b\np p p p\np p p p\nb p p b",cuts:0,p:["b00202202","p00202404","p00202202"],q:["b0000202202","p1000202404","p2000202202"],k:[]},
+{n:"Slow propeller",a:"spin",s:"r",d:"",r:"r r b b r r\nr r r r\\b r r\nb b/r r r r b\nb r r r r/b b\nr r b\\r r r r\nr r b b r r",cuts:0,p:["r22240400","r00202606","r00202404","b00202402","b00202202"],q:["r5000202404","r4000202606","r3122240400","b2000202202","b3000202402"],k:[]},
+{n:"Snowflake, unfinished",a:"spin",s:"w",d:"",r:"v v w w v v\nv w w w w v\nw w v v w w\nw w v v w w\nv w w w w v\nv v w w v v",cuts:1,p:["v00404222","w00404202","w00806222","v00406202"],q:["v0000404222","v4000402202","v23204202","w2000404202","w1100806222"],k:[]},
+{n:"A pie for everyone",a:"spin",s:"oy",d:"l3 1 3 5;l1 3 5 3",r:"b/o o o o o o\\b\no y y y y o\no y y y y o\no y y y y o\no y y y y o\nb\\o o o o o o/b",cuts:1,p:["b002022","o00404202","o22260600","y00808202"],q:["b50002022","o5022260600","o3000404202","y1100606202","y2200202202"],k:[]},
+{n:"The millstone hums",a:"spin",s:"kw",d:"E2.6 2.8;E3.4 2.8;m3 3.2",r:"y/k k k k k k\\y\nk k w w k k\nk w w w w k\nk w w w w k\nk k w w k k\ny\\k k k k k k/y",cuts:1,p:["y002022","w00202404","w00202202","k0040462604"],q:["y50002022","k040040442402","k2000404202","w2100202404","w3100202202"],k:[]},
+{n:"Eight swallows",a:"spin",s:"v",d:"",r:"y v/y y\\v y/v v y\nv v v v v y\\v\ny\\v v v v v y/v\nv/y v v v v v\\y\nv\\y v v v v v\ny v v/y v\\y y/v y",cuts:2,p:["y00202202","v2040460602","v00202202","y00202402"],q:["y0000202202","y03202402","y30002002","v04220200","v20002022","v302040460602"],k:[]},
+{n:"Compass, undecided",a:"spin",s:"rw",d:"",r:"b b b/r r\\b b b\nb w r r w b\nb/r r w w r r\\b\nb\\r r w w r r/b\nb w r r w b\nb b b\\r r/b b b",cuts:2,p:["w00202202","w00202202","r20608202","b20280a02"],q:["b0322240600","b5320260402","r4200204202","r0220404202","w1100202202","w2200202202"],k:[]},
+{n:"The great cog",a:"spin",s:"og",d:"",r:"b o o b b o o b\no o o o o o o o\no o g g g g o o\nb o g y y g o b\nb o g y y g o b\no o g g g g o o\no o o o o o o o\nb o o b b o o b",cuts:2,p:["b00202202","b00202202","b00202202","g00806222","y00202202","o20404a2a0802"],q:["b0000202202","b3000202202","b4000202202","o612040440402","o650040442402","o3100404202","g2200806222","y3300202202"],k:[]}]}];
+
+/* ---------- drawing: everything is glass and lead */
+const TAU=Math.PI*2,mix=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>v<a?a:v>b?b:v,ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mixc=(a,b,t)=>{const p=hex(a),q=hex(b);return'#'+p.map((v,i)=>Math.round(mix(v,q[i],t)).toString(16).padStart(2,'0')).join('')};
+const mk=(w,h,k)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w*k));c.height=Math.max(1,Math.ceil(h*k));const q=c.getContext('2d');q.scale(k,k);q.lineCap=q.lineJoin='round';return[c,q]};
+const LEAD='#1d1f26',LEAD2='#5b6070',GOLD='#e8b64a';
+/* twelve sorts. Each has its own marks, so nobody has to go by colour */
+const GLASS={b:['Sea','#2b78dc','#6db4ff','#184f9e'],y:['Honey','#f4bd28','#ffe58a','#c98a10'],r:['Ruby','#d3233c','#ff6d74','#8c1026'],g:['Moss','#2f9d53','#7fd98f','#1a6436'],o:['Ember','#ee7624','#ffb268','#b04a0c'],v:['Dusk','#7746c4','#b48cf2','#4a2688'],p:['Petal','#ec7fa9','#ffc0d6','#b84d79'],w:['Milk','#e6e8dc','#ffffff','#b3b7ab'],t:['Reed','#159a94','#6fdcd2','#0b625f'],k:['Smoke','#5a6373','#98a2b4','#333a48'],c:['Ice','#a9d8e6','#e6f8fd','#6fa6ba'],m:['Moonglass','#8b9df0','#d2dbff','#5a68b8']},SORTS='byrgovpwtkcm';
+const MIXED={by:'g',br:'v',ry:'o',bry:'k'};
+const MARK={b(q){for(let y=8;y<96;y+=16){q.beginPath();for(let x=-4;x<=100;x+=4)q.lineTo(x,y+Math.sin(x/96*TAU*3)*3.4);q.stroke()}},
+ y(q){for(let y=0;y<4;y++)for(let x=0;x<4;x++){q.beginPath();q.arc(x*24+(y%2)*12+6,y*24+12,6.4,0,TAU);q.stroke()}},
+ r(q){for(let y=0;y<4;y++)for(let x=0;x<4;x++){const a=x*24+12,b=y*24+12;q.beginPath();q.moveTo(a,b-8);q.lineTo(a+6,b);q.lineTo(a,b+8);q.lineTo(a-6,b);q.closePath();q.stroke()}},
+ g(q){for(let x=12;x<96;x+=24)for(let y=0;y<96;y+=16){q.beginPath();q.moveTo(x-8,y+3);q.quadraticCurveTo(x-2,y+5,x,y+12);q.quadraticCurveTo(x+2,y+5,x+8,y+3);q.stroke()}},
+ o(q){for(let y=0;y<4;y++)for(let x=0;x<4;x++){const a=x*24+(y%2)*12+6,b=y*24+12;q.beginPath();q.moveTo(a,b-9);q.quadraticCurveTo(a+8,b+2,a,b+7);q.quadraticCurveTo(a-8,b+2,a,b-9);q.stroke()}},
+ v(q){for(let y=0;y<4;y++)for(let x=0;x<4;x++){const a=x*24+(y%2)*12+6,b=y*24+12;q.beginPath();for(let i=0;i<4;i++){const w=i*TAU/8;q.moveTo(a-Math.cos(w)*6,b-Math.sin(w)*6);q.lineTo(a+Math.cos(w)*6,b+Math.sin(w)*6)}q.stroke()}},
+ p(q){for(let y=0;y<6;y++)for(let x=-1;x<5;x++){q.beginPath();q.arc(x*24+(y%2)*12+12,y*16,11,.25,Math.PI-.25);q.stroke()}},
+ w(q){for(let y=0;y<3;y++)for(let x=0;x<3;x++){const a=x*32+(y%2)*16+8,b=y*32+16;q.beginPath();q.arc(a,b,7,0,4.4);q.arc(a+2,b,3,4,7.5);q.stroke()}},
+ t(q){for(let x=6;x<96;x+=12){q.beginPath();q.moveTo(x,0);q.lineTo(x,96);q.stroke()}},
+ k(q){for(let i=-96;i<96;i+=16){q.beginPath();q.moveTo(i,0);q.lineTo(i+96,96);q.moveTo(i+96,0);q.lineTo(i,96);q.stroke()}},
+ c(q){for(let i=0;i<40;i++){q.beginPath();q.arc((i*37)%96,(i*59)%96,1+i%3*.8,0,TAU);q.stroke()}},
+ m(q){for(let y=0;y<3;y++)for(let x=0;x<3;x++){const a=x*32+(y%2)*16+8,b=y*32+16;q.beginPath();q.arc(a,b,9,.9,5.4);q.arc(a+3,b,7,5,1.3,true);q.stroke()}}};
+const tiles={},tile=s=>{if(tiles[s])return tiles[s];const G=GLASS[s],[c,q]=mk(96,96,2),R=rnd(s.charCodeAt(0)*77);q.fillStyle=G[1];q.fillRect(0,0,96,96);
+ /* streaks as in hand made glass; drawn on all sides so the tile meets itself */
+ for(let i=0;i<16;i++){const x=R()*96,y=R()*96,w=20+R()*46,h=3+R()*8;q.fillStyle=i%2?G[2]:G[3];q.globalAlpha=.1+R()*.12;for(const a of[-96,0,96])for(const b of[-96,0,96]){q.beginPath();q.ellipse(x+a,y+b,w,h,.5,0,TAU);q.fill()}}
+ q.globalAlpha=s==='w'?.5:.42;q.strokeStyle=s==='w'||s==='c'?G[3]:G[2];q.lineWidth=1.7;MARK[s](q);q.globalAlpha=.55;q.fillStyle='#fff';for(let i=0;i<7;i++){q.beginPath();q.arc(4+R()*88,4+R()*88,.6+R()*1.1,0,TAU);q.fill()}return tiles[s]=c};
+const trace=(q,L,u,dx,dy)=>{q.beginPath();for(const l of L){l.forEach((p,i)=>q[i?'lineTo':'moveTo'](p[0]/2*u+(dx||0),p[1]/2*u+(dy||0)));q.closePath()}};
+/* glass filled into a set of triangles; q is at the window's corner, u is the size of a square */
+const pour=(q,cells,s,u,o)=>{o=o||{};const L=outline(cells),b=bounds(cells);q.save();trace(q,L,u);const pt=q.createPattern(tile(s),'repeat');if(pt.setTransform)pt.setTransform(new DOMMatrix([u/92,0,0,u/92,0,0]));q.fillStyle=pt;q.fill();q.clip();
+ const g=q.createLinearGradient(b.x*u,b.y*u,(b.x+b.w)*u,(b.y+b.h)*u);g.addColorStop(0,'rgba(255,255,255,.34)');g.addColorStop(.45,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(10,10,40,.24)');q.fillStyle=g;q.fillRect(b.x*u,b.y*u,b.w*u,b.h*u);
+ q.strokeStyle='rgba(12,10,30,.16)';for(const w of[.3,.17]){q.lineWidth=u*w;trace(q,L,u);q.stroke()}q.restore();return L};
+const leads=(q,L,u,w,c1,c2)=>{trace(q,L,u);q.strokeStyle=c1||LEAD;q.lineWidth=w;q.stroke();q.save();q.translate(-w*.1,-w*.12);trace(q,L,u);q.strokeStyle=c2||LEAD2;q.lineWidth=w*.26;q.stroke();q.restore();
+ q.fillStyle=c1||LEAD;for(const l of L)for(const p of l){q.beginPath();q.arc(p[0]/2*u,p[1]/2*u,w*.66,0,TAU);q.fill()}q.fillStyle=c2||LEAD2;for(const l of L)for(const p of l){q.beginPath();q.arc(p[0]/2*u-w*.14,p[1]/2*u-w*.16,w*.2,0,TAU);q.fill()}};
+/* a loose pane with its bright cut edge. Kept, so it is drawn once */
+const loose=new Map(),PAD=9;
+const paneArt=(p,u,D)=>{const k=p.s+p.c.join()+(p.crack?'#'+p.crack.d+','+p.crack.k:'')+'@'+Math.round(u)+D;let r=loose.get(k);if(r)return r;if(loose.size>160)loose.clear();const b=bounds(p.c),[c,q]=mk(b.w*u+PAD*2,b.h*u+PAD*2,D);q.translate(PAD,PAD);
+ const L=pour(q,p.c,p.s,u);trace(q,L,u);q.strokeStyle='rgba(8,8,24,.75)';q.lineWidth=5;q.stroke();trace(q,L,u);q.strokeStyle=mixc(GLASS[p.s][2],'#ffffff',.55);q.lineWidth=2.4;q.stroke();
+ const has=new Set(p.c);q.fillStyle='rgba(255,255,255,.75)';for(let y=1;y<b.h;y++)for(let x=1;x<b.w;x++)if([at3(x,y,0),at3(x-1,y,0),at3(x,y-1,2),at3(x-1,y-1,2)].every(t=>has.has(t))){q.beginPath();q.arc(x*u,y*u,1.5,0,TAU);q.fill()}
+ if(p.crack){q.save();trace(q,L,u);q.clip();const[a,z]=lineEnds(p.crack.d,p.crack.k,b);q.beginPath();const n=14,R=rnd(p.c.length*7);for(let i=0;i<=n;i++){const j=i===0||i===n?0:(R()-.5)*u*.1;q.lineTo(mix(a[0],z[0],i/n)*u+j,mix(a[1],z[1],i/n)*u-j)}q.strokeStyle='rgba(10,8,24,.75)';q.lineWidth=4;q.stroke();q.strokeStyle='#fff';q.lineWidth=1.7;q.stroke();q.restore()}
+ r={c,w:b.w*u+PAD*2,h:b.h*u+PAD*2,b,L};loose.set(k,r);return r};
+const lineEnds=(d,k,b)=>d===0?[[k,-1],[k,b.h+1]]:d===2?[[-1,k],[b.w+1,k]]:d===1?[[k-1,-1],[k+b.h+1,b.h+1]]:[[k+1,-1],[k-b.h-1,b.h+1]];
+
+/* faces painted on the glass, as glass painters do */
+const paint=(q,d,u,awake,t)=>{q.strokeStyle='#17151f';q.fillStyle='#17151f';q.lineWidth=Math.max(1.5,u*.07);for(const p of d.split(';')){if(!p)continue;const n=p.slice(1).trim().split(' ').map(v=>v*u),k=p[0];q.beginPath();
+ if(k==='l'){q.moveTo(n[0],n[1]);q.lineTo(n[2],n[3]);q.stroke()}
+ else if(k==='m'){const w=u*.2;q.arc(n[0],n[1]-u*.06,w,awake?.2:.5,Math.PI-(awake?.2:.5));q.stroke()}
+ else{const shut=!awake||(t%3.4)<.12;if(shut){q.arc(n[0],n[1]-u*.03,u*.12,.3,Math.PI-.3);q.stroke()}else{q.fillStyle='#fff';q.arc(n[0],n[1],u*.17,0,TAU);q.fill();q.fillStyle='#17151f';q.beginPath();q.arc(n[0]+u*.03,n[1]+u*.01,u*.1,0,TAU);q.fill();q.fillStyle='#fff';q.beginPath();q.arc(n[0],n[1]-u*.03,u*.035,0,TAU);q.fill();q.fillStyle='#17151f'}}}};
+
+/* shapes of flat glass with lead round them: rooms, people, houses */
+const seg=(q,d,c,lw,grey)=>{const p=typeof d==='string'?new Path2D(d):d;q.fillStyle=c;q.fill(p);q.strokeStyle=grey||LEAD;q.lineWidth=lw===undefined?2.6:lw;q.stroke(p)};
+/* the people. m: 0 as they were, 1 as the light has made them. t moves them */
+const WHO=[
+ {n:'Nella Crumb',c:'#e0668f',b:'#f3ecd8',s:'#e9b48c',hair:'#8a4a24',k:'bun',w:1.12,h:.94},
+ {n:'The Tibbs',c:'#2f8fd0',b:'#f4bd28',s:'#c98a5e',hair:'#2b2430',k:'tuft',w:.8,h:.74,two:1,c2:'#ee7624'},
+ {n:'Mr Inch',c:'#7746c4',b:'#e8b64a',s:'#f0c8a4',hair:'#b8b0a4',k:'high',w:.74,h:1.22},
+ {n:'Umber',c:'#159a94',b:'#ee7624',s:'#8d5a3c',hair:'#d3233c',k:'beret',w:.98,h:1},
+ {n:'Big Margo',c:'#d3233c',b:'#f3ecd8',s:'#f0c0a0',hair:'#e08a2c',k:'curls',w:1.42,h:1.12},
+ {n:'Captain Locke',c:'#234a86',b:'#e8b64a',s:'#a86c48',hair:'#e6e8dc',k:'cap',w:1.05,h:1.04,turn:1},
+ {n:'The Grudge brothers',c:'#2f9d53',b:'#d3233c',s:'#ecba96',hair:'#6a3a20',k:'beard',w:.94,h:.86,two:1,c2:'#8a5a34',apart:1},
+ {n:'Granny Cog',c:'#8b9df0',b:'#ec7fa9',s:'#d9a37c',hair:'#e6e8dc',k:'knot',w:.92,h:.78}];
+const one=(q,P,c,m,t,face,back)=>{const g=v=>mixc(mixc(v,'#6b7280',.82),v,m),w=P.w,h=P.h*100,sh=-h*.56,hd=-h*.76,up=m>.6?clamp((m-.6)*3,0,1):0,br=Math.sin(t*1.7)*.8,A=(s)=>{const x=s*13*w,y=sh+6+br,ex=mix(s*20*w,s*25*w,up),ey=mix(-h*.3,sh-10+Math.sin(t*6+s)*3,up);q.beginPath();q.moveTo(x,y);q.quadraticCurveTo(mix(s*24*w,s*27*w,up),mix(-h*.42,sh+8,up),ex,ey);q.strokeStyle=LEAD;q.lineWidth=11;q.stroke();q.strokeStyle=g(c);q.lineWidth=6.6;q.stroke();q.beginPath();q.arc(ex,ey,4.4,0,TAU);q.fillStyle=g(P.s);q.fill();q.lineWidth=2;q.strokeStyle=LEAD;q.stroke()};
+ q.lineCap=q.lineJoin='round';
+ seg(q,`M${-12*w},0L${-3},0L${-3},-9L${-12*w},-9ZM${3},0L${12*w},0L${12*w},-9L3,-9Z`,g('#3a3448'));
+ A(-1);seg(q,`M${-20*w},-5L${-14*w},${sh+4+br}Q0,${sh-8+br} ${14*w},${sh+4+br}L${20*w},-5Q0,1 ${-20*w},-5Z`,g(c));
+ if(!back){seg(q,`M${-9*w},${sh+9+br}Q0,${sh+15+br} ${9*w},${sh+9+br}L${12*w},-10Q0,-6 ${-12*w},-10Z`,g(P.b),2)}else{q.beginPath();q.moveTo(0,sh+br);q.lineTo(0,-6);q.strokeStyle=LEAD;q.lineWidth=2;q.stroke();}
+ A(1);
+ q.save();q.translate(0,hd+br+(m<.5?3:0));q.rotate((m<.5?.09:Math.sin(t*1.3)*.04)*(face||1));
+ const H=g(P.hair);
+ if(P.k==='bun'){seg(q,'M-7,-19A7,7 0 1 1 7,-19Z',H);seg(q,'M-15,0C-17,-22 17,-22 15,0L14,5L-14,5Z',H)}
+ if(P.k==='curls')for(const[x,y]of[[-14,-2],[-13,-12],[-4,-19],[6,-18],[14,-10],[15,1]])seg(q,`M${x-7},${y}a7,7 0 1 0 14,0a7,7 0 1 0 -14,0Z`,H,2);
+ if(P.k==='knot')seg(q,'M-15,2C-18,-20 18,-20 15,2ZM-6,-16A6,6 0 1 1 6,-16Z',H);
+ if(P.k==='cap'&&back)seg(q,'M-14,8L-14,-6L14,-6L14,8Q0,13 -14,8Z',H);
+ seg(q,'M-13,-2C-13,-17 13,-17 13,-2C13,10 6,15 0,15C-6,15 -13,10 -13,-2Z',back?H:g(P.s));
+ if(!back){q.fillStyle='#17151f';q.strokeStyle='#17151f';q.lineWidth=1.8;const f=(face||0)*3,bl=(t%4.1)<.12;for(const s of[-1,1]){q.beginPath();if(bl||m<.3){q.arc(s*5+f,-2,2.4,.3,Math.PI-.3);q.stroke()}else{q.arc(s*5+f,-2,1.9,0,TAU);q.fill()}}
+  q.beginPath();q.moveTo(f,-1);q.lineTo(f+(face||1)*2.6,4);q.lineTo(f,4.6);q.lineWidth=1.4;q.stroke();q.beginPath();if(m>.5)q.arc(f,6,4.4,.25,Math.PI-.25);else q.arc(f,12.5,4,Math.PI+.5,-.5);q.lineWidth=1.8;q.stroke();if(m>.5){q.globalAlpha=.35;q.fillStyle='#e8455a';for(const s of[-1,1]){q.beginPath();q.arc(s*8.6+f,4,2.6,0,TAU);q.fill()}q.globalAlpha=1}}
+ if(P.k==='beard'&&!back)seg(q,'M-13,3Q-6,7 -4,8Q0,6 4,8Q6,7 13,3Q12,20 0,25Q-12,20 -13,3Z',H,2);
+ if(P.k==='beard')seg(q,'M-13,-4C-14,-19 14,-19 13,-4Q0,-10 -13,-4Z',H,2);
+ if(P.k==='bun'||P.k==='curls')seg(q,'M-13,-4C-13,-17 13,-17 13,-4Q4,-7 0,-12Q-4,-7 -13,-4Z',H,2);if(P.k==='knot')seg(q,'M-13,-3C-13,-17 13,-17 13,-3Q0,-12 -13,-3Z',H,2);
+ if(P.k==='tuft')seg(q,'M-13,-5C-13,-16 -4,-18 -2,-16L0,-25L4,-17C10,-17 13,-12 13,-5Q4,-11 -13,-5Z',H,2);
+ if(P.k==='high')seg(q,'M-12,-6L-14,-30Q0,-36 14,-30L12,-6Q0,-10 -12,-6Z',H,2);
+ if(P.k==='beret')seg(q,'M-17,-6C-20,-22 14,-25 18,-10Q4,-6 -17,-6Z',H,2);
+ if(P.k==='cap'){seg(q,'M-15,-7C-17,-22 17,-22 15,-7Z',g('#f3ecd8'),2);seg(q,'M-15,-7L15,-7L16,-3L-16,-3Z',g('#234a86'),2)}
+ q.restore()};
+const folk=(q,i,m,t)=>{const P=WHO[i];if(P.two){const turn=P.apart?(m>.7?-1:1):0,d=P.apart?mix(24,17,m):17;q.save();q.translate(-d,0);one(q,P,P.c,m,t,P.apart?-turn:.4);q.restore();q.save();q.translate(d,0);one(q,P,P.c2,m,t+1.3,P.apart?turn:-.4);q.restore()}else one(q,P,P.c,m,t,-.5,P.turn&&m<.55)};
+
+/* ---------- sound: glass, lead and a slow glass harmonica. Made here, no recordings */
+let AC=null,OUT=null,WET=null,NOISE=null;
+const wake=()=>{if(B.mute)return;try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();OUT=AC.createGain();OUT.gain.value=.5;const lim=AC.createDynamicsCompressor();OUT.connect(lim);lim.connect(AC.destination);
+ const n=AC.sampleRate*1.9,ir=AC.createBuffer(2,n,AC.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}WET=AC.createConvolver();WET.buffer=ir;const w=AC.createGain();w.gain.value=.34;WET.connect(w);w.connect(OUT);
+ NOISE=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(AC.state==='suspended')AC.resume()}catch(e){AC=null}};
+const ok=()=>AC&&!B.mute&&AC.state!=='closed';
+const tone=(f,d,v,o)=>{if(!ok())return;o=o||{};const t=AC.currentTime+(o.at||0),a=AC.createOscillator(),g=AC.createGain();a.type=o.k||'sine';a.frequency.setValueAtTime(f,t);if(o.to)a.frequency.exponentialRampToValueAtTime(o.to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+(o.in||.004));g.gain.exponentialRampToValueAtTime(.0001,t+d);a.connect(g);g.connect(OUT);if(!o.dry)g.connect(WET);a.start(t);a.stop(t+d+.05)};
+const hiss=(f,d,v,o)=>{if(!ok())return;o=o||{};const t=AC.currentTime+(o.at||0),a=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();a.buffer=NOISE;a.loop=true;b.type=o.k||'bandpass';b.frequency.setValueAtTime(f,t);if(o.to)b.frequency.exponentialRampToValueAtTime(o.to,t+d);b.Q.value=o.q||3;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);a.connect(b);b.connect(g);g.connect(OUT);if(o.wet)g.connect(WET);a.start(t,Math.random()*.8);a.stop(t+d+.02)};
+const ringing=(f,v,at,d)=>{tone(f,(d||1.3),v,{at});tone(f*2.76,(d||1.3)*.45,v*.35,{at});tone(f*5.4,.18,v*.2,{at})};
+const STEP=[0,2,4,7,9],note=(i,k)=>261.63*Math.pow(2,(STEP[((i%5)+5)%5]+12*Math.floor(i/5)+(k||0))/12);
+const KEYS=[0,3,-2,5,1,-4,2,-1,0];
+const SND={pick(){tone(1250,.12,.05);hiss(5200,.04,.05)},down(){tone(600,.09,.04,{to:480})},turn(){hiss(2600,.09,.07,{to:4200});tone(880,.07,.03)},
+ tick(){hiss(6800,.03,.09,{q:7});tone(2400,.03,.018,{dry:1})},score(){hiss(5200,.13,.22,{to:8200,q:9})},
+ snap(n){hiss(3600,.05,.5,{at:.11,q:1.2});tone(180,.09,.35,{at:.11,k:'triangle',dry:1});ringing(1568,.1,.12,.7);ringing(1568*1.19,.07,.15,.6);if(n>2)for(let i=2;i<n;i++)ringing(1320*Math.pow(1.12,i),.09,.12+i*.07,.6)},
+ set(i,k,big){tone(150,.09,.3,{k:'triangle',dry:1});hiss(1400,.03,.16);ringing(note(i,KEYS[k]),.16+(big?.05:0),.02)},out(){tone(520,.1,.08,{to:390});hiss(1800,.05,.06)},
+ no(){tone(150,.12,.2,{k:'triangle',to:110,dry:1});hiss(900,.05,.14)},undo(){tone(700,.12,.05,{to:980})},lamp(){ringing(987,.07);ringing(1318,.06,.1)},shut(){for(let i=0;i<3;i++)hiss(500,.05,.18,{at:i*.07,q:2})},go(){ringing(note(4,0),.08);ringing(note(6,0),.07,.07)},
+ won(k,gold){for(let i=0;i<9;i++)ringing(note(i,KEYS[k]),.12,.15+i*.085,1.9);for(const i of[0,3,5,7])tone(note(i,KEYS[k])/2,3.6,.09,{at:.9,in:.5});if(gold)for(let i=0;i<5;i++)ringing(note(10+i,KEYS[k]),.07,1.1+i*.06,1.2)},
+ alive(){tone(660,.5,.07,{to:1320,in:.1});ringing(1976,.05,.3)},great(){for(let j=0;j<4;j++)for(let i=0;i<8;i++)ringing(note(i+j*2,[0,5,7,0][j]),.09,j*1.1+i*.09,2.4);for(let j=0;j<4;j++)for(const i of[0,2,4])tone(130.8*Math.pow(2,([0,5,7,12][j]+[0,4,7][i/2])/12),2.4,.1,{at:j*1.1,in:.4})}};
+/* the room hums softly once light is in it: long glass tones, more of them the more windows are lit */
+let humT=2;const hum=(dt,k,lit)=>{if(!ok())return;humT-=dt;if(humT>0)return;humT=2.6+Math.random()*2.4;const n=Math.floor(Math.random()*5),f=note(n,KEYS[k])/(lit>.4?1:2);tone(f,4.4,.016+.02*lit,{in:1.6});if(lit>.25)tone(note(n+2,KEYS[k]),3.8,.008+.012*lit,{in:1.4,at:.6})};
+
+/* ---------- where things are on the glass */
+const cv=document.getElementById('glass'),g=cv.getContext('2d'),probe=document.getElementById('probe');
+let W0=390,H0=844,D=2,cap=2,T0=0,B0=844,wide=false,Z={},room=null,panesC=null,lightC=null,clock=0,shake=0,slowF=0;
+const fitScreen=()=>{W0=innerWidth;H0=innerHeight;const s=getComputedStyle(probe);T0=parseFloat(s.paddingTop)||0;const b=parseFloat(s.paddingBottom)||0;B0=H0-b-(b>20?46:12);D=Math.min(cap,window.devicePixelRatio||1);D=Math.max(D,1);cv.width=Math.round(W0*D);cv.height=Math.round(H0*D);wide=W0>=700&&W0>H0;
+ const top=T0+58,av=B0-top;if(wide){const fl=clamp(av*.2,70,150);Z={win:{x:W0*.05,y:top,w:W0*.47,h:av-fl-14},floor:{x:0,y:B0-fl,w:W0,h:fl},bench:{x:W0*.55,y:top+4,w:W0*.41,h:av-fl-34}}}
+ else{const fl=clamp(av*.155,46,112),wh=(av-fl)*(av<420?.56:.62),w=Math.min(W0,560),x=(W0-w)/2;Z={win:{x:x+16,y:top,w:w-32,h:wh-14},floor:{x:0,y:top+wh,w:W0,h:fl},bench:{x:x+12,y:top+wh+fl+8,w:w-24,h:av-wh-fl-8}}}
+ loose.clear();if(G)fitWindow();room=null;townC=null};
+/* the window in its wall: u is one square, x and y its corner */
+let V={x:0,y:0,u:40};
+const fitWindow=()=>{const z=Z.win,W=G.W,u=Math.floor(Math.min((z.w-22)/W.w,(z.h-22)/W.h,wide?84:66));V={u,x:Math.round(z.x+(z.w-u*W.w)/2),y:Math.round(z.y+(z.h-u*W.h)/2),w:u*W.w,h:u*W.h};panesC=null;lightC=null;room=null;layBench(true)};
+
+/* the bench: panes lie in rows, as large as they can be */
+const disp=new Map();let benchS=.6;
+const dim=p=>{const b=bounds(p.c);return[Math.max(b.w,b.h),b]};
+const layBench=now=>{const L=spares(G),z=Z.bench,gap=11;let s=V.u,rows;for(;s>8;s*=.95){rows=[];let r=null,h=0;for(const p of L){const w=dim(p)[0]*s+gap;if(!r||r.w+w>z.w){r={w:0,h:0,l:[]};rows.push(r)}r.l.push(p);r.w+=w;r.h=Math.max(r.h,w)}h=rows.reduce((n,r)=>n+r.h,0);if(h<=z.h&&rows.every(r=>r.w<=z.w))break}
+ benchS=s;const free=z.h-rows.reduce((n,r)=>n+r.h,0);let y=z.y+free/2;for(const r of rows){let x=z.x+(z.w-r.w)/2;for(const p of r.l){const w=dim(p)[0]*s+gap;p.hx=x+w/2;p.hy=y+r.h/2;x+=w;let d=disp.get(p.id);if(!d||now){d=d||{};Object.assign(d,{x:p.hx,y:p.hy,s,r:p.ang*Math.PI/4,f:1});disp.set(p.id,d)}}y+=r.h}};
+
+/* ---------- things that are drawn once and kept */
+const HUE=[['#4b5a78','#c98a5c'],['#4d5870','#d98fa8'],['#544f70','#8a74c4'],['#48606a','#5fb0a4'],['#585260','#d98a52'],['#3f5268','#5a8cc0'],['#4a5a56','#8ab06a'],['#565a70','#a9a4dc'],['#333a54','#4a5aa0']];
+const litIn=h=>h>7?B.rose.length:B.lit[h].filter(v=>v!==null).length,warmth=h=>h>7?B.rose.length/8:clamp(litIn(h)/7,0,1);
+const outside=(q,x,y,w,h,k)=>{/* what is seen through the holes: a grey town, and the tower with its empty eye */q.save();q.beginPath();q.rect(x,y,w,h);q.clip();const c=v=>mixc(v,'#8fc4e8',k*.7),s=q.createLinearGradient(0,y,0,y+h);s.addColorStop(0,c('#39414f'));s.addColorStop(1,c('#69727f'));q.fillStyle=s;q.fillRect(x,y,w,h);
+ if(home>7){q.fillStyle='rgba(255,255,255,.07)';for(let i=0;i<9;i++){q.beginPath();q.arc(x+w*((i*.37)%1),y+h*((i*.61)%1),h*.09,0,TAU);q.fill()}q.restore();return}
+ const m=Math.min(w,h),tx=x+w*.5,ty=y+h*.36,r=m*.17;q.fillStyle=c('#2b313d');q.beginPath();q.moveTo(tx-r*1.75,y+h);q.lineTo(tx-r*1.4,ty-r*1.3);q.lineTo(tx,ty-r*2.7);q.lineTo(tx+r*1.4,ty-r*1.3);q.lineTo(tx+r*1.75,y+h);q.fill();const n=B.rose.length;q.fillStyle='#0c0e14';q.beginPath();q.arc(tx,ty,r,0,TAU);q.fill();q.strokeStyle=c('#4a5262');q.lineWidth=r*.2;q.stroke();for(let i=0;i<n;i++){q.fillStyle=GLASS['yrbgovpt'[i]][1];q.beginPath();q.moveTo(tx,ty);q.arc(tx,ty,r*.88,i*TAU/8-TAU/4,(i+1)*TAU/8-TAU/4);q.fill()}
+ q.fillStyle=c('#343b48');for(let i=0;i<7;i++){const a=x+w*(i/6.2)-w*.05,b=h*(.2+((i*37)%5)*.035),z=w*.16;q.beginPath();q.moveTo(a-z/2,y+h);q.lineTo(a-z/2,y+h-b);q.lineTo(a,y+h-b-z*.55);q.lineTo(a+z/2,y+h-b);q.lineTo(a+z/2,y+h);q.fill()}q.restore()};
+const bakeRoom=()=>{const[c,q]=mk(W0,H0,D),k=warmth(home),R=rnd(home*7+3),fl=Z.floor,cA=mixc(HUE[home][0],HUE[home][1],k),dark=mixc('#23262f','#4a3038',k);q.fillStyle=cA;q.fillRect(0,0,W0,fl.y);
+ /* the wall: big uneven tiles of dull glass that warm up as the house does */
+ const cw=W0/Math.max(4,Math.round(W0/98)),rh=Math.max(60,fl.y/7),J=(a,b)=>[(a*cw)+Math.sin(a*5.1+b*3.3)*cw*.2,b*rh+Math.cos(a*3.7+b*2.1)*rh*.2];for(let b=-1;b*rh<fl.y+rh;b++)for(let a=-1;a*cw<W0+cw;a++){const o=(b&1)*.5,p=[J(a+o,b),J(a+1+o,b),J(a+1+((b+1)&1)*.5+(o?-0:-0)-.5+(b&1?.5:0),b+1),J(a+((b+1)&1)*.5-.5+(b&1?.5:0),b+1)];q.beginPath();p.forEach((v,i)=>q[i?'lineTo':'moveTo'](v[0],v[1]));q.closePath();q.fillStyle=mixc(cA,R()<.5?'#ffffff':'#101424',R()*.15);q.fill();q.strokeStyle=mixc(cA,'#14161e',.45);q.lineWidth=2;q.stroke()}
+ const sh=q.createLinearGradient(0,0,0,fl.y);sh.addColorStop(0,'rgba(10,12,24,.5)');sh.addColorStop(.35,'rgba(10,12,24,.05)');sh.addColorStop(1,'rgba(10,12,24,.3)');q.fillStyle=sh;q.fillRect(0,0,W0,fl.y);
+ /* the floor */
+ const fc=mixc('#3a4150',mixc(HUE[home][1],'#5a4038',.55),k);q.fillStyle=fc;q.fillRect(0,fl.y,W0,H0-fl.y);const fh=wide?H0-fl.y:fl.h+8;for(let i=-9;i<10;i++){const a=W0/2+i*W0/11,b=W0/2+i*W0/6;const e=W0/2+(i+1)*W0/11,f=W0/2+(i+1)*W0/6;for(let j=0;j<3;j++){const y0=fl.y+fh*[0,.22,.54][j],y1=fl.y+fh*[.22,.54,1][j],m=v=>(v-fl.y)/fh;q.beginPath();q.moveTo(mix(a,b,m(y0)),y0);q.lineTo(mix(e,f,m(y0)),y0);q.lineTo(mix(e,f,m(y1)),y1);q.lineTo(mix(a,b,m(y1)),y1);q.closePath();q.fillStyle=mixc(fc,(i+j)&1?'#ffffff':'#101424',.07+R()*.05);q.fill();q.strokeStyle=mixc(fc,'#14161e',.5);q.lineWidth=1.6;q.stroke()}}
+ q.fillStyle=mixc(dark,'#000000',.2);q.fillRect(0,fl.y-6,W0,8);q.fillStyle=mixc(cA,'#ffffff',.15);q.fillRect(0,fl.y-7,W0,2);
+ furnish(q,home,k);
+ /* the bench: a slate table with a lead edge */
+ const b=Z.bench;if(wide){q.fillStyle=LEAD;q.beginPath();q.roundRect(b.x-14,b.y-12,b.w+28,b.h+24,16);q.fill();q.fillStyle='#2c313d';q.beginPath();q.roundRect(b.x-8,b.y-6,b.w+16,b.h+12,12);q.fill()}else{q.fillStyle=LEAD;q.fillRect(0,b.y-9,W0,H0);q.fillStyle='#5b6070';q.fillRect(0,b.y-8,W0,2);q.fillStyle='#2c313d';q.fillRect(0,b.y-3,W0,H0)}
+ {const y=b.y-3,gr=q.createRadialGradient(b.x+b.w/2,b.y+b.h/2,10,b.x+b.w/2,b.y+b.h/2,b.w*.62);gr.addColorStop(0,'rgba(190,205,240,.2)');gr.addColorStop(1,'rgba(190,205,240,0)');q.save();q.beginPath();if(wide)q.roundRect(b.x-8,b.y-6,b.w+16,b.h+12,12);else q.rect(0,y,W0,H0-y);q.clip();q.fillStyle=gr;q.fillRect(0,y-10,W0,H0);q.strokeStyle='rgba(255,255,255,.045)';q.lineWidth=1;for(let i=0;i<W0;i+=24){q.beginPath();q.moveTo(i,y-10);q.lineTo(i,H0);q.moveTo(0,y+i);q.lineTo(W0,y+i);q.stroke()}q.restore()}
+ /* the window: stone, then what is outside, then the painter's drawing of what belongs here */
+ const all=[...G.W.area.keys()],L=outline(sorted(all)),u=V.u;q.save();q.translate(V.x,V.y);trace(q,L,u);q.strokeStyle='rgba(8,10,20,.4)';q.lineWidth=28;q.stroke();q.strokeStyle=mixc('#8a8f9c','#f0e2c8',k);q.lineWidth=22;q.stroke();q.strokeStyle=mixc('#6d7280','#c9b492',k);q.lineWidth=11;q.stroke();q.save();trace(q,L,u);q.clip();outside(q,0,0,V.w,V.h,G.won?1:k*.5);q.restore();cartoon(q,u);trace(q,L,u);q.strokeStyle=LEAD;q.lineWidth=Math.max(6,u*.15);q.stroke();q.restore();room=c};
+/* the painter's drawing: faint colour with the marks of the glass it wants */
+const cartoon=(q,u)=>{const W=G.W,by=new Map();for(const[c,l]of W.area)(by.get(l)||by.set(l,[]).get(l)).push(c);for(const[l,cs]of by)for(const p of parts(sorted(cs))){const S=W.sheets.filter(s=>s.where.has(p[0])),L=outline(p),off=G.goal&&l!==G.goal;q.save();trace(q,L,u);q.clip();const b=bounds(p);
+  if(off){q.fillStyle='rgba(12,14,22,.6)';q.fillRect(b.x*u,b.y*u,b.w*u,b.h*u)}else if(G.goal){q.fillStyle='rgba(255,240,200,.3)';q.fillRect(b.x*u,b.y*u,b.w*u,b.h*u)}
+  else{const list=S.map(s=>s.sorts),ks=list.length>1?list:list[0].split('');q.fillStyle='rgba(20,24,36,.35)';q.fillRect(b.x*u,b.y*u,b.w*u,b.h*u);if(ks.length===1){q.globalAlpha=.46;pour(q,p,ks[0],u)}else{/* two sorts: broad stripes of both */q.globalAlpha=.5;const w=u*.5;for(let i=-20,j=0;i<30;i++,j++){q.save();q.beginPath();q.moveTo(i*w,-9);q.lineTo((i+1)*w,-9);q.lineTo((i+1)*w-u*9,u*9);q.lineTo(i*w-u*9,u*9);q.closePath();q.clip();pour(q,p,ks[((j%ks.length)+ks.length)%ks.length],u);q.restore()}}}
+  q.restore();if(off){trace(q,L,u);q.strokeStyle='rgba(120,130,155,.35)';q.lineWidth=1.5;q.stroke();continue}trace(q,L,u);q.strokeStyle='rgba(16,18,28,.75)';q.lineWidth=3.6;q.stroke();q.strokeStyle='rgba(255,255,255,.62)';q.setLineDash([5,4]);q.lineWidth=1.4;q.stroke();q.setLineDash([])}
+ q.fillStyle='rgba(255,255,255,.7)';for(let y=1;y<W.h;y++)for(let x=1;x<W.w;x++)if([at3(x,y,0),at3(x-1,y-1,2),at3(x,y-1,2),at3(x-1,y,0)].every(c=>W.area.has(c)&&(!G.goal||W.area.get(c)===G.goal))){q.beginPath();q.arc(x*u,y*u,1.6,0,TAU);q.fill()}};
+/* four of everything when the window turns */
+const rounds=c=>{if(!G.W.wheel)return[c];const o=[c],N=G.W.w;for(let i=0;i<3;i++)o.push(sorted(o[i].map(t=>at3(N-1-cy(t),cx(t),(ct(t)+1)&3))));return o};
+const glassNow=skip=>{/* every set of triangles that is in, with the sort it shows */const A=lying(G).filter(a=>!skip||!skip.has(a));if(!G.W.over)return A.flatMap(a=>rounds(a.c).map(c=>({c,s:a.s})));const m=new Map();for(const a of A)for(const c of a.c)m.set(c,(m.get(c)||'')+a.s);const by={};for(const[c,v]of m){const k=v.split('').sort().join(''),s=k.length>1?MIXED[k]||k[0]:k;(by[s]||(by[s]=[])).push(c)}return Object.entries(by).flatMap(([s,c])=>parts(sorted(c)).map(p=>({c:p,s})))};
+const flying=new Map();
+const bakePanes=()=>{const u=V.u,[c,q]=mk(V.w+40,V.h+40,D);q.translate(20,20);const skip=new Set([...flying.values()].map(f=>f.at)),L=glassNow(skip),lw=Math.max(4,u*.12);for(const p of L)pour(q,p.c,p.s,u);
+ const inn=lying(G).filter(a=>!skip.has(a));for(const a of inn)for(const r of rounds(a.c))leads(q,outline(r),u,lw,LEAD,G.gold?GOLD:null);panesC=c;
+ const lu=9,[lc,lq]=mk(G.W.w*lu,G.W.h*lu,1);for(const p of L){trace(lq,outline(p.c),lu);lq.fillStyle=GLASS[p.s][1];lq.fill()}lightC=lc;lightC.n=L.length};
+/* a picture that has come to life is cut out of its window and kept as one small drawing */
+const beings=new Map();
+const being=(h,i)=>{const k=h+'-'+i;let r=beings.get(k);if(r)return r;const T=TOWN[h].w[i],W=windowOf(h,i),u=26,cs=[];for(const[c,l]of W.area)if(T.s.includes(l))cs.push(c);const b=bounds(cs),bx=b.w*u+14,by=b.h*u+14;const draw=(awake,t)=>{const[c,q]=mk(bx,by,2);q.translate(7-b.x*u,7-b.y*u);
+  const sets=[];if(W.feud){const lv=TOWN[h].w[i];for(const t of[...lv.q,...lv.k]){const a=placed(W,t);if(a.s==='r'||a.s==='w'){const in2=a.c.filter(c=>T.s.includes(W.area.get(c)));if(in2.length)sets.push([sorted(in2),a.s])}}}else{const by={};for(const c of cs)(by[W.area.get(c)]||(by[W.area.get(c)]=[])).push(c);for(const l in by)for(const p of parts(sorted(by[l])))sets.push([p,l.toLowerCase()])}
+  for(const[p,s]of sets)pour(q,p,s,u);for(const[p]of sets)leads(q,outline(p),u,3.6);paint(q,T.d,u,awake,t);return c};r={a:draw(true,1),z:draw(true,0),w:bx,h:by,cx:(b.x+b.w/2),cy:(b.y+b.h/2),u,k:T.a,face:T.d};beings.set(k,r);return r};
+/* the ways they move: strips for what swims or sways, hinges and hops for the rest */
+const move=(q,b,x,y,s,t,dir,still)=>{const k=b.k,img=(t%3.7)<.13?b.z:b.a,w=b.w,h=b.h;q.save();q.translate(x,y);q.scale(s,s);if(still)t=0;
+ if(k==='swim'){q.scale(dir,1);q.translate(0,Math.sin(t*2)*5);const n=18;for(let i=0;i<n;i++)q.drawImage(img,i*img.width/n,0,img.width/n+1,img.height,-w/2+i*w/n,-h/2+Math.sin(t*6-i*.35)*(1+i*.25)*1.5,w/n+.7,h)}
+ else if(k==='sway'){q.translate(0,h/2);const n=18;for(let i=0;i<n;i++){const v=1-i/n;q.drawImage(img,0,i*img.height/n,img.width,img.height/n+1,-w/2+Math.sin(t*2.2+v*1.6)*v*v*13,-h+i*h/n,w,h/n+.7)}}
+ else{if(k==='fly'){q.translate(Math.sin(t*1.3)*6,Math.sin(t*3.2)*9);q.rotate(Math.sin(t*3.2+.6)*.12);q.scale(dir*(1+Math.sin(t*9)*.09),1-Math.sin(t*9)*.09)}
+  else if(k==='hop'){const j=Math.abs(Math.sin(t*3.4)),sq=j<.25?1-(.25-j)*.55:1;q.translate(0,-j*17+h/2);q.scale(dir*(2-sq),sq);q.translate(0,-h/2)}
+  else if(k==='walk'){q.translate(0,h/2-Math.abs(Math.sin(t*6))*3.5);q.rotate(Math.sin(t*6)*.075);q.scale(dir,1);q.translate(0,-h/2)}
+  else if(k==='sail'){q.translate(0,Math.sin(t*1.8)*4);q.rotate(Math.sin(t*1.8+.8)*.08);q.scale(dir,1)}
+  else if(k==='spin')q.rotate(t*.8);
+  else if(k==='glow'){const z=1+Math.sin(t*2.4)*.05;q.scale(z,z)}
+  q.drawImage(img,-w/2,-h/2,w,h)}q.restore()};
+const furnish=(q,h,k)=>{/* one piece of furniture each, so every room is its own */const z=Z.floor,x=wide?W0*.055:clamp(W0*.1,34,60),y=z.y+z.h*.38,s=clamp(z.h/84,.62,1.25),c=v=>mixc('#5d6472',v,.25+k*.75);if(h>7)return;q.save();q.translate(x,y);q.scale(s,s);q.lineJoin='round';
+ [()=>{seg(q,'M-30,0L-30,-44Q-30,-66 0,-66Q30,-66 30,-44L30,0Z',c('#b0583c'));seg(q,'M-17,-8L-17,-26Q-17,-42 0,-42Q17,-42 17,-26L17,-8Z',k>.3?'#ee7624':'#20222b');seg(q,'M-8,-66L-8,-92L8,-92L8,-66Z',c('#8a4a3a'))},
+ ()=>{seg(q,'M-32,0L-32,-86L-27,-86L-27,0ZM27,0L27,-86L32,-86L32,0Z',c('#a8703c'));for(const y of[-22,-64]){seg(q,`M-27,${y}L27,${y}L27,${y+14}L-27,${y+14}Z`,c(y<-40?'#2f8fd0':'#ee7624'));seg(q,`M-25,${y}L-25,${y-8}L-9,${y-8}L-9,${y}Z`,c('#f3ecd8'))}},
+ ()=>{seg(q,'M-3,0L-3,-30L3,-30L3,0ZM-16,2L0,-7L16,2Z',c('#8a5a34'));seg(q,'M-15,-30Q-20,-48 -10,-58Q-22,-74 -12,-86L12,-86Q22,-74 10,-58Q20,-48 15,-30Z',c('#b48cf2'));seg(q,'M-5,-86L-4,-94L4,-94L5,-86Z',c('#8a5a34'))},
+ ()=>{seg(q,'M-22,2L-3,-92L3,-92L-16,2ZM22,2L3,-92L-3,-92L16,2Z',c('#a8703c'));seg(q,'M-28,-28L-28,-78L28,-78L28,-28Z',c('#f3ecd8'));seg(q,'M-20,-36L-6,-62L6,-46L14,-56L22,-36Z',c('#159a94'))},
+ ()=>{seg(q,'M-34,0L-34,-80L34,-80L34,0L28,0L28,-74L-28,-74L-28,0Z',c('#8a5a34'));for(const y of[-52,-28]){seg(q,`M-28,${y}L28,${y}L28,${y+4}L-28,${y+4}Z`,c('#a8703c'),2);for(const a of[-17,0,17])seg(q,`M${a-7},${y-8}a7,7 0 1 0 14,0a7,7 0 1 0 -14,0Z`,c(['#f3ecd8','#2b78dc','#ec7fa9'][(a+17)/17]),2)}},
+ ()=>{seg(q,'M-20,0L-8,-34L-4,-34L-14,0ZM20,0L8,-34L4,-34L14,0ZM-3,0L-3,-34L3,-34L3,0Z',c('#8a5a34'));q.save();q.translate(0,-42);q.rotate(-.4);seg(q,'M-32,-6L10,-8L10,8L-32,6ZM10,-11L34,-13L34,13L10,11Z',c('#e8b64a'));q.restore()},
+ ()=>{for(const a of[-20,20])seg(q,`M${a-14},0L${a-12},-28L${a+12},-28L${a+14},0L${a+9},0L${a+8},-20L${a-8},-20L${a-9},0Z`+(a<0?`M${a-14},-28L${a-14},-66L${a-8},-66L${a-8},-28Z`:`M${a+14},-28L${a+14},-66L${a+8},-66L${a+8},-28Z`),c(a<0?'#2f9d53':'#d3233c'))},
+ ()=>{const p=[];for(let i=0;i<20;i++){const r=i%4<2?36:28,a=i/20*TAU;p.push((i?'L':'M')+(Math.cos(a)*r).toFixed(1)+','+(Math.sin(a)*r-38).toFixed(1))}seg(q,p.join('')+'Z',c('#e8b64a'));seg(q,'M-10,-38a10,10 0 1 0 20,0a10,10 0 1 0 -20,0Z',c('#8a5a34'))}][h]();q.restore()};
+const say=(q,s,x,y,px,c,al,w)=>{q.font=(w||700)+' '+px+'px '+FONT;q.textAlign=al||'center';q.textBaseline='middle';q.fillStyle=c;q.fillText(s,x,y)};
+const FONT='"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif';
+const lines=(q,s,px,w)=>{q.font='700 '+px+'px '+FONT;const o=[];let l='';for(const p of s.split(' ')){const n=l?l+' '+p:p;if(q.measureText(n).width>w&&l){o.push(l);l=p}else l=n}if(l)o.push(l);return o};
+
+/* ---------- the picture, every frame */
+const roseAt=()=>{const h=B0-T0;return wide?{x:W0*.5,y:T0+h*.36,r:h*.17}:{x:W0*.5,y:T0+h*.3,r:Math.min(W0*.19,h*.13)}};
+const houseAt=h=>{const H=B0-T0,s=h%2,r=h>>1;if(wide){const w=Math.min(150,W0*.12);const x=[.08,.92,.2,.8,.1,.9,.26,.74][h]*W0;return{x,y:T0+H*[.5,.5,.72,.72,.96,.96,.99,.99][h],w,h:H*.25}}const w=W0*.3,x=W0*(s?.835-(r&1)*.02:.165+(r&1)*.02);return{x,y:T0+58+(H-62)*[.3,.535,.77,1][r],w,h:Math.min((H-62)*.225,w*1.35)}};
+const drawPane=(p,d,o)=>{const A=paneArt(p,V.u,D),k=d.s/V.u;g.save();g.translate(d.x,d.y);g.rotate(d.r);g.scale(k*(o&&o.f!==undefined?o.f:1),k);if(o&&o.lift){g.globalAlpha=.4;g.save();g.rotate(-d.r);g.translate(5,9);g.rotate(d.r);trace(g,A.L,V.u,-A.b.w*V.u/2,-A.b.h*V.u/2);g.fillStyle='#05060c';g.fill();g.restore();g.globalAlpha=1}g.drawImage(A.c,-A.w/2,-A.h/2,A.w,A.h);if(o&&o.glow){trace(g,A.L,V.u,-A.b.w*V.u/2,-A.b.h*V.u/2);g.strokeStyle='#fff';g.lineWidth=2.6/k;g.stroke()}g.restore()};
+const thumb=(h,i)=>{const k=h+'-'+i+(B.lit[h][i]===null?openWin(h,i)?'o':'x':gold(h,i)?'g':'l');let r=thumbs.get(k);if(r)return r;const W=windowOf(h,i),u=Math.min(11,72/W.w,72/W.h),[c,q]=mk(W.w*u+6,W.h*u+6,3);q.translate(3,3);const by=new Map();for(const[c,l]of W.area)(by.get(l)||by.set(l,[]).get(l)).push(c);const lit=B.lit[h][i]!==null;for(const[l,cs]of by)for(const p of parts(sorted(cs))){const S=W.sheets.filter(s=>s.where.has(p[0])).map(s=>s.sorts),s=W.feud&&S[0]&&S[0].length>1?'r':S.length>1?MIXED[S.sort().join('')]:S[0];if(lit)pour(q,p,s,u);else{trace(q,outline(p),u);q.fillStyle=mixc('#262b38',GLASS[s][1],k.endsWith('o')?.3:0);q.fill()}leads(q,outline(p),u,1.4,lit?LEAD:'#0f1118',gold(h,i)&&TOWN[h].w[i].cuts?GOLD:'#4a5060')}
+ const L=outline(sorted([...W.area.keys()]));trace(q,L,u);q.strokeStyle=gold(h,i)&&TOWN[h].w[i].cuts?GOLD:LEAD;q.lineWidth=2.6;q.stroke();if(k.endsWith('x')){q.strokeStyle='#5a4a3c';q.lineWidth=5;for(const f of[.25,.6]){q.beginPath();q.moveTo(-1,W.h*u*f+4);q.lineTo(W.w*u+1,W.h*u*f-3);q.stroke()}}r={c,w:W.w*u+6,h:W.h*u+6};thumbs.set(k,r);return r};
+const icon=(b)=>{const x=b.x+b.w/2,y=b.y+b.h/2;g.save();g.translate(x,y);g.lineCap=g.lineJoin='round';const pr=P&&P.b===b;if(pr)g.scale(.92,.92);g.fillStyle='rgba(24,26,36,.82)';g.beginPath();g.roundRect(-21,-21,42,42,11);g.fill();g.strokeStyle='#6d7488';g.lineWidth=1.6;g.stroke();g.strokeStyle='#f6f1e2';g.fillStyle='#f6f1e2';g.lineWidth=2.6;
+ if(b.k==='tower'){if(mode==='town'){g.beginPath();g.moveTo(5,-9);g.lineTo(-5,0);g.lineTo(5,9);g.stroke()}else{g.beginPath();g.moveTo(-9,16);g.lineTo(-9,-7);g.lineTo(0,-17);g.lineTo(9,-7);g.lineTo(9,16);g.closePath();g.fillStyle='#3a4156';g.fill();g.lineWidth=1.8;g.stroke();g.fillStyle='#0c0e14';g.beginPath();g.arc(0,-1,6.5,0,TAU);g.fill();for(let i=0;i<B.rose.length;i++){g.fillStyle=GLASS['yrbgovpt'[i]][1];g.beginPath();g.moveTo(0,-1);g.arc(0,-1,6.5,i*TAU/8-TAU/4,(i+1)*TAU/8-TAU/4);g.fill()}}}
+ if(b.k==='sound'){g.beginPath();g.moveTo(-12,-4);g.lineTo(-7,-4);g.lineTo(-1,-10);g.lineTo(-1,10);g.lineTo(-7,4);g.lineTo(-12,4);g.closePath();g.fill();if(B.mute){g.beginPath();g.moveTo(5,-5);g.lineTo(13,5);g.moveTo(13,-5);g.lineTo(5,5);g.stroke()}else{g.beginPath();g.arc(0,0,7,-.8,.8);g.moveTo(9,-8.5);g.arc(0,0,12.5,-.75,.75);g.stroke()}}
+ if(b.k==='undo'){g.globalAlpha*=G.back.length?1:.35;g.beginPath();g.arc(1,2,9,-2.6,1.6);g.stroke();g.beginPath();g.moveTo(-12,-9);g.lineTo(-8,-1);g.lineTo(0,-5);g.stroke()}
+ if(b.k==='lamp'){g.fillStyle='#ffd95a';g.beginPath();g.arc(0,-3,8,2.4,.74);g.lineTo(4,8);g.lineTo(-4,8);g.closePath();g.fill();g.lineWidth=2;g.beginPath();g.moveTo(-4,11);g.lineTo(4,11);g.moveTo(-2,14.5);g.lineTo(2,14.5);g.stroke()}g.restore()};
+const notches=()=>{/* cuts so far, against the fewest there can be: gold ones first, grey ones after */if(home>7||G.par===null)return;const n=Math.max(G.par,G.cuts),x0=66,y=T0+29,av=W0-154-x0-10,s=Math.min(17,av/Math.max(1,n+1));if(!n)return;g.save();g.translate(x0+7,y);g.rotate(.5);g.fillStyle='#c9cfdb';g.strokeStyle=LEAD;g.lineWidth=1.5;g.beginPath();g.roundRect(-2.6,-11,5.2,16,2);g.fill();g.stroke();g.fillStyle='#ffd95a';g.beginPath();g.arc(0,8,4,0,TAU);g.fill();g.stroke();g.restore();
+ for(let i=0;i<n;i++){const x=x0+24+i*s,u=i<G.cuts,ex=i>=G.par;g.beginPath();g.moveTo(x,y-9);g.lineTo(x+5.5,y);g.lineTo(x,y+9);g.lineTo(x-5.5,y);g.closePath();g.fillStyle=u?ex?'#8a90a0':GOLD:'rgba(20,22,32,.6)';g.fill();g.strokeStyle=ex?'#b6bccb':'#ffe9b0';g.lineWidth=1.7;g.stroke()}};
+const lightOnFloor=(k)=>{/* the window's colours, lying on the floor and moving with the hour */if(!lightC||!lightC.n)return;const z=Z.floor,sun=Math.sin(clock*.07)*.55,w=V.w*1.02,h=(wide?z.h:z.h+4)*.92;g.save();g.beginPath();g.rect(0,z.y-4,W0,wide?H0:z.h+5);g.clip();g.globalCompositeOperation='screen';g.globalAlpha=.32+.5*k;g.imageSmoothingEnabled=true;g.setTransform(D*w/lightC.width,0,-D*sun*h*1.3/lightC.height,-D*h/lightC.height,D*(V.x-V.w*.01+sun*h*1.3),D*(z.y+h+2));g.drawImage(lightC,0,0);g.restore();
+ if(k>0){g.save();g.globalCompositeOperation='screen';const a=.1*k,b=g.createLinearGradient(0,V.y+V.h*.3,0,z.y+h);b.addColorStop(0,`rgba(255,240,200,${a})`);b.addColorStop(1,`rgba(255,240,200,${a*.2})`);g.fillStyle=b;g.beginPath();g.moveTo(V.x+6,V.y+6);g.lineTo(V.x+V.w-6,V.y+6);g.lineTo(V.x+V.w+sun*h*1.3,z.y+h);g.lineTo(V.x+sun*h*1.3,z.y+h);g.fill();g.restore()}};
+const people=()=>{const z=Z.floor,k=warmth(home),m=G.won?clamp(.35+k*.5+wonT*.35,0,1):k*.8,who=home>7?Math.min(7,B.rose.length-(G.won?1:0)):home,s=clamp(z.h/88,.55,1.35),x=wide?V.x+V.w+Math.min(110,(W0*.55-V.x-V.w)*.6+40):W0-Math.max(38,W0*.105)*(WHO[who].two||who===4?1.12:1);
+ g.save();g.translate(wide?Math.min(x,W0*.52):x,z.y+z.h*.86);g.globalAlpha=.3;g.fillStyle='#080a14';g.beginPath();g.ellipse(G.won?4:-4,1,24*s,5*s,0,0,TAU);g.fill();g.globalAlpha=1;const j=G.won&&wonT<2.6&&wonT>.6&&!calm?-Math.abs(Math.sin(wonT*7))*9:0;g.translate(0,j);g.scale(s,s);folk(g,Math.max(0,who),m,calm?.5:clock);g.restore()};
+const lives=()=>{/* everything that has come to life in this house goes on living there */if(home>7)return;const z=Z.floor,L=[];for(let i=0;i<8;i++)if(B.lit[home][i]!==null&&!(i===cur&&G.won&&wonT<3.2)&&!(i===cur&&!G.won))L.push(i);L.forEach((i,n)=>{const b=being(home,i),R=rnd(i*13+home),sp=.05+R()*.05,fl=b.k==='fly'||b.k==='swim'||b.k==='glow'||b.k==='spin',size=clamp(z.h*.5,30,58)*(fl?.85:1),s=size/Math.max(b.w,b.h),put=['sway'].includes(b.k),ph=R()*TAU+clock*(put?0:sp*2),x0=W0*.2,x1=W0*(wide?.5:.8),x=mix(x0,x1,put?(n+.5)/L.length:.5+.5*Math.sin(ph)),y=fl?z.y+z.h*(.1+R()*.2)-6:z.y+z.h*(.45+((i*3)%5)*.09)-b.h*s*.4;move(g,b,x,y,s,calm?0:clock+i*1.7,put?1:Math.cos(ph)>=0?(FACES[home+'-'+i]||1):-(FACES[home+'-'+i]||1),calm)})};
+const FACES={'0-2':-1,'0-6':1,'0-5':1,'2-2':-1,'2-4':1,'2-5':-1,'2-7':-1,'3-5':-1,'4-1':1,'4-3':-1,'5-0':1,'5-4':-1,'1-6':-1};
+const comesAlive=()=>{if(!G.won||home>7||wonT>=3.2)return;const t=wonT-.75;if(t<0)return;const b=being(home,cur),z=Z.floor,k=ease(t/1.7),sx=V.x+b.cx*V.u,sy=V.y+b.cy*V.u,s0=V.u/b.u,s1=clamp(z.h*.62,36,70)/Math.max(b.w,b.h),pop=t<.25?1+Math.sin(t/.25*Math.PI)*.12:1;const x=mix(sx,W0*(wide?.3:.46),k),y=mix(sy,z.y+z.h*.3,k)-Math.sin(k*Math.PI)*V.u*.8;g.save();g.globalAlpha=.5*(1-k);const r=g.createRadialGradient(x,y,4,x,y,V.u*3);r.addColorStop(0,'#fff6cf');r.addColorStop(1,'rgba(255,246,207,0)');g.fillStyle=r;g.fillRect(x-V.u*3,y-V.u*3,V.u*6,V.u*6);g.restore();move(g,b,x,y,mix(s0,s1,k)*pop,calm?0:clock,FACES[home+'-'+cur]||1,calm)};
+const drawHint=()=>{if(hintA<=0||!hint)return;const t=handT,h=hint;if(h.k==='tap')hand(g,h.x+4,h.y+4,t%1.1>.62,hintA);else{const k=clamp((t%1.9)/1.2,0,1),e=k*k*(3-2*k);hand(g,h.x-64+e*64,h.y+22,t%1.9<1.4,hintA)}};
+const draw=()=>{g.setTransform(D,0,0,D,0,0);g.lineCap=g.lineJoin='round';if(mode==='town'||mode==='end'){drawTown();btns.forEach(b=>{if(b.k==='tower'&&mode==='end')return;if(b.k==='tower'||b.k==='sound')icon(b)});drawHint();return}
+ if(!room)bakeRoom();g.drawImage(room,0,0,W0,H0);if(!panesC)bakePanes();const u=V.u,wk=G.won?ease((wonT-.1)/.9):0;
+ /* before a window is whole the light goes the wrong way: up, and grey */
+ if(!G.won&&!calm){g.save();g.globalAlpha=.05+.02*Math.sin(clock*.8);g.fillStyle='#dfe8f5';for(let i=0;i<3;i++){const a=V.x+V.w*(.18+i*.32);g.beginPath();g.moveTo(a-9,V.y);g.lineTo(a+9,V.y);g.lineTo(a+34+i*22-22,0);g.lineTo(a-34+i*22-22,0);g.fill()}g.restore()}
+ g.drawImage(panesC,V.x-20,V.y-20,V.w+40,V.h+40);
+ if(!G.won&&lying(G).length){/* glass that is in glows a little */}
+ if(G.won){/* the sun goes through, from one corner to the other */g.save();g.translate(V.x,V.y);trace(g,outline(sorted([...G.W.area.keys()])),u);g.clip();g.globalCompositeOperation='screen';const a=clamp(wonT/1.1,0,1),q=g.createRadialGradient(V.w*.5,V.h*.4,4,V.w*.5,V.h*.4,Math.max(V.w,V.h)*(.2+a));q.addColorStop(0,`rgba(255,240,190,${.24*wk})`);q.addColorStop(.7,`rgba(255,220,150,${.1*wk})`);q.addColorStop(1,'rgba(255,220,150,0)');g.fillStyle=q;g.fillRect(0,0,V.w,V.h);if(a<1){const x=(a*2.2-.6)*V.w;g.fillStyle='rgba(255,255,255,.4)';g.beginPath();g.moveTo(x,0);g.lineTo(x+u*1.1,0);g.lineTo(x+u*1.1-V.h*.4,V.h);g.lineTo(x-V.h*.4,V.h);g.fill()}g.restore();
+  if(home<8){g.save();g.translate(V.x,V.y);paint(g,TOWN[home].w[cur].d,u,wonT>.7,clock);g.restore()}}
+ /* where the pane in the hand could belong */
+ if(sel&&!G.won){const pt=.5+.5*Math.sin(clock*5);g.save();g.translate(V.x,V.y);for(const S of sheetFor(G.W,sel.s)){const[m]=taken(G,S),c=S.cells.filter(c=>{const j=S.where.get(c);return!(m[j>>5]>>>(j&31)&1)&&(!G.goal||G.W.area.get(c)===G.goal)});if(!c.length)continue;const k=c.length+'|'+S.sorts+G.cuts+lying(G).length;if(glowK!==k){glowK=k;glowL=parts(sorted(c)).map(outline)}for(const L of glowL){trace(g,L,u);g.fillStyle=`rgba(255,255,255,${.1+.09*pt})`;g.fill();g.strokeStyle=`rgba(255,255,255,${.6+.35*pt})`;g.lineWidth=2.4;g.stroke()}}g.restore()}
+ if(lampA){const a=Math.min(1,lampA.t*4,(4.5-lampA.t)*2)*(.65+.35*Math.sin(clock*7));g.save();g.translate(V.x,V.y);g.globalAlpha=Math.max(0,a);for(const c of rounds(lampA.c)){trace(g,outline(c),u);g.fillStyle='rgba(255,217,90,.35)';g.fill();g.strokeStyle=lampA.out?'#fff':'#ffd95a';g.lineWidth=5;if(lampA.out)g.setLineDash([9,7]);g.stroke()}g.restore()}
+ if(ghost){const a=ghost.t<.12?ghost.t/.12:clamp((1-ghost.t)*3,0,1);g.save();g.translate(V.x+(shake>0?Math.sin(clock*60)*shake*9:0),V.y);g.globalAlpha=a*.75;pour(g,sorted(ghost.c.slice()),ghost.p.s,u);g.globalAlpha=a;trace(g,outline(sorted(ghost.c.slice())),u);g.strokeStyle='#fff';g.lineWidth=2.5;g.stroke();const o=ghost.over;if(o.length){const L=outline(sorted(o.slice()));trace(g,L,u);g.save();g.clip();g.fillStyle='rgba(20,10,20,.45)';g.fillRect(-V.w,-V.h,V.w*3,V.h*3);g.strokeStyle='#fff';g.lineWidth=2.4;for(let i=-30;i<60;i++){g.beginPath();g.moveTo(i*11,-V.h);g.lineTo(i*11-V.h*3,V.h*2);g.stroke()}g.restore()}
+  else if(ghost.feud){/* two of a kind that will not touch */const b=bounds(ghost.c);g.strokeStyle='#ffe58a';g.lineWidth=3.5;for(let i=0;i<8;i++){const w=i*TAU/8+clock,x=(b.x+b.w/2)*u,y=(b.y+b.h/2)*u,r=u*Math.max(b.w,b.h)*.6;g.beginPath();g.moveTo(x+Math.cos(w)*r,y+Math.sin(w)*r);g.lineTo(x+Math.cos(w+.12)*(r+7),y+Math.sin(w+.12)*(r+7));g.lineTo(x+Math.cos(w)*(r+15),y+Math.sin(w)*(r+15));g.stroke()}}g.restore()}
+ lightOnFloor(wk);lives();people();comesAlive();
+ if(mode==='play'&&!G.won||wonT<.4){const L=spares(G).filter(p=>!flying.has(p.id)&&p!==sel);for(const p of L){const d=disp.get(p.id);if(d)drawPane(p,d,{lift:0})}if(sel&&!sel.at&&disp.get(sel.id)){const d=disp.get(sel.id);if(line&&line.p===sel){cutView(sel,d)}else drawPane(sel,d,{lift:1,glow:1})}}
+ for(const f of flying.values()){const k=ease(f.t),fl=G.W.back?Math.cos(k*Math.PI):1;const art=f.p;g.save();const d={x:mix(f.x0,f.x1,k),y:mix(f.y0,f.y1,k)-Math.sin(k*Math.PI)*26,s:mix(f.s0,V.u,k)*(1+Math.sin(k*Math.PI)*.12),r:0};
+  if(G.W.back){g.translate(d.x,d.y);g.rotate(mix(f.r0,f.at.q*TAU/4,k));g.scale(Math.abs(fl)<.05?.05:fl,1);drawPane(art,{x:0,y:0,s:d.s,r:0},{lift:1})}else{d.r=mix(f.r0,f.r1,k);drawPane(art,d,{lift:1})}g.restore();
+  if(G.W.wheel&&k>.3)for(let i=1;i<4;i++){g.save();g.translate(V.x+V.w/2,V.y+V.h/2);g.rotate(i*TAU/4*ease((k-.3)/.7));g.translate(-V.x-V.w/2,-V.y-V.h/2);g.globalAlpha=(k-.3)/.7;drawPane(art,{x:f.x1,y:f.y1,s:V.u,r:f.r1});g.restore()}}
+ for(const p of parts2){const a=1-p.t/p.d;if(p.t<0)continue;if(p.k==='ring'){g.globalAlpha=a;g.strokeStyle=p.c;g.lineWidth=5*a+1;g.beginPath();g.arc(p.x,p.y,p.r*(.7+ease(p.t/p.d)*.6),0,TAU);g.stroke()}else if(p.k==='slash'){g.globalAlpha=a;const k=clamp(p.t/.1,0,1);g.strokeStyle='#fff';g.lineWidth=4*a+1;g.beginPath();g.moveTo(p.x,p.y0);g.lineTo(p.x,mix(p.y0,p.y1,k));g.stroke()}else{g.globalAlpha=Math.min(1,a*2);g.save();g.translate(p.x,p.y);g.rotate(p.w+p.t*9);g.fillStyle=p.c;g.beginPath();g.moveTo(-p.r,p.r);g.lineTo(p.r*1.2,p.r*.4);g.lineTo(0,-p.r*1.2);g.fill();g.restore()}}g.globalAlpha=1;
+ if(mode==='card'||mode==='rosecard')drawCard();
+ const tl=G.won&&mode==='play'&&home<8&&wonT<90&&wonT>.8;if(tl||mode==='card'&&home<8&&Z.bench.h>=170){const s=TOWN[home].w[cur].n;g.globalAlpha=mode==='card'?1:clamp((wonT-.8)*3,0,1);const px=Math.min(19,(W0-128)/s.length*1.9);say(g,s,(66+W0-62)/2,T0+30,px,'rgba(0,0,0,.6)');say(g,s,(66+W0-62)/2,T0+28.5,px,G.gold?'#ffe08a':'#fff6e0');g.globalAlpha=1}
+ for(const b of btns)if(['tower','sound','undo','lamp'].includes(b.k)&&!(G.won&&(b.k==='undo'||b.k==='lamp')))icon(b);if(!G.won)notches();drawHint()};
+let glowK='',glowL=[];
+const cutView=(p,d)=>{/* the pane with the cutting line over it, already a hair apart */const x=line.L[line.i].x*d.s,A=paneArt(p,V.u,D),h=dim(p)[0]*d.s*.8+8;line.vx=line.vx===undefined?x:mix(line.vx,x,.45);const q=line.vx;for(const s of[-1,1]){g.save();g.beginPath();g.rect(s<0?d.x-400:d.x+q,d.y-300,s<0?400+q:400,600);g.clip();drawPane(p,{...d,x:d.x+s*2.5},{lift:1,glow:1});g.restore()}
+ g.save();g.translate(d.x+q,d.y);const hh=Math.min(h,dim(p)[0]*d.s*(p.ang&1?.72:.5)+13);g.strokeStyle='#10121a';g.lineWidth=6;g.beginPath();g.moveTo(0,-hh);g.lineTo(0,hh);g.stroke();g.strokeStyle='#ffe58a';g.lineWidth=2.8;g.setLineDash([7,5]);g.lineDashOffset=-clock*26;g.stroke();g.setLineDash([]);g.translate(0,-hh);g.fillStyle='#ffd95a';g.strokeStyle=LEAD;g.lineWidth=2;g.beginPath();g.arc(0,0,6.5,0,TAU);g.fill();g.stroke();g.beginPath();g.arc(0,0,1.6,0,TAU);g.stroke();g.restore()};
+const plate=(x,y,w,h,c,s,lw)=>{g.beginPath();g.roundRect(x,y,w,h,12);g.fillStyle=c;g.fill();g.strokeStyle=s;g.lineWidth=lw||2;g.stroke()};
+const drawCard=()=>{const z=Z.bench,a=ease(cardT*3);g.save();g.globalAlpha=a;g.translate(0,(1-a)*16);const W=btns.filter(b=>b.k==='win'),top=W[0]?W[0].y:z.y+z.h*.5-14;const s=talk||(home<8?TITLES[home]:TITLES[8]);const low=home<8&&z.h<170,px=wide?18:low?14:16,L=lines(g,(talk?'“'+s+'”':s),px,low?W0-128:z.w-12),lh=low?16:20,y0=low?T0+29-(L.length-1)*8:z.y+(top-z.y)/2-(L.length-1)*10-2;L.slice(0,3).forEach((l,i)=>{if(low)say(g,l,W0/2+2,y0+i*lh+1.5,px,'rgba(0,0,0,.7)');say(g,l,low?W0/2+2:z.x+z.w/2,y0+i*lh,px,'#fff3d8')});
+ const nx=home<8?W.find(b=>B.lit[home][b.i]===null&&openWin(home,b.i)):null,climb=btns.find(b=>b.k==='climb');for(const b of W){const t=thumb(home,b.i),pulse=b===nx&&!climb,k=Math.min((b.w-10)/t.w,(b.h-10)/t.h)*(P&&P.b===b?.94:1),dx=shut>0&&P===null&&!openWin(home,b.i)?Math.sin(clock*50)*2:0;plate(b.x,b.y,b.w,b.h,pulse?'#4a5068':'#1e222d',pulse?`rgba(255,229,138,${.6+.4*Math.sin(clock*4)})`:b.i===cur?'#c9cfdb':'#3f4658',pulse?3:1.6);g.drawImage(t.c,b.x+b.w/2-t.w*k/2+dx,b.y+b.h/2-t.h*k/2,t.w*k,t.h*k)}
+ if(climb){plate(climb.x,climb.y,climb.w,climb.h,'#e8b64a','#fff3c8',2.5);const tall=climb.w<140;g.save();g.translate(tall?climb.x+climb.w/2:climb.x+30,climb.y+climb.h/2-(tall?9:0));g.scale(.95,.95);g.fillStyle='#2a2e3c';g.beginPath();g.moveTo(-9,17);g.lineTo(-9,-7);g.lineTo(0,-17);g.lineTo(9,-7);g.lineTo(9,17);g.fill();g.fillStyle='#ffe9b0';g.beginPath();g.arc(0,-1,5.5,0,TAU);g.fill();g.restore();if(tall)say(g,'Go up',climb.x+climb.w/2,climb.y+climb.h/2+24,15,'#23202a');else say(g,'Left-over glass, up to the tower',climb.x+climb.w/2+18,climb.y+climb.h/2+1,Math.min(17,(climb.w-66)/15.5),'#23202a')}
+ const on=btns.find(b=>b.k==='on');if(on){plate(on.x,on.y,on.w,on.h,'#e8b64a','#fff3c8',2.5);say(g,B.rose.length<8?'To the next house':'Look up',on.x+on.w/2,on.y+on.h/2+1,20,'#23202a')}g.restore()};
+/* ---------- the town, and the tower that looks at it */
+const bakeTown=()=>{const n=B.rose.length,k=n/8,[c,q]=mk(W0,H0,D),R=rnd(9),s=q.createLinearGradient(0,0,0,H0);s.addColorStop(0,mixc('#2b3140',k>.99?'#3f8fe0':'#5a5f8a',k));s.addColorStop(1,mixc('#5b6472','#ffd9a0',k));q.fillStyle=s;q.fillRect(0,0,W0,H0);
+ /* leaded sky */const r=roseAt(),rays=22;for(let i=0;i<rays;i++){const a=i/rays*TAU+.1,b=(i+1)/rays*TAU+.1,m=W0+H0;for(let j=0;j<3;j++){const r0=[r.r*1.5,m*.24,m*.45][j],r1=[m*.24,m*.45,m][j];q.beginPath();q.moveTo(r.x+Math.cos(a)*r0,r.y+Math.sin(a)*r0);q.lineTo(r.x+Math.cos(b)*r0,r.y+Math.sin(b)*r0);q.lineTo(r.x+Math.cos(b)*r1,r.y+Math.sin(b)*r1);q.lineTo(r.x+Math.cos(a)*r1,r.y+Math.sin(a)*r1);q.closePath();q.fillStyle=R()<.5?`rgba(255,255,255,${R()*.09})`:`rgba(10,14,34,${R()*.12})`;q.fill();q.strokeStyle='rgba(20,22,34,.45)';q.lineWidth=2;q.stroke()}}
+ const H=B0-T0,bot=Math.max(B0,houseAt(6).y)+6,cg=v=>mixc('#4a5160',v,.12+k*.88);/* hills */for(let i=0;i<4;i++){const y=wide?T0+H*(.5+i*.15):houseAt(i*2).y-10;const p=`M-5,${y+20}Q${W0*.25},${y-12} ${W0*.5},${y+14}T${W0+5},${y+8}L${W0+5},${H0+5}L-5,${H0+5}Z`;seg(q,p,cg(['#7fb56a','#5da35c','#4b9368','#3b7f6a'][i]),3)}
+ /* the tower */const tw=r.r*1.35,y0=r.y-r.r*1.5,yb=bot;seg(q,`M${r.x-tw*1.12},${yb}L${r.x-tw},${y0}L${r.x+tw},${y0}L${r.x+tw*1.12},${yb}Z`,cg('#c9a878'),3.4);const rows=9;for(let j=0;j<rows;j++){const y=mix(r.y+r.r*1.35,yb,j/rows),y2=mix(r.y+r.r*1.35,yb,(j+1)/rows);for(let i=0;i<4;i++){const o=j&1?.5:0,x=r.x-tw+(i+o)*tw/2;if(x+tw/2>r.x+tw+2)continue;q.fillStyle=R()<.5?'rgba(255,255,255,.08)':'rgba(20,14,40,.09)';q.fillRect(x,y,tw/2,y2-y);q.strokeStyle='rgba(20,22,34,.5)';q.lineWidth=1.8;q.strokeRect(x,y,tw/2,y2-y)}}
+ seg(q,`M${r.x-tw*1.15},${y0}L${r.x},${y0-r.r*1.25}L${r.x+tw*1.15},${y0}Z`,cg('#8a4a6a'),3.4);seg(q,`M${r.x},${y0-r.r*1.25}L${r.x},${y0}`,'transparent',2);seg(q,`M${r.x-r.r*.36},${yb}L${r.x-r.r*.36},${yb-r.r*.8}Q${r.x},${yb-r.r*1.4} ${r.x+r.r*.36},${yb-r.r*.8}L${r.x+r.r*.36},${yb}Z`,'#23262f',3);
+ /* the round window: each eighth is glass left over from one house */const u=r.r*2/12;q.save();q.translate(r.x-r.r,r.y-r.r);const W=roseWindow(),all=outline(sorted([...W.area.keys()]));trace(q,all,u);q.strokeStyle=LEAD;q.lineWidth=14;q.stroke();q.strokeStyle=cg('#f0e2c8');q.lineWidth=9;q.stroke();trace(q,all,u);q.fillStyle='#0a0c12';q.fill();const keep=G;const w4=c=>{const o=[c];for(let i=0;i<3;i++)o.push(sorted(o[i].map(t=>at3(11-cy(t),cx(t),(ct(t)+1)&3))));return o};for(const t of laidRose(n)){const a=placed(W,t);for(const c of w4(a.c)){pour(q,c,a.s,u);leads(q,outline(c),u,1.8)}}trace(q,all,u);q.strokeStyle=LEAD;q.lineWidth=2.6;q.stroke();q.restore();
+ /* the houses */TOWN.forEach((_,h)=>{const p=houseAt(h),o=openTo(h),l=litIn(h),kk=o?.35+.65*l/8:0,col=v=>mixc('#474e5e',v,kk),w=p.w*.84,hh=p.h*.68,x=p.x,y=p.y-2,wc=['#e8a07a','#8ac0e0','#b8a0e4','#7fd0c0','#f0b070','#88a8d8','#a8c878','#c8c0f0'][h],rc=['#a8483c','#e0802c','#5a3a94','#b83858','#c03048','#234a86','#6a4a2c','#8a5a9a'][h];seg(q,`M${x-w/2},${y}L${x-w/2},${y-hh}L${x+w/2},${y-hh}L${x+w/2},${y}Z`,col(wc),3);
+   if(h===7){seg(q,`M${x-w*.6},${y-hh}L${x-w*.3},${y-p.h}L${x+w*.3},${y-p.h}L${x+w*.6},${y-hh}Z`,col(rc),3)}else if(h===2)seg(q,`M${x-w*.58},${y-hh}L${x},${y-p.h-6}L${x+w*.58},${y-hh}Z`,col(rc),3);else if(h===1||h===6){seg(q,`M${x-w*.58},${y-hh}L${x-w*.25},${y-p.h}L${x},${y-hh}ZM${x},${y-hh}L${x+w*.25},${y-p.h}L${x+w*.58},${y-hh}Z`,col(rc),3)}else seg(q,`M${x-w*.6},${y-hh}L${x-w*.36},${y-p.h+3}L${x+w*.36},${y-p.h+3}L${x+w*.6},${y-hh}Z`,col(rc),3);
+   const cw=w/4.6,ch=hh*.27;for(let i=0;i<8;i++){const wx=x+(i%4-1.5)*w/4.25-cw/2,wy=y-hh+hh*.09+Math.floor(i/4)*(ch+hh*.07),lit=B.lit[h][i]!==null,sv=TOWN[h].w[i].s[0].toLowerCase(),gc=GLASS[sv]?GLASS[sv][1]:GLASS.r[1];q.beginPath();q.rect(wx,wy,cw,ch);q.fillStyle=lit?gc:'#14161e';q.fill();if(lit){q.fillStyle='rgba(255,255,220,.45)';q.beginPath();q.moveTo(wx,wy);q.lineTo(wx+cw,wy);q.lineTo(wx,wy+ch);q.fill()}q.strokeStyle=lit&&gold(h,i)&&TOWN[h].w[i].cuts?GOLD:LEAD;q.lineWidth=2;q.stroke();if(!o){q.strokeStyle='#6a5a48';q.lineWidth=3;q.beginPath();q.moveTo(wx-1,wy+ch*.7);q.lineTo(wx+cw+1,wy+ch*.3);q.stroke()}}
+   seg(q,`M${x-w*.1},${y}L${x-w*.1},${y-hh*.24}Q${x},${y-hh*.36} ${x+w*.1},${y-hh*.24}L${x+w*.1},${y}Z`,col('#6a3a28'),2.4)});townC=c;townC.n=n+'/'+TOWN.map((_,h)=>litIn(h)).join()};
+const drawTown=()=>{const key=B.rose.length+'/'+TOWN.map((_,h)=>litIn(h)).join();if(!townC||townC.n!==key)bakeTown();g.drawImage(townC,0,0,W0,H0);const r=roseAt(),n=B.rose.length;
+ if(n){/* light from the round window sweeps the town */g.save();g.globalCompositeOperation='screen';const k=n/8,T=mode==='end'?clamp(endT/3,0,1):1;g.translate(r.x,r.y);for(let i=0;i<16;i++){const a=i*TAU/16+(calm?0:clock*.06);g.fillStyle=GLASS['yrbgovpt'[i%n]][1];g.globalAlpha=(.05+.09*k)*T;g.beginPath();g.moveTo(Math.cos(a)*r.r,Math.sin(a)*r.r);g.lineTo(Math.cos(a-.09)*H0,Math.sin(a-.09)*H0);g.lineTo(Math.cos(a+.09)*H0,Math.sin(a+.09)*H0);g.fill()}g.restore()}
+ const next=TOWN.findIndex((_,h)=>openTo(h)&&litIn(h)<6);TOWN.forEach((_,h)=>{const p=houseAt(h),m=litIn(h)/8;if(h===next&&mode==='town'){g.strokeStyle=`rgba(255,229,138,${.55+.45*Math.sin(clock*4)})`;g.lineWidth=4;g.beginPath();g.roundRect(p.x-p.w/2,p.y-p.h-5,p.w,p.h+9,12);g.stroke()}
+  if(openTo(h)&&(m>=.75||mode==='end')){g.save();g.translate(p.x+(h%2?-1:1)*p.w*.6,p.y+7);const s=clamp(p.h/210,.36,.6);g.scale(s,s);folk(g,h,1,calm?.5:clock+h);g.restore()}
+  if(shut>0&&shutH===h&&mode==='town'){g.save();g.translate(Math.sin(clock*55)*3,0);plate(p.x-15,p.y-p.h*.5-13,30,28,'#2a2e3c','#c9cfdb');g.beginPath();g.arc(p.x,p.y-p.h*.5-13,8,Math.PI,0);g.lineWidth=4;g.stroke();g.restore()}});
+ const e=btns.find(b=>b.k==='eye');if(e){g.strokeStyle=`rgba(255,229,138,${.6+.4*Math.sin(clock*4)})`;g.lineWidth=5;g.beginPath();g.arc(r.x,r.y,r.r+9,0,TAU);g.stroke()}
+ if(mode==='end')drawEnd(r)};
+const drawEnd=r=>{const t=endT;/* everything that came to life comes out into the street */let n=0;TOWN.forEach((_,h)=>{for(let i=0;i<8;i++){if(B.lit[h][i]===null)continue;const st=1.6+n*.09,k=clamp((t-st)/2.4,0,1);n++;if(k<=0)continue;const p=houseAt(h),b=being(h,i),R=rnd(h*9+i),a=R()*TAU+clock*(.05+R()*.05),rr=r.r*(1.7+R()*1.7),fx=clamp(r.x+Math.cos(a)*rr*1.15,24,W0-24),fy=clamp(r.y+Math.sin(a)*rr*1.5,T0+66,B0-20),e=k*k*(3-2*k);move(g,b,mix(p.x,fx,e),mix(p.y-p.h*.5,fy,e),(wide?.36:.27)*(.4+.6*e),calm?0:clock+n,1,calm)}});
+ const s=t<4.5?'':t<9?'The light is on the right side now.':'It goes on. There are always more windows.';if(s){const a=t<9?clamp((t-4.5)*1.4,0,1):clamp((t-9)*1.4,0,1),px=Math.min(21,W0/19);g.globalAlpha=a;const w=Math.min(W0-24,px*s.length*.53+30);plate(W0/2-w/2,T0+60,w,44,'rgba(24,26,38,.86)','#ffe58a');say(g,s,W0/2,T0+83,Math.min(px,(w-24)/s.length*2.05),'#fff3d8');g.globalAlpha=1}};
+
+
+/* ---------- what is kept */
+const KEY='wrong-side-1';let B,G=null,home=0,cur=0,mode='play',sel=null,line=null,btns=[],raf=0,prev=0,on=true,speed=1,only=0,wonT=0,parts2=[],ghost=null,lampA=null,townT=0,cardT=0,talk='',thumbs=new Map(),stepsNow=null,cuts0=0,shut=0,endT=0,townC=null;
+const mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;let calm=!!(mq&&mq.matches);if(mq&&mq.addEventListener)mq.addEventListener('change',e=>calm=e.matches);
+const fresh=()=>({v:1,lit:TOWN.map(()=>Array(8).fill(null)),rose:[],tray:TOWN.map(()=>[]),at:[0,0],now:null,mute:0,seen:{},end:0,night:0,seed:1+Math.floor(Math.random()*1e9)});
+const mend=o=>{const f=fresh();if(!o||o.v!==1)return f;const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b,pane=s=>{try{return typeof s==='string'&&GLASS[s[0]]&&read(s.slice(1)).length>0}catch(e){return false}},laid=s=>{try{return typeof s==='string'&&GLASS[s[0]]&&/^\d$|^[ab]$/.test(s[1])&&placed(null,s).c.length>0}catch(e){return false}};
+ if(Array.isArray(o.lit))TOWN.forEach((_,h)=>{if(Array.isArray(o.lit[h]))for(let i=0;i<8;i++)if(int(o.lit[h][i],0,999))f.lit[h][i]=o.lit[h][i]});
+ if(Array.isArray(o.rose))for(const r of o.rose.slice(0,8)){if(!Array.isArray(r)||!r.every(laid))break;f.rose.push(r)}
+ if(Array.isArray(o.tray))TOWN.forEach((_,h)=>{if(Array.isArray(o.tray[h]))f.tray[h]=o.tray[h].filter(pane).slice(0,40)});
+ if(Array.isArray(o.at)&&int(o.at[0],0,8)&&int(o.at[1],0,7))f.at=[o.at[0],o.at[1]];f.mute=o.mute?1:0;if(o.seen&&typeof o.seen==='object')for(const k in o.seen)if(int(o.seen[k],0,99))f.seen[k]=o.seen[k];f.end=o.end?1:0;f.night=int(o.night,0,1e6)?o.night:0;if(int(o.seed,1,4294967295))f.seed=o.seed;
+ if(o.now&&typeof o.now==='object')f.now=o.now;return f};
+const load=()=>{try{return mend(JSON.parse(localStorage.getItem(KEY)))}catch(e){return fresh()}};
+const packPane=p=>({s:p.s,c:write(p.c),a:p.ang,k:p.crack?[p.crack.d,p.crack.k]:0,at:p.at?[p.at.q,p.at.x,p.at.y]:0});
+const save=()=>{if(G&&!G.won&&mode==='play')B.now={h:home,i:cur,n:G.night?B.night:0,cuts:G.cuts,p:G.panes.map(packPane)};try{localStorage.setItem(KEY,JSON.stringify(B))}catch(e){}};
+
+/* ---------- opening a window */
+const windowOf=(h,i)=>readWindow(TOWN[h].w[i].r,TOWN[h].o);
+const ALL=SORTS,ROSE=(()=>{const a='. . . ./1 1 1;. ./2 2 2 3 3;. 2 4 4 3 5;./1 2 4 6 6 5;1 3 6 6 7 8;1 3 5 7 8 8'.split(';').map(r=>r.split(' ')),N=12,g=Array.from({length:N},()=>Array(N)),rot=q=>{const m=q.match(/^(.)([\/\\])(.)$/);return!m?q:m[2]==='/'?m[3]+'\\'+m[1]:m[1]+'/'+m[3]};for(let y=0;y<6;y++)for(let x=0;x<6;x++){let X=x,Y=y,t=a[y][x];for(let i=0;i<4;i++){g[Y][X]=t;[X,Y]=[N-1-Y,X];t=rot(t)}}return g.map(r=>r.join(' ')).join('\n')})();
+const roseWindow=()=>{const need={};for(let i=1;i<9;i++)need[i]=[ALL];return readWindow(ROSE,{wheel:1,slant:1,need})};
+const laidRose=n=>B.rose.slice(0,n).flat();
+const restore=(G,s)=>{/* put a window back as it was left; anything odd and it starts again */try{const P=[];let n=0;for(const p of s.p){const c=read(p.c),q={id:++n,ang:p.a&7,at:null,s:p.s,c,crack:p.k?{d:p.k[0],k:p.k[1]}:null};if(!GLASS[p.s])return;P.push(q)}
+  const sum=a=>{const m={};for(const p of a)m[p.s]=(m[p.s]||0)+p.c.length;return JSON.stringify(Object.entries(m).sort())};if(sum(P)!==sum(G.panes))return;const old=G.panes;G.panes=P;for(let i=0;i<P.length;i++){const a=s.p[i].at;if(!a)continue;let w=null;for(const S of sheetFor(G.W,P[i].s)){const[m]=taken(G,S);for(const v of ways(G.W,S,P[i].c,P[i].s))if(v.q===a[0]&&v.x===a[1]&&v.y===a[2]&&!v.m.some((b,j)=>b&m[j]))w={S,s:P[i].s,q:v.q,x:v.x,y:v.y,c:inWay(v)}}if(!w){G.panes=old;return}P[i].at=w}G.n=n;if(Number.isInteger(s.cuts)&&s.cuts>=0)G.cuts=s.cuts}catch(e){}};
+const enter=(h,i,o)=>{o=o||{};home=h;cur=i;sel=line=ghost=lampA=null;flying.clear();disp.clear();parts2=[];wonT=0;stepsNow=null;idle=0;talk='';
+ if(h>7){const n=B.rose.length,W=roseWindow(),need=W.sheets[0],want=need.cells.filter(c=>W.area.get(c)===String(n+1)).length/4,box=[],R=rnd(n*31+5);let have=0;for(const t of B.tray[n].slice().sort((a,b)=>b.length-a.length)){if(have>=want*4+4||box.length>5)break;const p=unpack(t);box.push(p);have+=p.c.length}
+  /* what was swept off the floor of that house makes up the rest */const S='yobgwprvtk';while(have<want*4){const w=Math.min(3,Math.max(1,Math.min(Math.floor((want*4-have)/4),1+Math.floor(R()*3)))),c=[];for(let x=0;x<w;x++)for(let t=0;t<4;t++)c.push(at3(x,0,t));box.push({s:S[Math.floor(R()*S.length)],c:sorted(c)});have+=w*4}
+  G=openWindow(W,{cuts:null,p:box,k:laidRose(n)},{goal:String(n+1)})}
+ else{const lv=TOWN[h].w[i];G=openWindow(windowOf(h,i),lv,o.cap!==undefined?{cap:o.cap}:{});G.q=lv.q;if(!o.anew&&B.now&&B.now.h===h&&B.now.i===i)restore(G,B.now)}
+ B.at=[h,i];mode='play';fitWindow();cardButtons();if(!o.quiet)save();
+ if(h<8){try{holdKept(G);stepsNow=run(prove(G.W,TOWN[h].w[i].p.map(unpack).concat([]),TOWN[h].w[i].cuts,1500))}catch(e){}if(!stepsNow||stepsNow==='tired')stepsNow=null}
+ live(h>7?'The great round window':TOWN[h].w[i].n)};
+const live=t=>{document.getElementById('live').textContent=t};
+const openTo=h=>h===0||B.rose.length>=h; /* a house opens when the one before has given its glass to the tower */
+const canRose=h=>litIn(h)>=6&&B.rose.length===h;
+const openWin=(h,i)=>B.lit[h][i]!==null||B.lit[h].slice(0,i).filter(v=>v===null).length<2;
+const gold=(h,i)=>B.lit[h][i]!==null&&B.lit[h][i]<=TOWN[h].w[i].cuts;
+
+/* ---------- what people say when light comes in */
+const SAYS=[['It has a face. Good morning, face.','I baked that in the dark. I am so sorry.','Where are you going? You are a fish.','You can stop now, it is day. No? Fine.','That is not my cat. It is now.','I thought the river had kept you.','She is judging my bread.','I can see my own kitchen. It is filthy. I love it.'],
+ ['Mine is the left one. No, mine is.','They sing the same song, one bar apart.','Milk first. NO. Milk LAST.','Mine is warmer. Swap?','We could have halves. We always have halves.','They will talk when they are ready.','You take the end that eats.','Bye! Bye! Why are we saying bye?'],
+ ['At last. Something taller than me.','I shall make it a small scarf.','Paper, and yet she floats. Good stitching.','I cut that shape once. By accident.','He is late, or I am early.','Do not hem that fish.','It says no to every wind.','He has not moved. Neither have I.'],
+ ['Blue and yellow. I have been so grey about this.','I painted leaves brown for ten years. TEN.','You could eat it. I did not say do.','Who taught the evening to do that?','It is wearing my coat.','Pretty bird. Pretty bird. Oh, it is you.','Even the beetle dressed up.','Red, yellow, blue, and there I am in the middle.'],
+ ['It is only cracked where the tea is not.','He took a year to get here. Quiet, please.','I dropped it in 1988. It has forgiven me.','He is more afraid of me. Look.','I said sorry to it first.','I am not going to touch them. I am NOT.','We both walk like that.','There. That fits my hand.'],
+ ['I looked everywhere behind me.','You too? Best view, backwards.','I had the door the whole time.','So that is what I look like from out there.','It is addressed to nobody. That is me!','A pause, with wings.','The other ear is listening to somebody else.','Dismissed, sailor. Sleep.'],
+ ['Not one of my squares touches his.','He may sit. Over there.','It is both our flags. Do not tell him.','Mine crows earlier.','A good wall. He laid half of it.','Room for two. If it must be.','I shook it. Briefly. It was nice.','Meet you in the middle, then.'],
+ ['Round and round and nobody is dizzy.','It is in no hurry. It lives here.','No two alike, except these four.','A slice for each of my knees.','It hums when the flour is good.','Eight went out. I count them every night.','It points at all of you.','There. Now everything turns.']];
+const TITLES=['Nella Crumb bakes in the dark','The Tibbs share everything','Mr Inch, up in the roof','Umber paints in grey','Big Margo mends what she breaks','Captain Locke faces the wrong way','The Grudge brothers, one house','Granny Cog, inside the mill','The great round window'];
+
+/* ---------- doing things */
+const spark=(x,y,n,c,v)=>{for(let i=0;i<n&&parts2.length<220;i++){const a=Math.random()*TAU,s=v*(.3+Math.random());parts2.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-v*.4,t:0,d:.4+Math.random()*.5,r:1.5+Math.random()*3.5,c,w:Math.random()*6,k:'chip'})}};
+const ringAt=(x,y,r,c)=>parts2.push({k:'ring',x,y,r,c,t:0,d:.5,vx:0,vy:0});
+const midOf=c=>{let x=0,y=0;for(const t of c){x+=cx(t)+MID[ct(t)][0];y+=cy(t)+MID[ct(t)][1]}return[x/c.length,y/c.length]};
+const choose=p=>{if(sel===p)return;sel=p;line=null;if(p){SND.pick();idle=0}};
+const tryPut=(p,x,y,wide)=>{const a=placeFor(G,p,x,y,wide);if(!a)return false;const lit0=lightC?lightC.n:0;put(G,p,a);const b=bounds(a.c),d=disp.get(p.id);flying.set(p.id,{at:a,t:0,p,x0:d.x,y0:d.y,s0:d.s,r0:d.r,x1:V.x+(b.x+b.w/2)*V.u,y1:V.y+(b.y+b.h/2)*V.u,r1:(()=>{let r=a.q*TAU/4;while(r-d.r>Math.PI)r-=TAU;while(r-d.r<-Math.PI)r+=TAU;return r})()});sel=line=null;B.seen.put=Math.min(99,(B.seen.put||0)+1);SND.go&&SND.down();layBench();return true};
+const landed=f=>{const n=lying(G).length;SND.set(n,Math.min(home,8),f.p.c.length>16);const u=V.u;for(const c of rounds(f.at.c)){const[x,y]=midOf(c);ringAt(V.x+x*u,V.y+y*u,u*Math.sqrt(size(c))*.75,GLASS[f.p.s][2]);spark(V.x+x*u,V.y+y*u,calm?0:G.W.wheel?3:6,GLASS[f.p.s][2],70)}panesC=null;if(!missing(G)&&![...flying.values()].length)win();else save()};
+const noFit=(p,x,y)=>{/* show it where it was meant to go, with what sticks out */const c=turned(p.c,((p.ang+1)>>1)&3,G.W.back),b=bounds(c),dx=Math.round(x-b.w/2),dy=Math.round(y-b.h/2),m=shift(c,dx,dy),S=sheetFor(G.W,p.s),over=m.filter(t=>!S.some(s=>{const j=s.where.get(t);if(j===undefined||G.goal&&G.W.area.get(t)!==G.goal)return false;return!(taken(G,s)[0][j>>5]>>>(j&31)&1)}));
+ let feud=!over.length;ghost={t:0,p,c:m,over,feud};SND.no();shake=calm?0:.35;buzz(12)};
+const buzz=n=>{try{if(navigator.vibrate&&!calm)navigator.vibrate(n)}catch(e){}};
+const lineX=(p,k)=>{/* how far from the middle of the pane the cut lies, in squares */const b=bounds(p.c),a=p.ang*Math.PI/4,co=Math.cos(a),si=Math.sin(a),d=p.ang&3,pt=d===0?[k,b.h/2]:d===2?[b.w/2,k]:d===1?[k/2,-k/2]:[k/2,k/2];return(pt[0]-b.w/2)*co-(pt[1]-b.h/2)*si};
+const linesOf=p=>cutLines(p.c,p.ang&3).map(k=>({k,x:lineX(p,k)})).sort((a,b)=>a.x-b.x);
+const aim=x=>{/* x on the screen */const L=linesOf(sel);if(!L.length)return;const d=disp.get(sel.id),v=(x-d.x)/d.s;let i=0;L.forEach((l,j)=>{if(Math.abs(l.x-v)<Math.abs(L[i].x-v))i=j});if(!line||line.i!==i)SND.tick();line={p:sel,i,L,at:line?line.at:x,x}};
+const doCut=()=>{const p=line.p,k=line.L[line.i].k,d=disp.get(p.id),b=bounds(p.c),ang=p.ang*Math.PI/4,co=Math.cos(ang),si=Math.sin(ang),lx=d.x+line.L[line.i].x*d.s;const bits=cutPane(G,p,k);line=null;if(!bits){SND.no();return}
+ for(const q of bits){const ox=(q.off[0]-b.w/2)*d.s,oy=(q.off[1]-b.h/2)*d.s;disp.set(q.id,{x:d.x+ox*co-oy*si,y:d.y+ox*si+oy*co,s:d.s,r:d.r,f:1,wait:.16})}
+ const h=dim(p)[0]*d.s*.6;for(let i=0;i<(calm?0:12);i++)parts2.push({k:'chip',x:lx,y:d.y-h+Math.random()*h*2,vx:(Math.random()-.5)*190,vy:-Math.random()*150,t:-.1,d:.5,r:1.5+Math.random()*3,c:GLASS[p.s][2],w:Math.random()*6});parts2.push({k:'slash',x:lx,y0:d.y-h-8,y1:d.y+h+8,x2:0,t:0,d:.3,vx:0,vy:0,c:'#fff'});
+ SND.score();SND.snap(bits.length);buzz(18);B.seen.cut=Math.min(99,(B.seen.cut||0)+1);if((p.ang&3)===2)B.seen.turn=1;if(p.ang&1)B.seen.slant=1;sel=null;if(bits.length>1){/* keep the one that is most use in the hand */const f=bits.map(q=>[allPlaces(G,q),q]).filter(a=>a[0]>0).sort((a,b)=>b[1].c.length-a[1].c.length)[0];sel=f?f[1]:null}
+ layBench();for(const q of bits){const e=disp.get(q.id);e.kick=1}save()};
+const doTurn=p=>{turn(G,p);line=null;SND.turn();idle=0;save()};
+const doUndo=()=>{if(!G||G.won||!G.back.length){SND.no();return}undo(G);sel=line=null;flying.clear();for(const p of spares(G))if(!disp.has(p.id)){const z=Z.bench;disp.set(p.id,{x:z.x+z.w/2,y:z.y,s:benchS,r:p.ang*Math.PI/4,f:1})}SND.undo();panesC=null;layBench();save()};
+const lamp=()=>{if(!G||G.won)return;SND.lamp();if(G.goal){const p=spares(G)[0];if(p){sel=p}return}const a=placeToShow(G,G.q||[]);if(a){lampA={c:a.c,s:a.s,t:0};return}/* nothing of the known way is free: show a pane that is in its way */const q=(G.q||[]).map(t=>placed(G.W,t).c.join());const w=G.panes.filter(p=>p.at&&!q.includes(p.at.c.join())).sort((a,b)=>b.c.length-a.c.length)[0];if(w)lampA={c:w.at.c,s:w.s,t:0,out:1}};
+const win=()=>{G.won=true;sel=line=lampA=null;wonT=0;const first=home<8&&B.lit[home][cur]===null;
+ if(home>7){const n=B.rose.length;B.rose.push(G.panes.filter(p=>p.at).map(p=>p.s+p.at.x.toString(36)+p.at.y.toString(36)+write(settle(p.at.c))));G.gold=false;B.tray[n]=[];talk=n<7?'That is one more eighth of the sun.':'';townC=null}
+ else{const old=B.lit[home][cur];if(G.night===undefined)B.lit[home][cur]=old===null?G.cuts:Math.min(old,G.cuts);G.gold=G.par!==null&&G.cuts<=G.par&&G.par>0;if(first)for(const p of spares(G))B.tray[home].push(p.s+write(p.c));talk=SAYS[home][cur]}
+ B.now=null;save();SND.won(Math.min(home,8),G.gold);buzz([20,40,30]);room=null;panesC=null;thumbs.clear();
+ const n=G.par;if(home<8)live(TOWN[home].w[cur].n+'. '+talk)};
+
+/* ---------- buttons. Cards take the bench's place, and nothing on them scrolls */
+const keysEl=document.getElementById('keys');
+const btn=(x,y,w,h,label,act,o)=>btns.push({x,y,w,h,label,act,...o});
+const syncKeys=()=>{keysEl.textContent='';for(const b of btns){const e=document.createElement('button');e.textContent=b.label;e.setAttribute('aria-label',b.label);e.style.cssText=`left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`;e.addEventListener('click',ev=>{ev.stopPropagation;b.act()});keysEl.appendChild(e)}};
+const cardButtons=()=>{btns=[];const y=T0+6;if(mode!=='town'||true)btn(8,y,48,46,mode==='town'?'Back to the window':'The town and its tower',()=>mode==='town'?leaveTown():goTown(),{k:'tower'});btn(W0-54,y,46,46,B.mute?'Sound is off':'Sound is on',()=>setMute(!B.mute),{k:'sound'});
+ if(mode==='play'){btn(W0-104,y,46,46,'A place to look at',lamp,{k:'lamp'});btn(W0-154,y,46,46,'Take back',doUndo,{k:'undo'})}
+ if(mode==='card'){const z=Z.bench,gap=8,low=z.h<170,talkH=low?0:clamp(z.h*.2,34,54),rose=canRose(home),side=rose&&z.h<250,cw=(z.w-gap*(side?4:3))/(side?5.2:4),bh=rose&&!side?52:0,ch=Math.min((z.h-talkH-gap*2-(bh?bh+gap:0))/2,cw*1.12),y0=z.y+talkH+Math.max(0,(z.h-talkH-ch*2-gap-(bh?bh+gap:0))/2);
+  for(let i=0;i<8;i++){const x=z.x+(i%4)*(cw+gap),yy=y0+Math.floor(i/4)*(ch+gap);btn(x,yy,cw,ch,TOWN[home].w[i].n+(B.lit[home][i]===null?openWin(home,i)?', broken':', boarded up':gold(home,i)?', mended with the fewest cuts':', mended'),()=>{if(!openWin(home,i)){SND.shut();shut=.4;return}SND.go();enter(home,i,{anew:B.lit[home][i]!==null})},{k:'win',i})}
+  if(rose)btn(side?z.x+(cw+gap)*4:z.x,side?y0:y0+ch*2+gap*2,side?cw*1.2:z.w,side?ch*2+gap:bh,'Take the left-over glass up to the tower',()=>{SND.go();enter(8,0)},{k:'climb'})}
+ if(mode==='rosecard'){const z=Z.bench,n=B.rose.length;btn(z.x+z.w/2-110,z.y+z.h*.5-10,220,60,n<8?'To the next house':'Look',()=>{SND.go();if(n<8){goTown()}else startEnd()},{k:'on'})}
+ if(mode==='town')TOWN.forEach((_,h)=>{const p=houseAt(h);btn(p.x-p.w/2,p.y-p.h,p.w,p.h,TITLES[h]+(openTo(h)?'':', still dark'),()=>{if(!openTo(h)){SND.shut();shut=.4;shutH=h;return}SND.go();visit(h)},{k:'house',h})});
+ if(mode==='town'){const h=B.rose.length;if(h<8&&canRose(h)){const r=roseAt();btn(r.x-r.r,r.y-r.r,r.r*2,r.r*2,'Up to the round window',()=>{SND.go();enter(8,0)},{k:'eye'})}}
+ syncKeys()};
+let shutH=-1;
+const visit=h=>{const i=B.lit[h].findIndex(v=>v===null);if(i>=0&&litIn(h)<6||i>=0&&!canRose(h)&&litIn(h)<8&&B.rose.length>h){enter(h,i<0?0:i)}else{enter(h,Math.max(0,B.at[0]===h?B.at[1]:0),{quiet:1,anew:1});showDone()}};
+const showDone=()=>{/* the house card, with the window behind it already mended */G.won=true;G.gold=home<8&&gold(home,cur)&&G.par>0;if(home<8){G.panes=[];G.kept=[...TOWN[home].w[cur].k,...TOWN[home].w[cur].q].map(t=>{const k=placed(G.W,t);return{...k,S:sheetFor(G.W,k.s)[0]}})}wonT=9;talk='';mode='card';cardT=1;room=null;panesC=null;cardButtons()};
+let before=null;const goTown=()=>{save();before=mode==='card'||mode==='rosecard'?null:'play';if(G&&G.won&&mode==='play')before=null;mode='town';townT=0;SND.pick();sel=line=null;cardButtons()};
+const leaveTown=()=>{if(home>7&&G.won){const h=Math.min(B.rose.length,7);visit(h);return}SND.pick();if(G.won){mode='card';cardT=1}else mode='play';cardButtons()};
+const startEnd=()=>{B.end=1;save();mode='end';endT=0;btns=[];SND.great();cardButtons()};
+
+/* ---------- the hand, for each new move once it is needed, without a word */
+let idle=0,hint=null,hintA=0,handT=0;
+const lesson=()=>{/* what the hand should show now: {k,x,y} */if(mode==='card'){if(cardT>.9&&idle>1.6&&(B.seen.next||0)<2){const b=btns.find(b=>b.k==='climb')||btns.find(b=>b.k==='win'&&B.lit[home][b.i]===null&&openWin(home,b.i));if(b)return{k:'tap',x:b.x+b.w*.6,y:b.y+b.h*.6}}return null}
+ if(mode!=='play'||G.won||flying.size)return null;const s=B.seen,P=spares(G),d=p=>{const e=disp.get(p.id);return[e.x,e.y]};
+ if(home===0&&cur===0||(s.put||0)<2){if(sel&&(s.put||0)>0||sel&&cur>0){const a=(G.q||[]).map(t=>placed(G.W,t)).find(a=>a.s===sel.s&&[0,1,2,3].some(q=>turned(sel.c,q,G.W.back).join()===settle(a.c).join()));if(a){const[x,y]=midOf(a.c);return{k:'tap',x:V.x+x*V.u,y:V.y+y*V.u}}}const p=P.filter(p=>allPlaces(G,p)>0).sort((a,b)=>b.c.length-a.c.length)[0];return p&&{k:'tap',x:d(p)[0],y:d(p)[1]}}
+ const st=stepsNow&&stepsNow.steps[G.cuts];if(!st||G.cuts)return null;const need=(s.cut||0)<2||st.d===2&&!s.turn||st.d&1&&!s.slant;if(!need)return null;const p=P.find(p=>p.s===st.s&&p.c.join()===st.c.join());if(!p)return null;const[x,y]=d(p);if(sel!==p)return{k:'tap',x,y};if((p.ang&3)!==st.d)return{k:'tap',x,y};const L=linesOf(p),q=L.find(l=>l.k===st.k);if(!q)return null;if(line&&line.L[line.i].k===st.k)return{k:'tap',x:x+q.x*disp.get(p.id).s,y};return{k:'slide',x:x+q.x*disp.get(p.id).s,y}};
+const hand=(q,x,y,down,a)=>{q.save();q.globalAlpha=a;q.translate(x,y);q.scale(down?.94:1,down?.94:1);q.rotate(-.2);if(down){q.strokeStyle='#fff';q.lineWidth=3;q.beginPath();q.arc(0,0,17,0,TAU);q.stroke()}seg(q,'M-6,2C-7,-7 6,-7 6,2L7,24L13,20Q26,20 28,30L27,52Q24,66 8,66Q-6,66 -13,52L-22,38Q-22,30 -13,32L-6,39Z','#fff6e6',3.4);seg(q,'M14,22L14,34M21,23L21,34','rgba(0,0,0,0)',2.2);q.restore()};
+
+/* ---------- touch. A tap, or a slide sideways. Up and down is never ours */
+let P=null;const now=()=>performance.now();
+const hitPane=(x,y)=>{let best=null,bd=1e9;for(const p of spares(G)){if(flying.has(p.id))continue;const d=disp.get(p.id);if(!d)continue;const b=bounds(p.c),k=p.ang&3,w=(k===2?b.h:k&1?(b.w+b.h)*.7:b.w)*d.s/2,h=(k===2?b.w:k&1?(b.w+b.h)*.7:b.h)*d.s/2,ex=Math.max(0,Math.abs(x-d.x)-w),ey=Math.max(0,Math.abs(y-d.y)-h);const e=Math.hypot(ex,ey)+(p===sel?-4:0);if(e<16&&e<bd){bd=e;best=p}}return best};
+const hitBtn=(x,y)=>btns.find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h);
+const down=e=>{if(P||e.button>0||e.target!==cv)return;wake();const x=e.clientX,y=e.clientY;P={id:e.pointerId,x,y,t:now(),sel,line,lx:x};try{cv.setPointerCapture(e.pointerId)}catch(z){}idle=0;hint=null;
+ const b=hitBtn(x,y);if(b){P.b=b;return}if(mode!=='play'||G.won)return;const p=hitPane(x,y);if(p){P.p=p;P.was=sel===p;if(!P.was)choose(p)}};
+const back=()=>{if(!P)return;if(mode==='play'&&!G.won){sel=P.sel&&!P.sel.at&&G.panes.includes(P.sel)?P.sel:null;line=P.line&&P.line.p===sel?P.line:null}P=null};
+const moved=e=>{if(!P||e.pointerId!==P.id)return;const x=e.clientX,dx=x-P.x,dy=e.clientY-P.y;if(!P.slid){if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)&&now()-P.t<250){back();return}if(Math.abs(dy)>16&&Math.abs(dy)>Math.abs(dx)){P.far=1}
+   if(Math.abs(dx)>9&&Math.abs(dx)>=Math.abs(dy)&&!P.b){if(mode!=='play'||G.won||!sel)return;if(home===0&&cur<2&&!B.seen.cut)return;P.slid=1;P.lx=x;const d=disp.get(sel.id);P.on=Math.abs(P.x-d.x)<dim(sel)[0]*d.s*.75&&Math.abs(P.y-d.y)<dim(sel)[0]*d.s*.75;P.base=line&&line.p===sel?d.x+line.L[line.i].x*d.s:d.x}}
+ if(P.slid&&sel){aim(P.on?x:P.base+(x-P.lx))}};
+const up=e=>{if(!P||e.pointerId!==P.id)return;const q=P;P=null;if(q.slid||q.far)return;if(q.b){const b=hitBtn(e.clientX,e.clientY);if(b===q.b||b&&b.label===q.b.label)b.act();return}
+ if(mode==='end'){if(endT>7){mode='town';townT=9;cardButtons()}return}
+ if(mode==='play'&&G.won){if(wonT>.5)wonT=Math.max(wonT,99);return}if(mode!=='play')return;
+ if(q.p){const p=q.p;if(p.at||!G.panes.includes(p))return;if(line&&line.p===p){doCut();return}if(home===0&&cur===0&&G.cuts===0){const a=TOWN[0].w[0].q.map(t=>placed(G.W,t)).filter(a=>a.s===p.s);for(const v of a){const[mx,my]=midOf(v.c);if(tryPut(p,mx,my,2))return}}if(q.was)doTurn(p);return}
+ const x=(q.x-V.x)/V.u,y=(q.y-V.y)/V.u;if(x>-.4&&y>-.4&&x<G.W.w+.4&&y<G.W.h+.4){if(line){line=null;return}if(sel&&tryPut(sel,x,y))return;
+  const spot=lying(G).length&&G.panes.filter(p=>p.at&&!flying.has(p.id)&&rounds(p.at.c).some(c=>c.some(t=>Math.abs(cx(t)+MID[ct(t)][0]-x)<.34&&Math.abs(cy(t)+MID[ct(t)][1]-y)<.34)))[0];
+  if(spot){const c=spot.at.c,[mx,my]=midOf(c);const b=bounds(c),a=spot.at.q*2;lift(G,spot);spot.ang=a;disp.set(spot.id,{x:V.x+(b.x+b.w/2)*V.u,y:V.y+(b.y+b.h/2)*V.u,s:V.u,r:a*Math.PI/4,f:1});sel=spot;SND.out();panesC=null;layBench();save();return}
+  if(sel)noFit(sel,x,y);return}
+ if(sel||line){sel=line=null;SND.down()}};
+const gone=e=>{if(P&&e.pointerId===P.id)back()};
+addEventListener('pointerdown',down);addEventListener('pointermove',moved);addEventListener('pointerup',up);addEventListener('pointercancel',gone);cv.addEventListener('contextmenu',e=>e.preventDefault());
+const setMute=v=>{B.mute=v?1:0;if(v){if(AC)AC.suspend()}else{wake();SND.lamp()}cardButtons();save()};
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==='m'){if(!e.repeat)setMute(!B.mute);return}if(document.activeElement&&keysEl.contains(document.activeElement)&&(k==='Enter'||k===' '))return;
+ if(k==='Escape'){if(mode==='town')leaveTown();else if(line||sel){sel=line=null}else if(mode!=='end')goTown();return}if(mode!=='play'||G.won)return;const L=spares(G);
+ if(k==='ArrowLeft'||k==='ArrowRight'){wake();e.preventDefault();const d=k==='ArrowLeft'?-1:1;if(line){const i=clamp(line.i+d,0,line.L.length-1);if(i!==line.i)SND.tick();line.i=i}else choose(L[((sel?L.indexOf(sel)+d:0)+L.length)%L.length])}
+ else if(k==='x'||k==='c'){if(sel){if(line)doCut();else{const q=linesOf(sel);if(q.length)line={p:sel,i:q.length>>1,L:q}}}}
+ else if(k==='ArrowUp'||k==='r'){e.preventDefault();if(sel)doTurn(sel)}else if(k==='u'||k==='z')doUndo();else if(k==='l')lamp();
+ else if((k==='Enter'||k===' ')&&sel){e.preventDefault();wake();if(line)doCut();else{let a=null;for(let y=.5;y<G.W.h&&!a;y+=.5)for(let x=.5;x<G.W.w&&!a;x+=.5)if(tryPut(sel,x,y,.3))a=1;if(!a)SND.no()}}});
+
+/* ---------- time */
+const tick=dt=>{clock+=dt;idle+=dt;shake=Math.max(0,shake-dt);shut=Math.max(0,shut-dt);hum(dt,Math.min(home,8),mode==='town'?B.rose.length/8:warmth(home));
+ for(const[id,f]of flying){f.t+=dt/.26;if(f.t>=1){flying.delete(id);landed(f)}}
+ for(const p of G?spares(G):[]){const d=disp.get(p.id);if(!d||flying.has(p.id))continue;if(d.wait>0){d.wait-=dt;continue}const k=1-Math.pow(.00002,dt),up=p===sel,S=up?Math.min(V.u,Math.max(benchS*1.12,Math.min(benchS*1.5,(Z.bench.h-6)/dim(p)[0],(Z.bench.w-10)/dim(p)[0]))):benchS,m=dim(p)[0]*S/2;let tx=p.hx,ty=p.hy;if(up){tx=clamp(tx,Z.bench.x+m,Math.max(Z.bench.x+m,Z.bench.x+Z.bench.w-m));ty=clamp(ty,Z.bench.y+m,Math.max(Z.bench.y+m,Z.bench.y+Z.bench.h-m))-3}
+  d.x+=(tx-d.x)*k;d.y+=(ty-d.y)*k;d.s+=(S-d.s)*k;let r=p.ang*Math.PI/4;while(r-d.r>Math.PI)r-=TAU;while(r-d.r<-Math.PI)r+=TAU;d.r+=(r-d.r)*k}
+ for(let i=parts2.length;i--;){const p=parts2[i];p.t+=dt;if(p.t>p.d){parts2.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.k==='chip')p.vy+=520*dt}
+ if(ghost){ghost.t+=dt;if(ghost.t>1)ghost=null}if(lampA){lampA.t+=dt;if(lampA.t>4.5)lampA=null}
+ if(mode==='play'&&G.won){wonT+=dt;if(wonT>2.6){mode=home>7?'rosecard':'card';cardT=0;idle=0;cardButtons()}}else if(mode==='card'||mode==='rosecard'){cardT+=dt;wonT+=dt}
+ if(mode==='town')townT+=dt;if(mode==='end')endT+=dt;
+ const h=idle>1.4&&!P?lesson():null;if(h){if(!hint||hint.k!==h.k||Math.hypot(hint.x-h.x,hint.y-h.y)>30)handT=0;hint=h}hintA=clamp(hintA+(h?dt*5:-dt*7),0,1);handT+=dt};
+const frame=t=>{raf=requestAnimationFrame(frame);if(only)return;const dt=Math.min(.05,(t-prev)/1000||.016);prev=t;tick(dt*speed);draw();slowF=mix(slowF,dt>.034?1:0,.02);if(slowF>.75&&cap>1.25){cap=1.25;slowF=0;fitScreen();cardButtons()}};
+const pause=()=>{save();on=false;if(raf)cancelAnimationFrame(raf);raf=0;back();if(AC&&AC.state==='running')AC.suspend()};
+const resume=()=>{on=true;if(!raf){prev=performance.now();raf=requestAnimationFrame(frame)}if(AC&&!B.mute)AC.resume()};
+
+/* ---------- begin */
+addEventListener('resize',()=>{fitScreen();cardButtons()});addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
+B=load();fitScreen();{let[h,i]=B.at;if(h>7&&B.rose.length>7){h=7;i=0;enter(h,i,{quiet:1});showDone();mode='town';townT=9;cardButtons()}else{if(h<8&&!openTo(h)){h=0;i=0}if(h>7&&!canRose(B.rose.length)){h=Math.min(B.rose.length,7);i=0}const again=h<8&&B.lit[h][i]!==null&&!(B.now&&B.now.h===h&&B.now.i===i);enter(h,i,{quiet:1});if(again)showDone()}}
+if(!document.hidden)resume();
+const told=()=>mode==='town'||mode==='end'?`Looking at the town. ${B.rose.length} of 8 parts of the round window are in.`:`${TITLES[home]}${home<8?': '+TOWN[home].w[cur].n:''}, ${G.won?'mended':spares(G).length+' panes on the bench, '+G.cuts+' cuts so far'}. ${B.lit.flat().filter(v=>v!==null).length} of 64 windows lit, ${B.rose.length} of 8 parts of the round window.`;
+
+})();
+</script>
+</body>
+</html>
