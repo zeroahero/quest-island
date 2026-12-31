@@ -26,9 +26,9 @@ Eighteen whole gardens, six by each kind of simulated player, every one reached 
 
 | Player | Time to the ending | Longest wait for a reward |
 | --- | --- | --- |
-| Skilled | 22 to 28 minutes | 1.5 minutes |
-| Average | 31 to 37 minutes | 2.3 minutes |
-| Careless | 50 to 85 minutes | 3.5 minutes |
+| Skilled | 22 to 27 minutes | 1.2 minutes |
+| Average | 28 to 40 minutes | 1.4 minutes |
+| Careless | 54 to 92 minutes | 4.3 minutes |
 
 These bots never stop to read or look around, so real people will take longer.
 
@@ -36,6 +36,7 @@ These bots never stop to read or look around, so real people will take longer.
 
 - Never tried on a real phone or by ear.
 - A tap on a visitor that stands in front of a plant sends the visitor off first. The plant needs a second tap.
+- In the builder's own test of a reload during the ending, the ending failed to come back once, on a busy computer. It came back in the 39 tries after that, and the cause was not found.
 - Drawing took 11 to 18 ms a frame at phone size and up to 38 ms at 1280 x 800 without a graphics card.
 
 ## What must not change
@@ -46,6 +47,7 @@ These bots never stop to read or look around, so real people will take longer.
 - A pour that is taken away by a swipe waits where it was, so nothing is lost.
 - It opens in the bed. For somebody coming back, time stands still until the first touch (`resting`).
 - The first-time hints are a drawn hand, never sentences.
+- With the wide rose, a plant next door stops drinking at its own right depth, and counts as one drink (`rose`).
 - A cat asleep in catnip never takes a tap meant for a plant that is thirsty or ripe (`shy`).
 
 ## Notes for moving it into the app
