@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # The Picnic Will Go Ahead (game-50)
 
@@ -16,10 +16,10 @@ One blanket, one trifle, all the weather.
 
 ## Who has looked at it
 
-- Only the builder's bots and pictures so far. Gemini has not seen it yet. Nobody has played it on a real phone or listened to its sound.
-- A bot that sends pointer events to the real page, with the clock sped up, reached the ending from a fresh start at 390 x 844 (once plain, once with 50 points taken at the top and 140 at the bottom). At 360 x 640 it began at picnic 15 and at 1280 x 800 at picnic 25, and reached the ending too. It was reloaded 17 to 31 times in each run. No page errors, nothing won was lost.
-- Real touches in a copy of the feed: a swipe up left the game as the first touch, from six places in the middle of a picnic, and out of a hold, at 390 x 844 and 360 x 640. Also from the page after a picnic and the basket (390 x 844), and the list, the book and the ending (360 x 640). Coming back, everything stood as it was.
-- Window sizes: 390 x 844, 360 x 640, 760 x 900, 800 x 600, 1024 x 768, 1280 x 500, 1280 x 720, 1280 x 800, 1366 x 640, 1440 x 900, 1920 x 1080, 2560 x 1080 and 3440 x 1440. A script checked that buttons, portraits and the blanket stay inside the window in every place; pictures of most were looked at. The one overlap left: in the lava lake of the volcano, where nobody can sit for long, the front of the blanket is behind the portraits.
+- Two Gemini models, through AI Studio on 31 December: one read the code, one saw pictures and a sped-up recording of an earlier version. 15 findings. Each was followed in the code or the picture: 11 were real, 3 partly, and one (no explanation at the start) is on purpose. The 14 are changed. They have not looked again at the changed version. Nobody has played it on a real phone or listened to its sound.
+- A bot that sends pointer events to the real page, with the clock sped up, reached the ending from a fresh start at 390 x 844 (once plain, once with 50 points taken at the top and 140 at the bottom). At 360 x 640 it began at picnic 15 and at 1280 x 800 at picnic 25, and reached the ending too. It was reloaded 17 to 31 times in each run. No page errors, nothing won was lost. After the review fixes, runs begun at picnic 15 (390 x 844) and 23 (1280 x 800) reached the ending again, with no errors.
+- Real touches in a copy of the feed: a swipe up left the game as the first touch, from six places in the middle of a picnic, and out of a hold, at 390 x 844 and 360 x 640. Also from the page after a picnic and the basket (390 x 844), and the list, the book and the ending (360 x 640). Coming back, everything stood as it was. After the fixes the middle of a picnic (390 x 844), the ending (360 x 640) and the list (1280 x 800) were tried again.
+- Window sizes: 390 x 844, 360 x 640, 760 x 900, 800 x 600, 1024 x 768, 1280 x 500, 1280 x 720, 1280 x 800, 1366 x 640, 1440 x 900, 1920 x 1080, 2560 x 1080 and 3440 x 1440. A script checked that buttons, portraits and the blanket stay inside the window in every place; pictures of most were looked at. The one overlap left: in the lava lake of the volcano, where nobody can sit for long, the front of the blanket is a few points behind the portraits. When a guest sinks into a hole the view rises after them, which takes up to a second.
 
 ## How long it is
 
@@ -27,9 +27,11 @@ Whole games by simulated players, with 16 seconds counted between picnics. Every
 
 | Player | Games | Time to the ending | Most losses in a row |
 | --- | --- | --- | --- |
-| Skilled | 6 | 41 to 52 minutes | 4 |
-| Average | 6 | 47 to 57 minutes | 7 |
-| Careless | 4 (2 more ran out of test time) | 55 to 71 minutes | not measured on the last version |
+| Skilled | 6 | 39 to 47 minutes | 4 |
+| Average | 6 | 43 to 51 minutes | 5 |
+| Careless | 10 | 52 to 81 minutes | 14 |
+
+Before the last change a careless player could be stuck for more than 40 tries at picnic 29, because everybody kept leaving the blanket. After lost tries guests now sit down again sooner, on top of the bigger trifle.
 
 These bots read the signs through the same function that turns the dog's head. Somebody who never moves does not get past the first places. Real people may be faster or slower.
 
