@@ -12,12 +12,12 @@ Where it stands: finished by its builder and played to its ending by bots. The o
 
 ## Who has looked at it
 
-Only the builder, with bots and pictures. No reviewer, no person and no real phone yet, and nobody has heard the sound.
+The builder, with bots and pictures, and one round of three outside reviewers (play, look, code). Their 21 points: 20 led to a change, 1 was left as it is (a swipe up in the middle of a run freezes it, and on a laptop the crowd follows the mouse, both on purpose). No person and no real phone yet, and nobody has heard the sound.
 
-- Rules in Node, whole careers from a new save, with 11 seconds counted between runs: average players reach the ending after 45 and 48 minutes with 5 and 11 lost runs, a skilled one after 44 minutes with 4 lost, a careless one after 50 minutes with 12 lost. The longest wait between rewards was 4 to 6 minutes.
+- Rules in Node, whole careers from a new save, with 11 seconds counted between runs: average players reach the ending after 48 and 49 minutes with 9 and 12 lost runs, a skilled one after 46 minutes with 8 lost, a careless one after 54 minutes with 17 lost. The longest wait between rewards was 4 to 7 minutes.
 - These bots read every number at once and never get lost in a menu, so people will need longer and lose more.
-- One run at a time, with what a usual player would have bought: good steering brings the crowd home in 95 of 100 runs, average steering in 81, careless in 74, and random steering in 24 (42 runs each).
-- A browser bot played the real page from a new save to the ending with pointer events made in the page and the clock sped up, with reloads at awkward moments. At 390 x 844: about 55 minutes of play, 46 runs, 28 reloads, then four stocktake shelves. At 1280 x 800: about 56 minutes, 44 runs, 56 reloads, then two shelves. At 360 x 640: 46 runs to the ending and four shelves. No page errors. The build was a few small changes older than this one.
+- One run at a time, with what a usual player would have bought: good steering brings the crowd home in 95 of 100 runs, average steering in 79, careless in 74, and random steering in 26 (42 runs each; runs 2, 3, 4 and 6 were made a little heavier after that).
+- A browser bot played the real page from a new save to the ending with pointer events made in the page and the clock sped up, with reloads at awkward moments. At 390 x 844: about 55 minutes of play, 46 runs, 28 reloads, then four stocktake shelves. At 1280 x 800: about 56 minutes, 44 runs, 56 reloads, then two shelves. At 360 x 640: 46 runs to the ending and four shelves. No page errors. After the first review it was played again: to the ending and four shelves at 390 x 844 (47 minutes, 18 reloads) and to run 33 at 1280 x 800 (41 reloads), without errors.
 - Real browser touches: a stroke up before the first run starts nothing; in the middle of a run it freezes everything; a long hold with a drifting thumb goes on.
 - In a throwaway copy of the real feed: a swipe up left at once from the middle of a run, from before a run, from every panel, from the result and from the ending, with the crowd as it was.
 - Seventeen saves (good, cut short, wrong kinds of values, a newer version, storage blocked, less movement asked for): the game started and played with each, and showed no broken words or numbers.
@@ -32,6 +32,8 @@ Only the builder, with bots and pictures. No reviewer, no person and no real pho
 
 ## What must not change
 
+- A pea never goes through the same label twice (`gz`), and at most one golden tin per run, or the printed odds stop being true.
+- Escape does what the card's own button does. Closing a card in any other way leaves the player stuck.
 - The save key and `v: 1`; the ids of helpers, toppings, upgrades and list items; the order of `PLAN`. Saves refer to them.
 - A label must do what it says to each pea (`cross`).
 - The odds in the toppings panel are the ones in `open` (1 in 3, the third in a row always). Change text and numbers together.
