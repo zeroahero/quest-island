@@ -1,6 +1,6 @@
-NOT READY
+READY
 
-Where it stands on 31 December 2026: finished by its builder and played to its ending by bots. Left to do: the outside review and its fixes.
+Where it stands on 31 December 2026: finished, reviewed once by Gemini, and what was real in the review is mended. The mended version was checked by its builder only.
 
 # Nobody Ate the Cake (game-46)
 
@@ -13,11 +13,13 @@ The cake is gone. Somebody fibs.
 
 ## Who has looked at it
 
-- Only the builder: pictures of the screens, bots in Node and bots in a browser. No other reviewer, and no person's notes yet.
+- The builder: pictures of the screens, bots in Node and bots in a browser. No person's notes yet.
+- Gemini, three reviewers, one round, 22 findings. Mended: the cake was whole again after a reload; "It was you!" stood in red under innocent fibbers and at the Fib Club before anything was proved; at the Fib Club somebody ruled out was not marked; the evenings with few looks never ran out; the result showed flowers where the evening had shown fewer (they are rosettes now); a finger let go far away counted as a tap; bubbles over the arrows; guests over clues; the word "you" back to front; tall thin guest cards; a tick on the wrong card; a picture made again on every frame.
+- Not taken over: "Only sugar." too small (the picture caught it while it was still growing), one row of page buttons under all the columns in a wide window, and a stroke up that seemed to start an evening (not seen again; evenings start by themselves after about three seconds).
 - In Node, all 28 evenings in 30 versions each: the cards always leave exactly one guest, and what the game itself works out gets there too.
-- Browser bots with real touches or a mouse, clock sped up, each stretch from a save made for it, not one unbroken game: all 29 evenings at 390 x 844; evenings 11 to 24 at 360 x 640, both with faked edges (50 above, 140 below); evenings 1 to 21, 28 and the ending at 1280 x 800. Some of them with a reload every 9 or 12 taps. No page errors. One small repair was made during those runs: a tap on the figure on the cake now reaches the guest standing behind it.
+- Browser bots with real touches or a mouse, clock sped up, each stretch from a save made for it, not one unbroken game. After the mending: all 29 evenings and the ending at 390 x 844 (faked edges, 50 above and 140 below), at 1280 x 800 and at 1920 x 1080; evenings 4 to 17 at 360 x 640. Some with a reload every 7 or 11 taps. No page errors. After those runs only the size of two buttons and of the last talk in wide windows changed, and evenings 27, 28 and the ending were played again.
 - 70 damaged saves: no page errors. 6 of 6 evenings came back from a reload as they were.
-- In a private copy of the feed, with `still: () => true`: the feed's own tests for one game all passed, and 20 swipes up at 390 x 844 and 20 at 360 x 640, quick and after resting 320 ms, in play, with a card lifted, while accusing, on every kind of page and in the ending. All left, and nothing changed.
+- In a private copy of the feed, with `still: () => true`: the feed's own tests for one game all passed, and 20 swipes up at 390 x 844 (again after the mending) and 20 at 360 x 640, quick and after resting 320 ms, in play, with a card lifted, while accusing, on every kind of page and in the ending. All left, and nothing changed.
 - Pretend players in Node, time to the ending: careless 31 to 40 minutes, average 35 to 40, skilled 26 to 29. The minutes are an estimate: how fast people think is a guess. Longest wait for something new: about a minute.
 - No graphics card, processor slowed four times, 390 x 844: a frame took about 25 ms in play. At 1280 x 800, slowed twice, about 36 ms.
 
@@ -25,6 +27,7 @@ The cake is gone. Somebody fibs.
 
 - Never on a real phone and never by ear.
 - How hard an evening feels was tuned with pretend players, not people.
+- An evening with few looks has one look less than there are things to find. When the looks run out, what is left can be a guess.
 - Reduced motion was only checked for errors.
 - The tray has room for two rows on a tall phone and stays half empty early on.
 
@@ -34,7 +37,8 @@ The cake is gone. Somebody fibs.
 - No written instructions before play. A drawn hand shows each move until it has been done.
 - Every evening has exactly one answer that can be worked out. `make` throws away any evening where that is not so.
 - Cards never lie about what kind they are: a thing is always true, a guest may fib. At the Fib Club everybody fibs except the one who ate it.
-- An innocent guest who is accused is hurt and costs a flower. The evening goes on: nobody is ever stuck or sent back.
+- An innocent guest who is accused is hurt and costs a flower. The evening goes on: nobody is ever stuck. Only an evening with few looks ends there.
+- The red "It was you!" stands only under somebody the cards have proved. Before that it is "You?".
 - On top of the last cake stands the one who sent the invitations. Do not explain it early.
 - The save key and `v: 1`; the order of `GUESTS`, `PARTIES`, `EVENINGS` and `GIFTS`: saves refer to them by number.
 - No streaks, no goals that count days, nothing lost for staying away.
