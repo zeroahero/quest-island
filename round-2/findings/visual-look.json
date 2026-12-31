@@ -1,0 +1,28 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Re-reviewed the 7 round-2 reference screenshots and played the updated build on phone (390x844) and laptop (1280x800) through onboarding, Stir, Feed, baby naming, a full Cook shift, shift summary, Home, Clock, Family, Book (all 3 leaves), and Hour 1 Rock mending. All 6 round-1 findings are gone; only minor pagination orphans in The Book and a tiny portrait border clip on the Family screen remain, while 360x640 (unsupported by look.py) and later unlocked rooms/minigames were not reached.",
+ "notes": "Round-1 findings status:\n1. (high) Stale tutorial banner hiding Stir speed meter: GONE. No hint banner appears during Stir; the 'Gently' label, green zone, and needle are completely clear on both phone (390x844) and laptop (1280x800).\n2. (medium) Pendulum rod in Rock crossing UI bar, text, guide sun, and header: GONE. The golden rod now starts cleanly below the smaller guide sun and crosses no UI or text on either phone or laptop.\n3. (medium) Empty bottom footer bar slicing Clock, Family, and Book content: GONE. Clock and Book now paginate cleanly into sideways leaves with '<' / '>' arrows and page dots above the reserved bottom strip, so nothing is sliced off.\n4. (medium) Top HUD chips and Hour banner colliding with locked-room signs: GONE. Locked-room placards ('The workshop', 'The post loft') now fade out cleanly before reaching the top HUD or Hour banner on both phone and laptop.\n5. (low) Unlabelled shift summary progress bar and uncalibrated 'How you feel' bars: GONE. The shift summary bar now carries a clear label ('Cook: 3 more stars to rank 2'), 'How you feel' shows numeric scores (72, 95, 78) and a vertical line at 60 on each bar, and Rest uses the crescent moon icon consistently.\n6. (low) Stacked tutorial card and bottom nav bar obscuring kitchen on laptop: GONE. Onboarding hint cards are removed, leaving the kitchen cleanly visible above the bottom nav bar.\n\nWhat would lift the look the most now:\n- Keep sections together (or repeat a compact section heading) when paginating The Book so single rows from 'Jobs' and 'The year' are not stranded heading-less at the top of leaves 2 and 3.\n- Nudge the newborn mouse slightly left/smaller inside its rounded portrait box on the Family drawer so its red nose has breathing room inside the border.\n\nScreens seen live (phone 390x844 and laptop 1280x800):\n- Reference shots staged-1 through staged-7 (updated with floor up/down arrows, paginated Clock, no-instruction minigame headers).\n- Opening clock tower, 'How you feel' modal, Stir (tutorial & shift), Feed (initial hand cue & delayed text hint), baby naming modal, Cook shift picker, Chop, shift summary sheet, unlocked Home tower with floor arrows and bottom nav bar, The Clock (leaf 1), Family drawer, The Book (leaves 1, 2, and 3), Hour 1 mend sheet, and Rock mending minigame.\n\nNot reached / not testable:\n- 360x640 phone viewport: look.py only provides --phone (390x844) and --laptop (1280x800), with no viewport-size option.\n- Unlocked upper rooms (Post Loft through Belfry), later jobs/minigames (Polish, Stack, etc.), neighbour dialogues, furniture/shop, later seasons, child growth stages, and the Hour 12 finale.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "visual-look-1.png",
+   "line": null,
+   "title": "Paginated leaves in The Book strand single section items without headings",
+   "scenario": "Top of leaf 2 (visual-look-1.png) and leaf 3 (visual-look-2.png) of The Book on phone (390x844). The sideways leaf split breaks mid-section without repeating the section title, leaving a single unlabelled '? A job upstairs / The moon room is still shut' row alone at the top of leaf 2 (its 'Jobs' heading is back on leaf 1) and a single unlabelled 'Winter: The Long Night' row alone at the top of leaf 3 (its 'The year' heading is back on leaf 2). Readers turning the leaf have to infer which section those top rows belong to, and leaf 3 looks mostly empty.",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "visual-look-3.png",
+   "line": null,
+   "title": "Newborn portrait nose touches the right border of its frame on the Family screen",
+   "scenario": "Top-left rounded portrait card on the Family drawer (visual-look-3.png, phone 390x844). The swaddled newborn mouse is positioned slightly too far right inside the pink frame so its red nose touches and overlaps the right black border line, giving a minor cramped-crop feel in an otherwise crisp layout.",
+   "pictures": [
+    "visual-look-3.png"
+   ]
+  }
+ ]
+}

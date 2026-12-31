@@ -1,0 +1,48 @@
+{
+ "reviewer": "break-play",
+ "summary": "Replayed Mouse O'Clock in round 2 on phone (390x844) and laptop (1280x800) through the instruction-free intro, redesigned horizontal Stir and Feed, baby naming (tested 4 times), a full 3-task Cook shift, Clock pagination, mending Hour 1 via Rock, and unlocking the Post Loft. Did not reach playing a Post Loft shift, talking to the Post Loft snail, advancing into Day 2, or testing 360x640 (look.py only provides 390x844 and 1280x800).",
+ "notes": "Round-1 findings re-check:\n1. (Tower banner covering Stir speed gauge) GONE / FIXED: Tested tapping the stove 1s after the pendulum on phone and waiting 6s inside Stir; no tower banner appeared.\n2. (Baby-naming sheet ignoring first tap on phone) NOT FIXED / STILL REPRODUCING: Tested 4 times on phone (390x844) with touch taps after the sheet was fully rendered. In 3 of 4 runs, the first tap landed directly on a name button (79,695) and did nothing, leaving the sheet open with no feedback until a second tap closed it (1 of 4 worked on the first tap). Note: this reproduces with real touch taps (--phone), whereas mouse clicks in a phone-sized window may not trigger it.\n3. (Top bar 'Hour 1 can be mended. Tap to go there' doing nothing) GONE / FIXED: Tapping the bar (195,82) now opens the Hour 1 mending sheet directly.\n4. ('Moon painter rank 1' shown before Moon Room exists) GONE / FIXED: Removed from both The Clock modal and the Hour 1 mending sheet.\n5. (Feed cheese by parking spoon on closed mouth) GONE / FIXED: Hitting a closed mouth now knocks the spoon back so timing for an open mouth is required.\n6. (Tapping X during multi-task shift discards tasks without confirmation) PARTIALLY FIXED: Tapping X once on Task 2 of 3 no longer exits immediately, but no visible confirmation prompt or highlight appears on screen, so the first tap looks silently broken.\n7. (Rock caption 'sway with me' behind rod + hungry bubble) GONE / FIXED for Rock: the caption is removed and replaced with a clean horizontal slide hand. (Did not re-trigger the hungry 'grumble' bubble in round 2.)\n\nWhere a newcomer would not know what to do without instructions:\n- Feed is the clearest friction point: on entry, the bowl is at bottom-left, the spoon is empty, the baby's head is centered above, and a double-headed horizontal arrow (<----->) slides back and forth below the baby. It is not obvious that sliding left scoops soup and sliding right arcs the spoon up to the mouth—especially because the baby's mouth never opens until you scoop. Even after ~5.5s, the delayed hint says 'Slide right when the mouth is open.' without mentioning that you must slide left to scoop first.\n- Stir and Rock are intuitive with the horizontal slide hand, and Stir's delayed hint ('Slide from side to side. Stay in the green.') is clear.\n\nWhat I did not reach: Playing a Post Loft shift, talking to the Post Loft snail or kitchen neighbours, advancing into Day 2, baby growth past Newborn, Hours 2-12, or testing 360x640 (look.py only offers --phone 390x844 and --laptop 1280x800).",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "break-play-1.png",
+   "line": null,
+   "title": "Baby-naming sheet still ignores the first touch tap on a name button on phone (3 of 4 trials)",
+   "scenario": "Steps: On phone (390x844, touch enabled), complete intro Stir and Feed so the 'Full, and looking at you / What shall we call the baby?' sheet opens with 6 name buttons. Confirm the buttons are visible, then tap a name button once (e.g. top-left at 79,695). Saw: In 3 of 4 round-2 phone runs, the first touch tap registered directly on the button element ('touched button at 79,695') but left the sheet open with no visual feedback; tapping the same button a second time 600-700ms later selected the name and closed the sheet. Expected: Every touch tap on a visible name button should select the name and close the sheet on the first tap.",
+   "pictures": [
+    "break-play-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-play-2.png",
+   "line": null,
+   "title": "Stir progresses ~4-5x slower per full-pot drag on laptop (1280x800) than on phone (390x844)",
+   "scenario": "Steps: Start the game on laptop (1280x800), click the pendulum (660,400), wait 1.5s, and click the stove (730,570) to enter Stir. Perform 10 full-width horizontal drags across the pot (500,480 to 780,480 and back, 280px each). Saw: After 10 full-pot drags on laptop, the Stir progress bar was only ~20% full, whereas 10 shorter drags (190px each) on phone (390x844) filled 100% of the bar—making Stir feel sluggish and tedious on a laptop. Expected: Horizontal Stir progress should scale to the pot width rather than full viewport width so laptop and phone require similar effort.",
+   "pictures": [
+    "break-play-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-play-3.png",
+   "line": null,
+   "title": "First tap on X during a multi-task shift gives no visible confirmation cue to tap again",
+   "scenario": "Steps: Start a 3-task Cook shift on phone (390x844). Complete Task 1 so Task 2 starts (showing 1 green dot, 1 yellow dot, 1 empty dot), then tap the top-right X ('Leave this game') button (359,31) once. Saw: The game stayed in Task 2 as intended, but 600ms after the tap there was no visible text prompt, tooltip, or button state change telling the player to tap again to leave—making the X button look broken. Expected: Show a clear visual confirmation cue (e.g., 'Tap again to leave' toast or a highlighted/changed button state) after the first tap on X.",
+   "pictures": [
+    "break-play-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-play-4.png",
+   "line": null,
+   "title": "Feed's instruction-free cue and delayed hint omit that you must slide left to scoop first",
+   "scenario": "Steps: Enter the Feed minigame on phone (390x844) and observe the initial screen, then wait ~5.5s without touching to see the delayed hint. Saw: Initially, a double-headed horizontal arrow (<----->) with a hand appears below the baby while the bowl is at bottom-left, the spoon is empty, and the baby's mouth never opens; after 5.5s the hint says 'Slide right when the mouth is open.' without saying you must slide left into the bowl to scoop first (the mouth only opens after scooping, and sliding right on an empty spoon does nothing). Expected: Show a clearer two-step cue (e.g. point left into the bowl while empty, then right to the mouth once full) and mention scooping in the delayed hint.",
+   "pictures": [
+    "break-play-4.png",
+    "break-play-5.png"
+   ]
+  }
+ ]
+}

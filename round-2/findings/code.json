@@ -1,0 +1,21 @@
+{
+ "reviewer": "code",
+ "summary": "Read the entire 534-line change.diff and all modified sections of round-2/game/index.html (simulation, mini-games, rendering prompts, pointer/keyboard handling, leaves pagination, and save repair). Did not run the game in a browser or inspect pictures/ or tools/look.py.",
+ "notes": "Round-1 findings verification: (1) Belt: fix holds — TK.belt.init sets t.on=1 so the belt runs immediately, and TD.belt draws a hand that highlights when the first target reaches t.at until t.tap is set. (2) Tower: fix holds — TK.tower.init sets t.on=1 so the block swings from the start, with showTap until t.tp. (3) Steps: fix holds — TK.steps.init sets t.on=1, step() caps t.T at t.nt[0].t until t.tp so the first ring closes and waits on the paw, and down() snaps the first tap to hit t.nt[0]. (4) Squeak: fix holds — TK.squeak.init sets t.on=1 so targets pop up immediately, with showTap on the active target until t.tp. (5) Enter key: fix holds — kup (line 829) and keyMove (line 838) now handle Enter the same as Space. (6) Kind heir: fix holds — spend() (line 288) multiplies food and rest drops by 0.8 when heirIs(m,'kind'), matching HEIRP.kind (line 937). (7) nextFam resets: fix holds — nextFam (line 346) resets m.festd=0 and updates any active hour-based neighbour quest (b.p=-1 if already satisfied, else 0), and repair() (line 276) allows p down to -1 so it survives reload. (8) Flip swipe history: fix holds — flip was redesigned to press-to-toss and sideways slide to catch, removing t.h. Did not reach runtime browser testing or visual/audio playback.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 680,
+   "title": "Pour mini-game shows a tap animation (showTap) instead of a hold animation (showHold)",
+   "scenario": "Start any pour task (Cook rank 3, Gears rank 2, Moon rank 2, or Colonel Clatter chapter 1). Because instructions are now hidden for the first 6 seconds, the player relies on the hand prompt to learn the gesture. Although showHold is defined on line 636 specifically to depict pressing and holding, it is never called anywhere; TD.pour (line 680) calls showTap(150, 215) instead. A player who taps briefly as shown either pours almost nothing or triggers t.drip right above v.f > 0.04 and immediately scores 'Shy' (0.15) on their first vessel."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 850,
+   "title": "Delayed text help (run.help) can never appear in echo or story mini-games",
+   "scenario": "Start an echo task (Chimes rank 1, Miss Loom chapter 4, Tolliver chapter 2, Long Night festival, or Hour 12) or a story moment and wait more than 6 seconds without touching. stepTask (line 850) computes run.help = run.t > 6 && !(task.tp || task.on && !['belt','tower','squeak','steps'].includes(task.k)). Because TK.echo.init (line 232) and TK.story.init (line 259) both set t.on = 1 at startup and neither is in that exclusion list, run.help stays false indefinitely and the header never shows the delayed instruction line."
+  }
+ ]
+}
