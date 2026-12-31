@@ -1,0 +1,948 @@
+--- base/index.html
++++ game/index.html
+@@ -38,7 +38,7 @@
+ #reveal{position:absolute;left:12px;right:12px;top:calc(142px + env(safe-area-inset-top,0px));min-height:92px;max-height:150px;background:var(--pan);border:3px solid var(--rc,var(--amber));border-radius:20px;padding:10px 14px;display:flex;gap:12px;align-items:center;animation:pop .35s cubic-bezier(.2,1.6,.4,1);cursor:pointer;box-shadow:0 0 40px -6px var(--rc,var(--amber))}
+ #reveal img{width:72px;height:72px;flex:none}#reveal small{display:block;color:var(--rc,var(--amber));font-size:13px}#reveal b{font-size:20px;line-height:1.15;display:block}#reveal p{margin:2px 0 0;font-weight:400;font-size:14px;line-height:1.25}
+ #info{max-width:420px;position:absolute;left:12px;right:96px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#1f2549f0;border-radius:18px;padding:10px 14px;pointer-events:none}
+-#info b{font-size:17px}#info p b{font-size:14px}#info p{margin:1px 0 5px;font-weight:400;font-size:14px;color:var(--dim)}#info .c{display:flex;gap:10px;flex-wrap:wrap}#info .c span{display:flex;gap:3px;align-items:center}#info img{width:20px;height:20px}.no{color:var(--coral)}.ok{color:var(--mint)}
++#info b{font-size:17px}#info p b{font-size:14px}#info p{margin:1px 0 5px;font-weight:400;font-size:14px;color:var(--dim)}#info .c{display:flex;gap:10px;flex-wrap:wrap}#info .c span{display:flex;gap:3px;align-items:center}#info img{width:20px;height:20px}#info .c span:first-child img{margin-right:4px}.no{color:var(--coral)}.ok{color:var(--mint)}
+ #rest{position:absolute;left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));min-height:48px;padding:0 16px;border-radius:16px;background:#1f2549e6;border:2px solid #4a5390}
+ #flare{position:absolute;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:72px;height:72px;border-radius:50%;background:#1f2549e6;border:3px solid #4a5390;display:grid;place-items:center;align-content:center;padding:0;font-size:14px;line-height:1.1;color:var(--dim);transition:transform .1s}
+ #flare small{font-size:13px;line-height:1;opacity:.75}.wide #flare{width:84px;height:84px}
+@@ -81,458 +81,460 @@
+ <button id="flare" hidden aria-label="Flare"></button>
+ <div id="sheet" hidden></div></div>
+ <script>{
+-/* SIM: every rule and tuning number lives here, with no drawing and no DOM, so Node can run it alone. */
+-const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,hyp=Math.hypot,near=(a,b,r)=>(a.x-b.x)**2+(a.y-b.y)**2<r*r;
+-const turn=(a,b)=>{let d=(b-a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d};
+-const T={
+-  edge:[0,430,800,1120,1420,1420],          /* how far you can walk at each fire level */
+-  light:[0,150,170,192,214,238],            /* firelight radius when fully fed */
+-  grow:[0,7,50,110,190,1e9],                 /* wood needed for the next fire level */
+-  day1:72,day:60,night:46,bossNight:62,lastNight:80,nights:6,
+-  drainDay:.5,drainNight:1.62,woodFuel:4,feed:54,camp:165,padR:126,pad:30,
+-  speed:152,walk:.55,bag:10,hp:3,chop:.36,reach:42,
+-  beam:128,cone:.44,charge:100,useHit:8,useDark:2.2,
+-  lastEmber:11,cap:28,flareCost:10,flareR:140,flareHit:1.5,flareWait:5
+-};
+-const REG=[
+-  {id:'pine',n:'Pinewood',d:'Quiet and close to home.',hp:3,logs:3,v:1},
+-  {id:'dell',n:'Glowcap dell',d:'Glowing mushrooms. Puffcaps burst into sticky spores.',hp:4,logs:3,v:2},
+-  {id:'marsh',n:'Reedmarsh',d:'Deep water slows you. Something waits under it.',hp:4,logs:3,v:2},
+-  {id:'frost',n:'Frostpines',d:'Cold air drains your lantern twice as fast.',hp:5,logs:3,v:2},
+-  {id:'stone',n:'Humming stones',d:'The wind pushes you around. Echoes give you away.',hp:5,logs:3,v:2},
+-  {id:'ruin',n:'Lantern ruins',d:'Dark even at noon. Three old lamps wait to be lit.',hp:7,logs:3,v:3}];
+-const FOE={
+-  gloam:{n:'Gloamling',hp:1,v:58,r:13,hit:9,d:'A scrap of night with big eyes. It wants to nap on your fire and put it out.'},
+-  snuf:{n:'Snuffer',hp:.65,v:100,r:10,hit:8,d:'Quick and rude. It blows out lamp posts on the way to the fire.'},
+-  puff:{n:'Puffcap',hp:1,v:88,r:14,d:'A grumpy mushroom. Pop it from far away or its spores will slow you.'},
+-  snap:{n:'Bubblejaw',hp:1.3,v:235,r:15,d:'Hides in the marsh. It lunges, then needs a rest. That is your moment.'},
+-  frost:{n:'Shiverling',hp:1.3,v:62,r:13,d:'Throws snowballs because it wants friends. It is not good at this.'},
+-  echo:{n:'Echo',hp:1.1,v:98,r:13,d:'Circles you, humming. When it pops, the Hush hears it.'},
+-  tall:{n:'Longshade',hp:2.6,v:46,r:16,hit:17,d:'A shadow that forgot to go home. Slow, but it takes a lot of light.'}};
+-const BOSS={
+-  moth:{n:'Mother Moth',hp:8.5,d:'She loves the fire too much and drinks it dry. Shine on her when she lands.'},
+-  bark:{n:'Old Barkback',hp:8.5,d:'A stump as big as a shed. Light only hurts while its eye is open, just after a stomp.'},
+-  thief:{n:'The Candle Thief',hp:5.5,d:'Runs off with your wood. Light slows it down and makes it drop the lot.'}};
+-const EV={
+-  still:{n:'A still night',d:'Nothing but crickets. Mostly.'},
+-  rain:{n:'Rain',d:'The fire burns faster. A tarp helps a lot.'},
+-  fog:{n:'Thick fog',d:'The firelight does not reach as far.'},
+-  swarm:{n:'Gloam parade',d:'Many small gloamlings, all at once.'},
+-  stars:{n:'Falling stars',d:'Stars land in the dark. Dare to fetch them?'},
+-  wind:{n:'Wild wind',d:'The Hush blows harder tonight.'},
+-  moths:{n:'Moth moon',d:'Kind moths bring you glow.'},
+-  ribbon:{n:'Ribbon sky',d:'Every gloamling drops extra glow.'}};
+-/* Characters you rescue. k(b) describes the skill at friendship level b. */
+-const CREW={
+-  pip:{n:'Pip',t:'Sleepwalker in a blanket',k:b=>`Brings ${[6,9,12][b-1]} wood each dawn`,find:'Is it morning already?',lines:['I dreamed I was a log.','Five more minutes.','I found these in my sleep.'],night:'Wake me if it gets loud.'},
+-  june:{n:'Juniper',t:'Cooks everything with cinnamon',k:b=>`Heals a heart every ${[14,11,8][b-1]} seconds in camp`,find:'You look hungry. Lead the way.',lines:['Soup fixes most things.','Taste this. Be honest. Be kind.','Who ate the raisins?'],night:'Hot soup, brave face.'},
+-  marlo:{n:'Marlo',t:'Plays one trumpet song',k:b=>`Toots every ${[9,7.5,6][b-1]} seconds to push gloamlings back`,find:'I played for help. Only owls clapped.',lines:['Want to hear my song?','It is my only song.','That was B flat. I think.'],night:'Cover your ears, team.'},
+-  bram:{n:'Bram',t:'Very big and very shy',k:b=>`Building costs ${[15,22,30][b-1]}% less`,find:'Oh. Hello. I built a chair while waiting.',lines:['Measured it twice.','Sorry about the hammering.','I made you a stool.'],night:'The walls will hold. Probably.'},
+-  tully:{n:'Tully',t:'Never stops running',k:b=>`You move ${[6,9,12][b-1]}% faster`,find:'Race you back! Go!',lines:['I did nine laps.','Sitting is just slow running.','Watch my new jump!'],night:'I can outrun the dark.'},
+-  fitch:{n:'Fitch',t:'Pockets full of screws',k:b=>`Finds ${[4,6,8][b-1]} tin each dawn`,find:'Careful. My compass is also a toaster.',lines:['It only exploded a little.','Do you need this spoon?','I improved your kettle.'],night:'I have a gadget for this. Somewhere.'},
+-  wren:{n:'Wren',t:'Draws maps of everything',k:b=>`Marks lost boxes and opens them ${[30,50,70][b-1]}% faster`,find:'I was not lost. The map was.',lines:['North is that way. Usually.','I named a hill after you.','This smudge is important.'],night:'Every shadow is on my map.'},
+-  odette:{n:'Odette',t:'Talks to the stars',k:b=>`${['One star falls','Two stars fall','Three stars fall'][b-1]} every night`,find:'The stars said you would come.',lines:['That one is called Gerald.','Wish quietly.','Clear skies tonight, I hope.'],night:'Look up. Then look around.'},
+-  sable:{n:'Sable',t:'Grandchild of the lamp keeper',k:b=>`Your lantern is ${[15,22,30][b-1]}% stronger`,find:'You have a lantern. Good. Keep it lit.',lines:['Grandpa lit every lamp here.','The Hush was not always like this.','Light is a kind of promise.'],night:'It hates to be seen.'},
+-  goose:{n:'Captain Honk',t:'A goose. In charge',k:b=>`Chases off a gloamling every ${[6,4.5,3.5][b-1]} seconds`,find:'HONK.',lines:['Honk.','Honk?','(The goose salutes.)'],night:'HONK. HONK.'}};
+-const CID=Object.keys(CREW);
+-/* Camp buildings. c = [wood, tin, glow] per level. */
+-const PAD={
+-  bench:{n:'Workbench',lv:1,e:'Chop faster',c:[[6,0,0],[13,4,0],[24,6,3]]},
+-  pack:{n:'Pack rack',lv:1,e:'Carry 5 more',c:[[6,0,0],[14,4,0],[26,6,2]]},
+-  posts:{n:'Lamp posts',lv:1,e:'Two more posts that hold back the dark',c:[[6,0,3],[10,4,5],[17,6,9]]},
+-  lamp:{n:'Lantern table',lv:2,e:'Stronger, longer lantern',c:[[6,3,4],[13,5,6],[23,9,12]]},
+-  pot:{n:'Stew pot',lv:2,e:'One more heart, and healing in camp',c:[[9,4,0],[20,6,5]]},
+-  tarp:{n:'Fire tarp',lv:2,e:'The fire burns slower, even in rain',c:[[10,3,0],[22,6,0]]},
+-  fence:{n:'Bramble fence',lv:3,e:'Slows everything that creeps in',c:[[16,0,0],[29,6,4]]},
+-  garden:{n:'Glow garden',lv:3,e:'Grows glow each dawn',c:[[10,0,5],[19,5,7]]},
+-  chime:{n:'Wind chimes',lv:3,e:'The Hush stays away longer',c:[[9,6,3],[17,11,6]]},
+-  tower:{n:'Watch tower',lv:4,e:'A lookout that zaps gloamlings',c:[[29,9,6],[43,14,10]]},
+-  beacon:{n:'Great beacon',lv:5,e:'The fire burns at half speed',c:[[58,17,17]]}};
+-const PID=Object.keys(PAD);PID.forEach((k,i)=>{const a=-Math.PI/2+(i*4%11+.5)*TAU/11;PAD[k].x=Math.cos(a)*T.padR;PAD[k].y=Math.sin(a)*T.padR});
+-const ROLE={
+-  camper:{n:'Camper',c:0,d:'A bit of everything. Starts with a spare heart.'},
+-  wood:{n:'Woodcutter',c:40,d:'Chops 35% faster and carries 3 more. Walks a little slower.'},
+-  scout:{n:'Scout',c:90,d:'Moves 12% faster and runs quietly. Carries 2 less.'},
+-  lamp:{n:'Lamplighter',c:140,d:'Wider, stronger lantern. One heart less.'},
+-  tink:{n:'Tinker',c:190,d:'Starts with a workbench, 8 tin and 4 glow. The lantern runs out sooner.'},
+-  fire:{n:'Firekeeper',c:250,d:'The fire burns 18% slower and wood feeds it more. Chops slower.'}};
+-const UP={
+-  glove:{n:'Good gloves',e:'Chop 10% faster',c:[25,90,220]},
+-  sack:{n:'Old rucksack',e:'Carry 2 more',c:[25,90,220]},
+-  store:{n:'Dry store',e:'Start with 5 more wood',c:[20,70,160]},
+-  wick:{n:'Spare wicks',e:'Lantern lasts 15% longer',c:[30,110,240]},
+-  hearth:{n:'Stone hearth',e:'The fire burns 5% slower',c:[45,150,320]},
+-  heart:{n:'Brave heart',e:'One more heart',c:[80,280]},
+-  charm:{n:'Lucky button',e:'Keepsakes turn up 8% more often',c:[40,120,260]},
+-  map:{n:'Old map',e:'Arrows point to lost boxes',c:[70]},
+-  four:{n:'Fourth gift',e:'Choose from four dawn gifts',c:[180]},
+-  tent:{n:'Second tent',e:'Start with two friends instead of one',c:[240]}};
+-const GIFT={
+-  dry:{n:'Dry kindling',e:'Wood feeds the fire 20% more',r:0,m:3},
+-  step:{n:'Long stride',e:'Move 8% faster',r:0,m:3},
+-  deep:{n:'Deep pockets',e:'Carry 4 more',r:0,m:3},
+-  edge:{n:'Sharp edge',e:'Chop 20% faster',r:0,m:3},
+-  wick:{n:'Bright wick',e:'Lantern light is 20% stronger',r:0,m:3},
+-  tank:{n:'Big oil tank',e:'Lantern lasts 35% longer',r:0,m:3},
+-  sock:{n:'Warm socks',e:'One more heart, and heal fully',r:0,m:2},
+-  slow:{n:'Slow burn',e:'The fire burns 10% slower',r:0,m:3},
+-  wide:{n:'Wide glow',e:'Firelight reaches 10% further',r:0,m:2},
+-  pile:{n:'Neighbour’s woodpile',e:'Get 18 wood now',r:0,m:1e9},
+-  tins:{n:'Biscuit tin',e:'Get 7 tin and 4 glow now',r:0,m:1e9},
+-  soft:{n:'Soft slippers',e:'Running makes no noise',r:1,m:1},
+-  back:{n:'Second lantern',e:'A small light shines behind you too',r:1,m:1},
+-  fly:{n:'Firefly friends',e:'Three fireflies circle you and sting gloamlings',r:1,m:2},
+-  toast:{n:'Toasty fire',e:'The fire pops anything that touches it, every 6 seconds',r:1,m:1},
+-  star:{n:'Star magnet',e:'One more star falls each night',r:1,m:2},
+-  ember:{n:'Ember heart',e:'Once, the fire relights itself',r:2,m:1},
+-  sun:{n:'Jar of noon',e:'When the Hush is seen, everything nearby pops',r:2,m:1},
+-  purse:{n:'Handful of sparks',e:'Get 8 sparks',r:0,m:1e9,x:1},
+-  feast:{n:'Big breakfast',e:'All hearts back and a full lantern',r:0,m:1e9,x:1}};
+-const RAR=['Common','Uncommon','Rare','Legendary'],KW=[58,26,12,4];
+-const KEEP=[
+-  ['Acorn whistle','Plays one note. A squirrel always answers.'],['Red mitten','The left one. The right one is still out there.'],['Bent compass','Points at whoever is holding it.'],['Wooden fox','Carved by hand. Warm, somehow.'],
+-  ['Spotted button','Fell off a very small coat.'],['Snail postcard','Wish you were here. Arriving soon.'],['Jar of glow','Never runs out if you say thank you.'],['Crystal toadstool','Rings softly when you tell the truth.'],
+-  ['Paper boat','Still dry. Nobody knows how.'],['Brass hook','Caught one boot and one good story.'],['Reed flute','Frogs know all the words.'],['Pearl lantern','The marsh made it by itself.'],
+-  ['Frozen leaf','It will not melt, even in soup.'],['Knitted hat','Fits everyone. Suspicious.'],['Ice marble','There is a tiny storm inside.'],['Snow globe','It shows this forest. You are in it.'],
+-  ['Kite tail','Tully says it is not theirs. It is theirs.'],['Humming pebble','Hums louder near friends.'],['Stone knight','From a very old game of chess.'],['Wind bell','Rings just before something nice.'],
+-  ['Lamp key','Opens every lamp in the forest but one.'],['Faded photo','A keeper, and a tall friend made of moonlight.'],['Moon coin','Heads: a moon. Tails: also a moon.'],['Keeper’s diary','“It gave its light away so we could get home.”']
+-].map(([n,d],i)=>({n,d,g:i>>2,r:i%4}));
+-const SETB=['Chop 5% faster','Lantern lasts 10% longer','Water no longer slows you','Cold no longer drains your lantern','Move 4% faster','Firelight reaches 5% further'];
+-const NOTE={
+-  see:['It has two pale eyes','The Hush stands where the light ends and watches.'],
+-  shine:['It hates to be seen','Hold your lantern on it for about a second and it runs.'],
+-  gust:['It blows on the fire','If you leave it alone it breathes out, and the fire shrinks.'],
+-  hunt:['It hears running','In the dark, running feet call it. Walking slowly does not.'],
+-  lost:['It forgets','Stand still or walk softly and it loses you.'],
+-  catch:['It only wants the light','It empties your lantern and slips away. It never hurts anyone.'],
+-  final:['It is missing something','On the last night it steps into the light. There is a hole where its glow should be.'],
+-  truth:['It was the first lamp','The Hush gave its light away long ago. You gave it back.']};
+-const HEART={moth:'Silver wick',bark:'Amber glass',thief:'Brass frame',ruin:'First flame'};
+-const TRAIL=[
+-  {n:'Quiet woods',d:'Six nights. A good place to start, and gentler until your first win.'},{n:'Whispering woods',d:'The Hush visits more often.'},
+-  {n:'Restless woods',d:'Snuffers and longshades come early.'},{n:'Howling woods',d:'Two kinds of night at once.'},{n:'Deepest dark',d:'Everything is stronger. Good luck.'}];
+-const FEAT=[
+-  ['trees','Fell %n {tree|trees}',[20,60,150,300,500]],['pops','Pop %n night creatures',[15,50,120,240,400]],['hush','Drive back the Hush %n {time|times}',[3,10,25,50,80]],['rescues','Bring %n lost {camper|campers} home',[1,4,8,14,20]],
+-  ['boxes','Open %n lost {box|boxes}',[2,7,15,30,45]],['stars','Catch %n falling {star|stars}',[1,4,8,16,25]],['lamps','Light %n old {lamp|lamps} in the ruins',[1,2,3,6,9]],['wins','See %n final {dawn|dawns}',[1,2,3,5,8]],
+-  ['builds','Build or improve %n {thing|things}',[3,12,30,60,100]],['fire','Grow the fire to level %n',[2,3,4,5]],['boss','Send %n big {visitor|visitors} home',[1,2,3,5,8]],['close','Escape the Hush %n {time|times}',[1,3,6,12,20]],
+-  ['tops','Fully improve %n {building|buildings}',[1,4,8,15,25]],['wood','Feed the fire %n wood',[150,500,1200,2400,4000]],['relit','Bring a cold fire back %n {time|times}',[1,4,8,15,25]],['flares','Pop %n creatures with flares',[3,10,25,50,90]]];
+-const FSP=[5,8,15,25,40];
+-
+-/* ---------- saved progress ---------- */
+-const newSave=()=>({v:1,sp:0,runs:0,up:{},role:'camper',roles:{camper:1},with:[],bond:{},keep:{},kp:0,kr:0,foe:{},ev:{},reg:{},note:{},heart:{},c:{},feat:{},trail:1,open:1,end:0,best:0,mute:0,seen:{},longBest:0});
+-const plural=(t,n)=>t.replace('%n',n).replace(/\{(\w+)\|(\w+)\}/,n===1?'$1':'$2');
+-const count=(s,k,n=1)=>{const S=s.m;S.c[k]=k==='fire'?Math.max(S.c[k]||0,n):(S.c[k]||0)+n;feats(s)};
+-function feats(s){const S=s.m;for(const [k,txt,ns] of FEAT)for(let i=0;i<ns.length;i++){const id=k+i;if(!S.feat[id]&&(S.c[k]||0)>=ns[i]){S.feat[id]=1;S.sp+=FSP[i];say(s,'feat',{n:plural(txt,ns[i]),sp:FSP[i]})}}}
+-const note=(s,k)=>{if(!s.m.note[k]){s.m.note[k]=1;say(s,'note',{k})}};
+-const see=(s,k)=>{if(!s.m.foe[k]){s.m.foe[k]=1;say(s,'foe',{k})}};
+-const setDone=(S,g)=>[0,1,2,3].every(i=>S.keep[g*4+i]);
+-const pieces=S=>Object.keys(HEART).filter(k=>S.heart[k]).length;
+-
+-/* ---------- a run ---------- */
+-/* how hard each trail really is, and how gentle the first one is: full help until the first win, a little after */
+-const TLV=[0,1,1.9,2.6,3,3.3],tl=s=>TLV[s.trail]||1;
+-const EZ={first:1,later:.55,drain:.08,burn:.1,ember:14,spawn:.08,last:.38};
+-const ez=s=>(s.ez||0)*(s.phase==='night'&&s.day>=T.nights?EZ.last:1);
+-const say=(s,k,o)=>{if(s.ev.length<80)s.ev.push(Object.assign({ev:k},o))};
+-function rnd(s){let t=s.rs=(s.rs+0x6D2B79F5)|0;t=Math.imul(t^t>>>15,1|t);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}
+-const rr=(s,a,b)=>a+rnd(s)*(b-a),pick=(s,a)=>a[rnd(s)*a.length|0];
+-function regionAt(s,x,y){const r=hyp(x,y);if(r<T.edge[1])return 0;const a=Math.atan2(y,x)-s.rot;if(r<T.edge[2])return Math.sin(a)>0?1:2;if(r<T.edge[3])return Math.cos(a)>0?3:4;return 5}
+-let GRID=new Map();const GS=120,gk=(x,y)=>Math.floor(x/GS)*4096+Math.floor(y/GS);
+-function buildGrid(s){GRID=new Map();s.trees.forEach(t=>{const k=gk(t.x,t.y);let a=GRID.get(k);if(!a)GRID.set(k,a=[]);a.push(t)})}
+-function treesNear(x,y,r,f){for(let i=Math.floor((x-r)/GS);i<=Math.floor((x+r)/GS);i++)for(let j=Math.floor((y-r)/GS);j<=Math.floor((y+r)/GS);j++){const a=GRID.get(i*4096+j);if(a)for(const t of a)f(t)}}
+-function spot(s,r0,r1,gap=0){for(let i=0;i<60;i++){const a=rnd(s)*TAU,r=Math.sqrt(rr(s,r0*r0,r1*r1)),x=Math.cos(a)*r,y=Math.sin(a)*r;let ok=true;treesNear(x,y,34,t=>{if(near(t,{x,y},34))ok=false});if(gap&&ok)for(const o of [...s.box,...s.lost,...s.old])if(near(o,{x,y},gap)){ok=false;break}if(ok)return{x,y}}const a=rnd(s)*TAU,r=(r0+r1)/2;return{x:Math.cos(a)*r,y:Math.sin(a)*r}}
+-
+-function newRun(S,seed,long){
+-  const s={v:1,m:S,seed,rs:seed|0,rot:0,mode:'play',long:long?1:0,trail:long?3:S.trail,role:S.role,first:S.runs?0:1,ez:long||S.trail>1?0:S.c.wins?EZ.later:EZ.first,t:0,day:1,phase:'day',pt:T.day1,pd:T.day1,evs:['still'],ev:[],
+-    fire:{lv:1,fuel:14,grow:0,out:0},st:[0,0,0],bag:[],p:{x:0,y:86,vx:0,vy:0,f:-Math.PI/2,aim:-Math.PI/2,hp:3,ch:100,inv:0,slow:0,noise:0,chop:0,on:0,heal:0},
+-    trees:[],items:[],box:[],lost:[],old:[],ponds:[],rocks:[],en:[],pr:[],cl:[],crew:[],follow:null,pads:{},posts:[],hush:{st:'off',x:0,y:-900,a:0,t:0,seen:0,gust:0},boss:null,
+-    gifts:{},offer:null,sp:0,log:{},spawn:0,starT:0,combo:0,comboT:0,tick:{},pop:0,rush:0,tut:0,used:[],stat:{faint:0,felled:0,pops:0,hush:0,resc:0,boss:0,blown:0},wind:0,hint:0};
+-  s.rot=rnd(s)*TAU;GRID=new Map();
+-  for(const k of PID)s.pads[k]={lv:0,paid:[0,0,0]};
+-  const tree=(x,y)=>{const g=regionAt(s,x,y),t={x:Math.round(x),y:Math.round(y),g,hp:REG[g].hp,z:Math.round(rr(s,.85,1.2)*100)/100};s.trees.push(t);const k=gk(t.x,t.y);if(!GRID.has(k))GRID.set(k,[]);GRID.get(k).push(t)};
+-  for(const [x,y] of [[-150,215],[-95,262],[128,240],[190,196],[20,292],[-215,150],[75,318],[-40,330]])tree(x,y);
+-  const fill=(r0,r1,n,gap)=>{for(let i=0;i<n*6&&n>0;i++){const a=rnd(s)*TAU,r=Math.sqrt(rr(s,r0*r0,r1*r1)),x=Math.cos(a)*r,y=Math.sin(a)*r;let ok=true;treesNear(x,y,gap,t=>{if(near(t,{x,y},gap))ok=false});if(ok){tree(x,y);n--}}};
+-  fill(262,425,62,44);fill(440,795,170,52);fill(810,1115,190,58);fill(1130,1410,170,66);
+-  for(let i=0;i<13;i++){for(let n=0;n<40;n++){const a=s.rot+Math.PI+rnd(s)*Math.PI,r=rr(s,520,720),x=Math.cos(a)*r,y=Math.sin(a)*r,q=rr(s,42,74);if(s.ponds.every(o=>!near(o,{x,y},o.r+q+26))){s.ponds.push({x,y,r:q});break}}}
+-  for(let i=0;i<26;i++){const a=s.rot+Math.PI/2+rnd(s)*Math.PI,r=rr(s,850,1090);s.rocks.push({x:Math.cos(a)*r,y:Math.sin(a)*r,r:rr(s,16,28)})}
+-  s.trees=s.trees.filter(t=>s.ponds.every(o=>!near(o,t,o.r+6))&&s.rocks.every(o=>!near(o,t,o.r+16)));buildGrid(s);
+-  for(let i=0;i<3;i++){const a=s.rot+i*TAU/3+rr(s,-.4,.4),r=rr(s,1240,1340);s.old.push({x:Math.cos(a)*r,y:Math.sin(a)*r,lit:0,p:0})}
+-  /* lost campers: one per ring, new faces first */
+-  const free=CID.filter(k=>!S.with.includes(k)),fresh_=free.filter(k=>!S.bond[k]),known=free.filter(k=>S.bond[k]);
+-  const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(s)*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+-  shuf(fresh_);shuf(known);let order=S.runs?[...fresh_.slice(0,2),...known,...fresh_.slice(2)].slice(0,3):['pip','marlo','june'];
+-  [[300,390],[600,740],[880,1060]].forEach(([a,b],i)=>{if(!order[i])return;const o=i===0&&s.first?{x:-250,y:-235}:spot(s,a,b,120);s.lost.push({...o,id:order[i],ring:i+1,got:0,p:0});if(i)guard(s,o,i)});
+-  box(s,1);for(let i=0;i<3;i++)box(s,2);for(let i=0;i<3;i++)box(s,3);for(let i=0;i<4;i++)box(s,4);
+-  stock(s,1);
+-  /* the nights: one kind each, a big visitor on night 3, the Hush on night 6 */
+-  const pool=shuf(['rain','fog','swarm','wind','ribbon']),nice=shuf(['stars','moths']);s.plan=['still',nice[0],'boss',pool[0],pool[1],'final'];
+-  if(s.trail>=4){s.plan2=[null,pool[2],null,pool[3],pool[4],null]}
+-  const bs=['moth','bark','thief'],miss=bs.find(k=>!S.heart[k]);s.bossId=s.trail<4&&!S.heart[bs[s.trail-1]]?bs[s.trail-1]:s.trail>3&&miss?miss:pick(s,bs);
+-  s.st[0]=(S.up.store||0)*5;
+-  if(s.role==='tink'){s.pads.bench.lv=1;s.st[1]=8;s.st[2]=4}
+-  for(const k of S.with){s.crew.push({id:k})}
+-  s.bag=s.first?[[0,1],[0,1],[0,1],[0,1]]:[[0,1],[0,1],[0,1],[0,1],[0,1],[0,1]];
+-  derive(s);s.p.hp=s.d.hp;s.p.ch=s.d.ch;feats(s);return s}
+-function guard(s,o,ring){const g=regionAt(s,o.x,o.y),k=['gloam','puff','snap','frost','echo','tall'][g],n=ring>=3?2:ring;for(let i=0;i<n;i++){const a=rnd(s)*TAU;foe(s,k,o.x+Math.cos(a)*48,o.y+Math.sin(a)*48,1)}}
+-function foe(s,k,x,y,g){const f=FOE[k],h=f.hp*(g?1:1+.06*(s.day-1))*(1+.2*(tl(s)-1));const e={k,x,y,hp:h,mx:h,a:rnd(s)*TAU,t:rnd(s)*2,lit:0,st:0};if(g){e.g=1;e.hx=x;e.hy=y}s.en.push(e);return e}
+-function box(s,ring){const o=spot(s,ring===1?290:T.edge[ring-1]+60,T.edge[ring]-50,120);s.box.push({...o,ring,p:0});if(ring>1)guard(s,o,ring-1)}
+-/* scattered things to pick up: 1 tin, 2 glow, 3 berries */
+-function stock(s,k){const want=[[1,1,7],[3,1,3],[1,2,12],[2,2,14],[3,2,4],[1,3,14],[2,3,6],[3,3,4],[1,4,16],[2,4,8],[3,4,4]];
+-  for(const [it,ring,n] of want){let have=0;for(const i of s.items)if(i.k===it&&i.ring===ring)have++;for(let i=have;i<Math.ceil(n*k);i++){let o;for(let q=0;q<12;q++){o=spot(s,ring===1?235:T.edge[ring-1]+15,T.edge[ring]-20);const g=regionAt(s,o.x,o.y);if(it!==2||g===1||g===5||g===2)break}s.items.push({...o,k:it,ring})}}}
+-const bondLv=(S,k)=>clamp(1+((S.bond[k]||1)>=3)+((S.bond[k]||1)>=7),1,3);
+-const has=(s,k)=>{for(const c of s.crew)if(c.id===k)return bondLv(s.m,k);return 0};
+-function derive(s){
+-  const S=s.m,g=s.gifts,P=k=>s.pads[k].lv,U=k=>S.up[k]||0,G=k=>g[k]||0,r=s.role,B=(k,a)=>{const b=has(s,k);return b?a[b-1]:0},Q=i=>setDone(S,i)?1:0;
+-  s.d={
+-    chop:(1+.3*P('bench'))*(1+.1*U('glove'))*(1+.2*G('edge'))*(r==='wood'?1.35:r==='fire'?.88:1)*(1+.05*Q(0)),
+-    bag:T.bag+5*P('pack')+2*U('sack')+4*G('deep')+(r==='wood'?3:r==='scout'?-2:0),
+-    spd:T.speed*(1+.08*G('step'))*(1+B('tully',[.06,.09,.12]))*(r==='scout'?1.12:r==='wood'?.96:1)*(1+.04*Q(4)),
+-    hp:T.hp+P('pot')+U('heart')+G('sock')+(r==='camper'?1:r==='lamp'?-1:0),
+-    pow:(1+.22*P('lamp'))*(1+.2*G('wick'))*(1+B('sable',[.15,.22,.3]))*(r==='lamp'?1.2:1),
+-    len:T.beam*(1+.1*P('lamp'))*(r==='lamp'?1.08:1),cone:T.cone*(r==='lamp'?1.3:1),
+-    ch:T.charge*(1+.15*U('wick'))*(1+.35*G('tank'))*(r==='tink'?.8:1)*(1+.1*Q(1)),
+-    drain:(1-.14*P('tarp'))*(1-.05*U('hearth'))*Math.pow(.9,G('slow'))*(r==='fire'?.82:1)*(P('beacon')?.5:1),
+-    feed:T.woodFuel*(1+.2*G('dry'))*(r==='fire'?1.15:1),
+-    light:(1+.1*G('wide'))*(1+.05*Q(5)),
+-    cost:1-B('bram',[.15,.22,.3]),quiet:r==='scout'||G('soft')>0,dry:Q(2),warm:Q(3)}
+-  while(s.posts.length<P('posts')*2){const i=s.posts.length,a=[.35,3.5,1.9,5.05,1.12,4.25][i];s.posts.push({x:Math.cos(a)*200,y:Math.sin(a)*200,on:1})}
+-  s.p.hp=Math.min(s.p.hp,s.d.hp)}
+-const isEv=(s,k)=>s.phase==='night'&&s.evs.includes(k);
+-function lightR(s){const f=s.fire;if(f.fuel<=0)return 46;return T.light[f.lv]*(.5+.5*clamp(f.fuel/70,0,1))*s.d.light*(isEv(s,'fog')?.8:1)*(s.dim||1)}
+-function lit(s,x,y){const R=lightR(s);if(x*x+y*y<R*R)return true;for(const p of s.posts)if(p.on&&(x-p.x)**2+(y-p.y)**2<3600)return true;return false}
+-const cost=(s,k)=>{const c=PAD[k].c[s.pads[k].lv];return c&&c.map(v=>Math.ceil(v*s.d.cost))};
+-const padOpen=(s,k)=>s.fire.lv>=PAD[k].lv&&s.pads[k].lv<PAD[k].c.length;
+-const canBuild=(s,k)=>{if(!padOpen(s,k))return false;const c=cost(s,k),q=s.pads[k].paid;return c.every((v,i)=>v-q[i]<=s.st[i])};
+-/* each time the fire goes out, the embers last less long */
+-const emberT=s=>Math.max(6,T.lastEmber-2*((s.relit||1)-1))+EZ.ember*ez(s);
+-const gentle=s=>s.first&&s.day===1;
+-function burn(s,n,why,x,y){n*=1-EZ.burn*ez(s);if(gentle(s))n*=.5;s.fire.fuel=Math.max(gentle(s)?14:0,s.fire.fuel-n);say(s,'burn',{n:Math.round(n),why,x,y})}
+-function shove(s,x,y){const p=s.p,a=Math.atan2(p.y-y,p.x-x);p.inv=1.5;p.vx=Math.cos(a)*330;p.vy=Math.sin(a)*330}
+-function hurt(s,x,y,why){const p=s.p;if(p.inv>0)return false;p.hp--;p.inv=1.5;const a=Math.atan2(p.y-y,p.x-x);p.vx=Math.cos(a)*330;p.vy=Math.sin(a)*330;say(s,'hurt',{why});if(p.hp<=0)faint(s);return true}
+-function faint(s){const p=s.p;s.stat.faint++;if(s.bag.length)s.items.push({x:p.x,y:p.y,k:9,bag:s.bag,ring:0});s.bag=[];if(s.follow!=null){const l=s.lost[s.follow];l.got=0;l.p=0;s.follow=null}
+-  say(s,'faint',{x:p.x,y:p.y});p.x=0;p.y=72;p.vx=p.vy=0;p.hp=Math.max(1,Math.ceil(s.d.hp/2));p.inv=2.5;p.slow=0;burn(s,14,'faint',0,0);if(s.hush.st==='hunt'){s.hush.st='away';s.hush.t=6}}
+-function gain(s,k,v,n,x,y){let g=0;for(let i=0;i<n&&s.bag.length<s.d.bag;i++){s.bag.push([k,v]);g++}if(g)say(s,'get',{k:k,n:g,v,x,y});return g}
+-function keepsake(s,g,x,y,sure){const S=s.m;S.kp++;const p=.34+.08*(S.up.charm||0);if(!sure&&S.kp<3&&rnd(s)>p)return null;S.kp=0;S.kr++;
+-  let r=0,q=rnd(s)*100;while(r<3&&(q-=KW[r])>=0)r++;if(S.kr>=6&&r<2)r=2;if(r>=2)S.kr=0;
+-  if(g<0)g=rnd(s)*6|0;const id=g*4+r,dup=!!S.keep[id];S.keep[id]=(S.keep[id]||0)+1;if(dup)s.sp+=2+r*3;const set=!dup&&setDone(S,g);if(set)derive(s);say(s,'keep',{id,dup,sp:2+r*3,x,y,set});return id}
+-function popFoe(s,e,i,by){s.en.splice(i,1);s.stat.pops++;s.combo=s.comboT>0?s.combo+1:1;s.comboT=3.2;const gl=(e.k==='tall'?3:1)*(isEv(s,'ribbon')?2:1)+(s.combo%5===0?2:0);
+-  s.st[2]+=gl;see(s,e.k);say(s,'pop',{x:e.x,y:e.y,t:e.k,c:s.combo,g:gl,by});count(s,'pops');
+-  if(e.k==='puff')s.cl.push({x:e.x,y:e.y,t:3,r:46});if(e.k==='echo'){s.p.noise=1.2;s.hush.hx=e.x;s.hush.hy=e.y}}
+-
+-function endDay(s){s.phase='night';const n=s.day,i=(n-1)%6;let k=s.plan[i];if(s.long&&n>5){k=n%3===0?'boss':pick(s,['rain','fog','swarm','wind','ribbon','stars','moths'])}
+-  s.evs=[k==='boss'||k==='final'?'still':k];if(s.plan2&&s.plan2[i])s.evs.push(s.plan2[i]);if(s.long&&n>9)s.evs.push(pick(s,['rain','fog','swarm','wind']));
+-  s.pd=s.pt=k==='boss'?T.bossNight:k==='final'&&!s.long?T.lastNight:T.night;s.low=99;s.outs=0;s.spawn=k==='final'?5:n===1?5:4;s.starT=6;s.starN=(isEv(s,'stars')?5:0)+has(s,'odette')+(s.gifts.star||0);s.posts.forEach(p=>p.on=1);
+-  const h=s.hush;h.st='away';h.fin=0;h.seen=0;h.t=n===1?(s.first?15:12):k==='final'?3:k==='boss'?24:7;h.x=0;h.y=-1200;
+-  if(k==='boss')newBoss(s,s.long&&n>3?pick(s,['moth','bark','thief']):s.bossId);
+-  if(k==='final'&&!s.long){h.fin=1;h.fh=2.6+.5*s.trail;h.fm=h.fh}
+-  for(const e of s.evs)s.m.ev[e]=1;say(s,'night',{n,k,evs:s.evs})}
+-function newBoss(s,id){const a=rnd(s)*TAU,h=BOSS[id].hp*(1+.22*(tl(s)-1))*(s.long?1+.12*(s.day-3):1);s.boss={id,x:Math.cos(a)*420,y:Math.sin(a)*420,a,hp:h,mx:h,st:'in',t:0,q:0,carry:0,lit:0,ring:0};s.m.foe[id]=1;say(s,'boss',{id})}
+-function dawn(s){
+-  if(s.due){s.sp+=s.due;s.due=0}
+-  s.log.nights=(s.log.nights||0)+1;s.m.best=Math.max(s.m.best,s.day);if(s.long)s.m.longBest=Math.max(s.m.longBest,s.day);
+-  for(const e of s.en)if(!e.g)say(s,'fade',{x:e.x,y:e.y});s.en=s.en.filter(e=>e.g);giveBack(s,s.boss);s.boss=null;s.pr=[];s.hush.st='off';s.dim=1;
+-  s.items=s.items.filter(i=>i.k!==4);s.p.hp=Math.min(s.d.hp,s.p.hp+1);s.p.ch=s.d.ch;
+-  if(!s.long&&s.day>=T.nights)return win(s,0);
+-  const close=s.low<16&&s.day>1;s.day++;s.phase='day';s.pt=s.pd=T.day;s.evs=['still'];
+-  const w=has(s,'pip'),f=has(s,'fitch'),q=[0,0,0];if(w)q[0]+=[6,9,12][w-1];if(f)q[1]+=[4,6,8][f-1];q[2]+=s.pads.garden.lv*5;for(let i=0;i<3;i++)s.st[i]+=q[i];
+-  for(const t of s.trees)if(t.hp<=0&&rnd(s)<.7&&!near(t,s.p,40))t.hp=REG[t.g].hp;
+-  stock(s,.8);for(let r=1;r<=4;r++){const n=s.box.filter(b=>b.ring===r).length;if(n<(r===1?1:2))box(s,r)}
+-  offer(s);s.mode='gift';say(s,'dawn',{q,n:s.day-1,close})}
+-function offer(s){const n=s.m.up.four?4:3,o=[];const rares=Object.keys(GIFT).some(k=>GIFT[k].r===1&&(s.gifts[k]||0)<GIFT[k].m);for(let i=0;i<90&&o.length<n;i++){const z=rnd(s),r=z<.06?2:z<.3||s.dry>=2&&!o.length&&rares?1:0,l=Object.keys(GIFT).filter(k=>GIFT[k].r===r&&!o.includes(k)&&!GIFT[k].x&&(s.gifts[k]||0)<GIFT[k].m);if(l.length)o.push(pick(s,l))}
+-  /* when everything rare or useful is taken there is still something to choose */
+-  const left=Object.keys(GIFT).filter(k=>GIFT[k].r&&(s.gifts[k]||0)<GIFT[k].m&&!o.includes(k));for(const k of [...(s.dry>=2&&!o.some(k=>GIFT[k].r)?left:[]),'purse','feast','pile','tins'])if(o.length<n&&!o.includes(k))o.push(k);s.dry=o.some(k=>GIFT[k].r)?0:(s.dry||0)+1;s.offer=o}
+-function takeGift(s,i){const k=s.offer&&s.offer[i];if(!k||s.mode!=='gift')return;s.gifts[k]=(s.gifts[k]||0)+1;if(k==='pile')s.st[0]+=18;if(k==='tins'){s.st[1]+=7;s.st[2]+=4}if(k==='purse')s.sp+=8;if(k==='feast'){s.p.hp=s.d.hp;s.p.ch=s.d.ch;s.p.dry=0}derive(s);if(k==='sock')s.p.hp=s.d.hp;if(k==='tank')s.p.ch=s.d.ch;s.offer=null;s.mode='play';say(s,'gift',{id:k})}
+-function win(s,truth){if(s.mode==='won')return;s.mode='won';s.truth=truth;s.m.c.wins=(s.m.c.wins||0);count(s,'wins');if(truth){s.log.nights=(s.log.nights||0)+1;s.m.end=1;note(s,'truth')}if(s.trail>=s.m.open&&s.trail<5&&!s.long){s.m.open=s.trail+1;s.newTrail=1;s.m.trail=s.m.open}say(s,'won',{truth})}
+-/* what a finished run is worth */
+-function tally(s){const n=s.log.nights||0,r=[['Nights lasted',n,n*5],['Campers brought home',s.stat.resc,s.stat.resc*6],['Fire level',s.fire.lv,(s.fire.lv-1)*2],['Hush driven back',s.stat.hush,Math.min(20,s.stat.hush)],['Found on the way','',s.sp]];
+-  if(s.stat.boss)r.push(['Big visitors',s.stat.boss,s.stat.boss*12]);if(s.mode==='won')r.push([s.truth?'The light returned':'The final dawn','',s.truth?150:25]);const m=1+.25*(s.trail-1);let sum=0;for(const q of r)sum+=q[2];return{rows:r,mult:m,total:Math.round(sum*m)}}
+-function bank(s){if(s.banked)return 0;s.banked=1;const t=tally(s).total;s.m.sp+=t;if(t||s.log.nights||s.fire.lv>1)s.m.runs++;return t}
+-
+-function step(s,ix,iy,dt){
+-  if(s.mode!=='play')return;
+-  const p=s.p,d=s.d,f=s.fire,night=s.phase==='night';s.t+=dt;
+-  /* clock */
+-  const old=s.pt;s.pt-=dt;if(!night&&old>12&&s.pt<=12)say(s,'dusk',{});
+-  if(s.pt<=0){if(night){dawn(s);return}endDay(s)}
+-  const R=lightR(s),pd=hyp(p.x,p.y),inCamp=pd<T.camp;
+-  /* moving */
+-  const g=regionAt(s,p.x,p.y);if(s.reg!==g){s.reg=g;const nw=!s.m.reg[REG[g].id];s.m.reg[REG[g].id]=1;say(s,'region',{g,nw})}
+-  let im=hyp(ix,iy);if(im>1){ix/=im;iy/=im;im=1}
+-  let wet=false;if(!d.dry&&g===2)for(const o of s.ponds)if(near(o,p,o.r-6))wet=true;s.wet=wet;
+-  let v=d.spd*(1-.12*Math.min(1,s.bag.length/d.bag))*(wet?.52:1)*(p.slow>0?.58:1);for(const c of s.cl)if(near(c,p,c.r))v*=.6;
+-  const kf=1-Math.exp(-(p.inv>1.2?4:13)*dt);p.vx+=(ix*v-p.vx)*kf;p.vy+=(iy*v-p.vy)*kf;
+-  if(g===4){s.wind=Math.sin(s.t*.5)*Math.max(0,Math.sin(s.t*1.7))*46;p.x+=s.wind*dt}else s.wind=0;
+-  p.x+=p.vx*dt;p.y+=p.vy*dt;if(im>.08)p.f=Math.atan2(iy,ix);p.inv=Math.max(0,p.inv-dt);p.slow=Math.max(0,p.slow-dt);
+-  treesNear(p.x,p.y,26,t=>{if(t.hp<=0)return;const x=p.x-t.x,y=p.y-t.y,q=hyp(x,y)||1;if(q<21){p.x=t.x+x/q*21;p.y=t.y+y/q*21}});
+-  if(g===4)for(const o of s.rocks){const x=p.x-o.x,y=p.y-o.y,q=hyp(x,y)||1,m=o.r+10;if(q<m){p.x=o.x+x/q*m;p.y=o.y+y/q*m}}
+-  {/* the stone ring is solid */const a=35+2.4*f.lv,b=a*.7,q=hyp(p.x/a,p.y/b);if(q<1){if(q<.01){p.x=0;p.y=b}else{p.x/=q;p.y/=q}}}
+-  const E=T.edge[f.lv]-14,q0=hyp(p.x,p.y);if(q0>E){p.x*=E/q0;p.y*=E/q0;if(s.hint<=0){s.hint=4;say(s,'edge',{})}}s.hint-=dt;
+-  /* noise only matters in the dark */
+-  const inLight=lit(s,p.x,p.y);s.safe=inLight;p.noise=Math.max(0,p.noise-dt);if(night&&!inLight&&im>T.walk&&!d.quiet)p.noise=.35;
+-  /* chop the nearest tree */
+-  let near1=null,nd=T.reach;if(pd>150&&s.bag.length<d.bag)treesNear(p.x,p.y,T.reach,t=>{if(t.hp>0){const q=hyp(t.x-p.x,t.y-p.y);if(q<nd){nd=q;near1=t}}});
+-  s.ct=near1?1:0;if(near1){p.tx=near1.x;p.ty=near1.y;p.chop-=dt*d.chop;if(p.chop<=0){p.chop=T.chop;near1.hp--;if(night&&!d.quiet)p.noise=.6;
+-    if(near1.hp<=0){near1.hp=0;const G=REG[near1.g];s.stat.felled++;count(s,'trees');say(s,'fell',{x:near1.x,y:near1.y,g:near1.g});gain(s,0,G.v,G.logs,near1.x,near1.y);s.tr=(s.tr||0)+1;if(s.tr>=9||rnd(s)<.09){s.tr=0;let k=rnd(s)*3|0;if(k===1&&p.hp>=d.hp)k=2;if(k===0)s.st[2]+=3;else if(k===1)p.hp++;else s.sp+=1;say(s,'treat',{k,x:near1.x,y:near1.y})}if(s.bag.length>=d.bag)say(s,'full',{})}else say(s,'hit',{x:near1.x,y:near1.y,g:near1.g})}}else p.chop=Math.min(p.chop,.12);
+-  /* pick things up */
+-  for(let i=s.items.length-1;i>=0;i--){const o=s.items[i];if(Math.abs(o.x-p.x)>60||Math.abs(o.y-p.y)>60)continue;const q=hyp(o.x-p.x,o.y-p.y);if(q>32)continue;
+-    if(o.k===1||o.k===2){if(gain(s,o.k,1,o.ring>1?2:1,o.x,o.y))s.items.splice(i,1)}
+-    else if(o.k===3){if(p.hp<d.hp){p.hp++;s.items.splice(i,1);say(s,'heal',{x:o.x,y:o.y})}else if(!(s.tick.berry>s.t)){s.tick.berry=s.t+9;say(s,'ripe',{x:o.x,y:o.y})}}
+-    else if(o.k===4){s.items.splice(i,1);s.sp+=4;s.st[2]+=3;count(s,'stars');say(s,'star',{x:o.x,y:o.y});keepsake(s,-1,o.x,o.y)}
+-    else if(o.k===9){s.bag=s.bag.concat(o.bag).slice(0,d.bag);s.items.splice(i,1);say(s,'bagback',{x:o.x,y:o.y})}}
+-  /* lost boxes */
+-  for(let i=s.box.length-1;i>=0;i--){const b=s.box[i];if(near(b,p,40)){b.p+=dt/(1-[0,.3,.5,.7][has(s,'wren')]);if(b.p>.8){s.box.splice(i,1);let kd=rnd(s)*5|0;if(kd===s.lastBox)kd=(kd+1)%5;s.lastBox=kd;const q=[0,0,0];let ex='';if(kd===0){q[1]=3+b.ring*2}else if(kd===1){q[2]=4+b.ring*2;q[1]=1+b.ring}else if(kd===2){q[0]=8+b.ring*5;q[1]=1+b.ring}else if(kd===3){q[1]=1+b.ring;q[2]=b.ring;ex='heart';p.hp=d.hp;p.ch=d.ch}else{q[1]=2+b.ring;ex='spark';s.sp+=3+b.ring}
+-      for(let j=0;j<3;j++)s.st[j]+=q[j];count(s,'boxes');say(s,'box',{x:b.x,y:b.y,q,ex,sp:3+b.ring});keepsake(s,regionAt(s,b.x,b.y),b.x,b.y)}}else b.p=Math.max(0,b.p-dt)}
+-  /* old lamps in the ruins */
+-  if(g===5)for(const o of s.old)if(!o.lit){if(near(o,p,48)){o.p+=dt;if(o.p>2.2){o.lit=1;s.sp+=5;count(s,'lamps');const n=s.old.filter(q=>q.lit).length;say(s,'oldlamp',{x:o.x,y:o.y,n});if(n===3){if(!s.m.heart.ruin&&s.trail>=3)piece(s,'ruin');else s.sp+=20}}}else o.p=Math.max(0,o.p-dt)}
+-  /* rescues */
+-  if(s.follow==null){for(let i=0;i<s.lost.length;i++){const l=s.lost[i];if(!l.got&&near(l,p,46)){l.p+=dt;if(l.p>1){l.got=1;s.follow=i;say(s,'found',{id:l.id,x:l.x,y:l.y})}break}else if(!l.got)l.p=Math.max(0,l.p-dt)}}
+-  else{const l=s.lost[s.follow],q=hyp(l.x-p.x,l.y-p.y);l.wx=l.wx??l.x;l.wy=l.wy??l.y;if(q>30){const w=Math.min(1,(q-30)*6*dt/q);l.x+=(p.x-l.x)*w;l.y+=(p.y-l.y)*w}
+-    if(inCamp&&pd<150){l.got=2;s.follow=null;s.crew.push({id:l.id,x:l.x,y:l.y});const S=s.m,nw=!S.bond[l.id];S.bond[l.id]=(S.bond[l.id]||0)+1;s.stat.resc++;derive(s);count(s,'rescues');say(s,'rescued',{id:l.id,nw,x:l.x,y:l.y})}}
+-  /* bag into the stash */
+-  if(inCamp&&s.bag.length){s.tick.bag=(s.tick.bag||0)-dt;if(s.tick.bag<=0){s.tick.bag=.045;const [k,v]=s.bag.pop();s.st[k]+=v;say(s,'stash',{k,v,left:s.bag.length})}}
+-  /* feed the fire */
+-  s.tick.feed=(s.tick.feed||0)-dt;
+-  if(pd<T.feed&&s.st[0]>0&&s.tick.feed<=0&&!(f.lv>=5&&f.fuel>96)){const n=Math.min(s.st[0],Math.max(1,Math.floor(s.st[0]/18)));s.tick.feed=.1;s.st[0]-=n;const cold=f.fuel<=0;f.fuel=Math.min(100,f.fuel+n*d.feed);f.out=0;say(s,'feed',{n,cold});count(s,'wood',n);if(cold)count(s,'relit');if(s.tut===0)s.tut=1;
+-    if(f.lv<5){f.grow+=n;if(f.grow>=T.grow[f.lv]){f.grow-=T.grow[f.lv];f.lv++;f.fuel=100;if(s.tut<2)s.tut=2;count(s,'fire',f.lv);say(s,'level',{lv:f.lv})}}}
+-  /* build on a pad by standing still on it */
+-  s.on=null;s.by=null;{let bd=62;for(const k of PID)if(f.lv>=PAD[k].lv){const q=hyp(PAD[k].x-p.x,PAD[k].y-p.y);if(q<bd){bd=q;s.by=k}}}for(const k of PID){const b=PAD[k];if(s.fire.lv>=b.lv&&near(b,p,T.pad)){s.on=k;break}}
+-  if(s.on&&im<.2&&padOpen(s,s.on)){const o=s.pads[s.on],c=cost(s,s.on);s.tick.pad=(s.tick.pad||0)-dt;s.dwell=(s.dwell||0)+dt;
+-    if(s.dwell>.25&&s.tick.pad<=0){s.tick.pad=.05;let left=0,moved=0;for(let i=0;i<3;i++){const need=c[i]-o.paid[i];if(need>0&&s.st[i]>0){const n=Math.min(need,s.st[i],Math.max(1,Math.ceil(c[i]/14)));o.paid[i]+=n;s.st[i]-=n;moved++;say(s,'pay',{k:i,id:s.on})}left+=Math.max(0,c[i]-o.paid[i])}
+-      if(left<=0){o.lv++;o.paid=[0,0,0];derive(s);if(s.on==='pot')p.hp=d.hp+1>s.d.hp?s.d.hp:p.hp+1;count(s,'builds');if(o.lv>=PAD[s.on].c.length)count(s,'tops');s.dwell=-.6;say(s,'built',{id:s.on,lv:o.lv})}else if(!moved&&!s.short){s.short=1;say(s,'short',{id:s.on,need:c.map((v,i)=>Math.max(0,v-o.paid[i]-s.st[i]))})}}}
+-  else{s.dwell=0;s.short=0}
+-  /* burning down */
+-  let dr=(night?T.drainNight*(1+.23*(s.day-1)):T.drainDay)*d.drain*(1+.11*(tl(s)-1))*(1+.13*(f.lv-1));if(isEv(s,'rain'))dr*=[1.7,1.25,1][s.pads.tarp.lv];dr*=1-EZ.drain*ez(s);if(s.tut===0)dr=.2;if(night&&s.hush.fin===4)dr=0;
+-  f.fuel=Math.max(gentle(s)?14:0,f.fuel-dr*dt);if(night)s.low=Math.min(s.low??99,f.fuel);
+-  if(f.fuel<=0){if(!f.out){f.out=1e-6;s.outs=1;s.relit=(s.relit||0)+1;say(s,'out',{})}f.out+=dt;if(s.gifts.ember>0&&f.out>1.5){s.gifts.ember=0;s.emberUsed=1;f.fuel=55;f.out=0;say(s,'relight',{})}else if(f.out>emberT(s)){s.mode='over';say(s,'over',{});return}}
+-  /* healing in camp */
+-  if(inCamp&&p.hp<d.hp){const j=has(s,'june'),rate=(j?1/[14,11,8][j-1]:0)+(s.pads.pot.lv?1/(22-6*s.pads.pot.lv):0)+1/40;p.heal+=dt*rate;if(p.heal>=1){p.heal=0;p.hp++;say(s,'heal',{x:p.x,y:p.y})}}
+-  s.comboT-=dt;if(s.tick.flare>0)s.tick.flare-=dt;
+-  beam(s,dt,night,inLight,g);foes(s,dt,night,R);if(night)hush(s,dt,R,inLight);if(s.boss)boss(s,dt,R);if(s.mode!=='play')return;helpers(s,dt,night,R);
+-}
+-function piece(s,k){s.m.heart[k]=1;say(s,'piece',{id:k,n:pieces(s.m)})}
+-const hushHere=h=>h.st==='stalk'||h.st==='hunt'||h.st==='final';
+-function beam(s,dt,night,inLight,g){
+-  const p=s.p,d=s.d;let best=null,bd=d.len+16;const consider=o=>{const q=hyp(o.x-p.x,o.y-p.y);if(q<bd&&Math.abs(turn(p.f,Math.atan2(o.y-p.y,o.x-p.x)))<2){bd=q;best=o}};
+-  for(const e of s.en)if(!(e.k==='snap'&&e.st===0))consider(e);if(s.boss&&s.boss.st!=='gone')consider(s.boss);if(night&&hushHere(s.hush)){const o=bd;bd=d.len+16;const b0=best;best=null;consider(s.hush);if(!best){best=b0;bd=o}}
+-  const want=best?Math.atan2(best.y-p.y,best.x-p.x):p.f;p.aim+=clamp(turn(p.aim,want),-8*dt,8*dt);
+-  if(p.ch>=d.ch*.15)p.dry=0;p.on=p.ch>0&&!p.dry&&(best||(night)||g===5)?1:0;
+-  const cold=g===3&&!d.warm?2:1,pd=hyp(p.x,p.y);let hit=false;
+-  const inCone=(o,back)=>{const q=hyp(o.x-p.x,o.y-p.y);if(q>(back?d.len*.7:d.len)+8)return false;const a=Math.atan2(o.y-p.y,o.x-p.x);return Math.abs(turn(p.aim+(back?Math.PI:0),a))<d.cone+Math.min(.5,10/Math.max(q,1))};
+-  const on=o=>p.on&&(inCone(o)||(s.gifts.back&&inCone(o,1)));
+-  for(let i=s.en.length-1;i>=0;i--){const e=s.en[i];e.lit=0;if(e.k==='snap'&&e.st===0)continue;if(on(e)){e.lit=1;hit=true;e.hp-=d.pow*dt;if(e.hp<=0)popFoe(s,e,i,'beam')}}
+-  const b=s.boss;if(b){b.lit=0;if(b.st!=='gone'&&on(b)){b.lit=1;hit=true;const m=b.id==='bark'?(b.st==='open'?1.5:.12):1;b.hp-=d.pow*dt*m;b.q+=d.pow*dt;if(b.hp<=0)bossDone(s)}}
+-  const h=s.hush;h.lit=0;if(night&&hushHere(h)&&on(h)){h.lit=1;hit=true}
+-  if(p.on)p.ch-=dt*cold*(hit?T.useHit:inLight?0:T.useDark);
+-  p.ch+=dt*(pd<78?55:inLight&&pd<T.camp+40?(hit?0:7):night?0:4);if(p.ch<=0){if(p.on)say(s,'dry',{});p.ch=0;p.dry=1}p.ch=Math.min(p.ch,d.ch)}
+-function foes(s,dt,night,R){
+-  const p=s.p,slowF=[1,.72,.5][s.pads.fence.lv],TF=(1+.15*(tl(s)-1))*(1+.17*Math.max(0,s.day-2));
+-  for(let i=s.cl.length-1;i>=0;i--)if((s.cl[i].t-=dt)<=0)s.cl.splice(i,1);
+-  for(let i=s.pr.length-1;i>=0;i--){const o=s.pr[i];o.x+=o.vx*dt;o.y+=o.vy*dt;o.t-=dt;if(near(o,p,17)){p.slow=2;s.pr.splice(i,1);say(s,'chill',{});hurt(s,o.x,o.y,'frost')}else if(o.t<=0)s.pr.splice(i,1)}
+-  if(night){let n=0;for(const e of s.en)if(!e.g)n++;s.spawn-=dt;
+-    if(s.spawn<=0&&s.pt>4&&n<T.cap&&s.hush.fin!==4){const D=s.day+(tl(s)-1)*.7,sw=isEv(s,'swarm'),a=rnd(s)*TAU,q=rnd(s),k=D>=3.6&&q<.05+.025*D?'tall':D>=2&&q<.42?'snuf':'gloam';const m=sw?3:D>=4?2:1;for(let j=0;j<m;j++){const b=a+(j-(m-1)/2)*.22,r=Math.max(R,190)+150+rnd(s)*40;foe(s,sw&&k==='tall'?'gloam':k,Math.cos(b)*r,Math.sin(b)*r)}
+-      s.spawn=Math.max(.9,(s.day===1?4:4.4-.34*D))*(sw?1.35:1)*(m===2?1.45:1)*(s.boss?1.8:1)*(1+EZ.spawn*ez(s))*rr(s,.8,1.2)}
+-    if(s.starN>0&&(s.starT-=dt)<=0){s.starT=5.5;s.starN--;const a=rnd(s)*TAU,r=Math.min(T.edge[s.fire.lv]-30,R+rr(s,60,170));s.items.push({x:Math.cos(a)*r,y:Math.sin(a)*r,k:4,ring:0});say(s,'fall',{x:Math.cos(a)*r,y:Math.sin(a)*r})}
+-    if(isEv(s,'moths')){s.tick.moth=(s.tick.moth||0)+dt;if(s.tick.moth>3.5){s.tick.moth=0;s.st[2]++;say(s,'moth',{})}}}
+-  for(let i=s.en.length-1;i>=0;i--){const e=s.en[i],F=FOE[e.k];let dx=p.x-e.x,dy=p.y-e.y,q=hyp(dx,dy)||1;if(e.g&&q>520)continue;e.t+=dt;
+-    if(q<170)see(s,e.k);let v=F.v*(e.lit?.4:1),tx=0,ty=0,chase=true;
+-    if(e.g){const far=hyp(e.x-e.hx,e.y-e.hy);if(q<138&&far<210&&!e.back&&!(s.safe&&night)){tx=p.x;ty=p.y;e.mad=1}else{e.mad=0;if(far>14){tx=e.hx;ty=e.hy;e.back=far>40}else{e.back=0;v=0}}}
+-    else if(!s.safe&&q<150){tx=p.x;ty=p.y}
+-    else{const r=hyp(e.x,e.y);if(e.k==='snuf'){for(const o of s.posts)if(o.on&&near(o,e,90)){tx=o.x;ty=o.y;if(near(o,e,16)){o.on=0;say(s,'snuff',{x:o.x,y:o.y})}break}}
+-      if(r<R)v*=.62*slowF;for(const o of s.posts)if(o.on&&near(o,e,60)){v*=.55;e.hp-=.32*dt}
+-      if(e.hp<=0){popFoe(s,e,i,'post');continue}
+-      if(r<30){if(s.gifts.toast&&(s.tick.toast||0)<=0){s.tick.toast=6;popFoe(s,e,i,'fire')}else{burn(s,F.hit*TF,e.k,e.x,e.y);s.en.splice(i,1);s.stat.blown++}continue}}
+-    if(e.k==='puff')v*=Math.max(0,Math.sin(e.t*7))*1.7;
+-    if(e.k==='snap'){if(e.st===0){v=0;if(e.g&&q<98&&!(s.safe&&night)){e.st=1;e.t=0;e.dx=dx/q;e.dy=dy/q;say(s,'lunge',{x:e.x,y:e.y})}}
+-      else if(e.st===1){v=0;if(e.t>.42){e.x+=e.dx*F.v*dt;e.y+=e.dy*F.v*dt}if(e.t>1){e.st=2;e.t=0}}else{v=0;if(e.t>2){e.st=0}}}
+-    if(e.k==='frost'&&e.mad){if(q<112)v*=-.7;if(e.t>2.5){e.t=0;s.pr.push({x:e.x,y:e.y,vx:dx/q*150,vy:dy/q*150,t:1.6});say(s,'throw',{x:e.x,y:e.y})}}
+-    dx=tx-e.x;dy=ty-e.y;const m=hyp(dx,dy)||1;let ux=dx/m,uy=dy/m;
+-    if(e.k==='echo'&&e.mad){const w=Math.sin(e.t*.8)>.2?.35:1.2,c=ux;ux=ux*(1.2-w*.7)-uy*w;uy=uy*(1.2-w*.7)+c*w;const z=hyp(ux,uy)||1;ux/=z;uy/=z}
+-    else if(e.k==='snuf'){const w=Math.sin(e.t*6)*.7,c=ux;ux-=uy*w;uy+=c*w}
+-    e.x+=ux*v*dt;e.y+=uy*v*dt;if(e.g&&s.phase!=='x'&&hyp(e.x,e.y)<250){e.x=e.hx;e.y=e.hy}
+-    if(near(e,p,F.r+9)&&!(e.k==='snap'&&e.st!==1)&&hurt(s,e.x,e.y,e.k)&&!e.g){e.hp-=.5}}
+-  s.tick.toast=(s.tick.toast||0)-dt}
+-function hush(s,dt,R,inLight){
+-  const h=s.hush,p=s.p,n=s.day,TF=1+.15*(tl(s)-1),dp=hyp(h.x-p.x,h.y-p.y),pa=Math.atan2(p.y,p.x);
+-  const need=(.95+.07*n)*(1+.08*(tl(s)-1))/s.d.pow,wind=isEv(s,'wind')?1.5:1,rest=(8.5+rnd(s)*5)*(1+.35*s.pads.chime.lv)/(1+.13*(tl(s)-1));
+-  if(!inLight&&p.noise>0){h.hx=p.x;h.hy=p.y;h.heard=2.2}else h.heard=(h.heard||0)-dt;
+-  const flee=()=>{h.st='flee';h.t=1;h.seen=0;h.rest=rest};
+-  if(h.fin===4){/* it waits for its missing light */h.st='wait';h.x+=(Math.cos(h.a)*112-h.x)*dt*1.5;h.y+=(Math.sin(h.a)*112-h.y)*dt*1.5;s.pt=Math.max(s.pt,8);if(near(h,p,52)){h.give=(h.give||0)+dt;if(h.give>1.2)win(s,1)}return}
+-  if(h.st==='away'){h.t-=dt;h.lit=0;if(!inLight&&h.heard>0&&h.t<5&&n>1){h.st='hunt';h.x=p.x+Math.cos(pa)*330;h.y=p.y+Math.sin(pa)*330;h.t=0;note(s,'hunt');say(s,'hunt',{});return}
+-    if(h.t<=0){h.st=h.fin?'final':'stalk';h.a=pa+Math.PI+rr(s,-1.7,1.7);h.dir=rnd(s)<.5?-1:1;h.x=Math.cos(h.a)*(R+180);h.y=Math.sin(h.a)*(R+180);h.gust=h.fin?5:n===1?8:6.4-.25*n;h.g0=h.gust;h.seen=0;note(s,h.fin?'final':'see');say(s,'hush',{x:h.x,y:h.y})}return}
+-  if(h.st==='flee'){h.t-=dt;const q=hyp(h.x,h.y)||1;h.x+=h.x/q*320*dt;h.y+=h.y/q*320*dt;if(h.t<=0){h.st='away';h.t=h.rest}return}
+-  if(h.lit){h.seen+=dt;if(h.seen>=need){note(s,'shine');s.stat.hush++;count(s,'hush');s.st[2]+=2;
+-      if(s.gifts.sun)for(let i=s.en.length-1;i>=0;i--)if(near(s.en[i],p,230))popFoe(s,s.en[i],i,'sun');
+-      if(h.st==='hunt')s.sp+=1;
+-      if(h.fin){h.seen=0;h.fh-=need*s.d.pow;const last=h.fh<=0;if(last){h.fin++;h.fh=h.fm;if(h.fin>3){s.dim=1;if(pieces(s.m)>=4&&s.pads.beacon.lv){h.fin=4;h.a=Math.atan2(h.y,h.x);s.en=s.en.filter(e=>e.g);say(s,'wait',{})}else{h.st='off';h.fin=9;s.en=s.en.filter(e=>e.g);s.pt=Math.min(s.pt,3.5);say(s,'beaten',{x:h.x,y:h.y})}return}
+-          s.dim=h.fin===3?.72:1;for(let i=0;i<4+s.trail;i++){const a=i*TAU/(4+s.trail)+rnd(s);foe(s,h.fin===3&&i%2?'snuf':'gloam',Math.cos(a)*(R+190),Math.sin(a)*(R+190))}say(s,'stage',{n:h.fin})}
+-        say(s,'driven',{x:h.x,y:h.y,fin:1});flee();h.rest=last?4:1.6}
+-      else{say(s,'driven',{x:h.x,y:h.y});flee()}return}}
+-  else h.seen=Math.max(0,h.seen-dt*.6);
+-  if(h.st==='hunt'){
+-    if(inLight){if(dp<150){count(s,'close');s.sp+=2;say(s,'close',{})}h.st='stalk';h.a=Math.atan2(h.y,h.x);h.gust=h.g0=5;h.dir=1;return}
+-    if(dp<80&&p.noise>0||dp<56){h.hx=p.x;h.hy=p.y}const dx=h.hx-h.x,dy=h.hy-h.y,q=hyp(dx,dy)||1,v=(158+5*n)*(h.lit?.12:1);
+-    if(q>10){h.x+=dx/q*Math.min(q,v*dt);h.y+=dy/q*Math.min(q,v*dt);h.t=0}else{h.t+=dt;if(h.t>2){note(s,'lost');say(s,'lost',{});h.st='stalk';h.a=Math.atan2(h.y,h.x);h.gust=h.g0=5;h.dir=1}}
+-    if(dp<30){note(s,'catch');s.p.ch=0;s.p.dry=1;shove(s,h.x,h.y);say(s,'caught',{});flee()}return}
+-  /* stalking the edge of the light */
+-  if(!inLight&&n>1&&!h.fin&&(h.heard>0||dp<110)){h.st='hunt';h.hx=p.x;h.hy=p.y;h.t=0;note(s,'hunt');say(s,'hunt',{});return}
+-  const away=turn(pa,h.a)>=0?1:-1;h.a+=(h.lit?away*.34:h.dir*.1)*dt*(h.fin?1.7:1);const rad=h.fin?R*.86:R+20;const tx=Math.cos(h.a)*rad,ty=Math.sin(h.a)*rad,k=1-Math.exp(-2.4*dt);h.x+=(tx-h.x)*k;h.y+=(ty-h.y)*k;
+-  if(!h.lit)h.gust-=dt;if(h.gust<=0){note(s,'gust');h.gust=h.g0=h.fin?4.2:5;burn(s,(7+1.8*n)*TF*wind,'gust',h.x,h.y);say(s,'gust',{x:h.x,y:h.y})}
+-  if(h.fin&&dp<26&&!h.lit&&p.inv<=0){p.ch=Math.max(0,p.ch-30);shove(s,h.x,h.y);say(s,'brush',{})}}
+-function giveBack(s,b){if(b&&b.carry){s.st[0]+=b.carry;say(s,'drop',{n:b.carry,x:b.x,y:b.y});b.carry=0}}
+-function bossDone(s){const b=s.boss;giveBack(s,b);s.boss=null;s.stat.boss++;count(s,'boss');s.st[2]+=8;s.st[1]+=6;say(s,'bossdone',{id:b.id,x:b.x,y:b.y});if(!s.m.heart[b.id])piece(s,b.id);keepsake(s,-1,b.x,b.y,1)}
+-function boss(s,dt,R){const b=s.boss,p=s.p,TF=1+.15*(tl(s)-1);b.t+=dt;const r=hyp(b.x,b.y)||1,to=(x,y,v)=>{const dx=x-b.x,dy=y-b.y,q=hyp(dx,dy)||1;b.x+=dx/q*Math.min(q,v*dt);b.y+=dy/q*Math.min(q,v*dt);return q};
+-  if(b.id==='moth'){
+-    if(b.st==='in'||b.st==='fly'){b.a+=.75*dt;const o=Math.min(R*.9,170);to(Math.cos(b.a)*o,Math.sin(b.a)*o,b.lit?60:170);if(b.t>5){b.st='dive';b.t=0}}
+-    else if(b.st==='dive'){if(to(0,-18,150)<8){b.st='sip';b.t=0;b.q=0;say(s,'sip',{})}}
+-    else{burn2(s,4.2*TF*dt);if(b.q>1.5||b.t>6){b.st='fly';b.t=0;b.a=rnd(s)*TAU;say(s,'flit',{x:b.x,y:b.y})}}}
+-  else if(b.id==='bark'){
+-    if(b.st==='in'){if(r>62)to(0,0,b.lit?20:42);if(b.t>2.6&&r<R+60){b.st='wind';b.t=0;say(s,'windup',{x:b.x,y:b.y})}}
+-    else if(b.st==='wind'){if(b.t>.95){b.st='open';b.t=0;b.ring=1;say(s,'stomp',{x:b.x,y:b.y});if(r<92)burn(s,11*TF,'stomp',b.x,b.y)}}
+-    else if(b.t>2.7){b.st='in';b.t=0}
+-    if(b.ring){b.ring+=205*dt;const q=hyp(p.x-b.x,p.y-b.y);if(Math.abs(q-b.ring)<11)hurt(s,b.x,b.y,'bark');if(b.ring>150)b.ring=0}}
+-  else{
+-    if(b.st==='in'){if(to(-52,34,b.lit?62:138)<12){const n=Math.min(s.st[0],10+2*s.day);b.carry=n;s.st[0]-=n;if(!n)burn(s,8*TF,'thief',b.x,b.y);b.st='run';b.t=0;b.q=0;b.a=rnd(s)*TAU;say(s,'steal',{n})}}
+-    else if(b.st==='run'){const q=to(Math.cos(b.a)*460,Math.sin(b.a)*460,b.lit?38:98);if(b.q>1.2){if(b.carry){s.st[0]+=b.carry;say(s,'drop',{n:b.carry,x:b.x,y:b.y})}b.carry=0;b.st='hide';b.t=0}else if(q<12){if(b.carry)say(s,'gotaway',{n:b.carry});b.carry=0;b.st='gone';b.t=0}}
+-    else if(b.st==='hide'){to(b.x*3,b.y*3,190);if(b.t>1.2){b.st='gone';b.t=0}}
+-    else if(b.t>2.4){const a=rnd(s)*TAU;b.x=Math.cos(a)*400;b.y=Math.sin(a)*400;b.st='in';b.t=0}}}
+-function burn2(s,n){s.fire.fuel=Math.max(0,s.fire.fuel-n)}
+-function zap(s,x,y,r,dmg,by){let bi=-1,bd=r;for(let i=0;i<s.en.length;i++){const e=s.en[i];if(e.g)continue;const q=hyp(e.x-x,e.y-y);if(q<bd){bd=q;bi=i}}if(bi<0)return false;const e=s.en[bi];say(s,'zap',{x,y,ex:e.x,ey:e.y,by});e.hp-=dmg;if(e.hp<=0)popFoe(s,e,bi,by);return true}
+-function helpers(s,dt,night,R){if(!night)return;const k=s.tick,m=has(s,'marlo'),g=has(s,'goose'),t=s.pads.tower.lv;
+-  if(m){k.m=(k.m||4)-dt;if(k.m<=0){let any=false;for(let i=s.en.length-1;i>=0;i--){const e=s.en[i],r=hyp(e.x,e.y)||1;if(!e.g&&r<R+10){any=true;e.x+=e.x/r*70;e.y+=e.y/r*70;e.hp-=.35;if(e.hp<=0)popFoe(s,e,i,'marlo')}}k.m=any?[9,7.5,6][m-1]:.5;if(any)say(s,'toot',{})}}
+-  if(g){k.g=(k.g||3)-dt;if(k.g<=0)k.g=zap(s,0,0,R,1.2,'goose')?[6,4.5,3.5][g-1]:.4}
+-  if(t){k.t=(k.t||2)-dt;if(k.t<=0)k.t=zap(s,PAD.tower.x,PAD.tower.y-60,R+110,1.3,'tower')?[4.2,2.8][t-1]:.4}
+-  if(s.gifts.fly){for(let j=0;j<3*s.gifts.fly;j++){const a=s.t*2.4+j*TAU/(3*s.gifts.fly),x=s.p.x+Math.cos(a)*44,y=s.p.y+Math.sin(a)*44;for(let i=s.en.length-1;i>=0;i--){const e=s.en[i];if(near(e,{x,y},22)){e.hp-=1.1*dt;if(e.hp<=0)popFoe(s,e,i,'fly')}}}}}
+-/* done for the day? ring in the night early for a few sparks, paid at dawn */
+-const canRest=s=>s.mode==='play'&&s.phase==='day'&&s.tut>1&&s.pt>4&&hyp(s.p.x,s.p.y)<T.camp&&!s.bag.length&&s.follow==null;
+-function rest(s){if(!canRest(s))return 0;const n=Math.ceil(s.pt/15);s.due=(s.due||0)+n;s.pt=.5;return n}
+-/* the flare: spend glow for one big burst of light */
+-const canFlare=s=>s.mode==='play'&&s.st[2]>=T.flareCost&&!(s.tick.flare>0);
+-function flare(s){if(!canFlare(s))return false;const p=s.p,h=s.hush;s.st[2]-=T.flareCost;s.tick.flare=T.flareWait;let n=0;
+-  for(let i=s.en.length-1;i>=0;i--){const e=s.en[i];if(near(e,p,T.flareR)&&!(e.k==='snap'&&!e.st)){const a=Math.atan2(e.y-p.y,e.x-p.x);e.x+=Math.cos(a)*34;e.y+=Math.sin(a)*34;e.hp-=T.flareHit;if(e.hp<=0){n++;popFoe(s,e,i,'flare')}}}
+-  if(s.phase==='night'&&hushHere(h)&&near(h,p,T.flareR+30))h.seen+=.7;if(s.boss&&s.boss.st!=='gone'&&near(s.boss,p,T.flareR+10)){s.boss.q+=.8;s.boss.hp-=s.boss.id==='bark'&&s.boss.st!=='open'?.2:.8;if(s.boss.hp<=0)bossDone(s)}
+-  if(n)count(s,'flares',n);say(s,'flare',{x:p.x,y:p.y,n});return true}
+-function nearTree1(s){let b=null,bd=1e9;for(const t of s.trees)if(t.hp>0){const q=(t.x-s.p.x)**2+(t.y-s.p.y)**2;if(q<bd){bd=q;b=t}}return b?{x:b.x,y:b.y,tree:1}:{}}
+-/* the one next thing to do: text and, if it is somewhere, where */
+-function goal(s){const p=s.p,f=s.fire,h=s.hush,pd=hyp(p.x,p.y),home={x:0,y:0};
+-  if(f.out)return{t:s.st[0]||s.bag.some(b=>!b[0])?'The fire is out. Run to it with wood':'The fire is out. Fetch any wood, quickly',...(s.st[0]||s.bag.some(b=>!b[0])?home:{}),hot:1};
+-  if(s.tut===0)return{t:'Drag to move. Carry your logs to the fire',...home};
+-  if(s.tut===1&&s.phase==='day')return s.bag.filter(b=>!b[0]).length+s.st[0]<T.grow[1]-f.grow?{t:'Stand by a tree to chop it. Bigger fire, bigger forest',...nearTree1(s)}:{t:'Bring the wood to the fire',...home};
+-  if(s.phase==='night'){
+-    if(h.fin===4)return{t:'Walk up to the Hush. Give it the light',x:h.x,y:h.y,hot:1};
+-    if(!s.safe)return{t:h.st==='hunt'?'It heard you. Shine at it or reach the light':'Get back to the light. Walk softly',...home,hot:1};
+-    if(f.fuel<34)return{t:s.st[0]?'Feed the fire':'Out of wood. Grab some close by',...(s.st[0]?home:{}),hot:1};
+-    if(s.boss&&s.boss.st!=='gone')return{t:{moth:'Shine on Mother Moth when she lands',bark:'Dodge the stomp, then light up its eye',thief:'Light up the thief before it gets away'}[s.boss.id],x:s.boss.x,y:s.boss.y};
+-    if(hushHere(h))return{t:'Go to the pale eyes and shine at them',x:h.x,y:h.y};
+-    return{t:p.ch<30?'Lantern low. Stand by the fire':'Keep the gloamlings off the fire'}}
+-  if(s.pt<12&&pd>T.camp)return{t:'Night is close. Head home',...home,hot:1};
+-  if(s.follow!=null)return{t:'Walk '+CREW[s.lost[s.follow].id].n+' back to camp',...home};
+-  if(f.fuel<25&&s.st[0]+s.bag.length)return{t:'The fire is getting low. Feed it',...home,hot:1};
+-  if(pd<220)for(const k of PID)if(canBuild(s,k)&&(k!=='beacon'))return{t:(s.pads[k].lv?'Improve the ':'Build the ')+PAD[k].n.toLowerCase()+'. Stand on it',x:PAD[k].x,y:PAD[k].y};
+-  for(const l of s.lost)if(!l.got&&hyp(l.x,l.y)<T.edge[f.lv])return{t:'Someone is lost. Find '+(s.m.bond[l.id]?CREW[l.id].n:'them'),x:l.x,y:l.y,who:l.id};
+-  if(f.lv>=4&&s.old.some(q=>!q.lit)){let o=null,bd=1e9;for(const q of s.old)if(!q.lit){const z=hyp(q.x-p.x,q.y-p.y);if(z<bd){bd=z;o=q}}if(o)return{t:'Light the old lamps in the ruins',x:o.x,y:o.y}}
+-  if(f.lv<5)return{t:'Grow the fire: '+f.grow+' of '+T.grow[f.lv]+' wood'};
+-  return{t:'Stock up on wood for tonight'}}
+-/* END SIM */
++/* SIM: every rule and tuning number lives here, with no drawing and no DOM, so Node can run it alone. */
++const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,hyp=Math.hypot,near=(a,b,r)=>(a.x-b.x)**2+(a.y-b.y)**2<r*r;
++const turn=(a,b)=>{let d=(b-a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d};
++const T={
++  edge:[0,430,800,1120,1420,1420],          /* how far you can walk at each fire level */
++  light:[0,150,170,192,214,238],            /* firelight radius when fully fed */
++  grow:[0,7,50,110,190,1e9],                 /* wood needed for the next fire level */
++  day1:72,day:60,night:46,bossNight:62,lastNight:80,nights:6,
++  drainDay:.5,drainNight:1.62,woodFuel:4,feed:94,camp:165,padR:126,pad:30,
++  speed:152,walk:.55,bag:10,hp:3,chop:.36,reach:42,
++  beam:128,cone:.44,charge:100,useHit:8,useDark:2.2,
++  lastEmber:11,cap:28,flareCost:10,flareR:140,flareHit:1.5,flareWait:5
++};
++const REG=[
++  {id:'pine',n:'Pinewood',d:'Quiet and close to home.',hp:3,logs:3,v:1},
++  {id:'dell',n:'Glowcap dell',d:'Glowing mushrooms. Puffcaps burst into sticky spores.',hp:4,logs:3,v:2},
++  {id:'marsh',n:'Reedmarsh',d:'Deep water slows you. Something waits under it.',hp:4,logs:3,v:2},
++  {id:'frost',n:'Frostpines',d:'Cold air drains your lantern twice as fast.',hp:5,logs:3,v:2},
++  {id:'stone',n:'Humming stones',d:'The wind pushes you around. Echoes give you away.',hp:5,logs:3,v:2},
++  {id:'ruin',n:'Lantern ruins',d:'Dark even at noon. Three old lamps wait to be lit.',hp:7,logs:3,v:3}];
++const FOE={
++  gloam:{n:'Gloamling',hp:1,v:58,r:13,hit:9,d:'A scrap of night with big eyes. It wants to nap on your fire and put it out.'},
++  snuf:{n:'Snuffer',hp:.65,v:100,r:10,hit:8,d:'Quick and rude. It blows out lamp posts on the way to the fire.'},
++  puff:{n:'Puffcap',hp:1,v:88,r:14,d:'A grumpy mushroom. Pop it from far away or its spores will slow you.'},
++  snap:{n:'Bubblejaw',hp:1.3,v:235,r:15,d:'Hides in the marsh. It lunges, then needs a rest. That is your moment.'},
++  frost:{n:'Shiverling',hp:1.3,v:62,r:13,d:'Throws snowballs because it wants friends. It is not good at this.'},
++  echo:{n:'Echo',hp:1.1,v:98,r:13,d:'Circles you, humming. When it pops, the Hush hears it.'},
++  tall:{n:'Longshade',hp:2.6,v:46,r:16,hit:17,d:'A shadow that forgot to go home. Slow, but it takes a lot of light.'}};
++const BOSS={
++  moth:{n:'Mother Moth',hp:8.5,d:'She loves the fire too much and drinks it dry. Shine on her when she lands.'},
++  bark:{n:'Old Barkback',hp:8.5,d:'A stump as big as a shed. Light only hurts while its eye is open, just after a stomp.'},
++  thief:{n:'The Candle Thief',hp:5.5,d:'Runs off with your wood. Light slows it down and makes it drop the lot.'}};
++const EV={
++  still:{n:'A still night',d:'Nothing but crickets. Mostly.'},
++  rain:{n:'Rain',d:'The fire burns faster. A tarp helps a lot.'},
++  fog:{n:'Thick fog',d:'The firelight does not reach as far.'},
++  swarm:{n:'Gloam parade',d:'Many small gloamlings, all at once.'},
++  stars:{n:'Falling stars',d:'Stars land in the dark. Dare to fetch them?'},
++  wind:{n:'Wild wind',d:'The Hush blows harder tonight.'},
++  moths:{n:'Moth moon',d:'Kind moths bring you glow.'},
++  ribbon:{n:'Ribbon sky',d:'Every gloamling drops extra glow.'}};
++/* Characters you rescue. k(b) describes the skill at friendship level b. */
++const CREW={
++  pip:{n:'Pip',t:'Sleepwalker in a blanket',k:b=>`Brings ${[6,9,12][b-1]} wood each dawn`,find:'Is it morning already?',lines:['I dreamed I was a log.','Five more minutes.','I found these in my sleep.'],night:'Wake me if it gets loud.'},
++  june:{n:'Juniper',t:'Cooks everything with cinnamon',k:b=>`Heals a heart every ${[14,11,8][b-1]} seconds in camp`,find:'You look hungry. Lead the way.',lines:['Soup fixes most things.','Taste this. Be honest. Be kind.','Who ate the raisins?'],night:'Hot soup, brave face.'},
++  marlo:{n:'Marlo',t:'Plays one trumpet song',k:b=>`Toots every ${[9,7.5,6][b-1]} seconds to push gloamlings back`,find:'I played for help. Only owls clapped.',lines:['Want to hear my song?','It is my only song.','That was B flat. I think.'],night:'Cover your ears, team.'},
++  bram:{n:'Bram',t:'Very big and very shy',k:b=>`Building costs ${[15,22,30][b-1]}% less`,find:'Oh. Hello. I built a chair while waiting.',lines:['Measured it twice.','Sorry about the hammering.','I made you a stool.'],night:'The walls will hold. Probably.'},
++  tully:{n:'Tully',t:'Never stops running',k:b=>`You move ${[6,9,12][b-1]}% faster`,find:'Race you back! Go!',lines:['I did nine laps.','Sitting is just slow running.','Watch my new jump!'],night:'I can outrun the dark.'},
++  fitch:{n:'Fitch',t:'Pockets full of screws',k:b=>`Finds ${[4,6,8][b-1]} tin each dawn`,find:'Careful. My compass is also a toaster.',lines:['It only exploded a little.','Do you need this spoon?','I improved your kettle.'],night:'I have a gadget for this. Somewhere.'},
++  wren:{n:'Wren',t:'Draws maps of everything',k:b=>`Marks lost boxes and opens them ${[30,50,70][b-1]}% faster`,find:'I was not lost. The map was.',lines:['North is that way. Usually.','I named a hill after you.','This smudge is important.'],night:'Every shadow is on my map.'},
++  odette:{n:'Odette',t:'Talks to the stars',k:b=>`${['One star falls','Two stars fall','Three stars fall'][b-1]} every night`,find:'The stars said you would come.',lines:['That one is called Gerald.','Wish quietly.','Clear skies tonight, I hope.'],night:'Look up. Then look around.'},
++  sable:{n:'Sable',t:'Grandchild of the lamp keeper',k:b=>`Your lantern is ${[15,22,30][b-1]}% stronger`,find:'You have a lantern. Good. Keep it lit.',lines:['Grandpa lit every lamp here.','The Hush was not always like this.','Light is a kind of promise.'],night:'It hates to be seen.'},
++  goose:{n:'Captain Honk',t:'A goose. In charge',k:b=>`Chases off a gloamling every ${[6,4.5,3.5][b-1]} seconds`,find:'HONK.',lines:['Honk.','Honk?','(The goose salutes.)'],night:'HONK. HONK.'}};
++const CID=Object.keys(CREW);
++/* Camp buildings. c = [wood, tin, glow] per level. */
++const PAD={
++  bench:{n:'Workbench',lv:1,e:'Chop faster',c:[[6,0,0],[13,4,0],[24,6,3]]},
++  pack:{n:'Pack rack',lv:1,e:'Carry 5 more',c:[[6,0,0],[14,4,0],[26,6,2]]},
++  posts:{n:'Lamp posts',lv:1,e:'Two more posts that hold back the dark',c:[[6,0,3],[10,4,5],[17,6,9]]},
++  lamp:{n:'Lantern table',lv:2,e:'Stronger, longer lantern',c:[[6,3,4],[13,5,6],[23,9,12]]},
++  pot:{n:'Stew pot',lv:2,e:'One more heart, and healing in camp',c:[[9,4,0],[20,6,5]]},
++  tarp:{n:'Fire tarp',lv:2,e:'The fire burns slower, even in rain',c:[[10,3,0],[22,6,0]]},
++  fence:{n:'Bramble fence',lv:3,e:'Slows everything that creeps in',c:[[16,0,0],[29,6,4]]},
++  garden:{n:'Glow garden',lv:3,e:'Grows glow each dawn',c:[[10,0,5],[19,5,7]]},
++  chime:{n:'Wind chimes',lv:3,e:'The Hush stays away longer',c:[[9,6,3],[17,11,6]]},
++  tower:{n:'Watch tower',lv:4,e:'A lookout that zaps gloamlings',c:[[29,9,6],[43,14,10]]},
++  beacon:{n:'Great beacon',lv:5,e:'The fire burns at half speed',c:[[58,17,17]]}};
++const PID=Object.keys(PAD);PID.forEach((k,i)=>{const a=-Math.PI/2+(i*4%11+.5)*TAU/11;PAD[k].x=Math.cos(a)*T.padR;PAD[k].y=Math.sin(a)*T.padR});
++const ROLE={
++  camper:{n:'Camper',c:0,d:'A bit of everything. Starts with a spare heart.'},
++  wood:{n:'Woodcutter',c:40,d:'Chops 35% faster and carries 3 more. Walks a little slower.'},
++  scout:{n:'Scout',c:90,d:'Moves 12% faster and runs quietly. Carries 2 less.'},
++  lamp:{n:'Lamplighter',c:140,d:'Wider, stronger lantern. One heart less.'},
++  tink:{n:'Tinker',c:190,d:'Starts with a workbench, 8 tin and 4 glow. The lantern runs out sooner.'},
++  fire:{n:'Firekeeper',c:250,d:'The fire burns 18% slower and wood feeds it more. Chops slower.'}};
++const UP={
++  glove:{n:'Good gloves',e:'Chop 10% faster',c:[25,90,220]},
++  sack:{n:'Old rucksack',e:'Carry 2 more',c:[25,90,220]},
++  store:{n:'Dry store',e:'Start with 5 more wood',c:[20,70,160]},
++  wick:{n:'Spare wicks',e:'Lantern lasts 15% longer',c:[30,110,240]},
++  hearth:{n:'Stone hearth',e:'The fire burns 5% slower',c:[45,150,320]},
++  heart:{n:'Brave heart',e:'One more heart',c:[80,280]},
++  charm:{n:'Lucky button',e:'Keepsakes turn up 8% more often',c:[40,120,260]},
++  map:{n:'Old map',e:'Arrows point to lost boxes',c:[70]},
++  four:{n:'Fourth gift',e:'Choose from four dawn gifts',c:[180]},
++  tent:{n:'Second tent',e:'Start with two friends instead of one',c:[240]}};
++const GIFT={
++  dry:{n:'Dry kindling',e:'Wood feeds the fire 20% more',r:0,m:3},
++  step:{n:'Long stride',e:'Move 8% faster',r:0,m:3},
++  deep:{n:'Deep pockets',e:'Carry 4 more',r:0,m:3},
++  edge:{n:'Sharp edge',e:'Chop 20% faster',r:0,m:3},
++  wick:{n:'Bright wick',e:'Lantern light is 20% stronger',r:0,m:3},
++  tank:{n:'Big oil tank',e:'Lantern lasts 35% longer',r:0,m:3},
++  sock:{n:'Warm socks',e:'One more heart, and heal fully',r:0,m:2},
++  slow:{n:'Slow burn',e:'The fire burns 10% slower',r:0,m:3},
++  wide:{n:'Wide glow',e:'Firelight reaches 10% further',r:0,m:2},
++  pile:{n:'Neighbour’s woodpile',e:'Get 18 wood now',r:0,m:1e9},
++  tins:{n:'Biscuit tin',e:'Get 7 tin and 4 glow now',r:0,m:1e9},
++  soft:{n:'Soft slippers',e:'Running makes no noise',r:1,m:1},
++  back:{n:'Second lantern',e:'A small light shines behind you too',r:1,m:1},
++  fly:{n:'Firefly friends',e:'Three fireflies circle you and sting gloamlings',r:1,m:2},
++  toast:{n:'Toasty fire',e:'The fire pops anything that touches it, every 6 seconds',r:1,m:1},
++  star:{n:'Star magnet',e:'One more star falls each night',r:1,m:2},
++  ember:{n:'Ember heart',e:'Once, the fire relights itself',r:2,m:1},
++  sun:{n:'Jar of noon',e:'When the Hush is seen, everything nearby pops',r:2,m:1},
++  purse:{n:'Handful of sparks',e:'Get 8 sparks',r:0,m:1e9,x:1},
++  feast:{n:'Big breakfast',e:'All hearts back and a full lantern',r:0,m:1e9,x:1}};
++const RAR=['Common','Uncommon','Rare','Legendary'],KW=[58,26,12,4];
++const KEEP=[
++  ['Acorn whistle','Plays one note. A squirrel always answers.'],['Red mitten','The left one. The right one is still out there.'],['Bent compass','Points at whoever is holding it.'],['Wooden fox','Carved by hand. Warm, somehow.'],
++  ['Spotted button','Fell off a very small coat.'],['Snail postcard','Wish you were here. Arriving soon.'],['Jar of glow','Never runs out if you say thank you.'],['Crystal toadstool','Rings softly when you tell the truth.'],
++  ['Paper boat','Still dry. Nobody knows how.'],['Brass hook','Caught one boot and one good story.'],['Reed flute','Frogs know all the words.'],['Pearl lantern','The marsh made it by itself.'],
++  ['Frozen leaf','It will not melt, even in soup.'],['Knitted hat','Fits everyone. Suspicious.'],['Ice marble','There is a tiny storm inside.'],['Snow globe','It shows this forest. You are in it.'],
++  ['Kite tail','Tully says it is not theirs. It is theirs.'],['Humming pebble','Hums louder near friends.'],['Stone knight','From a very old game of chess.'],['Wind bell','Rings just before something nice.'],
++  ['Lamp key','Opens every lamp in the forest but one.'],['Faded photo','A keeper, and a tall friend made of moonlight.'],['Moon coin','Heads: a moon. Tails: also a moon.'],['Keeper’s diary','“It gave its light away so we could get home.”']
++].map(([n,d],i)=>({n,d,g:i>>2,r:i%4}));
++const SETB=['Chop 5% faster','Lantern lasts 10% longer','Water no longer slows you','Cold no longer drains your lantern','Move 4% faster','Firelight reaches 5% further'];
++const NOTE={
++  see:['It has two pale eyes','The Hush stands where the light ends and watches.'],
++  shine:['It hates to be seen','Hold your lantern on it for about a second and it runs.'],
++  gust:['It blows on the fire','If you leave it alone it breathes out, and the fire shrinks.'],
++  hunt:['It hears running','In the dark, running feet call it. Walking slowly does not.'],
++  lost:['It forgets','Stand still or walk softly and it loses you.'],
++  catch:['It only wants the light','It empties your lantern and slips away. It never hurts anyone.'],
++  final:['It is missing something','On the last night it steps into the light. There is a hole where its glow should be.'],
++  truth:['It was the first lamp','The Hush gave its light away long ago. You gave it back.']};
++const HEART={moth:'Silver wick',bark:'Amber glass',thief:'Brass frame',ruin:'First flame'};
++const TRAIL=[
++  {n:'Quiet woods',d:'Six nights. A good place to start, and gentler until your first win.'},{n:'Whispering woods',d:'The Hush visits more often.'},
++  {n:'Restless woods',d:'Snuffers and longshades come early.'},{n:'Howling woods',d:'Two kinds of night at once.'},{n:'Deepest dark',d:'Everything is stronger. Good luck.'}];
++const FEAT=[
++  ['trees','Fell %n {tree|trees}',[20,60,150,300,500]],['pops','Pop %n night creatures',[15,50,120,240,400]],['hush','Drive back the Hush %n {time|times}',[3,10,25,50,80]],['rescues','Bring %n lost {camper|campers} home',[1,4,8,14,20]],
++  ['boxes','Open %n lost {box|boxes}',[2,7,15,30,45]],['stars','Catch %n falling {star|stars}',[1,4,8,16,25]],['lamps','Light %n old {lamp|lamps} in the ruins',[1,2,3,6,9]],['wins','See %n final {dawn|dawns}',[1,2,3,5,8]],
++  ['builds','Build or improve %n {thing|things}',[3,12,30,60,100]],['fire','Grow the fire to level %n',[2,3,4,5]],['boss','Send %n big {visitor|visitors} home',[1,2,3,5,8]],['close','Escape the Hush %n {time|times}',[1,3,6,12,20]],
++  ['tops','Fully improve %n {building|buildings}',[1,4,8,15,25]],['wood','Feed the fire %n wood',[150,500,1200,2400,4000]],['relit','Bring a cold fire back %n {time|times}',[1,4,8,15,25]],['flares','Pop %n creatures with flares',[3,10,25,50,90]],
++  ['tall','Pop %n {longshade|longshades}',[1,12,35,70,110]],['guard','Chase off %n {creature|creatures} out in the woods',[3,20,50,90,140]],['far','Fell %n {tree|trees} in the far woods',[3,30,80,150,240]],['steady','See dawn %n {time|times} with a fire that never went out',[2,8,16,26,38]],
++  ['wild','Get through %n nights of rain, fog or wind',[2,5,10,16,24]],['best','Make %n best {friend|friends}',[1,2,4,6,9]]];
++const FSP=[4,7,12,18,30];
++
++/* ---------- saved progress ---------- */
++const newSave=()=>({v:1,sp:0,runs:0,up:{},role:'camper',roles:{camper:1},with:[],bond:{},keep:{},kp:0,kr:0,foe:{},ev:{},reg:{},note:{},heart:{},c:{},feat:{},trail:1,open:1,end:0,fin:0,best:0,mute:0,seen:{},longBest:0});
++const plural=(t,n)=>t.replace('%n',n).replace(/\{(\w+)\|(\w+)\}/,n===1?'$1':'$2');
++const count=(s,k,n=1)=>{const S=s.m;S.c[k]=k==='fire'?Math.max(S.c[k]||0,n):(S.c[k]||0)+n;feats(s)};
++function feats(s){const S=s.m;for(const [k,txt,ns] of FEAT)for(let i=0;i<ns.length;i++){const id=k+i;if(!S.feat[id]&&(S.c[k]||0)>=ns[i]){S.feat[id]=1;S.sp+=FSP[i];say(s,'feat',{n:plural(txt,ns[i]),sp:FSP[i]})}}}
++const note=(s,k)=>{if(!s.m.note[k]){s.m.note[k]=1;say(s,'note',{k})}};
++const see=(s,k)=>{if(!s.m.foe[k]){s.m.foe[k]=1;say(s,'foe',{k})}};
++const setDone=(S,g)=>[0,1,2,3].every(i=>S.keep[g*4+i]);
++const pieces=S=>Object.keys(HEART).filter(k=>S.heart[k]).length;
++
++/* ---------- a run ---------- */
++/* how hard each trail really is, and how gentle the first one is: full help until the first win, a little after */
++const TLV=[0,1,1.9,2.6,3,3.3],tl=s=>TLV[s.trail]||1;
++const EZ={first:1,later:.7,drain:.08,burn:.1,ember:15.5,spawn:.08,last:.38};
++const ez=s=>(s.ez||0)*(s.phase==='night'&&s.day>=T.nights?EZ.last:1);
++const say=(s,k,o)=>{if(s.ev.length<80)s.ev.push(Object.assign({ev:k},o))};
++function rnd(s){let t=s.rs=(s.rs+0x6D2B79F5)|0;t=Math.imul(t^t>>>15,1|t);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}
++const rr=(s,a,b)=>a+rnd(s)*(b-a),pick=(s,a)=>a[rnd(s)*a.length|0];
++function regionAt(s,x,y){const r=hyp(x,y);if(r<T.edge[1])return 0;const a=Math.atan2(y,x)-s.rot;if(r<T.edge[2])return Math.sin(a)>0?1:2;if(r<T.edge[3])return Math.cos(a)>0?3:4;return 5}
++let GRID=new Map();const GS=120,gk=(x,y)=>Math.floor(x/GS)*4096+Math.floor(y/GS);
++function buildGrid(s){GRID=new Map();s.trees.forEach(t=>{const k=gk(t.x,t.y);let a=GRID.get(k);if(!a)GRID.set(k,a=[]);a.push(t)})}
++function treesNear(x,y,r,f){for(let i=Math.floor((x-r)/GS);i<=Math.floor((x+r)/GS);i++)for(let j=Math.floor((y-r)/GS);j<=Math.floor((y+r)/GS);j++){const a=GRID.get(i*4096+j);if(a)for(const t of a)f(t)}}
++function spot(s,r0,r1,gap=0){for(let i=0;i<60;i++){const a=rnd(s)*TAU,r=Math.sqrt(rr(s,r0*r0,r1*r1)),x=Math.cos(a)*r,y=Math.sin(a)*r;let ok=true;treesNear(x,y,34,t=>{if(near(t,{x,y},34))ok=false});if(gap&&ok)for(const o of [...s.box,...s.lost,...s.old])if(near(o,{x,y},gap)){ok=false;break}if(ok)return{x,y}}const a=rnd(s)*TAU,r=(r0+r1)/2;return{x:Math.cos(a)*r,y:Math.sin(a)*r}}
++
++function newRun(S,seed,long){
++  const s={v:1,m:S,seed,rs:seed|0,rot:0,mode:'play',long:long?1:0,trail:long?3:S.trail,role:S.role,first:S.runs?0:1,ez:long||S.trail>1?0:S.c.wins?EZ.later:EZ.first,t:0,day:1,phase:'day',pt:T.day1,pd:T.day1,evs:['still'],ev:[],
++    fire:{lv:1,fuel:14,grow:0,out:0},st:[0,0,0],bag:[],p:{x:0,y:112,vx:0,vy:0,f:-Math.PI/2,aim:-Math.PI/2,hp:3,ch:100,inv:0,slow:0,noise:0,chop:0,on:0,heal:0},
++    trees:[],items:[],box:[],lost:[],old:[],ponds:[],rocks:[],en:[],pr:[],cl:[],crew:[],follow:null,pads:{},posts:[],hush:{st:'off',x:0,y:-900,a:0,t:0,seen:0,gust:0},boss:null,
++    gifts:{},offer:null,sp:0,log:{},spawn:0,starT:0,combo:0,comboT:0,tick:{},pop:0,rush:0,tut:0,used:[],stat:{faint:0,felled:0,pops:0,hush:0,resc:0,boss:0,blown:0},wind:0,hint:0};
++  s.rot=rnd(s)*TAU;GRID=new Map();
++  for(const k of PID)s.pads[k]={lv:0,paid:[0,0,0]};
++  const tree=(x,y)=>{const g=regionAt(s,x,y),t={x:Math.round(x),y:Math.round(y),g,hp:REG[g].hp,z:Math.round(rr(s,.85,1.2)*100)/100};s.trees.push(t);const k=gk(t.x,t.y);if(!GRID.has(k))GRID.set(k,[]);GRID.get(k).push(t)};
++  for(const [x,y] of [[-150,215],[-95,262],[128,240],[190,196],[20,292],[-215,150],[75,318],[-40,330]])tree(x,y);
++  const fill=(r0,r1,n,gap)=>{for(let i=0;i<n*6&&n>0;i++){const a=rnd(s)*TAU,r=Math.sqrt(rr(s,r0*r0,r1*r1)),x=Math.cos(a)*r,y=Math.sin(a)*r;let ok=true;treesNear(x,y,gap,t=>{if(near(t,{x,y},gap))ok=false});if(ok){tree(x,y);n--}}};
++  fill(262,425,62,44);fill(440,795,170,52);fill(810,1115,190,58);fill(1130,1410,170,66);
++  for(let i=0;i<13;i++){for(let n=0;n<40;n++){const a=s.rot+Math.PI+rnd(s)*Math.PI,r=rr(s,520,720),x=Math.cos(a)*r,y=Math.sin(a)*r,q=rr(s,42,74);if(s.ponds.every(o=>!near(o,{x,y},o.r+q+26))){s.ponds.push({x,y,r:q});break}}}
++  for(let i=0;i<26;i++){const a=s.rot+Math.PI/2+rnd(s)*Math.PI,r=rr(s,850,1090);s.rocks.push({x:Math.cos(a)*r,y:Math.sin(a)*r,r:rr(s,16,28)})}
++  s.trees=s.trees.filter(t=>s.ponds.every(o=>!near(o,t,o.r+6))&&s.rocks.every(o=>!near(o,t,o.r+16)));buildGrid(s);
++  for(let i=0;i<3;i++){const a=s.rot+i*TAU/3+rr(s,-.4,.4),r=rr(s,1240,1340);s.old.push({x:Math.cos(a)*r,y:Math.sin(a)*r,lit:0,p:0})}
++  /* lost campers: one per ring, new faces first */
++  const free=CID.filter(k=>!S.with.includes(k)),fresh_=free.filter(k=>!S.bond[k]),known=free.filter(k=>S.bond[k]);
++  const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(s)*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
++  shuf(fresh_);shuf(known);let order=S.runs?[...fresh_.slice(0,2),...known,...fresh_.slice(2)].slice(0,3):['pip','marlo','june'];
++  [[300,390],[600,740],[880,1060]].forEach(([a,b],i)=>{if(!order[i])return;const o=i===0&&s.first?{x:-250,y:-235}:spot(s,a,b,120);s.lost.push({...o,id:order[i],ring:i+1,got:0,p:0});if(i)guard(s,o,i)});
++  box(s,1);for(let i=0;i<3;i++)box(s,2);for(let i=0;i<3;i++)box(s,3);for(let i=0;i<4;i++)box(s,4);
++  stock(s,1);
++  /* the nights: one kind each, a big visitor on night 3, the Hush on night 6 */
++  const pool=shuf(['rain','fog','swarm','wind','ribbon']),nice=shuf(['stars','moths']);s.plan=['still',nice[0],'boss',pool[0],pool[1],'final'];
++  if(s.trail>=4){s.plan2=[null,pool[2],null,pool[3],pool[4],null]}
++  const bs=['moth','bark','thief'],miss=bs.find(k=>!S.heart[k]);s.bossId=s.trail<4&&!S.heart[bs[s.trail-1]]?bs[s.trail-1]:s.trail>3&&miss?miss:pick(s,bs);
++  s.st[0]=(S.up.store||0)*5;
++  if(s.role==='tink'){s.pads.bench.lv=1;s.st[1]=8;s.st[2]=4}
++  for(const k of S.with){s.crew.push({id:k})}
++  s.bag=s.first?[[0,1],[0,1],[0,1],[0,1]]:[[0,1],[0,1],[0,1],[0,1],[0,1],[0,1]];
++  derive(s);s.p.hp=s.d.hp;s.p.ch=s.d.ch;feats(s);return s}
++function guard(s,o,ring){const g=regionAt(s,o.x,o.y),k=['gloam','puff','snap','frost','echo','tall'][g],n=ring>=3?2:ring;for(let i=0;i<n;i++){const a=rnd(s)*TAU;foe(s,k,o.x+Math.cos(a)*48,o.y+Math.sin(a)*48,1)}}
++function foe(s,k,x,y,g){const f=FOE[k],h=f.hp*(g?1:1+.06*(s.day-1))*(1+.2*(tl(s)-1));const e={k,x,y,hp:h,mx:h,a:rnd(s)*TAU,t:rnd(s)*2,lit:0,st:0};if(g){e.g=1;e.hx=x;e.hy=y}s.en.push(e);return e}
++function box(s,ring){const o=spot(s,ring===1?290:T.edge[ring-1]+60,T.edge[ring]-50,120);s.box.push({...o,ring,p:0});if(ring>1)guard(s,o,ring-1)}
++/* scattered things to pick up: 1 tin, 2 glow, 3 berries */
++function stock(s,k){const want=[[1,1,7],[3,1,3],[1,2,12],[2,2,14],[3,2,4],[1,3,14],[2,3,6],[3,3,4],[1,4,16],[2,4,8],[3,4,4]];
++  for(const [it,ring,n] of want){let have=0;for(const i of s.items)if(i.k===it&&i.ring===ring)have++;for(let i=have;i<Math.ceil(n*k);i++){let o;for(let q=0;q<12;q++){o=spot(s,ring===1?235:T.edge[ring-1]+15,T.edge[ring]-20);const g=regionAt(s,o.x,o.y);if(it!==2||g===1||g===5||g===2)break}s.items.push({...o,k:it,ring})}}}
++const bondLv=(S,k)=>clamp(1+((S.bond[k]||1)>=3)+((S.bond[k]||1)>=7),1,3);
++const has=(s,k)=>{for(const c of s.crew)if(c.id===k)return bondLv(s.m,k);return 0};
++function derive(s){
++  const S=s.m,g=s.gifts,P=k=>s.pads[k].lv,U=k=>S.up[k]||0,G=k=>g[k]||0,r=s.role,B=(k,a)=>{const b=has(s,k);return b?a[b-1]:0},Q=i=>setDone(S,i)?1:0;
++  s.d={
++    chop:(1+.3*P('bench'))*(1+.1*U('glove'))*(1+.2*G('edge'))*(r==='wood'?1.35:r==='fire'?.88:1)*(1+.05*Q(0)),
++    bag:T.bag+5*P('pack')+2*U('sack')+4*G('deep')+(r==='wood'?3:r==='scout'?-2:0),
++    spd:T.speed*(1+.08*G('step'))*(1+B('tully',[.06,.09,.12]))*(r==='scout'?1.12:r==='wood'?.96:1)*(1+.04*Q(4)),
++    hp:T.hp+P('pot')+U('heart')+G('sock')+(r==='camper'?1:r==='lamp'?-1:0),
++    pow:(1+.22*P('lamp'))*(1+.2*G('wick'))*(1+B('sable',[.15,.22,.3]))*(r==='lamp'?1.2:1),
++    len:T.beam*(1+.1*P('lamp'))*(r==='lamp'?1.08:1),cone:T.cone*(r==='lamp'?1.3:1),
++    ch:T.charge*(1+.15*U('wick'))*(1+.35*G('tank'))*(r==='tink'?.8:1)*(1+.1*Q(1)),
++    drain:(1-.14*P('tarp'))*(1-.05*U('hearth'))*Math.pow(.9,G('slow'))*(r==='fire'?.82:1)*(P('beacon')?.5:1),
++    feed:T.woodFuel*(1+.2*G('dry'))*(r==='fire'?1.15:1),
++    light:(1+.1*G('wide'))*(1+.05*Q(5)),
++    cost:1-B('bram',[.15,.22,.3]),quiet:r==='scout'||G('soft')>0,dry:Q(2),warm:Q(3)}
++  while(s.posts.length<P('posts')*2){const i=s.posts.length,a=[.35,3.5,1.9,5.05,1.12,4.25][i];s.posts.push({x:Math.cos(a)*200,y:Math.sin(a)*200,on:1})}
++  s.p.hp=Math.min(s.p.hp,s.d.hp)}
++const isEv=(s,k)=>s.phase==='night'&&s.evs.includes(k);
++function lightR(s){const f=s.fire;if(f.fuel<=0)return 46;return T.light[f.lv]*(.5+.5*clamp(f.fuel/70,0,1))*s.d.light*(isEv(s,'fog')?.8:1)*(s.dim||1)}
++function lit(s,x,y){const R=lightR(s);if(x*x+y*y<R*R)return true;for(const p of s.posts)if(p.on&&(x-p.x)**2+(y-p.y)**2<3600)return true;return false}
++const cost=(s,k)=>{const c=PAD[k].c[s.pads[k].lv];return c&&c.map(v=>Math.ceil(v*s.d.cost))};
++const padOpen=(s,k)=>s.fire.lv>=PAD[k].lv&&s.pads[k].lv<PAD[k].c.length;
++const canBuild=(s,k)=>{if(!padOpen(s,k))return false;const c=cost(s,k),q=s.pads[k].paid;return c.every((v,i)=>v-q[i]<=s.st[i])};
++/* each time the fire goes out, the embers last less long */
++const emberT=s=>Math.max(6,T.lastEmber-2*((s.relit||1)-1))+EZ.ember*ez(s);
++const gentle=s=>s.first&&s.day===1;
++function burn(s,n,why,x,y){n*=1-EZ.burn*ez(s);if(gentle(s))n*=.5;s.fire.fuel=Math.max(gentle(s)?14:0,s.fire.fuel-n);say(s,'burn',{n:Math.round(n),why,x,y})}
++function shove(s,x,y){const p=s.p,a=Math.atan2(p.y-y,p.x-x);p.inv=1.5;p.vx=Math.cos(a)*330;p.vy=Math.sin(a)*330}
++function hurt(s,x,y,why){const p=s.p;if(p.inv>0)return false;p.hp--;p.inv=1.5;const a=Math.atan2(p.y-y,p.x-x);p.vx=Math.cos(a)*330;p.vy=Math.sin(a)*330;say(s,'hurt',{why});if(p.hp<=0)faint(s);return true}
++function faint(s){const p=s.p;s.stat.faint++;if(s.bag.length)s.items.push({x:p.x,y:p.y,k:9,bag:s.bag,ring:0});s.bag=[];if(s.follow!=null){const l=s.lost[s.follow];l.got=0;l.p=0;s.follow=null}
++  say(s,'faint',{x:p.x,y:p.y});p.x=0;p.y=72;p.vx=p.vy=0;p.hp=Math.max(1,Math.ceil(s.d.hp/2));p.inv=2.5;p.slow=0;burn(s,14,'faint',0,0);if(s.hush.st==='hunt'){s.hush.st='away';s.hush.t=6}}
++function gain(s,k,v,n,x,y){let g=0;for(let i=0;i<n&&s.bag.length<s.d.bag;i++){s.bag.push([k,v]);g++}if(g)say(s,'get',{k:k,n:g,v,x,y});return g}
++function keepsake(s,g,x,y,sure){const S=s.m;S.kp++;const p=.34+.08*(S.up.charm||0);if(!sure&&S.kp<3&&rnd(s)>p)return null;S.kp=0;S.kr++;
++  let r=0,q=rnd(s)*100;while(r<3&&(q-=KW[r])>=0)r++;if(S.kr>=6&&r<2)r=2;if(r>=2)S.kr=0;
++  if(g<0)g=rnd(s)*6|0;const id=g*4+r,dup=!!S.keep[id];S.keep[id]=(S.keep[id]||0)+1;if(dup)s.sp+=2+r*3;const set=!dup&&setDone(S,g);if(set)derive(s);say(s,'keep',{id,dup,sp:2+r*3,x,y,set});return id}
++function popFoe(s,e,i,by){s.en.splice(i,1);s.stat.pops++;s.combo=s.comboT>0?s.combo+1:1;s.comboT=3.2;const gl=(e.k==='tall'?3:1)*(isEv(s,'ribbon')?2:1)+(s.combo%5===0?2:0);
++  s.st[2]+=gl;see(s,e.k);say(s,'pop',{x:e.x,y:e.y,t:e.k,c:s.combo,g:gl,by});count(s,'pops');if(e.k==='tall')count(s,'tall');if(e.g)count(s,'guard');
++  if(e.k==='puff')s.cl.push({x:e.x,y:e.y,t:3,r:46});if(e.k==='echo'){s.p.noise=1.2;s.hush.hx=e.x;s.hush.hy=e.y}}
++
++function endDay(s){s.phase='night';const n=s.day,i=(n-1)%6;let k=s.plan[i];if(s.long&&n>5){k=n%3===0?'boss':pick(s,['rain','fog','swarm','wind','ribbon','stars','moths'])}
++  s.evs=[k==='boss'||k==='final'?'still':k];if(s.plan2&&s.plan2[i])s.evs.push(s.plan2[i]);if(s.long&&n>9)s.evs.push(pick(s,['rain','fog','swarm','wind']));
++  s.pd=s.pt=k==='boss'?T.bossNight:k==='final'&&!s.long?T.lastNight:T.night;s.low=99;s.outs=0;s.spawn=k==='final'?5:n===1?5:4;s.starT=6;s.starN=(isEv(s,'stars')?5:0)+has(s,'odette')+(s.gifts.star||0);s.posts.forEach(p=>p.on=1);
++  const h=s.hush;h.st='away';h.fin=0;h.seen=0;h.t=n===1?(s.first?15:12):k==='final'?3:k==='boss'?24:7;h.x=0;h.y=-1200;
++  if(k==='boss')newBoss(s,s.long&&n>3?pick(s,['moth','bark','thief']):s.bossId);
++  if(k==='final'&&!s.long){h.fin=1;h.fh=2.6+.5*s.trail;h.fm=h.fh}
++  for(const e of s.evs)s.m.ev[e]=1;say(s,'night',{n,k,evs:s.evs})}
++function newBoss(s,id){const a=rnd(s)*TAU,h=BOSS[id].hp*(1+.22*(tl(s)-1))*(s.long?1+.12*(s.day-3):1);s.boss={id,x:Math.cos(a)*420,y:Math.sin(a)*420,a,hp:h,mx:h,st:'in',t:0,q:0,carry:0,lit:0,ring:0};s.m.foe[id]=1;say(s,'boss',{id})}
++function dawn(s){
++  if(s.due){s.sp+=s.due;s.due=0}
++  s.log.nights=(s.log.nights||0)+1;s.m.best=Math.max(s.m.best,s.day);if(!s.outs)count(s,'steady');if(s.evs.some(e=>e==='rain'||e==='fog'||e==='wind'))count(s,'wild');if(s.long)s.m.longBest=Math.max(s.m.longBest,s.day);
++  for(const e of s.en)if(!e.g)say(s,'fade',{x:e.x,y:e.y});s.en=s.en.filter(e=>e.g);giveBack(s,s.boss);s.boss=null;s.pr=[];s.hush.st='off';s.dim=1;
++  s.items=s.items.filter(i=>i.k!==4);s.p.hp=Math.min(s.d.hp,s.p.hp+1);s.p.ch=s.d.ch;
++  if(!s.long&&s.day>=T.nights)return win(s,0);
++  const close=s.low<16&&s.day>1;s.day++;s.phase='day';s.pt=s.pd=T.day;s.evs=['still'];
++  const w=has(s,'pip'),f=has(s,'fitch'),q=[0,0,0];if(w)q[0]+=[6,9,12][w-1];if(f)q[1]+=[4,6,8][f-1];q[2]+=s.pads.garden.lv*5;for(let i=0;i<3;i++)s.st[i]+=q[i];
++  for(const t of s.trees)if(t.hp<=0&&rnd(s)<.7&&!near(t,s.p,40))t.hp=REG[t.g].hp;
++  stock(s,.8);for(let r=1;r<=4;r++){const n=s.box.filter(b=>b.ring===r).length;if(n<(r===1?1:2))box(s,r)}
++  offer(s);s.mode='gift';say(s,'dawn',{q,n:s.day-1,close})}
++function offer(s){const n=s.m.up.four?4:3,o=[];const rares=Object.keys(GIFT).some(k=>GIFT[k].r===1&&(s.gifts[k]||0)<GIFT[k].m);for(let i=0;i<90&&o.length<n;i++){const z=rnd(s),r=z<.06?2:z<.3||s.dry>=2&&!o.length&&rares?1:0,l=Object.keys(GIFT).filter(k=>GIFT[k].r===r&&!o.includes(k)&&!GIFT[k].x&&(s.gifts[k]||0)<GIFT[k].m);if(l.length)o.push(pick(s,l))}
++  /* when everything rare or useful is taken there is still something to choose */
++  const left=Object.keys(GIFT).filter(k=>GIFT[k].r&&(s.gifts[k]||0)<GIFT[k].m&&!o.includes(k));for(const k of [...(s.dry>=2&&!o.some(k=>GIFT[k].r)?left:[]),'purse','feast','pile','tins'])if(o.length<n&&!o.includes(k))o.push(k);s.dry=o.some(k=>GIFT[k].r)?0:(s.dry||0)+1;s.offer=o}
++function takeGift(s,i){const k=s.offer&&s.offer[i];if(!k||s.mode!=='gift')return;s.gifts[k]=(s.gifts[k]||0)+1;if(k==='pile')s.st[0]+=18;if(k==='tins'){s.st[1]+=7;s.st[2]+=4}if(k==='purse')s.sp+=8;if(k==='feast'){s.p.hp=s.d.hp;s.p.ch=s.d.ch;s.p.dry=0}derive(s);if(k==='sock')s.p.hp=s.d.hp;if(k==='tank')s.p.ch=s.d.ch;s.offer=null;s.mode='play';say(s,'gift',{id:k})}
++function win(s,truth){if(s.mode==='won')return;if(s.due){s.sp+=s.due;s.due=0}s.mode='won';s.truth=truth;s.m.c.wins=(s.m.c.wins||0);count(s,'wins');if(truth){s.log.nights=(s.log.nights||0)+1;s.m.end=1;s.m.fin=1;note(s,'truth')}if(s.trail>=s.m.open&&s.trail<5&&!s.long){s.m.open=s.trail+1;s.newTrail=1;s.m.trail=s.m.open}say(s,'won',{truth})}
++/* what a finished run is worth */
++function tally(s){const n=s.log.nights||0,r=[['Nights lasted',n,n*5],['Campers brought home',s.stat.resc,s.stat.resc*6],['Fire level',s.fire.lv,(s.fire.lv-1)*2],['Hush driven back',s.stat.hush,Math.min(20,s.stat.hush)],['Found on the way','',s.sp]];
++  if(s.stat.boss)r.push(['Big visitors',s.stat.boss,s.stat.boss*12]);if(s.mode==='won')r.push([s.truth?'The light returned':'The final dawn','',s.truth?150:25]);const m=1+.25*(s.trail-1);let sum=0;for(const q of r)sum+=q[2];return{rows:r,mult:m,total:Math.round(sum*m)}}
++function bank(s){if(s.banked)return 0;s.banked=1;const t=tally(s).total;s.m.sp+=t;if(t||s.log.nights||s.fire.lv>1)s.m.runs++;return t}
++
++function step(s,ix,iy,dt){
++  if(s.mode!=='play')return;
++  const p=s.p,d=s.d,f=s.fire,night=s.phase==='night';s.t+=dt;
++  /* clock */
++  const old=s.pt;s.pt-=dt;if(!night&&old>12&&s.pt<=12)say(s,'dusk',{});
++  if(s.pt<=0){if(night){dawn(s);return}endDay(s)}
++  const R=lightR(s),pd=hyp(p.x,p.y),inCamp=pd<T.camp;
++  /* moving */
++  const g=regionAt(s,p.x,p.y);if(s.reg!==g){s.reg=g;const nw=!s.m.reg[REG[g].id];s.m.reg[REG[g].id]=1;say(s,'region',{g,nw})}
++  let im=hyp(ix,iy);if(im>1){ix/=im;iy/=im;im=1}
++  let wet=false;if(!d.dry&&g===2)for(const o of s.ponds)if(near(o,p,o.r-6))wet=true;s.wet=wet;
++  let v=d.spd*(1-.12*Math.min(1,s.bag.length/d.bag))*(wet?.52:1)*(p.slow>0?.58:1);for(const c of s.cl)if(near(c,p,c.r))v*=.6;
++  const kf=1-Math.exp(-(p.inv>1.2?4:13)*dt);p.vx+=(ix*v-p.vx)*kf;p.vy+=(iy*v-p.vy)*kf;
++  if(g===4){s.wind=Math.sin(s.t*.5)*Math.max(0,Math.sin(s.t*1.7))*46;p.x+=s.wind*dt}else s.wind=0;
++  p.x+=p.vx*dt;p.y+=p.vy*dt;if(im>.08)p.f=Math.atan2(iy,ix);p.inv=Math.max(0,p.inv-dt);p.slow=Math.max(0,p.slow-dt);
++  treesNear(p.x,p.y,26,t=>{if(t.hp<=0)return;const x=p.x-t.x,y=p.y-t.y,q=hyp(x,y)||1;if(q<21){p.x=t.x+x/q*21;p.y=t.y+y/q*21}});
++  if(g===4)for(const o of s.rocks){const x=p.x-o.x,y=p.y-o.y,q=hyp(x,y)||1,m=o.r+10;if(q<m){p.x=o.x+x/q*m;p.y=o.y+y/q*m}}
++  {/* the fire keeps everyone at arm's length, a bit more from below so nobody stands in the flames */const a=50+2*f.lv,b=p.y>0?72+f.lv:54+2*f.lv,q=hyp(p.x/a,p.y/b);if(q<1){if(q<.01){p.x=0;p.y=b}else{p.x/=q;p.y/=q}}}
++  const E=T.edge[f.lv]-14,q0=hyp(p.x,p.y);if(q0>E){p.x*=E/q0;p.y*=E/q0;if(s.hint<=0){s.hint=4;say(s,'edge',{})}}s.hint-=dt;
++  /* noise only matters in the dark */
++  const inLight=lit(s,p.x,p.y);s.safe=inLight;p.noise=Math.max(0,p.noise-dt);if(night&&!inLight&&im>T.walk&&!d.quiet)p.noise=.35;
++  /* chop the nearest tree */
++  let near1=null,nd=T.reach;if(pd>150&&s.bag.length<d.bag)treesNear(p.x,p.y,T.reach,t=>{if(t.hp>0){const q=hyp(t.x-p.x,t.y-p.y);if(q<nd){nd=q;near1=t}}});
++  s.ct=near1?1:0;if(near1){p.tx=near1.x;p.ty=near1.y;p.chop-=dt*d.chop;if(p.chop<=0){p.chop=T.chop;near1.hp--;if(night&&!d.quiet)p.noise=.6;
++    if(near1.hp<=0){near1.hp=0;const G=REG[near1.g];s.stat.felled++;count(s,'trees');if(near1.g>2)count(s,'far');say(s,'fell',{x:near1.x,y:near1.y,g:near1.g});gain(s,0,G.v,G.logs,near1.x,near1.y);s.tr=(s.tr||0)+1;if(s.tr>=9||rnd(s)<.09){s.tr=0;let k=rnd(s)*3|0;if(k===1&&p.hp>=d.hp)k=2;if(k===0)s.st[2]+=3;else if(k===1)p.hp++;else s.sp+=1;say(s,'treat',{k,x:near1.x,y:near1.y})}if(s.bag.length>=d.bag)say(s,'full',{})}else say(s,'hit',{x:near1.x,y:near1.y,g:near1.g})}}else p.chop=Math.min(p.chop,.12);
++  /* pick things up */
++  for(let i=s.items.length-1;i>=0;i--){const o=s.items[i];if(Math.abs(o.x-p.x)>60||Math.abs(o.y-p.y)>60)continue;const q=hyp(o.x-p.x,o.y-p.y);if(q>32)continue;
++    if(o.k===1||o.k===2){if(gain(s,o.k,1,o.ring>1?2:1,o.x,o.y))s.items.splice(i,1)}
++    else if(o.k===3){if(p.hp<d.hp){p.hp++;s.items.splice(i,1);say(s,'heal',{x:o.x,y:o.y})}else if(!(s.tick.berry>s.t)){s.tick.berry=s.t+9;say(s,'ripe',{x:o.x,y:o.y})}}
++    else if(o.k===4){s.items.splice(i,1);s.sp+=4;s.st[2]+=3;count(s,'stars');say(s,'star',{x:o.x,y:o.y});keepsake(s,-1,o.x,o.y)}
++    else if(o.k===9){s.bag=s.bag.concat(o.bag).slice(0,d.bag);s.items.splice(i,1);say(s,'bagback',{x:o.x,y:o.y})}}
++  /* lost boxes */
++  for(let i=s.box.length-1;i>=0;i--){const b=s.box[i];if(near(b,p,40)){b.p+=dt/(1-[0,.3,.5,.7][has(s,'wren')]);if(b.p>.8){s.box.splice(i,1);let kd=rnd(s)*5|0;if(kd===s.lastBox)kd=(kd+1)%5;s.lastBox=kd;const q=[0,0,0];let ex='';if(kd===0){q[1]=3+b.ring*2}else if(kd===1){q[2]=4+b.ring*2;q[1]=1+b.ring}else if(kd===2){q[0]=8+b.ring*5;q[1]=1+b.ring}else if(kd===3){q[1]=1+b.ring;q[2]=b.ring;ex='heart';p.hp=d.hp;p.ch=d.ch}else{q[1]=2+b.ring;ex='spark';s.sp+=3+b.ring}
++      for(let j=0;j<3;j++)s.st[j]+=q[j];count(s,'boxes');say(s,'box',{x:b.x,y:b.y,q,ex,sp:3+b.ring});keepsake(s,regionAt(s,b.x,b.y),b.x,b.y)}}else b.p=Math.max(0,b.p-dt)}
++  /* old lamps in the ruins */
++  if(g===5)for(const o of s.old)if(!o.lit){if(near(o,p,48)){o.p+=dt;if(o.p>2.2){o.lit=1;s.sp+=5;count(s,'lamps');const n=s.old.filter(q=>q.lit).length;say(s,'oldlamp',{x:o.x,y:o.y,n});if(n===3){if(!s.m.heart.ruin&&s.trail>=3)piece(s,'ruin');else s.sp+=20}}}else o.p=Math.max(0,o.p-dt)}
++  /* rescues */
++  if(s.follow==null){for(let i=0;i<s.lost.length;i++){const l=s.lost[i];if(!l.got&&near(l,p,46)){l.p+=dt;if(l.p>1){l.got=1;s.follow=i;say(s,'found',{id:l.id,x:l.x,y:l.y})}break}else if(!l.got)l.p=Math.max(0,l.p-dt)}}
++  else{const l=s.lost[s.follow],q=hyp(l.x-p.x,l.y-p.y);l.wx=l.wx??l.x;l.wy=l.wy??l.y;if(q>30){const w=Math.min(1,(q-30)*6*dt/q);l.x+=(p.x-l.x)*w;l.y+=(p.y-l.y)*w}
++    if(inCamp&&pd<150){l.got=2;s.follow=null;s.crew.push({id:l.id,x:l.x,y:l.y});const S=s.m,nw=!S.bond[l.id];const b0=nw?0:bondLv(S,l.id);S.bond[l.id]=(S.bond[l.id]||0)+1;if(b0===2&&bondLv(S,l.id)===3)count(s,'best');s.stat.resc++;derive(s);count(s,'rescues');say(s,'rescued',{id:l.id,nw,x:l.x,y:l.y})}}
++  /* bag into the stash */
++  if(inCamp&&s.bag.length){s.tick.bag=(s.tick.bag||0)-dt;if(s.tick.bag<=0){s.tick.bag=.045;const [k,v]=s.bag.pop();s.st[k]+=v;say(s,'stash',{k,v,left:s.bag.length})}}
++  /* feed the fire */
++  s.tick.feed=(s.tick.feed||0)-dt;
++  if(pd<T.feed&&s.st[0]>0&&s.tick.feed<=0&&!(f.lv>=5&&f.fuel>96)){const n=Math.min(s.st[0],Math.max(1,Math.floor(s.st[0]/18)));s.tick.feed=.1;s.st[0]-=n;const cold=f.fuel<=0;f.fuel=Math.min(100,f.fuel+n*d.feed);f.out=0;say(s,'feed',{n,cold});count(s,'wood',n);if(cold)count(s,'relit');if(s.tut===0)s.tut=1;
++    if(f.lv<5){f.grow+=n;if(f.grow>=T.grow[f.lv]){f.grow-=T.grow[f.lv];f.lv++;f.fuel=100;if(s.tut<2)s.tut=2;count(s,'fire',f.lv);say(s,'level',{lv:f.lv})}}}
++  /* build on a pad by standing still on it */
++  s.on=null;s.by=null;{let bd=62;for(const k of PID)if(f.lv>=PAD[k].lv){const q=hyp(PAD[k].x-p.x,PAD[k].y-p.y);if(q<bd){bd=q;s.by=k}}}for(const k of PID){const b=PAD[k];if(s.fire.lv>=b.lv&&near(b,p,T.pad)){s.on=k;break}}
++  if(s.on&&im<.2&&padOpen(s,s.on)){const o=s.pads[s.on],c=cost(s,s.on);s.tick.pad=(s.tick.pad||0)-dt;s.dwell=(s.dwell||0)+dt;
++    if(s.dwell>.25&&s.tick.pad<=0){s.tick.pad=.05;let left=0,moved=0;for(let i=0;i<3;i++){const need=c[i]-o.paid[i];if(need>0&&s.st[i]>0){const n=Math.min(need,s.st[i],Math.max(1,Math.ceil(c[i]/14)));o.paid[i]+=n;s.st[i]-=n;moved++;say(s,'pay',{k:i,id:s.on})}left+=Math.max(0,c[i]-o.paid[i])}
++      if(left<=0){o.lv++;o.paid=[0,0,0];derive(s);if(s.on==='pot')p.hp=d.hp+1>s.d.hp?s.d.hp:p.hp+1;count(s,'builds');if(o.lv>=PAD[s.on].c.length)count(s,'tops');s.dwell=-.6;say(s,'built',{id:s.on,lv:o.lv})}else if(!moved&&!s.short){s.short=1;say(s,'short',{id:s.on,need:c.map((v,i)=>Math.max(0,v-o.paid[i]-s.st[i]))})}}}
++  else{s.dwell=0;s.short=0}
++  /* burning down */
++  let dr=(night?T.drainNight*(1+.23*(s.day-1)):T.drainDay)*d.drain*(1+.11*(tl(s)-1))*(1+.13*(f.lv-1));if(isEv(s,'rain'))dr*=[1.7,1.25,1][s.pads.tarp.lv];dr*=1-EZ.drain*ez(s);if(s.tut===0)dr=.2;if(night&&s.hush.fin===4)dr=0;
++  f.fuel=Math.max(gentle(s)?14:0,f.fuel-dr*dt);if(night)s.low=Math.min(s.low??99,f.fuel);
++  if(f.fuel<=0){if(!f.out){f.out=1e-6;s.outs=1;s.relit=(s.relit||0)+1;say(s,'out',{})}f.out+=dt;if(s.gifts.ember>0&&f.out>1.5){s.gifts.ember=0;s.emberUsed=1;f.fuel=55;f.out=0;say(s,'relight',{})}else if(f.out>emberT(s)){s.mode='over';say(s,'over',{});return}}
++  /* healing in camp */
++  if(inCamp&&p.hp<d.hp){const j=has(s,'june'),rate=(j?1/[14,11,8][j-1]:0)+(s.pads.pot.lv?1/(22-6*s.pads.pot.lv):0)+1/40;p.heal+=dt*rate;if(p.heal>=1){p.heal=0;p.hp++;say(s,'heal',{x:p.x,y:p.y})}}
++  s.comboT-=dt;if(s.tick.flare>0)s.tick.flare-=dt;
++  beam(s,dt,night,inLight,g);foes(s,dt,night,R);if(night)hush(s,dt,R,inLight);if(s.boss)boss(s,dt,R);if(s.mode!=='play')return;helpers(s,dt,night,R);
++}
++function piece(s,k){s.m.heart[k]=1;say(s,'piece',{id:k,n:pieces(s.m)})}
++const hushHere=h=>h.st==='stalk'||h.st==='hunt'||h.st==='final';
++function beam(s,dt,night,inLight,g){
++  const p=s.p,d=s.d;let best=null,bd=d.len+16;const consider=o=>{const q=hyp(o.x-p.x,o.y-p.y);if(q<bd&&Math.abs(turn(p.f,Math.atan2(o.y-p.y,o.x-p.x)))<2){bd=q;best=o}};
++  for(const e of s.en)if(!(e.k==='snap'&&e.st===0))consider(e);if(s.boss&&s.boss.st!=='gone')consider(s.boss);if(night&&hushHere(s.hush)){const o=bd;bd=d.len+16;const b0=best;best=null;consider(s.hush);if(!best){best=b0;bd=o}}
++  const want=best?Math.atan2(best.y-p.y,best.x-p.x):p.f;p.aim+=clamp(turn(p.aim,want),-8*dt,8*dt);
++  if(p.ch>=d.ch*.15)p.dry=0;p.on=p.ch>0&&!p.dry&&(best||(night)||g===5)?1:0;
++  const cold=g===3&&!d.warm?2:1,pd=hyp(p.x,p.y);let hit=false;
++  const inCone=(o,back)=>{const q=hyp(o.x-p.x,o.y-p.y);if(q>(back?d.len*.7:d.len)+8)return false;const a=Math.atan2(o.y-p.y,o.x-p.x);return Math.abs(turn(p.aim+(back?Math.PI:0),a))<d.cone+Math.min(.5,10/Math.max(q,1))};
++  const on=o=>p.on&&(inCone(o)||(s.gifts.back&&inCone(o,1)));
++  for(let i=s.en.length-1;i>=0;i--){const e=s.en[i];e.lit=0;if(e.k==='snap'&&e.st===0)continue;if(on(e)){e.lit=1;hit=true;e.hp-=d.pow*dt;if(e.hp<=0)popFoe(s,e,i,'beam')}}
++  const b=s.boss;if(b){b.lit=0;if(b.st!=='gone'&&on(b)){b.lit=1;hit=true;const m=b.id==='bark'?(b.st==='open'?1.5:.12):1;b.hp-=d.pow*dt*m;b.q+=d.pow*dt;if(b.hp<=0)bossDone(s)}}
++  const h=s.hush;h.lit=0;if(night&&hushHere(h)&&on(h)){h.lit=1;hit=true}
++  if(p.on)p.ch-=dt*cold*(hit?T.useHit:inLight?0:T.useDark);
++  p.ch+=dt*(pd<96?55:inLight&&pd<T.camp+40?(hit?0:7):night?0:4);if(p.ch<=0){if(p.on)say(s,'dry',{});p.ch=0;p.dry=1}p.ch=Math.min(p.ch,d.ch)}
++function foes(s,dt,night,R){
++  const p=s.p,slowF=[1,.72,.5][s.pads.fence.lv],TF=(1+.15*(tl(s)-1))*(1+.17*Math.max(0,s.day-2));
++  for(let i=s.cl.length-1;i>=0;i--)if((s.cl[i].t-=dt)<=0)s.cl.splice(i,1);
++  for(let i=s.pr.length-1;i>=0;i--){const o=s.pr[i];o.x+=o.vx*dt;o.y+=o.vy*dt;o.t-=dt;if(near(o,p,17)){p.slow=2;s.pr.splice(i,1);say(s,'chill',{});hurt(s,o.x,o.y,'frost')}else if(o.t<=0)s.pr.splice(i,1)}
++  if(night){let n=0;for(const e of s.en)if(!e.g)n++;s.spawn-=dt;
++    if(s.spawn<=0&&s.pt>4&&n<T.cap&&s.hush.fin!==4){const D=s.day+(tl(s)-1)*.7,sw=isEv(s,'swarm'),a=rnd(s)*TAU,q=rnd(s),k=D>=3.6&&q<.05+.025*D?'tall':D>=2&&q<.42?'snuf':'gloam';const m=sw?3:D>=4?2:1;for(let j=0;j<m;j++){const b=a+(j-(m-1)/2)*.22,r=Math.max(R,190)+150+rnd(s)*40;foe(s,sw&&k==='tall'?'gloam':k,Math.cos(b)*r,Math.sin(b)*r)}
++      s.spawn=Math.max(.9,(s.day===1?4:4.4-.34*D))*(sw?1.35:1)*(m===2?1.45:1)*(s.boss?1.8:1)*(1+EZ.spawn*ez(s))*rr(s,.8,1.2)}
++    if(s.starN>0&&(s.starT-=dt)<=0){s.starT=5.5;s.starN--;const a=rnd(s)*TAU,r=Math.min(T.edge[s.fire.lv]-30,R+rr(s,60,170));s.items.push({x:Math.cos(a)*r,y:Math.sin(a)*r,k:4,ring:0});say(s,'fall',{x:Math.cos(a)*r,y:Math.sin(a)*r})}
++    if(isEv(s,'moths')){s.tick.moth=(s.tick.moth||0)+dt;if(s.tick.moth>3.5){s.tick.moth=0;s.st[2]++;say(s,'moth',{})}}}
++  for(let i=s.en.length-1;i>=0;i--){const e=s.en[i],F=FOE[e.k];let dx=p.x-e.x,dy=p.y-e.y,q=hyp(dx,dy)||1;if(e.g&&q>520)continue;e.t+=dt;
++    if(q<170)see(s,e.k);let v=F.v*(e.lit?.4:1),tx=0,ty=0,chase=true;
++    if(e.g){const far=hyp(e.x-e.hx,e.y-e.hy);if(q<138&&far<210&&!e.back&&!(s.safe&&night)){tx=p.x;ty=p.y;e.mad=1}else{e.mad=0;if(far>14){tx=e.hx;ty=e.hy;e.back=far>40}else{e.back=0;v=0}}}
++    else if(!s.safe&&q<150){tx=p.x;ty=p.y}
++    else{const r=hyp(e.x,e.y);if(e.k==='snuf'){for(const o of s.posts)if(o.on&&near(o,e,90)){tx=o.x;ty=o.y;if(near(o,e,16)){o.on=0;say(s,'snuff',{x:o.x,y:o.y})}break}}
++      if(r<R)v*=.62*slowF;for(const o of s.posts)if(o.on&&near(o,e,60)){v*=.55;e.hp-=.32*dt}
++      if(e.hp<=0){popFoe(s,e,i,'post');continue}
++      if(r<30){if(s.gifts.toast&&(s.tick.toast||0)<=0){s.tick.toast=6;popFoe(s,e,i,'fire')}else{burn(s,F.hit*TF,e.k,e.x,e.y);s.en.splice(i,1);s.stat.blown++}continue}}
++    if(e.k==='puff')v*=Math.max(0,Math.sin(e.t*7))*1.7;
++    if(e.k==='snap'){if(e.st===0){v=0;if(e.g&&q<98&&!(s.safe&&night)){e.st=1;e.t=0;e.dx=dx/q;e.dy=dy/q;say(s,'lunge',{x:e.x,y:e.y})}}
++      else if(e.st===1){v=0;if(e.t>.42){e.x+=e.dx*F.v*dt;e.y+=e.dy*F.v*dt}if(e.t>1){e.st=2;e.t=0}}else{v=0;if(e.t>2){e.st=0}}}
++    if(e.k==='frost'&&e.mad){if(q<112)v*=-.7;if(e.t>2.5){e.t=0;s.pr.push({x:e.x,y:e.y,vx:dx/q*150,vy:dy/q*150,t:1.6});say(s,'throw',{x:e.x,y:e.y})}}
++    dx=tx-e.x;dy=ty-e.y;const m=hyp(dx,dy)||1;let ux=dx/m,uy=dy/m;
++    if(e.k==='echo'&&e.mad){const w=Math.sin(e.t*.8)>.2?.35:1.2,c=ux;ux=ux*(1.2-w*.7)-uy*w;uy=uy*(1.2-w*.7)+c*w;const z=hyp(ux,uy)||1;ux/=z;uy/=z}
++    else if(e.k==='snuf'){const w=Math.sin(e.t*6)*.7,c=ux;ux-=uy*w;uy+=c*w}
++    e.x+=ux*v*dt;e.y+=uy*v*dt;if(e.g&&s.phase!=='x'&&hyp(e.x,e.y)<250){e.x=e.hx;e.y=e.hy}
++    if(near(e,p,F.r+9)&&!(e.k==='snap'&&e.st!==1)&&hurt(s,e.x,e.y,e.k)&&!e.g){e.hp-=.5}}
++  s.tick.toast=(s.tick.toast||0)-dt}
++function hush(s,dt,R,inLight){
++  const h=s.hush,p=s.p,n=s.day,TF=1+.15*(tl(s)-1),dp=hyp(h.x-p.x,h.y-p.y),pa=Math.atan2(p.y,p.x);
++  const need=(.95+.07*n)*(1+.08*(tl(s)-1))/s.d.pow,wind=isEv(s,'wind')?1.5:1,rest=(8.5+rnd(s)*5)*(1+.35*s.pads.chime.lv)/(1+.13*(tl(s)-1));
++  if(!inLight&&p.noise>0){h.hx=p.x;h.hy=p.y;h.heard=2.2}else h.heard=(h.heard||0)-dt;
++  const flee=()=>{h.st='flee';h.t=1;h.seen=0;h.rest=rest};
++  if(h.fin===4){/* it waits for its missing light */h.st='wait';h.x+=(Math.cos(h.a)*112-h.x)*dt*1.5;h.y+=(Math.sin(h.a)*112-h.y)*dt*1.5;s.pt=Math.max(s.pt,8);if(near(h,p,52)){h.give=(h.give||0)+dt;if(h.give>1.2)win(s,1)}return}
++  if(h.st==='away'){h.t-=dt;h.lit=0;if(!inLight&&h.heard>0&&h.t<5&&n>1){h.st='hunt';h.x=p.x+Math.cos(pa)*330;h.y=p.y+Math.sin(pa)*330;h.t=0;note(s,'hunt');say(s,'hunt',{});return}
++    if(h.t<=0){h.st=h.fin?'final':'stalk';h.a=pa+Math.PI+rr(s,-1.7,1.7);h.dir=rnd(s)<.5?-1:1;h.x=Math.cos(h.a)*(R+180);h.y=Math.sin(h.a)*(R+180);h.gust=h.fin?5:n===1?8:6.4-.25*n;h.g0=h.gust;h.seen=0;note(s,h.fin?'final':'see');say(s,'hush',{x:h.x,y:h.y})}return}
++  if(h.st==='flee'){h.t-=dt;const q=hyp(h.x,h.y)||1;h.x+=h.x/q*320*dt;h.y+=h.y/q*320*dt;if(h.t<=0){h.st='away';h.t=h.rest}return}
++  if(h.lit){h.seen+=dt;if(h.seen>=need){note(s,'shine');s.stat.hush++;count(s,'hush');s.st[2]+=2;
++      if(s.gifts.sun)for(let i=s.en.length-1;i>=0;i--)if(near(s.en[i],p,230))popFoe(s,s.en[i],i,'sun');
++      if(h.st==='hunt')s.sp+=1;
++      if(h.fin){h.seen=0;h.fh-=need*s.d.pow;const last=h.fh<=0;if(last){h.fin++;h.fh=h.fm;if(h.fin>3){s.dim=1;if(pieces(s.m)>=4&&s.pads.beacon.lv){h.fin=4;h.a=Math.atan2(h.y,h.x);s.en=s.en.filter(e=>e.g);say(s,'wait',{})}else{h.st='off';h.fin=9;s.en=s.en.filter(e=>e.g);s.pt=Math.min(s.pt,3.5);say(s,'beaten',{x:h.x,y:h.y})}return}
++          s.dim=h.fin===3?.72:1;for(let i=0;i<4+s.trail;i++){const a=i*TAU/(4+s.trail)+rnd(s);foe(s,h.fin===3&&i%2?'snuf':'gloam',Math.cos(a)*(R+190),Math.sin(a)*(R+190))}say(s,'stage',{n:h.fin})}
++        say(s,'driven',{x:h.x,y:h.y,fin:1});flee();h.rest=last?4:1.6}
++      else{say(s,'driven',{x:h.x,y:h.y});flee()}return}}
++  else h.seen=Math.max(0,h.seen-dt*.6);
++  if(h.st==='hunt'){
++    if(inLight){if(dp<150){count(s,'close');s.sp+=2;say(s,'close',{})}h.st='stalk';h.a=Math.atan2(h.y,h.x);h.gust=h.g0=5;h.dir=1;return}
++    if(dp<80&&p.noise>0||dp<56){h.hx=p.x;h.hy=p.y}const dx=h.hx-h.x,dy=h.hy-h.y,q=hyp(dx,dy)||1,v=(158+5*n)*(h.lit?.12:1);
++    if(q>10){h.x+=dx/q*Math.min(q,v*dt);h.y+=dy/q*Math.min(q,v*dt);h.t=0}else{h.t+=dt;if(h.t>2){note(s,'lost');say(s,'lost',{});h.st='stalk';h.a=Math.atan2(h.y,h.x);h.gust=h.g0=5;h.dir=1}}
++    if(dp<30){note(s,'catch');s.p.ch=0;s.p.dry=1;shove(s,h.x,h.y);say(s,'caught',{});flee()}return}
++  /* stalking the edge of the light */
++  if(!inLight&&n>1&&!h.fin&&(h.heard>0||dp<110)){h.st='hunt';h.hx=p.x;h.hy=p.y;h.t=0;note(s,'hunt');say(s,'hunt',{});return}
++  const away=turn(pa,h.a)>=0?1:-1;h.a+=(h.lit?away*.34:h.dir*.1)*dt*(h.fin?1.7:1);const rad=h.fin?R*.86:R+20;const tx=Math.cos(h.a)*rad,ty=Math.sin(h.a)*rad,k=1-Math.exp(-2.4*dt);h.x+=(tx-h.x)*k;h.y+=(ty-h.y)*k;
++  if(!h.lit)h.gust-=dt;if(h.gust<=0){note(s,'gust');h.gust=h.g0=h.fin?4.2:5;burn(s,(7+1.8*n)*TF*wind,'gust',h.x,h.y);say(s,'gust',{x:h.x,y:h.y})}
++  if(h.fin&&dp<26&&!h.lit&&p.inv<=0){p.ch=Math.max(0,p.ch-30);shove(s,h.x,h.y);say(s,'brush',{})}}
++function giveBack(s,b){if(b&&b.carry){s.st[0]+=b.carry;say(s,'drop',{n:b.carry,x:b.x,y:b.y});b.carry=0}}
++function bossDone(s){const b=s.boss;giveBack(s,b);s.boss=null;s.stat.boss++;count(s,'boss');s.st[2]+=8;s.st[1]+=6;say(s,'bossdone',{id:b.id,x:b.x,y:b.y});if(!s.m.heart[b.id])piece(s,b.id);keepsake(s,-1,b.x,b.y,1)}
++function boss(s,dt,R){const b=s.boss,p=s.p,TF=1+.15*(tl(s)-1);b.t+=dt;const r=hyp(b.x,b.y)||1,to=(x,y,v)=>{const dx=x-b.x,dy=y-b.y,q=hyp(dx,dy)||1;b.x+=dx/q*Math.min(q,v*dt);b.y+=dy/q*Math.min(q,v*dt);return q};
++  if(b.id==='moth'){
++    if(b.st==='in'||b.st==='fly'){b.a+=.75*dt;const o=Math.min(R*.9,170);to(Math.cos(b.a)*o,Math.sin(b.a)*o,b.lit?60:170);if(b.t>5){b.st='dive';b.t=0}}
++    else if(b.st==='dive'){if(to(0,-18,150)<8){b.st='sip';b.t=0;b.q=0;say(s,'sip',{})}}
++    else{burn2(s,4.2*TF*dt);if(b.q>1.5||b.t>6){b.st='fly';b.t=0;b.a=rnd(s)*TAU;say(s,'flit',{x:b.x,y:b.y})}}}
++  else if(b.id==='bark'){
++    if(b.st==='in'){if(r>62)to(0,0,b.lit?20:42);if(b.t>2.6&&r<R+60){b.st='wind';b.t=0;say(s,'windup',{x:b.x,y:b.y})}}
++    else if(b.st==='wind'){if(b.t>.95){b.st='open';b.t=0;b.ring=1;say(s,'stomp',{x:b.x,y:b.y});if(r<92)burn(s,11*TF,'stomp',b.x,b.y)}}
++    else if(b.t>2.7){b.st='in';b.t=0}
++    if(b.ring){b.ring+=205*dt;const q=hyp(p.x-b.x,p.y-b.y);if(Math.abs(q-b.ring)<11)hurt(s,b.x,b.y,'bark');if(b.ring>150)b.ring=0}}
++  else{
++    if(b.st==='in'){if(to(-52,34,b.lit?62:138)<12){const n=Math.min(s.st[0],10+2*s.day);b.carry=n;s.st[0]-=n;if(!n)burn(s,8*TF,'thief',b.x,b.y);b.st='run';b.t=0;b.q=0;b.a=rnd(s)*TAU;say(s,'steal',{n})}}
++    else if(b.st==='run'){const q=to(Math.cos(b.a)*460,Math.sin(b.a)*460,b.lit?38:98);if(b.q>1.2){if(b.carry){s.st[0]+=b.carry;say(s,'drop',{n:b.carry,x:b.x,y:b.y})}b.carry=0;b.st='hide';b.t=0}else if(q<12){if(b.carry)say(s,'gotaway',{n:b.carry});b.carry=0;b.st='gone';b.t=0}}
++    else if(b.st==='hide'){to(b.x*3,b.y*3,190);if(b.t>1.2){b.st='gone';b.t=0}}
++    else if(b.t>2.4){const a=rnd(s)*TAU;b.x=Math.cos(a)*400;b.y=Math.sin(a)*400;b.st='in';b.t=0}}}
++function burn2(s,n){s.fire.fuel=Math.max(0,s.fire.fuel-n)}
++function zap(s,x,y,r,dmg,by){let bi=-1,bd=r;for(let i=0;i<s.en.length;i++){const e=s.en[i];if(e.g)continue;const q=hyp(e.x-x,e.y-y);if(q<bd){bd=q;bi=i}}if(bi<0)return false;const e=s.en[bi];say(s,'zap',{x,y,ex:e.x,ey:e.y,by});e.hp-=dmg;if(e.hp<=0)popFoe(s,e,bi,by);return true}
++function helpers(s,dt,night,R){if(!night)return;const k=s.tick,m=has(s,'marlo'),g=has(s,'goose'),t=s.pads.tower.lv;
++  if(m){k.m=(k.m||4)-dt;if(k.m<=0){let any=false;for(let i=s.en.length-1;i>=0;i--){const e=s.en[i],r=hyp(e.x,e.y)||1;if(!e.g&&r<R+10){any=true;e.x+=e.x/r*70;e.y+=e.y/r*70;e.hp-=.35;if(e.hp<=0)popFoe(s,e,i,'marlo')}}k.m=any?[9,7.5,6][m-1]:.5;if(any)say(s,'toot',{})}}
++  if(g){k.g=(k.g||3)-dt;if(k.g<=0)k.g=zap(s,0,0,R,1.2,'goose')?[6,4.5,3.5][g-1]:.4}
++  if(t){k.t=(k.t||2)-dt;if(k.t<=0)k.t=zap(s,PAD.tower.x,PAD.tower.y-60,R+110,1.3,'tower')?[4.2,2.8][t-1]:.4}
++  if(s.gifts.fly){for(let j=0;j<3*s.gifts.fly;j++){const a=s.t*2.4+j*TAU/(3*s.gifts.fly),x=s.p.x+Math.cos(a)*44,y=s.p.y+Math.sin(a)*44;for(let i=s.en.length-1;i>=0;i--){const e=s.en[i];if(near(e,{x,y},22)){e.hp-=1.1*dt;if(e.hp<=0)popFoe(s,e,i,'fly')}}}}}
++/* done for the day? ring in the night early for a few sparks, paid at dawn */
++const canRest=s=>s.mode==='play'&&s.phase==='day'&&s.tut>1&&s.pt>4&&hyp(s.p.x,s.p.y)<T.camp&&!s.bag.length&&s.follow==null;
++function rest(s){if(!canRest(s))return 0;const n=Math.ceil(s.pt/15);s.due=(s.due||0)+n;s.pt=.5;return n}
++/* the flare: spend glow for one big burst of light */
++const canFlare=s=>s.mode==='play'&&s.st[2]>=T.flareCost&&!(s.tick.flare>0);
++function flare(s){if(!canFlare(s))return false;const p=s.p,h=s.hush;s.st[2]-=T.flareCost;s.tick.flare=T.flareWait;let n=0;
++  for(let i=s.en.length-1;i>=0;i--){const e=s.en[i];if(near(e,p,T.flareR)&&!(e.k==='snap'&&!e.st)){const a=Math.atan2(e.y-p.y,e.x-p.x);e.x+=Math.cos(a)*34;e.y+=Math.sin(a)*34;e.hp-=T.flareHit;if(e.hp<=0){n++;popFoe(s,e,i,'flare')}}}
++  if(s.phase==='night'&&hushHere(h)&&near(h,p,T.flareR+30))h.seen+=.7;if(s.boss&&s.boss.st!=='gone'&&near(s.boss,p,T.flareR+10)){s.boss.q+=.8;s.boss.hp-=s.boss.id==='bark'&&s.boss.st!=='open'?.2:.8;if(s.boss.hp<=0)bossDone(s)}
++  if(n)count(s,'flares',n);say(s,'flare',{x:p.x,y:p.y,n});return true}
++function nearTree1(s){let b=null,bd=1e9;for(const t of s.trees)if(t.hp>0){const q=(t.x-s.p.x)**2+(t.y-s.p.y)**2;if(q<bd){bd=q;b=t}}return b?{x:b.x,y:b.y,tree:1}:{}}
++/* the one next thing to do: text and, if it is somewhere, where */
++function goal(s){const p=s.p,f=s.fire,h=s.hush,pd=hyp(p.x,p.y),home={x:0,y:0};
++  if(f.out)return{t:s.st[0]||s.bag.some(b=>!b[0])?'The fire is out. Run to it with wood':'The fire is out. Fetch any wood, quickly',...(s.st[0]||s.bag.some(b=>!b[0])?home:{}),hot:1};
++  if(s.tut===0)return{t:'Drag to move. Carry your logs to the fire',...home};
++  if(s.tut===1&&s.phase==='day')return s.bag.filter(b=>!b[0]).length+s.st[0]<T.grow[1]-f.grow?{t:'Stand by a tree to chop it. Bigger fire, bigger forest',...nearTree1(s)}:{t:'Bring the wood to the fire',...home};
++  if(s.phase==='night'){
++    if(h.fin===4)return{t:'Walk up to the Hush. Give it the light',x:h.x,y:h.y,hot:1};
++    if(!s.safe)return{t:h.st==='hunt'?'It heard you. Shine at it or reach the light':'Get back to the light. Walk softly',...home,hot:1};
++    if(f.fuel<34)return{t:s.st[0]?'Feed the fire':'Out of wood. Grab some close by',...(s.st[0]?home:{}),hot:1};
++    if(s.boss&&s.boss.st!=='gone')return{t:{moth:'Shine on Mother Moth when she lands',bark:'Dodge the stomp, then light up its eye',thief:'Light up the thief before it gets away'}[s.boss.id],x:s.boss.x,y:s.boss.y};
++    if(hushHere(h))return{t:'Go to the pale eyes and shine at them',x:h.x,y:h.y};
++    return{t:p.ch<30?'Lantern low. Stand by the fire':'Keep the gloamlings off the fire'}}
++  if(s.pt<12&&pd>T.camp)return{t:'Night is close. Head home',...home,hot:1};
++  if(s.follow!=null)return{t:'Walk '+CREW[s.lost[s.follow].id].n+' back to camp',...home};
++  if(f.fuel<25&&s.st[0]+s.bag.length)return{t:'The fire is getting low. Feed it',...home,hot:1};
++  if(pd<220)for(const k of PID)if(canBuild(s,k)&&(k!=='beacon'))return{t:(s.pads[k].lv?'Improve the ':'Build the ')+PAD[k].n.toLowerCase()+'. Stand on it',x:PAD[k].x,y:PAD[k].y};
++  for(const l of s.lost)if(!l.got&&hyp(l.x,l.y)<T.edge[f.lv])return{t:'Someone is lost. Find '+(s.m.bond[l.id]?CREW[l.id].n:'them'),x:l.x,y:l.y,who:l.id};
++  if(f.lv>=4&&s.old.some(q=>!q.lit)){let o=null,bd=1e9;for(const q of s.old)if(!q.lit){const z=hyp(q.x-p.x,q.y-p.y);if(z<bd){bd=z;o=q}}if(o)return{t:'Light the old lamps in the ruins',x:o.x,y:o.y}}
++  if(f.lv<5)return{t:'Grow the fire: '+f.grow+' of '+T.grow[f.lv]+' wood'};
++  return{t:'Stock up on wood for tonight'}}
++/* END SIM */
+ /* ===== ART: everything is drawn here, in code. x is the current drawing context. ===== */
+ const $=i=>document.getElementById(i),stage=$('stage'),cv=$('c');let x=cv.getContext('2d',{alpha:false});
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,FONT='"Trebuchet MS","Segoe UI",system-ui,sans-serif';
+@@ -1040,7 +1042,8 @@
+   <button class="big" id="ca">Spend sparks</button><button class="alt" style="flex:none" id="ag">Play again now</button>`,'low');
+   const c0=performance.now();let lastN=-1;(function tick(){const e=$('cnt');if(!e)return;const q=Math.min(1,(performance.now()-c0)/(calm?1:1100)),n=Math.round(t.total*(1-(1-q)**3));if(n!==lastN){e.textContent=n;if(lastN>=0&&n%4===0)A.fx('get',n/4%8);lastN=n}if(q<1)requestAnimationFrame(tick)})();
+   on('#ca',()=>openCabin('up'));on('#ag',startRun)}
+-function ending(done){A.fx('win');const pg=[['The missing light','The Hush was the first lamp in this forest. Long ago it gave its light away, piece by piece, so lost travellers could get home.'],['Why it was so quiet','It never wanted your fire. It only missed the feeling of being one.'],['Keeper of the woods','Now it walks the edge of camp with a warm face, and nobody here gets lost for long.']];let i=0;const show=()=>{sheet(`<div style="text-align:center"><img alt="The Hush, glowing" src="${hushImg(i?1:0)}" style="width:150px;height:160px"></div><h1>${pg[i][0]}</h1><p style="font-size:17px">${pg[i][1]}</p><button class="big" id="nx">${i<2?'Next':'Good night, Hush'}</button>${i===2?'<p>New: the Long night. It goes on for as long as your fire does.</p>':''}`,'low');on('#nx',()=>{i++;A.fx('keep',i);i<3?show():done()})};show()}
++/* S.fin stays saved until the last page is closed, so a reload can't lose the ending */
++function ending(fin){const done=()=>{S.fin=0;save();fin()};A.fx('win');const pg=[['The missing light','The Hush was the first lamp in this forest. Long ago it gave its light away, piece by piece, so lost travellers could get home.'],['Why it was so quiet','It never wanted your fire. It only missed the feeling of being one.'],['Keeper of the woods','Now it walks the edge of camp with a warm face, and nobody here gets lost for long.']];let i=0;const show=()=>{sheet(`<div style="text-align:center"><img alt="The Hush, glowing" src="${hushImg(i?1:0)}" style="width:150px;height:160px"></div><h1>${pg[i][0]}</h1><p style="font-size:17px">${pg[i][1]}</p><button class="big" id="nx">${i<2?'Next':'Good night, Hush'}</button>${i===2?'<p>New: the Long night. It goes on for as long as your fire does.</p>':''}`,'low');on('#nx',()=>{i++;A.fx('keep',i);i<3?show():done()})};show()}
+ 
+ /* the cabin: between trips */
+ let ctab='go';
+@@ -1070,9 +1073,11 @@
+ /* ===== START AND LOOP ===== */
+ function clearView(){for(const k in SPR)if(k.startsWith('rock'))delete SPR[k];EC.clear();TILE.clear();crewV={};bits=[];fly=[];nums=[];rings=[];embers=[];bolts=[];bubbles=[];RV.length=0;rvT=0;$('reveal').hidden=true;$('toast').innerHTML='';TQ.length=0;tqT=0;banner=null;padPop={};cam.x=s.p.x;cam.y=s.p.y;lrS=lightR(s);dark=s.phase==='night'?1:0;for(const k in HC)delete HC[k]}
+ function startRun(){S.with=S.with.filter(k=>S.bond[k]);s=newRun(S,Math.random()*2**31|0,S.lg&&S.end);ground();clearView();shut();sndIcon();save();if(S.runs)ban('Day 1',s.long?'The Long night':TRAIL[s.trail-1].n,'#ffcf5a',2)}
+-function begin(){if(S.runs)  {if(!s){s=newRun(S,Math.random()*2**31|0);s.ghost=1}ground();clearView();sndIcon();openCabin('go')}else startRun()}
++function begin(){if(S.fin){if(!s){s=newRun(S,Math.random()*2**31|0);s.ghost=1}ground();clearView();sndIcon();ending(()=>openCabin('go'));return}if(S.runs)  {if(!s){s=newRun(S,Math.random()*2**31|0);s.ghost=1}ground();clearView();sndIcon();openCabin('go')}else startRun()}
++/* things nobody should lose to a phone that shuts the page without warning */
++const KEEPNOW={piece:1,keep:1,rescued:1,built:1,level:1,bossdone:1,oldlamp:1,feat:1};
+ function update(dt){
+-  const [ix,iy]=input();acc+=dt;let n=0;while(acc>=1/60&&n++<4){acc-=1/60;step(s,ix,iy,1/60);if(s.ev.length){const ev=s.ev;s.ev=[];for(const e of ev)EVT[e.ev]&&EVT[e.ev](e)}if(s.mode!=='play'){acc=0;break}}
++  const [ix,iy]=input();acc+=dt;let n=0;while(acc>=1/60&&n++<4){acc-=1/60;step(s,ix,iy,1/60);if(s.ev.length){const ev=s.ev;s.ev=[];for(const e of ev){EVT[e.ev]&&EVT[e.ev](e);if(KEEPNOW[e.ev])saveT=99}}if(s.mode!=='play'){acc=0;break}}
+   if(acc>.1)acc=0;pace+=hyp(s.p.vx,s.p.vy)*dt*.095}
+ function fxTick(dt){shake=Math.max(0,shake-dt*1.6);flash=Math.max(0,flash-dt);swing=Math.max(0,swing-dt);lvPop=Math.max(0,lvPop-dt*1.3);for(const k in padPop)if((padPop[k]-=dt*1.6)<=0)delete padPop[k];if(hitT&&(hitT.t-=dt)<=0)hitT=null;
+   for(let i=bits.length-1;i>=0;i--){const b=bits[i];if((b.t-=dt)<=0){bits[i]=bits[bits.length-1];bits.pop();continue}b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=b.g*dt;b.vx*=1-1.8*dt}

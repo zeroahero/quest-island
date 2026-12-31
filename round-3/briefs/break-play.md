@@ -1,0 +1,14 @@
+This is round 3 of Hollowlight Camp. Last round you reported the findings below, and changes were made. Play it again, on a phone and on a laptop, starting from a fresh game.
+
+For each finding, say whether it is really settled. Then look for anything the changes broke or made worse, and for anything serious that was missed before. Report only what still matters to a player, worst first, with the exact steps. An empty list is a good answer when nothing serious is left. End with what you think is now the best thing about the game, and the one thing you would still change.
+
+# What you reported
+
+break-play: 0 findings. Replayed Hollowlight Camp fresh on upright phone and laptop (1280x800), verifying all six round-1 findings across the opening HUD, camp build circles, locked biome border, Fire level 2, Night 1, Pause, Book/Keepsakes, Trip over, and Cabin. All six findings are settled and no new regressions or serious issues were found.
+  notes: Round-1 findings check: (1) Infinite Spark farming by ending a 0-second trip: SETTLED — ending immediately at Fire level 1 now awards 0 Sparks ('Sparks earned 0', Cabin stays at 0). (2) Locked biome label unreadable: SETTLED — 'Glowcap dell / Opens at fire level 2' now renders in bright white and amber text on a high-contrast dark plate. (3) Unaffordable camp build circles give zero feedback: SETTLED — walking beside or onto a dashed circle opens a clear bottom-left card showing name, upgrade pips, effect, cost, and what is still missing ('Pack rack / Carry 5 more. Still need 2 wood.'), and at Fire level 2 'Start the night' cleanly hides while the card is open so they do not overlap. (4) Book -> Keepsakes bottom hint overlap: SETTLED — 'Tap a keepsake to read about it.' now sits in its own dedicated footer beneath the scrollable list with a clean bottom fade. (5) Laptop opening prompt missing keyboard controls: SETTLED — laptop now opens with 'Arrow keys, WASD or drag to move. Carry your logs to the fire'. (6) Unlabeled HUD gauges: SETTLED — the clock now shows a sun by day and moon by night, the battery bar has a lantern icon, and the two fire bars have a flame and up-arrow icon. Best thing about the game now: the full-bleed laptop presentation and tactile day-to-night rhythm — the glowing woods, crisp HUD/build cards, and sudden shift from cozy gathering to shining your lantern at gloamlings and the Hush feel cohesive and inviting. One thing I would still change: give the lit campfire gentle collision so the camper stands beside the stones rather than directly on top of the flames when feeding logs.
+
+# What was done about it
+
+## break-play
+- The camper stood on the flames: fixed. There is a clear distance all round the fire, and feeding it is as easy as before.
+- Since round 2: thirty more goal steps for the later hours, the first trail tuned again, and an ending that survives a reload.

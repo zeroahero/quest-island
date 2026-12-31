@@ -1,0 +1,14 @@
+This is round 3 of Hollowlight Camp. Last round you reported the findings below, and changes were made. Read the change (change.diff) and the code around it in game/index.html.
+
+For each finding, say whether it is really settled. Then look for anything the changes broke or made worse, and for anything serious that was missed before. Report only what still matters to a player, worst first, with the exact steps. An empty list is a good answer when nothing serious is left. End with what you think is now the best thing about the game, and the one thing you would still change.
+
+# What you reported
+
+code: 0 findings. Read the entire round-2 change.diff (741 lines) and verified every fix and surrounding logic in game/index.html, including the new dawn-gift fallbacks, Hush pushback, lantern dry-lockout, Candle Thief wood return, true-ending climax spawn/drain stop, Long night Night 6 override, expanded feats, tile/pose caches, and wide-screen layout.
+  notes: Round-1 findings: (1) Dawn gift picker soft-lock in The Long night — settled: pile and tins are now endless (m: 1e9), two endless fallbacks (purse, feast) were added, the rare-pity check guards on rares being available, and openGift() regenerates an empty offer. (2) Hush dealing heart damage despite its book note — settled: both hunt catch (dp < 30) and final-night contact (dp < 26) now use shove() and drain lantern charge instead of calling hurt(). (3) Empty lantern flickering/buzzing 30 Hz on a guard by day — settled: hitting 0 sets p.dry = 1 and keeps p.on off until p.ch reaches 15% of d.ch. (4) Defeating The Candle Thief destroying carried wood — settled: giveBack(s, b) now returns b.carry both in bossDone() and in dawn(). (5) Night enemies spawning during the true-ending climax — settled: foes() skips spawning when s.hush.fin === 4 and fire drain dr is set to 0 while the Hush waits. (6) Night 6 of The Long night falsely announcing 'The last night' — settled: endDay() now overrides for s.long && n > 5, making Night 6 a boss night instead of 'final'. No regressions or new serious bugs were found in the round-2 changes. Best thing about the game: a remarkably clean, self-contained single-file simulation and canvas renderer with fair guaranteed-pity rewards, resilient save/revive handling, and a cohesive day/night survival loop that feels great on both phone and laptop. One thing I would still change: credit any pending s.due sparks from resting early on Day 6 inside win() as well as dawn(), so players who rest early before achieving the true ending do not miss those few promised sparks.
+
+# What was done about it
+
+## code
+- Sparks owed for early rest were lost on a win: fixed, win() pays them too.
+- Since round 2: a boss piece and its keepsake are saved the moment they are won, and the ending survives a reload. Thirty more goal steps were added for the later hours, and the first trail was tuned again.
