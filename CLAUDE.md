@@ -123,6 +123,12 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   has a real hole where the doorway is. Work is spread over frames (`turn`), and what can wait waits until the camera lands (`later`).
   Going back, the old room only steps back a little until the next one is ready, so it is never small and alone in the sky.
   A tap, a key or an answer from Claude ends it at once. The "dive", "dives" and "hurry" tests check it, white pictures included.
+- Faces (`src/faces.js`): everyone in the books has a face right away, and only the player is drawn from behind (`Figure`'s `back`), never with
+  a face. What was said is inked and painted. What was not said stays soft pencil with slanted shading, on bare paper: no skin color, hair color,
+  clothes color, age or gender is ever guessed, and nothing comes from a name. What makes a face its own (`me` in `Face`) comes from the book's id,
+  so it is the same every time and on every device, and stays as facts fill in. Never let it depend on the looks. The owner chose this on 30 Dec 2026.
+  `looks` in `src/books.js` gathers what was said from the look and all the facts, not from facts about somebody else. The "faces" test checks it.
+  Shading strokes are marked `few` so they are quick, and a portrait is painted in short pieces (`makeFace`): keep both.
 - Books: one for each person, stacked on every host's desk, the player's own at the bottom. A new one slips in quietly. The
   host reaches for whoever is being talked about: at once after a tap, when the answer arrives after typing.
 - Claude writes every line in the books (`people` in `src/server.js`): who, what happened, what lasts, what to draw, what was

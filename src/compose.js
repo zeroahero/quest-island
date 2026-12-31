@@ -11,10 +11,11 @@ const any=(draw,feel)=>!!(pieces(draw).length||above(draw)||mood(feel).w);
 const mood=t=>{const l=String(t||'').toLowerCase().split(/[^a-z]+/);let w='';for(const x of l){w=WEATHER.find(k=>k===x||(WEATHERWORDS[k]||'').split(' ').includes(x));if(w)break}const hand=l.find(x=>Ink.HANDS[x])||({nervous:'shaky',anxious:'shaky',angry:'scratchy',tense:'scratchy',tender:'soft',gentle:'soft',weighed:'heavy',light:'quick',playful:'quick'})[l.find(x=>/nervous|anxious|angry|tense|tender|gentle|light|playful/.test(x))]||'steady';return{w,hand}};
 const paint=(p,c)=>c?p.wash.map(([a,d],i)=>[i===(p.c??0)||i===p.c2?c:a,d]):p.wash;
 const one=(k,x,y,s,{c,flip}={})=>({...PIECES[k],c:'',wash:paint(PIECES[k],c),x,y,s,flip});
+/* who: the person, and then the player, who is only ever seen from behind. */
 /* where things go: places behind, one thing in front, the rest to the sides, weather above, people on the ground */
 const scene=({draw,feel,who=[],how='',strokes},{W=200,H=130,seed='s',bold=1}={})=>{const r=Ink.rng(seed+'lay'),l=pieces(draw),m={...mood(feel)},out=[],alone=!who.length&&!strokes?1:0,g=H-7,bg=l.filter(x=>PIECES[x.k].bg),fg=l.filter(x=>!PIECES[x.k].bg&&!PIECES[x.k].up),up=l.filter(x=>PIECES[x.k].up),wide=W/200,u=H/130;
  m.w=m.w||above(draw);
- const people=who.slice(0,2).map((w,i)=>({f:Figure(w,{back:how==='apart'||how==='behind'}),i})),pw=people.length;
+ const people=who.slice(0,2).map((w,i)=>({f:Figure(w,{back:i===1}),i})),pw=people.length;
  bg.forEach(b=>out.push({bgd:1,...one(b.k,W/2,g-(fg.length?7:0),u*1.02*Math.max(1,wide),b),mask:''}));
  up.forEach(b=>out.push(one(b.k,W*(.3+r()*.4),H*.62,PIECES[b.k].k*u,b)));
  /* small things are drawn bigger when they have the page to themselves, so a bunch of keys is still a bunch of keys */
@@ -38,6 +39,6 @@ const safe=l=>(Array.isArray(l)?l:[]).slice(0,10).map(s=>(Array.isArray(s)?s:[])
 const bend=(a,b,c)=>{const x=b[0]-a[0],y=b[1]-a[1],u=c[0]-b[0],v=c[1]-b[1],L=Math.hypot(x,y)*Math.hypot(u,v)||1;return(x*u+y*v)/L<.3?0:1};
 const curve=s=>{const p=[];for(let i=0;i<s.length;i+=2)p.push([s[i],s[i+1]]);let d=`M${p[0]}`.replace(',',' ');for(let i=0;i<p.length-1;i++){const L=p.length,loop=L>3&&Math.hypot(p[0][0]-p[L-1][0],p[0][1]-p[L-1][1])<3,a=p[i-1]||(loop?p[L-2]:p[i]),b=p[i],c=p[i+1],e=p[i+2]||(loop?p[1]:c),j=bend(a,b,c)/6,q=bend(b,c,e)/6;d+=`C${b[0]+(c[0]-a[0])*j} ${b[1]+(c[1]-a[1])*j} ${c[0]-(e[0]-b[0])*q} ${c[1]-(e[1]-b[1])*q} ${c[0]} ${c[1]}`}return d.replace(/-?\d+\.\d+(e-\d+)?/g,x=>(+x).toFixed(1))};
 const own=(l,x,y,s,c=['#cfe0e4','#f0dcae','#e7c1b4'])=>safe(l).map((t,i)=>{const d=curve(t),n=t.length,closed=Math.hypot(t[0]-t[n-2],t[1]-t[n-1])<7&&n>=8;return{ink:d,wash:closed?[[c[i%3],d+'Z']]:[],mask:'',x,y,s}});
-const portrait=(look,seed,bold=1)=>Ink.Sketch(Face(look,seed),160,170,{seed:seed+'p',bold,hand:'steady',sky:'#f0e3c9'});
+const portrait=(look,seed,bold=1)=>Ink.Sketch(Array.isArray(look)?look:Face(look,seed),160,170,{seed:seed+'p',bold,hand:'steady',sky:'#f0e3c9'});
 const solo=(k,seed,hand='steady')=>{const p=PIECES[k];return Ink.Sketch([{...p,c:'',x:60,y:112,s:1}],120,122,{seed,hand})};
 return{any,scene,portrait,solo,own,safe,curve,pieces,mood,find,WORD}})();
