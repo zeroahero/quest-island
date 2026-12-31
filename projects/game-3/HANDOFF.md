@@ -16,8 +16,8 @@ Hatch creatures, play with them and light a great tree.
 
 ## Who has looked at it
 
-- Gemini, two rounds with three reviewers each: one read the code, one played it, one judged how it looks. Round 1 brought 22 findings, all fixed. Round 2 brought none. A third round, on the version with the fixes below, was asked for on 31 December.
-- The builder's bot then played the whole game. It found and fixed five faults that both rounds had missed: an ending, a reveal or a keeper's win lost on a reload, a script error with a visitor, and a reward lost when going back as a game ended. After that, three full runs from a new save past the ending, at three sizes with about 30 reloads each, found nothing.
+- Gemini, two rounds with three reviewers each: one read the code, one played it, one judged how it looks. Round 1 brought 22 findings, all fixed. Round 2 brought none.
+- The builder's bot then played the whole game. It found and fixed five faults that both rounds had missed: an ending, a reveal or a keeper's win lost on a reload, a script error with a visitor, and a reward lost when going back as a game ended. After that, three full runs from a new save past the ending, at three sizes with about 30 reloads each, found nothing. Gemini has not seen these fixes.
 - The welcome-back present shows only after a few minutes away, so the bot never met it.
 
 Nobody has played it on a real phone or listened to its sound yet. Please do both before it goes live.
