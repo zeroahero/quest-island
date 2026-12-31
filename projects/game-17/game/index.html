@@ -297,7 +297,7 @@ const move=(d,a,dt)=>{for(const k of ['re','cd','stun','rush','lid','safe','oil'
  a.kx*=1-7*dt;a.ky*=1-7*dt;
  if(a.out){a.x+=a.kx*dt;a.y+=a.ky*dt;settleIn(d,a);return}
  const I=a.in||{mx:0,my:0},m=Math.min(1,hyp(I.mx,I.my));if(I.trick&&!d.over)trick(d,a,I.mx,I.my);
- if(a.air>0){a.air-=dt;a.x=cl(a.x+a.hx*dt,a.r,T.W-a.r);a.y=cl(a.y+a.hy*dt,a.r,T.H-a.r);a.vx=a.hx;a.vy=a.hy;if(a.air<=0){settleIn(d,a);a.vx=a.vy=0;d.ev.push({k:'landed',a:a.i,x:a.x,y:a.y})}a.aimT=0;a.sol=null;return}
+ if(a.air>0){a.still=0;a.air-=dt;a.x=cl(a.x+a.hx*dt,a.r,T.W-a.r);a.y=cl(a.y+a.hy*dt,a.r,T.H-a.r);a.vx=a.hx;a.vy=a.hy;if(a.air<=0){settleIn(d,a);a.vx=a.vy=0;d.ev.push({k:'landed',a:a.i,x:a.x,y:a.y})}a.aimT=0;a.sol=null;return}
  let v=T.SPD*a.ft.spd*(a.pace||1);if(a.spr<=0){v*=.45;if(!a.dry){a.dry=1;d.ev.push({k:'dry',a:a.i})}}else if(a.spr>12)a.dry=0;
  a.wade=inPool(d,a.x,a.y)?1:0;if(a.wade)v*=.62;a.slow=0;for(const q of d.goo)if(q.team!==a.team&&hyp(q.x-a.x,q.y-a.y)<q.r+4){v*=.45;a.slow=1;break}
  if(a.rush>0)v*=1.75;if(a.oil>0)v*=1.25;if(a.stun>0)v=0;
@@ -336,8 +336,8 @@ const fly=(d,s,dt)=>{s.age+=dt;if(s.lob){s.z=Math.min(1,s.age/s.lob);if(s.age>=s
    if(s.b>0){flip(s,q);bounced(d,s,o)}else{s.dead=1;d.ev.push({k:'tok',x:s.x,y:s.y,wk:s.wk,end:1,o:o.k})}break}}};
 
 const PICKS={patch:{n:'Tin patch',d:'25 tin back'},oil:{n:'Oil',d:'Never runs down for 4 seconds'},big:{n:'Giant shot',d:'Your next shot is huge'}};
-const step=(d,inp)=>{const dt=T.DT;d.t+=dt;if(AR[d.arena].tick)AR[d.arena].tick(d,dt);
- for(const a of d.toys){if(a.out){move(d,a,dt);continue}if(a.ctl&&!a.b.p)steer(d,a,d.calm?{hold:1}:inp||{hold:1},dt);else if(d.over!=null||d.calm)a.in={mx:0,my:0,hold:1};else if(a.boss)BOSS[a.boss].think(d,a,dt);else brain(d,a,dt);move(d,a,dt);queue(d,a,dt)}
+const step=(d,inp)=>{if(d.calm)return;/* the first duel waits for the first touch: no clock, no winding, nothing */const dt=T.DT;d.t+=dt;if(AR[d.arena].tick)AR[d.arena].tick(d,dt);
+ for(const a of d.toys){if(a.out){move(d,a,dt);continue}if(a.ctl&&!a.b.p)steer(d,a,inp||{hold:1},dt);else if(d.over!=null)a.in={mx:0,my:0,hold:1};else if(a.boss)BOSS[a.boss].think(d,a,dt);else brain(d,a,dt);move(d,a,dt);queue(d,a,dt)}
  for(let i=0;i<d.toys.length;i++)for(let j=i+1;j<d.toys.length;j++){const a=d.toys[i],b=d.toys[j];if(a.out||b.out||a.air>0||b.air>0||a.hidden||b.hidden)continue;const dx=b.x-a.x,dy=b.y-a.y,l=hyp(dx,dy)||.1,q=a.r+b.r-l;if(q>0){const wa=a.boss?0:b.boss?1:.5;a.x-=dx/l*q*wa;a.y-=dy/l*q*wa;b.x+=dx/l*q*(1-wa);b.y+=dy/l*q*(1-wa)}}
  for(let i=0;i<d.shots.length;i++){const s=d.shots[i];if(!s.dead)fly(d,s,dt)}
  if(d.shots.some(s=>s.dead)){for(const s of d.shots)if(s.dead===2)d.ev.push({k:'fizz',x:s.x,y:s.y});d.shots=d.shots.filter(s=>!s.dead)}
@@ -975,8 +975,8 @@ const hub=()=>{closeSheet();scr='hub';M=null;rungNow=null;press.id=null;VS.clear
 /* ---------- sheets ---------- */
 /* nothing scrolls. What does not fit goes on another page: an arrow, or a finger sideways */
 const PG={id:'',n:0,of:1};const turnTo=(n,id=panel)=>{const b=$('sheet').querySelector('.body');if(!b)return;const P=$('sheet').querySelector('.pg')||document.createElement('div');P.remove();P.className='pg';b.style.height='';const all=[...b.children].flatMap(e=>e.className==='gr'?[...e.children]:[e]);for(const e of [...all,...b.children])e.hidden=false;
- PG.id=id+tab;PG.of=1;PG.n=0;const C=$('sheet').classList,over=()=>b.scrollHeight>b.clientHeight+2;C.remove('slim');if(over()){C.add('slim');const v=$('vs');if(v&&sheetV)sheetV()}if(!over())return;P.innerHTML='<button data-a="pg" data-n="-1" aria-label="Page before">‹</button><span></span><button data-a="pg" data-n="1" aria-label="Next page">›</button>';b.after(P);for(let i=all.length;i--;)if(!all[i].offsetHeight)all.splice(i,1);const H0=b.clientHeight-4,t0=b.getBoundingClientRect().top,box=all.map(e=>{const r=e.getBoundingClientRect();return[r.top-t0,r.bottom-t0]});let from=box[0][0],pg=0,row=0;const at=[];
- all.forEach((e,i)=>{if(!i||box[i][0]>box[i-1][0]+4)row=i;if(box[i][1]-from>H0&&row>0&&at[row-1]===pg){let k=row;if(all[k-1].tagName==='H3'&&at[k-2]===pg)k--;pg++;from=box[k][0];for(let j=k;j<i;j++)at[j]=pg}at[i]=pg});
+ PG.id=id+tab;PG.of=1;PG.n=0;const C=$('sheet').classList,over=()=>b.scrollHeight>b.clientHeight+2;C.remove('slim');if(over()){C.add('slim');const v=$('vs');if(v&&sheetV)sheetV()}if(!over())return;P.innerHTML='<button data-a="pg" data-n="-1" aria-label="Page before">‹</button><span></span><button data-a="pg" data-n="1" aria-label="Next page">›</button>';b.after(P);for(let i=all.length;i--;)if(!all[i].offsetHeight)all.splice(i,1);const H0=b.clientHeight-4,t0=b.getBoundingClientRect().top,box=all.map(e=>{const r=e.getBoundingClientRect();return[r.top-t0,r.bottom-t0]});let from=box[0][0],pg=0,row=0;const HP=H0-Math.max(0,from);const at=[];
+ all.forEach((e,i)=>{if(!i||box[i][0]>box[i-1][0]+4)row=i;if(box[i][1]-from>HP&&row>0&&at[row-1]===pg){let k=row;if(all[k-1].tagName==='H3'&&at[k-2]===pg)k--;pg++;from=box[k][0];for(let j=k;j<i;j++)at[j]=pg}at[i]=pg});
  PG.of=pg+1;PG.n=cl(n,0,pg);b.style.height=b.clientHeight+'px';all.forEach((e,i)=>{e.hidden=at[i]!==PG.n});for(const e of b.children)if(e.className==='gr')e.hidden=[...e.children].every(q=>q.hidden);const z=P.children;z[0].disabled=!PG.n;z[2].disabled=PG.n===pg;z[1].textContent=`${PG.n+1} of ${pg+1}`};
 let sw=null;$('sheet').addEventListener('pointerdown',e=>{sw=PG.of>1?[e.clientX,e.clientY]:null;swiped=0});$('sheet').addEventListener('pointermove',e=>{if(!sw)return;const dx=e.clientX-sw[0];if(Math.abs(dx)>42&&Math.abs(dx)>1.4*Math.abs(e.clientY-sw[1])){sw=null;swiped=performance.now();SND.tap();turnTo(PG.n+(dx<0?1:-1))}});for(const k of ['pointerup','pointercancel'])$('sheet').addEventListener(k,()=>{sw=null});let swiped=0;
 let sheetA=null,sheetV=null;const sheet=(id,h,x=1)=>{panel=id;sheetV=null;drop();$('sheet').innerHTML=(x?'<button class="x" data-a="close" aria-label="Close">✕</button>':'')+h;$('veil').hidden=false;$('sheet').setAttribute('aria-label',id);$('sheet').classList.toggle('tall',id==='Your kit');icons();sheetA=null;turnTo(PG.id===id+tab?PG.n:0,id)};
