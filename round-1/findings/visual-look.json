@@ -1,0 +1,104 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Reviewed Sleepwalk Hotel across the 8 author-provided staged screenshots and live Playwright captures on upright phone (390x844) and laptop (1280x800). Saw Floor 1 gameplay (start, stoking, chase, table hiding, tucked-into-bed cutscene), Pause, You took the stairs up, Front desk, Staff (pages 1-3), Improve, and The Book (Guests, Postcards, Cards, Facts), plus staged Night Kitchens, Deep Library, and Landing lit card-pick screens; did not reach boss rooms, Sunken Baths/Oldest Floors, 0-candle game over, laptop Landing lit, or populated Hats/Postcards.",
+ "notes": "Top 3 changes that would lift the look the most:\n1. Fix container clipping and pagination on menus: clip the selected wing's wallpaper strictly inside its rounded border on the Front desk, keep a fixed header on Staff (and Paused) so paging/scrolling never slices cards in half or orphans the Hats grid on page 3, and remove the stray pale horizontal bar above 'Take the lift down'.\n2. Sharpen in-world readability during gameplay: fix 2.5D wall-trim depth sorting so guests aren't sliced in half by horizontal walls, give the boiler stoke progress pips a bright pill/backing so they read clearly over dark chimneys, hide the sleeping 'z' while stoking, and clamp off-screen boiler flame pointers cleanly to the safe viewport edges away from HUD buttons.\n3. Polish the framing of key moments and laptop layout: center the four-candle row in the otherwise delightful 'Lights out, soldier!' cutscene, and on laptop Front desk align the rooftop HOTEL illustration cleanly over the centered shaft.\n\nScreens seen live (phone 390x844 & laptop 1280x800): Floor 1 gameplay (start, walking/running, boiler stoke dial, chase/alert, table hide on laptop, tucked-into-bed cutscene), Pause overlay, Run-end summary ('You took the stairs up'), Front desk / lift shaft, Staff (pages 1-3), Improve, The Book (Guests, Postcards, Cards pages 1-2, Facts). Also seen via author staged screenshots: Floor 7 Night Kitchens (phone & laptop), Deep Library (phone), Landing lit card pick (phone), multi-guest Pause (phone), and later-wing Front desk (phone). Screens NOT seen: laptop Landing lit / card pick, boss encounters (Duchess of Duvet, Maestro Lull, etc.), Sunken Baths and Oldest Floors, 0-candle game-over screen, wardrobe hiding interior, and unlocked Postcards/Hats/Guests.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "visual-look-1.png",
+   "line": null,
+   "title": "Staff pagination slices cards across pages and drops the title, leaving unlabeled '?' boxes on page 3",
+   "scenario": "On Staff page 2 (visual-look-1.png on phone, visual-look-3.png on laptop; reach via Front desk -> Staff -> Next page), the 'Staff' heading and tips count scroll off the top, the bottom of the Night porters card is sliced off with an orphaned divider above '? Somebody waits at the very bottom.', and the 'Hats' box at the bottom ends in a large blank purple rectangle. Advancing to page 3 (visual-look-2.png on phone) shows ten '?' boxes at the top of the screen with neither a 'Staff' nor a 'Hats' heading. Unlike The Book (which keeps its header pinned), Staff feels broken mid-scroll and leaves players staring at ten mystery boxes with no label.",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png",
+    "visual-look-3.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "visual-look-4.png",
+   "line": null,
+   "title": "Front desk selected wing wallpaper bleeds past its rounded border on phone, and unlock text overlaps silhouettes",
+   "scenario": "On the phone Front desk (visual-look-4.png; reach via Pause -> Take the stairs home -> To the front desk), look at the right edge of the top selected 'The Velvet Rooms' card: the teal striped wallpaper overflows past the yellow rounded border all the way to the right edge of the screen. Directly below it, 'Calm The Duchess of Duvet first' collides with the leftmost dark room-arch silhouette. Also, the small 'HOTEL' roof illustration in the top-right header crowds the Sound button and touches the top of the first wing card, and a stray pale beige horizontal bar floats between the bottom wing card and the yellow 'Take the lift down' button (also visible on laptop in visual-look-5.png). This undermines the polish of the main hub screen and hurts legibility of the unlock hint.",
+   "pictures": [
+    "visual-look-4.png",
+    "visual-look-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-look-6.png",
+   "line": null,
+   "title": "Guest sprite is sliced in half by horizontal wall trim depth-sorting",
+   "scenario": "Upper-center corridor of Floor 1 on laptop (visual-look-6.png; visible right after loading the game as Colonel Nodd patrols). As Colonel Nodd passes the vertical/horizontal wall stub, the wall's green-and-gold baseboard trim is drawn directly across his torso, separating his head and arms above the wall from his striped pajama legs below it. In a stealth game, broken depth sorting makes it momentarily unclear which side of the wall a patrolling guest occupies.",
+   "pictures": [
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-look-7.png",
+   "line": null,
+   "title": "Paused screen lets scrolled guest card text bleed behind the 'Paused' heading",
+   "scenario": "Top-center of the phone Pause overlay during a multi-guest floor (visual-look-7.png, from author staged Night Kitchens pause). When three guest cards plus 'Your cards' fill the overlay, a card's body text ('Goes to the last boiler you lit, and stays there.') peeks directly behind the yellow 'Paused' title at the top. This creates muddy double-text overlap right at the screen's focal point.",
+   "pictures": [
+    "visual-look-7.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-look-8.png",
+   "line": null,
+   "title": "Off-screen boiler flame pointers collide with pocket buttons on phone and float inside the room on laptop",
+   "scenario": "On phone in The Deep Library (visual-look-8.png, from author staged screenshot), the lower-right off-screen boiler flame badge sits directly behind the Biscuit button so its icon and arrow are obscured. On laptop in The Night Kitchens (visual-look-9.png, from author staged screenshot), off-screen flame pointers float over the interior of the playable map—near the top tables and right on top of a blue boiler at bottom-right—instead of hugging the viewport edge. This muddies directional guidance to unlit boilers and clutters the playfield.",
+   "pictures": [
+    "visual-look-8.png",
+    "visual-look-9.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-look-10.png",
+   "line": null,
+   "title": "Boiler stoke progress pips are nearly invisible on dark backgrounds and overlap with sleeping 'z' and tutorial hand",
+   "scenario": "Center of screen while stoking a boiler on laptop (visual-look-10.png) and phone (visual-look-11.png; reach by tapping the first boiler on Floor 1). The unlit dark-purple stoke pips underneath the dial sit directly over the dark boiler chimney and navy wall, making remaining stokes very hard to count at a glance. The boiler's floating 'z' also clips the dial/pips while stoking, and on laptop the large white tutorial hand remains over the bellhop even while the bottom Stoke button is active.",
+   "pictures": [
+    "visual-look-10.png",
+    "visual-look-11.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-look-12.png",
+   "line": null,
+   "title": "Four-candle row in the tucked-into-bed cutscene is off-center to the left",
+   "scenario": "Lower-center of the 'Lights out, soldier!' cutscene on both phone (visual-look-12.png) and laptop (visual-look-13.png; reach by letting Colonel Nodd catch you on Floor 1). The four lit candles below the bed are visibly shifted left relative to the centered oval rug and the 'Your first night: this one costs no candle' caption, as if laid out for five slots. It slightly dulls the craft of one of the game's most charming moments.",
+   "pictures": [
+    "visual-look-12.png",
+    "visual-look-13.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-look-14.png",
+   "line": null,
+   "title": "Off-screen speech bubble hugs right screen edge, and tutorial hand contradicts 'Hide!' banner during a chase",
+   "scenario": "Upper-right of Floor 1 start on phone (visual-look-14.png): Colonel Nodd's 'Who goes... zzz.' speech bubble sits flush against the right viewport edge with its tail pointing into a solid dark wall because he is off-screen. During a chase on phone (visual-look-15.png; run into Colonel Nodd's view), the top banner instructs 'Hide! Tap a wardrobe or a table' while the large white tutorial hand points at and overlaps the off-screen boiler indicator on the left edge, giving conflicting visual directions.",
+   "pictures": [
+    "visual-look-14.png",
+    "visual-look-15.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "visual-look-5.png",
+   "line": null,
+   "title": "Laptop Front desk rooftop hotel is off-center above the tower and title is stranded in the far corner",
+   "scenario": "Top bar and margins of the laptop Front desk at 1280x800 (visual-look-5.png; reach via Pause -> Take the stairs home -> To the front desk). The small 'HOTEL' building in the night sky sits offset to the right of the centered 460px wing tower rather than crowning its center, while 'Sleepwalk Hotel' and '0 tips' are pinned in the far top-left corner across wide empty dirt margins, making the desktop hub feel less cohesive than the snug phone view.",
+   "pictures": [
+    "visual-look-5.png"
+   ]
+  }
+ ]
+}

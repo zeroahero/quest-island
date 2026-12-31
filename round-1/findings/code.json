@@ -1,0 +1,76 @@
+{
+ "reviewer": "code",
+ "summary": "Read all 1,279 lines of game/index.html (full simulation up to /* END SIM */, drawing, Web Audio, localStorage save/mend, UI panels, and touch/keyboard input). Did not read files/, tools/, or pictures/.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 680,
+   "title": "Mabel teleports onto the porter and remotely lights the crate-locked boiler on the Duchess of Duvet floor",
+   "scenario": "Bring Mabel as your helper onto Floor 5 (The Duchess of Duvet). On line 681, Mabel picks an unlit non-big boiler furthest from the porter without checking reachability, which selects the top-middle boiler sealed behind crates. Inside helper() on line 680, walk() sees that the pathfinding field F[c] < 0, teleports Mabel directly onto the porter (h.x = p.x; h.y = p.y), and returns true (arrived). Mabel then sticks on top of the porter and increments b.got++ every 3.4 seconds until the locked boiler lights up, bypassing the Duchess crate-smashing puzzle."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 1051,
+   "title": "Panel pages answer to a horizontal drag and can accidentally trigger wide buttons underneath",
+   "scenario": "In any paged #sheet panel (such as the lift trolley/landing chooser or Book), pointerdown/pointerup listeners on #sheet turn the page on a horizontal drag > 44 px, which breaks the no-drag rule. Because the handler does not cancel the subsequent click event, dragging sideways > 44 px while starting and ending on a wide button (such as a .land card on liftPanel) both turns the page and clicks the button, immediately launching into that landing."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 1065,
+   "title": "Tips collected on the current floor vanish on game over or quit despite being shown in the HUD",
+   "scenario": "During a floor, hudUI() (line 1013) displays r.tips + s.tips as one combined tip total, but s.tips is only added to r.tips in finish() (line 714). If a player starts a run (r.tips === 0), collects tips on that floor so the HUD shows e.g. 25, and then loses their last candle or clicks 'Take the stairs home' in Pause, pausePanel() and goHome()/bank() only count r.tips. The player is told 'You keep 0 of your 0 tips' and receives nothing for the tips shown in the HUD."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 1126,
+   "title": "Keyboard players have no way to knock on the crates in the Duchess of Duvet fight",
+   "scenario": "On Floor 5 (The Duchess of Duvet), the guest hint instructs 'Knock on the crates, then jump aside.' Knocking is only triggered by tap/click pathfinding (aim() on line 653 returning {k:'knock'} and steer() on line 670 emitting the knock noise). In the keydown handler (line 1126), Space only sets inp.hit (which only stokes boilers in step()) and walking into crates does nothing, so a keyboard-only player cannot perform the instructed knock action (they must instead lure the Duchess by running noisily in front of the crates)."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 1058,
+   "title": "Card screen labels the next deal's rare-card chance as 'now', showing '100%' alongside three common cards",
+   "scenario": "offerCards() (line 446) updates r.pity before cardPanel() renders. After three deals without a rare card, r.pity increments to 3 (cardOdds(3) === 1), so cardPanel() displays three common cards with the footer 'Chance of a rare card now: 100%', making the stated odds appear false. Conversely, on a guaranteed rare deal, r.pity has already reset to 0, so it says '18%'."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 1002,
+   "title": "Missed-lift warning persists into the next run after a boss floor and falsely claims a candle loss on Floor 1",
+   "scenario": "When the lift bell expires with candles left, line 1002 sets tuckNote = 'The lift left without you. You took the laundry chute, and it cost a candle.' On Floor 1 (s.f === 0), line 707 does not deduct a candle, so the message is inaccurate. Furthermore, tuckNote is only cleared when picking a card in cardPanel() (line 1058), not in stopPanel(), goHome(), frontDesk(), or startFloor(). If the player misses the lift on a boss floor and chooses 'Go home', the stale warning appears on the first card screen of their next run."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 533,
+   "title": "Both Pym Twins share the same g.id, sending the second twin's alert bubbles to the first twin",
+   "scenario": "In newFloor() (line 533), both twins are created with mkGuest(s, k, D) before s.g.push(a, b), so both get id: s.g.length (line 550) — the first twin's index in s.g. In wordsDraw() (line 1197), speech/alert bubbles track s.g[b.g], so every '?', '!', '…', or mutter bubble from the second twin snaps onto the first twin's head and overwrites the first twin's bubble."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 455,
+   "title": "Quitting from the Pause menu increments wing failure count, granting free extra candles and slower guests",
+   "scenario": "Clicking 'Take the stairs home' in pausePanel() calls goHome(1, 'quit') -> bank(S, r, 1). On line 455, bank() increments S.fail[w]++ whenever lost is truthy, even for a voluntary quit. Although overPanel() hides the extra-candle message when why === 'quit', returning to the front desk immediately awards +1 extra candle (up to +3) and reduces guest speed via milk() for that wing."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 958,
+   "title": "Long noise sound effects cut off abruptly after 0.6–1.0 s because the noise buffer is 1 s and non-looping",
+   "scenario": "The shared noise buffer nb (line 956) is 1 second long and non-looping, and n() (line 958) starts it at a random offset up to 0.4 s (s.start(T0, Math.random()*.4)), leaving 0.6–1.0 s of audio. Longer noise effects — Great Boiler big (2.4 s), tide/low (1.6 s), roll/lift (1.0 s), and lit (0.9 s) — run out of buffer before their gain envelope finishes ramping down, cutting off abruptly."
+  },
+  {
+   "severity": "nit",
+   "file": "game/index.html",
+   "line": 447,
+   "title": "Pym Twins redeal restores rare-card pity after dealing a rare card",
+   "scenario": "With the Pym Twins' level-3 gift, clicking 'Deal again' on a card screen when r.pity is 3 runs offerCards() (which deals a guaranteed rare card and resets r.pity to 0), but line 447 then sets r.pity = Math.max(p - 1, r.pity - 1, 0), restoring r.pity to 2 instead of keeping it at 0."
+  }
+ ]
+}

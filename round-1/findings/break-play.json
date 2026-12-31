@@ -1,0 +1,101 @@
+{
+ "reviewer": "break-play",
+ "summary": "Played Sleepwalk Hotel on portrait phone (Chromium and WebKit) and laptop (1280x800), clearing Floor 1 of The Velvet Rooms (including in reverse boiler order, via the lift and via the laundry chute timeout), picking run cards, buying and using a Dust sheet at the Trolley, reaching Floor 2, and exploring Pause, leave/return, reload, and all Front Desk screens (Staff, Improve, Book). Did not clear Floor 2, return a lost item, unlock later wings (Night Kitchens through Oldest Floors), or reach The Duchess of Duvet boss fight.",
+ "notes": "1. On fresh phone launch I dropped straight into a hotel room with no title screen, seeing a top HUD (4 candles, 0/2 boilers, 0 coins, sound, pause), a bellhop under an archway, two sleeping boilers, coins, and a white pointing hand on the right boiler; I assumed I should tap that boiler. 2. Tapping it walked the bellhop over automatically (collecting 3 coins), opened a spinning timing dial above the boiler, and revealed a big flame button at the bottom; I was briefly unsure whether to tap the boiler again or the bottom flame button because the white tutorial hand kept blinking on the boiler/bellhop, and I also spotted a patrolling sleepwalker's vision cone in the upper right and assumed I had to avoid it. 3. Tapping the bottom flame button off-gold produced a puff of smoke, 'Phew. Nobody heard', a brief cooldown, and a clear top banner 'Tap when the needle is on gold', and I noticed the flame button itself lights up bright yellow when the needle crosses the gold arc. 4. Timing a tap on gold lit one of the three dots above the boiler, opened its eyes, and moved the gold arc—that was the first moment I felt I had done well and understood the core loop.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Floor 2 reload after using Dust sheet",
+   "line": null,
+   "title": "Reloading mid-floor permanently destroys consumed trolley items without refunding tips and resets floor progress",
+   "scenario": "Steps: Clear Floor 1, pick a card, buy Dust sheet (11 tips) at the Trolley (leaving 8 tips), enter Floor 2, press 1 to use Dust sheet, then reload the browser page. Seen: Floor 2 restarts from the beginning (0/3 boilers, bellhop back in the lift, 8 tips), and the Dust sheet is permanently gone—neither in pockets nor refunded. (Reloading mid-Floor 1 similarly wipes lit boilers and collected tips on that floor.) Expected: Reloading mid-floor should either resume the floor state or restore the pockets/items the player entered the floor with so spent tips and items are not permanently lost.",
+   "pictures": [
+    "break-play-1.png",
+    "break-play-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Pause and stairs-home tip count on Floor 1",
+   "line": null,
+   "title": "Pausing or taking the stairs home on Floor 1 ignores collected floor tips and reports '0 of 0 tips'",
+   "scenario": "Steps: Start Floor 1, walk to Boiler 1 (collecting 3 tips, or light Boiler 1 and collect 11 tips), open Pause, and tap 'Take the stairs home'. Seen: While the top HUD displays 3 (or 11) tips, the Pause button reads 'Take the stairs home (keep 0 of 0 tips)' and the summary screen reads 'You keep 0 of your 0 tips.', banking 0 tips at the Front Desk. Expected: Unbanked tips collected on the current floor should either count toward the kept total or be reflected in the denominator (e.g. 'keep 0 of 11 tips') rather than contradicting the HUD.",
+   "pictures": [
+    "break-play-3.png",
+    "break-play-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Post-floor HUD counters",
+   "line": null,
+   "title": "HUD coin counter double-counts Floor 1 tips and stays stale after Trolley purchases or laundry-chute candle loss",
+   "scenario": "Steps: Clear Floor 1 with 19 tips (either via the lift or by letting the 20-second lift timer expire to take the laundry chute), then buy an 11-tip item at the Trolley. Seen: On 'Landing lit' and 'The next landing', the top-left HUD jumps to 38 tips (double-counting 19 + 19) right above 'Tips: +19' and 'You carry 19 tips', and still shows 38 after spending 11 tips ('You carry 8 tips'). When the lift leaves without you ('it cost a candle'), the HUD still displays 4 candles instead of 3. Expected: The HUD coin and candle counters should immediately reflect actual carried tips (19, then 8) and remaining candles (3).",
+   "pictures": [
+    "break-play-5.png",
+    "break-play-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "The next landing screen",
+   "line": null,
+   "title": "'The next landing' gives no clear call-to-action showing how to start Floor 2",
+   "scenario": "Steps: Clear Floor 1 and pick a run card to reach 'The next landing' (Floor 2 down) on phone or laptop. Seen: 'Quiet landing — Nothing odd about it.' looks like a static info box with Colonel Nodd's portrait and no verb, button cue, or arrow, while the only obviously labeled action button at the bottom is 'Stop here and keep all 19 tips'. Expected: The landing card should clearly indicate that tapping/clicking it starts the next floor (e.g. 'Go down' or 'Take the lift' prompt/arrow).",
+   "pictures": [
+    "break-play-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Front Desk -> Staff pages 2 and 3",
+   "line": null,
+   "title": "Staff pagination splits the 'Hats' heading and an empty box on Page 2 from its 10 hat slots on Page 3",
+   "scenario": "Steps: On phone (390x844), go to Front Desk -> Staff, then tap Next Page twice to inspect Pages 2 and 3. Seen: Page 2 ends with a 'Hats — From suitcases. Just for looks.' card containing a large empty purple void, while the 10 '?' hat slots appear orphaned on Page 3 with no heading. Expected: The Hats heading and its slot grid should stay together on the same page.",
+   "pictures": [
+    "break-play-7.png",
+    "break-play-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "First boiler tutorial hand",
+   "line": null,
+   "title": "Tutorial pointing hand keeps blinking on the boiler after the stoking dial and bottom Stoke button open",
+   "scenario": "Steps: Start a fresh run on phone and tap the right-hand boiler. Seen: After the bellhop arrives, the spinning timing dial opens above the boiler and the large flame Stoke button appears at the bottom center, yet the white pointing hand keeps blinking on the boiler/bellhop. Expected: Once the Stoke button appears, the tutorial hand should either hide or point to the Stoke button so newcomers are not split between two targets.",
+   "pictures": [
+    "break-play-9.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Caught cutscene toast artifact",
+   "line": null,
+   "title": "Empty toast pill remains visible below the HUD during the 'tucked into bed' cutscene",
+   "scenario": "Steps: On phone, light Boiler 1 (showing the 'Colonel Nodd' banner) and walk into Colonel Nodd's vision cone so he catches you as the banner clears. Seen: During the 'Lights out, soldier!' cutscene, a small empty cream rounded pill with a dark border floats below the coins HUD. Expected: Toast banners should hide cleanly during the caught cutscene rather than collapsing to an empty pill.",
+   "pictures": [
+    "break-play-10.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Pause menu on laptop",
+   "line": null,
+   "title": "Pause menu on laptop shows phone touch instructions until WASD/Arrow keys are pressed",
+   "scenario": "Steps: Open the game on laptop (1280x800), play with mouse clicks, Space, 1, and Escape (without pressing WASD/Arrow keys), and open Pause. Seen: Pause shows 'Tap where to go. Tap twice to run. Tap yourself to stop. Tap a boiler to stoke it when the needle is on gold.' and omits the desktop keyboard controls ('arrows or WASD walk, Shift runs, Space stokes, 1 2 3 use things'), which only appear after pressing a movement key. Expected: On a desktop/laptop viewport without touch, Pause should display mouse and keyboard controls immediately.",
+   "pictures": [
+    "break-play-11.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Front Desk on phone",
+   "line": null,
+   "title": "Selected wing's teal background leaks past the right edge of its yellow border on phone",
+   "scenario": "Steps: Open the Front Desk on portrait phone (390x844). Seen: The teal striped background of 'The Velvet Rooms' extends several pixels to the right of its rounded yellow selection border (on laptop 1280x800 it clips cleanly inside). Expected: The room artwork should clip cleanly inside the rounded border on phone.",
+   "pictures": [
+    "break-play-12.png"
+   ]
+  }
+ ]
+}
