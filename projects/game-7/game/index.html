@@ -397,7 +397,7 @@ const starsOf=B=>B.mode!=='won'?0:1+(B.st.fell===0?1:0)+(B.st.gold+B.st.chord>=3
 
 /* ---- Progress ---- */
 const SAVE_V=1;
-const freshSave=()=>({v:SAVE_V,notes:0,wishes:0,claps:0,heroes:{toast:nh(),puddle:nh(),bramble:nh()},team:['bramble','toast','puddle',null],stage:0,stars:{},pityN:0,pityG:0,finds:0,chords:{},foes:{},goal:0,done:{},st:{gold:0,chord:0,rings:0,kills:0,levels:0,chain:0,gild:0,wins:0},gifts:0,lost:{},low:{},help:{},best:0,mile:0,tips:{},snd:1,spd:1,auto:0,last:0,won:0});
+const freshSave=()=>({v:SAVE_V,notes:0,wishes:0,claps:0,heroes:{toast:nh(),puddle:nh(),bramble:nh()},team:['bramble','toast','puddle',null],stage:0,stars:{},pityN:0,pityG:0,finds:0,chords:{},foes:{},goal:0,done:{},st:{gold:0,chord:0,rings:0,kills:0,levels:0,chain:0,gild:0,wins:0},gifts:0,lost:{},low:{},learn:{},pend:[],help:{},best:0,mile:0,tips:{},snd:1,spd:1,auto:0,last:0,won:0});
 const nh=()=>({l:1,c:0,aw:0,t:[0,0,0]});
 const lvCost=l=>Math.round(T.costA*Math.pow(T.costG,l-1));
 const capOf=h=>h.aw?T.capA:T.cap;
@@ -426,7 +426,10 @@ function settle(P,B){const n=B.spec.n,won=B.mode==='won',first=won&&n===P.stage,
   if(first){P.stage++;if(B.spec.s%2===1)R.wishes++;if(B.spec.cap){if(B.spec.a>2)R.claps++}if(B.spec.boss){R.wishes+=1;R.claps+=1;const h=HEROES.find(h=>h.boss===B.spec.a);if(h)R.heroes.push(addHero(P,h.id))}
     if(n===0)R.heroes.push(addHero(P,'fizz'))}
   if(won)P.stars[n]=Math.max(R.oldStars,R.stars);
-  if(won)delete P.lost[n];else{const L=P.lost[n]=(P.lost[n]||0)+1;R.losses=L;if(L%2===0&&L<=8&&(P.help[n]||0)<L/2){P.help[n]=L/2;R.wishes++;R.help=1}
+  if(won)delete P.lost[n];else{const L=P.lost[n]=(P.lost[n]||0)+1;R.losses=L;
+    /* Losing again still brings something new: a wish on even tries, a lesson for the lowest friend on odd ones. Once each for a stage. */
+    if(L%2===0&&L<=20&&(P.help[n]||0)<L/2){P.help[n]=L/2;R.wishes++;R.help=1}
+    if(L%2===1&&L>=3&&L<=21&&(P.learn[n]||0)<L){P.learn[n]=L;const id=P.team.filter(i=>i&&P.heroes[i].l<capOf(P.heroes[i])).sort((a,b)=>P.heroes[a].l-P.heroes[b].l)[0];if(id){P.heroes[id].l++;R.learn=id}else R.notes+=Math.round(base*.6)}
     /* Getting a boss lower than ever before is progress, and pays like it. */
     const f=B.E.find(e=>(e.boss||e.cap)&&!e.dead);if(f&&n===P.stage){const h=Math.ceil(f.hp/f.max*100);if(h<=(P.low[n]||100)-6){P.low[n]=h;R.low=h;R.notes+=Math.round(base*.4)}}}
   P.notes+=R.notes;P.wishes+=R.wishes;P.claps+=R.claps;tally(P,B);if(won)P.st.wins++;if(P.stage>=STAGES)P.won=1;return R}
@@ -458,8 +461,10 @@ function loadSave(txt){try{const o=JSON.parse(txt);if(!o||o.v!==SAVE_V||typeof o
     if(!Object.keys(hs).length)return null;P.heroes=hs;const seen={};P.team=[0,1,2,3].map(i=>{const k=P.team[i];if(!k||!hs[k]||seen[k])return null;seen[k]=1;return k});if(!P.team.some(Boolean))P.team[0]=Object.keys(hs)[0];
     /* A damaged save must never freeze a fight or break a total, so every value is checked. */
     const num=(o,lo,hi,ok)=>{const r={};if(o&&typeof o==='object')for(const k in o)if(ok(k)&&Number.isFinite(o[k]))r[k]=clamp(Math.round(o[k]),lo,hi);return r},st=k=>/^\d+$/.test(k)&&+k<STAGES;
-    P.stars=num(P.stars,0,3,st);P.help=num(P.help,0,9,st);P.lost=num(P.lost,0,1e4,st);P.low=num(P.low,0,100,st);P.chords=num(P.chords,1,1e9,k=>!!CHORDS[k]);P.done=num(P.done,1,1,k=>!!GOALS[k]);P.st=Object.assign(freshSave().st,num(P.st,0,1e12,()=>true));
+    P.stars=num(P.stars,0,3,st);P.help=num(P.help,0,9,st);P.lost=num(P.lost,0,1e4,st);P.low=num(P.low,0,100,st);P.learn=num(P.learn,0,99,st);P.chords=num(P.chords,1,1e9,k=>!!CHORDS[k]);P.done=num(P.done,1,1,k=>!!GOALS[k]);P.st=Object.assign(freshSave().st,num(P.st,0,1e12,()=>true));
     for(const k of['foes','tips'])if(!P[k]||typeof P[k]!=='object')P[k]={};
+    /* Reveals not seen yet when the page closed: shown at the next opening, once. */
+    P.pend=(Array.isArray(P.pend)?P.pend:[]).filter(q=>q&&(q.kind==='end'&&P.stage>=STAGES||q.kind==='area'&&Number.isInteger(q.a)&&q.a>=0&&q.a<5||q.kind==='hero'&&P.heroes[q.id]&&H[q.id])).slice(0,9);
     P.spd=P.spd===2?2:1;P.snd=P.snd===0?0:1;P.auto=P.auto===1?1:0;P.last=Number.isFinite(P.last)?P.last:0;P.won=P.stage>=STAGES?1:0;return P}catch(e){return null}}
 /* END SIM */
 /* ================= ART: everything below draws or listens ================= */
@@ -669,7 +674,7 @@ const $=i=>document.getElementById(i),app=$('app'),cv=$('c'),cx=cv.getContext('2
 const calm=()=>mq.matches;const mq=matchMedia('(prefers-reduced-motion:reduce)');
 let P=null,fresh0=false;try{const t=localStorage.getItem(KEY);if(t)P=loadSave(t)}catch(e){}
 if(!P){P=freshSave();fresh0=true}
-const save=()=>{P.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const save=()=>{P.last=Date.now();P.pend=[cur,...queue].filter(q=>q&&(q.kind==='hero'||q.kind==='area'||q.kind==='end')).map(q=>({kind:q.kind,id:q.id,a:q.a,q:q.q,isNew:q.isNew,copy:q.copy,notes:q.notes,from:q.from}));try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 let lockT=0,resumeT=0,askT=0,mode='camp',B=null,run=null,paused=false,sc=1,cw=375,ch=812,fh=600,gy=280,US=1,clock=0,acc=0,last=0,hold=0,shake=0,manual=0,endT=0,result=null,sheet='',sel='',placing=false,queue=[],cur=null,sayT=0,buf=[0,0,0,0],fightNo=0,wasWave=-1,slowmo=0;
 const VS=new Map(),bits=[],floats=[],shots=[],rings=[];
 const fmt=n=>{n=Math.round(n);return n<1e4?String(n):n<1e6?(n/1e3).toFixed(n<1e5?1:0)+'k':(n/1e6).toFixed(1)+'M'};
@@ -692,14 +697,14 @@ function paint(root){root.querySelectorAll('i[data-p]').forEach(e=>{const id=e.d
 /* ================= LAYOUT ================= */
 /* On a slow phone the field is drawn at fewer pixels, so play stays smooth. */
 let seen='',sharp=2,slowN=0;
-function fit(){const w=innerWidth,h=innerHeight,ph=$('bar').offsetHeight,k=w+'x'+h+'/'+ph;if(k===seen)return;const first=!seen;seen=k;cw=Math.min(w,Math.max(320,Math.round(h*.6)));if(w<cw)cw=w;ch=h;app.style.width=cw+'px';const r=Math.min(devicePixelRatio||1,sharp),fhp=h-ph+4;cv.style.width=cw+'px';cv.style.height=fhp+'px';cv.width=Math.round(cw*r);cv.height=Math.round(fhp*r);sc=cv.width/400;fh=cv.height/sc;gy=fh*(fh<460?.56:fh<590?.52:.47);US=clamp(fh/490,.8,1.3)}
+function fit(){const w=innerWidth,h=innerHeight,ph=$('bar').offsetHeight,k=w+'x'+h+'/'+ph;if(k===seen)return;const first=!seen;seen=k;cw=Math.min(w,Math.max(320,Math.round(h*.6)));if(w<cw)cw=w;ch=h;app.style.width=cw+'px';const r=Math.min(devicePixelRatio||1,sharp),fhp=h-ph+4;cv.style.width=cw+'px';cv.style.height=fhp+'px';cv.width=Math.round(cw*r);cv.height=Math.round(fhp*r);sc=cv.width/400;fh=cv.height/sc;gy=fh*(fh<460?.56:fh<590?.52:.47);US=clamp(fh/490,.8,1.3)*(fh<460?.94:1)}
 const sceneNo=()=>run?6:Math.min(5,(B&&mode!=='camp'?B.spec.a:P.stage>=STAGES?5:P.stage/PER|0));
 const bgs=new Map();
 function backdrop(){const a=sceneNo(),n=B&&!run&&mode!=='camp'?B.spec.n:P.stage,done=a===6||P.stage>=(a+1)*PER,mute=done?0:(.3*(1-(n%PER)/PER)+.05)*(a?1:.6),k=a+'/'+cv.width+'x'+cv.height+'/'+mute.toFixed(2);let c=bgs.get(k);if(c)return c;if(bgs.size>3)bgs.delete(bgs.keys().next().value);
   c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const o=g;g=c.getContext('2d');g.scale(sc,sc);SCENE[a](fh,gy,rngOf(a*77+5));
   if(mute){g.globalCompositeOperation='saturation';g.globalAlpha=mute*1.6;g.fillStyle='#808080';g.fillRect(0,0,400,fh);g.globalCompositeOperation='source-over';g.globalAlpha=mute*.28;g.fillStyle='#b9aecb';g.fillRect(0,0,400,fh);g.globalAlpha=1}
   g=o;bgs.set(k,c);return c}
-const spotH=s=>[[142,.6],[158,.92],[46,.66],[58,.985]][s],spotY=f=>gy+(fh-gy)*((f-.5)*1.72)-6;
+const spotH=s=>[[142,.6],[158,.92],[46,.635],[58,.985]][s],spotY=f=>gy+(fh-gy)*((f-.5)*1.72)-6;
 function placeH(s){const p=spotH(s);return[p[0],spotY(p[1]*.98)]}
 const lookOf=k=>k.length===2?(k[0]==='b'?BOSSES:CAPS)[+k[1]].look:k,BS=.84;
 const sizeOf=(u)=>US*(u.boss?BS:u.cap?1.6:1.04);
@@ -789,8 +794,8 @@ function floorDone(){const f=run.f;if(B.mode==='won'){tally(P,B);const R=settleF
 function endRun(){const r=run;tallyLost();result={run:1,f:r.f-1,notes:r.notes,wishes:r.wishes,claps:r.claps,rec:r.rec};run=null;mode='camp';B=null;VS.clear();save();const e=$('res');e.innerHTML='<h2>'+(result.f>0?'You reached floor '+result.f:'The stair is steep')+'</h2>'+(r.rec?'<p>A new best.</p>':'<p>Best: floor '+P.best+'</p>')+'<div class="pay"><span>'+ic.note+fmt(r.notes)+'</span>'+(r.wishes?'<span>'+ic.wish+r.wishes+'</span>':'')+(r.claps?'<span>'+ic.clap+r.claps+'</span>':'')+'</div>';e.hidden=false;ui();fit();cards()}
 const tallyLost=()=>{if(B&&B.mode==='lost')tally(P,B)};
 function showRes(){const r=result,e=$('res'),b=r.B;let h;if(r.won){const L=[];if(b.st.fell)L.push('nobody falls');if(b.st.gold+b.st.chord<3)L.push('3 chords or gold interrupts');const miss=L.length?(L.length>1?'Stars left: ':'Star left: ')+L.join(', and ')+'.':'';h='<h2>'+(r.first?(b.spec.boss?'The bell of '+AREAS[b.spec.a].n+' rings again':'Stage '+b.spec.name+' clear'):'Cleared again')+'</h2><div class="st">'+[1,2,3].map(i=>'<span class="pop" style="animation-delay:'+(.15*i)+'s">'+ic.star(i<=r.stars).replace(/13/g,24)+'</span>').join('')+'</div>'+(miss?'<p>'+miss+'</p>':'')}
-  else{const f=b.E.find(q=>!q.dead&&(q.boss||q.cap)),left=f?Math.ceil(f.hp/f.max*100):0;h='<h2>'+(f&&left<=25?'So close: '+left+'% left':'The Hush held on')+'</h2><p>'+(f?f.f.t:'Level up below, or change your team. Losing still pays.')+(r.losses>1?' Its strength is fading: '+Math.min(30,r.losses*5)+'% weaker next time.':'')+(b.auto?' Auto never makes chords.':'')+(r.low?' Your best try yet, so it pays extra.':'')+(r.help?' Someone heard you trying and left a wish.':'')+'</p>'}
-  h+='<div class="pay"><span>'+ic.note+'<b id="cnt">0</b></span>'+(r.wishes?'<span class="pop" style="animation-delay:.5s">'+ic.wish+r.wishes+(r.wishes>1?' wishes':' wish')+'</span>':'')+(r.claps?'<span class="pop" style="animation-delay:.7s">'+ic.clap+'clapper</span>':'')+'</div>';e.innerHTML=h;e.hidden=false;$('say').hidden=true;count(r.notes)}
+  else{const f=b.E.find(q=>!q.dead&&(q.boss||q.cap)),left=f?Math.ceil(f.hp/f.max*100):0;h='<h2>'+(f&&left<=25?'So close: '+left+'% left':'The Hush held on')+'</h2><p>'+(f?f.f.t:'Level up below, or change your team. Losing still pays.')+(r.losses>1?' Its strength is fading: '+Math.min(30,r.losses*5)+'% weaker next time.':'')+(b.auto?' Auto never makes chords.':'')+(r.low?' Your best try yet, so it pays extra.':'')+'</p>'}
+  h+='<div class="pay"><span>'+ic.note+'<b id="cnt">0</b></span>'+(r.wishes?'<span class="pop" style="animation-delay:.5s">'+ic.wish+r.wishes+(r.wishes>1?' wishes':' wish')+'</span>':'')+(r.learn?'<span class="pop" style="animation-delay:.5s">'+H[r.learn].n+' +1 level</span>':'')+(r.claps?'<span class="pop" style="animation-delay:.7s">'+ic.clap+'clapper</span>':'')+'</div>';e.innerHTML=h;e.hidden=false;$('say').hidden=true;count(r.notes)}
 let cntA=0,cntB=0,cntT=0;function count(n){cntA=0;cntB=n;cntT=calm()?.01:.9}
 /* ================= PANEL ================= */
 const cardEls=[];
@@ -802,7 +807,7 @@ function cards(){for(let i=0;i<4;i++){const o=cardEls[i],fight=mode==='fight'||m
   if(fight&&u){const rd=u.en>=100&&!u.dead&&u.stun<=0,t=rd?aim():null,st=!!(u.d.u.d||u.d.u.all||u.d.u.n),hold_=t&&t.mir>0&&st,gold=rd&&B.E.some(e=>inGold(B,e));
     setc(o,'cls','card'+(u.dead?' down':rd?' ready'+(hold_?' hold':gold?' gold':''):''),v=>o.b.className=v);
     setc(o,'en',Math.round(u.en),v=>o.en.style.transform='scaleY('+v/100+')');setc(o,'hp',Math.round(u.hp/u.max*50),v=>{o.hpi.style.transform='scaleX('+v/50+')';o.hpi.style.background=v>24?'#79d06a':v>12?'#f4b93a':'#ff6b52'});setc(o,'sh',Math.round(clamp(u.sh/u.max,0,1)*40),v=>o.sh.style.transform='scaleX('+v/40+')');
-    setc(o,'v',1,()=>{o.hp.hidden=o.sh.hidden=false});setc(o,'tx',u.dead?'Down':u.stun>0?'Stunned':rd?(hold_?'Hold':gold?'Now!':'Ring'):u.d.n.split(' ')[0],v=>{o.tx.textContent=v});setc(o,'al',u.d.n+(rd?', ready to ring':''),v=>o.b.setAttribute('aria-label',v))}
+    setc(o,'v',1,()=>{o.hp.hidden=o.sh.hidden=false});setc(o,'tx',u.dead?'Down':u.stun>0?'Stunned':rd?(hold_?'Hold':gold?'Now!':'Ring'):u.d.n.split(' ')[0].replace(',',''),v=>{o.tx.textContent=v});setc(o,'al',u.d.n+(rd?', ready to ring':''),v=>o.b.setAttribute('aria-label',v))}
   else{setc(o,'v',0,()=>{o.hp.hidden=o.sh.hidden=true});setc(o,'en',0,()=>o.en.style.transform='scaleY(0)');const can=id&&canLevel(P,id);setc(o,'cls','card'+(can?' can':''),v=>o.b.className=v);
     const aw=id&&canAwaken(P,id);setc(o,'tx',!id?'Empty':aw?'Awaken':h.l>=capOf(h)?'Level '+h.l:can?'<svg width="11" height="11" viewBox="0 0 12 12"><path d="M6 1l5 6H8v4H4V7H1z" fill="#231c33"/></svg>'+fmt(lvCost(h.l)):'Lv '+h.l,v=>o.tx.innerHTML=v);setc(o,'al',id?H[id].n+', level '+h.l+(can?', level up for '+lvCost(h.l)+' notes':''):'Empty place',v=>o.b.setAttribute('aria-label',v))}}}
 function campCard(i){if(mode!=='camp')return;const id=P.team[i];if(!id){openSheet('team');return}const h=P.heroes[id];if(canAwaken(P,id)){doAwaken(id);return}if(h.l>=capOf(h)||pendingTalent(h)&&P.notes<lvCost(h.l)){sel=id;openSheet('team');return}
@@ -876,7 +881,7 @@ $('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(
 function toggleSnd(){P.snd=P.snd?0:1;if(out)out.gain.value=P.snd?.5:0;save();ui()}
 /* ================= REVEALS ================= */
 const rv=$('rv');let rt=0,rstep=0,rb=[];
-function nextShow(){if(cur||!queue.length)return;cur=queue.shift();rt=0;rstep=0;rb=[];$('show').hidden=false;$('shtx').innerHTML='';$('shbt').innerHTML='';if(cur.kind==='hero')puff(.12,.5,300);else reveal()}
+function nextShow(){if(cur||!queue.length)return;cur=queue.shift();save();rt=0;rstep=0;rb=[];$('show').hidden=false;$('shtx').innerHTML='';$('shbt').innerHTML='';if(cur.kind==='hero')puff(.12,.5,300);else reveal()}
 function reveal(){rstep=1;rt=0;const c=cur,d=c.id&&H[c.id];let h='',b='<button class="big" data-r="ok">Keep going</button>';
   if(c.kind==='hero'){h='<div class="k">'+RAR[d.q]+' · '+EN[d.el]+' '+ROLE[d.r].n.toLowerCase()+'</div><h2 class="pop">'+d.n+'</h2><p>'+(c.isNew&&P.team.includes(c.id)?'<b>Joins your team.</b> ':'')+(c.isNew?d.s:c.copy?'An echo joins them: 6% stronger ('+c.copy+' of '+T.copies+').':'They brought '+fmt(c.notes)+' notes.')+'</p>'+(c.isNew?'<p><b>'+d.un+'.</b> '+d.ut+'</p>':'');if(c.from==='well'&&P.wishes)b='<button class="big sec2" data-r="ok">Done</button><button class="big" data-r="again">Another ('+P.wishes+')</button>';const q=d.q;for(let i=0;i<4+q*2;i++)bell(nt(i*(c.isNew?2:1)+q,330),.2,1.2+q*.4,i*.07);if(q===2)tone(65,1.6,.3,'sine',.7)}
   if(c.kind==='awaken'){h='<div class="k">Awakened</div><h2 class="pop">'+d.n+', '+d.a+'</h2><p>40% stronger, rings 25% louder, and can now reach level '+T.capA+'.</p>';for(let i=0;i<9;i++)bell(nt(i,330),.2,1.5,i*.08);tone(65,1.8,.3,'sine',2)}
@@ -885,7 +890,7 @@ function reveal(){rstep=1;rt=0;const c=cur,d=c.id&&H[c.id];let h='',b='<button c
   if(c.kind==='end'){h='<div class="k">The First Bell is awake</div><h2 class="pop">Morning, everyone</h2><p>The Hush lifts like fog. Every bell you found rings at once, badly, and it is the best sound in the world.</p><p>Behind the belfry a stair goes up and up. Nobody has seen the top.</p>';for(let i=0;i<14;i++)bell(nt(i,262),.18,2.2,i*.13)}
   if(c.kind==='away'){h='<div class="k">Welcome back</div><h2 class="pop">'+fmt(c.n)+' notes</h2><p>Your bellfolk practised for '+c.w+' while you were away.</p>'}
   $('shtx').innerHTML=h;$('shbt').innerHTML=b;const f=$('shbt').lastChild;if(f&&f.focus)f.focus({preventScroll:true})}
-function endShow(again){const was=cur;cur=null;lockT=Math.max(lockT,.35);unfocus();$('show').hidden=true;if(again){const o=wellDraw(P);if(o){save();queue.unshift(Object.assign({kind:'hero',from:'well'},o))}}campV.length=0;if(queue.length)nextShow();else{ui();cards();if(sheet)draw_();else if(was.kind==='hero'&&was.isNew&&P.team.includes(was.id)){const i=P.team.indexOf(was.id);campV[i]={hop:1,mood:'happy',mt:2,s:i*2.3};const p=placeH(i);wavee(p[0],p[1]-30,'#ffd34a',80,.6,7);say(H[was.id].n+' joins your team. Tap a bell below to level it up.',4.5)}}}
+function endShow(again){const was=cur;cur=null;save();lockT=Math.max(lockT,.35);unfocus();$('show').hidden=true;if(again){const o=wellDraw(P);if(o){save();queue.unshift(Object.assign({kind:'hero',from:'well'},o))}}campV.length=0;if(queue.length)nextShow();else{ui();cards();if(sheet)draw_();else if(was.kind==='hero'&&was.isNew&&P.team.includes(was.id)){const i=P.team.indexOf(was.id);campV[i]={hop:1,mood:'happy',mt:2,s:i*2.3};const p=placeH(i);wavee(p[0],p[1]-30,'#ffd34a',80,.6,7);say(H[was.id].n+' joins your team. Tap a bell below to level it up.',4.5)}}}
 $('show').addEventListener('pointerdown',e=>{wake();if(e.target.closest('button'))return;if(rstep===0&&rt>.6)reveal();else if(rstep===1&&rt>.8)endShow()});
 $('shbt').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)endShow(b.dataset.r==='again')});
 function drawShow(dt){rt+=dt;const w=app.clientWidth,h=innerHeight,r=Math.min(devicePixelRatio||1,2);if(rv.width!==Math.round(w*r)||rv.height!==Math.round(h*r)){rv.width=Math.round(w*r);rv.height=Math.round(h*r)}
@@ -912,7 +917,9 @@ $('go').onclick=()=>{wake();if(mode!=='camp'||lockT>0)return;P.stage>=STAGES?sta
 $('goalc').onclick=()=>{wake();if(lockT>0)return;const o=claimGoal(P,+$('goalc').dataset.i);if(!o){openSheet('goals');return}save();[2,4,6].forEach((k,j)=>bell(nt(k,523),.15,.7,j*.07));float(200,fh-30,'+'+fmt(o.notes)+' notes'+(o.wishes?', +'+o.wishes+(o.wishes>1?' wishes':' wish'):''),'#ffd34a',26,1.5);burst(200,fh-20,24,['#ffd34a','#fff','#8fdcff'],230,3,6);ui();cards()};
 $('nav').onclick=e=>{if(lockT>0)return;const b=e.target.closest('[data-s]');if(b){wake();openSheet(b.dataset.s)}};
 $('boons').onclick=e=>{if(lockT>0)return;if(e.target.closest('[data-stop]')){endRun();return}const b=e.target.closest('[data-b]');if(!b||!run)return;const k=b.dataset.b;run.bo[k]=(run.bo[k]||0)+1;if(k==='rise'){for(const q in run.carry)if(!run.carry[q].hp)run.carry[q].hp=.5}if(k==='hp')for(const q in run.carry)if(run.carry[q].hp)run.carry[q].hp=Math.min(1,run.carry[q].hp+.15);bell(659,.2,1);bell(988,.15,1,.08);startFloor()};
-addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key;if(!$('show').hidden){if(k==='Escape'||k===' '){e.preventDefault();rstep?endShow():reveal()}return}if(sheet){if(k==='Escape')closeSheet();return}
+/* A mouse or a finger leaves no focus behind, so Space always means fight. Runs before the button's own work, which may set a focus of its own. */
+app.addEventListener('click',e=>{if(e.detail>0)unfocus()},true);app.addEventListener('pointerdown',unfocus,true);
+addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key;if(!$('show').hidden){if((k===' '||k==='Enter')&&rstep&&$('shbt').contains(document.activeElement))return;if(k==='Escape'||k===' '){e.preventDefault();rstep?endShow():reveal()}return}if(sheet){if(k==='Escape')closeSheet();return}
   if(k>='1'&&k<='4'){tapCard(+k-1);return}if(k==='Escape'||k==='p'){openSheet('menu');return}
   if(mode==='fight'){if(k==='a'||k==='A'){if(P.stage>=3)$('auto').click()}if(k.startsWith('Arrow')||k==='Tab'){e.preventDefault();const L=alive(B.E);if(L.length){const i=L.findIndex(u=>u.id===(aim()||{}).id);manual=L[(i+(k==='ArrowLeft'||k==='ArrowUp'?-1:1)+L.length)%L.length].id}}}
   else if(k===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('go').click()}});
@@ -984,13 +991,14 @@ function tick(dt){fit();sides();clock+=dt;if(lockT>0)lockT-=dt;const lk=lockT>0?
     /* The first wind-ups linger a moment in the gold, so the first interrupt is an easy one. */
     const learn=P.st.gold+B.st.gold===0&&B.E.some(e=>!e.dead&&inGold(B,e))?.45:1;
     if(waiting()){acc=0;if(sayT<1){say('Tap the glowing bell to ring it.',60)}}else if(resumeT>0){resumeT-=dt;acc=0;lead={s:'Ready',c:'#fff',z:34,p:5,o:INK,t:.3,T:.6}}else if(hold>0)hold-=dt*(P.spd>1?1.6:1);else{acc+=dt*P.spd*learn*(slowmo>0?.35:1);let n=0;while(acc>=1/60&&n++<8){acc-=1/60;step(B,1/60);if(B.ev.length)pump()}if(n>8)acc=0}
-    for(let i=0;i<4;i++)if(buf[i]>0){buf[i]-=dt;const u=B.A[i];if(u&&u.en>=100&&B.gap<=0&&B.mode==='fight'){const t=aim();if(t&&ring(B,i,t.id)){buf[i]=0;pump()}}}
+    if(resumeT<=0)for(let i=0;i<4;i++)if(buf[i]>0){buf[i]-=dt;const u=B.A[i];if(u&&u.en>=100&&B.gap<=0&&B.mode==='fight'){const t=aim();if(t&&ring(B,i,t.id)){buf[i]=0;pump()}}}
     if(endT>0&&(endT-=dt)<=0){finish();if(mode!=='fight'){field(dt);return}}
     if(B&&B.st.rings&&!B.tipC&&P.stage>=1&&!P.chords_&&B.A.filter(u=>u&&!u.dead&&u.en>=100).length>=2&&sayT<=0){B.tipC=1;tip('chord','Two bells ready: ring both quickly on one foe to make a chord.',4.5)}
     music(dt)}
   shake=Math.max(0,shake-dt*2.4);cards();field(dt)}
 function well(c){const r=2,w=c.clientWidth;if(c.width!==w*r){c.width=w*r;c.height=210*r}const o=g;g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);const k=Math.min(c.width/360,c.height/210);g.setTransform(k,0,0,k,(c.width-360*k)/2,0);const cy=140;El('#1b1530',180,192,150,14);Sh('#8f8799',INK,3,()=>{g.moveTo(66,cy);g.lineTo(80,192);g.quadraticCurveTo(180,212,280,192);g.lineTo(294,cy);g.closePath()});for(let j=0;j<2;j++)for(let i=0;i<8;i++)Rr(['#a59cb0','#b8b0c2','#978ea3'][(i+j)%3],76+i*26+(j%2)*6,cy+14+j*20,23,16,4);Sh('#c9c2d2',INK,3,()=>g.ellipse(180,cy,120,26,0,0,TAU));El('#1c2a50',180,cy,102,19);for(let i=0;i<3;i++){const q=(clock*.35+i/3)%1;g.globalAlpha=1-q;g.strokeStyle='#8fdcff';g.lineWidth=2;g.beginPath();g.ellipse(180,cy,96*q,17*q,0,0,TAU);g.stroke()}g.globalAlpha=1;for(const x of[76,284]){Ln(INK,10,x,cy-4,x,34);Ln('#8a5a32',6,x,cy-4,x,34)}Sh('#d5503f',INK,3,()=>{g.moveTo(44,42);g.lineTo(180,4);g.lineTo(316,42);g.lineTo(306,54);g.lineTo(54,54);g.closePath()});const y=cy-34+Math.sin(clock*2)*5;g.globalAlpha=.4;El('#8fdcff',180,y,26);g.globalAlpha=1;star('#8fdcff',180,y,18);star('#fff',180,y,8);g=o}
 /* ================= START ================= */
+queue.push(...P.pend);
 {let away=0;if(!fresh0&&P.last){const s=(Date.now()-P.last)/1000;away=awayPay(P,s);if(away>0){P.notes+=away;const m=Math.min(s,T.idleCap)/60;queue.push({kind:'away',n:away,w:m>=60?Math.floor(m/60)+(m<120?' hour':' hours'):Math.floor(m)+' minutes'});save()}}}
 if(P.stage===0&&!P.st.rings)startStage(0);else{ui();fit();cards();if(queue.length)nextShow()}
 requestAnimationFrame(frame);
