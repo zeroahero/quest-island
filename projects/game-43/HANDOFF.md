@@ -1,10 +1,10 @@
-NOT READY
+READY
 
 # Wrong Side of the Light (game-43)
 
 Cut coloured glass and mend a dark town.
 
-**How it plays:** tap a pane, tap where it goes. Tap it again to turn it. Slide sideways: a cutting line moves over it; tap to cut. Both halves are real. Taking back is free, a held press on it goes back to the start. Keys: left and right, up (turn), X (cut), Enter (put in), U, L, M, Esc.
+**How it plays:** tap a pane, tap where it goes. Tap it again to turn it. Slide sideways: a cutting line moves over it; tap to cut. Both halves are real. Taking back is free, a held press on it goes back to the start. Keys: left and right, up (turn), X (cut), down (the next place it may go), Enter (put in), U, L, M, Esc.
 
 **In it:** 8 houses of 8 windows. Each house adds one idea: cutting, two windows from one bench, cuts on the slant, two colours laid over each other, cracks that run on, glass that goes in back to front, two sorts that will not touch, windows that turn. Leftover glass goes into the tower's round window, which is the ending. Then: dares (new glass, the fewest cuts and not one more), new windows for the tower without end, a workshop for windows of your own that can be broken and mended, 8 small finds caught in the glass.
 
@@ -16,7 +16,8 @@ Cut coloured glass and mend a dark town.
 
 ## Who has looked at it
 
-- Only the builder's bots and pictures so far. Gemini has not seen it yet. Nobody has played it on a real phone or listened to its sound.
+- Gemini reviewed the code, pictures and a recording once: 16 findings, 14 of them real, one partly, one mostly wrong. All the real ones are fixed; the stove behind the window frame at 360 x 640 was left as it is. The fixes were checked by the builder, not by a second review. The worst was that none of the 8 finds could be found.
+- Nobody has played it on a real phone or listened to its sound.
 - A bot that sends mouse pointer events to the real page, with the clock sped up, mended every window and reached the ending: houses 1 to 4 at 390 x 844, 5 and 6 at 360 x 640, 7 and 8 and the ending at 1280 x 800, with reloads in the middle of windows. No page errors, nothing lost. The whole game was also played in one go at 390 x 844 with 50 points taken at the top and 140 at the bottom: 64 windows, 1,279 taps, 11 reloads, the ending.
 - Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game from the first touch, a pane, the window, with the cutting line out, a house's card, the town, the workshop and a night window. Coming back, everything stood as it was.
 - Broken and old saves, blocked storage and reduced motion: it starts and can be played.

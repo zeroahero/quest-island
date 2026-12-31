@@ -8,6 +8,6 @@ Cut coloured glass and mend a dark town.
 
 - The whole game is `game/index.html`: one file, no images, no installs, nothing from the internet. Open it in a browser.
 - The rules sit in the first part of the script, from `/* SIM` to `/* END SIM */`, and never touch the screen, so they can be run in Node.
-- Made for a phone held upright; it also works on a laptop. Keys: left and right (choose a pane, or move the cut), up (turn), X (cut), Enter (put in), U (take back), L (lamp), M (sound), Esc (town).
+- Made for a phone held upright; it also works on a laptop. Keys: left and right (choose a pane, or move the cut), up (turn), X (cut), down (the next place it may go), Enter (put in), U (take back), L (lamp), M (sound), Esc (town).
 - Progress is saved in `localStorage`.
 - Quick checks: `node test/check.mjs`
