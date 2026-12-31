@@ -1,0 +1,8 @@
+// Wickling Hollow: what the feed needs to know (see shared/page.js). Written by hand: bring.mjs only makes sure the names in own.json's "uses" are still in the game.
+Page.own({
+ save:store,
+ button:'#mute',
+ muted:()=>S.mute,
+ still:'#sheet, #res',
+ tell:()=>`${S.cr.length} creatures at home, ${Object.keys(S.book).length} kinds found, ${S.hatched} eggs hatched.`
+});

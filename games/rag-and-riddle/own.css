@@ -1,0 +1,2 @@
+/* the ground behind Claude's box gets dark together with the rest when a card is open */
+.page:has(#sheet:not([hidden]))~.page-back{filter:brightness(.42) saturate(.8)}

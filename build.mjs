@@ -11,19 +11,21 @@ export const findGames=dirs=>dirs.flatMap(d=>readdirSync(d,{withFileTypes:true})
  if(!g.home&&!(g.page&&g.style&&g.scripts?.length&&g.card))throw Error(`games/${x.name}/game.json needs "page", "style", "scripts" and "card"`);return {...g,at}})).sort((a,b)=>a.order-b.order);
 /* one game as one function that is handed its own window, document, clock and so on (shared/plug.js) */
 const GIVEN='window,globalThis,self,document,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval,addEventListener,removeEventListener,localStorage,AudioContext,webkitAudioContext,requestIdleCallback,matchMedia,ResizeObserver';
-const wrap=g=>{const r=n=>readFileSync(new URL(n,g.at),'utf8'),files=g.scripts.map(n=>[n,safe(r(n),g.id+'/'+n)]),names=new Set();
+const wrap=g=>{/* shared/… is the same for every game, anything else is in the game's folder */const r=n=>readFileSync(n.startsWith('shared/')?new URL(n,import.meta.url):new URL(n,g.at),'utf8'),files=g.scripts.map(n=>[n,safe(r(n),g.id+'/'+n)]),names=new Set();
  const body=files.map(([n,s])=>{const mine=[...s.matchAll(/^var ([A-Z]\w*)\s*=/gm)].map(m=>m[1]),said=[...s.matchAll(/window\.([A-Z]\w*)\s*=(?!=)/g)].map(m=>m[1]);said.forEach(x=>names.add(x));
   return `/* ${n} */\n${s}\n;${mine.map(x=>`window.${x}=${x};`).join('')}${said.map(x=>`${x}=window.${x};`).join('')}`}).join('\n');
  const own=GIVEN.split(','),code=`Plug.codes[${JSON.stringify(g.id)}]=function(window){return (function(${GIVEN}){var ${[...names].join(',')};\n${body}\nreturn window.Game}).call(window,${own.map(k=>k==='window'?k:'window.'+k).join()})};`;
  new vm.Script(code,{filename:g.id});return {css:r(g.style),html:r(g.page),code}};
 const packed=g=>{const b=gzipSync(JSON.stringify(wrap(g)),{level:9}).toString('base64'),parts=[];for(let i=0;i<b.length;i+=PIECE)parts.push(b.slice(i,i+PIECE));return {v:createHash('sha256').update(b).digest('hex').slice(0,10),parts}};
 
-/* more: extra folders of games, for the tests. all: every game inside the page, for looking at it without Claude */
-export const build=({more=[],all=false}={})=>{
- const games=findGames([new URL('games/',import.meta.url),...more]),home=games.find(g=>g.home);if(!home||new Set(games.map(g=>g.id)).size!==games.length)throw Error('one game has to be the home, and every id has to be different');
+/* more: extra folders of games, for the tests. all: every game inside the page, for looking at it without Claude. only: these games and the room */
+export const build=({more=[],all=false,only}={})=>{
+ const games=findGames([new URL('games/',import.meta.url),...more]).filter(g=>!only||g.home||only.includes(g.id)),home=games.find(g=>g.home);if(!home||new Set(games.map(g=>g.id)).size!==games.length)throw Error('one game has to be the home, and every id has to be different');
  const src=new URL(home.home,home.at),f=n=>readFileSync(new URL(n,src),'utf8'),packs=Object.fromEntries(games.filter(g=>!g.home).map(g=>[g.id,packed(g)]));
  const peek=g=>`data:image/${g.peek.endsWith('.webp')?'webp':'jpeg'};base64,`+readFileSync(new URL(g.peek,g.at)).toString('base64');
- const list=games.map(g=>({id:g.id,name:g.name,about:g.about||'',color:g.color||'#2b2238',home:!!g.home,heavy:!!g.heavy,card:g.card||'',peek:peek(g),v:packs[g.id]?.v,parts:packs[g.id]?.parts.length}));
+ /* only the picture of the first game after the room comes with the page. The others come over the line when they are near, so opening stays quick however many games there are */
+ const next=games[(games.indexOf(home)+1)%games.length];for(const g of games)if(packs[g.id])packs[g.id].peek=peek(g);
+ const list=games.map(g=>({id:g.id,name:g.name,about:g.about||'',color:g.color||'#2b2238',home:!!g.home,heavy:!!g.heavy,card:g.card||'',peek:g.home||g===next?peek(g):'',v:packs[g.id]?.v,parts:packs[g.id]?.parts.length}));
  let page=f('index.html').replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,n)=>`<style>\n${f(n)}</style>`).replace(/<script src="([^"]+)"><\/script>/g,(_,n)=>`<script>\n${safe(put(f(n),'__GAMES__',JSON.stringify(list)),n)}</script>`);
  if(all)page=page.replace('<script>',()=>`<script>window.PACKS=${JSON.stringify(packs)}</script><script>`);
  if(/ (src|href)="(?!data:)/.test(page.replace(/<script>[\s\S]*?<\/script>/g,'')))throw Error('something is still loaded from outside the page');

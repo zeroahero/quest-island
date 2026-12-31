@@ -6,7 +6,7 @@ favorites, the tests and what Claude is told all come from each folder's `game.j
 1. Make a folder, for example `games/bubbles/`.
 2. Put in `game.json`, the page, the style, the code and a peek picture (a JPEG, upright, about 25 KB).
 3. Keep every licence the game needs in the folder, and a short `notes.md` for the next person.
-4. Run `node build.mjs`, then `node tests/feed.mjs`, and swipe to it.
+4. Run `node build.mjs`, then `npm test`, and swipe to it. `tests/every.mjs` plays every game it finds.
 
 ## game.json
 
@@ -39,6 +39,36 @@ Extra, if it helps: `still()` is true when there is nothing to drag, so a flick 
 changed. `tell()` gives Claude a line on how it is going. `hear({text})` shows Claude's answer.
 
 The game can call `host.ready()`, `host.share()` (what `tell()` says has changed) and `host.sound(on)`.
+
+## A finished one-file game: `bring.mjs`
+
+A game made as a page of its own (`projects/game-N/game/index.html` on the branch `game-N`) is not copied by hand. This does it, and does it again for every newer copy:
+
+```
+node games/bring.mjs 3 --new wickling-hollow     only the first time: a first draft of own.json and own.js, to finish by hand
+node games/bring.mjs 3                           about 5 seconds, the peek picture included
+node build.mjs && npm test
+```
+
+It needs a `HANDOFF.md` that starts with READY. To look at one before that: `node games/bring.mjs 3 --trial --to /some/folder`, then
+`MORE=/some/folder node tests/every.mjs wickling-hollow-phone`. Without a name, `tests/every.mjs` lists all the names. `--file PATH` takes a page on this computer.
+
+| File | Who writes it |
+| --- | --- |
+| `own.json` | You. The fields of `game.json` above, and `from` (the branch), `uses` (the names in the game that `own.js` needs), and `clear` if needed |
+| `own.js` | You. What the feed needs to know: how to save, where the sound button is, when a flick anywhere may change games. The list is at the top of `shared/page.js` |
+| `own.css` | You, only if something has to look different here |
+| `game.json`, `page.html`, `style.css`, `game.js`, `peek.jpg` | `bring.mjs`, every time. Never by hand |
+
+A folder with only the own files is a game that is still being made. It is not in the feed until `bring.mjs` has written its `game.json`.
+
+`shared/page.js` lets the page think it is still a page: `body`, `:root`, `innerWidth` and `innerHeight`, `vh`, size rules in the style, and listeners on the window.
+Its `env(safe-area-inset-…)` become the space Claude covers, plus the 46 px for the swipe. What `bring.mjs` can't translate stops it, with the reason.
+
+- `clear`: a picture with things to touch at its very bottom must end above Claude's box: `"bottom"`, or `"both"` to begin under the top buttons as well. The rest of the screen
+  is filled by drawing the picture's edge onwards. Leave it out for a picture that can just go on behind the box.
+- Before the first play, and under the names, everything but the picture is hidden by itself.
+- The game can tell that it is here: `document.documentElement.dataset.feed` is then not `undefined`. It should leave out its own title there.
 
 ## Rules
 

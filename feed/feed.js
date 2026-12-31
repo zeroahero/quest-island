@@ -14,13 +14,16 @@ const HEART='<svg width="31" height="29" viewBox="0 0 26 24" aria-hidden="true">
 
 /* ---- What is on the page ---- */
 const slides=GAMES.map(g=>{if(g.home)return document.body;const e=make('section','fd-slide',`<div class="fd-peek"></div><div class="fd-live"></div><button class="fd-cover"><i><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M6 5L25 17L6 29Z"/></svg></i><span role="status"></span></button>`);
- e.dataset.game=g.id;e.setAttribute('aria-label',g.name);e.hidden=true;e.style.setProperty('--col',g.color);e.firstChild.style.backgroundImage=`url(${g.peek})`;e.querySelector('.fd-cover').setAttribute('aria-label','Play '+g.name);e.querySelector('.fd-cover').addEventListener('click',()=>play());return e});
+ e.dataset.game=g.id;e.setAttribute('aria-label',g.name);e.hidden=true;e.style.setProperty('--col',g.color);if(g.peek)e.firstChild.style.backgroundImage=`url(${g.peek})`;e.querySelector('.fd-cover').setAttribute('aria-label','Play '+g.name);e.querySelector('.fd-cover').addEventListener('click',()=>play());return e});
 /* the name bottom left, and the column on the right. More buttons go on top of the column, so the ones people know stay where they are */
 const overs=GAMES.map(g=>{const e=make('nav','fd-over',`<div class="fd-name"><h2>${esc(g.name)}</h2>${g.about?`<p>${esc(g.about)}</p>`:''}${g.home?'':'<button data-t="on"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M1 1L12 7.500L1 14Z"/></svg>Keep playing</button>'}</div><div class="fd-col">${g.home?'':`<button data-t="home" aria-label="${esc(GAMES[home].name)}"><svg width="30" height="29" viewBox="0 0 20 19" aria-hidden="true"><path d="M2 9L10 2L18 9M4.500 8V17H15.500V8"/></svg><span>Home</span></button>`}<button data-t="like" aria-pressed="false">${HEART}<span>Like</span></button><button data-t="faves" aria-label="Favorites" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3H20M3.500 8H22.500V23H3.500Z"/><path class="h" d="M13 19.500C5.500 14.500 9 9.500 13 12.500C17 9.500 20.500 14.500 13 19.500Z"/></svg><span>Favorites</span></button></div>`);e.dataset.of=g.id;e.hidden=true;e.setAttribute('aria-label','About '+g.name);return e}),over=()=>overs[at];
 const steps=make('div','fd-steps','<button data-s="-1" aria-label="Previous game">▲</button><button data-s="1" aria-label="Next game">▼</button>');
 const grip=make('button','fd-grip','<i></i>');grip.setAttribute('aria-label','More games');
 const faves=make('section','fd-faves');faves.hidden=true;faves.setAttribute('role','dialog');faves.setAttribute('aria-label','Favorites');
 const nameOf=i=>GAMES[i].name,other=(i,d)=>(i+d+GAMES.length)%GAMES.length;
+
+/* the picture of a game comes when it is one step away, or when the favorites are opened. Until then there is its color */
+const picture=i=>{const g=GAMES[i];if(g.peek||g.asked)return;g.asked=true;Promise.resolve(window.PACKS?.[g.id]?{piece:PACKS[g.id].peek}:Link.part(g.id,-1)).then(r=>{g.peek=r.piece;slides[i].firstChild.style.backgroundImage=`url(${g.peek})`;const t=faves.querySelector(`[data-go="${i}"] img`);if(t)t.src=g.peek}).catch(()=>{g.asked=false})},around=()=>{for(const d of [1,-1])picture(other(at,d))};
 
 /* ---- Where everything is ---- */
 const move=Y=>`translate3d(0,${Y}px,0)`,spots=(Y,q)=>{const one=(i,y,o)=>[[slides[i],{transform:move(y)}],[overs[i],{transform:move(y),opacity:o}]],l=near||y||Y?one(at,Y,q):[[overs[at],{opacity:q}]];return near?[...l,...one(near.i,Y+near.d*innerHeight,1)]:l};
@@ -35,7 +38,7 @@ let hushed='',asleep=[];const hush=()=>{const now=html.classList.contains('fd-aw
 const draw=()=>{const go=sliding();html.classList.toggle('fd-move',go);html.classList.toggle('fd-go',go&&(dragging||!!glide));html.classList.toggle('fd-bar',p>0);for(const [i,e] of overs.entries()){const on=i===at?p>0||!!glide:i===near?.i;e.hidden=!on;e.inert=i!==at||p<.5;if(!go)e.style.transform=slides[i].style.transform=''}
  for(const [e,s] of spots(y,p))Object.assign(e.style,s);for(const i of Object.keys(live))live[i].shell.classList.toggle('named',+i!==at||p>0);steps.hidden=p<.5||finger.matches;hush()};
 /* the neighbour comes in from where the finger is going. The lower one always lies on top, like the next card in a pile */
-const beside=d=>{if(near?.d===d)return;if(near&&near.i!==at)away(near.i);near=null;if(!d)return;const i=other(at,d);if(i===at)return;near={i,d};const e=slides[i];if(GAMES[i].home)html.classList.remove('fd-away');else e.hidden=false;slides[at].style.zIndex=d>0?10:11;e.style.zIndex=d>0?11:10;fetchPack(i).catch(()=>{})};
+const beside=d=>{if(near?.d===d)return;if(near&&near.i!==at)away(near.i);near=null;if(!d)return;const i=other(at,d);if(i===at)return;near={i,d};const e=slides[i];if(GAMES[i].home)html.classList.remove('fd-away');else e.hidden=false;slides[at].style.zIndex=d>0?10:11;e.style.zIndex=d>0?11:10;picture(i);fetchPack(i).catch(()=>{})};
 const away=i=>{if(GAMES[i].home)html.classList.add('fd-away');else slides[i].hidden=true;if(!GAMES[i].home)slides[i].style.transform='';};
 const stopGlide=()=>{if(!glide)return false;const g=glide,k=g.l[0]?.effect.getComputedTiming().progress??1;glide=null;clearTimeout(g.t);y=g.y0+(g.y1-g.y0)*k;p=g.p0+(g.p1-g.p0)*k;draw();g.l.forEach(a=>a.cancel());return true};
 /* slides to where they should end up, starting at the speed the finger had. It can be caught at any time */
@@ -50,7 +53,7 @@ const commit=i=>{/* i is the one on screen now, even if it is still sliding in *
 /* it has come to rest: now it may start */
 const settle=()=>{beside(0);slides.forEach((_,i)=>{if(i!==at)away(i)});const talk=GAMES[at].home&&room.talking();const g=GAMES[at];y=0;html.classList.toggle('fd-away',!g.home);if(document.activeElement&&document.activeElement!==document.body&&!over().contains(document.activeElement))document.activeElement.blur?.();
  if(g.home){room.resume(loud);/* in a front room the bar stays until they do something. In a talk it only looks in */clearTimeout(hideT);if(talk)linger(room.grave()?1:1700);else if(small())linger(LINGER)}else{cover(at,true);clearTimeout(restT);restT=setTimeout(()=>wake(at),120)}
- dot();room.share();gripSoon()};
+ dot();room.share();gripSoon();around()};
 const step=d=>{if(!ok())return;if(glide&&near)land();stopGlide();shutFaves();if(at===home)room.leave();freeze();clearTimeout(hideT);beside(d);if(!near)return;const i=near.i;glideTo(-d*far(),1,0,()=>{commit(i);settle()})};
 /* a glide that is nearly there counts as there, so the next flick starts from the new game */
 const land=()=>{stopGlide();if(!near||Math.abs(y)<far()*.5)return;const {i,d}=near,D=far();y+=d*D;const was=at;commit(i);near={i:was,d:-d};slides[at].style.zIndex=d>0?11:10;slides[was].style.zIndex=d>0?10:11;draw()};
@@ -91,9 +94,9 @@ const play=()=>{const i=at,l=live[i];if(GAMES[i].home||glide&&near)return;if(Lin
 /* ---- Bar buttons and favorites ---- */
 const label=()=>GAMES.forEach((g,i)=>{const b=overs[i].querySelector('[data-t="like"]'),on=box.fav.includes(g.id);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Take out of favorites: ':'Add to favorites: ')+g.name)});
 const dot=()=>{html.classList.toggle('fd-dot',at!==home&&!!room?.waiting())};
-const tile=(g,i)=>`<button data-go="${i}" style="--col:${g.color}"><img src="${g.peek}" alt=""><b>${esc(g.name)}</b></button>`;
+const tile=(g,i)=>`<button data-go="${i}" style="--col:${g.color}"><img${g.peek?` src="${g.peek}"`:''} alt=""><b>${esc(g.name)}</b></button>`;
 const fill=()=>{const l=GAMES.map((g,i)=>[g,i]),mine=l.filter(([g])=>box.fav.includes(g.id)),rest=l.filter(([g])=>!box.fav.includes(g.id));
- faves.innerHTML=`<div class="fd-sheet"><h2>Favorites<button data-shut aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2L16 16M16 2L2 16"/></svg></button></h2>${mine.length?`<div>${mine.map(x=>tile(...x)).join('')}</div>`:`<p>${HEART} Tap the heart to keep a game here.</p>`}${rest.length?`<h3>${mine.length?'More games':'All games'}</h3><div>${rest.map(x=>tile(...x)).join('')}</div>`:''}</div>`};
+ GAMES.forEach((_,i)=>picture(i));faves.innerHTML=`<div class="fd-sheet"><h2>Favorites<button data-shut aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2L16 16M16 2L2 16"/></svg></button></h2>${mine.length?`<div>${mine.map(x=>tile(...x)).join('')}</div>`:`<p>${HEART} Tap the heart to keep a game here.</p>`}${rest.length?`<h3>${mine.length?'More games':'All games'}</h3><div>${rest.map(x=>tile(...x)).join('')}</div>`:''}</div>`};
 const shutFaves=()=>{if(faves.hidden)return;faves.hidden=true;over().querySelector('[data-t="faves"]').setAttribute('aria-expanded',false)};
 for(const o of overs)o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||p<.5)return;const k=b.dataset.t;if(k==='on')return play();if(at===home||!covered(at))linger(LINGER);
  if(k==='home')goTo(home);
@@ -150,7 +153,7 @@ return {get away(){return at!==home},get game(){return GAMES[at].id},get p(){ret
  asking:()=>at!==home&&typed&&Date.now()-typed<12e4,
  /* the size changed, or the keyboard came or went */
  fit(){if(!started)return;const stuck=Link.keys||Link.poster;if(!stuck)Feed.hello();if(stuck){if(p||glide||y)barNow();if(at!==home){freeze();if(Link.poster)cover(at,true)}}else if(at!==home&&!covered(at)&&!p&&!glide&&!dragging)unfreeze();if(!glide&&!dragging)draw();live[at]?.game?.size?.();gripSoon()},
- start(r){room=r;for(const e of [...slides.filter(s=>s!==document.body),...overs,steps,grip,faves])html.append(e);html.classList.add('fd');started=true;Swipe(swipes);label();draw();
+ start(r){room=r;for(const e of [...slides.filter(s=>s!==document.body),...overs,steps,grip,faves])html.append(e);html.classList.add('fd');started=true;Swipe(swipes);label();draw();setTimeout(around,3000);
   /* a tap in the room while the names are out: they are gone before it hears about it */
   document.body.addEventListener('click',()=>{if(at===home&&(p||glide))barNow()},true);
   document.addEventListener('visibilitychange',()=>{if(at===home)return;if(document.hidden){freeze();clearTimeout(live[at]?.bye);const i=at;if(live[i])live[i].bye=setTimeout(()=>{if(document.hidden){drop(i);cover(i,true)}},KEEP)}else{clearTimeout(live[at]?.bye);if(!live[at])wake(at);else if(!covered(at)&&!p)unfreeze()}});

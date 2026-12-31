@@ -1,0 +1,2 @@
+/* the last line of a page or a list can be scrolled clear of Claude's box. Not needed once the game does this itself */
+#panel .body{padding-bottom:calc(var(--page-bottom) + 14px)}
