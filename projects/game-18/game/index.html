@@ -6,7 +6,7 @@
 <title>The Empty Plinth</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#0a2229;color:#f6ecd2;font:500 15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
-#c{position:absolute;left:0;top:0;display:block;touch-action:pan-y}
+#c{position:absolute;left:0;top:0;display:block;touch-action:none}
 #probe{position:absolute;visibility:hidden;pointer-events:none;width:0;height:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:pan-y}
@@ -1076,7 +1076,7 @@ const music=()=>{if(!on())return;const t=AC.currentTime;if(mT<t-.6)mT=t+.08;cons
 const ptr=new Map();let stick=null,KEYS=false;const keys={};
 const ask=(k,x,y)=>{if(mode!=='play'||!S||paused)return;S.wait=0;const q=S.p.c.q;if(q.length>=3)q.pop();q.push({k,x,y,f:S.fr})};
 const down=e=>{wake();if(e.pointerType!=='mouse')KEYS=false;if(mode!=='play'||paused)return;S.wait=0;if(e.pointerType==='mouse'&&e.button===2){ptr.set(e.pointerId,{m:'guard',x:e.clientX,y:e.clientY});return}try{c.setPointerCapture(e.pointerId)}catch(_){}ptr.set(e.pointerId,{m:'?',x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,t0:performance.now(),tr:[]})};
-const move=e=>{const p=ptr.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.clientY;const t=performance.now();if(p.tr){p.tr.push([t,p.x,p.y]);while(p.tr.length>2&&t-p.tr[0][0]>85)p.tr.shift()}const dx=p.x-p.x0,d=Math.abs(dx),v=Math.abs(p.y-p.y0);if((p.m==='?'&&v>8||p.m==='guard'&&p.tr&&v>22)&&v>=d*.95){p.m='';p.tr=null;return}if(p.m==='?'&&d>9){p.m='move';stick=p}else if(p.m==='guard'&&p.tr&&d>26){p.m='move';stick=p;p.x0=p.x}if(p.m==='move'&&d>54)p.x0+=dx-sgn(dx)*54};
+const move=e=>{const p=ptr.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.clientY;const t=performance.now();if(p.tr){p.tr.push([t,p.x,p.y]);while(p.tr.length>2&&t-p.tr[0][0]>85)p.tr.shift()}const dx=p.x-p.x0,d=Math.abs(dx),v=Math.abs(p.y-p.y0);if(p.m==='?'&&v>8&&v>=d*.95){p.m='';p.tr=null;return}if(p.m==='?'&&d>9){p.m='move';stick=p}else if(p.m==='guard'&&p.tr&&d>26&&d>v){p.m='move';stick=p;p.x0=p.x}if(p.m==='move'&&d>54)p.x0+=dx-sgn(dx)*54};
 const up=(e,off)=>{const p=ptr.get(e.pointerId);if(!p)return;ptr.delete(e.pointerId);if(stick===p)stick=null;if(off&&p.m==='guard')held=performance.now()+400;if(off||!p.tr)return;const t=performance.now();if(p.m==='?')ask('tap');else if(p.m==='move'){const q=p.tr[0]||[t,p.x,p.y],dx=p.x-q[1],l=Math.abs(dx),dt=Math.max(16,t-q[0]);if(l>22&&l/dt>.42&&t-(p.tr[p.tr.length-1]||[0])[0]<70)ask('flick',dx,0)}};
 const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',KeyL:'g'};
 const kdir=()=>(keys.r?1:0)-(keys.l?1:0);

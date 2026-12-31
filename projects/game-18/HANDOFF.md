@@ -42,7 +42,7 @@ After every loss from the second in a row on, the next try gives 16% more health
 
 - The save key, `v: 1`, the ids of statues, carvings, finds and tricks, and the order of the 28 bouts: saves refer to them.
 - No up or down input and no scrolling, anywhere. Long panels are split into pages (`pages`, `flip`). Moving nearer or further away is worked out by the rules (`danger`, `lean`, `slant`).
-- A finger that turns into an up or down swipe is let go at once, and a guard it held stays up for a moment so that nothing is lost (`held`).
+- A finger that starts as an up or down swipe does nothing. Once it is guarding, a drift up or down does not end the guard: only the feed taking the finger away (`pointercancel`) does, and then the guard stays up for a moment so that nothing is lost (`held`).
 - It opens in the fight. For somebody coming back it waits for the first touch (`S.wait`).
 - The first-time hints are pictures of a finger or a key, never sentences (`show`, `hint`).
 - The sound and pause buttons act on `click`, not on the finger coming down.
