@@ -33,6 +33,7 @@ It is safe with `still: () => true`. Real upward touches were tried in a copy of
 
 - Never tried on a real phone or by ear. Drawing took 6 ms a frame on average on a phone size and 14 ms on a laptop size, without graphics acceleration on a busy computer, with single frames far above that.
 - From the middle of the game on, almost everything falls every day, so skill shows mostly in how few moves it takes.
+- Closing the page in the evening skips the helping game of that evening.
 - A reload in the middle of a day puts loose pieces away; what had fallen, the daylight and the visitor's patience stay.
 
 ## What must not change
