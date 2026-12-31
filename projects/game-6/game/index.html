@@ -71,7 +71,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .set{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#f1deb6;border-radius:14px;padding:9px 12px;margin-bottom:8px;font-size:16px}.set button{min-height:48px;min-width:92px;border-radius:12px;background:#2a2140;color:#fff7e8;padding:0 12px}
 kbd{position:absolute;display:none;z-index:2;font:800 13px/22px inherit;font-family:inherit;min-width:24px;height:22px;text-align:center;border-radius:6px;background:#fff7e8;color:#2a2140;padding:0 6px;box-shadow:0 2px 0 #0008;pointer-events:none}.kb kbd{display:block}
 #ka{right:80px;bottom:184px}#kb{right:172px;bottom:96px}#kd{right:34px;bottom:4px}#menu kbd{bottom:-9px;left:11px}.left #ka{right:auto;left:80px}.left #kb{right:auto;left:172px}.left #kd{right:auto;left:34px}
-.wide #quest{right:auto;width:420px}.wide #coins{order:0}.wide #streak{top:calc(68px + env(safe-area-inset-top,0px))}.wide #toasts{top:14px}.wide #boss{left:50%;right:auto;width:min(520px,60%);transform:translateX(-50%)}.wide #banner{top:26%;font-size:42px}.wide #banner small{font-size:18px}
+.wide #quest{right:auto;width:420px}.wide #coins{position:absolute;left:257px;top:-56px;height:46px}.wide #streak{top:calc(80px + env(safe-area-inset-top,0px))}.wide #toasts{top:14px}.wide #boss{left:50%;right:auto;width:min(520px,60%);transform:translateX(-50%)}.wide #banner{top:26%;font-size:42px}.wide #banner small{font-size:18px}
 .wide #card{left:50%;right:auto;width:420px;margin-left:-210px}.wide #hint{left:50%;right:auto;width:400px;margin-left:-200px;bottom:26px;text-align:center}.wide #hint span{max-width:none;font-size:16px}
 .wide #panel{left:50%;right:auto;width:min(680px,94%);margin-left:calc(min(680px,94%)/-2);top:22px;bottom:22px;border-radius:22px;overflow:hidden;box-shadow:0 0 0 200vmax #17142ab3}.wide .grid{grid-template-columns:repeat(6,1fr)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes slam{from{transform:scale(2.1);opacity:0}}
@@ -345,7 +345,7 @@ const tiers=g=>{let n=0;for(const k in g.cr)for(const t of T.critTiers)if(g.cr[k
 
 /* ---------- State ---------- */
 const freshG=()=>({v:1,lvl:1,xp:0,pts:0,st:{pow:0,voi:0,hea:0,fee:0,tem:0},coins:0,own:{sticks:0},eq:'sticks',area:0,open:1,aq:AREAS.map(()=>[0,0]),bk:AREAS.map(()=>0),bl:AREAS.map(()=>0),md:[0,0,0,0,0,0,0],nt:[0,0,0,0,0,0,0],cr:{},goal:{},
- c:{wake:0,streak:0,perf:0,jing:0,rift:0,loud:0,gold:0,clean:0,wave:0,ko:0,bounty:0},stock:[],stT:0,fT:T.firstFind,fN:0,dup:0,evT:T.eventEvery,time:0,tut:{},seen:{sticks:1},won:0,end:0,set:{mute:0,left:0},last:0});
+ c:{wake:0,streak:0,perf:0,jing:0,rift:0,loud:0,gold:0,clean:0,wave:0,ko:0,bounty:0},stock:[],stT:0,fT:T.firstFind,fN:0,dup:0,evT:T.eventEvery,time:0,tut:{},seen:{sticks:1},won:0,end:0,re:null,set:{mute:0,left:0},last:0});
 /* Accept a saved game only after checking every field, so a damaged save can never break play. */
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function mend(o){const g=freshG();if(!o||typeof o!=='object'||o.v!==1)return null;
@@ -356,13 +356,13 @@ function mend(o){const g=freshG();if(!o||typeof o!=='object'||o.v!==1)return nul
   const arr=(n,b)=>{if(Array.isArray(o[n]))g[n]=g[n].map((d,i)=>Math.floor(num(o[n][i],d,0,b)))};arr('bk',1e6);arr('bl',1e6);arr('md',3);arr('nt',7);
   if(Array.isArray(o.aq))g.aq=g.aq.map((d,i)=>Array.isArray(o.aq[i])?[Math.floor(num(o.aq[i][0],0,0,AREAS[i].Q.length+1)),num(o.aq[i][1],0,0,999),Math.floor(num(o.aq[i][2],0,0,1e6))]:d);
   for(const k in MOBS)if(o.cr&&o.cr[k])g.cr[k]=Math.floor(num(o.cr[k],0,0,1e7));for(const q of GOALS)if(o.goal&&o.goal[q[0]])g.goal[q[0]]=1;for(const k in g.c)g.c[k]=Math.floor(num(o.c&&o.c[k],0,0,1e8));
-  if(Array.isArray(o.stock))g.stock=[...new Set(o.stock)].filter(i=>typeof i==='string'&&has(INST,i)&&i!=='rest'&&!has(g.own,i)).slice(0,3);g.stT=num(o.stT,0,0,T.restock);g.fT=num(o.fT,60,0,T.findEvery);g.fN=num(o.fN,0,0,1e6);g.dup=num(o.dup,0,0,99);g.evT=num(o.evT,60,0,T.eventEvery*2);g.time=num(o.time,0,0,1e9);g.last=num(o.last,0,0,1e14);g.won=o.won?1:0;g.end=o.end?1:0;
+  if(Array.isArray(o.stock))g.stock=[...new Set(o.stock)].filter(i=>typeof i==='string'&&has(INST,i)&&i!=='rest'&&!has(g.own,i)).slice(0,3);g.stT=num(o.stT,0,0,T.restock);g.fT=num(o.fT,60,0,T.findEvery);g.fN=num(o.fN,0,0,1e6);g.dup=num(o.dup,0,0,99);g.evT=num(o.evT,60,0,T.eventEvery*2);g.time=num(o.time,0,0,1e9);g.last=num(o.last,0,0,1e14);g.won=o.won?1:0;g.end=o.end?1:0;if(o.re&&typeof o.re==='object'&&!g.bk[num(o.re.a,0,0,6)|0])g.re={a:num(o.re.a,0,0,6)|0,k:num(o.re.k,0,0,1e6)|0};
   if(o.tut&&typeof o.tut==='object')for(const k in o.tut)if(/^\w{1,12}$/.test(k))g.tut[k]=1;for(const k of IDS)if(o.seen&&o.seen[k])g.seen[k]=1;if(Array.isArray(o.offer)&&o.offer.length&&o.offer.every(i=>typeof i==='string'&&has(INST,i)))g.offer=o.offer.slice(0,2);if(o.set)g.set={mute:o.set.mute?1:0,left:o.set.left?1:0};return g}
 function derive(s){const G=s.G,st=G.st,m=mlv(G,G.eq),I=INST[G.eq],bonus=1+notes(G)*T.notePct+tiers(G)*T.critPct+G.md.reduce((a,b)=>a+b,0)*.02,old=s.d;
   s.d={base:Math.pow(T.baseG,G.lvl-1)*bonus,inst:RMUL[I.rar]*(1+.06*(m-1)),pow:1+.03*st.pow,voi:(1+.03*st.voi)*(perk(s,'voi',2)?1.25:1),size:(1+.0025*st.voi)*(perk(s,'voi',2)?1.15:1),cdr:1-.0045*st.voi,hp:Math.round(T.hp*Math.pow(T.hpG,G.lvl-1)*(1+.025*st.hea)),spd:T.spd*(1+.005*st.fee),dcd:T.dodge.cd*(1-.007*st.fee),aspd:1+.0075*st.tem,crit:.04+.005*st.tem,critM:perk(s,'tem',2)?3:2,loud:m>=4,mast:m,ndg:perk(s,'fee',1)?2:1,perfW:perk(s,'fee',2)?.34:T.dodge.perf};
   if(old&&s.p)s.p.hp=Math.min(s.d.hp,Math.max(1,s.p.hp+Math.max(0,s.d.hp-old.hp)))}
 function fresh(G){const s={G:G||freshG(),t:0,ev:[],q:[]};enter(s,s.G.area);return s}
-function enter(s,a){const A=AREAS[a],M=MAPS[a],c=M.N[M.camp]||M.N[0];/* a named creature stays as worn down as you left it */s.nh=s.named&&s.named.hp>0?[s.area,s.named.hp/s.named.mhp]:s.nh;s.area=a;if(!A.stage)s.G.area=a;s.G.coins+=pending(s);s.A=A;s.M=M;s.mobs=[];s.shots=[];s.es=[];s.tele=[];s.zones=[];s.drops=[];s.pals=[];s.q=[];s.lock=false;s.boss=null;s.find=null;s.rift=null;s.stop=0;s.slow=0;s.dead=0;s.ring=0;s.streak=0;s.stT=0;s.hzT=5;s.named=null;s.fight=null;s.stage=null;s.busk=null;s.offer=s.G.offer||null;s.calm=0;s.inCamp=0;s.resp=0;s.rank=0;
+function enter(s,a){const A=AREAS[a],M=MAPS[a],c=M.N[M.camp]||M.N[0];/* a named creature stays as worn down as you left it */s.nh=s.named&&s.named.hp>0?[s.area,s.named.hp/s.named.mhp]:s.nh;s.area=a;if(!A.stage)s.G.area=a;s.G.coins+=pending(s);s.A=A;s.M=M;s.mobs=[];s.shots=[];s.es=[];s.tele=[];s.zones=[];s.drops=[];s.pals=[];s.q=[];s.lock=false;s.boss=null;s.find=null;s.rift=null;s.stop=0;s.slow=0;s.dead=0;s.ring=0;s.streak=0;s.stT=0;s.hzT=5;s.named=null;s.big=null;s.fight=null;s.stage=null;s.busk=null;s.offer=s.G.offer||null;s.calm=0;s.inCamp=0;s.resp=0;s.rank=0;
   s.p={x:c.x,y:c.y-20,vx:0,vy:0,fx:0,fy:-1,hp:1,inv:1,cd:0,ca:0,cb:0,dg:0,dn:1,still:0,dash:null,hurt:9,safe:0};s.d=null;derive(s);s.p.hp=s.d.hp;s.p.dn=s.d.ndg;
   if(A.stage){s.stage={w:0,t:2};s.lock=true;s.p.y=80}
   else{M.gr.forEach((g,i)=>{for(let k=0;k<6;k++)spawn(s,A.G[i][k%3],g)});sleepBoss(s);if(s.G.c.wake===0&&a===0){s.p.y=-168;s.mobs=s.mobs.filter(m=>m.g!==M.gr[0]);[[-46,-318],[52,-345],[4,-415],[90,-440]].forEach(q=>{const m=mk('muff',q[0],q[1],1);m.g=M.gr[0];m.hp=m.mhp=34;s.mobs.push(m)})}
@@ -402,7 +402,7 @@ function wake(s,m){const G=s.G,p=s.p;m.hp=0;for(const t of s.tele)if(t.m===m&&t.
     if(rnd()<.07||m.named)drop(s,m.x,m.y,'heart',.16);if(m.loud)G.c.loud++;if(m.gold)G.c.gold++;
     G.own[G.eq]+=m.named?8:m.loud?3:1;if(mlv(G,G.eq)>s.d.mast){derive(s);E(s,'mast',{i:G.eq,l:s.d.mast})}
     if(m.t==='jing'){G.c.jing++;for(let i=0;i<14;i++)drop(s,m.x,m.y,'coin',T.coin(m.lv)*2.5);E(s,'jcatch',{x:m.x,y:m.y})}
-    const q=quest(s);if(q&&!s.fight){if(q.k==='kill'&&(q.t===m.t||q.t==='*'))prog(s,1);if(q.k==='fetch'&&rnd()<.8)drop(s,m.x,m.y,'item',1);if(q.k==='named'&&m.named){s.nh=null;prog(s,1)}}}
+    const q=quest(s);if(q&&!s.fight){if(q.k==='kill'&&(q.t===m.t||q.t==='*'))prog(s,1);if(q.k==='fetch'&&rnd()<.8)drop(s,m.x,m.y,'item',1);if(q.k==='named'&&m.named){s.nh=null;prog(s,1)}if(q.k==='big'&&m===s.big)prog(s,1)}}
   E(s,'wake',{x:m.x,y:m.y,m,n:s.streak});
   if(perk(s,'hea',0))heal(s,s.d.hp*.025);if(perk(s,'voi',1)){p.ca-=.4;p.cb-=.4}
   if(perk(s,'pow',1)&&!m.chain)later(s,.07,()=>{const x=m.x,y=m.y;each(s,x,y,70,u=>{u.chain=1;dmg(s,u,1.1,{fx:x,fy:y,kb:60});u.chain=0});E(s,'ring',{x,y,r:70})});
@@ -420,7 +420,7 @@ function hurt(s,pc,o={}){const p=s.p;if(s.calm||s.dead||s.stop>0)return false;
 function dot(s,pc,lv){const p=s.p;if(s.calm||s.dead||p.inv>.5||p.fly>0||p.guard>0)return;p.hp-=pc*Math.pow(T.edG,lv-1)*(perk(s,'hea',1)?.82:1);p.combat=3;E(s,'dot',{});if(p.hp<=0)down(s)}
 function down(s){const p=s.p;if(perk(s,'hea',2)&&s.t>(p.save||0)){p.save=s.t+75;p.hp=s.d.hp*.35;p.inv=1.6;E(s,'notyet',{});return}
   p.hp=0;s.dead=2.2;s.G.c.ko++;s.streak=0;p.dash=null;s.q=[];if(s.fight&&s.boss){if(!s.rank&&!s.stage)s.G.bl[s.boss.bi]++;s.lost={n:s.boss.D.n,pc:s.boss.hp/s.boss.mhp};
-    /* Even a lost try pays: brass and mastery for how far you got. */if(!s.stage){const k=1-s.lost.pc,c=Math.round(T.coin(s.A.bossLv)*(6+30*k));s.lost.c=c;s.G.coins+=c;s.G.own[s.G.eq]+=3+Math.round(9*k)}}else s.lost=null;E(s,'down',{})}
+    /* Even a lost try pays: brass and mastery for how far you got. */if(!s.stage){const k=1-s.lost.pc,c=Math.round(T.coin(s.A.bossLv)*(6+30*k));s.lost.c=c;s.G.coins+=c;s.G.own[s.G.eq]+=3+Math.round(9*k);const a=s.boss.bi;if(!s.G.re||s.G.re.a!==a){s.G.re={a,k:s.G.bl[a]-1};s.G.aq[a][1]=0}}}else s.lost=null;E(s,'down',{})}
 function revive(s){const a=s.area,st=s.stage;if(st){s.G.c.wave=Math.max(s.G.c.wave,st.w);E(s,'stageEnd',{w:st.w});enter(s,s.G.area);return}enter(s,a);E(s,'back',{})}
 
 /* ---------- Telegraphs: everything that hurts is drawn first ---------- */
@@ -447,7 +447,7 @@ function mobStep(s,m,dt){const p=s.p,D=m.D;m.flash-=dt;m.sq=(m.sq||0)*Math.exp(-
   const go=(ang,k=1)=>{mx+=Math.cos(ang)*sp*k;my+=Math.sin(ang)*sp*k},free=s.tok<(s.area>3?4:3),dm=D.dm*(m.loud||m.named?1.25:1);
   if(m.stun>0){confine(s,m,m.r);return}
   if(m.st==='idle'){if((m.wt=(m.wt||0)-dt)<0){m.wt=rr(1,3);m.wa=rnd()<.4?null:rr(0,TAU)}if(m.wa!=null)go(m.wa,.3);if(hyp(m.x-home.x,m.y-home.y)>home.r-40)m.wa=Math.atan2(home.y-m.y,home.x-m.x);if(d<155&&!s.dead&&!s.calm&&!s.inCamp)m.st='chase'}
-  else if(!s.stage&&!s.fight&&(!m.rf||s.inCamp)&&D.ai!=='flee'&&(s.inCamp||s.calm||hyp(p.x-home.x,p.y-home.y)>home.r+110||s.dead)){go(Math.atan2(home.y-m.y,home.x-m.x),1.2);m.hide=0;if(hyp(m.x-home.x,m.y-home.y)<home.r*.6){m.st='idle';if(!m.named)m.hp=Math.min(m.mhp,m.hp+m.mhp*.5)}}
+  else if(!s.stage&&!s.fight&&(!m.rf||s.inCamp)&&D.ai!=='flee'&&(s.inCamp||s.calm||hyp(p.x-home.x,p.y-home.y)>home.r+110||s.dead)){go(Math.atan2(home.y-m.y,home.x-m.x),1.2);m.hide=0;/* a corner can hold it up, so after a while it just turns up at home */if((m.ret=(m.ret||0)+dt)>5){m.ret=0;m.x=home.x+rr(-40,40);m.y=home.y+rr(-40,40);m.born=.5}if(hyp(m.x-home.x,m.y-home.y)<home.r*.6){m.ret=0;m.st='idle';if(!m.named)m.hp=Math.min(m.mhp,m.hp+m.mhp*.5)}}
   else if(m.st==='wind'){if(m.tm<=0){m.st='rec';m.tm=.55}}
   else if(m.st==='dash'){m.x+=m.dvx*dt;m.y+=m.dvy*dt;if(d<m.r+T.pr+2&&!m.dh&&hurt(s,dm,{lv:m.lv}))m.dh=1;if(m.tm<=0){if(m.again){m.again=0;windCharge(s,m,a,.42)}else{m.st='rec';m.tm=.9;m.cd=rr(1.4,2.4)}}confine(s,m,m.r);return}
   else if(m.st==='rec'){if(m.tm<=0)m.st='chase'}
@@ -507,7 +507,7 @@ function bossStep(s,m,dt){const B=BOSS[m.bi],p=s.p;m.flash-=dt;m.sq=(m.sq||0)*Ma
 function bossDown(s,m){const G=s.G,a=m.bi,first=!s.rank&&!G.bk[a],F=s.fight||{hits:1,t:0};s.tele=[];s.es=[];for(const u of s.mobs)if(u!==m)u.hp=0;s.q=[];if(!F.hits&&!s.stage)G.c.clean++;
   E(s,'bossdown',{x:m.x,y:m.y,m,first,t:F.t,hits:F.hits,rank:s.rank});for(let i=0;i<22;i++)drop(s,m.x,m.y,'coin',T.coin(m.lv)*(first?3:1.5));
   if(s.stage){s.fight=null;s.boss=null;s.lock=true;gain(s,T.xp(60)*10);return}
-  G.own[G.eq]+=15;if(s.rank)G.md[a]=Math.max(G.md[a],s.rank);else{G.bk[a]++;gain(s,T.need(Math.min(59,s.A.bossLv))*(first?.7:.35));if(first){G.open=Math.max(G.open,Math.min(8,a+2));if(a===6)G.won=G.end=1;s.offer=G.offer=offerFor(G,a)}}
+  G.own[G.eq]+=15;if(s.rank)G.md[a]=Math.max(G.md[a],s.rank);else{G.bk[a]++;G.re=null;G.aq[a][1]=0;gain(s,T.need(Math.min(59,s.A.bossLv))*(first?.7:.35));if(first){G.open=Math.max(G.open,Math.min(8,a+2));if(a===6)G.won=G.end=1;s.offer=G.offer=offerFor(G,a)}}
   s.fight=null;s.lock=false;s.rank=0;derive(s);s.p.hp=s.d.hp;s.aft=6}
 function offerFor(G,a){if(a===6)return['rest'];const o=BOSSPICK[a].filter(i=>G.own[i]==null),u=IDS.filter(i=>G.own[i]==null&&i!=='rest'&&!o.includes(i)&&INST[i].rar<=1+a/2);while(o.length<2&&u.length)o.push(u.splice(rnd()*u.length|0,1)[0]);if(!o.length)o.push(...IDS.filter(i=>G.own[i]!=null&&i!=='rest').sort((x,y)=>G.own[x]-G.own[y]).slice(0,2));return o}
 /* Give an instrument. A repeat adds mastery instead, so nothing is wasted. */
@@ -523,21 +523,25 @@ function tune(s){const G=s.G,c=tuneCost(G),l=mlv(G,G.eq);if(!c||G.coins<c)return
 function spend(s,k,n){const G=s.G;n=Math.min(n,G.pts,T.stat-G.st[k]);if(n<=0)return 0;const b=Math.floor(G.st[k]/20);G.st[k]+=n;G.pts-=n;derive(s);const a=Math.floor(G.st[k]/20);if(a>b)E(s,'perk',{k,i:a-1});return n}
 function respec(s){const G=s.G;for(const k of ST){G.pts+=G.st[k];G.st[k]=0}derive(s)}
 
+const REH=['Shake it off with a quick rehearsal, or go straight back to *.','That was louder than last time. Warm up, or try * again now.','Good try. Something small first? * is not going anywhere.'];
 /* ---------- Quests: there is always exactly one next thing, with a place to go ---------- */
 function quest(s){const G=s.G,a=s.area,A=s.A,M=s.M;if(A.stage)return null;const[i,n]=G.aq[a];
   if(i<A.Q.length){const q=A.Q[i];return Object.assign({i,have:n},q)}
+  /* After a lost try: a short rehearsal, different each time. It is only an offer, and the boss can be tried again at once. */
+  if(!G.bk[a]&&G.re&&G.re.a===a){const w=G.re.k%4,t=A.G[(G.re.k+1)%3][G.re.k%3],o=[{k:'kill',t,n:8},{k:'fetch',t:'*',n:8,it:'Spare strings'},{k:'big',t,n:1},{k:'ring',g:(G.re.k>>2)%3,n:8}][w];return Object.assign({have:n,opt:1,who:A.Q[0].who,line:REH[G.re.k%REH.length].replace('*',A.boss)},o)}
   if(!G.bk[a])return{k:'boss',n:1,have:0,who:A.Q[0].who,line:A.boss+' is waking up. Watch the ground, move, then hit back.'};
-  if(G.open>a+1&&a<6&&!G.bk[a+1]&&G.aq[a+1][0]===0&&G.aq[a+1][1]===0)return{k:'tram',n:1,have:0,who:'Oswin',line:'Next stop, '+AREAS[a+1].n+'. All aboard.'};
+  /* a finished island always points on to the newest one, also after a visit back */
+  const f=Math.min(6,G.open-1);if(f!==a&&!G.bk[f])return{k:'tram',n:1,have:0,to:f,who:'Oswin',line:(G.aq[f][0]?'Back to ':'Next stop, ')+AREAS[f].n+'. All aboard.'};
   const B=G.aq[a][2]||(G.aq[a][2]=0),t=A.G[B%3][(B*7+1)%3];return{k:'kill',t,n:12+Math.min(8,B),have:n,bounty:1,who:A.Q[0].who,line:'If you are staying, there is more to wake.'}}
-function qText(s,q){if(!q)return'';const nm=q.t&&q.t!=='*'?MOBS[q.t].n:'';switch(q.k){case'kill':return(q.bounty?'Gig: wake ':'Wake ')+nm+'s';case'find':return'Open the humming box';case'ring':return'Stand by the bell';case'fetch':return'Collect '+q.it.toLowerCase();case'named':return'Wake '+q.nm;case'boss':return'Wake '+s.A.boss;case'tram':return'Ride the tram'}}
+function qText(s,q){if(!q)return'';const nm=q.t&&q.t!=='*'?MOBS[q.t].n:'';const pre=q.opt?'Rehearse: ':'';switch(q.k){case'kill':return(q.bounty?'Gig: wake ':q.opt?'Rehearse: wake ':'Wake ')+nm+'s';case'big':return pre+'wake the big '+nm;case'find':return'Open the humming box';case'ring':return q.opt?pre+'ring the bell':'Stand by the bell';case'fetch':return(q.opt?pre+'collect ':'Collect ')+q.it.toLowerCase();case'named':return'Wake '+q.nm;case'boss':return'Wake '+s.A.boss;case'tram':return'Ride the tram'}}
 function qTarget(s,q){const M=s.M,p=s.p;if(!q)return null;if(q.k==='find')return s.find||null;if(q.k==='ring'){const n=M.N[M.gr[q.g]];return{x:n.x,y:n.y}}if(q.k==='boss'){const n=M.N[M.arena];return{x:n.x,y:n.y}}if(q.k==='tram'){const n=M.N[M.camp];return{x:n.x+88,y:n.y-20}}
-  if(q.k==='named'){const m=s.named;if(m&&m.hp>0)return m;const n=M.N[M.gr[q.g]];return{x:n.x,y:n.y}}
+  if(q.k==='big'&&s.big&&s.big.hp>0)return s.big;if(q.k==='named'){const m=s.named;if(m&&m.hp>0)return m;const n=M.N[M.gr[q.g]];return{x:n.x,y:n.y}}
   let b=null,bd=1e9;for(const m of s.mobs)if(m.hp>0&&!m.asleep&&!m.mini&&m.t!=='jing'&&(q.t==='*'||m.t===q.t)){const d=hyp(m.x-p.x,m.y-p.y);if(d<bd){bd=d;b=m}}if(b)return b;
   let gi=0;s.A.G.forEach((g,i)=>{if(q.t!=='*'&&g.includes(q.t))gi=i});const n=M.N[M.gr[gi]];return{x:n.x,y:n.y}}
-function prog(s,n){const G=s.G,q=quest(s);if(!q)return;const a=G.aq[s.area];a[1]+=n;E(s,'prog',{have:Math.min(a[1],q.n),n:q.n});if(a[1]>=q.n){a[1]=0;const l=Math.min(59,s.A.lv+Math.round((s.A.bossLv-s.A.lv)*Math.min(1,(q.bounty?1:(q.i+.5)/s.A.Q.length)))),co=Math.round(T.coin(l)*(q.bounty?26:16+q.i*3));
-    if(q.bounty){a[2]=(a[2]||0)+1;G.c.bounty++}else a[0]++;const gap=clamp(1-.12*Math.max(0,G.lvl-l-2),.12,1);s.ring=0;const rw=reward(s,co);E(s,'quest',{q,rw});gain(s,T.need(l)*(q.bounty?.3:s.area?.4:.42)*gap)}}
+function prog(s,n){const G=s.G,q=quest(s);if(!q)return;const a=G.aq[s.area];a[1]+=n;E(s,'prog',{have:Math.min(a[1],q.n),n:q.n});if(a[1]>=q.n){a[1]=0;const l=Math.min(59,s.A.lv+Math.round((s.A.bossLv-s.A.lv)*Math.min(1,(q.bounty||q.opt?1:(q.i+.5)/s.A.Q.length)))),co=Math.round(T.coin(l)*(q.bounty?26:q.opt?14:16+q.i*3));
+    if(q.opt){G.re=null;s.big=null}else if(q.bounty){a[2]=(a[2]||0)+1;G.c.bounty++}else a[0]++;const gap=clamp(1-.12*Math.max(0,G.lvl-l-2),.12,1);s.ring=0;const rw=reward(s,co);E(s,'quest',{q,rw});gain(s,T.need(l)*(q.opt?.16:q.bounty?.3:s.area?.4:.42)*gap)}}
 /* Quest rewards vary, and never repeat twice in a row, so finishing one is always a small surprise. */
-function reward(s,co){const G=s.G,p=s.p,k=pick(['brass','mastery','box','gold','jingle'].filter(r=>r!==G.lr&&!(r==='box'&&(s.find||G.fN<1))&&!(G.c.wake<20&&r!=='brass')));G.lr=k;G.coins+=k==='brass'?co*2:co;
+function reward(s,co){const G=s.G,p=s.p,k=pick(['brass','mastery','box','gold','jingle'].filter(r=>r!==G.lr&&!(r==='box'&&(s.find||G.fN<1))&&!(G.c.wake<20&&r!=='brass'&&r!=='mastery')));G.lr=k;G.coins+=k==='brass'?co*2:co;
   if(k==='mastery'){G.own[G.eq]+=8+Math.round(mlv(G,G.eq)*4);const o=s.d.mast;derive(s);if(s.d.mast>o)E(s,'mast',{i:G.eq,l:s.d.mast})}
   if(k==='box')G.fT=0;const n=s.M.N[s.M.gr[0]],g=s.M.gr.reduce((a,b)=>hyp(s.M.N[b].x-p.x,s.M.N[b].y-p.y)<hyp(s.M.N[a].x-p.x,s.M.N[a].y-p.y)?b:a);
   if(k==='gold')spawn(s,pick(s.A.G[s.M.gr.indexOf(g)]),g,{plain:1,x:{gold:1}});
@@ -613,8 +617,9 @@ function step(s,inp,dt){
   const q=quest(s);
   if(q){if(q.k==='ring'){const n=s.M.N[s.M.gr[q.g]];s.bell=n;if(hyp(p.x-n.x,p.y-n.y)<T.bell){s.ring+=dt;if(s.ring>=1){s.ring-=1;prog(s,1);if(rnd()<.5&&s.mobs.filter(m=>m.g===s.M.gr[q.g]).length<9){const m=spawn(s,pick(s.A.G[q.g]),s.M.gr[q.g],{plain:1});m.st='chase'}}}}else s.bell=null;
     if(q.k==='named'&&!(s.named&&s.named.hp>0)){const m=mk(q.t,0,0,s.A.bossLv-1),n=s.M.N[s.M.gr[q.g]];m.x=n.x;m.y=n.y;m.g=s.M.gr[q.g];m.named=q.nm;m.r*=1.7;m.mhp=m.hp*=6.5;if(s.nh&&s.nh[0]===s.area)m.hp*=s.nh[1];s.mobs.push(m);s.named=m}
+    if(q.k==='big'&&!(s.big&&s.big.hp>0&&s.mobs.includes(s.big))){let gi=s.A.G.findIndex(g=>g.includes(q.t));s.big=spawn(s,q.t,s.M.gr[gi],{plain:1});s.big.loud=1;s.big.mhp=s.big.hp*=3;s.big.r*=1.38}
     if(q.k==='find'&&!s.find&&G.fT>3)G.fT=Math.min(G.fT,3);
-    if(q.k==='boss'&&!s.fight&&s.boss&&s.boss.asleep){const n=s.M.N[s.M.arena];if(hyp(p.x-n.x,p.y-n.y)<n.r-70)startFight(s,0)}}
+    if((q.k==='boss'||q.opt)&&!s.fight&&s.boss&&s.boss.asleep){const n=s.M.N[s.M.arena];if(hyp(p.x-n.x,p.y-n.y)<n.r-70)startFight(s,0)}}
   /* lost instruments */
   if(!s.find){if((G.fT-=dt)<=0){const far=s.M.gr.concat(s.M.nook).filter(i=>hyp(s.M.N[i].x-p.x,s.M.N[i].y-p.y)>(G.fN?200:100)),g=G.fN?pick(far):s.M.gr[0],n=s.M.N[g];s.find={x:n.x+(G.fN?0:80),y:n.y+(G.fN?0:-60),t:0};E(s,'findup',{})}}
   else{s.find.t+=dt;if(hyp(p.x-s.find.x,p.y-s.find.y)<34){const i=rollFind(G,s.area);const f=s.find;s.find=null;G.fT=T.findEvery;G.fN++;const nu=give(s,i);G.dup=nu?0:G.dup+1;E(s,'got',{i,isNew:nu,src:'find',x:f.x,y:f.y});if(q&&q.k==='find')prog(s,1)}}
@@ -780,7 +785,7 @@ const AU={c:null,out:null,mus:null,on(){if(this.c){if(this.c.state==='suspended'
  noise(d,o={}){const c=this.c;if(!c||s.G.set.mute)return;try{const t=(o.at||c.currentTime)+(o.w||0),b=c.createBufferSource(),g=c.createGain(),p=c.createBiquadFilter();b.buffer=this.nb;b.loop=true;p.type=o.t||'lowpass';p.frequency.setValueAtTime(o.f||900,t);if(o.to)p.frequency.exponentialRampToValueAtTime(o.to,t+d);g.gain.setValueAtTime(o.g||.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);b.connect(p);p.connect(g);g.connect(o.m?this.mus:this.out);b.start(t);b.stop(t+d+.02)}catch(e){}}};
 const SCALE=[[0,2,4,7,9],[0,2,4,7,9],[0,3,5,7,10],[0,2,3,7,8],[0,2,4,7,11],[0,3,5,6,10],[0,2,3,7,10],[0,2,4,7,9]],ROOT=[261.6,293.7,246.9,220,329.6,196,233.1,261.6];
 const nt=i=>{const S=SCALE[s.area],n=S.length,o=Math.floor(i/n);return ROOT[s.area]*Math.pow(2,(S[((i%n)+n)%n]+12*o)/12)};
-let mel=0,lastHit=0;
+let voxT=0,mel=0,lastHit=0;
 const VOX={sticks:n=>{AU.tone(nt(n)*2,{t:'square',d:.06,g:.05,lp:2600});AU.noise(.05,{f:2400,g:.08,t:'bandpass'})},drum:n=>{AU.tone(130,{to:46,d:.28,t:'sine',g:.4});AU.tone(nt(n),{d:.12,g:.05})},flute:n=>AU.tone(nt(n)*2,{t:'sine',d:.22,g:.12,a:.02}),horn:n=>AU.tone(nt(n)/2,{t:'sawtooth',d:.24,g:.12,lp:1500,a:.02}),harp:n=>AU.tone(nt(n),{t:'triangle',d:.5,g:.17}),bells:n=>{AU.tone(nt(n)*4,{t:'sine',d:.45,g:.06});AU.tone(nt(n)*2,{t:'sine',d:.3,g:.05})},squeeze:n=>{AU.tone(nt(n),{t:'sawtooth',d:.26,g:.05,lp:1800,a:.04});AU.tone(nt(n+2),{t:'sawtooth',d:.26,g:.04,lp:1800,a:.04})},pipes:n=>AU.tone(nt(n)/2,{t:'square',d:.4,g:.05,lp:900,a:.05}),fiddle:n=>AU.tone(nt(n)*2,{t:'sawtooth',d:.12,g:.06,lp:3000,a:.015}),gong:n=>{AU.tone(nt(0)/2,{t:'sine',d:.8,g:.2});AU.tone(nt(0)*1.41,{t:'sine',d:.5,g:.05})},box:n=>AU.tone(nt(n)*4,{t:'sine',d:.4,g:.09}),glass:n=>AU.tone(nt(n)*2,{t:'sine',d:.3,g:.05,a:.08}),wire:n=>AU.tone(nt(n)*2,{t:'sawtooth',to:nt(n),d:.16,g:.06,lp:3200}),rest:n=>{AU.tone(70,{t:'sine',to:40,d:.35,g:.3});AU.tone(nt(n)*3,{t:'sine',d:.1,g:.03})}};
 const fan=(a,g=.13,t='triangle',step=.07,d=.3)=>a.forEach((n,i)=>AU.tone(nt(n),{w:i*step,d,g,t}));
 /* The music grows: each quest on an island adds a layer, and waking its boss brings back the whole tune. */
@@ -848,7 +853,7 @@ function hitNum(X,Y,v,c,z,m){let b=null,bd=52,c0=0;for(const n of nums)if(n.hit&
   if(b){b.v+=v;b.s=fmt(b.v);if(clock-b.b<.7)b.t=Math.min(b.t,.14);if(z>b.z){b.z=z;b.c=c}return}num(X,Y,fmt(v),c,z,{hit:1,v,m,b:clock,vx:0})}
 let banT=0;function banner(h,sub,t=1.7){const b=$('banner');b.innerHTML=h+(sub?'<small>'+sub+'</small>':'');b.hidden=false;b.className='';void b.offsetWidth;b.className='in';banT=t}
 function events(){const p=s.p,ev=s.ev;s.ev=[];const ic=INST[s.G.eq].col;for(const e of ev)switch(e.k){
-  case'hit':{const now=clock;if(now-lastHit>1.6)mel=0;lastHit=now;hitNum(e.x,e.y-6,e.v,e.cr?'#ffdf4a':e.blk?'#b8c4d4':e.ab?'#c9f3ff':'#fff',e.cr?20:e.ab?17:15,e.m);if(!e.q||Math.random()<.3)burst(e.x,e.y+4,e.cr?3:1,[ic,'#fff'],e.cr?140:100);if(e.cr){AU.tone(nt(mel+5),{d:.15,g:.09,t:'square',lp:3000})}else if(e.blk)AU.tone(900,{d:.05,g:.05,t:'square'});break}
+  case'hit':{const now=clock;if(now-lastHit>1.6)mel=0;lastHit=now;/* the bells and the beam never 'swing', so they sing when they touch */{const w=s.G.eq;if((w==='bells'||w==='glass')&&now-voxT>(w==='bells'?.17:.3)){voxT=now;mel=(mel+1)%15;VOX[w](Math.min(mel,12))}}hitNum(e.x,e.y-6,e.v,e.cr?'#ffdf4a':e.blk?'#b8c4d4':e.ab?'#c9f3ff':'#fff',e.cr?20:e.ab?17:15,e.m);if(!e.q||Math.random()<.3)burst(e.x,e.y+4,e.cr?3:1,[ic,'#fff'],e.cr?140:100);if(e.cr){AU.tone(nt(mel+5),{d:.15,g:.09,t:'square',lp:3000})}else if(e.blk)AU.tone(900,{d:.05,g:.05,t:'square'});break}
   case'auto':mel=(mel+1)%15;VOX[s.G.eq](Math.min(mel,12));sq=.5;break;
   case'arc':fx('arc',{x:p.x,y:p.y-8,a:e.a,r:e.r,h:e.h,c:ic,T:.17,thin:e.thin,f:p});break;
   case'spin':fx('ring',{x:p.x,y:p.y,r:e.r,c:ic,T:.2,f:p});AU.noise(.05,{f:2600,g:.09,t:'bandpass'});AU.tone(nt(e.i),{d:.08,g:.07,t:'square',lp:2500});break;
@@ -979,7 +984,7 @@ function draw(){
   if(stick&&!paused&&!scene){const b=cv.getBoundingClientRect(),q=vw/cw,X0=l+(stick.x0-b.left)*q-jx,Y0=t+(stick.y0-b.top)*q-jy,X1=l+(stick.x-b.left)*q-jx,Y1=t+(stick.y-b.top)*q-jy;x.globalAlpha=.22;El('#fff',X0,Y0,46*q);x.globalAlpha=.6;Arc('#fff',2.5*q,X0,Y0,46*q,0,TAU);x.globalAlpha=.8;El('#fff',X1,Y1,19*q);x.globalAlpha=1}
   x.setTransform(1,0,0,1,0,0);
   if(s.stop>0){x.globalAlpha=.22;x.fillStyle='#8f8cff';x.fillRect(0,0,cv.width,cv.height);x.globalAlpha=1}else if(s.slow>0){x.globalAlpha=.14;x.fillStyle='#ffcf4a';x.fillRect(0,0,cv.width,cv.height);x.globalAlpha=1}
-  const low=!s.dead&&p.hp<s.d.hp*.3?.35+(calm?0:Math.sin(clock*5)*.1):0,h=Math.max(calm?0:hurtF*1.6,low);if(h>0||s.dead){const g=x.createRadialGradient(cv.width/2,cv.height*.55,cv.width*.35,cv.width/2,cv.height*.55,cv.height*.62);g.addColorStop(0,'rgba(200,30,50,0)');g.addColorStop(1,s.dead?'rgba(23,20,42,.95)':'rgba(214,40,50,'+Math.min(.6,h)+')');x.fillStyle=g;x.fillRect(0,0,cv.width,cv.height)}}
+  const low=!s.dead&&p.hp<s.d.hp*.3?.35+(calm?0:Math.sin(clock*5)*.1):0,h=Math.max(calm?0:hurtF*1.6,low);if(h>0||s.dead){const g=x.createRadialGradient(cv.width/2,cv.height*.55,wide?cv.width*.3:cv.width*.35,cv.width/2,cv.height*.55,wide?cv.width*.6:cv.height*.62);g.addColorStop(0,'rgba(200,30,50,0)');g.addColorStop(1,s.dead?'rgba(23,20,42,.95)':'rgba(214,40,50,'+Math.min(.6,h)+')');x.fillStyle=g;x.fillRect(0,0,cv.width,cv.height)}}
 function drawHero(){const p=s.p,mv=hyp(p.vx,p.vy)>22&&!s.dead,air=(p.air>0?Math.sin(clamp(1-p.air/.32,0,1)*PI)*46:0)+(p.fly>0?26+Math.sin(clock*8)*4:0);if(Math.abs(p.fx)>.25)face=p.fx>0?1:-1;if(p.swg>0&&Math.abs(Math.cos(p.sa))>.3)face=Math.cos(p.sa)>0?1:-1;
   El('#0004',p.x,p.y+3,15-air*.08,5.4-air*.02);if(p.wet){x.globalAlpha=.5;Arc('#fff',2,p.x,p.y+2,13+Math.sin(clock*6)*3,0,TAU);x.globalAlpha=1}
   if(p.orbR)for(let i=0;i<p.orbN;i++){const a=p.orb+i*TAU/p.orbN,X=p.x+Math.cos(a)*p.orbR,Y=p.y-10+Math.sin(a)*p.orbR;x.globalAlpha=.3;for(let q=1;q<4;q++)El('#ffd76a',p.x+Math.cos(a-q*.14)*p.orbR,p.y-10+Math.sin(a-q*.14)*p.orbR,9-q*2);x.globalAlpha=1;at(X,Y,Math.sin(clock*14+i)*.4,1.15,1.15,()=>{P('#fff',-6,-11,6,-11,13,10,-13,10);P('#ffcf4a',-4,-9,4,-9,10,8,-10,8);El('#8f5f0c',0,11,3)})}
@@ -999,7 +1004,7 @@ function drawHero(){const p=s.p,mv=hyp(p.vx,p.vy)>22&&!s.dead,air=(p.air>0?Math.
 function tram(X,Y,k){x.save();x.translate(X,Y);x.scale(k,k);Ln('#4b4258',2.4,-60,-78,90,-96);R('#4b4258',-2,-88,4,30);R('#2a2140',-28,-60,56,56,9);R('#e8503f',-26,-58,52,52,8);R('#ff7a62',-26,-58,52,12,8);R('#fff4dd',-20,-42,17,17,3);R('#fff4dd',3,-42,17,17,3);R('#ffcf4a',-26,-19,52,5);x.restore()}
 /* Arrows: a big one for the quest, a small one for a humming box. */
 function pointers(l,t,vh){if(scene||s.dead||s.A.stage)return;const p=s.p,q=quest(s);const mark=(o,c,big)=>{const d=hyp(o.x-p.x,o.y-p.y),r=route(s,o.x,o.y),a=Math.atan2(r.y-p.y,r.x-p.x),on=o.x>l+20&&o.x<l+vw-20&&o.y>t+vh*.2&&o.y<t+vh*.8;if(d>(on?120:70)){const R0=big?46:58,b=Math.sin(clock*6)*3;at(p.x+Math.cos(a)*(R0+b),p.y-10+Math.sin(a)*(R0+b),a,big?1:.72,big?1:.72,()=>{P(INK,-10,-14,17,0,-10,14,-4,0);P(c,-6,-9,12,0,-6,9,-1,0)})}if(on&&big){const y=o.y-(o.r||14)*2.6-22+Math.sin(clock*5)*4;P(INK,o.x-12,y-3,o.x+12,y-3,o.x,y+13);P(c,o.x-8,y,o.x+8,y,o.x,y+9.5)}};
-  if(s.fight){return}if(s.find&&!(q&&q.k==='find'))mark(s.find,'#c9a2ff',0);const g=qTarget(s,q);if(g)mark(g,'#7fd8ff',1)}
+  if(s.fight){return}if(s.find&&!(q&&q.k==='find'))mark(s.find,'#c9a2ff',0);if(q&&q.opt)mark(s.M.N[s.M.arena],'#ff9a76',0);const g=qTarget(s,q);if(g)mark(g,'#7fd8ff',1)}
 /* ---------- Heads-up display: only touched when a value changes ---------- */
 const mem={};const set=(k,v,f)=>{if(mem[k]!==v){mem[k]=v;f(v)}};
 const sx=(e,v)=>e.style.transform='scaleX('+clamp(v,0,1).toFixed(3)+')';
@@ -1010,7 +1015,7 @@ function hud(){const G=s.G,p=s.p,d=s.d;
   set('xp',G.lvl>=T.cap?1:Math.round(G.xp/T.need(G.lvl)*200)/200,v=>sx(hudE.xp,v));
   if(coinShow!==G.coins)coinShow+=Math.sign(G.coins-coinShow)*Math.max(1,Math.ceil(Math.abs(G.coins-coinShow)*.14));set('co',coinShow,v=>$('coins').textContent=v>=1e5?fmt(v):v.toLocaleString('en'));
   const q=quest(s),fight=!!s.fight,A=s.A;set('qv',fight||!!s.stage||!!scene,v=>$('quest').hidden=v);
-  if(q){const key=s.area+'|'+q.k+'|'+(q.i??q.t)+'|'+G.aq[s.area][2];if(key!==said){said=key;saidT=q.i===0&&s.area===0?0:7;}
+  if(q){const key=s.area+'|'+(q.opt?'r'+G.re.k:'')+q.k+'|'+(q.i??q.t)+'|'+G.aq[s.area][2];if(key!==said){said=key;saidT=q.i===0&&s.area===0?0:7;}
     set('qs',saidT>0?q.who+': '+q.line:'',v=>{$('qs').textContent=v;$('qs').hidden=!v});set('qt',qText(s,q),v=>hudE.q[0].textContent=v);const lvN=q.k==='boss'?'Level '+A.bossLv:q.n>1?q.have+' / '+q.n:'';set('qn',lvN,v=>hudE.q[1].textContent=v);set('qb',q.have/q.n,v=>sx(hudE.qb,v))}
   set('bv',fight,v=>hudE.boss.hidden=!v);if(fight){const m=s.boss;set('bn',m.D.n,v=>hudE.boss.firstChild.textContent=v);set('bh',Math.round(m.hp/m.mhp*300),v=>{sx(hudE.boss.children[1].children[0],m.hp/m.mhp);sx(hudE.boss.children[1].children[1],m.hp/m.mhp)})}
   set('sk',s.streak>=3?s.streak:0,v=>{const e=$('streak');e.hidden=!v;if(v){e.firstChild.textContent=v;e.style.fontSize=Math.min(27,21+v*.12)+'px'}});if(s.streak>=3)sx($('streak').querySelector('i'),s.stT/T.streak);
@@ -1102,7 +1107,7 @@ function drawScene(){VB=null;const w=420,h=wide?760:w*ch/cw,k=cv.height/h,t=scen
     AREAS.slice(0,7).forEach((A,i)=>{if(i===6)return;at(72+i*56,gy+10+j(i+2),0,.95,.95,()=>FOLK[A.Q[0].who](clock))});Object.keys(MOBS).forEach((m,i)=>{if(m==='jing')return;const r=i/7|0,c=i%7;at(42+c*56+(r%2)*22,gy+54+r*32+j(i),0,.72,.72,()=>MART[m]({D:MOBS[m],t:m,ph:i,st:'idle',fa:1.5,stun:0,mv:0},clock,Math.sin(clock+i)))});
     at(w/2,gy+30+j(9),0,1.5,1.5,()=>hero({face:1,run:0,mood:'sing',inst:s.G.eq,swg:Math.sin(clock*4)>.4?.12:0,sa:-.6},clock));for(let i=0;i<7;i++){const f=(clock*.4+i/7)%1;x.globalAlpha=1-f;Note(['#ffcf4a','#7fd6cb','#ff8a62','#fff'][i%4],60+i*50+Math.sin(f*6+i)*14,gy-40-f*160,1.5,Math.sin(f*7))}x.globalAlpha=1;
     U=1.1;if(t<4){x.globalAlpha=clamp(t,0,1);label('Everyone is awake',w/2,h*.13,33,'#ffdf4a');label('Listen to that',w/2,h*.13+31,18,'#fff');x.globalAlpha=1}
-    if(t>3.6&&$('card').hidden){const G=s.G,c=$('card');c.dataset.k='end';c.innerHTML=`<h2>You woke the Quiet</h2><p>${G.c.wake.toLocaleString('en')} creatures woken, ${G.c.perf} perfect dodges, ${Object.keys(G.own).length} of 14 instruments.</p><p>Everything is saved, so this is a fine place to stop. If you want more, the crowd has harder boss encores and a stage with no last wave.</p><div class="row"><button class="big" data-act="encend">Carry on</button></div>`;c.hidden=false;cardT=clock}
+    if(t>3.6&&$('card').hidden){const G=s.G,c=$('card');c.dataset.k='end';c.innerHTML=`<h2>You woke the Quiet</h2><p>${G.c.wake.toLocaleString('en')} creatures woken, ${G.c.perf} perfect dodge${G.c.perf===1?'':'s'}, ${Object.keys(G.own).length} of 14 instruments.</p><p>Everything is saved, so this is a fine place to stop. If you want more, the crowd has harder boss encores and a stage with no last wave.</p><div class="row"><button class="big" data-act="encend">Carry on</button></div>`;c.hidden=false;cardT=clock}
     const b=Math.floor(t/.28);if(b!==scene.b){scene.b=b;const a=[0,2,4,7,4,9,7,4,5,7,9,12,9,7,4,2][b%16];AU.tone(261.6*Math.pow(2,([0,2,4,7,9][a%5]+12*Math.floor(a/5))/12),{d:.4,g:.12});if(b%2===0)AU.tone(261.6*Math.pow(2,([0,2,4,7,9][(a+2)%5]+12*Math.floor((a+2)/5))/12),{d:.4,g:.07});if(b%4===0)AU.tone(100,{to:44,d:.2,t:'sine',g:.25});AU.noise(.04,{t:'highpass',f:6000,g:.04})}}}
 
 /* ---------- Touch, mouse and keys ---------- */
