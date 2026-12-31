@@ -61,7 +61,7 @@ const MAPS = {
     ways: [['e1', 'h1', 'I1'], ['e2', 'h2', 'I2'], ['h1', 'm1', 'X', [[4, 4.4], [1, 4.4]]], ['h2', 'm1', 'X', [[8.4, 4.4], [1, 4.4]]], ['m1', 'p1', 'P1', [[1, 8.6]]], ['p1', 'p2', 'P2'], ['p2', 'p3', 'P3'], ['p3', 'o', 'O']] },
   loom: { at: { e1: [-1.4, 3.4], h1: [.7, 3.4], e2: [2.7, -1.4], h2: [2.7, 1], h3: [4.3, 3.4], e3: [6, -1.4], h4: [6, 1], m1: [8.7, 5.9], m2: [2.7, 6], m3: [6, 6], p1: [8.7, 8.8], p2: [2.7, 8.8], p3: [6, 8.8] },
     ways: [['e1', 'h1', 'I1'], ['e2', 'h2', 'I2'], ['e3', 'h4', 'I3'], ['h1', 'h3', 'X:.8 H3'], ['h1', 'm2', 'X:.6 N2', [[2.7, 3.4]]], ['h2', 'm2', 'X:.65 N2'], ['h3', 'm1', 'Y:.5 N1', [[8.7, 3.4]]], ['h3', 'm3', 'Y:.6 N3', [[6, 3.4]]], ['h4', 'm3', 'Y:.65 N3'], ['m1', 'p1', 'P1'], ['m2', 'p2', 'P2'], ['m3', 'p3', 'P3']] },
-  ring: { at: { e1: [-1.4, 1.3], h1: [1.3, 1.3], e2: [11.4, 1.3], h2: [8.7, 1.3], e3: [11.4, 4.9], h3: [9.3, 4.9], m1: [3, 3], m2: [7, 3], m3: [7, 6.6], m4: [3, 6.6], p1: [8.1, 9.2], p2: [5, 9.2], p3: [1.8, 9.2] },
+  ring: { at: { e1: [-1.4, 1.3], h1: [1.3, 1.3], e2: [11.4, 1.3], h2: [8.7, 1.3], e3: [11.4, 4.9], h3: [8.6, 4.9], m1: [3, 3], m2: [7, 3], m3: [7, 6.6], m4: [3, 6.6], p1: [8.1, 9.2], p2: [5, 9.2], p3: [1.8, 9.2] },
     ways: [['e1', 'h1', 'I1'], ['e2', 'h2', 'I2'], ['e3', 'h3', 'I3'], ['h1', 'm1', 'R1'], ['h2', 'm2', 'R2'], ['h3', 'm3', 'R3'], ['m1', 'm2', 'R2', [[5, 1.5]], 'c'], ['m2', 'm3', 'R3', [[8.2, 4.8]], 'c'], ['m3', 'm4', 'R4', [[5, 8.1]], 'c'], ['m4', 'm1', 'R1', [[1.8, 4.8]], 'c'], ['m3', 'p1', 'P1'], ['m4', 'p2', 'P2'], ['m4', 'p3', 'P3']] },
   fan: { at: { e1: [-1.4, 2.6], h1: [1.5, 2.6], e2: [5, -1.4], h2: [5, 1], e3: [11.4, 2.6], h3: [8.5, 2.6], m1: [1.7, 6.4], m2: [5, 6.4], m3: [8.3, 6.4], p1: [1.7, 9], p2: [5, 9], p3: [8.3, 9] },
     ways: [['e1', 'h1', 'I1'], ['e2', 'h2', 'I2'], ['e3', 'h3', 'I3'], ['h1', 'm1', 'N1'], ['h3', 'm3', 'N3'], ['h2', 'm2', 'X:.7 N2'], ['h1', 'm2', 'X:.7 N2', [[5, 2.6]]], ['h3', 'm2', 'X:.7 N2', [[5, 2.6]]], ['h1', 'm3', 'X:.7 N3', [[2.9, 2.6], [8.3, 5.4]]], ['h3', 'm1', 'X:.7 N1', [[7.1, 2.6], [1.7, 5.4]]], ['h2', 'm1', 'X:.6 N1', [[5, 3], [1.7, 5.4]]], ['h2', 'm3', 'X:.6 N3', [[5, 3], [8.3, 5.4]]], ['m1', 'p1', 'P1'], ['m2', 'p2', 'P2'], ['m3', 'p3', 'P3']] }
@@ -131,7 +131,7 @@ const SHIFTS = [
   [6, 'the last timetable', 'fan', KINDS.join(' ') + ' swift geese', 24, 2.35, { last: 1 }]
 ].map(([tw, n, map, mix, c, gap, o], i) => ({ i, tw, n, map, mix, c: i < 3 ? c : map === 'pond' || map === 'well' || map === 'line' ? c : Math.round(c * 1.25), gap, seed: 1, ...o }));
 /* seconds between two flyers, and the seed: found by tune.mjs, so that every timetable can be flown without a spill */
-const TT = [0, 0, [3.56, 1], [2.22, 1], [2.21, 1], [6.79, 6], [5.06, 4], [6.71, 9], [6.08, 7], [6.06, 8], [3.82, 4], [3.46, 8], [4.18, 5], [2.1, 1], [2.09, 3], [2.14, 8], [2.26, 4], [2.07, 1], [7.79, 3], [2.06, 7], [2.1, 9], [2.31, 2], [5.35, 6], [2.03, 9], [2.51, 3], [2.28, 9], [2.49, 5], [2.05, 9], [2.48, 6], [1.99, 1], [3.32, 4], [3.24, 5], [2.44, 4], [2.95, 10], [3.52, 18], [3.3, 4]];
+const TT = [0, 0, [3.56, 1], [2.22, 1], [2.21, 1], [6.79, 6], [5.06, 4], [6.71, 9], [6.08, 7], [6.06, 8], [3.82, 4], [3.46, 8], [4.18, 5], [2.1, 1], [2.09, 3], [2.14, 8], [2.26, 4], [2.07, 1], [7.79, 3], [2.06, 7], [2.1, 9], [2.31, 2], [5.35, 6], [2.03, 9], [2.51, 3], [2.28, 9], [2.49, 5], [2.05, 9], [2.48, 14], [1.99, 1], [3.32, 4], [3.24, 5], [2.44, 4], [2.95, 10], [3.52, 18], [3.3, 4]];
 for (const s of SHIFTS) if (TT[s.i]) [s.gap, s.seed] = TT[s.i];
 
 /* things for the window sill. They work by themselves */
@@ -212,7 +212,7 @@ function leave(S, f) { /* on to the next piece of sky */
   f.wrong = 0; f.go = 0; f.i++; f.p = 0; f.st = 'fly'; f.hold = 0; f.nap = 0; claim(S, f, w);
 }
 /* everybody who has been promised a piece of sky gets it in the order of asking */
-function serve(S) { const q = S.fl.filter(f => f.go === 2).sort((a, b) => a.qt - b.qt); for (const f of q) { const w = nextWay(S, f); if (w && zfree(S, f, w) && !f.nap) grant(S, f, w); } }
+function serve(S) { const q = S.fl.filter(f => f.go === 2).sort((a, b) => a.qt - b.qt); for (const f of q) { const w = nextWay(S, f); if (w && zfree(S, f, w) && !f.nap && !barred(S, f)) grant(S, f, w); } }
 const lit = S => S.fl.filter(f => f.go && lampOf(S, f) && !FLY[f.k].dark && !FLY[f.k].after);
 function unask(S, f) { if (f.go === 1) { const w = nextWay(S, f), c = f.i >= 0 && f.st !== 'edge' ? way(S, f) : null; for (const z of w.zs) if (!c || !c.zs.some(y => y.n === z.n)) drop(S, f, z.n); } f.go = 0; f.wrong = 0; }
 const left = (S, f) => way(S, f).len - f.p;
@@ -227,7 +227,7 @@ function tap(S, id) {
     if (S.t - f.at < .35) return '';
     unask(S, f); say(S, 'shut', f); return 'shut';
   }
-  if (S.rule === 'night' && !FLY[f.k].dark) { const l = lit(S).sort((a, b) => a.at - b.at); if (l.length >= 2) { const g = l.find(q => q.go === 2) || l.find(q => q.st === 'fly' && left(S, q) > 1.1); if (!g) { say(S, 'dark', f); return 'dark'; } unask(S, g); say(S, 'shut', g); } }
+  if (S.rule === 'night' && !FLY[f.k].dark && !FLY[f.k].after) { const l = lit(S).sort((a, b) => a.at - b.at); if (l.length >= 2) { const g = l.find(q => q.go === 2) || l.find(q => q.st === 'fly' && left(S, q) > 1.1); if (!g) { say(S, 'dark', f); return 'dark'; } unask(S, g); say(S, 'shut', g); } }
   f.told = 1; f.at = S.t; f.wrong = 0; let top = rank(f);
   if (S.sh.i > 1) for (const o of S.fl) { if (o === f || o.go || !standing(o) || o.hold < .7 || barred(S, o)) continue; const v = lampOf(S, o); if (!v || !share(v, w) || rank(o) <= top) continue; if (v.zs.every(z => !S.z[z.n] || w.zs.some(y => y.n === z.n))) { f.wrong = o.id; top = rank(o); } }
   if (zfree(S, f, w)) { grant(S, f, w); say(S, 'open', f); return 'open'; }
@@ -376,7 +376,7 @@ const crown = (x, y, r) => { poly([x - r, y, x - r, y - r * 1.1, x - r * .45, y 
 const wing = (x, y, r, fl, c) => { g.save(); g.translate(x, y); g.scale(1, fl); poly([-r * .5, 0, r * .5, 0, -r * .35, -r * 1.25], c); g.restore(); };
 const KCOL = { stork: RED, swift: BLU, sparrow: ORA, pigeon: GRY, broom: YEL, geese: BLU, balloon: PNK, carpet: RED, cloud: '#a9bdd2', paper: GRN, umbrella: BLU, moth: '#a98a5a', owl: '#8a5a3a', rooster: RED, kite: YEL, zep: GRN };
 const DRAW = {
-  stork(r, fl, s, b, sit) { if (sit) { g.translate(0, -r * .42); for (const x of [-.18, .14]) { line(x * r, r * .6, x * r, r * 1.16, r * .09, RED); line(x * r, r * 1.16, (x + .2) * r, r * 1.16, r * .09, RED); } } else { line(-r * .7, r * .1, -r * 1.35, r * .35, r * .09, RED); line(-r * .6, r * .2, -r * 1.25, r * .5, r * .09, RED); } wing(-r * .1, -r * .05, r * .95, fl * .8, INK); half(0, 0, r * .72, 0, WHT); g.lineWidth = r * .07; g.strokeStyle = INK; g.stroke(); quart(-r * .72, 0, r * .55, Math.PI * .5, INK); line(r * .5, r * .05, r * .82, -r * .5, r * .2, WHT); disc(r * .85, -r * .6, r * .29, WHT); g.stroke(); poly([r * 1.05, -r * .72, r * 1.85, -r * .45, r * 1.05, -r * .42], RED); eyes(r * .88, -r * .65, r * .13, s, b); wing(-r * .05, 0, r * .8, fl, INK); },
+  stork(r, fl, s, b, sit) { if (sit) { g.translate(0, -r * .42); for (const x of [-.18, .14]) { line(x * r, r * .6, x * r, r * 1.16, r * .09, RED); line(x * r, r * 1.16, (x + .2) * r, r * 1.16, r * .09, RED); } } else { line(-r * .7, r * .1, -r * 1.35, r * .35, r * .09, RED); line(-r * .6, r * .2, -r * 1.25, r * .5, r * .09, RED); } wing(-r * .1, -r * .05, r * .95, fl * .8, INK); half(0, 0, r * .72, 0, WHT); g.lineWidth = r * .07; g.strokeStyle = INK; g.stroke(); quart(-r * .72, 0, r * .55, Math.PI * .5, INK); line(r * .5, r * .02, r * .82, -r * .5, r * .32, INK); disc(r * .85, -r * .6, r * .35, INK); disc(r * .85, -r * .6, r * .28, WHT); line(r * .48, r * .07, r * .82, -r * .5, r * .19, WHT); poly([r * 1.05, -r * .72, r * 1.85, -r * .45, r * 1.05, -r * .42], RED); eyes(r * .88, -r * .65, r * .13, s, b); wing(-r * .05, 0, r * .8, fl, INK); },
   swift(r, fl, s, b) { poly([-r * 1.3, -r * .28, r * .9, -r * .05, -r * 1.3, r * .3, -r * .75, 0], INK); wing(-r * .2, 0, r * 1.1, fl, BLU); wing(-r * .2, 0, r * 1.0, -fl * .6, BLU); disc(r * .62, -r * .05, r * .38, BLU); poly([r * .92, -r * .18, r * 1.4, 0, r * .92, r * .12], YEL); eyes(r * .7, -r * .12, r * .15, s, b); crown(r * .55, -r * .38, r * .27); },
   sparrow(r, fl, s, b) { r *= .8; poly([-r * .5, 0, -r * 1.35, -r * .35, -r * 1.2, r * .15], INK); disc(0, 0, r * .68, ORA); half(0, 0, r * .68, 0, WHT); wing(-r * .15, -r * .05, r * .8, fl, INK); poly([r * .6, -r * .22, r * 1.05, -r * .02, r * .6, r * .12], YEL); eyes(r * .35, -r * .2, r * .17, s, b); },
   pigeon(r, fl, s, b) { poly([-r * .6, r * .05, -r * 1.35, r * .1, -r * 1.2, r * .45], '#5b5a60'); g.save(); g.scale(1.15, .85); disc(0, r * .05, r * .75, GRY); g.restore(); disc(r * .72, -r * .42, r * .36, '#5f8a7a'); wing(-r * .1, 0, r * .85, fl * .7, '#5b5a60'); poly([r * 1.02, -r * .5, r * 1.35, -r * .32, r * 1.02, -r * .25], YEL); eyes(r * .78, -r * .48, r * .16, s, b); if (!b) ring(r * .8, -r * .48, r * .25, r * .06, INK); },
@@ -524,7 +524,7 @@ function drawSky(S, dt) {
     if (!f.done && f.st !== 'edge') { const hang = f.k === 'broom' || f.k === 'paper' ? 1.05 : 1.12, px = v.x - v.d * R * .1, py = v.y + R * hang; line(v.x, v.y + R * .3, px, py, 1.5 * U, T.i); mark(M.perches.indexOf(f.to), px, py + R * .12, R * .3); g.lineWidth = 1.5 * U; g.strokeStyle = T.i; g.stroke(); }
     const sit = f.st === 'perch', shake = sit && f.dw > FLY[f.k].dw - .7 ? Math.sin(now * 38) * .13 : 0; flyer(f.k, v.x, v.y + (f.nap ? R * .1 : 0), R, v.d, f.nap ? 0 : now + f.id * .37, lvl(f), { tilt: f.nap ? .25 : v.tilt + shake, blink: f.nap || (now * .7 + f.id * .61) % 3 < .1, still: sit || f.nap, sq: v.sq, soot: f.soot });
     if (f.nap) { for (let i = 0; i < 3; i++) { const q = (now * .5 + i / 3) % 1; text('z', v.x + R * (.5 + q), v.y - R * (.5 + q * 1.1), (9 + q * 9) * U, T.i, 'center', 1); } }
-    if (f.st !== 'perch' || S.M.out[f.to].length && f.dw <= 0) clockOf(f, v.x - v.d * R * .95, v.y - R * .85, R * .36);
+    if (f.st !== 'perch' || S.M.out[f.to].length && f.dw <= 0) clockOf(f, clamp(v.x - v.d * R * .95, R * .5, W - R * .5), v.y - R * .85, R * .36);
     if (flags.includes(f.id)) { const x = v.x + v.d * R * .1, y = v.y - R * 1.15 - Math.abs(Math.sin(now * 5)) * R * .2; line(x, y, x, y - R * .85, 2.2 * U, T.i); poly([x, y - R * .85, x + R * .62, y - R * .6, x, y - R * .35], RED); }
     if (f.st === 'perch' && FLY[f.k].sit && !f.told && f.dw <= 0 && !lampOf(S, f)) { const q = (now * .9) % 1; ring(v.x, v.y, R * (.9 + q * .6), 3 * U, T.i); }
   }
@@ -561,9 +561,9 @@ const cur = () => Math.min(B.at, SKY - 1);
 let which = 0, skySet = null;
 function begin(i) { which = i; let sh, seed; if (i >= SKY) { if (!skySet || skySet.n !== B.sky) skySet = { n: B.sky, ...newSky(B.sky) }; sh = skySet.sh; seed = skySet.seed; } else { sh = SHIFTS[i]; seed = sh.seed; } S = start({ sh, seed, tools: B.on, ease: Math.min(.45, B.lost * .12) }); panel = null; still = false; bits = []; bub = []; V = {}; finT = 0; hint = null; hw = 0; aim = 0; undo = null; vaneA = 1; sndB.classList.toggle('night', sh.tw === 5); }
 const next = () => { if (B.offer) { show('offer'); return; } if (B.at >= SKY && !B.end) { show('end'); return; } B.plays++; save(); begin(B.at >= SKY ? SKY : B.at); };
-function show(k) { panel = { k, t: now }; sndB.classList.toggle('night', k === 'end'); pressed = null; undo = null; }
+function show(k) { panel = { k, t: now }; pressed = null; undo = null; }
 function visit(k) { if (k === 'map') page = panel && panel.k === 'map' ? page : S ? S.sh.tw : 0; pick = ''; show(k); }
-const back = () => { if (S && !S.over) { panel = null; still = true; sndB.classList.toggle('night', S.sh.tw === 5); } else next(); };
+const back = () => { if (S && !S.over) { panel = null; still = true; } else next(); };
 
 /* ---- what they say ---- */
 const LINES = {
@@ -610,8 +610,8 @@ const sheet = (tw) => { const T = THEME[tw]; box(0, 0, W, H, T.p); const q = Mat
 /* the screens share one frame: a wide one spreads out, a phone stacks */
 const area = () => { const t = TOP + 54 * U, b = H - BOT - 50, w = WIDE ? Math.min(W * .9, 1500 * U) : W - 32 * U; return { x: (W - w) / 2, y: t, w, h: b - t, b }; };
 const tall = h => Math.max(44, h * U);
-function navRow(a, k) { const it = [['map', 'towers'], ['sill', 'window sill'], ['who', 'who flies'], ['shelf', 'lost & found']], h = tall(44), w = a.w / 4 - 6 * U; it.forEach(([q, n], i) => { const x = a.x + i * (w + 8 * U), y = a.b - h; box(x, y, w, h, q === k ? YEL : INK); text(n, x + w / 2, y + h / 2 + 5 * U, 14 * U, q === k ? INK : WHT, 'center', 1, w - 8 * U); hot(x, y, w, h, () => { SND.tap(); visit(q); }, n); }); return h + 10 * U; }
-const goBtn = (x, y, w, h) => btn(x, y, w, h, S && !S.over ? 'back to the lamps' : B.at >= SKY ? 'a new sky' : 'next shift', back, 1);
+function navRow(a, k) { const it = [['map', 'towers'], ['sill', 'window sill'], ['who', 'who flies'], ['shelf', 'lost & found']], h = tall(44), ws = [.86, 1.05, .93, 1.16]; let nx = a.x; it.forEach(([q, n], i) => { const w = ws[i] * (a.w - 24 * U) / 4, x = nx, y = a.b - h; nx += w + 8 * U; box(x, y, w, h, q === k ? YEL : INK); text(n, x + w / 2, y + h / 2 + 5 * U, 14 * U, q === k ? INK : WHT, 'center', 1, w - 8 * U); hot(x, y, w, h, () => { SND.tap(); visit(q); }, n); }); return h + 10 * U; }
+const goBtn = (x, y, w, h) => btn(x, y, w, h, S && !S.over ? 'back to the lamps' : B.offer ? 'something for the sill' : B.at >= SKY ? 'a new sky' : 'next shift', back, 1);
 const CARD = {
   done(t) {
     const sh = S.sh, T = sheet(sh.tw), a = area(), r = res, wide = WIDE, bh = tall(54); let px, py, pw, ph, tx, tw, ty; if (wide) { ph = a.h; pw = Math.min(a.w * .55, ph * 1.5); px = a.x; py = a.y; tx = px + pw + 34 * U; tw = a.x + a.w - tx; ty = a.y + a.h * .06; } else { pw = a.w; ph = a.h - 174 * U - bh - tall(44) - (r.slot ? 18 * U : 0) - (r.find >= 0 ? 58 * U : 0); px = a.x; py = a.y; tx = a.x; tw = a.w; ty = py + ph + 8 * U; }
@@ -627,7 +627,7 @@ const CARD = {
   },
   map() {
     const T = sheet(page), a = area(), tw = TOWERS[page], nh = navRow(a, 'map'), open = page === 0 || B.at >= SHIFTS.findIndex(s => s.tw === page), z = 26 * U; text(tw.n, W / 2, a.y + 24 * U, z, T.i, 'center', 1, a.w - 110 * U); text(open ? tw.says : 'not yet', W / 2, a.y + 46 * U, 15 * U, T.i, 'center', 0, a.w); const ar = (d, x) => { const on1 = page + d >= 0 && page + d < 7; g.globalAlpha = on1 ? 1 : .2; poly(d < 0 ? [x + 10 * U, a.y + 4 * U, x + 10 * U, a.y + 30 * U, x - 9 * U, a.y + 17 * U] : [x - 10 * U, a.y + 4 * U, x - 10 * U, a.y + 30 * U, x + 9 * U, a.y + 17 * U], T.i); g.globalAlpha = 1; hot(x - 26 * U, a.y - 10 * U, 52 * U, 54 * U, () => turn(d), d < 0 ? 'tower before' : 'next tower'); }; ar(-1, a.x + 16 * U); ar(1, a.x + a.w - 16 * U);
-    const bh = tall(50), L = SHIFTS.filter(s => s.tw === page), cols = WIDE ? 3 : 2, rows = Math.ceil(L.length / cols), gy = a.y + 64 * U, gh = a.b - nh - bh - 14 * U - gy, gp = 10 * U, cw = (a.w - gp * (cols - 1)) / cols, ch = (gh - gp * (rows - 1)) / rows; L.forEach((s, i) => { const x = a.x + (i % cols) * (cw + gp), y = gy + (i / cols | 0) * (ch + gp), ok = s.i <= B.at, gt = B.got[s.i] || 0, ph = ch - 44 * U; box(x, y, cw, ch, ok ? WHT : T.b); if (gt) poster(B.art[s.i], x + 4 * U, y + 4 * U, cw - 8 * U, ph - 4 * U, s.i); else if (ok) { box(x + 4 * U, y + 4 * U, cw - 8 * U, ph - 4 * U, YEL); flyer('stork', x + cw / 2, y + ph * .52, Math.min(ph * .3, 30 * U), 1, now, 0); } else { mark(i % 3, x + cw / 2, y + ph / 2, Math.min(ph, cw) * .16, T.p); } text(ok ? s.n : '· · ·', x + 8 * U, y + ch - 25 * U, 14 * U, ok ? INK : T.i, 'left', 1, cw - 14 * U); if (ok) goalMarks(gt, x + 27 * U, y + ch - 12 * U, 6 * U, { p: WHT, i: INK }); if (ok) hot(x, y, cw, ch, () => { SND.tap(); B.plays++; begin(s.i); }, s.n); });
+    const bh = tall(50), L = SHIFTS.filter(s => s.tw === page), cols = WIDE ? 3 : 2, rows = Math.ceil(L.length / cols), gy = a.y + 64 * U, gh = a.b - nh - bh - 14 * U - gy, gp = 10 * U, cw = (a.w - gp * (cols - 1)) / cols, ch = (gh - gp * (rows - 1)) / rows; L.forEach((s, i) => { const x = a.x + (i % cols) * (cw + gp), y = gy + (i / cols | 0) * (ch + gp), ok = s.i <= B.at, gt = B.got[s.i] || 0, ph = ch - 44 * U; box(x, y, cw, ch, ok ? WHT : T.b); if (gt) poster(B.art[s.i], x + 4 * U, y + 4 * U, cw - 8 * U, ph - 4 * U, s.i); else if (ok) { box(x + 4 * U, y + 4 * U, cw - 8 * U, ph - 4 * U, YEL); flyer('stork', x + cw / 2, y + ph * .52, Math.min(ph * .3, 30 * U), 1, now, 0); } else { mark(i % 3, x + cw / 2, y + ph / 2, Math.min(ph, cw) * .16, T.p); } text(ok ? s.n : '· · ·', x + 8 * U, y + ch - 25 * U, 14 * U, ok ? INK : T.i, 'left', 1, cw - 14 * U); if (ok) goalMarks(gt, x + 31.5 * U, y + ch - 13 * U, 6 * U, { p: WHT, i: INK }); if (ok) hot(x, y, cw, ch, () => { SND.tap(); B.plays++; begin(s.i); }, s.n); });
     goBtn(a.x, a.b - nh - bh, a.w, bh);
   },
   sill() {
@@ -635,7 +635,7 @@ const CARD = {
     ks.forEach((k, i) => { const x = a.x + (i % cols) * (cw + gp), y = gy + (i / cols | 0) * (ch + gp), own = B.tools.includes(k), o = B.on.includes(k); box(x, y, cw, ch, o ? '#8fbbd9' : own ? WHT : T.b); if (pick === k) { g.lineWidth = 3 * U; g.strokeStyle = INK; g.strokeRect(x + 1.5 * U, y + 1.5 * U, cw - 3 * U, ch - 3 * U); } if (own) { glyph(TOOLART[k], x + cw / 2, y + ch * (ch > 64 ? .42 : .5), Math.min(ch * (ch > 64 ? .03 : .038), cw * .03)); if (ch > 64) text(TOOLS[k].n, x + cw / 2, y + ch - 9 * U, 13.5 * U, INK, 'center', 1, cw - 8 * U); if (o) disc(x + 13 * U, y + 13 * U, 5 * U, RED); hot(x, y, cw, ch, () => { pick = k; if (o) B.on = B.on.filter(q => q !== k); else { if (B.on.length >= sl) B.on.shift(); B.on.push(k); } SND.clink(); save(); }, TOOLS[k].n); } else mark(i % 3, x + cw / 2, y + ch / 2, Math.min(cw, ch) * .13, T.p); });
     para(pick && TOOLS[pick] ? TOOLS[pick].n + ': ' + TOOLS[pick].does + (S && !S.over ? '. from the next shift on.' : '.') : B.tools.length ? 'they work by themselves.' : 'still empty. there is nice light, though.', W / 2, a.b - nh - bh - info + 20 * U, 15 * U, T.i, 'center', a.w - 10 * U, 1, 1.2); goBtn(a.x, a.b - nh - bh, a.w, bh);
   },
-  who() { const seen = KINDS.filter(k => SHIFTS.some(s => s.i <= Math.min(B.at, SKY - 1) && s.mix.split(' ').some(m => m.split('*')[0] === k))); grid('who', 'who flies', seen.length + ' of ' + KINDS.length + ' have been past', 1, KINDS.length, WIDE ? 8 : 4, i => seen.includes(KINDS[i]), (i, x, y, z) => flyer(KINDS[i], x, y, z * .62, 1, pick === KINDS[i] ? now : 0, 0, { still: pick !== KINDS[i] }), i => KINDS[i], i => [FLY[KINDS[i]].n, FLY[KINDS[i]].does], 'tap one.'); },
+  who() { const seen = KINDS.filter(k => SHIFTS.some(s => s.i <= Math.min(B.at, SKY - 1) && s.mix.split(' ').some(m => m.split('*')[0] === k))); grid('who', 'who flies', seen.length + ' of ' + KINDS.length + ' have been past', 1, KINDS.length, WIDE ? 8 : 4, i => seen.includes(KINDS[i]), (i, x, y, z) => flyer(KINDS[i], KINDS[i] === 'stork' ? x - z * .11 : x, y, z * (KINDS[i] === 'stork' ? .43 : .54), 1, pick === KINDS[i] ? now : 0, 0, { still: pick !== KINDS[i] }), i => KINDS[i], i => [FLY[KINDS[i]].n, FLY[KINDS[i]].does], 'tap one.'); },
   shelf() { grid('shelf', 'lost & found', B.finds.length + ' of ' + FINDS.length + ' came down the chimney', 0, FINDS.length, WIDE ? 10 : 4, i => B.finds.includes(i), (i, x, y, z) => glyph(FINDART[i], x, y, z * .068), i => 'f' + i, i => [FINDS[i][0], FINDS[i][1] + '.'], B.finds.length ? 'nobody has asked for any of it.' : 'things fall. give it a shift or two.'); },
   end(t) { ending(t); }
 };
@@ -656,7 +656,7 @@ function ending() {
   const cx = W * .5, cyy = TOP + (H - BOT) * .2, a = now * .7; let bx = cx + Math.cos(a) * W * .27, by = cyy + Math.sin(a) * S0 * .07, dir = -Math.sin(a) > 0 ? 1 : -1, z = br * .5, tilt = 0, still1 = false;
   if (s === 1) { const k = ease(clamp(q / 4.5, 0, 1)), an = E.a + q * .7 * (1 - k); bx = mixn(cx + Math.cos(an) * W * .27 * (1 - k), sx, k); by = mixn(cyy + Math.sin(an) * S0 * .07, sy, k * k * (2 - k)); z = br * (.5 + .5 * k); dir = bx < sx + 2 ? 1 : -1; tilt = .3 * Math.sin(k * Math.PI); if (q > 4.6) { E.s = 2; E.t = 0; SND.land(1, 0); SND.clink(); burst(sx, sy + br, 10, [WHT, YEL], 90 * U, 4 * U); } } else if (s > 1) { bx = sx; by = sy; z = br; dir = 1; still1 = q > .7; tilt = s === 2 && q < .8 ? Math.sin(now * 38) * .13 : 0; }
   flyer('stork', bx, by, z, dir, now, 0, { tilt, still: still1, blink: (now % 3.4) < .1 }); if (s < 4) { const px = s >= 2 ? sx + br * 1.25 : bx, py = s >= 2 ? ty - S0 * .045 : by + z * 1.05, pr = z * .38; if (s < 2) line(bx, by + z * .3, px, py, 1.5 * U, PAP); if (s === 3) { const k = clamp(q * 1.5, 0, 1); box(px - pr, py - pr + pr * 2 * k * .2, pr * 2, pr * 2 * (1 - k * .8), YEL); } else { box(px - pr, py - pr, pr * 2, pr * 2, YEL); box(px - pr * .15, py - pr, pr * .3, pr * 2, RED); box(px - pr, py - pr * .15, pr * 2, pr * .3, RED); } E.px = px; E.py = py; }
-  if (s === 3 && q > 1.2) { E.s = 4; E.t = 0; [0, 4, 7, 12, 16, 19].forEach((n, i) => tone(262 * 2 ** (n / 12), 1.4, .12, 'triangle', i * .16)); B.end = 1; sndB.classList.remove('night'); save(); }
+  if (s === 3 && q > 1.2) { E.s = 4; E.t = 0; [0, 4, 7, 12, 16, 19].forEach((n, i) => tone(262 * 2 ** (n / 12), 1.4, .12, 'triangle', i * .16)); B.end = 1; save(); }
   const c = day > .5 ? INK : PAP, wy = TOP + 60 * U + S0 * .02, wd = Math.min(W - 40 * U, S0 * .5, 560 * U); const says = s === 0 ? (q > 1.4 ? 'everybody is down. almost.' : '') : s === 1 ? '' : s === 2 ? 'for whoever looks up' : s === 4 ? 'a second cup.' : '';
   const wz = Math.max(TOP + 34 * U, Math.min(wy + S0 * .13, ty - S0 * .2 - 62 * U)); if (says) { text(says, W / 2, s === 0 ? TOP + 60 * U : wz, 24 * U, c, 'center', 1, wd); } if (s === 4 && q > 1.6) para('it had been circling since your first day. nobody had ever asked it down.', W / 2, wz + 28 * U, 16 * U, c, 'center', wd);
   drawBits(0.016);
@@ -677,7 +677,8 @@ function findHint(dt) {
 const copy = S => ({ ...S, ev: [], fl: S.fl.map(f => ({ ...f, r: f.r.slice(), tail: f.tail.map(q => ({ ...q })) })), z: { ...S.z }, log: S.log.map(l => l.slice()), rk: S.rk ? { ...S.rk } : null });
 let P = null;
 const at = (x, y, b) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
-const under = (x, y) => { for (let i = buttons.length - 1; i >= 0; i--) if (at(x, y, buttons[i])) return buttons[i]; return null; };
+/* a tap meant for the sky must not press what has only just appeared there */
+const under = (x, y) => { if (panel && now - panel.t < .45 && (panel.k === 'done' || panel.k === 'end')) return null; for (let i = buttons.length - 1; i >= 0; i--) if (at(x, y, buttons[i])) return buttons[i]; return null; };
 function aimed(x, y) {
   let best = null, bd = 54 * Math.max(1, U); for (const f of S.fl) { if (f.st === 'gone' || f.st === 'edge') continue; const v = V[f.id]; if (!v) continue; const can = lampOf(S, f) || f.nap || (FLY[f.k].sit && f.st === 'perch'), d = Math.hypot(v.x - x, v.y - y) + (can ? 0 : 16); if (d < bd) { bd = d; best = f; } const w = lampOf(S, f); if (w) { const [a, b] = lampAt(S.M, w.a), e = Math.hypot(a - x, b - y) + 3; if (e < bd) { bd = e; best = f; } } } return best;
 }
@@ -706,11 +707,15 @@ let acc = 0, speed = 1;
 function tick(dt) {
   now += dt; shake = Math.max(0, shake - dt * 2.5); if (panel) { if (panel.k === 'end' && E) E.t += dt; if (panel.k === 'done' && res) { const t = now - panel.t; for (let i = 0; i < 3; i++) if ((res.g >> i & 1) && t - dt < .95 + i * .35 && t >= .95 + i * .35) SND.stamp(i); if (res.find >= 0 && t - dt < 2.1 && t >= 2.1) SND.find(); } return; }
   if (!S) return; vaneA += (S.wind - vaneA) * Math.min(1, dt * 9); if (still) return;
+  /* back after a while: the sky waits for the first touch, nobody gets late meanwhile */
+  if (!began0 && B.at > 0 && S.fl.some(standing)) { still = true; return; }
   if (S.over) { finT += dt; if (finT > 1.5) settle(); return; }
   /* the very first stork waits as long as it likes */
   if (S.sh.i === 0 && !B.seen.tap && S.fl.some(f => f.st === 'hold')) { for (const f of S.fl) if (f.st === 'hold') f.hold += dt; return; }
   acc += dt; let n = 0; while (acc >= DT && n++ < 60) { acc -= DT; step(S); if (S.over) break; } if (n >= 60) acc = 0; drain(); if (began0) music(S.sh.tw); }
+let dark = false;
 function draw(dt) {
+  const nt = panel ? (panel.k === 'end' ? !E || E.s < 4 : panel.k === 'map' ? page === 5 : panel.k === 'done' && !!S && S.sh.tw === 5) : !!S && S.sh.tw === 5; if (nt !== dark) { dark = nt; sndB.classList.toggle('night', nt); }
   g.setTransform(PR, 0, 0, PR, 0, 0); buttons = []; if (panel) CARD[panel.k](now - panel.t); else if (S) { drawSky(S, dt || 0); findHint(dt || 0); if (hint) hand(hint.x, hint.y); if (still && !S.over) { const x = W / 2, y = Y(4.6), r = 34 * U; disc(x, y, r, INK); box(x - r * .36, y - r * .42, r * .24, r * .84, WHT); box(x + r * .12, y - r * .42, r * .24, r * .84, WHT); } }
 }
 let slowN = 0;
