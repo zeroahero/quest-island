@@ -16,7 +16,12 @@ Park statues brawl for the best spot.
 
 ## Who has looked at it
 
-- Only the builder's bots and pictures so far. Gemini has not seen it yet, and nobody has played it on a real phone or listened to its sound.
+- Gemini, round 1, three reviewers: one read the code, one played it, one judged how it looks. They brought 24 findings, some of them twice. All but one were real and have been dealt with; the odd one asked for functions on `window`, which the feed does not need.
+- Round 2 is being asked for.
+- The builder's bots played it past the ending at 390 x 844, 360 x 640 and 1280 x 800, with more than 150 reloads and no errors.
+- The reviewers themselves only reached the first bouts.
+
+Nobody has played it on a real phone or listened to its sound yet. Please do both before it goes live.
 
 ## How hard it is
 
@@ -24,12 +29,12 @@ Forty whole nights, ten by each kind of simulated player, every one reached the 
 
 | Player | Time to the ending | Bouts lost | Longest wait for a reward |
 | --- | --- | --- | --- |
-| Skilled | 28 to 34 minutes | 0 to 4 | 3 minutes |
-| Average | 32 to 47 minutes | 3 to 13 | 3 minutes |
-| Careless | 43 to 64 minutes | 12 to 32 | 5 minutes |
-| Only ever taps | 40 to 81 minutes | 11 to 47 | 11 minutes |
+| Skilled | 28 to 36 minutes | 0 to 5 | 3 minutes |
+| Average | 30 to 44 minutes | 1 to 15 | 3 minutes |
+| Careless | 42 to 60 minutes | 11 to 31 | 5 minutes |
+| Only ever taps | 30 to 76 minutes | 8 to 44 | 9 minutes |
 
-After every loss from the second in a row on, the next try gives 16% more health and 6% harder hits, up to 20 steps. The game says so each time. Without the harder hits a player who only taps could lose to the last boss for ever.
+From the second loss in a row on, each one gives the next try 16% more health and 8% harder hits, up to 20 steps. The game says so each time. Without the harder hits a player who only taps could lose to the last boss for ever.
 
 ## What is still weak or broken
 
