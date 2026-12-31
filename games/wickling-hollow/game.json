@@ -1,0 +1,16 @@
+{
+ "id": "wickling-hollow",
+ "name": "Wickling Hollow",
+ "about": "Hatch creatures, play and light a great tree",
+ "order": 5,
+ "color": "#3b2466",
+ "card": "Wickling Hollow: Hatch creatures, play with them and light a great tree. How it is played: rub an egg until it hatches, choose one of three quick touch games to grow your creatures, and combine three grown ones of a kind into a glowing form.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-3 at 2d340bd"
+}

@@ -1,2 +1,4 @@
 /* the game's own side pictures stop above Claude's box. Here the picture itself goes on to every edge */
 #side{display:none!important}
+/* three creatures side by side fit on a narrow phone */
+.the-page .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
