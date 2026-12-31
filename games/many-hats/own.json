@@ -12,7 +12,9 @@
   "card",
   "mode",
   "mute",
-  "game"
+  "game",
+  "stage",
+  "cv"
  ],
  "patches": [
   {
