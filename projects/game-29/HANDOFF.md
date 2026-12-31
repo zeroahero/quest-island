@@ -1,6 +1,6 @@
 NOT READY
 
-Where it stands on 31 December 2026: finished by its builder and tested to its ending. Left to do: an outside review and the fixes from it.
+Where it stands on 31 December 2026: finished by its builder and tested to its ending. Left to do: a second look at the fixes from the outside review.
 
 # One Ball of Wool (game-29)
 
@@ -12,12 +12,14 @@ Where it stands on 31 December 2026: finished by its builder and tested to its e
 
 ## Who has looked at it
 
-Only the builder, with bots and pictures. No reviewer, no person and no real phone yet, and nobody has heard the sound.
+One outside review (it played, looked and read the code): 23 findings, nearly all real, fixed. No person and no real phone yet, and nobody has heard the sound.
+
+- At 1920 x 1000 and 1366 x 620 the picture fills the window and every button is inside it: start, day, night, bag and ending.
 
 - Rules in Node, for four ways of building. Average player: the ending after about 45 minutes and 28 nights. Skilled: 42. Careless: 60 to 65, with about ten visits that had to be tried again. These bots see everything that is on the screen, so people will need longer.
 - A small tight world really is safer and poorer than a big one: about a fifth fewer loops. A long thin one loses the most.
 - A browser bot with real touches, clock sped up, played from a new save to the ending at 390 x 844 (7 reloads, all in the middle of a night) and at 360 x 640, where it went on for nine nights of the next square. At 1280 x 800 with the mouse too, in several stretches. No page errors.
-- In a throwaway copy of the real feed: its own tests for a game passed (phone, small, fold, life, one wander), and a swipe up left at once from eight moments: fresh, patch in hand, night, holding, visitor, bag, ending, small phone. The save was the same after.
+- In a throwaway copy of the real feed: its own tests for a game passed (phone, small, fold, life, one wander), and a swipe up left at once from eight moments: fresh, patch in hand, night, holding, visitor, bag, ending, small phone. The save was the same after. All of this was run again after the review's fixes.
 - Damaged, old and blocked saves, reduced motion, keys, strokes that begin as taps, touches that are taken away.
 
 ## What is still weak

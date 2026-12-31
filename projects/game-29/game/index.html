@@ -19,7 +19,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #loops canvas{width:26px;height:26px}
 #snd{position:absolute;right:10px;width:46px;height:46px;display:grid;place-items:center}
 #snd svg{width:24px;height:24px}
-#bag{position:absolute;left:10px;width:54px;height:54px;display:grid;place-items:center}
+#bag{position:absolute;left:max(10px,calc(50% - 257px));width:54px;height:54px;display:grid;place-items:center}
 #bag canvas{width:40px;height:40px}
 #bag.new::before{content:"";position:absolute;right:-3px;top:-3px;width:15px;height:15px;background:var(--red);border-radius:50%;z-index:1;border:2.5px solid var(--paper)}
 #say{position:absolute;left:50%;transform:translate(-50%,-6px);width:max-content;max-width:min(360px,88%);text-align:center;font:700 18px/1.25 var(--slab);color:#fff6e2;text-shadow:0 1px 0 #1c1430,0 0 9px #1c1430,0 0 3px #1c1430;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
@@ -37,11 +37,13 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .cell.on{box-shadow:inset 0 0 0 3px var(--red)}
 .cell.off canvas{opacity:.28;filter:grayscale(1)}
 .cell.can::before{content:"";position:absolute;right:5px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--red)}
-.more{min-height:58px;margin-top:8px;display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.25}
+.more{height:66px;margin-top:8px;display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.25}
 .more div{flex:1;min-width:0}.more b{font:700 17px/1.15 var(--slab);display:block}
 .need{display:flex;align-items:center;gap:3px;font:800 16px/1 var(--sans)}.need canvas{width:40px;height:44px;object-fit:contain}
 .go{min-height:48px;min-width:92px;padding:6px 13px;background:var(--red);color:#fff;font:700 18px/1 var(--slab);border-radius:11px 13px 10px 14px;box-shadow:0 4px 0 #842a2a}
 .go:active{transform:translateY(2px);box-shadow:0 2px 0 #842a2a}
+.go canvas{width:19px;height:19px;vertical-align:-3px;margin-right:5px}
+.need.in{display:inline-flex;vertical-align:middle;margin-left:4px}.need.in canvas{width:22px;height:22px}
 .go[disabled]{background:#b9a98c;box-shadow:0 4px 0 #8d7f68}
 .turn{display:flex;align-items:center;justify-content:space-between;margin-top:7px}
 .turn button{width:58px;height:46px;border-radius:12px;background:#efdfc0;font:800 22px/1 var(--sans)}
@@ -119,12 +121,12 @@ const CR={
  frog:{n:'Frog',w:['W',3],ok:S=>fams(S,'W')>=3,help:'eat',ev:6.5},
  firefly:{n:'Firefly',w:['L',3],ok:S=>fams(S,'L')>=3,help:'light',ev:0},
  hedgehog:{n:'Hedgehog',w:['B',4],ok:S=>fams(S,'B')>=4,help:'mend',ev:4},
- mouse:{n:'Mouse',w:['H',6],ok:S=>S.y>=2&&fams(S,'H')>=6,help:'tease',ev:0},
+ mouse:{n:'Mouse',y:2,w:['H',6],ok:S=>S.y>=2&&fams(S,'H')>=6,help:'tease',ev:0},
  bee:{n:'Bee',w:['honey',1],ok:S=>count(S,c=>c.i==='honey')>0,help:'earn',ev:0},
- owl:{n:'Owl',w:['T',5],ok:S=>S.y>=3&&fams(S,'T')>=5,help:'eat',ev:5},
- snail:{n:'Snail',w:['W',7],ok:S=>S.y>=4&&fams(S,'W')>=7,help:'dry',ev:3},
- fox:{n:'Fox',w:['N',6],ok:S=>S.y>=5&&fams(S,'N')>=6,help:'chase',ev:4},
- hare:{n:'Hare',w:['G',10],ok:S=>S.y>=6&&fams(S,'G')>=10,help:'mend',ev:2.6},
+ owl:{n:'Owl',y:3,w:['T',5],ok:S=>S.y>=3&&fams(S,'T')>=5,help:'eat',ev:5},
+ snail:{n:'Snail',y:4,w:['W',7],ok:S=>S.y>=4&&fams(S,'W')>=7,help:'dry',ev:3},
+ fox:{n:'Fox',y:5,w:['N',6],ok:S=>S.y>=5&&fams(S,'N')>=6,help:'chase',ev:4},
+ hare:{n:'Hare',y:6,w:['G',10],ok:S=>S.y>=6&&fams(S,'G')>=10,help:'mend',ev:2.6},
 };
 const TOOLS={
  hook:{n:'Crochet hook',d:'One tap shakes everything close by',c:[40,500,3200]},
@@ -141,7 +143,7 @@ const TOOLK=Object.keys(TOOLS);
 /* big visitors, one at the end of every yarn */
 const VIS=[null,{k:'aunt',n:'Auntie Moth',need:6,len:58},{k:'unpick',n:'The Unpicker',need:8,len:58},{k:'cat',n:'The Cat',need:8,len:58},{k:'whale',n:'The Washday Whale',need:17,len:58},{k:'magpie',n:'The Magpie',need:11,len:58},{k:'snips',n:'Mister Snips',need:8,len:58},{k:'cold',n:'The Long Cold',need:58,len:58}];
 /* other rules for the next squares */
-const PAT=[{n:'Plain stitch',d:'The first one'},{n:'Moss stitch',d:'Corners count as beside'},{n:'Lace',d:'Open edges pay, patches are thinner'},{n:'Cable',d:'Pulls come in twos, days are shorter'}];
+const PAT=[{n:'Plain stitch',d:'The first one'},{n:'Moss stitch',d:'Corners count as beside'},{n:'Lace',d:'Open edges pay, patches are thinner'},{n:'Cable',d:'Two patches from every pull, fewer pulls'}];
 
 const rnd=S=>{let a=S.r=S.r+0x6D2B79F5|0,t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const pick=(S,a)=>a[rnd(S)*a.length|0],ev=(S,k,x,y,v,w)=>{S.ev.push({k,x,y,v,w})};
@@ -150,11 +152,11 @@ const newWorld=(seed=1,pat=0,keep={})=>{const S={v:1,r:seed|0,pat,y:1,n:1,night:
   book:keep.book||[],tools:keep.tools||{},folk:[],wish:null,p:{x:HX,y:HY,tx:HX,ty:HY},plan:null,foes:[],V:null,t:0,len:0,hold:null,ev:[],done:0,id:1,time:0,story:0};
  S.c[HOME]={i:'home',l:1,h:6};S.left=dayPulls(S);while(S.q.length<4)S.q.push(draw(S));return S};
 const dayPulls=S=>6+tool(S,'beads')-(S.pat===3?2:0);
-const choices=S=>Math.min(3,(S.night===0?1:2)+tool(S,'tape'));
+const choices=S=>S.pat===3?2+Math.min(1,tool(S,'tape')):Math.min(3,(S.night===0?1:2)+tool(S,'tape'));
 
 /* ---- What is in the ball ---- */
 const FIRST=['meadow','pond','lamp','sheep','hedge','pocket','button'];
-const weights=S=>PULLED.filter(k=>P[k][1]<=S.y&&!(k==='sheep'&&S.seen.includes('sheep'))).map(k=>[k,P[k][1]===S.y?3:P[k][1]===S.y-1?2:P[k][1]===1?1.4:1.2]);
+const weights=S=>PULLED.filter(k=>P[k][1]<=S.y&&!(k==='sheep'&&(S.folk.some(f=>f.id==='sheep')||[...S.q,...S.hand?.o||[],S.pin].some(q=>q?.i==='sheep')))).map(k=>[k,P[k][1]===S.y?3:P[k][1]===S.y-1?2:P[k][1]===1?1.4:1.2]);
 /* nothing needed stays away for long: each family within ten, each new patch of this yarn soon. The odds shown are these, the real ones for the next */
 const pool=S=>{const fresh=PULLED.filter(k=>P[k][1]===S.y&&!S.seen.includes(k)),w=weights(S),due=['L','B','W','G','H'].filter(f=>(S.since[f]||0)>=9).sort((a,b)=>S.since[b]-S.since[a])[0];
  return due?w.filter(x=>famOf(x[0])===due):fresh.length&&(S.since.new||0)>=4?w.filter(x=>fresh.includes(x[0])):w};
@@ -192,22 +194,22 @@ const worth=(S,it,k)=>{const c=S.c[k];if(c){if(canUp(S,it,k)){const a=val(S,k);c
 const gain=(S,n)=>{S.loops+=n;S.total+=n};
 
 /* ---- The day ---- */
-const pull=S=>{if(S.ph!=='day'||S.hand||S.left<=0)return false;const n=choices(S),o=S.q.splice(0,n);while(S.q.length<4)S.q.push(draw(S));S.hand={o,s:0};
+const pull=S=>{if(S.ph!=='day'||S.hand||S.left<=0)return false;const n=choices(S),o=S.q.splice(0,n);/* in Cable two of them are sewn on */S.hand={o,s:0,n:S.pat===3?2:1};while(S.q.length<4)S.q.push(draw(S));
  /* now and then one comes along for free */
  S.free++;const f=S.night>0&&(rnd(S)<.09||S.free>=15);if(f)S.free=0;else S.left--;ev(S,'pull',0,0,o.length,f);return true};
 const choose=(S,i)=>{if(!S.hand)return false;if(i==='pin'){if(!S.pin)return false;S.hand.s='pin';return true}if(!S.hand.o[i])return false;S.hand.s=i;return true};
 const held=S=>!S.hand?null:S.hand.s==='pin'?S.pin:S.hand.o[S.hand.s];
 const pinIt=S=>{if(!S.hand||!tool(S,'cushion'))return false;if(S.pin)return choose(S,'pin');S.pin=S.hand.o.splice(S.hand.s,1)[0];S.hand.s=0;ev(S,'pin');if(!S.hand.o.length)endHand(S);return true};
 const endHand=S=>{S.hand=null;if(!S.plan&&S.left<=2)plan(S);if(S.left<=0)S.ph='dusk'};
-const tuck=S=>{if(!S.hand)return false;const n=1+S.y;gain(S,n);ev(S,'tuck',0,0,n);if(S.hand.s==='pin'){S.pin=null;S.hand.s=0}else endHand(S);return true};
+const tuck=S=>{if(!S.hand)return false;const n=S.hand.s==='pin'?0:1+S.y;gain(S,n);ev(S,'tuck',0,0,n);if(S.hand.s==='pin'){S.pin=null;S.hand.s=0}else endHand(S);return true};
 const place=(S,k)=>{const it=held(S);if(!it||S.ph!=='day')return false;const w=worth(S,it,k);if(!w)return false;const x=KX(k),y=KY(k);
  if(w.up){const c=S.c[k];c.l++;if(it.g)c.g=1;c.h=maxH(S,c);ev(S,'up',x,y,w.v,c.l)}
  else{const b=S.c[k];if(b)apart(S,k);const c=S.c[k]={i:it.i,l:b?b.l:1,h:1,g:it.g||b&&b.g||0};c.h=maxH(S,c);S.sewn++;ev(S,'sew',x,y,w.v,it.g)}
  gain(S,w.v);if(S.hand.s==='pin'){S.pin=null}
  if(!w.up)for(let n=0;n<4;n++){const m=makes(S,k);if(!m)break;make(S,m)}
- if(it.i==='sheep'&&!w.up)settle(S,'sheep',k);
+ if(it.i==='sheep')settle(S,'sheep',k);
  grant(S,k,it);S.p.tx=x;S.p.ty=y;
- const pinned=S.hand.s==='pin';if(pinned&&S.hand.o.length){S.hand.s=0}else endHand(S);return true};
+ const h=S.hand;if(h.s==='pin'){if(h.o.length)h.s=0;else endHand(S)}else{h.o.splice(h.s,1);h.s=0;h.n=(h.n||1)-1;if(h.n<=0||!h.o.length)endHand(S)}return true};
 const make=(S,m)=>{const first=!S.book.includes(m.m);if(first)S.book.push(m.m);const ks=m.sq||[m.k];for(const k of ks){const c=S.c[k];c.o=c.i;c.i=m.m;c.h=maxH(S,c);if(m.sq)c.q=Math.min(...ks);else delete c.q}
  const b=first?8+10*M[m.m][1]:3*M[m.m][1];gain(S,b);const s=m.sq?.5:0,k=m.sq?Math.min(...ks):m.k;ev(S,'made',KX(k)+s,KY(k)+s,b,{m:m.m,first})};
 /* wishes: somebody would like something beside them */
@@ -238,7 +240,7 @@ const dusk=S=>{if(S.ph!=='dusk')return false;if(!S.plan)plan(S);S.ph='night';S.t
 const lights=S=>{const o=[],w=tool(S,'wick');for(let k=0;k<S.c.length;k++){const c=S.c[k];if(c&&ext(c.i,'light')&&!c.fz&&(c.q===undefined||c.q===k))o.push({x:KX(k),y:KY(k),r:ext(c.i,'light')+.6+w,cap:1+ext(c.i,'light')+(c.l>1?1:0),id:k})}for(const f of S.folk)if(f.id==='firefly')o.push({x:KX(f.k),y:KY(f.k),r:1.6+w,cap:2,id:-2});return o};
 const apart=(S,k)=>{const q=S.c[k].q;if(q!==undefined)for(const j of [q,q+1,q+GW,q+GW+1]){const z=S.c[j];if(z&&z.q===q&&j!==k){z.i=z.o;delete z.o;delete z.q;z.h=Math.min(z.h,maxH(S,z))}}};
 const lose=(S,k)=>{const c=S.c[k],v=Math.max(1,val(S,k));apart(S,k);
- S.c[k]=null;S.lost++;S.fell++;gain(S,v);ev(S,'lost',KX(k),KY(k),v,c.i);for(const f of S.folk)if(f.k===k)f.k=near(S,k);if(S.wish?.k===k)S.wish=null;if(K(S.p.tx,S.p.ty)===k){const j=near(S,k);S.p.tx=KX(j);S.p.ty=KY(j)}};
+ S.c[k]=null;S.lost++;S.fell++;gain(S,v);ev(S,'lost',KX(k),KY(k),v,c.i);for(const f of S.folk)if(f.k===k){f.k=near(S,k);if(S.wish?.id===f.id)S.wish.k=f.k}if(K(S.p.tx,S.p.ty)===k){const j=near(S,k);S.p.tx=KX(j);S.p.ty=KY(j)}};
 const near=(S,k)=>{let b=HOME,d=99;for(let j=0;j<S.c.length;j++)if(S.c[j]&&j!==k){const e=dist(KX(j),KY(j),KX(k),KY(k));if(e<d){d=e;b=j}}return b};
 const hurt=(S,k,n)=>{const c=S.c[k];if(!c)return;c.h-=n;ev(S,'hurt',KX(k),KY(k),n);if(c.h<=0){if(k===HOME)c.h=1;else lose(S,k)}};
 /* where a moth from this side comes down. A hedge beside the place takes it instead */
@@ -298,7 +300,7 @@ const step=(S,dt=DT)=>{S.time+=dt;const p=S.p,d=dist(p.x,p.y,p.tx,p.ty),v=3.4*dt
 const finish=(S,ok)=>{S.over=S.V?2.2:.9;S.ok=ok;for(const f of S.foes)if(f.st!=='off')leave(S,f);S.plan.o=[];if(S.V){S.V.st=ok?'gone':'smug';S.V.t=0;ev(S,ok?'outwit':'smug',S.V.x,S.V.y,0,S.V.k)}};
 const help=(S,dt)=>{for(const f of S.folk){const C=CR[f.id];if(!C.ev)continue;f.t-=dt;if(f.t>0)continue;const x=KX(f.k),y=KY(f.k);let did=0;
   if(C.help==='eat'){const m=S.foes.filter(q=>q.k==='moth'&&(q.st==='come'||q.st==='eat')&&dist(q.x,q.y,x,y)<=2.6)[0];if(m){m.h=1;shake(S,m);did=1;ev(S,'help',m.x,m.y,0,f.id)}}
-  else if(C.help==='mend'){let b=-1,l=0;for(let k=0;k<S.c.length;k++)if(S.c[k]){const w=maxH(S,S.c[k])-S.c[k].h;if(w>l&&dist(KX(k),KY(k),x,y)<4){l=w;b=k}}if(b>=0){S.c[b].h++;f.k=b;did=1;ev(S,'help',KX(b),KY(b),0,f.id)}}
+  else if(C.help==='mend'){let b=-1,l=0;for(let k=0;k<S.c.length;k++)if(S.c[k]){const w=maxH(S,S.c[k])-S.c[k].h;if(w>l&&dist(KX(k),KY(k),x,y)<4){l=w;b=k}}if(b>=0){S.c[b].h++;f.k=b;if(S.wish?.id===f.id)S.wish.k=b;did=1;ev(S,'help',KX(b),KY(b),0,f.id)}}
   else if(C.help==='dry'){const m=S.foes.find(q=>q.k==='drop'&&q.st==='eat');if(m){leave(S,m);did=1;ev(S,'help',m.x,m.y,0,f.id)}}
   else if(C.help==='chase'){const m=S.foes.find(q=>(q.k==='burr'||q.k==='paw')&&q.st!=='off');if(m){m.h=1;shake(S,m);did=1;ev(S,'help',m.x,m.y,0,f.id)}}
   f.t=did?C.ev:.4}};
@@ -311,7 +313,7 @@ const visit=(S,dt,sp)=>{const V=S.V,H=S.hold;V.t+=dt;V.cool=(V.cool||0)-dt;if(V.
   else{if(!S.c[V.c]){go(rimPick());V.st='come';V.t=0;return}
    if(V.st==='calm'){if(H)V.got=Math.min(V.need,V.got+dt*sp);else if((V.b=(V.b||0)+dt)>2.4){V.b=0;hurt(S,V.c,1)}if(V.t>V.w){V.st='warn';V.t=0}}
    else if(V.st==='warn'){if(V.t>.5){V.st='brace';V.t=0;V.w=1+rnd(S)*.7;V.b=0}}
-   else{if(H){V.b+=dt;V.got=Math.max(0,V.got-dt*.6);if(V.b>.35){V.b=-.2;hurt(S,V.c,1);ev(S,'snag',V.x,V.y)}}if(V.t>V.w){V.st='calm';V.t=0;V.w=1.3+rnd(S)*1.3;V.b=0}}}}
+   else{if(H){V.b+=dt;if(V.b>.25)V.got=Math.max(0,V.got-dt*.6);if(V.b>.35){V.b=.05;hurt(S,V.c,1);ev(S,'snag',V.x,V.y)}}if(V.t>V.w){V.st='calm';V.t=0;V.w=1.3+rnd(S)*1.3;V.b=0}}}}
  else if(V.k==='cat'){if(V.st==='come'){if(V.t>1.2){V.st='look';V.t=0;V.c=pick(S,S.c.map((c,k)=>c?k:-1).filter(k=>k>=0));V.x=KX(V.c);V.y=KY(V.c);ev(S,'look',V.x,V.y)}}
   else if(V.st==='look'){if(V.t>Math.max(1.8,2.7-V.got*.1)){if(S.c[V.c])hurt(S,V.c,2);ev(S,'pat',V.x,V.y);V.st='pat';V.t=0}}else if(V.t>(V.st==='chase'?1.5:.8)){V.st='come';V.t=.7}}
  else if(V.k==='whale'){V.x=3+Math.sin(S.t*.5)*2.6;V.y=-2.2;if(V.t>Math.max(.95,1.9-V.got*.05)){V.t=0;const a=S.c.map((c,k)=>c?k:-1).filter(k=>k>=0),k=pick(S,a);S.foes.push({id:S.id++,k:'bubble',t:0,st:'come',h:1,c:k,x:KX(k),y0:-2.4,y:-2.4,ty:KY(k)});ev(S,'blowb',V.x,V.y)}}
@@ -322,7 +324,7 @@ const visit=(S,dt,sp)=>{const V=S.V,H=S.hold;V.t+=dt;V.cool=(V.cool||0)-dt;if(V.
 /* ---- The morning: everything is mended, everything pays, somebody may have come ---- */
 const dawn=S=>{const V=S.V,ok=S.ok;S.ph='day';S.night++;S.foes=[];S.V=null;S.over=0;S.hold=null;S.plan=null;S.hand=null;S.warm={};const pay=[];let sum=0;const m=1+tool(S,'bobbin')*.2,extra=S.folk.filter(f=>CR[f.id].help==='earn');
  for(let k=0;k<S.c.length;k++){const c=S.c[k];if(!c)continue;c.fz=0;c.h=maxH(S,c);let v=val(S,k);for(const f of extra)if(f.k===k)v+=3*S.y;v=Math.max(1,Math.round(v*m));sum+=v;pay.push([k,v,dist(KX(k),KY(k),HX,HY)])}
- pay.sort((a,b)=>a[2]-b[2]);let bonus=0;if(!S.fell){S.perfect++;bonus=5*S.y+2*S.night;S.streak=(S.streak||0)+1}else S.streak=0;gain(S,sum+bonus);ev(S,'dawn',0,0,sum,{pay,bonus,fell:S.fell,vis:V&&V.k,ok});
+ pay.sort((a,b)=>a[2]-b[2]);let bonus=0;if(!S.fell&&S.had>3){S.perfect++;bonus=5*S.y+2*S.night;S.streak=(S.streak||0)+1}else S.streak=0;gain(S,sum+bonus);ev(S,'dawn',0,0,sum,{pay,bonus,fell:S.fell,vis:V&&V.k,ok});
  if(V&&S.stay){S.n=ok?1:S.n;S.tries=ok?0:(S.tries||0)+1}else if(V){if(ok){if(S.y>=YARNS){S.done=1;S.ph='end';ev(S,'end');return}S.y++;S.n=1;S.tries=0;S.since.new=9;/* the ball changes colour: what is in sight of it too */S.q=[];while(S.q.length<4)S.q.push(draw(S));ev(S,'yarn',0,0,S.y)}else{S.fails++;S.tries=(S.tries||0)+1;ev(S,'again',0,0,0,V.k)}}else S.n++;
  for(const id in CR)if(!S.folk.some(f=>f.id===id)&&CR[id].ok(S)){const f=CR[id].w[0],a=S.c.map((c,k)=>c&&(famOf(c.i)===f||c.i===f||c.o===f)?k:-1).filter(k=>k>=0);settle(S,id,a.length?pick(S,a):HOME);break}
  S.left=dayPulls(S);if(S.night>=2)newWish(S)};
@@ -505,7 +507,7 @@ const FO={wing:()=>foe('wing',44,50,4,28),moth:()=>foe('moth',36,46,18,26),paw:(
 /* ---- Far away: two needles, and whoever holds them ---- */
 const NEEDLE=()=>bake('needle',40,420,20,20,1.4,g=>{const G=g.createLinearGradient(-6,0,8,0);G.addColorStop(0,'#c98d4a');G.addColorStop(.5,'#f0c98a');G.addColorStop(1,'#8a5636');g.fillStyle=G;g.beginPath();g.moveTo(0,390);g.lineTo(-7,350);g.lineTo(-7,8);g.lineTo(7,8);g.lineTo(7,350);g.closePath();g.fill();F(g,0,4,14,12,'#d5473f')});
 /* she has given away all of her wool. bare: 0 the first time, 1 with our blanket still missing */
-const SHE=()=>bake('she',420,460,210,230,1.5,g=>{const S='#e9cdb8';for(const x of [-70,-28,34,76])yarn(g,[[x,110],[x-4,205]],'#8a6a68',20);F(g,4,40,128,92,S,0,{w:5});for(let i=0;i<26;i++){const a=hash(i,1)*TAU,r=hash(i,2)*84;dots(g,[[4+Math.cos(a)*r*1.2,40+Math.sin(a)*r*.8,2]],'#c9a690')}g.strokeStyle='#c9a690';g.lineWidth=3;for(const [x,y] of [[-60,70],[40,90],[80,30],[-10,20]]){g.beginPath();g.arc(x,y,9,.5,2.4);g.stroke()}
+const SHE=()=>bake('she',420,460,210,230,1.5,g=>{const S='#e9cdb8';for(const x of [-70,-28,34,76])yarn(g,[[x,110],[x-4,205]],'#8a6a68',20);for(const x of [-70,-28,34,76]){g.strokeStyle='#b8979a';g.lineWidth=3.4;g.lineCap='round';for(let r=0;r<10;r++)for(const d of [-5,5]){const Y=124+r*8.4,X=x-4*r/10+d;g.beginPath();g.moveTo(X-4,Y-4);g.lineTo(X,Y+3);g.lineTo(X+4,Y-4);g.stroke()}}F(g,4,40,128,92,S,0,{w:5});g.save();g.clip(el(4,40,122,86));g.lineCap='round';for(let j=0;j<15;j++)for(let i=0;i<20;i++){const X=-122+i*13.4,Y=-42+j*12;g.strokeStyle=hash(i,j)<.5?'#dfbfa9':'#f3dccb';g.lineWidth=3.6;g.beginPath();g.moveTo(X-5,Y-4);g.lineTo(X,Y+4);g.lineTo(X+5,Y-4);g.stroke()}g.restore();for(let i=0;i<26;i++){const a=hash(i,1)*TAU,r=hash(i,2)*84;dots(g,[[4+Math.cos(a)*r*1.2,40+Math.sin(a)*r*.8,2]],'#c9a690')}g.strokeStyle='#c9a690';g.lineWidth=3;for(const [x,y] of [[-60,70],[40,90],[80,30],[-10,20]]){g.beginPath();g.arc(x,y,9,.5,2.4);g.stroke()}
  F(g,-98,-62,24,12,'#8a6a68',.5);F(g,42,-66,24,12,'#8a6a68',-.5);F(g,-28,-62,62,66,'#8a6a68',0,{w:5});pom(g,-28,-122,24,'#fbf6ec');for(const x of [-50,-8]){F(g,x,-68,13,14,'#fff',0,{plain:1});dots(g,[[x,-65,7]],'#1c1430');dots(g,[[x-2,-69,2.6]],'#fff')}F(g,-29,-28,24,15,'#a58480',0,{plain:1});dots(g,[[-36,-30,3],[-22,-30,3]],'#3a2430');g.strokeStyle='#3a2430';g.lineWidth=3.4;g.lineCap='round';g.beginPath();g.arc(-29,-24,9,.4,2.74);g.stroke()});
 
 /* ---- Sound: plucks, wool and needles ---- */
@@ -537,7 +539,7 @@ let beatT=0,beatN=0;const music=(dt,night,y)=>{if(!AC||mute)return;beatT-=dt;if(
 const $=s=>document.querySelector(s),KEY='one-ball-of-wool-1',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let S,D={v:1,mute:false,ends:0,know:{},pats:[],book:[],cloth:0};
 const fresh=(pat=0)=>{S=newWorld((Date.now()^(Math.random()*1e9))|0,pat,{book:D.book,tools:D.ends?{tape:1}:{}})};
-const good=s=>s&&s.v===1&&Array.isArray(s.c)&&s.c.length===GW*GH&&s.c[HOME]?.i==='home'&&s.c.every(c=>!c||ALL[c.i]&&c.h>=0&&c.l>=1)&&Array.isArray(s.q)&&s.q.every(q=>P[q.i])&&isFinite(s.loops)&&s.y>=1&&s.y<=YARNS&&Array.isArray(s.folk)&&s.folk.every(f=>CR[f.id])&&(!s.hand||s.hand.o?.every(q=>P[q.i]))&&['day','dusk','night','end'].includes(s.ph)&&(s.ph!=='night'||s.plan&&Array.isArray(s.foes))&&s.p&&isFinite(s.p.x+s.p.y);
+const good=s=>s&&s.v===1&&Array.isArray(s.c)&&s.c.length===GW*GH&&s.c[HOME]?.i==='home'&&s.c.every(c=>!c||ALL[c.i]&&c.h>=0&&c.l>=1)&&Array.isArray(s.q)&&s.q.every(q=>P[q.i])&&isFinite(s.loops)&&s.y>=1&&s.y<=YARNS&&Array.isArray(s.folk)&&s.folk.every(f=>CR[f.id])&&(!s.hand||s.hand.o?.every(q=>P[q.i]))&&['day','dusk','night','end'].includes(s.ph)&&(s.ph!=='night'||s.plan&&Array.isArray(s.foes))&&s.p&&isFinite(s.p.x+s.p.y)&&Number.isInteger(s.y)&&PAT[s.pat]&&Array.isArray(s.seen)&&s.since&&typeof s.since==='object'&&(!s.plan||Array.isArray(s.plan.o))&&(!s.V||VIS.some(v=>v&&v.k===s.V.k))&&(!s.pin||P[s.pin.i])&&(!s.wish||CR[s.wish.id]&&SIGN[s.wish.f])&&(!s.foes||s.foes.every(f=>f&&f.k));
 const load=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.v===1){D={...D,...o,know:o.know||{},pats:o.pats||[],book:(o.book||[]).filter(m=>M[m])};delete D.S;mute=!!D.mute;if(good(o.S)){S=o.S;S.ev=[];S.hold=null;S.tools=S.tools||{};S.warm=S.warm||{};S.book=(S.book||[]).filter(m=>M[m]);return}}}catch{}fresh()};
 const save=()=>{try{D.mute=mute;D.book=[...new Set([...D.book,...S.book])];localStorage.setItem(KEY,JSON.stringify({...D,S:{...S,ev:[]}}))}catch{}};
 
@@ -556,7 +558,7 @@ const sky=n=>bg[n]??=(()=>{const c=cv(W,H),q=c.getContext('2d'),y=S.y,A=n?['#141
 const cam={x:0,y:0,z:0,pan:0};
 const tight=()=>H-st-sb<540,lowY=()=>H-sb-46-(S.ph==='night'?26:tight()?96:112);
 const look=dt=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const add=k=>{const q=quad(k);x0=Math.min(x0,q[0][0],q[3][0]);x1=Math.max(x1,q[1][0],q[2][0]);y0=Math.min(y0,q[0][1]);y1=Math.max(y1,q[2][1])};for(let k=0;k<S.c.length;k++)if(S.c[k])add(k);if(S.ph==='day')for(const k of slots(S))add(k);
- y0-=S.ph==='night'?74:52;y1+=30;const top=st+(S.ph==='night'?72:tight()?54:62),bot=lowY(),w=W-20,h=bot-top,z=clamp(Math.min(w/(x1-x0),h/(y1-y0)),.28,1.18),half=Math.max(0,((x1-x0)*z-w)/2);cam.pan=clamp(cam.pan,-half,half);cam.half=half;
+ y0-=S.ph==='night'?74:52;y1+=30;const top=st+(S.ph==='night'?72:(tight()?60:84)+(S.plan?24:0)),bot=lowY(),w=W-20,h=bot-top,z=clamp(Math.min(w/(x1-x0),h/(y1-y0)),.28,clamp(H/715,1.18,1.6)),half=Math.max(0,((x1-x0)*z-w)/2);cam.pan=clamp(cam.pan,-half,half);cam.half=half;
  const X=W/2-(x0+x1)/2*z+cam.pan,Y=(top+bot)/2-(y0+y1)/2*z,a=cam.z?1-Math.exp(-dt*5):1;cam.x=lerp(cam.x,X,a);cam.y=lerp(cam.y,Y,a);cam.z=lerp(cam.z,z,a)};
 const at_=(x,y)=>{const p=flat(x,y);return [p[0]*cam.z+cam.x,p[1]*cam.z+cam.y]},atK=k=>{const p=mid(k);return [p[0]*cam.z+cam.x,p[1]*cam.z+cam.y]};
 const cellAt=(X,Y)=>{const wy=(Y-cam.y)/cam.z,wx=(X-cam.x)/cam.z;let y=0;while(y<GH&&RY[y+1]<wy)y++;if(wy<0)y=wy/78-.5;else y=y>=GH?GH-1+(wy-RY[GH])/84+.6:y-.5+(wy-RY[y])/(RY[y+1]-RY[y]);const s=RS(clamp(y,0,GH)+.5);return [wx/(100*s)+GW/2-.5,y]};
@@ -579,7 +581,7 @@ const events=()=>{for(const e of S.ev){const p=e.x===undefined?[W/2,H/2]:at_(e.x
  else if(k==='folk'){after(.35,()=>{(e.w==='sheep'?SFX.baa:SFX.folk)();thread(p[0],p[1]-20,24);say(e.w==='sheep'?'A very surprised sheep':CR[e.w].n+' moves in',1,2.2);shy[e.w]=0})}
  else if(k==='wish')shown=T;
  else if(k==='gift'){after(.45,()=>{SFX.gift();thread(p[0],p[1]-20,26);num(p[0],p[1]-50,e.w==='loops'?'+'+e.v:e.w==='gold'?'gold thread':'two more pulls','#fff3df',20)})}
- else if(k==='tuck'){SFX.coin(3);const b=UI().ball;num(b[0]+60,b[1]-20,'+'+e.v)}
+ else if(k==='tuck'){SFX.coin(3);const b=UI().ball;if(e.v)num(b[0]+60,b[1]-20,'+'+e.v)}
  else if(k==='pin')SFX.pick(2);
  else if(k==='shoo'||k==='tapfoe'){SFX[k](S.shook);fluff(p[0],p[1]-14,k==='shoo'?12:6,e.w==='burr'?'#b8a44c':e.w==='bubble'?'#d8f0ff':e.w==='paw'?'#e8a45c':'#cdbfe0',150);D.know[e.w]=(D.know[e.w]||0)+1}
  else if(k==='hurt'){SFX.hurt();anim['h'+K(e.x,e.y)]={t:0,k:'hurt'};fluff(p[0],p[1],5,groundOf(at(S,e.x,e.y)?.i||'home'),70)}
@@ -607,7 +609,7 @@ const ball={pull:0,turn:0,r:0,press:0};let handT=9;
 const named=()=>{const h=held(S);if(h&&handT>=0)say(nameOf(h.i)+(h.g?' in gold thread':''),0,1.8)};
 
 /* ---- Where things are at the bottom ---- */
-const UI=()=>{const y=H-sb-46-50,o=S.hand?S.hand.o:[],n=o.length,w=Math.min(88,(W-150)/Math.max(n,1));return {ball:[W/2,y],R:46,card:o.map((_,i)=>[W/2+(i-(n-1)/2)*w,y+2]),w,tuck:[Math.min(W-37,W/2+230),y],pin:[Math.min(W-37,W/2+230),y-68]}};
+const UI=()=>{const y=H-sb-46-50,o=S.hand?S.hand.o:[],n=o.length,w=Math.min(88,(W-150)/Math.max(n,1));return {ball:[W/2,y],R:46,card:o.map((_,i)=>[W/2+(i-(n-1)/2)*w,y+2]),w,tuck:[Math.min(W-37,W/2+230),y],pin:W>700?[W/2+294,y]:[W-37,y-68]}};
 const ballPic=y=>bake('ball'+y,110,110,55,55,2.4,q=>{const c=YC[y];F(q,0,0,45,45,c,0,{plain:1});q.save();q.clip(el(0,0,45,45));q.lineCap='round';for(let j=0;j<4;j++){q.save();q.rotate([.5,-.9,1.7,2.6][j]);for(let i=-5;i<6;i++){const u=i*8.4;if(j>1&&Math.abs(i)>2)continue;q.strokeStyle=dk(c,.36);q.lineWidth=7;q.beginPath();q.ellipse(0,u-34,58,42,0,.3,Math.PI-.3);q.stroke();q.strokeStyle=i%2?c:lt(c,.16);q.lineWidth=4.8;q.stroke();q.strokeStyle=lt(c,.42);q.lineWidth=1.3;q.setLineDash([4,4]);q.stroke();q.setLineDash([])}q.restore()}
  const G=q.createRadialGradient(-14,-18,6,0,0,50);G.addColorStop(0,'#fff6d855');G.addColorStop(.5,'#fff6d800');G.addColorStop(1,'#1c143088');q.fillStyle=G;q.fillRect(-50,-50,100,100);q.restore()});
 const moonPic=()=>bake('moon',110,110,55,55,2.4,q=>{glow(q,0,0,55,'#fff0c0');btn(q,0,0,38,'#f3e3b0')});
@@ -662,13 +664,13 @@ const visitor=()=>{const V=S.V;if(!V)return;const over=V.st==='gone'||V.st==='sm
  else if(V.k==='magpie'){const s=1/Math.max(.62,cam.z)*.85;if(V.st==='glint'){const t=V.t,r=26+Math.sin(T*16)*6;g.strokeStyle='#ffe59a';g.lineWidth=5;g.beginPath();g.arc(p[0],p[1]-10,40-t*5,0,TAU);g.stroke();scrStar(p[0]+4,p[1]-24,r);const u=clamp(t/2,0,1);put(g,FO.magpie(),p[0]+(1-u)*190,p[1]-60-(1-u)*170+Math.sin(T*14)*5,s,Math.sin(T*14)*.08)}else put(g,FO.magpie(),p[0]+(V.st==='sulk'?60:30),p[1]-120-V.t*60-up,s,V.st==='sulk'?.4:0)}
  else if(V.k==='snips'){const s=1/Math.max(.62,cam.z)*.9,op=V.st==='open'?.55:V.st==='jam'?.34:V.st==='walk'?.12+Math.abs(Math.sin(T*8))*.12:V.st==='snip'?0:.1,x=p[0]+(V.st==='jam'?Math.sin(T*50)*4:0),y=p[1]-42*s-up-(V.st==='walk'?Math.abs(Math.sin(T*8))*12:0),b=FO.blade();g.save();g.translate(x,y);g.scale(s,s);g.rotate(Math.PI+(V.st==='walk'?Math.sin(T*8)*.1:0));for(const d of [-1,1]){g.save();g.scale(d,1);g.rotate(op);g.drawImage(b.c,-b.ox,-b.oy,b.w,b.h);g.restore()}btn(g,0,8,6,'#f0bf45',2);g.restore();if(V.st==='jam'){g.save();g.translate(x,y+48*s);btn(g,0,0,17,'#e2574f');g.restore()}if(V.st==='open'){g.strokeStyle='#ffe59a';g.lineWidth=5;g.setLineDash([9,7]);g.beginPath();g.arc(x,y+46*s,30,0,TAU);g.stroke();g.setLineDash([])}}};
 /* far away */
-const farAway=()=>{const y=S.y,c=.42+y*.075,s=Math.min(W,520)/390*c,x=W/2,Y=st+30+y*4,k=calm?0:Math.sin(T*(dark>.5?7.4:5))*.05,b=NEEDLE();g.globalAlpha=(.2+y*.035)*(dark*.75+.45);if(y>=4){g.save();g.globalAlpha*=.75*(y-3)/4;const q=SHE();put(g,q,x,st+90+(7-y)*46,s*1.15);g.restore()}put(g,b,x-34*s*2,Y,s*.95,-.62+k);put(g,b,x+34*s*2,Y+6,s*.95,.62-k*.8);g.globalAlpha=1};
+const farAway=()=>{const y=S.y,c=.42+y*.075,s=Math.min(W,520)/390*c,x=W/2,Y=st+30+y*4,k=calm?0:Math.sin(T*(dark>.5?7.4:5))*.05,b=NEEDLE();g.globalAlpha=(.2+y*.035)*(dark*.75+.45);if(y>=4){g.save();g.globalAlpha*=.75*(y-3)/4;const q=SHE();put(g,q,x,st+212+(7-y)*20,s*1.15);g.restore()}put(g,b,x-34*s*2,Y,s*.95,-.62+k);put(g,b,x+34*s*2,Y+6,s*.95,.62-k*.8);g.globalAlpha=1};
 const glowPic=()=>keep('glw',()=>{const c=cv(128,128),q=c.getContext('2d'),G=q.createRadialGradient(64,64,4,64,64,64);G.addColorStop(0,'#000');G.addColorStop(.45,'#000a');G.addColorStop(1,'#0000');q.fillStyle=G;q.fillRect(0,0,128,128);return c});
 const night_=()=>{if(dark<.02)return;const w=lm.width,h=lm.height,s=w/W;lg.globalCompositeOperation='source-over';lg.clearRect(0,0,w,h);lg.fillStyle=S.y>=7?'#1b2450':'#1a1440';lg.globalAlpha=.56*dark;lg.fillRect(0,0,w,h);lg.globalAlpha=1;lg.globalCompositeOperation='destination-out';const G=glowPic(),L=(x,y,r)=>lg.drawImage(G,(x-r)*s,(y-r)*s,2*r*s,2*r*s);for(const l of lights(S)){const p=l.id>=0?atK(l.id):at_(l.x,l.y);L(p[0],p[1]-22*cam.z,(l.r+.55)*100*cam.z*(1+wob(l.x*3,3)*.03))}const p=at_(S.p.x,S.p.y);L(p[0],p[1]-10,105*cam.z);g.drawImage(lm,0,0,W,H)};
 /* in the evening you can see where they will come from */
-const signs=()=>{if(!S.plan||S.ph==='night')return;const n=[0,0,0],a=.65+wob(1,1.5)*.25,y0=atTop();for(const o of S.plan.o)if(o.k==='moth')n[o.s]++;const Y=(st+80+lowY())/2;g.globalAlpha=a;for(const [i,x,y] of [[0,26,Y],[1,W-26,Y],[2,W/2,Math.max(st+84,y0-54*cam.z)]])if(n[i]){put(g,FO.moth(),x,y,1.15);for(const d of [-1,1])put(g,FO.wing(),x,y,1.15,0,d*(.75+wob(i,4)*.2),1);g.globalAlpha=1;chip(x+(i===1?-10:12),y+27,'×'+n[i],{c:'#e6d9f0',z:13});g.globalAlpha=a}
+const signs=()=>{if(!S.plan||S.ph==='night')return;const n=[0,0,0],a=.75+wob(1,1.5)*.2;for(const o of S.plan.o)if(o.k==='moth')n[o.s]++;const Y=st+84;g.globalAlpha=a;for(const [i,x,y] of [[0,Math.max(38,W/2-250),Y],[1,Math.min(W-38,W/2+250),Y],[2,Math.max(38,W/2-250)+(n[0]?72:0),Y]])if(n[i]){put(g,FO.moth(),x,y,1.15);for(const d of [-1,1])put(g,FO.wing(),x,y,1.15,0,d*(.75+wob(i,4)*.2),1);g.globalAlpha=1;chip(x,y+25,['→ ×'+n[i],'×'+n[i]+' ←','↓ ×'+n[i]][i],{c:'#e6d9f0',z:13});g.globalAlpha=a}
  pt();for(const o of S.plan.o){if(o.k==='thread'&&S.c[o.c]){const p=mid(o.c),d=KX(o.c)<HX?-1:1;strand([[p[0]+d*30,p[1]+20],[p[0]+d*48,p[1]+4+wob(o.c,2)*5],[p[0]+d*62,p[1]+34]],'#fff3df',4)}if(o.k==='paw'){const k=lowest(S,o.x);if(k>=0){const p=mid(k);put(g,FO.paw(),p[0],p[1]+92+wob(o.x)*5,.62)}}}scr();
- if(S.plan.V){const v=S.plan.V;g.globalAlpha=.8;const x=W-44,y=st+88;if(v==='cat')put(g,FO.cat(),x,y,.3);if(v==='whale')put(g,FO.whale(),x,y,.32);if(v==='aunt'){for(const d of [-1,1])put(g,FO.awing(),x,y,.34,0,d,1);put(g,FO.aunt(),x,y,.34)}if(v==='unpick')put(g,FO.heron(),x+8,y,.5);if(v==='magpie')put(g,FO.magpie(),x,y,.65);if(v==='snips')for(const d of [-1,1])put(g,FO.blade(),x,y,.4,d*.4,d,1);if(v==='cold')put(g,FO.frost(),x,y,.7)}g.globalAlpha=1};
+ if(S.plan.V){const v=S.plan.V;g.globalAlpha=.8;const x=Math.min(W-38,W/2+250)-(n[1]?78:0),y=st+90;if(v==='cat')put(g,FO.cat(),x,y,.3);if(v==='whale')put(g,FO.whale(),x,y,.32);if(v==='aunt'){for(const d of [-1,1])put(g,FO.awing(),x,y,.34,0,d,1);put(g,FO.aunt(),x,y,.34)}if(v==='unpick')put(g,FO.heron(),x+8,y,.5);if(v==='magpie')put(g,FO.magpie(),x,y,.65);if(v==='snips')for(const d of [-1,1])put(g,FO.blade(),x,y,.4,d*.4,d,1);if(v==='cold')put(g,FO.frost(),x,y,.7)}g.globalAlpha=1};
 
 /* ---- One picture ---- */
 const paint=()=>{shx=shakeT>0&&!calm?Math.sin(T*70)*5*shakeT*3:0;shy_=shakeT>0&&!calm?Math.cos(T*61)*4*shakeT*3:0;scr();g.globalAlpha=1;g.drawImage(sky(0),-6,-6,W+12,H+12);if(dark>0){g.globalAlpha=dark;g.drawImage(sky(1),-6,-6,W+12,H+12);g.globalAlpha=1}
@@ -694,16 +696,16 @@ const drawBits=()=>{for(const b of bits){const u=b.t/b.l;g.globalAlpha=clamp((1-
   else if(b.k==='f'){g.fillStyle=b.c;g.beginPath();g.arc(b.x,b.y,b.r*(1-u*.5),0,TAU);g.fill()}else{g.strokeStyle=b.c;g.lineWidth=3;g.lineCap='round';const a=b.a+b.t*5,c=Math.cos(a)*b.r,s=Math.sin(a)*b.r;g.beginPath();g.moveTo(b.x-c,b.y-s);g.quadraticCurveTo(b.x+s*.8,b.y-c*.8,b.x+c,b.y+s);g.stroke()}}g.globalAlpha=1};
 const hud=U=>{const [x,y]=U.ball;
  /* the pulls left today, or how far the night is */
- const cx=W/2,cy=st+31;if(S.ph==='night'){const V=S.V;if(V&&V.k!=='cold'){const n=V.need,w=Math.min(17,(W-190)/n);for(let i=0;i<n;i++){const on=i<Math.floor(V.got+.01),X=cx+18+(i-(n-1)/2)*w,Y=cy;g.fillStyle=on?'#ffe59a':'#1c143077';g.strokeStyle='#fff3df';g.lineWidth=1.6;g.beginPath();g.arc(X,Y,w*.36,0,TAU);g.fill();g.stroke()}}
+ const cx=W/2,cy=st+31;if(S.ph==='night'){const V=S.V;if(V&&V.k!=='cold'){const n=Math.min(9,V.need),w=Math.min(17,(W-215)/n);for(let i=0;i<n;i++){const on=i<Math.floor(V.got/V.need*n+.01),X=cx+18+(i-(n-1)/2)*w,Y=cy;g.fillStyle=on?'#ffe59a':'#1c143077';g.strokeStyle='#fff3df';g.lineWidth=1.6;g.beginPath();g.arc(X,Y,w*.36,0,TAU);g.fill();g.stroke()}}
    const u=clamp(S.t/S.len,0,1),w=Math.min(150,W-250),Y=V&&V.k!=='cold'?cy+20:cy,X=cx+18;g.lineCap='round';g.setLineDash([1,8]);g.strokeStyle='#fff3df99';g.lineWidth=3.4;g.beginPath();g.moveTo(X-w/2,Y);g.lineTo(X+w/2,Y);g.stroke();g.setLineDash([]);put(g,moonPic(),X-w/2+w*u,Y,.24);pom(g,X+w/2+10,Y,6,'#f6b94d')}
  else if(S.ph!=='end'){const n=Math.max(S.left,dayPulls(S)),w=Math.min(17,(W-190)/n);for(let i=0;i<n;i++){const X=cx+18+(i-(n-1)/2)*w;g.lineCap='round';for(const [c,q] of [['#2a2140',6.5],[i<S.left?YC[S.y]:'#fff6e255',4]]){g.strokeStyle=c;g.lineWidth=q;g.beginPath();g.moveTo(X-4,cy-6);g.lineTo(X,cy+5);g.lineTo(X+4,cy-6);g.stroke()}}for(let i=0;i<NIGHTS;i++){const X=cx+18+(i-1.5)*15,on=i<S.n-1;g.fillStyle=on?'#ffe59a':'#2a214066';g.strokeStyle='#2a2140';g.lineWidth=1.4;g.beginPath();g.arc(X,cy+19,i===NIGHTS-1?5.6:3.8,0,TAU);g.fill();g.stroke()}}
  if(S.ph==='night')return;
  const h=S.hand;if(!h){let s=1,sy=1,oy=0;if(ball.press>0)sy=.9;s+=wob(3,1.2)*.012;if(ball.turn>0)oy=-Math.sin(ball.turn/1.6*Math.PI)*60;if(S.ph==='dusk'){put(g,moonPic(),x,y-4+wob(1)*3,1.12+wob(2,1.4)*.03);return}
    if(S.left>0){g.fillStyle='#1c143044';g.beginPath();g.ellipse(x,y+45,38,9,0,0,TAU);g.fill();put(g,ballPic(S.y),x,y+oy,s,ball.r,1/sy,sy);/* what is next shows as bumps */const n=choices(S);for(let i=0;i<Math.min(n,S.q.length);i++){const q=S.q[i],a=(i-(n-1)/2)*.95-1.571,X=x+Math.cos(a)*24,Y=y+oy+Math.sin(a)*22;g.globalAlpha=.95;g.fillStyle=q.g?'#ffd95e':lt(YC[S.y],.3);g.strokeStyle=YD[S.y];g.lineWidth=2.4;g.beginPath();g.arc(X,Y,13.5,0,TAU);g.fill();g.stroke();g.globalAlpha=1;put(g,sign(famOf(q.i)),X,Y,.86)}}return}
- g.globalAlpha=.5;put(g,ballPic(S.y),x,y+58,.8,ball.r);g.globalAlpha=1;
+ if(handT<.75)put(g,ballPic(S.y),x,y+40+clamp(handT-.2,0,1)*330,.8,ball.r);
  const t=handT-.2;h.o.forEach((o,i)=>{const [X,Y]=U.card[i],on=h.s===i,k=t<0?0:calm?1:1-Math.exp(-t*8)*Math.cos(t*15),s=(on?.86+wob(1,2)*.012:.66)*Math.max(.01,k)*Math.min(1,U.w/78);if(t<0){/* the tug: wool stretching round something */const u=clamp(handT/.2,0,1);if(i===0){g.save();g.translate(x,y+36-u*52);g.scale(1-u*.2,1+u*.5);put(g,ballPic(S.y),0,0,.62);g.restore()}return}
   const X2=lerp(x,X,clamp(t*7,0,1)),Y2=Y-(on?12:0)-Math.sin(clamp(t*3.5,0,1)*Math.PI)*34;if(on){g.fillStyle='#ffe59a55';g.beginPath();g.arc(X2,Y2-6,47*Math.min(1,U.w/78),0,TAU);g.fill()}put(g,swatch(o.i,o),X2,Y2+4,s,on?wob(1,1.6)*.03:0);put(g,sign(famOf(o.i)),X2+(on?34:26)*Math.min(1,U.w/78),Y2+27,on?.95:.8)});
- if(t>.1){round(U.tuck,22);put(g,ballPic(S.y),U.tuck[0],U.tuck[1],.32);g.strokeStyle='#2a2140';g.lineWidth=3;g.lineCap='round';g.beginPath();g.arc(U.tuck[0],U.tuck[1],18,-2.4,-.5);g.stroke();g.beginPath();g.moveTo(U.tuck[0]+19,U.tuck[1]-14);g.lineTo(U.tuck[0]+16,U.tuck[1]-7);g.lineTo(U.tuck[0]+10,U.tuck[1]-12);g.stroke();
+ if(t>.1){round(U.tuck,22);const tn=h.s==='pin'?0:1+S.y;put(g,ballPic(S.y),U.tuck[0],U.tuck[1],.32);g.strokeStyle='#2a2140';g.lineWidth=3;g.lineCap='round';g.beginPath();g.arc(U.tuck[0],U.tuck[1],18,-2.4,-.5);g.stroke();g.beginPath();g.moveTo(U.tuck[0]+19,U.tuck[1]-14);g.lineTo(U.tuck[0]+16,U.tuck[1]-7);g.lineTo(U.tuck[0]+10,U.tuck[1]-12);g.stroke();if(tn)chip(U.tuck[0],U.tuck[1]+27,'+'+tn,{z:13});
   if(tool(S,'cushion')){round(U.pin,24,h.s==='pin');if(S.pin)put(g,swatch(S.pin.i,S.pin),U.pin[0],U.pin[1]+5,.4);else put(g,toolPic('cushion'),U.pin[0],U.pin[1],.8)}}};
 const round=([x,y],r,on)=>{g.fillStyle='#fbf1dc';g.strokeStyle=on?'#cf4c44':'#2a2140';g.lineWidth=on?4:2.4;g.beginPath();g.arc(x,y,r+2,0,TAU);g.fill();g.stroke()};
 /* a drawn hand shows the move, without words, when nobody does anything */
@@ -718,7 +720,7 @@ const hint=U=>{if(panel||P0)return;const idle=T-lastTouch,wait=S.night<2?2:S.nig
 let P0=null,ghost=-1,panel=null,ending=-1,endStep=0,paused=false;
 const hitCircle=(p,x,y,r)=>Math.hypot(p[0]-x,p[1]-y)<=r;
 const what=(x,y)=>{const U=UI();if(S.ph==='day'&&S.hand){if(handT<.24)return {k:'wait'};if(hitCircle(U.tuck,x,y,29))return {k:'tuck'};if(tool(S,'cushion')&&hitCircle(U.pin,x,y,29))return {k:'pin'};for(let i=0;i<U.card.length;i++)if(Math.abs(U.card[i][0]-x)<U.w/2&&Math.abs(U.card[i][1]-y)<54)return {k:'card',i};const o=offers().map(q=>q.k),k=nearest(x,y,o,Math.max(38,62*cam.z));if(k>=0)return {k:'slot',s:k};return {k:'none'}}
- if(S.ph==='day'||S.ph==='dusk'){if(hitCircle(U.ball,x,y,66)||S.night===0&&S.sewn===0)return {k:'ball'};const c=nearest(x,y,S.c.map((c,k)=>c?k:-1).filter(k=>k>=0),58*cam.z+8);if(c>=0)return {k:'cell',c};return {k:'ball'}}
+ if(S.ph==='day'||S.ph==='dusk'){if(hitCircle(U.ball,x,y,66)||S.night===0&&S.sewn===0)return {k:'ball'};const c=nearest(x,y,S.c.map((c,k)=>c?k:-1).filter(k=>k>=0),58*cam.z+8);if(c>=0)return {k:'cell',c};return y>lowY()&&Math.abs(x-U.ball[0])<150?{k:'ball'}:{k:'none'}}
  return {k:'night'}};
 const foeAt=(x,y)=>{let b=null,d=46;for(const f of S.foes){if(f.st==='off'||f.x===undefined||f.k==='thread'||f.k==='drop')continue;if(f.k==='paw'&&f.st==='come'&&f.t<.9)continue;const p=at_(f.x,f.y),z=cam.z;let q=p[1];if(f.k==='moth')q-=(f.st==='eat'?16:38)*z;else if(f.k==='burr'||f.k==='bubble')q-=16*z;else if(f.k==='paw')q+=(f.st==='eat'?18:70)*z;const e=Math.hypot(p[0]-x,q-y)-(f.k==='paw'?16:0)-(f.st==='lure'?-16:0);if(e<d){d=e;b=f}}return b};
 const undo=()=>{P0=null;ghost=-1;S.hold=null;ball.press=0};
@@ -735,37 +737,41 @@ const act=(w,x,y,t=0)=>{if(w.k==='ball'){if(S.ph==='dusk'){dusk(S);later=later.f
  else if(w.k==='cell'){S.p.tx=KX(w.c);S.p.ty=KY(w.c);anim[w.c]={t:0,k:'pay'};SFX.step();if(w.c!==HOME)say(nameOf(S.c[w.c].i),0,1.4)}
  else if(w.k==='night'&&S.ph==='night'&&!S.over){if(S.V?.k==='snips'&&['open','walk','snip'].includes(S.V.st)){const p=at_(S.V.x,S.V.y);if(hitCircle([p[0],p[1]-10],x,y,56)){tapV(S);return}}
   if(S.V?.k==='magpie'&&S.V.st==='glint'){const p=at_(S.V.x,S.V.y);if(hitCircle([p[0],p[1]-12],x,y,46)){tapAt(S,S.V.x,S.V.y);return}}
-  const f=foeAt(x,y);if(f&&f.st!=='lure'){tapFoe(S,f.id);return}if(t>.4)return;const c=cellAt(x,y);let k=nearest(x,y,S.c.map((c,k)=>c?k:-1).filter(k=>k>=0),56*cam.z+6);if(k>=0)tapAt(S,KX(k),KY(k));else tapAt(S,c[0]<HX?Math.min(c[0],HX-.1):c[0],c[1]<0||c[1]>GH-1?c[1]:-9)}};
+  const f=foeAt(x,y);if(f&&f.st!=='lure'){tapFoe(S,f.id);return}if(t>.4)return;const c=cellAt(x,y);let k=nearest(x,y,S.c.map((c,k)=>c?k:-1).filter(k=>k>=0),S.V?.k==='cat'?46*cam.z:56*cam.z+6);if(k>=0)tapAt(S,KX(k),KY(k));else if(S.V?.k==='cat'){/* a throw lands where the finger was, also just beside a patch */const q=[clamp(c[0],-3,GW+2),c[1]];if(at(S,Math.round(q[0]),Math.round(q[1])))q[0]+=q[0]>Math.round(q[0])?.51:-.51;if(at(S,Math.round(q[0]),Math.round(q[1])))q[1]=GH+.6;tapAt(S,q[0],q[1])}}};
 cvs.addEventListener('pointerdown',down);window.addEventListener('pointermove',move);window.addEventListener('pointerup',lift);window.addEventListener('pointercancel',e=>{if(P0&&e.pointerId===P0.id)undo()});window.addEventListener('blur',()=>undo());
 /* keys: space pulls, arrows sideways walk through the places, enter sews */
-let keyI=0;window.addEventListener('keydown',e=>{if(panel){if(e.key==='Escape')shut();return}if(e.target!==cvs&&e.target.tagName==='BUTTON')return;wake();lastTouch=T;const o=S.ph==='day'&&S.hand&&handT>.24?offers():null;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(!o)return;keyI=(keyI+(e.key==='ArrowRight'?1:-1)+o.length)%o.length;ghost=o[keyI].k}else if(/^[123]$/.test(e.key)&&o){act({k:'card',i:Math.min(S.hand.o.length-1,e.key-1)});ghost=-1}else if(e.key===' '||e.key==='Enter'){e.preventDefault();if(ending>=0)endTap();else if(o){if(ghost>=0){act({k:'slot',s:ghost});ghost=-1}}else if(S.ph!=='night')act({k:'ball'});events()}});
+let keyI=0;window.addEventListener('keydown',e=>{if(panel){if(e.key==='Escape')shut();return}if(e.target!==cvs&&e.target.tagName==='BUTTON')return;wake();lastTouch=T;const o=S.ph==='day'&&S.hand&&handT>.24?offers():null;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(!o?.length)return;keyI=(keyI+(e.key==='ArrowRight'?1:-1)+o.length)%o.length;ghost=o[keyI].k}else if(e.key==='Backspace'&&o){act({k:'tuck'});ghost=-1;events()}else if(/^[123]$/.test(e.key)&&o){act({k:'card',i:Math.min(S.hand.o.length-1,e.key-1)});ghost=-1}else if(e.key===' '||e.key==='Enter'){e.preventDefault();if(ending>=0)endTap();else if(o){if(ghost>=0){act({k:'slot',s:ghost});ghost=-1}}else if(S.ph!=='night')act({k:'ball'});events()}});
 
 /* ---- The knitting bag: tools, things made, who lives here, what is in the ball. Pages, never a list to scroll ---- */
 const TP={hook:q=>{yarn(q,[[-14,18],[6,-10],[12,-18],[6,-22],[1,-16]],'#b9bfd2',6)},darner:q=>{F(q,0,-6,15,12,'#c78b4c');yarn(q,[[0,4],[0,22]],'#a5662c',7)},tape:q=>{F(q,-2,0,16,16,'#f0bf45');F(q,-2,0,6,6,'#a5662c',0,{plain:1});B_(q,2,8,22,9,'#fbf3e0',2,{plain:1})},thimble:q=>{q.scale(.72,.72);q.translate(0,20);TOP.thimble(q)},cushion:q=>{F(q,0,4,19,14,'#d5473f');for(const [x,y,c] of [[-8,-12,'#fbf3e0'],[2,-16,'#5fb0c4'],[10,-10,'#f0bf45']]){yarn(q,[[x*.6,2],[x,y]],'#ccd3e0',2);dots(q,[[x,y,4]],c)}},beads:q=>{for(let i=0;i<8;i++){const a=i/8*TAU;F(q,Math.cos(a)*15,Math.sin(a)*13,5.4,5.4,['#5fb0c4','#e2574f','#f0bf45','#83ad58'][i%4],0,{plain:1,w:2})}},threader:q=>{PY(q,[[0,-20],[12,-6],[0,8],[-12,-6]],'#ccd3e0',.1);F(q,0,14,10,8,'#5fb0c4')},bobbin:q=>{B_(q,-15,-20,30,8,'#c78b4c',3);B_(q,-11,-12,22,24,'#8a5a9c',3);B_(q,-15,12,30,8,'#c78b4c',3)},wick:q=>{q.scale(.7,.7);q.translate(0,34);TOP.lamp(q)}};
 const toolPic=k=>bake('tool'+k,56,56,28,28,3,q=>TP[k](q));
-const copy=(b,w,h)=>{const c=cv(w*2,h*2),q=c.getContext('2d');q.scale(2,2);const sw=b.h===166,s=sw?Math.min(w/108,h/104):Math.min(w/b.w,h/b.h);q.drawImage(b.c,(w-b.w*s)/2,sw?h-(b.h-4)*s:(h-b.h*s)/2,b.w*s,b.h*s);return c};
+const copy=(b,w,h)=>{const c=cv(w*2,h*2),q=c.getContext('2d');q.scale(2,2);const sw=b.h===166,s=sw?Math.min(w/108,h/122):Math.min(w/b.w,h/b.h);q.drawImage(b.c,(w-b.w*s)/2,sw?h-(b.h-4)*s:(h-b.h*s)/2,b.w*s,b.h*s);return c};
 const canBuy=k=>{const c=TOOLS[k].c[tool(S,k)];return c!==undefined&&S.loops>=c};
 const needs=m=>{const r=M[m][6];if(r.sq)return Array(4).fill(r.sq);return [r.a,...r.n.flatMap(([w,n])=>Array(n).fill(w))]};
-const pagesOf=()=>{const o=[{h:'Tools',n:3,H:46,it:TOOLK.map(k=>({k,t:'tool',l:TOOLS[k].n}))}],split=(h,a,n,H,per)=>{for(let i=0;i<a.length;i+=per)o.push({h,n,H,it:a.slice(i,i+per)})};
- const mk=MADE.filter(m=>M[m][1]<=Math.min(7,S.y+0));split('Made so far: '+S.book.length+' of '+MADE.length,mk.map(k=>({k,t:'made',l:S.book.includes(k)?nameOf(k):'?'})),4,52,12);split('Who lives here',Object.keys(CR).map(k=>({k,t:'folk',l:S.folk.some(f=>f.id===k)?CR[k].n:'?'})),4,52,12);
- const od=odds(S).sort((a,b)=>b[1]-a[1]);split('What is in the ball',od.map(([k,v])=>({k,t:'odd',l:(v*100).toFixed(1)+'%'})),4,52,12);return o};
+const gridH=()=>Math.min(276,H-st-sb-46-204-(tight()?6:62)),rows=()=>gridH()<230?2:3;
+const pagesOf=()=>{const o=[],split=(h,a,n,H,per)=>{for(let i=0;i<a.length;i+=per)o.push({h,n,H,it:a.slice(i,i+per)})};
+ split('Tools',TOOLK.map(k=>({k,t:'tool',l:TOOLS[k].n})),3,46,3*rows());const mk=MADE.filter(m=>M[m][1]<=Math.min(7,S.y+0));split('Made so far: '+S.book.length+' of '+MADE.length,mk.map(k=>({k,t:'made',l:S.book.includes(k)?nameOf(k):'?'})),4,52,4*rows());split('Who lives here',Object.keys(CR).map(k=>({k,t:'folk',l:S.folk.some(f=>f.id===k)?CR[k].n:'?'})),4,52,4*rows());
+ const od=odds(S).sort((a,b)=>b[1]-a[1]);split('What is in the ball',od.map(([k,v])=>({k,t:'odd',l:(v*100).toFixed(1)+'%'})),4,52,4*rows());return o};
 const more=it=>{if(!it)return '';const wrap=(b,s,x='')=>`<div><b>${b}</b>${s}</div>${x}`;if(it.t==='tool'){const n=tool(S,it.k),c=TOOLS[it.k].c[n];return wrap(TOOLS[it.k].n+(n?' '+'I'.repeat(n):''),TOOLS[it.k].d,c===undefined?'':`<button class="go" id="buy" ${S.loops<c?'disabled':''}>${c}</button>`)}
  if(it.t==='made'){const ok=S.book.includes(it.k);return wrap(ok?nameOf(it.k):'Not made yet',ok?'+'+M[it.k][3]+' each morning, and more in good company':'')+`<div class="need" style="flex:none"></div>`}
- if(it.t==='folk'){const f=CR[it.k],ok=S.folk.some(q=>q.id===it.k);return wrap(ok?f.n:'Somebody is looking for a home',ok?{earn:'Brings more loops every morning',eat:'Chases moths off at night',light:'Carries a light around',mend:'Mends rows at night',tease:'Keeps the paws busy',dry:'Dries what gets wet',chase:'Runs after burrs and paws'}[f.help]:'')+(ok?'':`<div class="need" style="flex:none"></div>`)}
- return wrap(nameOf(it.k),'+'+P[it.k][3]+(Object.keys(P[it.k][4]).length?', and more beside':'')+'<br>Gold thread: 1 in 14, never more than 18 apart')+`<div class="need" style="flex:none"></div>`};
-const show=(p=0,sel=null)=>{const pg=pagesOf();p=clamp(p,0,pg.length-1);panel={p,n:pg.length};undo();const q=pg[p],el_=$('#paper');$('#sheet').className='on';sel??=q.it.find(i=>i.t==='tool'&&canBuy(i.k))?.k??q.it[0]?.k;const it=q.it.find(i=>i.k===sel);
- el_.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>${q.h}</h2><div class="grid" style="--n:${q.n};--h:${Math.min(q.H,(H-st-sb-46-235)/3-22)}px"></div><div class="more">${more(it)}</div><div class="turn"><button data-t="-1" aria-label="Back">‹</button><span>${pg.map((_,i)=>`<i class="${i===p?'on':''}"></i>`).join('')}</span><button data-t="1" aria-label="Next">›</button></div>`;
+ if(it.t==='folk'){const f=CR[it.k],ok=S.folk.some(q=>q.id===it.k);return wrap(ok?f.n:'Somebody is looking for a home',!ok?(S.y<(f.y||1)?'Not before the '+YARN[f.y].n.toLowerCase()+' wool':''):{earn:'Brings more loops every morning',eat:'Chases moths off at night',light:'Carries a light around',mend:'Mends rows at night',tease:'Keeps the paws busy',dry:'Dries what gets wet',chase:'Runs after burrs and paws'}[f.help])+(ok?'':`<div class="need" style="flex:none"></div>`)}
+ return wrap(nameOf(it.k)+' +'+P[it.k][3],(Object.keys(P[it.k][4]).length?'More beside <span class="need in"></span>':'')+'<br>Gold thread: 1 in 14, never more than 18 apart')};
+const show=(p=0,sel=null)=>{const pg=pagesOf();p=clamp(p,0,pg.length-1);panel={p,n:pg.length};undo();const q=pg[p],el_=$('#paper'),gh=gridH();$('#sheet').className='on';sel??=q.it.find(i=>i.t==='tool'&&canBuy(i.k))?.k??q.it[0]?.k;const it=q.it.find(i=>i.k===sel);
+ el_.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>${q.h}</h2><div class="grid" style="--n:${q.n};--h:${Math.min(q.H,gh/rows()-40)}px;height:${gh}px"></div><div class="more">${more(it)}</div><div class="turn"><button data-t="-1" aria-label="Back">‹</button><span>${pg.map((_,i)=>`<i class="${i===p?'on':''}"></i>`).join('')}</span><button data-t="1" aria-label="Next">›</button></div>`;
  const G=el_.querySelector('.grid');for(const i of q.it){const b=document.createElement('button');const off=i.t==='made'&&!S.book.includes(i.k)||i.t==='folk'&&!S.folk.some(f=>f.id===i.k);b.className='cell'+(i.k===sel?' on':'')+(off?' off':'')+(i.t==='tool'&&canBuy(i.k)?' can':'');b.append(copy(i.t==='tool'?toolPic(i.k):i.t==='folk'?crea(i.k):swatch(i.k),76,52),i.l);b.setAttribute('aria-label',i.l);b.addEventListener('click',()=>{SFX.pick(1);show(p,i.k)});G.append(b)}
- const nd=el_.querySelector('.need');if(nd&&it){let a=[],plus='';if(it.t==='made')a=needs(it.k);else if(it.t==='folk'){a=[CR[it.k].w[0]];plus='×'+CR[it.k].w[1]}else a=Object.keys(P[it.k][4]);for(const w of a)nd.append(copy(w.length===1?sign(w):swatch(w),a.length>3?28:36,40));nd.querySelectorAll('canvas').forEach(c=>c.style.width=(a.length>3?28:36)+'px');nd.append(plus)}
+ const nd=el_.querySelector('.need');if(nd&&it){let a=[],plus='';if(it.t==='made')a=needs(it.k);else if(it.t==='folk'){a=[CR[it.k].w[0]];plus='×'+CR[it.k].w[1]}else a=Object.keys(P[it.k][4]);for(const w of a)nd.append(copy(w.length===1?sign(w):swatch(w),a.length>3?28:36,40));if(it.t!=='odd')nd.querySelectorAll('canvas').forEach(c=>c.style.width=(a.length>3?28:36)+'px');nd.append(plus)}$('#buy')?.prepend(copy(loopPic(),19,19));
  $('#x').addEventListener('click',shut);$('#buy')?.addEventListener('click',()=>{if(buy(S,sel)){events();save();show(p,sel);coins()}});for(const b of el_.querySelectorAll('[data-t]'))b.addEventListener('click',()=>{SFX.pick(0);show((p+ +b.dataset.t+pg.length)%pg.length)});
- el_.style.top=st+62+'px'};
+ el_.style.top=st+(tight()?6:62)+'px'};
 const shut=()=>{panel=null;$('#sheet').className='';$('#paper').innerHTML='';lastTouch=T};
 $('#sheet').addEventListener('click',e=>{if(e.target===$('#sheet')&&ending<0)shut()});
+/* a stroke over a button is a swipe, not a press */
+let stroke=null;window.addEventListener('pointerdown',e=>{stroke=[e.clientX,e.clientY,0]},true);window.addEventListener('pointermove',e=>{if(stroke&&Math.abs(e.clientY-stroke[1])>10&&Math.abs(e.clientY-stroke[1])>Math.abs(e.clientX-stroke[0]))stroke[2]=1},true);window.addEventListener('click',e=>{if(stroke?.[2]&&e.detail){e.stopPropagation();e.preventDefault()}},true);
 let sx=null;$('#sheet').addEventListener('pointerdown',e=>{sx=[e.clientX,e.clientY]});window.addEventListener('pointerup',e=>{if(sx&&panel&&ending<0){const dx=e.clientX-sx[0];if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(e.clientY-sx[1]))show((panel.p+(dx<0?1:-1)+panel.n)%panel.n)}sx=null});window.addEventListener('pointercancel',()=>{sx=null});
 $('#bag').addEventListener('click',()=>{wake();bagNew=0;if(ending<0&&S.ph!=='night'){SFX.pick(2);show(0)}});
 const ear=()=>{$('#snd').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#2a2140" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="#2a2140"/>${mute?'<path d="M16 9l5 6M21 9l-5 6"/>':'<path d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/>'}</svg>`;$('#snd').setAttribute('aria-pressed',String(!mute))};
 const setMute=v=>{mute=!!v;if(mute)AC?.suspend().catch(()=>{});else wake();ear();save()};$('#snd').addEventListener('click',()=>setMute(!mute));
-let coinShown=-1;const coins=()=>{const n=S.loops;if(coinShown<0)coinShown=n;if(coinShown!==n){const d=n-coinShown;coinShown+=Math.abs(d)<3?d:Math.trunc(d*.2)||Math.sign(d)}const e=$('#loops');if(!e.firstChild){e.append(copy(bake('loop',30,30,15,15,3,q=>{yarn(q,[[-9,9],[-13,-6],[0,-13],[13,-6],[7,8],[-3,6]],'#e2574f',4.5)}),26,26),document.createElement('span'))}const t=String(coinShown);if(e.lastChild.textContent!==t)e.lastChild.textContent=t};
+const loopPic=()=>bake('loop',30,30,15,15,3,q=>{yarn(q,[[-9,9],[-13,-6],[0,-13],[13,-6],[7,8],[-3,6]],'#e2574f',4.5)});
+let coinShown=-1;const coins=()=>{const n=S.loops;if(coinShown<0)coinShown=n;if(coinShown!==n){const d=n-coinShown;coinShown+=Math.abs(d)<3?d:Math.trunc(d*.2)||Math.sign(d)}const e=$('#loops');if(!e.firstChild){e.append(copy(loopPic(),26,26),document.createElement('span'))}const t=String(coinShown);if(e.lastChild.textContent!==t)e.lastChild.textContent=t};
 
 /* ---- The end: who was knitting ---- */
 let quilt=null,endUp=0;const makeQuilt=()=>{const w=GW*100*1.06,h=RY[GH]+90,s=.8,c=cv(w*s,h*s),o=g_();function g_(){return c.getContext('2d')}o.scale(s,s);o.translate(w/2,60);for(let k=0;k<S.c.length;k++)if(S.c[k]){const G=ground(k,S.c[k]);o.drawImage(G.c,G.x,G.y,G.w,G.h)}for(let k=0;k<S.c.length;k++){const q=S.c[k];if(!q||q.q!==undefined&&q.q!==k)continue;const b=topper(q.i,q.q!==undefined),p=q.q!==undefined?mid(k+GW):mid(k),z=q.q!==undefined?1.75:1;o.drawImage(b.c,p[0]-b.ox*z+(z>1?50:0),p[1]-b.oy*z,b.w*z,b.h*z)}return {c,w,h}};
@@ -789,7 +795,7 @@ const closeEnd=()=>{ending=-1;endStep=0;quilt=null;$('#sheet').style.background=
 const begin=i=>{fresh(i);bestKey='';D.counted=0;coinShown=0;anim={};later=[];cache.forEach((_,k)=>{if(k[0]==='g'&&k[1]===',')cache.delete(k)});closeEnd();say(PAT[i].n+'<small>'+PAT[i].d+'</small>',1,4)};
 
 /* ---- The loop: the only clock there is ---- */
-let raf=0,last=0,acc=0,saveT=0,endSaid=0;
+let slips=0,raf=0,last=0,acc=0,saveT=0,endSaid=0;
 const tick=dt=>{T+=dt;dtF=dt;if(handT<9)handT+=dt;ball.pull=Math.max(0,ball.pull-dt);ball.turn=Math.max(0,ball.turn-dt);if(ball.pull>0)ball.r+=dt*3;shakeT=Math.max(0,shakeT-dt);if(D.toss&&(D.toss.t+=dt)>1.8)delete D.toss;
  if(!panel&&ending<0){acc=Math.min(acc+dt,.1);while(acc>=DT){acc-=DT;step(S);if(S.ph==='end')break}events()}
  for(const l of later)l.t-=dt;const go=later.filter(l=>l.t<=0);if(go.length){later=later.filter(l=>l.t>0);for(const l of go)l.f()}
@@ -800,7 +806,7 @@ const tick=dt=>{T+=dt;dtF=dt;if(handT<9)handT+=dt;ball.pull=Math.max(0,ball.pull
  if(ending>=0){ending+=dt;if(endStep===0&&!endSaid){endSaid=1;sayT=0;endSay()}if(endStep===4&&ending>7&&!panel)endCard()}else endSaid=0;endUp+=((panel?.end?1:0)-endUp)*(1-Math.exp(-dt*3));
  if((saveT+=dt)>5){saveT=0;if(S.ph==='night')save()}
  look(dt);coins();$('#bag').classList.toggle('new',S.ph!=='night'&&(bagNew>0&&S.night<3||TOOLK.some(canBuy)));$('#bag').style.display=S.ph==='night'||ending>=0?'none':'';$('#loops').style.display=ending>=0?'none':'';music(dt,S.ph==='night',S.y)};
-const frame=t=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||.016);last=t;tick(dt);paint()};
+const frame=t=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||.016);last=t;try{tick(dt);paint();slips=0}catch(e){console.error(e);if(++slips>5){slips=0;fresh();anim={};later=[];folkAt={};ending=-1;panel=null;$('#sheet').className=''}}};
 const pause=()=>{if(paused)return;paused=true;undo();save();cancelAnimationFrame(raf);AC?.suspend().catch(()=>{})};
 const resume=()=>{if(!paused)return;paused=false;last=performance.now();if(!mute)AC?.resume().catch(()=>{});raf=requestAnimationFrame(frame)};
 const told=()=>`One Ball of Wool, ${PAT[S.pat].n.toLowerCase()}: ${S.ph==='night'?'night':'day'} ${S.night+1}, ${YARN[S.y].n.toLowerCase()} wool (${S.y} of 7), ${count(S,()=>1)} patches, ${S.book.length} of ${MADE.length} things made. Living there: ${S.folk.map(f=>CR[f.id].n.toLowerCase()).join(', ')||'nobody yet'}.${S.V?' '+VIS.find(v=>v&&v.k===S.V.k).n+' is visiting.':''}`;
