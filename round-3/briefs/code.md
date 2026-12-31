@@ -1,0 +1,14 @@
+This is round 3 of The Turnip Trick. Last round you reported the findings below, and changes were made. Read the change (change.diff) and the code around it in game/index.html.
+
+For each finding, say whether it is really settled. Then look for anything the changes broke or made worse, and for anything serious that was missed before. Report only what still matters to a player, worst first, with the exact steps. An empty list is a good answer when nothing serious is left. End with what you think is now the best thing about the game, and the one thing you would still change.
+
+# What you reported
+
+code: 0 findings. Read all 532 lines of change.diff and verified every changed block against round-2/game/index.html.
+  notes: Round-1 findings: (1) Midnight Ball horn-carrier becoming trickster in swapFace — settled: swapFace now prefers guests without the horn and drops the horn on the floor if only the horn-bearer is left. (2) Misleading results headlines — settled: headline() now branches on s.over and whether the player was turned, showing 'Time’s up' for an un-bubbled trickster, 'Too many turnips' for a surviving guest on harvest, and 'The party made it' for a surviving warden at time. (3) Empty 'New look' box on level-up gift levels — settled: results() now filters out level-up gifts into gl before deciding whether to render the card or pluralize its heading. (4) Dead hatbox button and stuck notification dot once the hatbox pool is empty — settled: canBox(), results(), planFind(), openBox(), buyShelf(), cleanSave(), and freeBox() all guard against an empty pool, converting surplus free boxes into 60 buttons. (5) 'Slow seeds' giving ticks/red marks when the player sprouts — settled: parentheses in poof() now keep !slow outside the OR. (6) Twist goal dealt at level 1 — settled: the twist goal now has lv:3 and cleanSave() drops goals above the player's level so load() replaces them. Best thing about the game: the single-file simulation is unusually crisp and honest—real displayed odds and pity guarantees, clean touch/mouse/keyboard controls, solid offline/localStorage fault tolerance, and lively AI deduction that plays well in short bursts. One thing I would still change: in addRound(), the host dry-spell trigger calls freeBox(v,out) and then unconditionally calls L_(out), so if a player has 1 look left in boxPool and already holds 1 unopened free box when the host pity fires, the tally will list both 'Instead of a hatbox +60' and 'A hatbox from the host'; gating L_(out) on the boolean returned by freeBox(v,out) would keep that edge case tidy.
+
+# What was done about it
+
+## code
+- "A hatbox from the host" is listed only when a box was really given: done as suggested.
+- Since round 2: the camera runs a little past every edge of a map and leans toward people near enough to act on, the zoom is unchanged, and the finale was tuned for average players.
