@@ -1,0 +1,16 @@
+{
+ "id": "sorry-about-the-town",
+ "name": "Sorry About the Town",
+ "about": "A small beast, a cardboard town, no brakes",
+ "order": 23,
+ "color": "#8fb565",
+ "card": "Sorry About the Town: A small clumsy beast bumps about in a cardboard village, and nobody is ever hurt. How it is played: tap a house and the beast runs into it. Slide sideways to walk, hold and let go for a big one. Whatever falls knocks over what stands beside it, and in the evening everybody glues it back together. There are 7 places, parts to dress the beast in, and buildings to help with.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-25 at 8e76e5d"
+}
