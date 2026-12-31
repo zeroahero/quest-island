@@ -7,6 +7,8 @@ for (const c of code) try { new Function(c); } catch (e) { bad.push('syntax: ' +
 if (/https?:\/\/|XMLHttpRequest|\bfetch\(|\bimport\(|\beval\(|new Worker/.test(s)) bad.push('reaches outside the page, or uses something the app does not allow');
 if (/\b(alert|confirm|prompt)\(/.test(s)) bad.push('a browser dialog');
 if (!/prefers-reduced-motion/.test(s)) bad.push('reduced motion is gone');
+if (/overflow(-y)?:\s*(auto|scroll)|touch-action:\s*pan-y/.test(s)) bad.push('something scrolls up and down: that stroke belongs to the feed');
+if (!/'pointercancel'[^;]*;?/.test(s)) bad.push('a finger that is taken away is not noticed');
 if (!/<title>[^<]+<\/title>/.test(s)) bad.push('no title');
 const a = s.indexOf('/* SIM'), b = s.indexOf('/* END SIM */');
 if (a < 0 || b < 0) bad.push('the rules are no longer kept apart from the drawing');

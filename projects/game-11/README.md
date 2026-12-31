@@ -8,6 +8,7 @@ Someone dropped Tuesday. Fish the sky for it.
 
 - The whole game is `game/index.html`: one file, no pictures, nothing to install, nothing from the internet. Open it in a browser.
 - The rules sit in the first part of the script, from `/* SIM` to `/* END SIM */`, and run alone in Node.
+- It opens straight into the game: a hand shows the first cast, no words. Nothing is swiped or scrolled up or down, so that stroke is free for the feed.
 - Made for a phone held upright. On a laptop: mouse, or the space bar.
 - Progress is saved in `localStorage`.
 - Quick check: `node projects/game-11/test/check.mjs`

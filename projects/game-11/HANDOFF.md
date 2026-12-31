@@ -1,6 +1,6 @@
 NOT READY
 
-Where it stands on 31 December 2026: finished by its builder and tested to its ending. Left to do: an outside review and its fixes. Gemini has been sent nothing yet.
+Where it stands on 31 December 2026: finished by its builder and tested to its ending. Left to do: the outside review (Gemini, round 1 was sent at commit 3c1faf3) and its fixes. Since then the opening has no words and a swipe up or down is never the game's.
 
 # Fishing for Tuesday (game-11)
 
@@ -22,6 +22,8 @@ Someone dropped Tuesday. Fish the sky for it.
 - The builder's browser bot played through the page itself, with the clock sped up and reloads at awkward moments: 390 x 844 (average player), 1280 x 800 (skilled) and 360 x 640 (careless), each from a new save past the ending, without a page error. Of the last three runs none lost anything but the reel in progress. In an earlier run of about 280 fast reloads the page twice opened as a new game and found the save again at the next reload; the cause was not found and it did not come back. Since then the game looks a second time before it first writes, and takes the longer save (tested with a storage that fails at the start).
 - By real mouse clicks: the panels, calling the first big one, its card, the next sky, and both cards of the ending. The browser bot presses buttons by code, so it cannot see one that is covered.
 - By script: blocked storage, damaged saves, reduced motion, the keyboard, pause and resume, the sound button after a reload.
+- In a copy of the feed with real touches, at 390 x 844 and 360 x 640: a swipe up left the game from the first screen, idle, a button, waiting, a bite, a reel, each of the four menus and beside them, a card and the ending. It came back as it was left. The feed's own two tests of a game (phone and small) passed too. The builder's bot then played the whole game to the ending in the browser once more (390 x 844, no page error).
+- Every page of every menu and the longest cards were measured at the three sizes: nothing is cut off.
 - Pictures of the screens at 390 x 844, 360 x 640 (both with false phone edges of 50 and 140) and 1280 x 800.
 - No person has played it. No reviewer outside the builder has seen it.
 
@@ -54,10 +56,12 @@ One HTML file: styles, markup, then one script inside a single closed function. 
 | Put away, bring back | `pause()`, `resume()` (loop and sound; `pause` saves first) |
 | Silent or not | `muted`; change it with `setMute(true or false)` |
 | Sound button | `#snd` |
-| Nothing to drag, so a flick may change games | `#sheet`, `#card`, `#fin` |
+| A flick may change games | Always and everywhere: `still:()=>true`. Nothing in the game is dragged or scrolls up or down |
 | How it is going | `s.m.fish`, `s.m.beat` (big ones per sky), `s.m.coins`, `s.m.fin`, `SKIES[s.m.sky].n` |
 
 - Saves: `fishing-for-tuesday-1` (progress) and `fishing-for-tuesday-options` (sound, hints already shown). Saved every 5 s of play, after each catch, on closing a panel, when hidden and on leaving.
+- **Swipes.** The game only knows a press, a hold and letting go. When the feed takes the finger (`pointercancel`), or after `pause()`, `drop()` runs: nothing is cast, and a reel stands still until the next touch, with a hand showing it. Lists are cut into pages (`pages`, `turn`: buttons, or a stroke sideways), and cards shrink until they fit.
+- **For the feed:** it takes a finger after 8 px. A thumb that slides 14 px during a long hold therefore breaks off the hold (nothing is lost, the reel waits). For games that are held, a quick stroke would be a better sign than 8 px once the finger has rested a moment.
 - Listeners on `window`: keydown, keyup, blur, resize, pagehide. On `document`: visibilitychange. The keys do nothing while paused.
 - Edges are read from `#edge`. Everything that matters stays 46 px above the bottom one.
 - Short `setTimeout`s: coins after a sale, the small note in a panel. Both are harmless when late.
