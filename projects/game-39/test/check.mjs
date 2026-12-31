@@ -20,6 +20,12 @@ else try {
   const rooms = S.cells.filter(R.isRoom).length;
   if (S.phase !== 'sum') bad.push('the first evening did not end');
   if (rooms < 4) bad.push('only ' + rooms + ' rooms in an evening');
+  /* The Drip, dug as a person does it: hold to the stone, lift, wait a third of a second, tap. Without the wait this proves nothing */
+  const D = R.start(3); D.cells.forEach((q, i) => { if (i < 30 && q.s === 'e') { q.s = 'r'; q.k = i === 1 ? 'lobby' : 'tea'; } }); D.stars = 5; D.w = []; D.prog = []; D.arr = 1e9;
+  const wait = t => { for (let i = 0; i < t * 60; i++) { D.sack = 0; R.step(D, 1 / 60); D.ev.length = 0; } }, q = D.cells[30], stone = q.tr[0];
+  for (let n = 0; n < 4000 && q.n < stone.a * q.N - 1e-6; n++) { if (!D.dig) R.press(D, 30); wait(.1); }
+  R.release(D); wait(.35); for (let n = 0; n < 5; n++) { R.press(D, 30); wait(.05); R.release(D); wait(.3); }
+  if (!stone.d) bad.push('a stone on the sixth floor cannot be cleared by tapping');
   if (!R.mend(JSON.parse(JSON.stringify(S)))) bad.push('a good save was refused');
 } catch (e) { bad.push('rules: ' + e.message); }
 console.log(bad.length ? 'FAILED\n' + bad.join('\n') : 'ok: ' + s.length + ' characters');

@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # The Lawn Must Not Know (game-39)
 
@@ -16,22 +16,26 @@ Build a grand hotel under a perfect lawn.
 
 ## Who has looked at it
 
-- Only the builder's bots and pictures so far. Gemini has not seen it yet. Nobody has played it on a real phone or listened to its sound.
-- A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, and went on next door. It was reloaded about ten times in each run. No page errors, and nothing was lost by a reload.
+- Gemini, 31 December, through AI Studio, on commit 644a72f: one reading of the code and one look at pictures and a sped-up recording. Fifteen findings: twelve real, three partly right. All fifteen were dealt with. It has not seen the version after the fixes.
+- The worst was real: on the sixth floor, The Drip, water ran back between two taps, so no stone there could ever be cleared and **the ending could not be reached**. The builder's bots had hidden it: they lifted and tapped again in the same instant, which no finger can do. The bots now lift, wait and tap. On the old version they never finish; on this one they do. `test/check.mjs` watches it.
+- Also fixed: the owner no longer hears anything on his way in after the doorbell; the judge minds hills only, as she says; the mower stops when it hits a hill, so there is one owner at a time; the hidden "Change" button; a mark for the place chosen with the arrow keys; the whole last row stays shut until the seventh star; an undone press is saved as undone; more kinds of damaged saves; lost things not found yet lie next door; small words stay inside the picture and add up; every tool says what it gives; the people who wait are a thin strip under the grass; darker ground behind the buttons.
+- Nobody has played it on a real phone or listened to its sound.
+- A bot that sends pointer events to the real page, with the clock sped up and human pauses between taps, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, and went on next door. It was reloaded nine or ten times in each run. No page errors, and nothing was lost by a reload.
+- Real touches in real time dug one whole cell on each of the seven floors.
 - Real touches in a copy of the feed, at 390 x 844: a swipe up left the game from the opening, six places in play, the middle of a hold, the three cards, the evening card, the book, the story cards and the last climb. Coming back, everything stood as it was. At 360 x 640 the same for play, the cards, the evening card, the book and the climb.
-- Fifteen damaged or odd saves, and blocked storage: the game opened each time without an error.
+- Twenty-two damaged or odd saves, and blocked storage: the game opened each time without an error.
 
 ## How long it is
 
-Whole games by simulated players, with a few seconds counted for every card. All of 57 reached the ending:
+Whole games by simulated players, with a few seconds counted for every card. All 36 reached the ending:
 
-| Player | Time to the ending | Found out |
-| --- | --- | --- |
-| Skilled | 31 to 40 minutes | hardly ever |
-| Average | 31 to 39 minutes | 0 to 2 times |
-| Careless | 43 to 65 minutes | about 50 times |
+| Player | Time to the ending |
+| --- | --- |
+| Skilled | 33 to 40 minutes |
+| Average | 28 to 40 minutes |
+| Careless | 49 to 73 minutes |
 
-One that never looks up had not finished after 100 minutes. In the runs where it was measured, the longest wait for a reward other than buttons in the earth was under 45 seconds. These bots read the owner's mood as a number; real people will take longer.
+These bots read the owner's mood as a number; real people will take longer.
 
 ## What is still weak or broken
 
@@ -49,6 +53,8 @@ One that never looks up had not finished after 100 minutes. In the runs where it
 - The first-time hints are a drawn hand, never sentences.
 - `box` must win over the end of the evening in the same step, or the ending is lost. `step` and `mend` both look after that.
 - An evening never starts by itself.
+- In The Drip, water never runs back past a root or stone that was reached.
+- Test bots must wait between lifting and tapping.
 
 ## Notes for moving it into the app
 
