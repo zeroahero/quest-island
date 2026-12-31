@@ -1,7 +1,7 @@
 # The little room: notes for Claude
 
 A cosy talking game played inside Claude, for people who want to talk about their life.
-Read README.md first for how it plays. This file is how to work on it.
+Read THE-LITTLE-ROOM.md first for how it plays. README.md is the front page for visitors. This file is how to work on it.
 
 ## Working with the owner
 - Write short, plain, friendly replies. Avoid technical words.
@@ -15,7 +15,7 @@ Read README.md first for how it plays. This file is how to work on it.
 2. Run `node build.mjs`, then `npm test`. All tests must pass.
 3. Look at pictures of the changed screens: a phone (390x844), a small phone (360x640),
    an open foldable in dark mode (738x870), and with the keyboard up.
-4. Commit `worker.js` together with `src/`. Update README.md if the game plays differently.
+4. Commit `worker.js` together with `src/`. Update THE-LITTLE-ROOM.md if the game plays differently.
 5. After pushing `main`, check that the Cloudflare build passed. It sometimes shows
    a failure and then passes on its own a few seconds later, so look twice.
 
@@ -173,7 +173,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - On a computer every game fills the window from side to side (the owner's choice, 31 Dec 2026), never a phone-shaped strip in the middle. The `-desk` tests check it.
 - The big play button belongs to a game's first scene only. A game they have begun waits just as they left it, with "Keep playing".
 - Behind everything is the sky color (`--sky`), so nothing can flash white. The names hide while a room changes (`going`).
-- Each game is one folder in `games/`, found by its `game.json`. See `games/README.md`. Never keep a list of games elsewhere.
+- Each game is one folder in `games/`, found by its `game.json`. See `games/README.md`. Never keep a list of games by hand: after a game comes in or changes, `node games/readmes.mjs` writes `games/INDEX.md` and each game's README.
 - A finished one-file game comes in with `node games/bring.mjs N`, and again for each newer copy (`games/README.md`). Only `own.json`, `own.js` and `own.css` in its folder are
   written by hand. Fix a fault in the game itself on its own branch, never in the files that `bring.mjs` writes.
 - Only the picture of the first game after the room travels with the opening page. The others come when they are one swipe away or the favorites open (`picture` in `feed/feed.js`).
@@ -210,7 +210,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - The hourly clean-up of answers (`sweep` in `src/homes.js`) must never delete a home.
 - Never get around Claude's permission questions in a hidden way.
 - If what is stored or shown to Claude changes, update the privacy wording in the welcome
-  (`src/index.html`), the start page (`src/server.js`) and README.md.
+  (`src/index.html`), the start page (`src/server.js`) and THE-LITTLE-ROOM.md.
 
 ## Projects being got ready for the game
 - Each one is on its own branch, `game-N`, in `projects/game-N/`, with a `HANDOFF.md`. It never goes to `main` from there:

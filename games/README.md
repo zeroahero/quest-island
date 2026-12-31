@@ -7,6 +7,7 @@ favorites, the tests and what Claude is told all come from each folder's `game.j
 2. Put in `game.json`, the page, the style, the code and a peek picture (a JPEG, upright, about 25 KB).
 3. Keep every licence the game needs in the folder, and a short `notes.md` for the next person.
 4. Run `node build.mjs`, then `npm test`, and swipe to it. `tests/every.mjs` plays every game it finds.
+5. Run `node games/readmes.mjs`. It writes the README in the game's folder and [the list of all games](INDEX.md). Don't change those by hand.
 
 ## game.json
 
@@ -48,6 +49,7 @@ A game made as a page of its own (`projects/game-N/game/index.html` on the branc
 node games/bring.mjs 3 --new wickling-hollow     only the first time: a first draft of own.json and own.js, to finish by hand
 node games/bring.mjs 3                           about 5 seconds, the peek picture included
 node build.mjs && npm test
+node games/readmes.mjs                           its page and the list of all games
 ```
 
 It needs a `HANDOFF.md` that starts with READY. To look at one before that: `node games/bring.mjs 3 --trial --to /some/folder`, then

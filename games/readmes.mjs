@@ -1,0 +1,20 @@
+// Writes the README.md in every game's folder, and INDEX.md with all of them. Run it after a game came in or changed: node games/readmes.mjs
+//   --check   writes nothing, and says what is missing or out of date
+// Everything in them comes from game.json and, for a game made on its own branch, from the README.md there. So don't change these pages by hand.
+import {readFileSync,writeFileSync,existsSync,readdirSync} from 'node:fs';import {execFileSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
+const HERE=new URL('./',import.meta.url),check=process.argv.includes('--check'),text=u=>existsSync(u)?readFileSync(u,'utf8'):'',git=(...a)=>{try{return execFileSync('git',a,{cwd:fileURLToPath(HERE),encoding:'utf8',stdio:['ignore','pipe','ignore']})}catch{return ''}},SITE='https://github.com/zeroahero/quest-island/tree/';
+const NOTE='<!-- Written by games/readmes.mjs. Change game.json or the README on the game’s own branch, not this page. -->';
+const games=readdirSync(HERE,{withFileTypes:true}).filter(x=>x.isDirectory()&&existsSync(new URL(x.name+'/game.json',HERE))).map(x=>({dir:x.name,...JSON.parse(text(new URL(x.name+'/game.json',HERE)))})).sort((a,b)=>a.order-b.order);
+const from=g=>/^(game-(\d+))(?: at (\w+))?/.exec(g.from||'')||[],need=[...new Set(games.map(g=>from(g)[1]).filter(Boolean))];
+if(need.length)git('fetch','-q','--depth','1','--filter=blob:limit=60k','origin',...need.map(b=>`+refs/heads/${b}:refs/remotes/origin/${b}`));
+/* one bold paragraph of the README on the branch, such as "How it plays" */
+const part=(s,k)=>new RegExp(`^\\*\\*${k}:\\*\\*\\s*(.+(?:\\n(?![\\n#*-]).+)*)`,'m').exec(s)?.[1].replace(/\n/g,' ').trim()||'';
+let wrong=0;const put=(u,s)=>{if(text(u)===s)return;if(check){wrong++;console.log('out of date: '+fileURLToPath(u).slice(fileURLToPath(HERE).length));return}writeFileSync(u,s)};
+for(const g of games){const [,branch,n,at]=from(g),src=branch?git('show',`origin/${branch}:projects/${branch}/README.md`):'';if(branch&&!src){wrong++;console.log(`${g.id}: no README on ${branch}. Its page was left as it is`);g.n=+n;continue}g.n=+n||0;
+ const line=src.split('\n').find(l=>l.trim()&&!/^[#*<-]/.test(l))||'',how=part(src,'How it plays'),inIt=part(src,'In it'),up=s=>s&&s[0].toUpperCase()+s.slice(1);
+ const has=f=>existsSync(new URL(`${g.dir}/${f}`,HERE)),files=g.home?['Its code is in [`src/`](../../src), and [how it works](../../THE-LITTLE-ROOM.md) has a page of its own.']:branch?[`- Made on the branch [\`${branch}\`](${SITE}${branch}/projects/${branch}), which has the finished game as one file, how to test it, and what is still weak. This copy was taken${at?` at \`${at}\``:' from there'}.`,'- Written by hand here: `own.json`, `own.js`'+(has('own.css')?' and `own.css`':'')+'. The rest is made by [`bring.mjs`](../README.md).']:['- Its files are kept in this folder.'];
+ if(has('notes.md'))files.push('- [Notes for whoever changes it](notes.md)');if(has('licences'))files.push('- [Licences](licences)');
+ put(new URL(g.dir+'/README.md',HERE),`${NOTE}\n\n# ${g.name}\n\n${line||g.about+(/[.!?]$/.test(g.about)?'':'.')}\n\n<img src="${g.peek}" alt="${g.name}" width="220">\n\n${how?`**How it plays:** ${up(how)}\n\n${inIt?`**In it:** ${up(inIt)}\n\n`:''}`:g.card?g.card+'\n\n':''}${n?`Game number ${n}. `:''}Place ${g.order} in the feed.\n\n${files.join('\n')}\n\n[All games](../INDEX.md)\n`)}
+const row=g=>`| ${g.n||''} | [${g.name}](${g.dir}/README.md) | ${g.about.replace(/\|/g,'/')} | ${g.order} | ${from(g)[1]?`[\`${from(g)[1]}\`](${SITE}${from(g)[1]}/projects/${from(g)[1]})`:''} |`,by=[...games].sort((a,b)=>(a.n||1e4+a.order)-(b.n||1e4+b.order));
+put(new URL('INDEX.md',HERE),`${NOTE}\n\n# All ${games.length} games\n\nThe number is the one a game was made under. The place is where it comes up in the feed. Games without a number were not made on a branch of that kind.\n\n| Number | Name | What it is | Place | Made on |\n| ---: | --- | --- | ---: | --- |\n${by.map(row).join('\n')}\n`);
+console.log(check?wrong?`${wrong} to put right. Run: node games/readmes.mjs`:'All pages are up to date':`${games.length} games`);process.exit(check&&wrong?1:0);
