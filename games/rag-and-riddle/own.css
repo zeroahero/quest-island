@@ -1,2 +1,7 @@
 /* the ground behind Claude's box gets dark together with the rest when a card is open */
 .the-page:has(#sheet:not([hidden]))~.page-back{filter:brightness(.42) saturate(.8)}
+/* the last lines and "Save this look" can be scrolled clear of the button under them */
+#reveal .ls{padding-bottom:calc(80px + var(--page-bottom))}#podium .ls{padding-bottom:calc(92px + var(--page-bottom))}
+#vote>*{flex:none}
+/* on a short screen everything gives room to the board */
+@container page (max-height:600px){#style .rule{display:none}#tools{gap:2px;padding:0 4px}#tools .tl{min-width:40px}}

@@ -9,5 +9,12 @@
   "save",
   "S",
   "s"
+ ],
+ "patches": [
+  {
+   "find": "f=e.k==='final';",
+   "put": "f=e.k==='final'&&!s.long;",
+   "why": "in the Long night the sixth night was called the last, and it isn't"
+  }
  ]
 }
