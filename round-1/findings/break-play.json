@@ -1,0 +1,64 @@
+{
+ "reviewer": "break-play",
+ "summary": "Played Cork and Key on phone (Chromium and WebKit) and laptop (1280x800), reaching Shelf 1's first three opponents (Pip Squeak, Colonel Crumb, and Bib and Bob) plus all hub sheets (Kit, Dares, Looks), Pause, reload, resize, and app-switch flows. Did not reach the Shelf 1 boss (Jack-in-the-Box), Shelves 2-5, or a natural defeat screen.",
+ "notes": "First 3 minutes on phone (ordered): (1) Expected a title screen or opening prompt, but landed directly on a victory dialog ('Pip Squeak is wound down!') with 70 buttons, a new Jar lid, a NIGHT LIGHTS matchbox, and 3 Dares already completed without touching the screen—immediately unsure why I had already won. (2) Understood to tap 'Carry it' (switched to 'Carried') and tap the matchbox (opened to 'Old rust (fine)', though I was briefly unsure whether that was a hat or paint until checking Looks page 2), then tapped 'Back to the shelves'. (3) On the shelves hub, the five-shelf progression and bottom bar (Kit, Dares, Duel Colonel Crumb, Looks) were immediately clear; opening Dares left me briefly unsure how to 'hop' since I had already equipped Jar lid over my starting Hop trick. (4) Tapping 'Duel Colonel Crumb' showed a clear habit/reward card; once the duel began, the pulsing hand icon on the floor showed me to tap to move, and I first felt I had done well when my toy ran cleanly behind cover and automatically fired corks at Crumb while I dodged his marble shot (though I was still unsure what the bottom spring bar did or that holding my finger down charges a stronger shot until I later opened Pause). Reach: played Pip Squeak (initial + rematch), Colonel Crumb, and Bib and Bob (2v2); inspected all 4 Kit tabs (Popper p1-2, Trick, Spring, Feet), Dares, Looks p1-2, Pause, mute persistence, leave/return, reload, and mid-duel phone/laptop resize. Did not reach Shelf 1's 4th opponent, Shelves 2-5, or a loss screen.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Initial boot / First duel & Shelf 1 duels",
+   "line": null,
+   "title": "Game auto-starts the first duel with no start screen, and standing completely still beats the first three opponents with zero input",
+   "scenario": "Open the game fresh on phone (Chromium or WebKit) or laptop and do not touch the screen for ~20-25 seconds (or wait during a slow initial load). You see the 'Pip Squeak is wound down!' victory modal with 'No round lost +6', 70-115 buttons, and 2-3 Dares already completed without ever playing. Repeating this with zero input on a Pip Squeak rematch wins 2-0 in ~24 seconds (+22 buttons and a matchbox every time), and standing still with zero input also beats Colonel Crumb 2-0 ('No round lost +6') and takes Round 1 plus almost all of Round 2 against Bib and Bob. Expected: a title or 'Tap to start' gate before the first duel begins, and opponents that punish standing completely still so the player actually has to play to win.",
+   "pictures": [
+    "break-play-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Duel HUD (laptop 1280x800)",
+   "line": null,
+   "title": "Wind-up spring bar and 'Wound up!' meter are completely missing on laptop",
+   "scenario": "Start any duel on laptop (1280x800) and fight until your shot charges, or resize a live phone duel to laptop. On phone (390x844), a prominent horizontal coil-spring bar sits below the arena and displays 'Wound up!' when charged. On laptop (1280x800), the arena extends nearly to the bottom of the viewport and the spring bar / 'Wound up!' indicator disappears completely (only the Hop/Trick button appears to the right of the arena and a subtle ring under the toy's feet). Expected: the spring meter should remain visible on laptop (for example beside the arena above or opposite the Trick button) so laptop players have the same feedback and can read Spring upgrades.",
+   "pictures": [
+    "break-play-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Duel Pause overlay (phone & laptop)",
+   "line": null,
+   "title": "Pressing Escape pauses a duel, but pressing Escape again does not resume",
+   "scenario": "During a duel on laptop (or with a keyboard), press Escape once: the 'Paused' modal opens. Press Escape a second time: nothing happens, and the game stays paused until you click/tap 'Carry on'. By contrast, Escape cleanly closes Kit, Dares, and Looks modals. Expected: pressing Escape while paused should close the Pause modal and resume the duel.",
+   "pictures": [
+    "break-play-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Duel arena (laptop keyboard play)",
+   "line": null,
+   "title": "Tap-to-move tutorial hand never dismisses when moving with keyboard",
+   "scenario": "Start a duel on laptop and move/act using the keyboard (ArrowLeft/ArrowRight and Space) without clicking the floor. Your toy hops, runs, and damages Colonel Crumb, but the large pulsing hand-tap tutorial icon remains stuck over the arena on top of cover and shot lines. Expected: any movement input (including Arrow keys or Space) should dismiss the tap-to-move hand hint.",
+   "pictures": [
+    "break-play-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Your kit modal (phone 390x844)",
+   "line": null,
+   "title": "Kit tab bar and Close button jump vertically by 200+ px when switching tabs or pages",
+   "scenario": "On phone (390x844), open 'Kit' and switch across Popper page 1, Popper page 2, Trick, Spring, and Feet. Because the bottom-anchored sheet resizes to fit each tab's item count, the tab bar jumps from y=162 (Trick) and y=193 (Popper p1) down to y=271 (Spring) and y=376 (Popper p2 and Feet), and the Close (X) button jumps from y=91 down to y=305. Expected: a fixed modal height (or top-anchored header/tabs) so tabs and the Close button stay under the player's thumb while browsing.",
+   "pictures": [
+    "break-play-5.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Duel controls & Pause screen",
+   "line": null,
+   "title": "Hold-to-charge shot and keyboard controls are only explained inside Pause, and WASD does not move",
+   "scenario": "Play a duel on phone or laptop without opening Pause: there is no on-screen hint that holding a finger/mouse down (or Shift) saves up a stronger shot, nor that Arrow keys and Space work on laptop—both are only mentioned inside the Pause dialog. Pressing W/A/S/D during a laptop duel does not move the toy. Expected: surface the hold-to-charge mechanic during play or on the first pre-duel card, and consider supporting WASD alongside Arrow keys on laptop."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Reviewed all 7 sent staged pictures (staged-1 through staged-7) and captured live screenshots on both upright phone (390x844) and laptop (1280x800) across live duels, shelves, pre-duel, victory/matchbox, pause, Kit, Dares, Looks, and the staged ending sequence. Did not see a separate title/start screen (the game launches straight into Pip Squeak's duel, which auto-resolved during startup), the defeat/loss modal, between-round banners, the Kit Feet tab / Popper page 2, or the ending sequence on laptop.",
+ "notes": "Three changes that would lift the look the most:\n1. Give laptop duels (1280x800) the spring charge bar (either by sizing the arena slightly shorter so the spring bar and Hop sit below it as on phone, or by placing a vertical/compact spring gauge in the side gutter opposite Hop) and clean up the 'Wound up!' state by giving the label its own clean badge or placing it beside/above the coils so it never collides with the spring lines.\n2. Polish the attic shelves and framing: clip or scale the carousel silhouette on 'The bath and the books' so it stays inside the wooden shelf frame without colliding with its neighbors, brighten the locked shelf title pills for legible contrast, and replace one of the duplicate crescent moons in the laptop attic windows with stars or a branch/cloud so the night sky feels handcrafted.\n3. Give the ending celebration (staged-6) breathing room by spreading or staggering the foreground toys around Old Brass into a clean, readable group portrait so the emotional payoff of the whole game looks as composed as the rest of its storybook art.\n\nScreens seen:\n- Live Phone (390x844) & Laptop (1280x800): Live duel against Colonel Crumb ('Go!', movement, firing, wound-up state), Pause modal, Victory & Matchbox modal (closed and opened, Pip Squeak), Attic Shelves / Overworld, Pre-Duel opponent modal (Colonel Crumb), Your Kit modal (Popper, Trick, Spring tabs), Dares modal, Looks modal (Hats on phone & laptop; Paint page 2 on laptop).\n- Sent Staged Pictures: Duels with Penny, Waddle, Bib and Bob, Professor Tock, Old Puffer, Merry-Go (with 'Dare done! +20 buttons' toast), Mother Nesta, and Old Brass (staged-1 to staged-4); Professor Tock pre-duel and victory/matchbox modals (staged-5); Ending sequence two panels (staged-6); Mid-progress laptop shelves (staged-7).\n\nScreens not seen:\n- Title/splash screen (if any; game booted straight into Pip Squeak's duel which auto-resolved during browser load).\n- Defeat / Loss modal.\n- Between-rounds banner ('Round won' / 'Round lost').\n- Kit 'Feet' tab and page 2 of 'Popper'.\n- Live laptop layout of the ending sequence.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Live duel on laptop (1280x800)",
+   "line": null,
+   "title": "Spring charge bar is completely missing on laptop during duels",
+   "scenario": "Bottom of the screen and side gutters during a live duel at 1280x800 (open any duel on laptop and stand still to wind up). On upright phone, a prominent cream coiled-spring bar sits below the arena beside the Hop button; on laptop, the arena stretches to the bottom edge of the 800px viewport, Hop moves into the lower-right gutter, and the spring bar disappears entirely. Laptop players lose their main wind-up gauge even though the Pause screen explains holding to charge stronger shots and an entire Spring tab in Your Kit modifies spring behavior, leaving only a thin ring around the toy's feet.",
+   "pictures": [
+    "visual-look-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Attic shelves on phone (390x844)",
+   "line": null,
+   "title": "Carousel silhouette overflows the right shelf border and collides with neighboring silhouettes",
+   "scenario": "Second shelf from the top ('The bath and the books'), right side, on phone (390x844). Open the shelves screen on a phone before unlocking shelf 4. The wide merry-go-round silhouette pokes past the right wooden bookcase frame all the way to the screen edge and merges into the adjacent twin silhouettes (whose '?' floats in the narrow gap between them). On an otherwise crisp, handcrafted wooden shelf screen, this overflow makes the locked roster look cramped and unfinished.",
+   "pictures": [
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Attic shelves (phone and laptop)",
+   "line": null,
+   "title": "Locked shelf title badges have very low contrast and are hard to read",
+   "scenario": "Top-left corner of every locked shelf ('The top shelf', 'The bath and the books', 'The dolls' house', 'The toy chest') on both phone (390x844) and laptop (1280x800). Dark charcoal text sits inside a heavily dimmed grey pill over dark navy, teal, and plum backgrounds. Players have to squint to read upcoming shelf names, muting the sense of progression up the attic.",
+   "pictures": [
+    "visual-look-2.png",
+    "visual-look-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Live duel on phone (390x844) & staged-4.png",
+   "line": null,
+   "title": "'Wound up!' text overlaps directly across the coiled spring graphic",
+   "scenario": "Bottom-left spring gauge bar on phone once the spring reaches full charge (stand still in any duel on phone until full). The bold 'Wound up!' label is drawn straight over the dark-outlined yellow zig-zag coils with only a thin white halo, so the coil peaks and valleys poke out above and below every letter. That visual clutter muddies the key 'charged shot ready' cue right when a player needs to read it at a glance.",
+   "pictures": [
+    "visual-look-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Ending sequence (staged-6.png)",
+   "line": null,
+   "title": "Foreground toys pile on top of each other around Old Brass in the ending scene",
+   "scenario": "Lower half of both ending panels in staged-6.png, immediately to the left and right of Old Brass. The flanking toys (mouse, propeller toy, wind-up keys, moth, penguin/bell) are packed tightly on top of one another with overlapping keys and limbs, turning several characters into tangled clusters right at the game's emotional climax.",
+   "pictures": [
+    "visual-look-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Attic background on laptop (1280x800)",
+   "line": null,
+   "title": "Both laptop attic windows show the exact same crescent moon simultaneously",
+   "scenario": "Left and right circular attic windows flanking the main column on laptop (1280x800) on both the shelves and duel screens (with a third crescent moon also visible inside 'The top shelf' behind Old Brass). Seeing two identical moons in two windows on the same wall reads immediately as a mirrored/copied asset, slightly breaking the storybook attic atmosphere.",
+   "pictures": [
+    "visual-look-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Late-game duels (staged-4.png, staged-2.png)",
+   "line": null,
+   "title": "Floating damage numbers and chess '!' warnings get obscured by sprites and lack contrast",
+   "scenario": "In staged-4.png (right panel, Old Brass), the floating hit number over the player toy's head sits in small dark text directly over the toy's hat/body with weak contrast; in staged-2.png (right panel, Professor Tock), a yellow '!' hazard tile sits directly beneath Tock's feet so the exclamation mark is half-covered. In busy late-game duels, hit feedback and floor telegraphs become harder to read at a glance.",
+   "pictures": [
+    "visual-look-6.png",
+    "visual-look-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Boss duel top HUD (staged-4.png)",
+   "line": null,
+   "title": "Boss phase wind-up keys squish unevenly when the boss name is wider",
+   "scenario": "Center of the top HUD bar in staged-4.png, comparing the right panel ('Old Brass') with the left panel ('Nesta'). Because 'Old Brass' is wider than 'Nesta', the two small brass key icons between the health bars get compressed noticeably smaller and flatter, making phase indicators harder to read and giving boss HUDs inconsistent proportions.",
+   "pictures": [
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Your kit modal on laptop (1280x800)",
+   "line": null,
+   "title": "Kit modal header and tab bar jump vertically when switching between tabs of different lengths",
+   "scenario": "Top half of the 'Your kit' modal on laptop (open Kit from the shelves and switch from 'Popper' or 'Trick' to 'Spring'). Because the bottom-anchored sheet resizes to its content height, the 'Your kit' heading and tab buttons drop roughly 100px when opening the shorter Spring tab, which feels jumpy and can cause misclicks when browsing tabs quickly.",
+   "pictures": [
+    "visual-look-8.png"
+   ]
+  }
+ ]
+}

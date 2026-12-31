@@ -1,0 +1,62 @@
+{
+ "reviewer": "code",
+ "summary": "Read all 1,062 lines of game/index.html (CSS, HTML, SIM rules, rendering, audio, input, UI sheets, saves, ending, and loop) plus files/README.md and files/HANDOFF.md; did not inspect pictures/ or tools/look.py.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 108,
+   "title": "Second wind can be bought for 120 buttons even though it is Miss Moth's prize",
+   "scenario": "G.second (line 108) has price: 120, while Miss Moth in RIV (line 407) also has prize: 'second'. In the Kit sheet (line 993), Second wind is offered for 120 buttons from the start. If a player buys it before reaching Miss Moth, Miss Moth's duel card (line 987) still promises 'Win their second wind.', and beating her in settle() (line 490) checks !m.own[r.prize], awarding no prize and no refund for the 120 buttons spent."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 1052,
+   "title": "A touch on the trick button that turns into a swipe up still fires the trick",
+   "scenario": "The #trick button listens on pointerdown (line 1052) and immediately calls doTrick() with no vertical-drag or pointercancel guard. Because the trick button sits at the bottom right where a thumb naturally begins a swipe up to leave the game in a feed, starting a swipe up there immediately activates the trick (leaping with Hop, spending the 4.5-8s cooldown, and un-pausing the first duel via started()), breaking the rule that a touch turning into a swipe must do no harm."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 303,
+   "title": "Golden key drains the spring while running instead of winding it",
+   "scenario": "G.gold (line 109) describes the Golden key as 'Winds a little even while you run.' and sets walk: 9, but T.DRAIN (line 81) is 10.5. In move() (line 303), running subtracts T.DRAIN * dt * m (with m = 1 for both tap-to-run and keyboard movement) and then adds a.sp.walk * dt, yielding a net -1.5/s drain. The spring still runs down while running instead of winding."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 305,
+   "title": "Oil pickup still drains the spring while running",
+   "scenario": "PICKS.oil (line 334) promises 'Never runs down for 4 seconds', but if(a.oil>0)a.spr=a.cap (line 305) is placed inside the standing-still else branch of move() rather than after the if(mv)/else block. While running with Oil active, the spring still drains at full speed (10.5/s) and loses the wound-up state until the player stops moving."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 748,
+   "title": "Toy damage counter v.lost never increases, so hats never come off and cog holes never appear",
+   "scenario": "vis() initializes v.lost to 0, seeToy() (line 748) only decreases it on heal (if(L<v.lost)v.lost=Math.max(0,L)), and events() case 'hit' (line 907) checks v.lost===0 to spawn a flying hat particle when e.parts>0 but never increments v.lost. As a result, v.lost stays 0 for every toy: no toy ever loses its hat or shows the damaged-tin cog hole (hole() requires p.lost>=2), and every quarter-bar of damage the player takes spawns another flying copy of their hat while the hat stays on their head."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 890,
+   "title": "Floor tap tutorial prompt never clears for keyboard players",
+   "scenario": "In teach() (lines 890-892), the run and dodge prompts only mark m.seen.run and m.seen.dodge complete when me.nav is set. Moving with arrow keys or WASD sets I.mx/I.my directly and clears a.nav = null in steer() (line 283), so a laptop player using the keyboard has the pulsing ring and pointing finger stuck at (112, 330) on the floor indefinitely unless they click the floor with the mouse."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 879,
+   "title": "Escape pauses a duel but cannot unpause it",
+   "scenario": "Pressing Escape or P during a duel opens the Pause sheet via openPause() (line 1002), which calls sheet('Paused', ..., 0) without a .x close button. When a sheet is open, onKey() (line 879) handles Escape by clicking $('sheet').querySelector('.x'), which is null on Pause, so pressing Escape again does nothing and keyboard players must click 'Carry on'."
+  },
+  {
+   "severity": "nit",
+   "file": "game/index.html",
+   "line": 1021,
+   "title": "Pressing and holding the ending prompt box itself does not wind Old Brass",
+   "scenario": "On step 2 of the ending ('Press and hold to wind him up.'), finDown() is only triggered by pointerdown on the canvas #c (line 1051) or Space/Enter (line 878). The #fin prompt overlay sits above #c at z-index 45 without pointer-events: none, so holding directly on the prompt box does not wind Old Brass."
+  }
+ ]
+}
