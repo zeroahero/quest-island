@@ -1,0 +1,77 @@
+{
+ "reviewer": "break-play",
+ "summary": "Played Wake the Quiet on an upright phone (Chromium and WebKit) and a laptop through all 7 quests of Puddle Green, woke Old Mumble, claimed the Long Harp reward, and rode the tram to Clatter Quay (Level 11, 2,485 brass), testing out-of-order exploration, menus, Madge's stall, left-handed HUD, respec, reset, tab switching, resizing, and reloads. Did not reach Saltglass Flats, Murk Cellar, Frost Belfry, Ember Works, or The Hush, nor the 3-loss boss helper trigger.",
+ "notes": "1. On first launch on phone, I saw a top-left quest ('Wake Mufflets'), a blue arrow pointing up toward purple creatures, and a banner saying 'Drag anywhere to move. You play on your own when something is close,' so I thought I was meant to drag upward to fight the purple creatures and tap 'Drum roll' / 'Dodge'. 2. I was immediately unsure because before I touched anything, the quest was already at 4/5 with coins and XP ticking up on their own from an orange-hatted drummer (Nettle), and after one short upward drag I jumped straight to Level 2 with 'Open the humming box' and a red '3' menu badge before really doing the first quest. 3. I was unsure again when I paused to read the screen, got knocked out, and suddenly appeared back south of the puddle at full HP (I had missed the brief knockout banner), and when I spent all 12 Grow points and saw both disabled buttons on every stat turn into '+1' and '+1'. 4. I first felt I had done well when I pushed past the puddle and Mufflets with Drum roll, reached the humming box, and popped out the Reed Flute ('Note birds that chase for you') with a '+62 brass' celebration and switched to its Flock skill.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Puddle Green — opening screen & camp",
+   "line": null,
+   "title": "NPC busker Nettle and initial spawn range complete the first quest and later combat quests while the player does nothing",
+   "scenario": "Steps: Open a fresh game (or tap More -> Start over -> Erase and restart) and do not touch any control for 10 seconds. Later, once on Quest 3 ('Wake Lintlings 0 / 8'), stand still in camp south of Bettle without moving. What I saw: Because the player initially spawns on the bridge within auto-attack range and Nettle immediately roams around waking Mufflets while crediting every kill, brass, XP, mastery, Book entry, and Goal directly to the player, within 10 seconds of zero input Quest 1 ('Wake Mufflets 0 / 5') finishes itself, the player reaches Level 2 with 110 brass and 3 Grow points, and the quest advances to 'Open the humming box' while the onboarding banner still says 'Drag anywhere to move.' Later, 'Wake Lintlings 0 / 8' also completed 8/8 and advanced to 'Stand by the bell' while standing AFK in camp. What I expected: A brand-new player should start safely out of combat range, and NPC buskers should not complete the player's quests or level them up before they have even moved.",
+   "pictures": [
+    "break-play-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Clatter Quay — arrival HUD",
+   "line": null,
+   "title": "Island arrival title overlaps directly on top of the 'A lost instrument is humming nearby' toast",
+   "scenario": "Steps: Wake Old Mumble on Puddle Green, open Map, click 'Ride the tram' to travel to Clatter Quay, and wait ~2 seconds after arriving. What I saw: The large centered white title 'Clatter Quay / Planks over the tide. Waves sweep across' renders directly on top of the light-blue 'A lost instrument is humming nearby' notification pill, making the notification unreadable. What I expected: The island arrival title and event toast should be vertically separated or queued so they never draw on top of each other.",
+   "pictures": [
+    "break-play-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Menu — Grow tab",
+   "line": null,
+   "title": "Disabled bulk-spend buttons show duplicate '+1' and '+1' labels when 0 points remain",
+   "scenario": "Steps: Open Menu -> Grow when you have 0 unspent points (either at Level 1 before leveling up, or after spending all available points). What I saw: Every stat card (Strike, Voice, Heart, Feet, Tempo) shows two identical disabled '+1' and '+1' buttons side by side instead of '+1' and '+10'. (When fewer than 10 points remain, e.g. 6, the second button visually shows '+6' while its accessible button name still says 'Add 10 to Strike'.) What I expected: The second button should stay labeled '+10' when disabled at 0 points (and match its accessible label to the displayed amount when active).",
+   "pictures": [
+    "break-play-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Puddle Green — combat on phone (390x844)",
+   "line": null,
+   "title": "NPC speech bubbles clip off the left edge of the phone screen",
+   "scenario": "Steps: Play on an upright phone (390x844) and fight near the center clearing while Nettle is on the left side of the path. What I saw: When Nettle says 'Mind the ground when it glows.', the speech bubble extends past the left edge of the screen, clipping the left border and the 'M' in 'Mind'. What I expected: World-space speech bubbles should clamp within the visible viewport margins so text is never cut off.",
+   "pictures": [
+    "break-play-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Puddle Green — Old Mumble's arena",
+   "line": null,
+   "title": "Approaching Old Mumble before Quest 7 gives no explanation why he cannot be woken",
+   "scenario": "Steps: While still on Quest 2 ('Open the humming box'), ignore the box and follow the northeast path all the way to the northern clearing where Old Mumble sleeps; walk right up to him and use Drum roll and Rimshot. What I saw: Old Mumble stays silently asleep and takes no damage, with no message, tooltip, or visual cue explaining why. What I expected: A brief line or icon when approaching or hitting him early (for example, that he is too deeply asleep until the rest of the island wakes up) so curious explorers know he is quest-gated rather than unresponsive.",
+   "pictures": [
+    "break-play-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Puddle Green — opening screen on laptop (1280x800)",
+   "line": null,
+   "title": "Opening movement tutorial on laptop only mentions touch dragging and omits keyboard controls",
+   "scenario": "Steps: Start a fresh game on a laptop (1280x800, mouse and keyboard). What I saw: The onboarding banner reads 'Drag anywhere to move. You play on your own when something is close.' without mentioning WASD/arrow keys, Space to dodge, J/K for skills, or M for the menu (which are only listed inside More -> How to play). What I expected: On a laptop/desktop viewport without touch, the opening hint should mention WASD or arrow keys so keyboard players know they do not have to drag with a mouse.",
+   "pictures": [
+    "break-play-6.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Gameplay HUD — skill button (Kettle Pipes)",
+   "line": null,
+   "title": "Skill label 'Low drone' touches the circular button border",
+   "scenario": "Steps: Buy and equip Kettle Pipes from Madge's stall and look at the circular skill button in the HUD (tested in both right-side and left-side button layouts on 390x844 phone). What I saw: The text 'Low drone' runs edge-to-edge and touches the green circular outline on both sides. What I expected: Slightly smaller font size or two-line wrapping (like 'Long string') so skill labels sit cleanly inside the circle with padding.",
+   "pictures": [
+    "break-play-7.png"
+   ]
+  }
+ ]
+}

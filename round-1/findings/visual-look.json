@@ -1,0 +1,99 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Seen live on phone (390x844) and laptop (1280x800): Puddle Green gameplay, combat, skills, dodge, level-up burst, humming box instrument modal, left-handed HUD, all six menu tabs (Grow, Play/Instruments and Madge's stall, Map, Book, Goals, More) and the reset confirmation; also reviewed staged captures of Saltglass Flats, Murk Cellar, The Long Rest boss fight and victory/gift modals, Welcome Back modal, endless stage, and the ending celebration. Not seen live: Clatter Quay, Frost Belfry, Ember Works, the other six boss arenas, and defeat/respawn screens.",
+ "notes": "Overall the game already has a warm, coherent storybook identity with crisp vector art, charming silhouettes, and joyful level-up/celebration moments. Three changes would lift the look the most: (1) Make the laptop 1280x800 presentation feel native instead of a phone strip in a dark void—expand the world camera across the viewport (or frame the playfield cleanly with side panels/keyboard keycaps) and adapt tutorial copy and button hints for keyboard/mouse; (2) Give transient HUD overlays stricter zones and backing—cap stacked toasts to one or two with a queue, clamp floating damage numbers inside the viewport, put the streak counter in a matching dark pill, and give island arrival titles a dedicated band/scrim so they never collide with quest cards or NPC labels; (3) Polish micro-typography and disabled button contrast across the menus—widen the Close pill, nudge tab/HUD notification badges clear of text and screen edges, fix the duplicate '+1/+1' disabled Grow buttons, and raise text contrast on unaffordable shop/upgrade buttons.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Laptop 1280x800 gameplay and menus",
+   "line": null,
+   "title": "Laptop viewport is pillarboxed into a narrow phone column with 61% empty dark void and phone-only prompts",
+   "scenario": "Across the entire 1280x800 laptop screen (left ~392px and right ~392px), both live gameplay and every menu sheet are trapped inside a ~496px-wide vertical strip flanked by solid empty dark navy bars. On top of that, in-game tutorial banners still instruct laptop players to 'Drag anywhere to move' and 'Tap Drum roll / tap Dodge', and the circular touch buttons show no keyboard hints (WASD, Space, J, K, M). Reached immediately on opening the game on a 1280x800 laptop. It makes the laptop version look like an unadapted phone frame rather than a finished desktop presentation.",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "staged-1.png (panel 1, dense combat with goal toasts)",
+   "line": null,
+   "title": "Stacked Goal banners intrude into combat while damage numbers pile up and clip off the left edge",
+   "scenario": "In the upper-middle and left edge of panel 1 in staged-1.png, three light-blue Goal toast banners stack downward right into the active playfield while a dense wall of damage numbers ('656', '3047', '78', '354', '995', '1184') overlaps itself and gets sliced off at the left viewport border. Reached during late-game AoE combat when multiple goals pop simultaneously. In busy fights this clutters the player's view of incoming hazards and makes hit feedback unreadable.",
+   "pictures": [
+    "visual-look-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Menu -> Grow tab (0 points to spend)",
+   "line": null,
+   "title": "Disabled stat upgrade controls show two identical '+1' buttons side by side",
+   "scenario": "On the right side of every stat card (Strike, Voice, Heart, Feet) in the Grow tab when the player has 0 points to spend, both orange-turned-beige upgrade buttons read '+1' and '+1' instead of '+1' and '+10' (or hiding the bulk label). Reached by opening the Menu -> Grow tab before leveling up or after spending all points. It looks like a duplicated control bug and obscures that the right button is a bulk-spend button.",
+   "pictures": [
+    "visual-look-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Menu -> Play tab (Instruments & Madge's stall)",
+   "line": null,
+   "title": "Unaffordable 'Tune up' and 'Needs X brass' buttons have muddy, low-contrast text",
+   "scenario": "Inside the top dark instrument card ('Tune up: 60 brass' in visual-look-5.png) and on each unaffordable item in Madge's stall ('Needs 140 brass' and 'Needs 480 brass' in visual-look-6.png), disabled buttons pair dark navy text on muted dark brown or muted grey text on pastel peach. Reached by opening Menu -> Play when you have less brass than the cost. The prices are noticeably harder to read at a glance and look washed out compared to the rest of the crisp UI.",
+   "pictures": [
+    "visual-look-5.png",
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "staged-2.png (panel 5, Murk Cellar arrival)",
+   "line": null,
+   "title": "Island arrival title and subtitle crowd the quest box and overlap NPC labels",
+   "scenario": "In the upper-center of panel 5 in staged-2.png, the white 'Murk Cellar' title sits jammed directly underneath the dark quest card with almost no vertical breathing room, and the second line of its subtitle ('in and out') overlaps Dom Grub's white name label and candles in the world. Reached upon arriving on a new island via the tram. A big moment of discovery feels cramped and collides with world signage.",
+   "pictures": [
+    "visual-look-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Phone gameplay HUD (active streak)",
+   "line": null,
+   "title": "Floating streak counter has no backing pill and collides with enemies and health bars",
+   "scenario": "In the upper-right below the brass counter, the yellow '3 streak' text and thin timer bar float directly on the world canvas with no dark pill behind them, landing straight on top of an enemy and its health bar right next to the blue toast banner. Reached by waking several creatures in a row. It breaks the otherwise consistent pill-based HUD language and makes both the streak timer and nearby enemies harder to read.",
+   "pictures": [
+    "visual-look-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Menu header and bottom navigation bar (all tabs)",
+   "line": null,
+   "title": "'Close' button text is squeezed edge-to-edge and notification badges crowd text and screen corners",
+   "scenario": "At the top-right of every menu tab, the word 'Close' nearly touches the left and right edges of its narrow 48x48 pill. At the bottom-left of the nav bar, the red notification badge ('3') overlaps the letter 'w' in 'Grow'. On the live HUD, the menu button's red badge also sits virtually flush against the top-right screen border. Reached whenever the menu is open with unspent points. These tight edges make an otherwise polished UI feel slightly cramped.",
+   "pictures": [
+    "visual-look-9.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Puddle Green opening tutorial banner",
+   "line": null,
+   "title": "Opaque tutorial banner sits directly over camp landmarks and nearby buskers",
+   "scenario": "Across the lower third of the playfield in visual-look-10.png, the wide cream tutorial card ('Drag anywhere to move...') covers the top of Madge's stall and the red tram car (and in combat covers the busker beneath his speech bubble). Reached on initial play in Puddle Green. It hides key camp landmarks while the player is getting oriented.",
+   "pictures": [
+    "visual-look-10.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Menu -> Play tab (instrument grid)",
+   "line": null,
+   "title": "Equipped instrument tile stacks name and 'Playing' status with identical styling",
+   "scenario": "In the first grid tile of the Play tab ('Twig Sticks / Playing'), the instrument name and the 'Playing' status use the exact same dark text style with tight line spacing, reading as a single phrase ('Twig Sticks Playing') rather than a name plus an active status tag. Reached by opening Menu -> Play.",
+   "pictures": [
+    "visual-look-9.png"
+   ]
+  }
+ ]
+}
