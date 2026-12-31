@@ -1,6 +1,6 @@
 NOT READY
 
-Where it stands on 31 December 2026: finished by its builder and played to its ending by bots. Left to do: the outside review and its fixes.
+Where it stands on 31 December 2026: finished by its builder and played to its ending by bots. The first outside review (play, look, code) found 22 things; all are answered in this version. Left to do: having the fixes checked.
 
 # Rooms for Nobody (game-22)
 
@@ -15,7 +15,9 @@ Keep a house for forgotten imaginary friends.
 
 ## Who has looked at it
 
-- Only the builder so far: pictures of the screens, bots in Node, and bots in a browser. No other reviewer yet, and no person has played it.
+- Gemini, one round of three reviewers: one played days 1 and 2, one looked, one read all the code. No person has played it.
+- After the fixes: bots from a new save to the ending at 390 x 844 (day 17) and 1280 x 800 (day 16), and to day 9 at 360 x 640 with faked edges; the swipes in the feed copy again, all left; every way an impostor can differ was drawn and compared, and the ones too small or hidden behind a hat were taken out (`WEAK`).
+- The rest of this list is from before the review.
 - Browser bots with real touches, from a new save to the ending, game sped up, in two or three runs each: 390 x 844 (day 22), 360 x 640 with faked edges, 50 above and 140 below (day 16, and once more on day 17 with the final rules), 1280 x 800 with a mouse (day 17). No page errors, with reloads on the way.
 - The 390 bot was slow because it hardly ever rearranged the house. Late in that game friends were made to open up a little faster when they are unhappy or still waiting in the yard; that change was played in the browser only from day 20 on.
 - In a private copy of the feed, with `still: () => true`: 24 swipes up from every kind of screen (house, door, every job, holds, cards, night, ending), at 390 x 844 and at 360 x 640. All left.
@@ -36,7 +38,7 @@ Keep a house for forgotten imaginary friends.
 
 - Nothing answers to a thumb that goes up or down, and nothing scrolls. Everything is a tap, a hold or a sideways slide. A `pointercancel` always lets go.
 - No written instructions before play. A drawn hand shows the move.
-- An impostor at the door always differs from the drawing in something that can be seen and tapped. An old drawing (THEN) is explained on its back.
+- An impostor at the door always differs from the drawing in something that can be seen and tapped. A new look or hat needs a check against `WEAK`. An old drawing (THEN) is explained on its back.
 - The save key and `v: 1`; the ids of friends, impostors, rooms and jobs; the order of `MAIL`, `TRINK` and `LOCKS`.
 - `fin`: 0 not ended, 1 the ending is still to be shown, 2 it was seen. A reload during the ending plays it again.
 - Faces under rooms before a move come from the same rules as the evening (`mood`, `swap`). Change the rules, not the faces.
