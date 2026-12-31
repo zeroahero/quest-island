@@ -493,7 +493,7 @@ const lay=(c,o,a)=>{const l=a.l;c.lineCap='round';c.lineJoin='round';const k=o[0
 
 /* ---- One picture: paper, paint, pencil ---- */
 class Pic{
- constructor(nk,pk,px){this.nk=nk;this.pk=pk;this.px=px;this.items=PICS[pk].map((i,k)=>({id:i[0],parts:[].concat(i[1]),lines:i[2]||'',ref:i[3],thin:i[4]||1,k}));this.paint=mk(EX.w*px,EX.h*px);this.live=mk(EX.w*px,EX.h*px);this.lines=mk(EX.w*px,EX.h*px);this.all();this.draw()}
+ constructor(nk,pk,px){this.nk=nk;this.pk=pk;this.px=px;this.items=PICS[pk].map((i,k)=>({id:i[0],parts:[].concat(i[1]),lines:i[2]||'',ref:i[3],thin:i[4]||1,k}));this.paint=mk(EX.w*px,EX.h*px);this.live=mk(EX.w*px,EX.h*px);this.lines=mk(EX.w*px,EX.h*px);/* thousands of thin strokes are quicker without the graphics chip, and the picture is only copied when it changes */for(const c of[this.paint,this.live,this.lines])c.getContext('2d',{willReadFrequently:true});this.all();this.draw()}
  unit(c){c.setTransform(this.px,0,0,this.px,-EX.x*this.px,-EX.y*this.px)}
  item(id){return this.items.find(i=>i.id===id)}
  box(id,p){const i=this.item(id);return boxOf(p===undefined?i.parts.join(''):i.parts[p])}
@@ -542,7 +542,7 @@ const size=()=>{W=Math.max(200,innerWidth);H=Math.max(200,innerHeight);const c=g
  else{const u=H-IT-low,h=clamp(u*.47,214,360);S={x:0,y:0,w:W,h:Math.round(H-low-h)};T={x:0,y:S.h+12,w:W,h:h-14}}
  const tw=Math.min(T.w-12,470),tx=T.x+(T.w-tw)/2,potH=clamp(T.h*.29,56,96),r1=T.h-potH-14,R=clamp(Math.min((r1-36)/2,tw*.185),38,86);
  const by=T.y+r1/2+2,bx=tx+R+22;G={tx,tw,R,bx,by,potY:T.y+T.h-potH,potH,sx:bx+R+22+tw*.115,cx:tx+tw*.82,cs:clamp(r1*.74,84,150),ss:clamp(tw*.2,56,92)};G.rx=Math.max(tx+20,bx-R-2);G.ry=T.y+T.h-potH-20;
- S.fy=IT+52;S.fh=Math.max(90,S.h-S.fy-10);S.k=Math.max(Math.min(S.w/400,S.fh/300),S.w/EX.w,S.h/EX.h);view=mk(S.w*DPR,S.h*DPR);vx=view.getContext('2d');bake();dirty=true;const st=document.documentElement.style;st.setProperty('--ty',(wide?T.y:S.h)+'px');st.setProperty('--tx',T.x+'px');st.setProperty('--tw',T.w+'px');st.setProperty('--sw',S.w+'px');aim(1);sample()};
+ S.fy=IT+52;S.fh=Math.max(90,S.h-S.fy-10);S.k=Math.max(Math.min(S.w/400,S.fh/300),S.w/EX.w,S.h/EX.h);view=mk(S.w*DPR,S.h*DPR);vx=view.getContext('2d',{willReadFrequently:true});bake();dirty=true;const st=document.documentElement.style;st.setProperty('--ty',(wide?T.y:S.h)+'px');st.setProperty('--tx',T.x+'px');st.setProperty('--tw',T.w+'px');st.setProperty('--sw',S.w+'px');aim(1);sample()};
 /* a decorator's dust sheet, with everything that ever dripped on it */
 const bake=()=>{bg=mk(W*DPR,H*DPR);const c=bg.getContext('2d'),r=rng(3);c.scale(DPR,DPR);const g=c.createLinearGradient(T.x,T.y,T.x,H);g.addColorStop(0,'#737a8c');g.addColorStop(1,'#4d5367');c.fillStyle=g;c.fillRect(0,0,W,H);
  for(let i=0;i<9;i++){const x=T.x+r()*T.w,y=T.y+r()*(H-T.y),l=60+r()*160,a=(r()-.5)*1.4;for(const k of[0,1]){c.strokeStyle=k?'rgba(255,255,255,.07)':'rgba(20,24,44,.13)';c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(x,y+k*6);c.quadraticCurveTo(x+Math.cos(a)*l*.5+10,y+Math.sin(a)*l*.5+k*6-8,x+Math.cos(a)*l,y+Math.sin(a)*l+k*6);c.stroke()}}
@@ -563,7 +563,7 @@ const toS=(x,y)=>{const k=S.k*cam.z;return[S.w/2+(x-cam.x)*k,S.fy+S.fh/2+(y-cam.
    Every little square knows how much of each pot is in it and is coloured as real paint would be, so blue and yellow go green exactly where they touch.
    The stick pushes a stream function, which can only make the paint flow round, never pile up */
 let N=84;const F={};
-const wet=()=>{const n=N*N;F.ch=POTS.map(()=>null);F.a=[];F.t=new Float32Array(n);F.h=new Float32Array(n);F.p=new Float32Array(n);F.even=true;F.r=0;F.im=new ImageData(N,N);F.c=mk(N,N);F.x=F.c.getContext('2d');F.still=0;const r=rng(9);F.n0=Array.from({length:7},()=>r()*6.28)};
+const wet=()=>{const n=N*N;F.ch=POTS.map(()=>null);F.a=[];F.t=new Float32Array(n);F.h=new Float32Array(n);F.p=new Float32Array(n);F.even=true;F.r=0;F.im=new ImageData(N,N);F.c=mk(N,N);F.x=F.c.getContext('2d',{willReadFrequently:true});F.still=0;const r=rng(9);F.n0=Array.from({length:7},()=>r()*6.28)};
 const chan=p=>{if(!F.ch[p]){F.ch[p]=new Float32Array(N*N);F.a.push(p)}return F.ch[p]};
 const fill1=()=>{/* even, from the bowl itself */F.ch=POTS.map(()=>null);F.a=[];if(bowl.t)bowl.c.forEach((v,p)=>{if(v>1e-6)chan(p).fill(v/bowl.t)});F.even=true;F.still=0};
 const splat=(p,amt)=>{const f=amt/Math.max(bowl.t,amt),c=chan(p),R=N/2,rr=puddle()*R,a=rnd()*6.3,d=Math.sqrt(rnd())*rr*.45,x0=R+Math.cos(a)*d,y0=R+Math.sin(a)*d,s=Math.max(3.4,rr*Math.sqrt(f)*.8);
@@ -619,7 +619,7 @@ const laid=()=>{const nk=keyOf(NIGHT),id=q.j.id;D.art[nk]??={};D.art[nk][id]??=[
  if(part+1<parts){first=res.o.lab;part++;state='job';stT=0;dabs=null;if(got[part-1]>=94)SND.good();else SND.chord(bowl.c);burst(res,14);if(q.j.tw==='pair')speak(NOTSAME[D.jobs%NOTSAME.length]);sample();if(!q.parts[part])F.dirty=true;save();return}
  const n=Math.round(got.reduce((a,b)=>a+b,0)/got.length*10)/10,fr=q.j.free;res.n=n;res.stars=fr?2:starsOf(n);res.dare=null;if(q.j.dare){res.dare=q.j.dare==='few'?bowl.n<=q.few+.01:q.j.dare==='nodab'?!dabbed:n>=90}if(q.rival)res.beat=n>q.rival;
  const w=fr?'free':n>=98?'best':n>=94?'good':q.rival&&n>=70?(res.beat?'beat':'lost'):n>=90&&res.o.why!=='stripy'?'near':res.o.why,L=SAY[w]||SAY.near;res.word=w;res.line=L[Math.floor(rnd()*L.length)];res.mood=fr?'good':n>=98?'best':n>=90?'good':n>=80?'ok':n>=66?(['loud','pink','green','glitmore'].includes(w)?'shock':'odd'):['dark','loud','cold'].includes(w)?'shock':'meh';
- const st=D.st[nk]??={},be=D.best[nk]??={};res.new=!(id in st);res.up=Math.max(0,res.stars-(st[id]||0));st[id]=Math.max(st[id]||0,res.stars);res.record=!fr&&be[id]!==undefined&&n>be[id];if(!fr)be[id]=Math.max(be[id]||0,n);if(!fr&&res.new)D.eye=[...D.eye,n].slice(-10);D.jobs++;
+ const st=D.st[nk]??={},be=D.best[nk]??={};const firstGo=!(id in st);/* after 'Again' the tin is still owed */res.new=firstGo||!!(!visit&&D.done&&D.done.f&&D.done.n===D.n&&D.done.j===D.j);res.up=Math.max(0,res.stars-(st[id]||0));st[id]=Math.max(st[id]||0,res.stars);res.record=!fr&&be[id]!==undefined&&n>be[id];if(!fr)be[id]=Math.max(be[id]||0,n);if(!fr&&firstGo)D.eye=[...D.eye,n].slice(-10);D.jobs++;
  state='show';stT=0;shown=0;aim();res.st=0;speak(res.line,99);addStain();D.cur=null;if(!visit)D.done={n:D.n,j:D.j,l:res.a.l,f:res.new,s:res.dare===true||res.beat===true};save()};
 const NOTSAME=['And the other one? Nearly, but not quite.','Now its twin. A little different.'];
 const burst=(r,n)=>{const b=boxOf(r.it.parts[r.p]),[x,y]=toS(clamp(b[0]+b[2]/2,0,400),clamp(b[1]+b[3]/2,-60,320));for(let i=0;i<n*(RM?.3:1);i++)bit(x+(rnd()-.5)*50,y+(rnd()-.5)*40,shade(r.a.l,(rnd()-.4)*.2),n>30?9:5,n>30?2+rnd()*6:0)};
@@ -627,9 +627,9 @@ const burst=(r,n)=>{const b=boxOf(r.it.parts[r.p]),[x,y]=toS(clamp(b[0]+b[2]/2,0
 const onward=()=>{if(visit){visit=null;state='look';openLook();return}
  if(res&&res.new&&!res.dug){res.dug=1;if(D.done)D.done.f=false;const sure=res.dare===true||res.beat===true,i=dig(D.finds.map(f=>f[0]),D.since,sure,FINDS,rnd);if(i>=0){D.since=0;D.finds.push([i,res.a.l]);res.find=i;state='tin';stT=0;say=null;SND.tin();save();return}if(D.finds.length<FINDS.length)D.since++}
  D.cur=null;D.j++;if(D.j>=NIGHT.jobs.length)dusk();else{start();save()}};
-const again=()=>{const b=bowl,mix=undo();start(1);bowl=b;left={...q.left};if(q.parts.length>1){bowl=newBowl();wet()}state='job';save()};
+const again=()=>{const b=bowl;start(1);bowl=b;left={...q.left};if(q.parts.length>1){bowl=newBowl();wet()}state='job';save()};
 /* the night is done: the rest of the picture fills itself with thin washes of your own paints, and then it is morning */
-const dusk=()=>{state='eve';stT=0;say=null;const nk=keyOf(NIGHT);if(NIGHT.season)D.wash=D.wash.filter(n=>n!==nk);evening={list:pic.items.filter(i=>i.id==='@'&&pic.wash(i)),i:0,t:0,card:0};if(D.wash.includes(nk))evening.list=[];else D.wash.push(nk);D.j=0;D.n++;if(NIGHT.season&&D.n>NIGHTS.length+4){/* a new year paints over the old */}D.cur=null;q=null;aim();save()};
+const dusk=()=>{state='eve';stT=0;say=null;const nk=keyOf(NIGHT);if(NIGHT.season)D.wash=D.wash.filter(n=>n!==nk);evening={list:pic.items.filter(i=>i.id==='@'&&pic.wash(i)),i:0,t:0,card:0};if(D.wash.includes(nk))evening.list=[];else D.wash.push(nk);D.j=0;D.n++;D.cur=null;q=null;aim();save()};
 const nextNight=()=>{const nk=keyOf(nightAt(D.n));if(nightAt(D.n).season&&D.art[nk]){delete D.art[nk];D.wash=D.wash.filter(n=>n!==nk);pic=null}panel('');start();save()};
 
 /* ---- Fingers. Tap, hold, slide sideways. Up and down belong to the feed ---- */
@@ -652,7 +652,7 @@ const move=e=>{if(!P||P.id!==e.pointerId)return;const x=e.clientX,y=e.clientY,dx
  if(P.m==='stir'&&(state==='job'||state==='wall')){stirBy(x-P.lx)}if(P.m==='line')wallLine=[P.x,P.y,x];P.lx=x};
 const up=e=>{if(!P||P.id!==e.pointerId)return;const p=P;P=null;if(e.type==='pointercancel'){P=p;letGo();return}pour=null;if(p.m==='line'){wallTap(p.x,p.y,e.clientX);wallLine=null}else if(!p.m)tap(p.w,p.x,p.y);if(state==='job')save()};
 cv.addEventListener('pointerdown',down);window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);window.addEventListener('blur',()=>letGo());cv.addEventListener('contextmenu',e=>e.preventDefault());
-window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||panelOn)return;const k=e.key,n=+k;wake();if(k==='m')setMute(!mute);else if(state==='job'||state==='wall'){if(n>=1&&n<=list().length){if(!e.repeat||n)dropIn(list()[n-1],1)}else if(k==='ArrowLeft'||k==='ArrowRight'){stirBy((k==='ArrowLeft'?-1:1)*G.R*.45);e.preventDefault()}else if(k==='r')rinse();else if((k===' '||k==='Enter')&&state==='job'&&!e.repeat){serve();e.preventDefault()}}else if((k===' '||k==='Enter')&&!e.repeat){tap({k:'on'});e.preventDefault()}});
+window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||panelOn||e.target.closest&&e.target.closest('button'))return;const k=e.key,n=+k;wake();if(k==='m')setMute(!mute);else if(state==='job'||state==='wall'){if(n>=1&&n<=list().length){if(!e.repeat||n)dropIn(list()[n-1],1)}else if(k==='ArrowLeft'||k==='ArrowRight'){stirBy((k==='ArrowLeft'?-1:1)*G.R*.45);e.preventDefault()}else if(k==='r')rinse();else if((k===' '||k==='Enter')&&state==='job'&&!e.repeat){serve();e.preventDefault()}}else if((k===' '||k==='Enter')&&!e.repeat){tap({k:'on'});e.preventDefault()}});
 
 /* ---- The free wall ---- */
 let wallC=null,wallLine=null,wallBack=null;
@@ -816,7 +816,7 @@ const told=()=>`Night ${D.n+1}: ${NIGHT?NIGHT.n:''}. ${state==='wall'?'Painting 
 window.addEventListener('resize',()=>{const p=pic;size();if(state==='wall')wallMake();else if(p&&Math.abs(p.px-pxu())>.4&&!p.job){pic=new Pic(p.nk,p.pk,pxu());aim(1)}dirty=true;if(panelOn&&panelEl().classList.contains('full'))book();if(stopped)paint()});
 /* the page was closed on a result: it counts, and so does its tin */
 const catchUp=()=>{const d=D.done;D.done=null;if(!d||d.n!==D.n||d.j!==D.j)return;const N0=nightAt(D.n);if(d.f&&d.l){const i=dig(D.finds.map(f=>f[0]),D.since,d.s,FINDS,rnd);if(i>=0){D.since=0;D.finds.push([i,d.l])}else D.since++}D.cur=null;if(++D.j>=N0.jobs.length){if(!D.wash.includes(N0.id))D.wash.push(N0.id);D.j=0;D.n++;if(N0.last)D.end=1}};
-catchUp();wet();drawMute();NIGHT=nightAt(D.n);pic=new Pic(keyOf(NIGHT),picOf(NIGHT),2);size();pic=null;start();bar();lastT=performance.now();raf=requestAnimationFrame(frame);
+catchUp();if(D.j>=nightAt(D.n).jobs.length)D.j=0;wet();drawMute();NIGHT=nightAt(D.n);pic=new Pic(keyOf(NIGHT),picOf(NIGHT),2);size();pic=null;start();bar();lastT=performance.now();raf=requestAnimationFrame(frame);
 })();
 </script>
 </body>
