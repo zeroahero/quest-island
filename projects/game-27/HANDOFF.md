@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 Where it stands on 31 December 2026: finished, reviewed from outside once (code and pictures), and mended.
 
@@ -18,7 +18,7 @@ The builder, with bots and pictures, and an outside reviewer who read the code a
 - The page fills the whole window at 1024 x 600, 1280 x 800, 1366 x 640, 1920 x 1080 and 2560 x 1300, with every page inside it.
 
 - Rules in Node, every third or fourth flight, three times each. In time for a dry place: never touching it 0 in 100, holding all the time about 10, careless about 20, average 70 to 90, skilled about 90.
-- A browser bot with real touches, its clock sped up, went from a new save through the ending (after about 45 minutes of play) and into the way home: 38 flights, 22 reloads in the middle of things, no page errors. It reacts in a quarter of a second and sees every soft place, and it came first almost every time. After that the later rivals were made smarter; against those it wins by a tenth of a second or loses.
+- A browser bot with real touches, its clock sped up, went from a new save through the ending (after about 45 minutes of play) and into the way home: 38 flights, 22 reloads in the middle of things, no page errors. It reacts in a quarter of a second and sees every soft place, and it came first almost every time. After that the later rivals were made smarter; against those it still comes first nearly always, but by tenths of a second. The version mended after the review was flown from a new save to the ending once more: 25 flights, 47 minutes of play, 7 reloads, no page errors.
 - In a throwaway copy of the real feed, the feed's own tests for a game passed (phone, small, life, wander), and a swipe up left at once from play, a hold, every page and the ending.
 - Damaged, old and blocked saves, a finger taken away, strokes up and down, edges of 50 and 140 pixels were tried.
 - A picture takes about 1 ms to draw on a laptop. The first one of a flight takes 40 to 110 ms.
