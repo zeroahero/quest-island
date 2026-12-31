@@ -1,0 +1,6 @@
+{
+ "reviewer": "code",
+ "summary": "Read the full change.diff and verified all changed sections and affected paths in round-2/game/index.html (1,328 lines); did not run the game or inspect pictures/ or files/.",
+ "notes": "Round 1 items verification: 1. Fixed: goRoom() now calls keepLay(s) and sets s.kept = 1 before endAct() clears s.demo, and arrive() respects s.kept before calling keepLay(s), so leaving Acts 1-4 no longer overwrites s.m.lay.hall. 2. Fixed: tapItem() forwards auto as by to stomp.tap(), stomped() sets S.press = 1 and only sets S.stomp = 1 and adds 'stomp' to S.hits when pressed by a volunteer (including when starting a show within 0.7 s via startFlop), order s9 checks S.stomp, and Flop Book 'One Tap Wonder' checks S.press with 3 other things. 3. Fixed: crew() now filters with L.includes(d.id) || (s.demo && s.demo.act !== 4), so resting or swapping volunteers in Act 5 removes them from the stage. 4. Fixed: judge() now checks if(!S.hands && s.hands < S.t0), so player input during a show started by an idle tumble keeps the show valid. 5. Fixed: judge() now gates parcel spawning on !s.parcel while still advancing m.since, so an uncollected parcel is not overwritten and the guarantee waits until it is opened. 6. Fixed: Flop Book 'Full Marks' now checks S.a + S.b + S.c >= 30, unaffected by the school class visitor bonus.",
+ "findings": []
+}

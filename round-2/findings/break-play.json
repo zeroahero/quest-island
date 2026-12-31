@@ -1,0 +1,27 @@
+{
+ "reviewer": "break-play",
+ "summary": "Re-tested all four Round 1 items on upright phone and laptop (Chromium), and explored all eight rooms (Front Shop, Bath House, Mattress Loft, Nap Room, Laundry Yard, Bun Bakery, Upside Parlour, and Grand Hall) plus Grand Demonstration Act 1 using the provided save. Did not play through Acts 2-5 of the Grand Demonstration.",
+ "notes": "Round 1 verification: (1) Vertical swipes on phone — FIXED. Swiping straight down or up on empty wallpaper, straight up on the Boing Plate, straight down on Dumpling, and straight up on a placed prop in Build mode (and up on empty space in Upside Parlour) now all do nothing and leave the game state and Build selection untouched. (2) First tap on Build after a canvas swipe — NOT A GAME BUG (test-harness/Chromium emulation artifact). Re-tested on Chromium --phone via look.py (`swipe:305,290,60,290` then `tap:195,668`): `document.elementFromPoint(195,668)` was `<path>` inside the Build button (`Build1`); the first tap fired `pointerdown`, `touchstart`, `pointerup`, `touchend` on `<path>` with no synthesized `click` event, while the second tap fired all four plus `click` and opened Build. (3) Order-done / Flop-book banners overlapping judge points — FIXED. Points ('12 points / Fair. / Two feet x1.25') now appear cleanly unobstructed before banners. (4) Singular/plural slips and laptop copy — FIXED. Rooms now reads 'You have 1 stamp.', Crew reads '1 flop, best 13.', and Orders reads 'Hold an empty spot while they fly.'",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "Opening Boing Plate tutorial oval (break-play-1.png)",
+   "line": null,
+   "title": "Tapping the upper part of the opening tutorial oval can wake the judges without firing the Boing Plate",
+   "scenario": "On a fresh 390x844 phone load, tap inside the upper portion of the white dashed tutorial oval around the Boing Plate where Bodkin's shoes overlap it (148,600). Saw: depending on Bodkin's idle bob, the tap hits Bodkin instead of the plate — the judges wake up (ZZZ disappears), Bodkin shifts slightly on his feet, and the Boing Plate does not fire (break-play-1.png). Tapping slightly lower at the plate's center (148,612) fires it reliably. Expected: tapping anywhere inside the white dashed tutorial oval on the opening screen should reliably fire the Boing Plate.",
+   "pictures": [
+    "break-play-1.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Grand Hall top order bar (break-play-2.png)",
+   "line": null,
+   "title": "Grand Hall shows 'All orders done here. Try another room' with no direct prompt to start the Grand Demonstration",
+   "scenario": "Enter the Grand Hall with all rooms open and click 'Just play in the hall' (or reload the page while in the Grand Hall before finishing the Grand Demonstration). Saw: the top bar reads 'All orders done here. Try another room' (break-play-2.png), giving no obvious on-screen button to launch the Grand Demonstration (you have to open Rooms, flip to page 2, and pick Grand Hall again). Expected: while the Grand Demonstration is still waiting, the top bar in the Grand Hall should offer or hint at starting the Grand Demonstration rather than telling the player to try another room.",
+   "pictures": [
+    "break-play-2.png"
+   ]
+  }
+ ]
+}

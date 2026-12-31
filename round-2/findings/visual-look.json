@@ -1,0 +1,39 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Reviewed all 8 updated staged pictures (staged-1 through staged-8) and played/pictured the game live on phone (390x844) and laptop (1280x800) across fresh-start Front Shop launching/scoring, Rooms, Orders, Crew, Build mode (with unpurchased items), Walls, and—using the provided unlocked save—Mattress Loft, Nap Room, Grand Hall (The Grand Demonstration dialog and Act 1), and full Crew. Bath House, Laundry Yard, Bun Bakery, Upside Parlour, Act 5, and the Curtain Call were inspected via the updated staged pictures; did not reach Acts 2–4 or the Hat picker live.",
+ "notes": "Round 1 checklist: (1) Order-complete banner vs flop score total: Right now—banners wait until the floating score has been read on both phone and laptop. (2) Judge score cards vs faces and labels: Right now—cards cleanly replace the labels while all three judges' faces stay visible above them on both phone and laptop. (3) Build mode header peeking, Done button, and laptop tray bottom clipping: Right now—the top bar is cleanly replaced while building, the tray fits inside 1280x800 with rounded corners intact, and Done casts a clean shadow over the scrollable tray. (4) Laptop judges box height and label overflow: Right now—the box is taller on laptop and Spin/High/Mess sit cleanly inside its stitched border (one tiny phone-only pigtail overflow remains as a nit). (5) Modal sheets on laptop peeking HUD and empty void: Right now—a full dimmed backdrop covers the screen behind modals and each panel sizes to its content. (6) Curtain-call score paddles vs hats: Right now—staged-7 shows every paddle cleanly raised above the dolls' hats. (7) Empty dark rectangle under room frame on laptop before buttons unlock: Right now—gone, leaving the clean teal quilt. (8) Unpurchased Build item names and metre tape numbers: Right now—buyable cards show full names with a corner price pill, and the 1–4 metre numbers on the tape are much larger and clearer.\n\nChanges that would lift the look the most now: (1) Make the Grand Demonstration modal's backdrop capture/block pointer events over the entire screen (including the bottom bar) so other modals cannot open and stack behind it. (2) Nudge the gadget thumbnails slightly left/down on buyable Build tray cards (or tuck the price pill higher into the corner) so the dark price badge doesn't cover half of icons like Pillow Mountain. (3) Tuck Dot's right pigtail a few pixels inward inside the phone judges box and shift Nap Room's cuckoo clock slightly left so it clears the '3' on the metre tape.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Grand Hall — The Grand Demonstration dialog (phone & laptop)",
+   "line": null,
+   "title": "Grand Demonstration modal does not block HUD taps, allowing a second modal to stack behind it",
+   "scenario": "Center of the screen in visual-look-1.png (phone) and visual-look-2.png (laptop), seen by entering the Grand Hall and tapping any bottom-bar button (such as Crew) while 'The Grand Demonstration' dialog is open. Unlike Rooms/Orders/Crew/Walls, the Grand Demonstration backdrop leaves the top and bottom HUD buttons uncovered and clickable, so Crew opens directly behind it—leaving Bodkin's portrait peeking above the card and buttons peeking below in a messy double-stacked modal.",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Build mode — bottom gadget tray (phone & laptop)",
+   "line": null,
+   "title": "Corner price pill on buyable Build cards overlaps the gadget thumbnail",
+   "scenario": "Bottom Build tray in visual-look-3.png (phone) and visual-look-4.png (laptop), on unpurchased item cards such as Pillow Mountain (40) and Stomp Button (70). The dark upper-right price pill sits directly across the right half of the small invention icon, partially obscuring what the item looks like.",
+   "pictures": [
+    "visual-look-3.png",
+    "visual-look-4.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Nap Room & phone top judges box",
+   "line": null,
+   "title": "Dot's right pigtail slightly pokes past the phone judges box and Nap Room's cuckoo clock overlaps the '3' tape mark",
+   "scenario": "Top-center maroon judges box (right edge) and right-middle wall of Nap Room (at the 3 m mark on the yellow tape) in visual-look-5.png (phone). Dot's right brown pigtail still extends a couple of pixels beyond the right dashed border of the maroon judges card, and the roof of Nap Room's wall-mounted cuckoo clock overlaps the '3' on the metre tape.",
+   "pictures": [
+    "visual-look-5.png"
+   ]
+  }
+ ]
+}
