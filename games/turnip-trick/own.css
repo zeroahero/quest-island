@@ -2,3 +2,9 @@
 #ui .modal{padding-bottom:calc(var(--page-bottom) + 10px);box-sizing:border-box}
 /* on a short screen the party page fits: its big heading goes, and the tabs stay clear of the strip for the swipe */
 @container page (max-height:700px){#ui .gap h1,#ui .next{display:none}#ui .low{gap:4px}}
+/* the party page always fits: the middle scrolls if it must, "Start the party" and the tabs stay in sight. The feed shows the name already */
+#ui.home .gap{min-height:44px;flex:1 1 44px}#ui.home .gap h1{display:none}
+#ui.home .low{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:0}#ui.home .low>*{flex:none}#ui.home .low .go{position:sticky;bottom:4px;z-index:1}#ui.home nav{flex:none}
+@container page (max-height:700px){#ui.home .ball small{display:none}
+#ui.full .rev,#ui.full .open{padding-bottom:calc(var(--page-bottom) + 6px);padding-top:0}#ui .em{width:72px;height:72px;margin:6px 0 4px}#ui .em svg{width:42px;height:42px}
+#ui .rev h2{font-size:36px}#ui .rev .g{margin:4px 0;font-size:16px}#ui .rev .go{margin-top:8px}#ui .got canvas{width:130px;height:130px}}
