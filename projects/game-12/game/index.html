@@ -1084,8 +1084,8 @@ cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefaul
  const X=(e.clientX-W0/2)/sc+W/2,V=e.clientY/sc+camY,w=S.w,was=w.aim;let did='';
  /* the arrows at the edge can be tapped too */
  const ar=arrows.find(a=>hyp(a.x-X,a.y-V)<26);if(ar&&sameAim(was,ar.a)){w.tap=1;did=dash(S)?'dash':''}else if(ar){w.tap=1;w.aim=ar.a;w.aimT=0;w.near=1e9;w.stick=0}else did=tapAt(S,X,V);
- tch={id:e.pointerId,x:e.clientX,y:e.clientY,was,did};if(w.aim&&!did){mark0={t:0,a:w.aim};play('tap')}});
-cv.addEventListener('pointermove',e=>{if(tch&&e.pointerId===tch.id&&hyp(e.clientX-tch.x,e.clientY-tch.y)>14)undo()});
+ tch={id:e.pointerId,t:performance.now(),x:e.clientX,y:e.clientY,was,did};if(w.aim&&!did){mark0={t:0,a:w.aim};play('tap')}});
+cv.addEventListener('pointermove',e=>{if(tch&&e.pointerId===tch.id&&performance.now()-tch.t<250&&hyp(e.clientX-tch.x,e.clientY-tch.y)>14)undo()/* a thumb that has rested and drifts is still a tap. If it does leave the game, pointercancel says so */});
 cv.addEventListener('pointerup',e=>{if(tch&&e.pointerId===tch.id)tch=null});cv.addEventListener('pointercancel',e=>{if(tch&&e.pointerId===tch.id)undo()});cv.addEventListener('contextmenu',e=>e.preventDefault());
 const DIR={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1],a:[-1,0],d:[1,0],w:[0,-1],s:[0,1]},kn=e=>e.key.length===1?e.key.toLowerCase():e.key;
 const onKey=e=>{const k=kn(e);if(stopped||e.ctrlKey||e.metaKey||e.altKey)return;touchy=false;if(over){if(k==='Escape'&&over==='book')hide();return}if(DIR[k]){keys.add(k);touchy=false;begun=1;wake();e.preventDefault()}else if(k===' '){e.preventDefault();if(!e.repeat){wake();begun=1;doAct()}}else if(k==='e'||k==='Shift'){if(!e.repeat)tool()}else if(k==='b'||k==='Escape')openBook();else if(k==='m')sound()},offKey=e=>keys.delete(kn(e));

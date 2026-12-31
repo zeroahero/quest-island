@@ -59,7 +59,7 @@ One HTML file: one style, markup, one script that is a single closed function. N
 - Sound: button `#snd`, flag `muted`, switch `sound()`.
 - State: `S`. For a line about how it is going: `S.m.hall` (0 to 5), `S.m.lap`, `S.m.ends`, `Object.keys(S.m.led).length` of 42, `HALL[S.m.hall].n`.
 - `still:()=>true` in `own.js`: the game uses taps only, so a flick anywhere may change games, in the hall, in the book and in the ending. Checked with real touches in a trial copy of the feed.
-- A touch that turns into a slide, or a `pointercancel`, takes back the run it began. Only a dash or a slam by a button stays done.
+- A touch that turns into a slide in its first 250 ms, or a `pointercancel` at any time, takes back the run it began. Only a dash or a slam by a button stays done.
 - Nothing scrolls up or down. `.pick` (who comes along) moves sideways. `over` is `''` when the hall is running.
 - In the feed (`document.documentElement.dataset.feed`) the board leaves out the game's name.
 
