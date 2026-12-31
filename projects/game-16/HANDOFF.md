@@ -19,7 +19,8 @@ Brave rag dolls test your silly inventions.
 
 ## Who has looked at it
 
-- Only the builder and the builder's bots. No outside review has happened yet.
+- Three Gemini reviewers, first round on 31 December: one played, one read all the code, one looked at the pictures and screens. 18 findings. 16 were real and are fixed, one could not be seen here (first tap on Build after a throw ignored: 12 of 12 taps worked) and one was half fixed (a banner may still cover a speech bubble for a moment). They did not get past the first room by playing.
+- The builder and the builder's bots:
 - A bot played the page itself through its touch handling and its buttons, on a sped-up clock, from a new save past the ending: once at 390 x 844 (19.9 minutes to the ending, 3 reloads) and once at 1280 x 800 (18.5 minutes, 4 reloads). No page errors. The bot does not see: it knows where things are.
 - Bots on the rules alone, six full games: average 23 and 30 minutes to the ending, skilled 27 and 28, careless 30 and 37. All six reached it. Longest wait between rewards: 2.0 minutes. Bots do not stop to read, so people will be slower.
 - Real touches in a copy of the feed, on a phone size: a swipe up left the game from a doll, a doll held up high, held empty wall, open Orders, open Crew, and building (on an invention and on the tiles). Nothing stayed held afterwards.
@@ -66,7 +67,7 @@ One HTML file: styles, markup, then one script inside a single function, so noth
 - `flop-works-save-1`, with `v: 1`. The sound choice (`mute`) is inside it. Saved every 5 s of play, after each show, on closing a panel, when hidden and on page close. Works with storage blocked.
 
 ### Swiping to another game
-- In `own.js` use `still:()=>true`: a swipe up or down anywhere, at any time, may change games. The game treats `pointercancel` as the finger taken away. A stroke up or down in the first quarter of a second is let go by the game itself. After that a hold stays until the feed takes the finger (a quick stroke), so a slowly drifting thumb keeps its doll. Checked with real touches in a copy of the newest feed.
+- In `own.js` use `still:()=>true`: a swipe up or down anywhere, at any time, may change games. The game treats `pointercancel` as the finger taken away. A finger on something waits a tenth of a second, or until it lifts or slides, so a stroke up or down sets nothing off. A stroke up or down in the first quarter of a second is let go by the game itself. After that a hold stays until the feed takes the finger (a quick stroke), so a slowly drifting thumb keeps its doll. Checked with real touches in a copy of the newest feed.
 
 ### What must stop when the game is put away
 - `pause()` saves, lets go of whatever is held, stops the frame loop and suspends the sound. `resume()` starts both again and may be called twice safely. Both run by themselves when the page is hidden or shown.
