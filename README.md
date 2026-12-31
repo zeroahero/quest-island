@@ -48,7 +48,7 @@ A line at the top points up to Claude's own bar and asks the player to allow per
 
 ## Other games
 
-Swipe up or down and the next game fills the screen, like in a video feed. A talk waits exactly as it was left. There are sixty-eight games, in this order:
+Swipe up or down and the next game fills the screen, like in a video feed. A talk waits exactly as it was left. There are sixty-nine games, in this order:
 
 | Game | What you do |
 | --- | --- |
@@ -120,6 +120,7 @@ Swipe up or down and the next game fills the screen, like in a video feed. A tal
 | Storks, Please Hold | Traffic control for storks. Let one at a time through each piece of sky |
 | Two Parts Thunder | A smithy in a picture book. Mix ores, pour the metal and hammer what comes up |
 | Mind Your Own Floor | Two mosaic floors come alive at night and fight over the courtyard. Send geese |
+| The River Keeps the Change | Rock a pan in the river until the sand is gone and only gold is left |
 
 Every game fills the whole screen. Its name and one line about it lie over the picture at the bottom left, with Home, Like and Favorites on the right. They fade away when play starts. To bring them back, swipe up from just above Claude's box, or tap the small line there. While they show, a flick anywhere changes games. A game you leave in the middle waits exactly as it was, and "Keep playing" goes on. While playing, every other drag belongs to the game. On a computer, use the wheel, Page Up and Page Down, or the arrows at the side.
 
