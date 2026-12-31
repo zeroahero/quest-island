@@ -1,0 +1,13 @@
+{
+ "name": "game-14",
+ "round": 1,
+ "made": "2026-12-31T10:33:52Z",
+ "reviewers": [
+  "break-play",
+  "code",
+  "visual-look"
+ ],
+ "note": "Everything planned is built. A reload in the middle of a match starts that match again, on purpose.",
+ "sent": "abb27a38604f64a2b92a8c8fe81afcf82815cc06bd235f3d10fef54d32d1d60c",
+ "changed_but_not_text": []
+}
