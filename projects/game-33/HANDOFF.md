@@ -25,6 +25,7 @@ Catch smells in jars. Sell people their memories.
 - A bot played the page itself through real touches (a mouse on the laptop size), on a sped-up clock, from a new save past the ending, on this version: at 360 x 640 with pretend phone edges and 3 reloads, at 390 x 844, and at 1280 x 800. No page errors. The bot does not see: it knows where things are. On the first version another run started after the ending and spent 6 days going from port to port.
 - Bots on the rules alone, 12 games each: all 36 reached the ending. Average player 47 minutes, skilled 49, careless 65. Longest wait between rewards: 0.9, 0.7 and 1.9 minutes. The times are estimates, with a few seconds counted for each tap and choice and nothing for reading.
 - A small test for each fault the review found.
+- Computer window, checked last: a new start with a mouse, and pictures of every panel and the ending, at 1280 x 800 and 1920 x 1080. It fills the window and nothing is cut off. On windows taller than 800 the street, people and shelf now grow, up to 1.4 times. After that change the bot reached the ending again at 1920 x 1080, 1280 x 800, 390 x 844 and 360 x 640, and the phone layout is the same as before to the pixel.
 - Real touches in a copy of the feed, on a phone size: a swipe up left the game from the jar, a held jar, a customer, the shelf, the price (just touched, and held), the stops, the book, the map, the evening and three cards of the ending. Nothing had changed on coming back. A slowly drifting thumb keeps its hold.
 - Every panel and page was measured at 360 x 640 with pretend phone edges (50 above, 140 below), 390 x 844 and 1280 x 800: all of it fits, and nothing scrolls.
 - Also tried by script: 6,000 damaged saves, blocked storage, reduced motion, pause and resume, the keys, and reloads in awkward moments.
@@ -32,7 +33,7 @@ Catch smells in jars. Sell people their memories.
 ## What is still weak or broken
 
 - No person has played it. Whether the hold feels right under a real thumb, whether the hums and the waltz sound good, and whether people understand the first minute is unproven.
-- Drawing takes about 8 to 12 ms a frame on a computer without graphics help. Arriving in a quarter paints its houses once, which can stop the picture for a moment.
+- Drawing takes about 8 to 12 ms a frame at phone size on a computer without graphics help, and 30 to 60 ms at 1920 x 1080. The game lowers its own sharpness when it is slow. Arriving in a quarter paints its houses once, which can stop the picture for a moment.
 - Skilled players are not faster to the ending than average ones; they get richer.
 - Low Water and the rivals are easy to miss. Neither is needed for the ending.
 - A reload drops the jar being filled and a price being set. A jar waiting for a place on a full shelf is kept.
