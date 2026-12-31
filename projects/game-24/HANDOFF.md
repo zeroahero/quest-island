@@ -17,9 +17,10 @@ Only the builder, with bots and pictures. No reviewer, no person and no real pho
 - Rules in Node, whole careers from a new save, with 11 seconds counted between runs: average players reach the ending after 45 and 48 minutes with 5 and 11 lost runs, a skilled one after 44 minutes with 4 lost, a careless one after 50 minutes with 12 lost. The longest wait between rewards was 4 to 6 minutes.
 - These bots read every number at once and never get lost in a menu, so people will need longer and lose more.
 - One run at a time, with what a usual player would have bought: good steering brings the crowd home in 95 of 100 runs, average steering in 81, careless in 74, and random steering in 24 (42 runs each).
-- A browser bot played the real page from a new save to the ending with pointer events made in the page and the clock sped up, with reloads at awkward moments. At 390 x 844: about 55 minutes of play, 46 runs, 28 reloads, then four stocktake shelves. At 1280 x 800: about 56 minutes, 44 runs, 56 reloads, then two shelves. At 360 x 640: the first 15 runs only. No page errors. The build was a few small changes older than this one.
+- A browser bot played the real page from a new save to the ending with pointer events made in the page and the clock sped up, with reloads at awkward moments. At 390 x 844: about 55 minutes of play, 46 runs, 28 reloads, then four stocktake shelves. At 1280 x 800: about 56 minutes, 44 runs, 56 reloads, then two shelves. At 360 x 640: 46 runs to the ending and four shelves. No page errors. The build was a few small changes older than this one.
 - Real browser touches: a stroke up before the first run starts nothing; in the middle of a run it freezes everything; a long hold with a drifting thumb goes on.
 - In a throwaway copy of the real feed: a swipe up left at once from the middle of a run, from before a run, from every panel, from the result and from the ending, with the crowd as it was.
+- Seventeen saves (good, cut short, wrong kinds of values, a newer version, storage blocked, less movement asked for): the game started and played with each, and showed no broken words or numbers.
 - Faked edges of 50 and 140 pixels, at 390 x 844 and 360 x 640, looked at in pictures.
 
 ## What is still weak
