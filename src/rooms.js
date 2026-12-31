@@ -212,7 +212,7 @@ window.Room=(id,opts={})=>{
  else{
   const some=PLACES[id].doors.some(d=>PLACES[d].soon),lamp=L.lamp(on),corner=L.front?'':lamp[0];       // the hall lamp stands on its own table at the front
   // the doors in the corner are drawn last, so they swing out in front of the others
-  body='<g class="far">'+shell(L.wall,L.floor,L.tile,L.pattern)+(L.behind?.()||'')+(L.top?.(on)||'')+trim+[0,3,1,2].map(i=>door(PLACES[id].doors[i],i,o.lit[PLACES[id].doors[i]],o.open&&!PLACES[PLACES[id].doors[i]].soon?OPEN:0,o.open&&some&&!PLACES[PLACES[id].doors[i]].soon,o.signs?.[PLACES[id].doors[i]])).join('')+signs(PLACES[id].doors,o)
+  body='<g class="far">'+shell(L.wall,L.floor,L.tile,L.pattern)+(L.behind?.()||'')+(L.top?.(on)||'')+trim+[0,3,1,2].map(i=>door(PLACES[id].doors[i],i,o.lit[PLACES[id].doors[i]],o.open&&!PLACES[PLACES[id].doors[i]].soon?OPEN:0,o.open&&some&&!PLACES[PLACES[id].doors[i]].soon,o.signs?.[PLACES[id].doors[i]])).join('')+(o.bare?'':signs(PLACES[id].doors,o))
    +pc('corner',corner&&corner+warm(lamp))+rug(...L.rug)+'</g><g class="near">'+pc('seat',(L.seat||chair)(L.chair,host(o.who,o.book||L.book,!!o.book)))
    +pc('mid',L.chairCat?cat(P(4.05,2.7,1.45)):'')+pc('side',L.side(o))+pc('sofa',sofa(L.sofa))+pc('rest',(L.sofaCat?cat(P(4.5,5,1.25)):'')+(L.front?L.front()+lamp[0]+warm(lamp):'')+(L.cat?.()||'')+(L.end?.()||''))+'</g>'}
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 158 414 496"><defs><radialGradient id="glow${uid}"><stop offset="0" stop-color="#ffe08a" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc56b" stop-opacity=".38"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></radialGradient></defs>

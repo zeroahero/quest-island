@@ -149,6 +149,8 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - Saving is on the device first, then a locked copy on our server (`src/safe.js`, `src/homes.js`). No sign-in.
   `plus` in a home is kept free for a supporter's mark later.
 - Swiping sideways moves between places. Up and down moves between games, talks included.
+- On phones a slice of the rooms next door peeks in at both edges, faded (`peek` in `src/game.js`): two small flat pictures without names, painted once a moment
+  after everything is still, and away during a walk or a swipe. A tap on one goes there. A wide screen shows the real neighbours, as before.
 - The feed (`feed/`): still screens move with a flick anywhere. During play only a swipe up from the strip above
   Claude's box is ours, and it calls the names. While they are out a flick anywhere changes games. A drag in play always aims.
   Earlier suggestions and lists scroll first. In the room a long pull from the strip is a normal swipe.

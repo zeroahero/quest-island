@@ -38,6 +38,8 @@ main{display:grid;min-height:0;grid-template-rows:minmax(0,1fr) auto}
 .hub #scene{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.hub #art{transform:translateX(var(--x,0px))}
 #sides{display:contents}.pane{position:absolute;top:96px;bottom:2px;left:0;right:0;transform-origin:50% 60%;transform:translateX(calc(var(--d)*var(--step) + var(--x,0px)))}.pane>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .roomy .pane{transform:translateX(calc(var(--d)*var(--step) + var(--x,0px))) scale(.8);opacity:.5;cursor:pointer}.roomy .pane>svg{pointer-events:auto}.pane [data-door],.pane [data-sign],.pane [data-host],.pane [data-touch],.pane [data-book]{pointer-events:none}
+/* on a phone a slice of the rooms next door shows at both edges: two small flat pictures that never move, away while anything else does */
+#peeks{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}#peeks.on{opacity:1;visibility:visible;transition-duration:.5s}#peeks canvas{position:absolute;display:block;pointer-events:auto;cursor:pointer}.pulled #peeks,.going #peeks,body:not(.hub) #peeks,.keys #peeks,.poster #peeks{opacity:0;visibility:hidden}
 .arrow{position:absolute;z-index:3;top:55%;width:52px;height:52px;border-radius:50%;padding:0;display:none;place-items:center}#prev{left:max(14px,calc(50% - 330px))}#next{right:max(14px,calc(50% - 330px))}
 @media(hover:hover) and (pointer:fine) and (min-width:680px){.arrow{display:grid}}
 .hub #panel{min-height:160px}
