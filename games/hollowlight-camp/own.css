@@ -1,0 +1,2 @@
+/* the results of a trip fit on a short screen, buttons included */
+@container page (max-height:700px){.card:has(>.rows){gap:6px}.rows div{padding:1px 2px;font-size:14.5px}}
