@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # The Empty Plinth (game-18)
 
@@ -18,7 +18,7 @@ Park statues brawl for the best spot.
 
 - Gemini, round 1, three reviewers: one read the code, one played it, one judged how it looks. They brought 24 findings, some of them twice. All but one were real and have been dealt with; the odd one asked for functions on `window`, which the feed does not need.
 - Round 2 brought 4: three real and fixed, and one about `touch-action: none` that does not apply, because the feed follows the finger itself. The player found nothing more.
-- Round 3 is being asked for.
+- Round 3 looked at the last fixes and brought none.
 - The builder's bots played it past the ending at 390 x 844, 360 x 640 and 1280 x 800, with more than 150 reloads and no errors.
 - The reviewers themselves only reached the first bouts.
 
@@ -41,6 +41,7 @@ From the second loss in a row on, each one gives the next try 16% more health an
 
 - Never tried on a real phone or by ear.
 - Somebody who only taps can need several tries at the last bosses.
+- Clementine's nose can hang over a side wall for a moment when she is knocked into it.
 - Leaving or reloading in the middle of a bout starts that bout again. Everything else is kept.
 - On a screen as short as 560 points some panels do not fit. 360 x 640 with the app's own bars does.
 
