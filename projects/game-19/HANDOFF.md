@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # Bury a Teaspoon (game-19)
 
@@ -16,9 +16,12 @@ Bury odd things and pick what comes up.
 
 ## Who has looked at it
 
-- Gemini has reviewed it once: one played, one looked, one read the code. What was real is fixed. A second look at the fixes is still to come. The one who played got no further than the first stretch.
+- Gemini has reviewed it twice: each time one played, one looked and one read the code. What was real is fixed. The second look found no fault left in the pictures and confirmed every fix in the code. It has not seen the last small fixes made after it.
+- Those who played got no further than the first stretch. The rest has only been played by the builder's bots.
+- Left as it is on purpose: on a laptop the notes stand at the top left (in the middle they lay over the neighbour), and a tall plant can stick out past the edge of a phone, because the bed goes on that way.
 - Nobody has played it on a real phone or listened to its sound.
-- A bot that touches the real page has reached the ending at 390 x 844, 360 x 640 (with 50 points taken at the top and 140 at the bottom) and 1280 x 800, without page errors.
+- A bot that touches the real page has reached the ending at 390 x 844, 360 x 640 (with 50 points taken at the top and 140 at the bottom), 1280 x 800 and 1920 x 1080, without page errors.
+- It fills the whole window at 1024 x 600, 1440 x 900, 1920 x 1080 and 2560 x 1080: no button, panel or card is cut off, the second bed and the ending included.
 - Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game from every place tried (opening, thirsty and ripe plants, in the middle of a long hold, tray, panels, cards, ending).
 
 ## How long it is
