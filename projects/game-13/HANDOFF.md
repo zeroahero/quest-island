@@ -17,6 +17,7 @@ Relight a sleeping hotel and wake nobody.
 ## Who has looked at it
 
 - The builder's bot played it from a new save to the ending in a browser, by real touches, at 390 x 844, 360 x 640 and 1280 x 800, with reloads at awkward moments and about 800 swipes up and down in the middle of play. No page errors, and no swipe changed anything in the game.
+- In a copy of the real feed (`bring.mjs 13 --trial`), all six of its tests pass: phone, small phone, foldable, sound and saves, and wandering over every button. Nothing lies under the box, and a swipe up leaves.
 - Gemini: the first round is being asked for.
 
 Nobody has played it on a real phone or listened to its sound yet. Please do both before it goes live.
