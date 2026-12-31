@@ -599,7 +599,7 @@ const start=(keep)=>{if(!visit)bare();NIGHT=visit?visit.N:nightAt(D.n);const jn=
  q=ready(JOB,(visit?500:0)+D.n*10+jn+1);left={...q.left};if(!keep){bowl=newBowl();wet()}part=0;first=null;got=[];dabbed=false;state='job';stT=0;res=null;dabs=null;peek=q.j.tw==='mem'?3.6:0;lampOff=0;idle=0;shown=0;pour=null;
  const c=D.cur;if(!visit&&!keep&&c&&c.n===D.n&&c.j===D.j){bowl.c=c.c.slice();bowl.t=bowl.c.reduce((a,b)=>a+b,0);bowl.u=c.u;bowl.n=c.k;bowl.g=c.g;part=Math.min(c.part,Math.max(0,q.parts.length-1));first=c.first;if(part&&q.j.tw==='pair'&&!first)part=0;got=c.got;dabbed=c.dab;if(c.left)for(const p in left)left[p]=num(c.left[p],0,left[p],left[p]);fill1();F.dirty=true}
  for(const p of q.pots)if(!D.seen.includes(p)){D.seen.push(p);potHop[p]=1}
- speak(JOB.say||SAYS[(D.n+jn)%SAYS.length],6);sample();aim(firstFrame);dirty=true;keepCur()};
+ speak(JOB.say||SAYS[(D.n+jn)%SAYS.length],6);sample();aim(firstFrame);dirty=true;bar();keepCur()};
 const SAYS=['Same as last year. Only different.','You remember me. I remember you.','The season has asked for this one.','Something for this weather, please.','I saw it once, in this light.','It has been a while. Not long enough.','New year, new coat.','Make it smell of the season.'];
 const pxu=()=>clamp(S.k*DPR*1.35,1.3,W>1000?3.3:3);
 const keepCur=()=>{if(visit||state!=='job'||!q)return;D.cur={n:D.n,j:D.j,c:bowl.c.map(f3),u:f3(bowl.u),k:f3(bowl.n),g:bowl.g,part,first:first&&first.map(f3),left:{...left},dab:dabbed,got}};
@@ -634,7 +634,7 @@ const onward=()=>{if(visit){visit=null;state='look';openLook();return}
  D.cur=null;D.j++;if(D.j>=NIGHT.jobs.length)dusk();else{start();save()}};
 const again=()=>{const b=bowl;start(1);bowl=b;left={...q.left};if(q.parts.length>1){bowl=newBowl();wet()}state='job';save()};
 /* the night is done: the rest of the picture fills itself with thin washes of your own paints, and then it is morning */
-const dusk=()=>{state='eve';stT=0;say=null;const nk=keyOf(NIGHT);if(NIGHT.season)D.wash=D.wash.filter(n=>n!==nk);evening={list:pic.items.filter(i=>i.id==='@'&&pic.wash(i)),i:0,t:0,card:0};if(D.wash.includes(nk))evening.list=[];else D.wash.push(nk);D.j=0;D.n++;D.cur=null;q=null;D.bare=D.n;aim();save()};
+const dusk=()=>{state='eve';bar();stT=0;say=null;const nk=keyOf(NIGHT);if(NIGHT.season)D.wash=D.wash.filter(n=>n!==nk);evening={list:pic.items.filter(i=>i.id==='@'&&pic.wash(i)),i:0,t:0,card:0};if(D.wash.includes(nk))evening.list=[];else D.wash.push(nk);D.j=0;D.n++;D.cur=null;q=null;D.bare=D.n;aim();save()};
 /* a season that comes round again begins on bare paper, also when the page was closed in between */
 const bare=()=>{if(D.bare!==D.n)return;D.bare=-1;const N0=nightAt(D.n),nk=N0.id;if(N0.season&&(D.art[nk]||D.wash.includes(nk))){delete D.art[nk];D.wash=D.wash.filter(n=>n!==nk);pic=null}};
 const nextNight=()=>{bare();panel('');start();save()};
@@ -758,7 +758,7 @@ const signs=t=>{if(!q||state!=='job')return;/* a wet drop that ends up darker */
 /* morning comes over the picture */
 const sunrise=k=>{X.save();X.beginPath();X.rect(0,0,S.w,S.h);X.clip();const y=S.h*(1.25-k*.95),g=X.createRadialGradient(S.w*.5,y,10,S.w*.5,y,S.h*1.35);const a=Math.sin(Math.min(1,k)*Math.PI)*.85;g.addColorStop(0,`rgba(255,246,190,${a})`);g.addColorStop(.35,`rgba(255,206,120,${a*.55})`);g.addColorStop(1,'rgba(255,190,150,0)');X.fillStyle=g;X.fillRect(0,0,S.w,S.h);if(!RM)for(let i=0;i<7;i++){const x=((k*1.3+i*.13)%1.4-.2)*S.w,yy=S.fy+20+i*13+Math.sin(k*20+i)*6,f=Math.sin(k*70+i*2)*5;X.strokeStyle=INK;X.lineWidth=2;X.beginPath();X.moveTo(x-9,yy-f);X.quadraticCurveTo(x-3,yy-3,x,yy);X.quadraticCurveTo(x+3,yy-3,x+9,yy-f);X.stroke()}X.restore()};
 const CROWD=['snail','hen','toad','dog','cat','moth','tiger','flam','eleph','heron','whale','foxes','bear','goat','boss'];
-const crowd=t=>{const n=wide?5:5,w=T.w/n,rows=3,h=(H-IB-T.y)/rows;X.fillStyle=`rgba(92,99,119,${clamp(t-1,0,1)*.62})`;X.fillRect(T.x,T.y,T.w,H-T.y);CROWD.forEach((id,i)=>{const r=i/n|0,x=T.x+(i%n+.5)*w,s=Math.min(w*.88,h*1.05),k=clamp((t-1-i*.22)*2.2,0,1);if(!k)return;const y=T.y+h*(r+.5)+8+(1-k)*60;X.globalAlpha=k;figure(X,id,x,y,s,t>4.5&&(i+Math.floor(t*1.2))%4===0?'best':'good',t+i,{ly:-1});X.globalAlpha=1})};
+const crowd=t=>{const n=wide?5:5,w=T.w/n,rows=3,h=(H-IB-T.y)/rows;X.fillStyle=`rgba(92,99,119,${clamp(t-1,0,1)*.62})`;const top=wide?0:T.y;X.fillRect(T.x,top,T.w,H-top);CROWD.forEach((id,i)=>{const r=i/n|0,x=T.x+(i%n+.5)*w,s=Math.min(w*.88,h*1.05),k=clamp((t-1-i*.22)*2.2,0,1);if(!k)return;const y=T.y+h*(r+.5)+8+(1-k)*60;X.globalAlpha=k;figure(X,id,x,y,s,t>4.5&&(i+Math.floor(t*1.2))%4===0?'best':'good',t+i,{ly:-1});X.globalAlpha=1})};
 
 /* ---- One frame ---- */
 let raf=0,lastT=0,slow=0,pace=.016,frames=0,panelOn=false;

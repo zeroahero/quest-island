@@ -50,3 +50,9 @@ One HTML file: styles, markup, one script in one closed function. Nothing global
 **Saving:** `localStorage` key `wet-paint-1`, one object with `v: 1`, sound choice included, about 12 KB at the ending. Saved after every touch, when hidden and on page close. The bowl is saved too.
 
 **What must stop:** `pause()` saves, cancels the one `requestAnimationFrame` and suspends the audio context `AC`. No timers.
+
+## Last check in a computer window
+
+Clicked through with a mouse at 1280x800 and 1920x1080: start, first job, stirring, every tab of the book, the wall, a finished picture, the evening card, the ending, the card after it and spring. The game fills the window and every button is inside it. Two things were fixed: the pictures button stayed hidden after an evening card, and the ending had a hard line across the slab in a tall window.
+
+After the first fix a bot played from a new save at 1280x800 to the ending and on through the second year without a fault, and phones at 360x640 and 390x844 played on without a fault. The second fix only changes how the ending is drawn in a wide window; the ending was replayed at both sizes after it.
