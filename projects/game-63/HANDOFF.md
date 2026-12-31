@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # They Are Moving Out Upstairs (game-63)
 
@@ -17,7 +17,8 @@ Save the coffee. Mind the piano.
 ## Who has looked at it
 
 - One outside review of the code and of still pictures, on 31 December 2026: 18 findings, 15 of them right or partly right and dealt with. The big one: what a mattress, tray, butter or bell threw back never reached its window, so nothing counted as sent back up. It does now, and `test/check.mjs` watches it. Nobody has played it on a real phone or listened to its sound.
-- The builder's bots, with real touch events: see the last lines of this part.
+- Gemini played it, read the code and looked at it on the same day: 20 findings, none that ends a game. Put right: Escape in the Cupboard bought things, "Try again" on a replayed evening gave another one, a window that changes shape in the middle of an evening, a tap to go on that also used the parasol, a clipped hand, the waiter standing in front of a guest, books that jumped sideways, and smaller things. Left as they are: the first evening can be won almost standing still (it is meant to be easy), and things fall in front of the notes (so that nothing is hidden).
+- One unbroken run by a bot with real touches (one finger, 0.2 seconds and more before the next tap, clock sped up 8 times): from an empty save through all 35 evenings and the ending, and one evening after it, at 390 x 844, reloaded 78 times at awkward moments. No page errors, nothing finished was lost.
 - Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game as the first touch, from three places in play and out of a resting hold, and so did a swipe down. Also from the four pages between evenings (360 x 640) and from three moments of the ending (390 x 844). Coming back, everything stood as it was.
 - **One case does not leave:** a finger that is already sliding sideways and then goes up without lifting. The feed gives such a finger to the game for good (`t.side` in `feed/swipe.js`). The game itself does nothing with the upward stroke. Lift and swipe works.
 
@@ -29,7 +30,7 @@ Whole games by simulated players with the rules alone, on the phone layout, with
 | --- | --- | --- | --- |
 | Skilled | 47 to 53 minutes | 2 | 3.5 minutes |
 | Average | 48 to 51 minutes | 2 | 3.2 minutes |
-| Careless | 54 to 58 minutes | 2 | 3.2 minutes |
+| Careless | 54 to 56 minutes | 2 | 3.2 minutes |
 
 These bots only use the parasol. Real people may be faster or slower.
 
@@ -38,7 +39,7 @@ These bots only use the parasol. Real people may be faster or slower.
 - Never tried on a real phone or by ear.
 - Skill shows in single evenings more than in the time to the ending: losing makes the next try easier (`ease`).
 - The giantess (evenings 21 to 25) is the hardest stretch.
-- About 21 to 30 of the 48 meetings turn up on the way to the ending. The bowling ball and the vase need luck.
+- About 24 to 34 of the 48 meetings turn up on the way to the ending. The bowling ball and the vase need luck.
 - A reload drops the evening in progress.
 
 ## What must not change
