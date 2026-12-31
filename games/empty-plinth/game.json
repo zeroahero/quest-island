@@ -1,0 +1,16 @@
+{
+ "id": "empty-plinth",
+ "name": "The Empty Plinth",
+ "about": "Park statues brawl for the best spot",
+ "order": 20,
+ "color": "#0a2229",
+ "card": "The Empty Plinth: Park statues come alive at night and brawl for the one empty plinth. All the others are played by the computer. How it is played: tap to strike, and the statue rushes in by itself. The last hit of a chain pops a foe up: flick sideways to smash it through the wall. Hold to guard, drag sideways to run. One button is the special of this statue, another makes it a giant. A night has 28 bouts, up to dawn.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-18 at 28d40dd"
+}

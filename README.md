@@ -48,7 +48,7 @@ A line at the top points up to Claude's own bar and asks the player to allow per
 
 ## Other games
 
-Swipe up or down and the next game fills the screen, like in a video feed. A talk waits exactly as it was left. There are thirteen games, in this order:
+Swipe up or down and the next game fills the screen, like in a video feed. A talk waits exactly as it was left. There are twenty games, in this order:
 
 | Game | What you do |
 | --- | --- |
@@ -65,6 +65,13 @@ Swipe up or down and the next game fills the screen, like in a video feed. A tal
 | Hollowlight Camp | Keep one fire alive through six nights in a dark wood |
 | The Turnip Trick | A garden party where one guest is turning everyone into turnips |
 | Une fois par an | A storybook in 3D that teaches French to beginners. You visit a girl called Léa once a year, on her birthday, and answer by tapping. It turns sad |
+| Fishing for Tuesday | Someone dropped Tuesday, so you fish the sky for it from a small boat |
+| Lost and Legged | Run off with suitcases that have legs, and shut your door before others take them back |
+| Sleepwalk Hotel | Light the boilers of a sleeping hotel without waking the guests who walk in their sleep |
+| The Odd Sock Cup | Volleyball with a sock, over a washing line |
+| Flop Works | Set off silly inventions and send brave rag dolls flying for three judges |
+| Cork and Key | Wind-up toys duel in an attic at night, with corks that bounce |
+| The Empty Plinth | Park statues brawl through the night for the one empty plinth |
 
 Every game fills the whole screen. Its name and one line about it lie over the picture at the bottom left, with Home, Like and Favorites on the right. They fade away when play starts. To bring them back, swipe up from just above Claude's box, or tap the small line there. While they show, a flick anywhere changes games. A game you leave in the middle waits exactly as it was, and "Keep playing" goes on. While playing, every other drag belongs to the game. On a computer, use the wheel, Page Up and Page Down, or the arrows at the side.
 

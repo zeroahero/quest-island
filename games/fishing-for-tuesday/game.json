@@ -1,0 +1,16 @@
+{
+ "id": "fishing-for-tuesday",
+ "name": "Fishing for Tuesday",
+ "about": "Someone dropped Tuesday. Fish the sky for it",
+ "order": 14,
+ "color": "#f68a7e",
+ "card": "Fishing for Tuesday: A fishing game in the sky, from a small boat among the clouds. Someone dropped Tuesday, and it has to be caught. How it is played: hold to aim the kite, let go on the glow, tap when something bites, then hold and let go to keep a hoop round the wriggling catch until it is in the boat. There are 8 skies, 48 catches and a big one in each sky, letters asking for things, and rods, lines and charms to buy.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-11 at 731d41c"
+}

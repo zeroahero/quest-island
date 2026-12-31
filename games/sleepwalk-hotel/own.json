@@ -1,0 +1,21 @@
+{
+ "from": "game-13",
+ "name": "Sleepwalk Hotel",
+ "about": "Relight a sleeping hotel and wake nobody",
+ "order": 16,
+ "color": "#1b1029",
+ "card": "Sleepwalk Hotel: A gentle sneaking game in a hotel where the guests walk in their sleep. How it is played: tap where to go; tap a boiler, then tap again each time the needle is on gold. Keep out of the way of sleepwalking guests, and be back in the lift when the bell rings. There are 25 landings in 5 wings, and cards and helpers to pick up on the way.",
+ "uses": [
+  "save",
+  "S",
+  "mode",
+  "panel"
+ ],
+ "patches": [
+  {
+   "find": "if(d>.026&&d<.1&&mode==='play')slowN++;",
+   "put": "if(d>.026&&d<.1&&mode==='play'&&!Page.resting)slowN++;",
+   "why": "behind an open menu frames are few on purpose, and the picture must not get less sharp for it"
+  }
+ ]
+}

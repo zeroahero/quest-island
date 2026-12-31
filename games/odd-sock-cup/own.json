@@ -1,0 +1,21 @@
+{
+ "from": "game-14",
+ "name": "The Odd Sock Cup",
+ "about": "Volleyball with a sock, over the washing line",
+ "order": 17,
+ "color": "#c9e4d6",
+ "card": "The Odd Sock Cup: Volleyball with a sock, over a washing line, two small creatures a side. The partner and the rivals are played by the computer. How it is played: drag sideways to run, and tap in time. The same tap digs a low sock, sets it, or leaps and slams a high one. A flick sideways with the tap aims: right is deep, left is short. Tap and hold goes over the block. There are 21 matches in 7 gardens.",
+ "uses": [
+  "save",
+  "mute",
+  "panel",
+  "told"
+ ],
+ "patches": [
+  {
+   "find": "if(dt>.03)slowN++;",
+   "put": "if(dt>.03&&!Page.resting)slowN++;",
+   "why": "behind an open menu frames are few on purpose, and the picture must not get less sharp for it"
+  }
+ ]
+}

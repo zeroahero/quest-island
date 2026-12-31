@@ -1,0 +1,16 @@
+{
+ "id": "lost-and-legged",
+ "name": "Lost and Legged",
+ "about": "Run off with the luggage that runs",
+ "order": 15,
+ "color": "#1f6f6d",
+ "card": "Lost and Legged: A lost property hall where the suitcases have legs. How it is played: tap a suitcase to run to it and claim it, tap the rug to bring it home, and tap its brass to scoop up the money it makes. Other porters, all played by the computer, take cases too: carry some off from their bays, and slam the shutter before they reach yours. There are 6 halls and 42 cases to find.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-12 at cba7a66"
+}
