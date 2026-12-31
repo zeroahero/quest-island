@@ -1,0 +1,14 @@
+{
+ "reviewer": "break-play",
+ "summary": "Re-tested all 6 Round 1 findings on phone and laptop (all 6 are gone), checked all four upgrade stand tags and the transfer door tag, and tested swipe-up gestures from the HUD, canvas, carousel, sound button, and inside the Book. Played through Hall 1 early progression (catching cases, scooping brass, inspecting all four upgrade pads, raiding Pim's bay); did not reach a thief raid, tools, the 600-brass ticket, or Hall 2.",
+ "notes": "1. Swiping up from Dash/Shutter button: gone (tested both Dash and Shutter on phone; neither activates or uses cooldown, and swiping up on the canvas does not walk the porter away). 2. Book tab bar jumping vertically: gone (tab bar stayed fixed at y=40 on phone and y=60 on laptop across Work, Tags, My bay, and Me). 3. Upgrade pads missing labels: gone (all four stands—Rug maker, Winder, Shoe shine, Polisher—now show a clear paper tag naming the stand and its effect as soon as you head for it, even with 0 brass). 4. Bump/stun trap inside Pim's bay: gone (when caught inside Pim's bay on phone, Pim slammed the shutter and threw the porter cleanly outside the bay mouth). 5. Swiping up from the Book button swallowing the next tap: gone (on phone, swiping up from 44,769 to 44,300 followed by a single tap at 44,769 now opens the Book on the first tap). 6. Transfer doors giving no feedback: gone (walking to or tapping the Transfer doors now shows 'To the next hall / Ticket: 600 brass / after the other jobs').",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "Book modal — tabs and 'Back to the hall' button (phone)",
+   "line": null,
+   "title": "Swiping up inside the Book modal swallows the very next tap on a Book tab or 'Back to the hall'",
+   "scenario": "On a phone (390x844), open the Book (tap 44,769), switch to 'My bay' (tap 240,40), then swipe up inside the Book (swipe 240,400 to 240,100), wait 400 ms, and tap the 'Me' tab (331,40). What I saw: the first tap on 'Me' was ignored and the Book stayed on 'My bay'; a second tap at 331,40 was required to switch to 'Me'. Repeating with a swipe up starting on 'Back to the hall' (swipe 195,755 to 195,300), waiting 400 ms, and tapping 'Back to the hall' (195,755) behaved the same way—the first tap was ignored and a second tap was needed to close the Book. What I expected: just like the fixed outer HUD buttons, a normal tap on any Book tab or 'Back to the hall' after a swipe-up should work on the first try."
+  }
+ ]
+}
