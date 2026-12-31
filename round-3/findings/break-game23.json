@@ -1,0 +1,66 @@
+{
+ "reviewer": "break-game23",
+ "summary": "Played Higher, Mr. Flea on phone (Chromium, WebKit, and reduced motion) and laptop (mouse and keyboard), reaching 58 m at The Pier (just under The Fat Balloon at 60 m), unlocking performers, tricks, The Ring, Dares, and the Workshop (42 tickets), and testing reload, leave/return, resize, and vertical swipes throughout. Did not reach Gull Country or later tour venues, gold-tier performers, or purchasing Workshop gear beyond inspecting the shop.",
+ "notes": "1) Opening on phone with no title screen or text, I saw Mr. Flea on a red pad under a curved meter arch with a moving white glowing dot and a center star, a mallet-wielding beetle, and a gloved hand pointing at the pad—I immediately understood I should tap when the dot hits the center star to launch him. 2) After tapping, Mr. Flea shot up past the bell ('DONG!') and a gloved hand with a left-right arrow appeared, making horizontal dragging to steer through striped hoops intuitive. 3) Near the apex around 32 m, a white ring and pointing hand appeared on Mr. Flea; I was briefly unsure whether tapping would open a parachute or trigger a second boost, and tapping gave 'Just right!' with a satisfying second burst up to 54 m—the first moment I felt I had done well (reinforced by 'Dare done! +15', 17 tickets, and catching parachute matchboxes). 4) On the descent, two bugs with a safety net and a left-right hand prompt appeared at the bottom, clearly signaling to drag the net to catch falling tickets, boxes, and Mr. Flea. 5) After landing, a stacked matchbox ('x 2') sat on the pad with the gloved hand pointing at it, inviting me to tap to open new performers.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "The Ring — performer detail card",
+   "line": null,
+   "title": "Closing The Ring or switching tabs while a performer detail card is open leaves the card stranded on top of the game or Tricks tab",
+   "scenario": "Unlock The Ring (after opening your first performer matchboxes), tap Ring, then tap any performer tile (e.g., Twig or Presto Pete) to open their detail card. Because the detail card has no backdrop blocking the sheet header, tapping the Close ('×') button closes The Ring underneath while leaving the performer detail card stuck on top of the main pier screen (blocking launches until Back or Fly next is tapped). Likewise, tapping the Tricks tab while the detail card is open switches to the Tricks list underneath while the performer detail card stays floating over it. Expected: the detail card should either block clicks outside it (or dismiss itself cleanly whenever the parent sheet closes or switches tabs).",
+   "pictures": [
+    "break-game23-1.png",
+    "break-game23-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "New Performer reveal card / Pier",
+   "line": null,
+   "title": "Tapping the Ring button while the New Performer card is open stacks The Ring behind the reveal card",
+   "scenario": "Once the Ring button is unlocked at the bottom of the pier, open another matchbox to display the 'A NEW PERFORMER' reveal card ('Good!' / 'Fly next'). The Ring button remains visible and clickable below the card; tapping it opens The Ring sheet directly behind the reveal card so both modals are active and stacked at once. Expected: the New Performer card should block or hide the bottom pier buttons until dismissed.",
+   "pictures": [
+    "break-game23-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Pier idle screen after selecting Fly next",
+   "line": null,
+   "title": "Choosing 'Fly next' on a newly seated performer renders two copies of them on the pier at once",
+   "scenario": "Open a matchbox that awards a new performer who automatically 'Takes a seat in the ring' (for example, Presto Pete), then tap 'Fly next' on the reveal card. On the pier screen, Presto Pete appears both sitting on the leftmost ring drum and standing beside the launch pad simultaneously. Expected: a performer selected to fly next should either leave their drum seat on the pier or not be drawn twice.",
+   "pictures": [
+    "break-game23-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Canvas touch handling on phone",
+   "line": null,
+   "title": "Full-screen canvas sets touch-action: none, which can interfere with native vertical feed swiping",
+   "scenario": "On phone (390x844), pure vertical and realistic slightly-diagonal vertical swipes up/down are properly ignored by the game's JavaScript across launch, ascent, safety-net descent, matchbox opening, buttons, and all modals (no vertical scroll containers exist either). However, the full-screen canvas (#c) has computed CSS touch-action: none instead of touch-action: pan-y. In a browser scroll-snap feed where vertical strokes scroll to the next game, touch-action: none on the canvas can prevent the host feed from capturing vertical pan gestures starting on the game. Expected: use touch-action: pan-y on the canvas so vertical swipes pass straight through to the feed while horizontal drags still steer.",
+   "pictures": []
+  },
+  {
+   "severity": "nit",
+   "file": "Matchbox odds footer",
+   "line": null,
+   "title": "Box odds banner displays numbers summing to 101 out of 100 boxes",
+   "scenario": "After opening the first matchbox when a second box is waiting, the odds banner at the bottom reads 'Of 100 boxes: 61 plain, 30 fine, 10 gold'. 61 + 30 + 10 = 101. Expected: rounded odds displayed out of 100 should sum to 100.",
+   "pictures": [
+    "break-game23-4.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Pier idle screen",
+   "line": null,
+   "title": "Tutorial gloved hand overlaps and clips behind the Ring button",
+   "scenario": "After unlocking the Ring button at the bottom center of the pier, return to the idle launch screen. The animated gloved hand pointing at the launch pad still appears and gets clipped behind the top edge of the Ring button. Expected: hide the launch tutorial hand once the player has launched a flight, or position it clear of the Ring button.",
+   "pictures": [
+    "break-game23-5.png"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "reviewer": "code-game23",
+ "summary": "Read all 950 lines of game/index.html (both the simulation up to END SIM and the rendering, audio, save/mend, UI, and input code). Per the author's note, base/ and change.diff were not read, and pictures/ and tools/ were not read.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 753,
+   "title": "Cancelling a launch after the swing hides the bottom menu bar on the pad",
+   "scenario": "On the pad, pressing down starts a mallet swing (ptr.hit = 1). After 100 ms, tick() finishes the swing, calls strike(), and calls bar(), which hides #bar (Ring, Shop, Dares, Tower). If pointercancel or a vertical swipe (abs(dy) >= 8 within 250 ms) then triggers cancel() while s.fl.t < 0.6, cancel() calls unstrike(s) (line 261) to return to the pad, but never calls bar() (and unstrike() does not clear s.G). The player is back on the pad with the entire bottom menu bar missing until they launch and finish a full flight."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 366,
+   "title": "Low-ticket flights drop zero-value phantom tickets that show '+0' and can fail the catch-all dare",
+   "scenario": "In startRain(), n = clamp(Math.round(4 + Math.sqrt(f.tix) * 1.7), 4, 18) ticket items are created with n: 0 and f.tix is distributed round-robin. Whenever f.tix <= 8 (common on early flights, where n is 4-9), some tickets remain at n: 0, and s.fall.filter(o => o.n > 0 || s.R() < .5) keeps half of them. Catching a zero-value ticket awards 0 tickets and spawns a '+0' popup (line 734), while missing one increments f.missed (line 372), causing the 'Catch every last thing' dare (d16) to fail over a worthless ticket."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 83,
+   "title": "The 'plain' trait ('Good at everything, a bit.') has no effect in code",
+   "scenario": "Mr. Flea (line 87) and The Understudy (line 129) both have the 'plain' trait, shown on their cards as 'In the air: good at everything, a bit.' However, T('plain') is never checked in mods() or anywhere in the simulation, so flying either performer grants no air-trait bonus at any star level."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 315,
+   "title": "The 'star' trait says 'Every perfect flap gives one back' but only refunds once per flight",
+   "scenario": "Miss Elevenses, La Splendida, Dora Dazzle, and Josephine have the 'star' trait, described as 'Every perfect flap gives one back.' (line 83). In flap() (line 315), the refund is guarded by if (M.T('star') && !f.stard) { f.stard = 1; f.flaps++ } and f.stard is never reset during the flight, so only the first perfect flap in a flight returns a flap."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 734,
+   "title": "The Hammock net displays unrounded floats like '+4.199999999999999' and its description is misleading",
+   "scenario": "With The Hammock (n4, netx = 1.4, line 214) equipped, catching tickets in rain() creates floating popups using n: o.n * s.M.netx without rounding (line 734), rendering raw floats such as '+1.4', '+2.8', and '+4.199999999999999' (when o.n === 3). Also, its workshop text 'Wide. Nothing caught, nothing missed: all of it pays a bit more.' (line 175) implies missed items still pay, whereas missed tickets still award 0."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 842,
+   "title": "Launch tube is drawn up to the highest unlocked sky even when starting from an earlier sky",
+   "scenario": "After unlocking a higher sky (e.g. m.open = 3), selecting an earlier sky in Tower (e.g. m.start = 0 or 1) launches the flea from startOf(m, m.start), but drawTower() (line 842) still draws the glass tube up to startOf(m, m.open). The flea visibly exits and flies in the lower sky while the glass tube extends far above it."
+  },
+  {
+   "severity": "nit",
+   "file": "game/index.html",
+   "line": 772,
+   "title": "Displayed matchbox odds can sum to 101 out of 100",
+   "scenario": "With a 1-star Magic flea seated in the ring (e.g. Presto Pete from Sky 0), oddsOf(m) returns [0.605, 0.3, 0.095]. Line 772 rounds each value independently with Math.round(v * 100), displaying 'Of 100 boxes: 61 plain, 30 fine, 10 gold' (sum 101)."
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "reviewer": "visual-game23",
+ "summary": "Inspected all 8 author-staged pictures and played live on phone (390x844) and laptop (1280x800) through the pier/launch screen, early ascent and bell ring, glide/descent, ticket-catching net, crate opening with odds plaque, plain and gold performer reveal cards, and The Ring modal (Fleas grid, flea detail sheet, and Tricks pages 1-2). Did not reach mid/late-altitude biomes (156m kite/gull zone, 605m night lanterns, 716m stage-prop zone), The Fat Balloon boss, multi-trick unlock banners, or the 990m Josephine summit in live play, reviewing those from the staged shots.",
+ "notes": "Three changes that would lift the look the most: (1) Anchor the laptop HUD (ticket box, speaker button, and vertical altitude pole) to the inside edges of the red stage curtains instead of a narrow center phone column, and give the top HUD a little breathing room so it stops colliding with boss text and incoming obstacles. (2) Add a dimmed backdrop scrim to the flea detail sheet and auto-close it when switching Ring tabs, while giving 'GOLD! A STAR PERFORMER' cards a gilded border, starburst/confetti accent, and unmistakable rarity badge so rare pulls feel momentous. (3) Fix foreground/background layering and spacing on the pier and tower: draw the launch-arch dot in front of the beetle's arm, lift the tutorial hand clear of the Ring button and box-odds plaque, and draw tower height plaques above the dashed BEST line.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Laptop gameplay (staged-8.png, 716 m)",
+   "line": null,
+   "title": "Laptop HUD and altitude pole float in the middle of the playfield over obstacles",
+   "scenario": "On laptop (1280x800), the vertical altitude pole sits roughly 250 px inward from the left curtain (around x=35%) and the ticket counter and speaker button hover near the upper center rather than hugging the curtain edges. Reachable on any laptop flight; the pole slices straight through the blue star banners and cloud banners, and the top HUD overlaps upper obstacles, cluttering sightlines and making the widescreen layout look like an unadapted portrait overlay.",
+   "pictures": [
+    "visual-game23-1.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "The Ring -> Flea detail -> Tricks tab (phone & laptop)",
+   "line": null,
+   "title": "Flea detail card stays stuck on top of the Tricks tab and lacks a modal scrim",
+   "scenario": "Center of The Ring modal on both phone (390x844) and laptop (1280x800). Open The Ring after a run, tap any unlocked flea card to open its detail sheet, then tap the Tricks tab at the top. Because the detail sheet has no backdrop blocker and is not dismissed on tab change, the background switches to Tricks while the flea detail card remains stranded over the middle of the list, hiding 6 of the 8 trick rows until the player taps Back.",
+   "pictures": [
+    "visual-game23-2.png",
+    "visual-game23-2b.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "The Fat Balloon boss (staged-6.png, 53 m)",
+   "line": null,
+   "title": "Top-center parachute icon and altitude readout collide with boss lettering",
+   "scenario": "Upper center of the screen during The Fat Balloon boss encounter on phone (staged-6.png). The folded bloomers/parachute icon hanging below '53 m' sits directly over the 'Y' in 'BUY SOAP' on the balloon, turning it into 'BU[icon] SOAP', while '53 m' overlaps the balloon's top rim. The same top-center overlap happens with incoming hoops and crates during ascent, muddying readability where the player looks ahead.",
+   "pictures": [
+    "visual-game23-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Pier screen with Ring button / box-odds plaque (phone & laptop)",
+   "line": null,
+   "title": "Bottom UI overlays slice across the tutorial pointing hand (and tap-ripple rings obscure Mr. Flea)",
+   "scenario": "Lower center of the pier screen after finishing a run and opening crates on phone and laptop. Both the 'Ring' button (visual-game23-4a.png) and the 'Of 100 boxes...' odds plaque (visual-game23-4b.png) sit directly over the wrist/cuff of the white gloved tutorial hand, cutting it in half. In visual-game23-4a.png, dense grey concentric tap-ripple rings also draw right over Mr. Flea's torso on the launch pad, cluttering the focal character.",
+   "pictures": [
+    "visual-game23-4a.png",
+    "visual-game23-4b.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Night-sky zone (staged-3.png, 605 m)",
+   "line": null,
+   "title": "Dashed BEST record line cuts straight through tower height numbers",
+   "scenario": "Upper center of the tower in staged-3.png (605 m). The horizontal white dashed 'BEST' line is drawn on top of the wooden '610' tower sign, slicing across the middle of the digits so '610' is nearly unreadable. (A similar overlap occurs in staged-6.png where the balloon's bullseye covers the '0' of '60'.)",
+   "pictures": [
+    "visual-game23-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Pier launch screen (phone 001-01-title.png)",
+   "line": null,
+   "title": "Launch-arch timing dot passes behind the strongman beetle's arm",
+   "scenario": "Lower right of the red launch arch on the opening pier screen (both phone and laptop). As the white timing dot sweeps down the right side of the arch, it slips behind the strongman beetle's right shoulder/arm, briefly hiding the timing indicator the player is trying to track.",
+   "pictures": [
+    "visual-game23-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "The Ring Fleas grid & Gold Performer card (laptop)",
+   "line": null,
+   "title": "Laptop flea cards crowd text at borders, and Gold Star reveals look nearly identical to plain cards",
+   "scenario": "Upper area of The Ring on laptop (visual-game23-7a.png): the 4-column grid narrows each card to 99 px so 'Presto Pete' nearly touches the side borders and 'Big Bertha Crumb / Strength' crowds the bottom edge. In visual-game23-7b.png (opening a gold crate), 'GOLD! A STAR PERFORMER' differs from a plain performer card only by a faint yellow inner glow and header text, lacking a gilded border, badge, or festive flourish to make a rare pull feel special.",
+   "pictures": [
+    "visual-game23-7a.png",
+    "visual-game23-7b.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Ticket-catching shower & pier top edge (staged-4.png)",
+   "line": null,
+   "title": "Stacked '+3' popups clutter the net catch area, and the '20' tower plaque is half-clipped at the top border",
+   "scenario": "Bottom center and top center of the pier screen in staged-4.png (and the opening pier screen). During the ticket shower, multiple '+3' floating numbers pile directly on top of each other and over the net, mallet, and falling tickets, making individual catches hard to read; meanwhile the '20' height sign at the very top edge is sliced in half by the frame border.",
+   "pictures": [
+    "visual-game23-8.png"
+   ]
+  }
+ ]
+}
