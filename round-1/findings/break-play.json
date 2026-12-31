@@ -1,0 +1,76 @@
+{
+ "reviewer": "break-play",
+ "summary": "Played Fishing for Tuesday fresh on a 390x844 upright phone and then stress-tested it across phone and 1280x800 laptop, reaching multiple catches in Sky 1 (Butter Shoals), selling catches, grabbing a lost parcel, inspecting all four tabs (Album, Gear, Letters, Chart) and their sub-tabs, and entering the Derby at Butter Shoals. Did not reach the Sky 1 boss fight (The Yawning Thunderhead), Skies 2-8, gear purchases (70+ coins), The Long Line (Sky 3), or completing a full Derby.",
+ "notes": "First 3 minutes on phone (in order): (1) Game dropped straight into the sunset sea scene with no title screen, coin counter 0, sound button, and banner 'Hold anywhere. Let go when the marker is on the glow.' Thought I was meant to press and hold anywhere to charge a cast bar and release on a glowing target. (2) Tried a quick tap first; it cast the bobber close to the boat and showed 'Good. Now wait for a bite...'. Was unsure whether tapping during the wait would cancel the cast or do anything, since there was no obvious feedback until a later tip explained tapping wiggles the bait. (3) An underwater silhouette swam up to the bobber, a big yellow '!' bubble with a shrinking white ring appeared, and the banner read 'A bite! Tap now!'. Tapped to hook it. (4) Switched to the reeling phase with a circular hoop on the line, the hooked creature (an orange Odd Sock or a grumpy raincloud with a small '^' telegraph arrow), a yellow-striped progress bar, and 'Hold to lift the hoop. Let go to drop it.'. Was unsure what the small word 'clean' (later 'slipped') under the right end of the bar meant, since it was not explained on the first reel. (5) First felt I had done well when lifting the hoop over the sock lit the hoop up in red/white/blue stripes, startled the sock, and drove the progress bar rapidly to the right, awarding a Sky Post stamp postcard ('Keep it'). After the first catch, a giant whale-like silhouette (Tuesday) swam past and unlocked the four bottom tabs (Album, Gear, Letters, Chart) and the 'Something big is stirring' meter. How far reached: up to 4 catches in a session in Butter Shoals, 2+ kinds found, lost parcel collected and viewed in Letters, basket sold for 35 coins, Derby at Butter Shoals unlocked and entered on both phone and laptop, Start over confirmation verified, and reload/leave/return/resize/Space/Escape tested. Not reached: Sky 1 boss (The Yawning Thunderhead), Skies 2-8, buying Gear upgrades, finishing a 5-cast Derby, or The Long Line (Sky 3).",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "break-play-1a.png",
+   "line": null,
+   "title": "Reloading on the catch postcard ('Keep it') loses the entire catch",
+   "scenario": "1. On phone or laptop, cast, hook, and finish reeling in a catch so the Sky Post stamp postcard ('New in your album ... Keep it') is on screen (break-play-1a.png). 2. Reload the page (simulating a mobile browser refreshing a backgrounded tab) before tapping 'Keep it'. Seen: after reload, the catch is completely gone—not in the basket, not in the Stamp Album, and progress resets to before the catch (break-play-1b.png). Expected: once the reel is won and the stamp postcard is shown, the catch should already be saved, matching the Chart Notes ('The game saves by itself. Leaving in the middle of a reel only loses that one catch.').",
+   "pictures": [
+    "break-play-1a.png",
+    "break-play-1b.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-play-2a.png",
+   "line": null,
+   "title": "Phone tabs clip Album page '8' off-screen and cut off Gear's 'Boat' tab as 'Boa'",
+   "scenario": "1. On a 390x844 upright phone, catch one fish to unlock the bottom bar. 2. Open Album: the numbered sky tabs 1-7 fill the row and tab '8' is completely clipped off the right edge with no scroll indicator (break-play-2a.png). 3. Open Gear: the category row shows 'Winding | Rods | Lines | Baits | Charms | Boa', clipping 'Boat' against the striped border; tapping 'Boa' selects it without scrolling the full label into view (break-play-2b.png). Expected: all tab labels fit cleanly or clearly indicate horizontal scrolling and auto-scroll the selected tab into view (as on laptop 1280x800, where all tabs fit).",
+   "pictures": [
+    "break-play-2a.png",
+    "break-play-2b.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-play-3.png",
+   "line": null,
+   "title": "Selected stamp border in Stamp Album cuts through the stamp's title text",
+   "scenario": "1. On a 390x844 phone, open Stamp Album after catching Odd Sock. 2. Tap the Odd Sock stamp to open its detail card. Seen: the blue selection outline around the stamp card cuts horizontally through the top half of the 'Odd Sock' label underneath the stamp (break-play-3.png). Expected: the selection outline should wrap cleanly around both the stamp and its title without overlapping text.",
+   "pictures": [
+    "break-play-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-play-4.png",
+   "line": null,
+   "title": "Cast target 'glow' on the water blends into the sunset sky and cream waves",
+   "scenario": "1. Start a new game in Butter Shoals where the banner says 'Hold anywhere. Let go when the marker is on the glow.' 2. Press and hold to sweep the red-and-white casting marker across the water surface. Seen: the pale yellow glow cone on the waves is very low-contrast against the peach sunbeams and cream wave rings (break-play-4.png), making it hard to spot where to release until the marker happens to pass over it. Expected: the glowing sweet spot on the water should stand out clearly against the sunset palette.",
+   "pictures": [
+    "break-play-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-play-5.png",
+   "line": null,
+   "title": "Basket/Sell button silently ignores clicks while the line is cast and lacks a visible 'Sell' cue",
+   "scenario": "1. Catch at least one fish so the top-left basket pill shows e.g. '1/8 7'. 2. Cast your line into the water and click/tap the basket pill while waiting for a bite (break-play-5.png). Seen: the pill looks identical and active (and even takes focus), yet clicking it does nothing and gives no feedback; additionally, the pill never visibly says 'Sell', so a newcomer may not realize tapping it sells their catches. Expected: either allow selling while waiting, or visibly disable/dim the button during a cast (and make it clearer that tapping the basket sells catches).",
+   "pictures": [
+    "break-play-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-play-6.png",
+   "line": null,
+   "title": "No way to cancel or leave a Derby once started",
+   "scenario": "1. Find 2 kinds in Butter Shoals, open Chart, scroll to Contests, and tap 'Start' on Derby at Butter Shoals (break-play-6.png). Seen: the bottom navigation bar hides and there is no Cancel/Leave button anywhere on screen; the player is locked into completing all 5 casts unless they reload the browser tab. Expected: a small Leave/Forfeit option (with confirmation) so players who entered by mistake are not trapped.",
+   "pictures": [
+    "break-play-6.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "HUD and first reel",
+   "line": null,
+   "title": "Minor wording polish: 'Sell 1 catches' grammar and unexplained 'clean'/'slipped' label on first reel",
+   "scenario": "1. Catch 1 fish and inspect the basket button's accessible label: it reads 'Sell 1 catches for 15' instead of 'Sell 1 catch for 15'. 2. During the very first reel, 'clean' (changing to 'slipped') appears under the right end of the bar without explanation until a later duck tip explains that clean reels pay more. Expected: singular '1 catch' and either a brief cue or hiding the 'clean'/'slipped' label until after the first tutorial catch."
+  }
+ ]
+}

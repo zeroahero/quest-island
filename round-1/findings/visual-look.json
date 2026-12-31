@@ -1,0 +1,96 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Reviewed Fishing for Tuesday across all 8 provided staged shots and live playthroughs on upright phone (390x844) and laptop (1280x800), covering launch, casting, bite, reeling, catch card, Tuesday flyby, selling, Stamp Album, Gear (Winding, Rods, Boat), Letters (empty), Chart, and staged late-game/ending moments. Did not see Gear tabs Lines/Baits/Charms, populated Letters, rare-mark catch cards, boss victory cards, skies 2-8 live, or post-choice ending screens.",
+ "notes": "Three changes that would lift the look the most: (1) Fix the top-of-screen HUD stacking — give speech bubbles, the reeling progress bar, and the sky/weather banner distinct vertical bands (or dock the sky/weather readout cleanly and shift the kite/boat slightly or right-align laptop bubbles) so nothing overlaps the kite or buries weather text; (2) Make phone modal tab strips (Gear's 6 tabs and Album's 8 sky tabs) fit or clearly signal horizontal scrolling with tighter padding/wrap or a right-edge fade + chevron, and add a subtle bottom scroll fade on tall sheets; (3) Clean up the 1px offscreen-canvas bounding-box edge bleed next to underwater silhouettes, and give the Catch and 'What now?' cards a dimmed backdrop plus a soft drop shadow behind the white perforated stamp so the game's biggest moments land with full visual weight.\n\nScreens seen: live on phone (390x844) and laptop (1280x800) — launch/Butter Shoals, casting aim arc, bite alert, reeling minigame, catch stamp card, Tuesday swim-by cutscene, post-catch hub with bottom nav and stirring meter, selling basket (+10), Stamp Album, Gear (Winding on both; Rods and Boat/Kites on laptop), Letters (empty), and Chart; plus provided staged shots of Upside-down sky (staged-1), Mailwind + lost parcel (staged-2), Tuesday reveal (staged-3), Tuesday 5-stage boss reel (staged-4), Night Clerk/townsfolk ending scene (staged-5), 'What now?' ending choice modal (staged-6), snowy mountain sky with coffee-mug silhouettes (staged-7), and clothesline gusts sky (staged-8).\n\nScreens not seen: Gear tabs Lines, Baits, and Charms; populated Letters; Rare Mark or duplicate catch cards; Boss ('The big one') victory/hour-recovered modal; live skies 2-8 and unlocked Cuckoo Clock/Tin Rooster weather controls; post-choice ending screens ('Let it swim free' / 'Ask it to stay close').",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Gear and Stamp Album modals (phone 390x844)",
+   "line": null,
+   "title": "Horizontal tab strips clip and hide tabs off the right edge on phone with no scroll indicator",
+   "scenario": "Near the top-right of the Gear sheet on phone (visual-look-1.png), the 6th tab ('Boat') is sliced off mid-word as 'Boa' against the right airmail border. Near the top-right of the Stamp Album sheet on phone (visual-look-2.png), only sky tabs 1 through 7 appear and tab 8 (out of 8 skies / 48 stamps) is completely hidden off-screen. Neither strip shows a fade, arrow, or scrollbar, so phone players can miss the Boat/Kites tab and the 8th album page entirely. (All tabs fit cleanly on laptop 1280x800.)",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Reeling HUD over sky-condition banner (staged-1, staged-2, staged-8)",
+   "line": null,
+   "title": "Sky/weather condition banner sits behind the reeling progress bar and speech bubble and has poor contrast",
+   "scenario": "In the upper-center sky of staged-2.png (visual-look-3.png) and staged-8.png (visual-look-4.png), the faded sky-condition text ('Mailwind' and 'Daytime / Gusts') is drawn at the exact same height as the striped reeling progress bar and goose speech bubble, leaving the words half-buried and illegible. Even without a speech bubble in staged-1.png (visual-look-5.png), 'Daytime / Upside down' is rendered in translucent grey directly over an upside-down house and yellow cloud, making active weather/sky modifiers hard to read at a glance.",
+   "pictures": [
+    "visual-look-3.png",
+    "visual-look-4.png",
+    "visual-look-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Top HUD speech bubble and reeling bar over kite (phone and laptop)",
+   "line": null,
+   "title": "Dialogue/tutorial bubbles and the reeling bar cover the player's kite",
+   "scenario": "In the upper-left sky on phone (visual-look-6.png, visual-look-3.png), the speech bubble covers 60-80% of the player's kite so only the bottom point peeks out, and during reeling (visual-look-5.png) the striped progress bar slices across the top of the kite. On laptop (visual-look-11.png, visual-look-4.png), the bubble is left-aligned to a narrow center column right beside the boat, so it still overlaps the right edge of the kite despite plenty of open sky to the right. Because kites are a headline collectible reward ('Fill the page to win a kite'), hiding them behind UI diminishes the payoff.",
+   "pictures": [
+    "visual-look-6.png",
+    "visual-look-3.png",
+    "visual-look-11.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Underwater cloud-sea playfield (phone and laptop)",
+   "line": null,
+   "title": "1-pixel dark bounding-box seam artifacts bleed beside and below underwater silhouettes",
+   "scenario": "In the middle of the water on phone (visual-look-7.png, directly below the right-hand purple sock silhouette) and on laptop (visual-look-8.png, directly below and right of the sock silhouette in the center), a crisp 90-degree L-shaped 1px dark line — the edge of an offscreen sprite/canvas tile — bleeds onto the water. The same vertical 1px seam also appears next to other silhouettes during play. It stands out sharply against the soft woodblock-style cloud layers and makes the playfield look slightly unfinished.",
+   "pictures": [
+    "visual-look-7.png",
+    "visual-look-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "'What now?' ending modal (staged-6) and Catch card (phone)",
+   "line": null,
+   "title": "Catch and ending-choice modals have no dimmed backdrop, leaving background characters awkwardly clipped behind the card edges",
+   "scenario": "Unlike the Album, Gear, Letters, and Chart sheets (which dim the scene behind them), the climactic 'What now?' choice modal in staged-6.png (visual-look-9.png) floats over a full-brightness scene: Tuesday's clocktower pokes out the top of the airmail border while the townsfolk's faces along the bottom are sliced across their eyes behind the card's bottom edge. Similarly, on the phone catch card (visual-look-10.png), the fishing rod tip pokes straight out of the top border. Adding a backdrop dim would separate these milestone moments cleanly from the busy scene behind them.",
+   "pictures": [
+    "visual-look-9.png",
+    "visual-look-10.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Catch card and 'What now?' modal (phone and laptop)",
+   "line": null,
+   "title": "White perforated postage-stamp edges nearly disappear against the pale cream card background",
+   "scenario": "In the upper center of the catch card (visual-look-10.png) and the 'What now?' card (visual-look-9.png), the white scalloped postage-stamp paper sits directly on a very light cream card with no drop shadow or darker backing. The serrated stamp edge is barely visible, making 'SKY POST 5c' / 'SKY POST 1 day' look like floating text beneath a plain rectangle instead of a tactile stamp (contrast this with the tan undiscovered stamps in the Album, where the perforations read immediately).",
+   "pictures": [
+    "visual-look-10.png",
+    "visual-look-9.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Opening launch screen (laptop 1280x800 and phone 390x844)",
+   "line": null,
+   "title": "No title arrival on launch, and top HUD on laptop floats in a narrow center column",
+   "scenario": "On launch (visual-look-11.png), the game opens straight into live play with only a '0' coin pill, speaker button, and plain instruction box — no 'Fishing for Tuesday' title or premise moment to set the stage. On laptop (1280x800, visual-look-11.png), the top HUD pills sit in a narrow ~560px column in the center rather than anchored cleanly to the screen corners or spaced away from the kite, leaving large empty top-left and top-right margins while crowding the kite.",
+   "pictures": [
+    "visual-look-11.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Gear -> Boat tab (laptop 1280x844) and Stamp Album (phone 390x844)",
+   "line": null,
+   "title": "Scrollable modal sheets clip their bottom row abruptly against the bottom airmail border",
+   "scenario": "At the bottom of Gear -> Boat on laptop (visual-look-12.png), the 4th row of kites is cut off mid-icon right against the bottom striped border, and at the bottom of Stamp Album on phone (visual-look-2.png), the 'Tuesday-touched' line sits nearly flush with the bottom border. Neither sheet shows a bottom fade or scrollbar hint to signal more content below.",
+   "pictures": [
+    "visual-look-12.png",
+    "visual-look-2.png"
+   ]
+  }
+ ]
+}
