@@ -1,0 +1,80 @@
+{
+ "reviewer": "break-play",
+ "summary": "Played Duel for Rain on an upright phone (Chromium, WebKit, and reduced-motion) and on a laptop (1280x800, mouse and keyboard), reaching Rival 5 (Old Marrow, Fallow Green Leader) after defeating Pip Tansy, Bram Stook, Nell Quill, and Dov Hobbin, reaching Drizzle rank, unlocking Flaws, Skills, Build sets, Hard sky, and 2 dyes. Did not finish Old Marrow's two-phase fight or reach the remaining five regions (Windmill Rise, Salt Market, Lantern Lake, Thunder Works, Weather Court) or Long Storm.",
+ "notes": "First-three-minutes phone newcomer log: 1) Opened the game and was dropped straight into a duel in Fallow Green (You 100 vs Pip Tansy 124) with no title screen, a large yellow ring between the fighters, 'Press now!' on the ground, and a 'Full swing' button at the bottom. 2) First moment of uncertainty: I was not immediately sure whether 'Press now!' meant tapping the yellow ring/arena or pressing the 'Full swing' button at the bottom; I tapped the yellow ring. 3) First moment I felt I had done well: tapping the ring immediately triggered a huge golden 'Perfect' banner with sunburst rays, dealt 3 damage, partially charged the 'Full swing' ring, and showed 'Tap to strike back!'. 4) I tapped repeatedly to strike back ('Keep tapping!') and brought Pip down to 40 HP, but while mashing I missed incoming gold rings and lost with Pip at 32% left. 5) The defeat screen clearly explained what happened ('Most of it was gold rings. Press right as they close.'), awarded +31 Dewdrop renown and a 6% damage reduction against Pip, and offered 'Try again'. 6) On the rematch, the tutorial froze again on 'Press now!' for the opening rings; I parried, struck back, and defeated Pip Tansy, winning Pip's bucket hat, ranking up to Drip (+1 skill point), and reaching the 'Pick your first power' screen under the title 'Duel for Rain — Four hundred dry days'. 7) I chose Thunderclap and landed on the hub facing Bram Stook. Second moment of uncertainty: between Bram's subtitle and the 'Duel' button sat two unlabelled horizontal bars with yellow dots (one dot on the left, two on the right) that looked like disabled sliders until later rivals revealed they preview attack patterns. I then browsed Build (also noticing an unlabelled 'Save over' button and 'Trained in Fallow Green' without any discount indicator on the first three powers), Tour (30 rivals across 6 regions), and Book.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Settings — How to duel",
+   "line": null,
+   "title": "All six telegraph legend icons in Settings are blank on both phone and laptop",
+   "scenario": "Steps: From the hub on either phone (390x844) or laptop (1280x800), tap the top-left Pause and settings button and view the 'How to duel' section. Saw: Every row ('Gold circle', 'Gold ring with a dot', 'Orange', 'Violet diamond', 'Blue triangle', 'Grey dashes') reserves an empty ~40 px square on the left with no icon rendered inside. Expected: Each row should display the matching coloured telegraph shape so players can visually recognize what each cue looks like in combat.",
+   "pictures": [
+    "break-play-1.png",
+    "break-play-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Combat — Fallow Green duels",
+   "line": null,
+   "title": "Blindly mashing tap or Space every ~250 ms defeats early Normal and Gentle rivals without timing parries",
+   "scenario": "Steps: Start a Normal duel against Bram Stook (or Gentle duels against Nell Quill or Dov Hobbin) and repeatedly tap the arena or press Space every ~220-250 ms while triggering Thunderclap whenever charged, without watching or timing the closing gold rings. Saw: Blind mashing defeated Bram Stook on Normal with high health remaining and beat Nell Quill and Dov Hobbin on Gentle (going untouched through the first half of Bram and Dov), because rapid blind inputs still catch parry windows and chip rivals down without punishing mistimed taps. Expected: Early or spammed taps during an enemy's windup should carry a recovery/lockout penalty so players must actually time parries instead of mashing.",
+   "pictures": []
+  },
+  {
+   "severity": "low",
+   "file": "Mid-duel Pause — Laptop keyboard",
+   "line": null,
+   "title": "Pressing P pauses a duel, but neither P nor Escape resumes it",
+   "scenario": "Steps: On a laptop (1280x800), start any duel and press P to open the 'Paused' sheet, then press P again or press Escape. Saw: The duel remains paused; neither P nor Escape dismisses the pause sheet (even though Escape closes Settings on the hub), forcing keyboard players to use the mouse to click 'Keep going'. Expected: Pressing P again or Escape should resume the duel.",
+   "pictures": []
+  },
+  {
+   "severity": "low",
+   "file": "Book — Goals (Your parry timing)",
+   "line": null,
+   "title": "'First duels here' and 'Latest' display the same overall average despite a sharp drop on the chart",
+   "scenario": "Steps: Complete 4 duels with differing parry accuracy (44 ms, 36 ms, 86 ms, 173 ms), then open Book -> Goals and inspect 'Your parry timing'. Saw: The line graph drops steeply to a red dot at the bottom for the 173 ms duel, but the caption underneath reads 'First duels here: 85 ms. Latest: 85 ms. Best: 36 ms.' — both fields show the same 4-duel average (85 ms), contradicting the chart. Expected: 'Latest' should show the most recent duel's timing (or a recent window distinct from 'First duels here') so the text matches the plotted line.",
+   "pictures": [
+    "break-play-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Victory screen — Hat won!",
+   "line": null,
+   "title": "Top-left Pause and settings button stays visible on the victory screen but does nothing when tapped",
+   "scenario": "Steps: Win a duel (e.g. Bram Stook) to open the 'Hat won!' summary sheet, then tap the top-left '||' ('Pause and settings') button. Saw: The button looks active and receives the tap, but nothing opens or changes. Expected: The button should either open Settings or be hidden/disabled on post-duel summary screens.",
+   "pictures": []
+  },
+  {
+   "severity": "low",
+   "file": "Mid-duel Pause & Combat prompts",
+   "line": null,
+   "title": "Combat prompt text clips behind the Paused card, and laptop prompts still say 'Tap' and 'Swipe'",
+   "scenario": "Steps: Pause a duel while a combat hint (e.g. 'Press when the ring closes') is shown at the bottom of the arena; also play a duel on a non-touch laptop (1280x800). Saw: The bottom half of 'Press when the ring closes' is sliced off by the top edge of the 'Paused' card. On a non-touch laptop, in-duel and pause hints still say 'Tap to strike back!', 'Violet: swipe to dodge', and 'Swipe to dodge, swipe up to jump.' without mentioning Space or arrow keys. Expected: Active combat prompts should hide or sit clear of the Paused sheet, and laptop players should see keyboard/mouse phrasing in combat and pause hints.",
+   "pictures": [
+    "break-play-4.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Hub — Rival card",
+   "line": null,
+   "title": "Rival attack-pattern dot bars above 'Duel' have no label or explanation",
+   "scenario": "Steps: Defeat Pip Tansy, pick a first power, and view Bram Stook (or later rivals) on the hub. Saw: Horizontal lines with coloured dots/rings/diamonds sit above the 'Duel' button with no heading or tooltip; as a newcomer they looked like non-interactive sliders until later fights revealed they preview attack rhythms and telegraph types. Expected: A short label or tap-to-explain hint so newcomers understand what the pattern bars represent.",
+   "pictures": [
+    "break-play-5.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Hub — How hard? sheet",
+   "line": null,
+   "title": "Unlocked 'Hard sky' option still says 'Beat them once first.'",
+   "scenario": "Steps: Defeat Pip Tansy, open Tour, select Pip Tansy, and tap the difficulty button to open 'How hard?'. Saw: 'Hard sky' is unlocked and selectable, but its description still ends with 'Beat them once first.'. Expected: Remove the 'Beat them once first.' requirement text once Hard sky is unlocked for that rival.",
+   "pictures": []
+  }
+ ]
+}

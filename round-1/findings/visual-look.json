@@ -1,0 +1,93 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Saw live on phone (390x844) and laptop (1280x800): Fallow Green duels (Pip Tansy and Bram Stook, including parries, counters, and taking hits), Pause, Victory, Rank up, Pick your first power, Camp, How hard? difficulty sheet, Settings, Build, Tour, Book (Rivals, Hats, Builds, Goals), and Defeat, plus author staged pictures of Salt Market, Lantern Lake (Toppled!), late-game Build, and the ending screen. Did not reach live: the Skills modal, Windmill Rise, Thunder Works, Weather Court, or The Long Storm endless mode.",
+ "notes": "Three changes that would lift the look the most: (1) Render the six missing attack-cue icons in Settings ('How to duel') and fix the horizontally crushed icon on Book > Rivals cards so the reference and collection UI matches the charm of the art; (2) Replace the 61% blank dark pillars on 1280x800 laptop with an atmospheric sky/storybook frame (and swap touch-only 'Tap'/'Swipe' prompts for keyboard/mouse cues); (3) Polish overlay layering and milestone moments by clearing toasts when modals open, hiding combat prompts behind the Pause sheet, removing the duplicate '400 dry days' title banner and fixing cloud-contrast on the ending screen, and giving Rank Up a celebratory badge/burst instead of a heavy dark scrim.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Settings (How to duel)",
+   "line": null,
+   "title": "All six attack-cue diagrams are missing from the How to duel guide",
+   "scenario": "Leave or finish a duel to reach Camp, then open Settings (top-left button) on phone or laptop. On the left side of all six beige cue cards ('Gold circle', 'Gold ring with a dot', 'Orange', 'Violet diamond', 'Blue triangle', 'Grey dashes'), there is a ~48 px empty blank gutter where the shape icons should appear. Players checking the guide to recognize attack telegraphs see six broken-looking empty slots instead of the actual visual cues.",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Laptop viewport (all screens)",
+   "line": null,
+   "title": "Laptop view locks the game into a narrow portrait strip with 61% empty dark bars and touch-only prompts",
+   "scenario": "Open the game at 1280x800 on a laptop and visit any screen (duel, camp, pause, settings, modals). The entire game sits in a ~496 px center column flanked by massive flat dark-charcoal pillars occupying over 60% of the screen, while in-duel and overlay copy still tells laptop players 'Tap to strike', 'Keep tapping!', 'Tap to go on', and 'Swipe to dodge, swipe up to jump.' Makes the laptop version feel like an unadapted phone embed rather than a finished desktop game.",
+   "pictures": [
+    "visual-look-3.png",
+    "visual-look-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Book > Rivals",
+   "line": null,
+   "title": "Icon on the right side of the Pip Tansy rival card is squashed into a 6 px vertical sliver",
+   "scenario": "Win the first duel against Pip Tansy, pick a power, and open Book > Rivals on phone or laptop. At the far right edge of Pip Tansy's beige card, a grey/blue/gold graphic (appears to be a hat or badge icon) is crushed horizontally into a blurry ~6 px-wide vertical stripe. Looks like a broken sprite on the player's very first collection entry.",
+   "pictures": [
+    "visual-look-5.png",
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Build, Tour, and Book modals",
+   "line": null,
+   "title": "Active toast banner floats on top of modal headers and text",
+   "scenario": "Pick 'Quick wrists' after winning Duel 1, then immediately open Build, Tour, or Book > Hats on phone. In the upper-center of the modal, the dark-navy 'Quick wrists is on' toast remains above the modal layer, covering 'Trained in / Makes some powers 2 cheaper' in Build, 'Fallow Green' and Bram's portrait in Tour, and the instruction line in Book > Hats. Obscures headings and makes modal layering feel unfinished.",
+   "pictures": [
+    "visual-look-7.png",
+    "visual-look-8.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Paused sheet (phone)",
+   "line": null,
+   "title": "Paused bottom sheet slices the in-duel 'Press now!' prompt in half",
+   "scenario": "Open the game on phone (390x844) and tap Pause (top-left) during Pip Tansy's opening 'Press now!' cue. Just above the top edge of the cream 'Paused' bottom sheet, the white 'Press now!' prompt stays rendered and is cut horizontally through the middle of the letters. Looks clipped and messy whenever the player pauses mid-attack.",
+   "pictures": [
+    "visual-look-9.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Ending screen (staged-3.png)",
+   "line": null,
+   "title": "Ending screen puts white subtitle over a white cloud and duplicates the '400 dry days' title banner",
+   "scenario": "Inspect the left panel ('And then it rained') of staged-3.png. At top-center, the white subtitle 'Fallow Green, green again' sits directly over a bright white cloud and nearly disappears; right below it, the large opening logo 'Duel for Rain / 400 dry days. Win duels, win the sky.' appears again, duplicating the title and contradicting the 'Day 401' rain ending. Undermines the visual payoff of beating the game.",
+   "pictures": [
+    "visual-look-10.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Duel HUD (staged-1.png, staged-2.png)",
+   "line": null,
+   "title": "Long rival names truncate with '...' above the enemy health bar",
+   "scenario": "Inspect panel 4 of staged-1.png (Salt Market) and staged-2.png (Lantern Lake). Above the right-side enemy health bar, the rival labels clip to 'Oriel Salt ...' and 'Mother Lantern ...'. Cuts off boss names/titles during major duels and makes the top HUD feel cramped.",
+   "pictures": [
+    "visual-look-11.png",
+    "visual-look-12.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Camp header and Rank up overlay",
+   "line": null,
+   "title": "Settings uses a sun/starburst icon and the Rank Up scrim dims the celebration",
+   "scenario": "View Camp (top-left button) and the Rank up ('Drip') screen after winning Duel 1. On Camp, the Settings button shows an 8-ray sun/starburst icon that reads like brightness or weather rather than settings. On Rank up, a heavy dark veil dims both the confetti and the hero's victory pose behind plain text with no rank emblem, making a progression milestone feel flatter than a single 'Perfect' parry.",
+   "pictures": [
+    "visual-look-13.png",
+    "visual-look-14.png"
+   ]
+  }
+ ]
+}
