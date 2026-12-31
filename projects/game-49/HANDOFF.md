@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # Residents May Whoop (game-49)
 
@@ -16,15 +16,15 @@ Build the roller coaster while you ride it.
 
 ## Who has looked at it
 
-- No outside review yet.
+- Gemini, through AI Studio, read the code and looked at pictures of `812b81c`: 18 findings, of which 10 were real, 5 partly and 3 wrong. The real ones are fixed, each tried again on the page. Left as they are: tracks that cross late at night, and the fog.
 - Nobody has played it on a real phone or listened to its sound.
-- A bot that touches the real page has played from the first night past the ending at 390 x 844, and through the ending from night 22 at 1280 x 800 with 17 reloads. At 360 x 640 (50 points taken at the top, 140 at the bottom) it played from night 21 through the ending with 19 reloads. No page errors. It played faster than a person can, and skipped earlier nights where it says so.
+- A bot that touches the real page has played this version through the ending and on into the open nights: from night 14 at 390 x 844 with 40 reloads, and from night 26 at 1280 x 800 with 37. Before the review it also played from the first night at 390 x 844, and from night 21 at 360 x 640 (50 points taken at the top, 140 at the bottom). No page errors. It plays faster than a person can.
 - Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game at once from the opening, play, a train rolling back, the lap, a result, menus and the ending.
-- Photographed and looked at on computer windows of 1280 x 800, 1366 x 620 and 1920 x 960: it fills the window.
+- Clicked through with a mouse, play, results, every garden page and the ending: 1280 x 800 and 2560 x 1080 on this version, and 1024 x 700, 1366 x 620 and 1440 x 900 just before the review. It fills the window, and no button was outside it or covered.
 
 ## How long it is
 
-Thirty whole games by each kind of simulated player. Every one reached the ending:
+Thirty whole games by each kind of simulated player (ten more each after the review, with the same times). Every one reached the ending:
 
 | Player | Time to the ending |
 | --- | --- |
