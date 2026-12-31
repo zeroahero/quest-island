@@ -1,6 +1,6 @@
-NOT READY
+READY
 
-Where it stands on 31 December 2026: finished, tested to its ending, and reviewed once from outside. The fixes are in. Left to do: the reviewers check them.
+Where it stands on 31 December 2026: finished, tested to its ending, reviewed from outside twice, and fixed. Nothing is left to do but a person's own look on a real phone.
 
 # Exit, Pursued by a Rook (game-20)
 
@@ -12,9 +12,9 @@ Where it stands on 31 December 2026: finished, tested to its ending, and reviewe
 
 ## Who has looked at it
 
-The builder, with bots and pictures, and three Gemini reviewers (one played, one looked, one read all the code): 22 findings, nearly all real, all answered. No person and no real phone yet, and nobody has heard the sound.
+The builder, with bots and pictures, and three Gemini reviewers (one played, one looked, one read all the code): 22 findings, nearly all real, all answered. The same reviewers checked the fixes and found 4 smaller things, fixed since and checked by the builder alone. No person and no real phone yet, and nobody has heard the sound.
 
-- Browser bots played from a new save to the ending through the page's own touch handlers (events made in the page, clock sped up), with reloads, counting five seconds of thought for each move. Final build: 390 x 844 in 45 minutes with 1 loss, 360 x 640 in 41 minutes with 2 losses, 1280 x 800 in 49 minutes with 1 loss. No page errors. They know the best move 19 times in 20, so people will need longer.
+- Browser bots played from a new save to the ending through the page's own touch handlers (events made in the page, clock sped up), with reloads, counting five seconds of thought for each move. Final build: 390 x 844 in 44 minutes with 1 loss, 360 x 640 in 44 minutes with 1 loss, 1280 x 800 in 54 minutes with 3 losses. No page errors. They know the best move 19 times in 20, so people will need longer.
 - Rules in Node, eight seconds a move: average player 71 to 84 minutes, 0 to 2 losses. Skilled 62 to 66, 0 to 1. Careless 92 to 115, 4 to 5.
 - About 430 praised moves were checked with a deeper search: none was praised wrongly.
 - In a throwaway copy of the real feed, with real touches at 390 x 844 and 360 x 640: a swipe up left at once from play, with somebody picked, from a lit square (nobody moved), from the bench, the playbill and its tabs, a result, its button, and every page of the ending.
