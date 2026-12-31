@@ -1,0 +1,37 @@
+{
+ "reviewer": "break-game23b",
+ "summary": "Played Higher, Mr. Flea by hand on phone (Chromium and WebKit, plus reduced motion) and laptop (mouse and keyboard), then used browser time acceleration and save-state jumps to inspect every panel and fly through the later skies up to Sky 8 (The Quiet, 863 m) and the On Tour postgame piers (Oddhaven). Did not play through the boss defeat animations or collect all 30+ individual fleas and all six On Tour star challenges.",
+ "notes": "First three minutes (phone, fresh): (1) On opening, I saw Mr. Flea on a launch pad beside a mallet-wielding beetle, a curved red arc with a moving white orb and central star, and a pointing glove below; with zero words on screen, I immediately understood I should tap when the orb reached the star. (2) After launching upward past hoops and a parachute crate, a left-right arrow glove showed me to drag horizontally to steer; I was briefly unsure what the small striped cone icon beside the height meter meant until near the apex a white ring and pointing glove appeared around Mr. Flea. (3) I first felt I had done well when tapping on that ring gave 'Just right!', flipped Mr. Flea higher past balloons to 37-47 m, dropped him into the clown bugs' catching net, and rewarded star crates on the launch pad that unlocked new performers (Presto Pete) for The Ring. (4) Mild uncertainty: after landing, falling tickets and crate drops took several seconds before settling, and it was not immediately obvious how to spend tickets until later flights unlocked Shop/Dares/Tower.\n\nFeed swipes and stress checks: Vertical swipes up/down (and slightly diagonal 25x300 px swipes) on phone were ignored everywhere tested (launch pad, mid-flight, flap ring, reward crate, performer modal, Ring, Tricks, Workshop, Dares, Tower), and all multi-item panels paginate cleanly with zero vertical scrollbars. Reload preserved unopened crates and tickets, leave/return mid-flight paused cleanly with a tap-to-resume ring, double-tapping a Workshop purchase did not double-charge, and WebKit, reduced motion, and laptop keyboard controls (Space, Enter, Escape, arrows) worked cleanly.\n\nLater skies (via 4x-6x rAF speedup and save-state jumps after hand play): Explored Thunder Parlor (350+ m, storm clouds and lightning strikes that 'Crispy!' the flea), Clock Heights (460+ m, swinging clock pendulums and gears), The Dark Bit (580+ m, dark starry vignette with glowing paper lanterns), The Painted Sky (700+ m, theatrical backstage sky with clouds on strings, washing lines, and gears), The Quiet (840+ m, purple cosmos with smiling constellations, ringed planets, and updraft columns), and the On Tour tab (six modifier piers: Greywater, Bubbleton, Lazy Sands, Lampless Quay, Port Hurry, Oddhaven).",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Mid-flight HUD (phone, 3-digit heights with 4 cape flaps)",
+   "line": null,
+   "title": "Fourth cape-flap icon overlaps and is clipped behind the top-right sound button on phone",
+   "scenario": "On a 390x844 phone, equip the top cape (3 flaps) and fly a performer with +1 flap such as Goldie Leap (4 flaps total), then launch into any 3-digit height sky (e.g., Clock Heights at 469 m, The Dark Bit at 627 m, The Painted Sky at 743 m, or The Quiet at 854 m). Saw: the cape icons are drawn directly to the right of the centered height readout, pushing the 4th cape icon under the top-right 'Turn sound off' button (and leaving very little gap between the ticket box and the height readout). Expected: all flap icons should fit cleanly inside the top bar without colliding with the sound button.",
+   "pictures": [
+    "break-game23b-1.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Landing on ground (phone, missed net on right side)",
+   "line": null,
+   "title": "Floating 'Landed on a cousin' text clips off the right edge of the phone screen",
+   "scenario": "On a 390x844 phone, finish a flight and miss the catching net so the flea lands on the right side of the pier near the beetle. Saw: the floating canvas callout 'Landed on a cousin' is drawn at the flea's x-coordinate without clamping to the viewport, cutting off the end of the word at the right border ('Landed on a cousi'). Expected: floating landing text should be clamped within the screen margins so the whole message stays readable.",
+   "pictures": [
+    "break-game23b-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Ground screen after selecting an On Tour pier",
+   "line": null,
+   "title": "No visible indicator on the ground screen showing which On Tour pier is active",
+   "scenario": "Unlock On Tour, open Tower -> Other piers, and tap a tour stop such as Oddhaven. Saw: the modal closes back to the ground screen, which looks identical to the home Pier except that the pneumatic tube is gone; there is no banner, sign, or pill showing 'Oddhaven' or 'On Tour'. Expected: a small persistent label or badge on the ground screen should show the active tour pier (and make it obvious why the tube is absent if a player returns later).",
+   "pictures": [
+    "break-game23b-3.png"
+   ]
+  }
+ ]
+}

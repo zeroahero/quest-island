@@ -1,0 +1,47 @@
+{
+ "reviewer": "visual-game23",
+ "summary": "In Round 4, inspected all 8 updated author-staged pictures and played live on phone (390x844) and laptop (1280x800) through the pier/launch screen, early flight, crate opening with box-odds plaque, plain and gold performer reveals, and The Ring modal (Fleas grid and flea detail sheet). Did not reach mid/late-altitude biomes (156m kite/gull zone, 605m night lanterns, 716m stage-prop zone), The Fat Balloon boss, or the 990m Josephine summit in live play, reviewing those from the updated staged shots.",
+ "notes": "Round 3 findings check: (1) Laptop HUD & altitude pole floating over playfield -> REALLY GONE (now cleanly anchored inside the red curtains). (2) Flea detail card stuck over Tricks tab & missing modal scrim -> REALLY GONE (darkened veil now separates the sheet and blocks background tab clicks on both phone and laptop). (3) Top-center parachute icon & altitude colliding with boss text -> MOSTLY GONE (moving the icon inline beside '53 m' completely cleared 'BUY SOAP' and high hoops; minor overlap remains with the balloon's top rim and '60' plaque). (4) Bottom UI slicing tutorial hand & concentric tap rings over Mr. Flea -> REALLY GONE (hand sits cleanly above both the odds plaque and Ring button, and the dense concentric rings are gone). (5) Dashed BEST line cutting through '610' tower plaque -> REALLY GONE (line now passes behind the plaque). (6) Launch-arch timing dot passing behind beetle's arm -> REALLY GONE (dot now draws in front of the beetle). (7) Laptop Ring cards crowded & Gold Star reveal too plain -> REALLY GONE (spacious 3-column grid on laptop, and Gold Star cards now shine with a gilded border, sunburst rays, and gold pill badge). (8) Stacked '+3' popups & half-clipped '20' tower plaque -> HALF GONE (the '+3'/'+'4 popups are now cleanly staggered; the '20' plaque at top center of the phone pier is still half-clipped). Top two changes to lift the look further: (1) Keep top-corner HUD dimming consistent behind modal scrims and add a subtle scrim behind The Ring modal on laptop so the duplicate stage ticket counter fades back. (2) Nudge The Fat Balloon slightly lower (or offset its hover height) so '53 m' clears its top rim and its target bullseye clears the '60' tower sign, and adjust initial pier camera framing by a few pixels so the '20' plaque isn't cut in half at the top border.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "The Fat Balloon boss (staged-6.png, 53 m)",
+   "line": null,
+   "title": "Altitude readout still overlaps The Fat Balloon's upper rim, and its bullseye covers the '0' of '60'",
+   "scenario": "Upper center of staged-6.png during The Fat Balloon boss encounter on phone. While 'BUY SOAP' is now completely clear, '53 m' and the inline parachute icon still sit across the top of the balloon, and the red-star bullseye hanging beneath the balloon overlaps the '60' wooden tower sign, obscuring the '0'.",
+   "pictures": [
+    "visual-game23-1.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Performer reveal card scrim (staged-5.png & phone crate reveal)",
+   "line": null,
+   "title": "Modal scrim dims the top-left ticket box while leaving the top-right speaker button bright",
+   "scenario": "Top-left and top-right corners when opening a performer crate on phone (staged-5.png and phone live play). The new darkened backdrop scrim dims the ticket counter behind it while the mute button remains un-dimmed above the scrim, creating an asymmetrical z-index mismatch between the two top-corner plaques.",
+   "pictures": [
+    "visual-game23-2.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Pier screen top edge (staged-1.png & phone pier)",
+   "line": null,
+   "title": "The '20' tower height plaque is still half-clipped by the top frame border on phone",
+   "scenario": "Very top center of the phone pier screen (staged-1.png, staged-4.png, and live phone launch screen). The wooden '20' sign on the tower sits straddling the top border so the upper half of the digits is cut off.",
+   "pictures": [
+    "visual-game23-3.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "The Ring modal on laptop (laptop 010-06-ring.png)",
+   "line": null,
+   "title": "Opening The Ring on laptop leaves a duplicate ticket counter visible at the top-left curtain with no backdrop scrim",
+   "scenario": "Top-left of the stage and top-right of The Ring header on laptop (1280x800). Because the stage ticket box now sits by the left curtain and The Ring modal has no dimmed backdrop behind it, the player's ticket count appears twice simultaneously on screen while the bright stage behind competes with the modal.",
+   "pictures": [
+    "visual-game23-4.png"
+   ]
+  }
+ ]
+}
