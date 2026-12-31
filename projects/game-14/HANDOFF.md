@@ -1,6 +1,6 @@
-NOT READY
+READY
 
-Where it stands on 31 December 2026: finished, and tested to its ending. Gemini's first review (one who played, one who read the code, one who looked) had 15 findings. The real ones are fixed, and round 2 checks the fixes.
+Where it stands on 31 December 2026: finished, and tested to its ending. Gemini's first review (one who played, one who read the code, one who looked) had 15 findings. The second found the fixes good and had 5 more, all small or medium. The real ones are fixed too.
 
 # The Odd Sock Cup (game-14)
 
@@ -12,9 +12,11 @@ Where it stands on 31 December 2026: finished, and tested to its ending. Gemini'
 
 ## Who has looked at it
 
-The builder, with bots and pictures, and three Gemini reviewers in round 1. No person on a real phone yet, and nobody has heard the sound.
+The builder, with bots and pictures, and three Gemini reviewers in rounds 1 and 2. No person on a real phone yet, and nobody has heard the sound.
 
 - From round 1, fixed: a late, low touch wasted the special; the special was announced in the first match, where it has no button; First point was not given for a point in a lost match; the year-two trick was missing on the card of a replayed match; Escape did not close the rest panel; creatures were cut off at the edges of a phone; hints lay over the ring; hard to read numbers on the path; a cramped tea towel; a plain sock find; panel edges cut off on a phone. The touch-only wording and stale tutorial lines went with the drawn hand.
+- From round 2, fixed: panels left half a page empty and hid the socks and the team on the next page; choosing a creature on the second page showed nothing; the drawn hand was cut off by the row of buttons; a speech bubble ran off the edge. Not a fault: buttons on a hidden page cannot be reached with the Tab key (tried at three sizes). These last fixes were checked by the builder only, not by a third round.
+- Training rounds now end at 100 points. A perfect player could go on for ever before.
 - Not changed: the sun behind the card on a laptop, and a yellow word over a lit window at night. Both are small.
 
 - Rules in Node, 5 seasons for each kind of player, with 16 seconds counted between matches. Average player: ending after 45 to 55 minutes, 0 to 3 lost matches. Skilled: 32 to 36 minutes, none lost. Careless: 84 to 107 minutes, 11 to 17 lost. These bots know where the sock will land and never get lost in a menu, so people will need longer.
