@@ -1,0 +1,16 @@
+{
+ "id": "many-hats",
+ "name": "Town of Many Hats",
+ "about": "Change your hat, change who you are",
+ "order": 7,
+ "color": "#9fd48c",
+ "card": "Town of Many Hats: Change your hat, change who you are, and see what the town does. How it is played: use your hat on someone with a star, choose which hat handles the trouble that follows, and play a short activity; the result sets off the next problem.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-5 at a601045"
+}
