@@ -16,10 +16,10 @@ Blow glass that keeps what you breathe.
 
 ## Who has looked at it
 
-- Gemini, 31 December 2026, one round: the code, and pictures with a sped-up recording. It did not play the game, and it has not seen the fixes. Of 17 findings, 12 were real and 5 partly right. All 17 led to a change; two were only eased (see weak points). The faults in the rules now have a line in `test/check.mjs`.
+- Gemini, 31 December 2026, one round: the code, and pictures with a sped-up recording. It did not play the game, and it has not seen the fixes. Of 17 findings, 12 were real and 5 partly right. All 17 led to a change; one was only eased (see weak points). The faults in the rules now have a line in `test/check.mjs`.
 - Nobody has played it on a real phone or listened to its sound.
 - A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, went on after it, and was reloaded 7 to 16 times in each run. No page errors, nothing served was lost.
-- Computer windows looked at from 760 x 600 to 2560 x 1080: filled, and nothing important cut off.
+- Computer windows looked at from 760 x 600 to 2560 x 1080: filled, and nothing important cut off. At 1280 x 800 and 1920 x 1080 a real mouse also went through the first glass, every card, a second order and free blowing, and the pointer bot reached the ending. There the order is said above the person's head.
 - Real touches in a copy of the feed, at 390 x 844 (the opening, the blowing and the long hold also at 360 x 640): a swipe up left the game from the opening, seven moments of blowing, the middle of a long hold, free blowing with the tools out, the waiting, sand and shelf cards, and the ending. While away, the glass stood still.
 - Damaged saves and blocked storage start a fresh game without errors.
 
@@ -39,7 +39,7 @@ These bots know the measurements of the shadow. Real people will probably take l
 
 - Never tried on a real phone or by ear. Drawing took about 23 ms a frame without a graphics card.
 - Painting the workshop takes 0.3 to 0.8 seconds when the game opens and whenever the window changes size.
-- On a computer the order is written across the front of the fire for its first few seconds. On a phone the person waiting stands partly in front of the fire.
+- On a phone the person waiting stands partly in front of the fire.
 - A reload drops the glass on the pipe. Everything served is kept.
 - Glass that was kept white hot for a long time runs very long. Turning fast while it is hot brings it back.
 
