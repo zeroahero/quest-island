@@ -81,46 +81,46 @@ const MET={
 const MID=Object.keys(MET);
 
 /* ---- the 32 picnics: [title, place, dare, [weather, starts at, strength]...] */
-const DARES={whole:'Lose no trifle at all',tea:'All five cups of tea',seats:'Nobody gets up',hands:'Ask nobody for help',meet:'Make two weathers meet',dry:'Never go afloat',half:'Use each guest at least once',lazy:'Move the blanket less than you want to'};
+const DARES={whole:'Lose no trifle at all',tea:'All five cups of tea',seats:'Nobody gets up',hands:'Ask nobody for help',meet:'Make two weathers meet',dry:'Never go afloat',half:'Use each guest at least once'};
 const PIC=[
  ['Since March','hill','seats',['gust',2,.7],['flood',12,.8]],
- ['Not a cloud','hill','tea',['frogs',4,.8],['gust',20,1]],
- ['A little warm','hill','whole',['fire',4,.9],['flood',22,.9]],
- ['Bring a hat','hill','half',['meteors',4,.8],['frogs',22,1],['fire',36,1]],
- ['Sea air','beach','seats',['geese',4,.8],['wave',22,.8]],
- ['Sand in everything','beach','tea',['wave',4,.9],['hail',18,.8],['geese',32,1]],
- ['Bright intervals','beach','meet',['bolts',4,.8],['flood',22,.8],['bolts',36,.8]],
- ['High tide','beach','whole',['geese',4,1],['wave',14,1],['meteors',30,1]],
- ['With a view','roof','seats',['hail',4,1],['quake',20,.7],['gust',33,1.2]],
- ['The neighbours complain','roof','hands',['sink',4,.8],['frogs',21,1],['bolts',36,.9]],
- ['Mind the gap','roof','half',['quake',4,.9],['boulders',18,.8],['hail',35,1]],
- ['Second floor','roof','tea',['boulders',4,.9],['sink',20,1],['geese',22,.9],['gust',40,1.3]],
- ['Crisp','lake','seats',['snow',4,.7],['geese',24,.9],['gust',40,1]],
- ['Thin','lake','meet',['meteors',4,.8],['sheep',22,.8],['frogs',36,1]],
- ['Warm socks','lake','whole',['tornado',4,.8],['snow',24,.8],['sheep',32,1]],
- ['It will hold','lake','tea',['quake',4,.8],['hail',18,1],['tornado',34,.9],['meteors',42,.8]],
- ['Town and country','round','seats',['sheep',4,.9],['ants',18,.8],['bolts',36,1]],
- ['Second exit','round','meet',['ants',4,.9],['frogs',15,.9],['fire',34,1],['sheep',38,1]],
- ['Give way','round','half',['bees',4,.8],['tornado',23,.9],['ants',42,1]],
- ['Round again','round','tea',['bees',4,1],['fire',12,.9],['quake',33,1],['flood',42,.9]],
- ['Plenty of room','isle','seats',['wave',4,.8],['geysers',18,.8],['bees',36,.9]],
- ['Lovely and quiet','isle','dry',['ship',4,.8],['frogs',19,1],['bolts',34,1]],
- ['Afloat','isle','meet',['moon',4,.8],['geysers',24,.9],['snow',36,.9],['ship',52,.9]],
- ['One palm','isle','tea',['meteors',4,1],['ship',18,1],['moon',34,1],['wave',52,.9]],
- ['Warm underfoot','rim','seats',['geysers',4,.9],['volcano',21,.7],['hail',42,1]],
- ['Hot sauce','rim','meet',['volcano',4,.8],['flood',18,1],['sheep',42,1]],
- ['Extra crispy','rim','half',['fire',4,1],['boulders',16,1],['volcano',32,.8],['snow',50,1]],
- ['Over the top','rim','tea',['quake',4,1],['tornado',16,1],['volcano',34,.9],['frogs',42,1],['bolts',56,.9]],
- ['The good plates','old','seats',['flood',4,1],['snow',15,1],['geese',34,1],['meteors',46,1]],
- ['Somebody’s chair','old','meet',['ship',4,.9],['bees',17,1],['ants',24,1],['frogs',34,1.1],['tornado',48,1]],
- ['All of it','old','whole',['gust',3,1],['fire',9,1],['meteors',22,1],['quake',36,1],['volcano',44,.8],['moon',62,.8]],
- ['This day','old','tea',['wave',4,.9],['bolts',15,.9],['quiet',32,1]]];
+ ['Not a cloud','hill','tea',['frogs',4,.8],['gust',19,1.1],['frogs',28,1]],
+ ['A little warm','hill','meet',['fire',4,.9],['flood',14,1],['geese',36,.8]],
+ ['Bring a hat','hill','half',['meteors',4,.8],['frogs',20,1],['fire',34,1],['gust',40,1]],
+ ['Sea air','beach','seats',['geese',4,.9],['wave',19,.9],['geese',30,1.2]],
+ ['Sand in everything','beach','tea',['wave',4,.9],['hail',15,1],['ants',28,1],['wave',37,1]],
+ ['Bright intervals','beach','meet',['bolts',4,.9],['flood',15,.9],['ants',21,.9],['bolts',36,1.1]],
+ ['High tide','beach','whole',['meteors',4,1],['wave',13,1],['frogs',24,1],['wave',36,1.15]],
+ ['With a view','roof','seats',['hail',4,1],['quake',17,.8],['gust',28,1.3],['hail',37,1.2]],
+ ['The neighbours complain','roof','hands',['sink',4,.8],['frogs',19,1],['ants',24,1],['bolts',40,1]],
+ ['Mind the gap','roof','half',['quake',4,.9],['boulders',12,.9],['hail',27,1.1],['meteors',36,1.1]],
+ ['Second floor','roof','tea',['boulders',4,1],['sink',17,1],['geese',21,1],['gust',37,1.3],['bolts',41,1]],
+ ['Crisp','lake','seats',['snow',4,.8],['frogs',12,.9],['geese',26,1],['gust',39,1.2]],
+ ['Thin','lake','meet',['meteors',4,.9],['snow',12,.8],['meteors',22,1],['sheep',36,1]],
+ ['Warm socks','lake','whole',['tornado',4,.8],['geese',9,.9],['sheep',25,1],['bolts',29,1],['snow',42,.9]],
+ ['It will hold','lake','tea',['quake',4,.8],['tornado',13,.9],['frogs',18,1],['hail',34,1.1],['meteors',45,1]],
+ ['Town and country','round','seats',['sheep',4,.9],['bolts',7,.9],['bees',23,.9],['frogs',29,1],['gust',42,1.2]],
+ ['Second exit','round','meet',['ants',4,1],['frogs',9,.9],['fire',26,1],['sheep',31,1],['ants',34,1],['hail',47,1.1]],
+ ['Give way','round','half',['bees',4,.9],['tornado',10,.9],['fire',29,1],['bees',34,1],['sheep',48,1.2]],
+ ['Round again','round','tea',['fire',4,.9],['tornado',10,1],['quake',28,1],['flood',34,1],['ants',52,1.1]],
+ ['Plenty of room','isle','seats',['wave',4,.9],['geysers',14,.9],['meteors',19,.9],['bees',35,1],['wave',43,1.1]],
+ ['Lovely and quiet','isle','dry',['ship',4,.8],['frogs',17,1],['bolts',29,1],['geysers',35,1],['gust',49,1.2]],
+ ['Afloat','isle','meet',['moon',4,.9],['geysers',15,1],['snow',21,1],['ship',42,1],['tornado',52,.9],['meteors',55,.8]],
+ ['One palm','isle','tea',['meteors',4,1],['ship',15,1],['moon',28,1],['frogs',34,1],['wave',46,1.1],['bolts',50,1]],
+ ['Warm underfoot','rim','seats',['geysers',4,.9],['volcano',15,.65],['boulders',30,.8],['hail',43,1.1]],
+ ['Hot sauce','rim','meet',['volcano',4,.8],['flood',16,1],['sheep',36,1],['fire',40,1],['gust',52,1.2]],
+ ['Extra crispy','rim','half',['fire',4,1],['snow',8,1],['boulders',24,1],['volcano',34,.9],['snow',50,1]],
+ ['Over the top','rim','tea',['quake',4,1],['tornado',12,1],['volcano',29,.7],['frogs',38,.9],['bolts',48,1],['quake',54,1]],
+ ['The good plates','old','seats',['flood',4,1],['boulders',8,1],['snow',26,1],['geese',32,1],['fire',46,1],['geysers',49,1]],
+ ['Somebody’s chair','old','meet',['ship',4,.9],['bees',14,1],['fire',19,1],['frogs',23,.8],['ants',37,1],['tornado',52,1.1]],
+ ['All of it','old','whole',['gust',3,1.1],['fire',7,1],['meteors',20,1.1],['geysers',26,1],['quake',40,1],['volcano',45,.9],['moon',60,1],['hail',66,1.1]],
+ ['This day','old','tea',['wave',4,1],['bolts',12,1],['sheep',17,1],['quiet',33,1]]];
 const picLen=i=>{const L=PIC[i].slice(3).map(q=>q[1]+DIS[q[0]].lead+DIS[q[0]].len);return Math.max(...L)+1.5};
 
 /* ---- a picnic begins. o: place, sched, who[4], bag[], seed, mercy, end */
 const SEAT=[-10.5,-4.4,4.6,10.6];
-const start=o=>{const P=PLACES.find(p=>p.id===o.place)||PLACES[0],S={r:o.seed|0||1,pl:P.id,P,t:0,dur:o.dur||60,first:o.first||0,free:o.free||0,sched:o.sched.map(q=>({id:q[0],at:q[1],pw:q[2]})),dis:[],seals:[],E:[],ev:[],bag:o.bag||[],sea:P.sea,sea0:P.sea,wind:0,windT:0,shake:0,cold:P.cold||0,coldT:P.cold||0,fog:0,rain:0,grav:1,moonX:-1,stop:0,
-  max:100,tr:100,cups:0,tea:0,over:0,win:0,used:{},met:{},moved:0,ups:0,lost:0,afloat:0,float:0,by:{},sausage:0,cook:0,dome:0,spoon:0,umb:0,peg:0,joy:0,glare:0,cover:0,last:{},carT:3,feed:0,mark:[],wild:0};
+const start=o=>{const P=PLACES.find(p=>p.id===o.place)||PLACES[0],S={r:o.seed|0||1,pl:P.id,P,t:0,dur:o.dur||60,first:o.first||0,free:o.free||0,past:[],sched:o.sched.map((q,n)=>({id:q[0],at:q[1],pw:q[2],n})),dis:[],seals:[],E:[],ev:[],bag:o.bag||[],sea:P.sea,sea0:P.sea,wind:0,windT:0,shake:0,cold:P.cold||0,coldT:P.cold||0,fog:0,rain:0,grav:1,moonX:-1,stop:0,
+  max:100,tr:100,hard:o.hard||1,cups:0,tea:0,over:0,win:0,used:{},met:{},moved:0,ups:0,lost:0,afloat:0,float:0,by:{},sausage:0,cook:0,dome:0,spoon:0,umb:0,peg:0,joy:0,glare:0,cover:0,last:{},carT:3,feed:0,mark:[],wild:0};
  S.h=[];S.h0=[];S.w=new Array(N).fill(0);S.q=new Array(N).fill(0);S.ice=new Array(N).fill(0);S.sn=new Array(N).fill(0);S.l=new Array(N).fill(0);S.f=new Array(N).fill(0);S.g=[];S.ch=new Array(N).fill(0);
  for(let i=0;i<N;i++){S.h[i]=S.h0[i]=P.h(i);S.g[i]=P.grass(i);if(P.lake!==undefined&&S.h[i]<P.lake){S.w[i]=P.lake-S.h[i];S.ice[i]=1}if(P.sea>S.h[i])S.w[i]=P.sea-S.h[i];if(P.pool&&i>30&&i<70&&S.h[i]<2.5)S.l[i]=2.5-S.h[i]}
  S.trees=P.trees.map(x=>({x,burn:0,gone:0}));if(P.tent)S.E.push({k:'tent',x:P.tent,y:P.h(P.tent),vx:0,vy:0,t:0});
@@ -137,7 +137,7 @@ const DEEP=S=>has(S,'ring')?.5:1.1;
 const cloth=(S,x)=>{const i=I(x);return S.float>.5?Math.max(solid(S,i),S.h[i]+S.w[i]):solid(S,i)};
 const blanketY=S=>{let s=0;for(let k=-HW;k<=HW;k+=4)s+=cloth(S,S.b.x+k);return s/8};
 const under=(S,f)=>{let s=0;for(let k=-12;k<=12;k+=3)s+=f(I(S.b.x+k));return s/9};
-const hurt=(S,n,why,big)=>{if(S.over||S.joy>8)return;if(big&&S.dome>0){S.dome--;say(S,'dome',{left:S.dome});return}S.tr-=n;S.lost+=n;S.by[why]=(S.by[why]||0)+n;S.last={why,t:S.t};if(big)say(S,'hurt',{n,why});
+const hurt=(S,n,why,big)=>{if(S.over)return;n*=S.hard;if(big&&S.dome>0){S.dome--;say(S,'dome',{left:S.dome});return}S.tr-=n;S.lost+=n;S.by[why]=(S.by[why]||0)+n;S.last={why,t:S.t};if(big)say(S,'hurt',{n,why});
  if(S.spoon&&S.tr<25){S.spoon=0;S.tr+=25;say(S,'spoon')}};
 const knock=(S,x,wet)=>{let b=null,d=99;for(const p of S.who)if(!p.up){const q=Math.abs(S.b.x+SEAT[p.i]-x);if(q<d){d=q;b=p}}if(b){b.up=has(S,'wellies')?3.5:7;b.wet=wet?1:Math.max(b.wet,0);b.side=sgn(SEAT[b.i]);S.ups++;say(S,'up',{i:b.i,wet:!!wet})}};
 const on=(S,x,m=0)=>Math.abs(x-S.b.x)<HW+m;
@@ -170,7 +170,7 @@ const W0={
  geysers:{run(S,d,u,dt){if((d.n=(d.n||0)-dt)<0&&u<d.len-3.4){d.n=1.9/d.pw;add(S,{k:'spring',x:clamp(rnd(S)<.6?S.b.x+between(S,-10,10):between(S,8,92),6,94),st:'mark',fall:2.1})}}},
  ship:{go(S,d){d.stop=d.side>0?between(S,46,58):between(S,42,54);d.s=add(S,{k:'ship',x:d.side>0?-22:122,dir:d.side,stop:d.stop,st:'sail'})},run(S,d,u){S.fogT=Math.min(1,(d.len-u)/2)}},
  moon:{run(S,d,u){const k=Math.min(1,u,(d.len-u)/2);S.grav=Math.min(S.grav,1-.68*k);S.moonX=lerp(d.side>0?15:85,d.side>0?85:15,u/d.len);S.moonK=k;if(S.sea0>-5)S.sea=Math.max(S.sea,S.sea0+1.4*k)}},
- quiet:{run(S,d,u){S.hush=Math.min(1,u/3)}}};
+ quiet:{go(S){for(const t of S.trees){t.gone=0;t.burn=0}},run(S,d,u){S.hush=Math.min(1,u/3)}}};
 
 /* water and lava run downhill, for real */
 const flow=(S,dt)=>{const {h,w,q,ice,sn,l,f,g,ch}=S,G=26*S.grav;
@@ -198,7 +198,7 @@ const aboard=(S,e)=>e.st==='on';
 const go={
  frog(S,e,dt){const cold=S.cold>.7;if(e.st==='fall'){e.vy-=26*S.grav*dt;e.y+=e.vy*dt;e.x+=e.vx*dt;if(S.umb>0&&on(S,e.x,3)&&e.y<S.y+12&&e.vy<0){e.vy=9;e.vx=sgn(e.x-S.b.x)*between(S,9,16);e.b=1;say(S,'bounce',{x:e.x,y:e.y});return}const s=cloth(S,e.x);if(e.y<=s){e.y=s;e.st='sit';e.n=between(S,.4,1.4);e.eat=0;say(S,'plop',{x:e.x});if(on(S,e.x,-1)&&!airborne(S)&&!e.b){e.st='on';e.o=e.x-S.b.x;e.eat=between(S,3,6)*(has(S,'mustard')?.5:1);hurt(S,1.5,'frogs')}}return}
   if(cold){if(!e.ice){e.ice=1;met(S,'frogcold',e.x);if(e.st==='on')e.st='sit'}e.t=Math.max(e.t,6);return}
-  if(e.st==='on'){e.x=S.b.x+e.o;e.y=cloth(S,e.x);e.eat-=dt;hurt(S,dt*1.05,'frogs');if(e.eat<0||Math.abs(S.b.v)>34&&rnd(S)<dt*3)leap(S,e,sgn(e.o))}
+  if(e.st==='on'){e.x=S.b.x+e.o;e.y=cloth(S,e.x);e.eat-=dt;hurt(S,dt*.8,'frogs');if(e.eat<0||Math.abs(S.b.v)>34&&rnd(S)<dt*3)leap(S,e,sgn(e.o))}
   else if((e.n-=dt)<0){const near=on(S,e.x,16)&&!e.b&&e.t<9;leap(S,e,near?sgn(S.b.x-e.x):sgn(e.x-S.b.x)*(rnd(S)<.8?1:-1))}else e.y=cloth(S,e.x);if(e.x<-4||e.x>104||e.t>18)e.gone=1},
  goose(S,e,dt){if(e.st==='on'){e.x+=clamp(S.b.x+(e.o||0)-e.x,-dt*22,dt*22);if(!on(S,e.x,3))e.st='walk';e.y=cloth(S,e.x);e.full+=dt*(has(S,'mustard')?2:1);hurt(S,dt*2.1,'geese');if(e.full>5){e.st='leave';say(S,'honk',{x:e.x})}}
   else{const far=e.st==='leave'||e.t>e.until,d=far?(e.x<50?-1:1):sgn(S.b.x-e.x),ic=S.ice[I(e.x)]>.3?.6:1;e.dir=d;e.x+=d*dt*(far?15:8.5)*ic;e.y=cloth(S,e.x);if(S.f[I(e.x+d*3)]>.3||S.l[I(e.x+d*3)]>.3)e.x-=d*dt*8;if(!far&&on(S,e.x,-3)&&!airborne(S)){e.st='on';e.o=clamp(e.x-S.b.x,-11,11);say(S,'honk',{x:e.x})}if(e.x<-8&&far||e.x>108&&far)e.gone=1}},
@@ -271,7 +271,7 @@ const dread=(S,x)=>{let s=0;const ys=[];for(let k=-13;k<=13;k+=2){const i=I(x+k)
  const top=ys.reduce((a,b)=>a+b)/ys.length;for(let q=15;q<34;q+=3)for(const d of[-1,1]){const i=x+d*q;if(i<0||i>99)continue;const j=I(i);if(S.l[j]>.15&&S.h[j]+S.l[j]>top-1.2)s+=16/q;if(S.f[j]>.1&&S.g[I(x+d*13)]>.15)s+=12/q*(1-d*clamp(S.wind,-6,6)/8)}
  for(const e of S.E){const d=Math.abs(e.x-x),t=e.fall-e.t;if(e.gone||e.fly)continue;if(e.k==='rock'&&e.st!=='away'&&d<HW+5)s+=13*(1.25-d/60);else if(e.k==='bolt'&&d<HW+4)s+=12;else if(e.k==='hole'&&e.st==='mark'&&d<HW+4)s+=11;else if(e.k==='spring'&&e.st!=='ice'&&d<HW+1)s+=8;else if(e.k==='twist'&&d<26)s+=(26-d)*.6;else if(e.k==='bee'&&e.st!=='leave'&&d<16)s+=(16-d)*.35;else if(e.k==='ant'&&e.st==='come'&&d<20)s+=(20-d)*.12;else if(e.k==='goose'&&e.st==='walk'&&d<20)s+=(20-d)*.1;else if(e.k==='wave'&&(x-e.x)*e.dir>-4)s+=clamp(e.a-top-Math.abs(x-e.x)*.012,0,6)*4;else if(e.k==='ship'&&e.st==='sail'&&S.float<.5){const m=(e.stop-(x-e.dir*HW))*e.dir;if(m>0)s+=8+m*.2}else if(e.k==='car'&&d<20)s+=3}
  for(const d of S.dis){const u=d.t-d.lead;if(d.id==='flood'&&u<11)s+=clamp(Math.max(S.sea0,1.5)+4.6*d.pw+.4-top,0,3)*(S.pl==='isle'?.5:3);if(d.id==='wave'&&u<1)s+=clamp(7.4*d.pw+Math.max(0,S.sea0)-top-Math.max(0,d.side>0?x:100-x)*.02,0,6)*2.5;if(d.id==='volcano'&&u<14)s+=clamp(44-(d.side>0?x:100-x),0,40)*.2+clamp(5.5-top,0,4)*.9;if(d.id==='quake'&&u>-1&&u<4.5&&d.x!==undefined&&Math.abs(x-d.x)<HW)s+=10;if(d.id==='bolts'&&u<d.len-2){s+=clamp(top-meanTop(S),0,6)*1.3;for(const t of S.trees)if(!t.gone&&Math.abs(t.x-x)<HW+5)s+=5}if(d.id==='hail'&&u>-.8&&d.c!==undefined)s+=Math.abs(x-d.c)<34?(34-Math.abs(x-d.c))*.2:0;if(d.id==='fire'&&u<3)s+=clamp(30-(d.side>0?x:100-x),0,30)*.12;if(d.id==='ship'&&u<0&&S.float<.5)s+=(d.side>0?x<74:x>26)?7:0}
- if(S.P.cars&&(x<HW+19||x>N-HW-19))s+=2.5;return s};
+ if(S.cover>.45&&Math.abs(x-S.b.x)<7)s+=5+S.cover*6;if(S.P.cars&&(x<HW+19||x>N-HW-19))s+=2.5;return s};
 const meanTop=S=>{let s=0;for(let i=4;i<96;i+=6)s+=solid(S,i);return s/16};
 const safest=S=>{let b=S.b.x,bs=dread(S,b)-1.2;for(let x=HW;x<=N-HW;x+=3){const s=dread(S,x)+Math.abs(x-S.b.x)*.035;if(s<bs){bs=s;b=x}}return b};
 
@@ -279,8 +279,8 @@ const safest=S=>{let b=S.b.x,bs=dread(S,b)-1.2;for(let x=HW;x<=N-HW;x+=3){const 
 const step=S=>{if(S.over)return;const dt=DT;
  if(S.stop>0)S.stop-=dt;const run=S.stop<=0;if(run)S.t+=dt;
  S.windT=0;S.sea+=(S.sea0-S.sea)*Math.min(1,dt*.35);const sea=S.sea;S.rain=Math.max(0,S.rain-dt*.5);S.coldT=S.P.cold||0;S.snowing=0;S.shake=Math.max(0,S.shake-dt*1.4);S.fogT=0;S.carry=0;S.busy=Math.max(0,(S.busy||0)-dt);S.grav=1;S.moonX=-1;S.hush=0;
- if(run){const early=has(S,'glass')?1.5:0;while(S.sched.length&&S.t>=S.sched[0].at-early){const q=S.sched.shift(),D=DIS[q.id];let side=rnd(S)<.5?-1:1;if(S.pl==='beach'&&q.id==='wave')side=1;if(S.first&&q.id==='gust')side=1;S.dis.push({id:q.id,pw:q.pw,side,t:0,z:rnd(S),lead:D.lead+early,len:D.len,on:0});say(S,'sign',{id:q.id,side})}
-  for(const d of S.dis){d.t+=dt;const u=d.t-d.lead,w=W0[d.id];if(u>=0){if(!d.on){d.on=1;if(w.go)w.go(S,d);say(S,'strike',{id:d.id,side:d.side})}if(u<d.len){w.run(S,d,u,dt)}else{d.gone=1;S.seals.push(d.id);say(S,'seal',{id:d.id})}}}S.dis=S.dis.filter(d=>!d.gone)}
+ if(run){const early=has(S,'glass')?1.5:0;while(S.sched.length&&S.t>=S.sched[0].at-early){const q=S.sched.shift(),D=DIS[q.id];let side=rnd(S)<.5?-1:1;if(S.pl==='beach'&&q.id==='wave')side=1;if(S.first&&q.id==='gust')side=1;if(S.pl==='rim'&&q.id==='volcano')side=S.b.x>50?1:-1;S.dis.push({n0:q.n,id:q.id,pw:q.pw,side,t:0,z:rnd(S),lead:D.lead+early,len:D.len,on:0});say(S,'sign',{id:q.id,side})}
+  for(const d of S.dis){d.t+=dt;const u=d.t-d.lead,w=W0[d.id];if(u>=0){if(!d.on){d.on=1;if(w.go)w.go(S,d);say(S,'strike',{id:d.id,side:d.side})}if(u<d.len){w.run(S,d,u,dt)}else{d.gone=1;S.seals.push(d.id);S.past.push(d.n0);say(S,'seal',{id:d.id})}}}S.dis=S.dis.filter(d=>!d.gone)}
  if(S.sea<sea-.001&&S.dis.some(d=>d.id==='flood'))S.sea=Math.max(S.sea,sea-dt*2);
  S.wind+=(S.windT-S.wind)*Math.min(1,dt*2.4);S.cold+=clamp(S.coldT-S.cold,-dt*.22,dt*.45);if(S.fogBlow>0){S.fogBlow-=dt;S.fogT=0}S.fog+=clamp(S.fogT-S.fog,-dt*.5,dt*.9);if(S.fog>.3&&Math.abs(S.wind)>8)S.fogBlow=3;
  if(run)flow(S,dt);
@@ -306,7 +306,7 @@ const step=S=>{if(S.over)return;const dt=DT;
   if(S.sausage>0){let warm=0;for(let k=-22;k<=22;k+=2){const i=I(b.x+k);warm+=S.f[i]*.5+(S.l[i]>.1?1:0)}if(warm>.8&&(S.cook+=dt*.45)>1){S.cook=0;S.sausage--;S.tr=Math.min(S.max,S.tr+8);say(S,'sausage')}}}
  for(const p of S.who){if(p.act>0)p.act=Math.max(0,p.act-dt*.9);if(p.cd>0)p.cd=Math.max(0,p.cd-dt);if(p.up>0){p.up-=dt*(has(S,'bell')&&Math.abs(b.v)<2?4:1);if(p.up<=0){p.up=0;say(S,'sit',{i:p.i})}}}
  /* tea wants peace */
- const boardn=S.E.filter(e=>e.st==='on').length,calm=Math.abs(b.v)<(has(S,'cosy')?13:2.2)&&b.air<=0&&!boardn&&S.busy<=0&&S.shake<.5&&S.cover<1;S.calm=calm||S.joy>0;if(S.calm&&S.cups<5&&run){S.tea+=dt*(S.joy>0?2.2:1)*(S.float>.5?.6:1)/((S.dur-2)*.115);if(S.tea>=1){S.tea-=1;S.cups++;say(S,'cup',{n:S.cups})}}
+ const boardn=S.E.filter(e=>e.st==='on').length,calm=Math.abs(b.v)<(has(S,'cosy')?13:2.2)&&b.air<=0&&!boardn&&S.busy<=0&&S.shake<.5&&S.cover<1;S.calm=calm||S.joy>0;if(S.calm&&S.cups<5&&run){S.tea+=dt*(S.joy>0?2.2:1)*(S.float>.5?.6:1)/((Math.min(S.dur,90)-4)*.145);if(S.tea>=1){S.tea-=1;S.cups++;say(S,'cup',{n:S.cups})}}
  if(S.tr<=0){S.tr=0;S.over=1;S.win=0;S.why=S.last.why;say(S,'over',{win:0});return}
  if(S.who.every(p=>p.up>0)){S.alone=(S.alone||0)+dt;if(S.alone>1.5){S.over=1;S.win=0;S.why='alone';say(S,'over',{win:0});return}}else S.alone=0;
  if(S.free){if(!S.sched.length||S.sched[S.sched.length-1].at<S.t+6)more(S)}
@@ -320,13 +320,13 @@ const JOIN=[4,8,14,20],NEW=['uncle','aunt','baby','pell'];
 const guests=B=>WID.slice(0,4).concat(NEW.filter((k,i)=>B.at>=JOIN[i]));
 const seals=B=>Object.values(B.won).reduce((s,m)=>s+(m&1)+(m>>1&1)+(m>>2&1)+(m>>3&1),0);
 const room=B=>{const s=seals(B);return s>=48?4:s>=22?3:s>=6?2:1},ROOMAT=[0,6,22,48];
-const setup=(B,i,free,pl)=>{const P=PIC[clamp(i,0,31)],s=(B.seed*7919+B.plays*104729+i*31)|0;return free?{place:pl||PLACES[Math.abs(s>>4)%8].id,sched:[],free:1,dur:1e9,who:B.who,bag:B.bag,seed:s}:{place:P[1],sched:P.slice(3),dur:picLen(i),who:B.who,bag:B.bag,seed:s,mercy:Math.min(75,Math.max(0,(B.tries[i]||0)-0)*15),first:i===0&&!B.at}};
+const setup=(B,i,free,pl)=>{const P=PIC[clamp(i,0,31)],s=(B.seed*7919+B.plays*104729+i*31)|0;return free?{hard:1.5,place:pl||PLACES[Math.abs(s>>4)%8].id,sched:[],free:1,dur:1e9,who:B.who,bag:B.bag,seed:s}:{hard:1.05+i*.036,place:P[1],sched:P.slice(3),dur:picLen(i),who:B.who,bag:B.bag,seed:s,mercy:Math.min(100,(B.tries[i]||0)*20),first:i===0&&!B.at}};
 const dareOk=(S,d)=>d==='whole'?S.lost<.5:d==='tea'?S.cups>=5:d==='seats'?S.ups===0:d==='hands'?!Object.keys(S.used).length:d==='meet'?Object.keys(S.met).length>0:d==='dry'?S.afloat<.5:d==='half'?S.who.every(p=>S.used[p.k]):false;
 /* bits: 1 half the trifle is left, 2 everybody sits at the end, 4 four cups, 8 the dare */
 const marks=(S,d)=>(S.tr>=50?1:0)|(S.who.every(p=>!p.up)?2:0)|(S.cups>=4?4:0)|(dareOk(S,d)?8:0);
 const settle=(B,S,i,free)=>{B.plays++;const R={win:S.win,m:0,neu:0,met:[],join:null,free:!!free,room:0};for(const k in S.met)if(!B.met.includes(k)){B.met.push(k);R.met.push(k)}for(const k of S.seals)if(!B.seen.includes(k))B.seen.push(k);
  if(free){R.t=S.t;R.n=S.seals.length;R.best=S.seals.length>B.bestN;if(R.best){B.bestN=S.seals.length;B.best=Math.floor(S.t)}return R}
- if(!S.win){B.tries[i]=(B.tries[i]||0)+1;return R}const r0=room(B),g0=guests(B).length;R.m=marks(S,PIC[i][2]);R.neu=R.m&~(B.won[i]||0);R.was=B.won[i]||0;const firstWin=B.won[i]===undefined;B.won[i]=(B.won[i]||0)|R.m;B.tries[i]=0;
+ if(!S.win){B.tries[i]=(B.tries[i]||0)+1;return R}const r0=room(B),g0=guests(B).length;R.m=marks(S,PIC[i][2]);R.neu=R.m&~(B.won[i]||0);R.was=B.won[i]||0;const firstWin=B.won[i]===undefined;B.won[i]=(B.won[i]||0)|R.m;delete B.tries[i];
  if(firstWin){B.at=Math.max(B.at,i+1);const left=BID.filter(k=>!B.own.includes(k));if(left.length&&i<31){const a=[];let s=B.seed*31+i*977;while(a.length<Math.min(2,left.length)){s=(s*1103515245+12345)&0x7fffffff;const k=left[(s>>8)%left.length];if(!a.includes(k))a.push(k)}B.offer=a}if(i===31){B.end=1;R.end=1}const g=guests(B);if(g.length>g0)R.join=g[g.length-1]}R.room=room(B)>r0?room(B):0;return R};
 const take=(B,k)=>{if(!B.offer||!B.offer.includes(k))return false;B.own.push(k);B.offer=null;if(B.bag.length<room(B))B.bag.push(k);return true};
 const pack=(B,k)=>{const i=B.bag.indexOf(k);if(i>=0){B.bag.splice(i,1);return true}if(!B.own.includes(k))return false;if(B.bag.length>=room(B))B.bag.shift();B.bag.push(k);return true};
@@ -467,7 +467,7 @@ let W=0,H=0,DPR=1,TOP=0,BOT=0,sx=5,wW=500,ox=0,sy=14,Y0=600,z=1,cam=0,ps=62,pY=7
 const probe=document.getElementById('probe');
 const layout=()=>{W=innerWidth;H=innerHeight;const c=getComputedStyle(probe);TOP=Math.max(6,parseFloat(c.paddingTop)||0);BOT=parseFloat(c.paddingBottom)||0;DPR=Math.min(2,window.devicePixelRatio||1)*lowres;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);g=cv.getContext('2d');
  wide=W/H>.95;wW=wide?Math.min(W,H*2.15):Math.max(W,Math.min(W*1.46,H*.95));sx=wW/N;const low=H-Math.max(BOT+46,14);ps=clamp(Math.min(low*.105,W*.17),50,78);pY=low-ps/2-2;Y0=pY-ps/2-12;sy=clamp((Y0-TOP-50)/33,6.4,19);z=Math.min(sx*2*HW/140,(Y0-TOP)/300);z=clamp(z,.72,2.1);hudW=Math.min(W-20,520);hudX=(W-hudW)/2;bakedFor='';bake()};
-const spare=()=>Math.max(0,wW-W);
+const spare=()=>Math.max(0,wW-W)+36*z,camAt=x=>-18*z+spare()*(x-HW)/(N-2*HW);
 const X=x=>ox+x*sx-cam,Y=y=>Y0-y*sy,unX=px=>(px-ox+cam)/sx;
 const col=x=>clamp(Math.round(x),0,N-1);
 /* paper, wood grain, clouds and the far country, printed once for each place and size */
@@ -555,7 +555,7 @@ const drawE=(front)=>{for(const e of S.E){const isF=e.k==='wave'||e.k==='rock'||
 const drawSky=()=>{const A=S.dis.filter(d=>d.t>.2),d=A[A.length-1],T=waiting||!d?DAY:TINTS[d.id];skyA=mix(skyA,hex(T[0]),.03);skyB=mix(skyB,hex(T[1]),.03);const q=g.createLinearGradient(0,0,0,Y(4));q.addColorStop(0,css(skyA));q.addColorStop(.2,css(mix(skyA,skyB,.45)));q.addColorStop(.52,css(skyB));q.addColorStop(1,css(mix(skyB,hex(CREAM),.4)));g.fillStyle=q;g.fillRect(0,0,W,H);
  const u=clamp(S.free?(S.t%120)/120:S.t/S.dur,0,1),px=W*(.2+.6*u),py=TOP+112*Math.min(1.3,z)+(Y(13)-TOP-80)*.32*(1-Math.sin(u*Math.PI*.9+.2));const night=S.moonX>=0;if(!night)disc(px,py,26*Math.min(1.7,z),RED,2.2);g.drawImage(skyArt,0,0,W,H);
  if(night||S.dis.some(d=>d.id==='moon')){const m=S.dis.find(d=>d.id==='moon'),k=m?clamp(m.t/m.lead,0,1):1,x=S.moonX>=0?X(S.moonX):X(m&&m.side>0?15:85);at(x,TOP+100+(1-k)*-160+70*z,z*1.35,ART.moon)}
- g.drawImage(hills,-60*(.5+(spare()?cam/spare()-.5:0)),0,W+120,H)};
+ g.drawImage(hills,-60*clamp((cam+18*z)/spare(),0,1),0,W+120,H)};
 const cloudDark=(x,y,w,c)=>{const p=new Path2D();p.moveTo(x-w,y);for(let i=0;i<5;i++)p.quadraticCurveTo(x-w+(i+.5)*w*.4,y-(26+(i%2)*14)*z,x-w+(i+1)*w*.4,y);p.quadraticCurveTo(x+w*.9,y+15*z,x+w*.4,y+11*z);p.quadraticCurveTo(x,y+20*z,x-w*.4,y+11*z);p.quadraticCurveTo(x-w*.9,y+15*z,x-w,y);p.closePath();ink(p,c,2.4)};
 const drawAir=()=>{for(const d of S.dis){const s=clamp(d.t/d.lead,0,1),u=d.t-d.lead,gone=clamp((d.len-u)/1.5,0,1),k=Math.min(s*1.4,1)*Math.min(1,gone),ex=d.side>0?0:W,near=u<0;
   if(d.id==='flood'||d.id==='hail'||d.id==='bolts'||d.id==='frogs'){const c={flood:'#2b4a66',hail:'#6c7f8c',bolts:'#2a2f47',frogs:'#4e7358'}[d.id],n=wide?5:3,hc=d.id==='hail'?X(50+38*Math.sin(Math.max(0,u)*.62+d.side*1.3+d.z*6)):0;for(let i=0;i<n;i++){const x=d.id==='hail'?hc+(i-(n-1)/2)*70*z:W*(i+.5)/n+Math.sin(now*.3+i)*12,y=TOP+92+(i%2)*20*z-(1-k)*170;cloudDark(x,y,(wide?W/8:86),c)}if(d.id==='bolts'&&Math.sin(now*13)>.93)at(W*(.3+.4*d.z),TOP+120,z,()=>S_('M2 -14L-8 2H0L-4 14L10 -3H2Z','#f7e08e',2))}
@@ -596,12 +596,12 @@ const drawFx=()=>{for(const e of fx){const u=clamp(e.t/e.d,0,1);if(e.t<0)continu
 let toasts=[];
 const drawToast=()=>{const t=toasts[0];if(!t)return;const w=Math.min(W-28,340),y=TOP+(H<560?74:88),x=W/2,u=t.t,out=clamp((t.d-u)/.25,0,1),inn=clamp(u/.16,0,1);g.save();g.globalAlpha=out;
  if(t.k==='met'){const h=68;g.translate(x,y+h/2-(1-inn)*30);g.rotate(-.012);g.scale(1,inn);ink(box(-w/2+3,-h/2+4,w,h,4),'rgba(23,36,59,.35)',0);ink(box(-w/2,-h/2,w,h,4),PAPER,2.4);ink(box(-w/2,-h/2,46,h,4),DEEPB,2);S_('M-7 -5L0 -12L7 -5L0 2ZM-7 5L0 -2L7 5L0 12Z',0,0);at(-w/2+23,0,1.15,()=>line('M-9 -6H9M9 -6L4 -11M9 6H-9M-9 6L-4 11',2.6,CREAM));fit(MET[t.id][0],-w/2+58,-14,18,w-70,INK,'left');const L=lines(MET[t.id][1],14,w-72);L.slice(0,2).forEach((l,i)=>txt(l,-w/2+58,8+i*17-(L.length>1?2:-3),14,'#3a4658','left',600))}
- else if(t.k==='seal'){const s=inn<1?lerp(3,1.7,inn):1.7-.05*Math.sin(Math.min(1,(u-.16)*6)*Math.PI);const h=60;g.translate(x,y+h/2);const nw=Math.min(w,Math.max(220,96+(g.font=`700 20px ${FONT}`,g.measureText(DIS[t.id].n).width)));if(inn>=1){ink(box(-nw/2,-h/2,nw,h,4),PAPER,2.4);fit(DIS[t.id].n,-nw/2+72,-10,20,nw-80,INK,'left');fit(DIS[t.id].say,-nw/2+72,13,14,nw-80,'#3a4658','left',600)}seal(-nw/2+36,0,s,t.id,{rot:-.1})}
+ else if(t.k==='seal'){const s=inn<1?lerp(3,1.7,inn):1.7-.05*Math.sin(Math.min(1,(u-.16)*6)*Math.PI);const h=60;g.translate(x,y+h/2);const nw=Math.min(w,Math.max(220,96+(g.font=`700 20px ${FONT}`,g.measureText(DIS[t.id].n).width,84+(g.font=`600 14px ${FONT}`,g.measureText(DIS[t.id].say).width))));if(inn>=1){ink(box(-nw/2,-h/2,nw,h,4),PAPER,2.4);fit(DIS[t.id].n,-nw/2+72,-10,20,nw-80,INK,'left');fit(DIS[t.id].say,-nw/2+72,13,14,nw-80,'#3a4658','left',600)}seal(-nw/2+36,0,s,t.id,{rot:-.1})}
  else if(t.k==='name'){const h=38,nw=Math.min(w,96+(g.font=`700 20px ${FONT}`,g.measureText(t.text).width));g.translate(x-(1-inn)*60,y+h/2);ink(box(-nw/2,-h/2,nw,h,3),RED,2.4);at(-nw/2+24,0,.82,()=>line(GLYPH[t.id],2.6,CREAM));fit(t.text,8,1,19,nw-56,CREAM)}
  g.restore()};
 /* ---------- the top of the page and the guests' portraits */
 const drawHud=()=>{const x=hudX,y=TOP+8,w=hudW-54;ink(box(x,y,w,36,5),PAPER,2.2);at(x+20,y+31,.62,()=>trifle(clamp(S.tr/100,.02,1.1)));const bw=w-36-5*20-14,f=clamp(S.tr/S.max,0,1);ink(box(x+38,y+11,bw,14,3),'#d8c9a2',2);if(f>0){g.fillStyle=f<.3&&Math.sin(now*9)>0?'#e07b39':RED;g.fill(box(x+39,y+12,Math.max(3,(bw-2)*f),12,2))}g.fillStyle=INK;g.fillRect(x+38+bw*Math.min(1,50/S.max)-1,y+8,2,20);for(let i=0;i<5;i++)at(x+w-14-(4-i)*20,y+23,1.25,()=>{const on=i<S.cups;S_('M-6 -6H6L4 4H-4Z',on?CREAM:'#d8c9a2',1.7);line('M6 -4C10 -4 10 1 5 1',1.4);if(on){S_('M-5 -5H5L4 -2H-4Z','#a9743f',0)}else if(i===S.cups&&S.tea>0){g.save();g.beginPath();g.rect(-7,4-10*S.tea,14,10);g.clip();S_('M-6 -6H6L4 4H-4Z','#a9743f',1);g.restore()}});
- const ty=y+50;if(!S.free){line(`M${x+4} ${ty}H${x+w-4}`,2.4);const u=clamp(S.t/S.dur,0,1);disc(x+4+(w-8)*u,ty,6,RED,2);PIC[picI].slice(3).forEach((q,i)=>{const px=x+4+(w-8)*clamp((q[1]+DIS[q[0]].lead+DIS[q[0]].len*.5)/S.dur,0,.97),done=S.seals.includes(q[0])&&!S.dis.some(d=>d.id===q[0]),cur=S.dis.find(d=>d.id===q[0]);if(done)seal(px,ty,.62,q[0]);else{g.fillStyle=PAPER;g.fill(box(px-10,ty-10,20,20,3));seal(px,ty,.6,cur&&(cur.on||B.seen.includes(q[0]))?q[0]:null,{empty:1,a:cur?1:.75})}})}
+ const ty=y+50;if(!S.free){line(`M${x+4} ${ty}H${x+w-4}`,2.4);const u=clamp(S.t/S.dur,0,1);disc(x+4+(w-8)*u,ty,6,RED,2);PIC[picI].slice(3).forEach((q,i)=>{const px=x+4+(w-8)*clamp((q[1]+DIS[q[0]].lead+DIS[q[0]].len*.5)/S.dur,0,.97),done=S.past.includes(i),cur=S.dis.find(d=>d.n0===i);if(done)seal(px,ty,.62,q[0]);else{g.fillStyle=PAPER;g.fill(box(px-10,ty-10,20,20,3));seal(px,ty,.6,cur&&(cur.on||B.seen.includes(q[0]))?q[0]:null,{empty:1,a:cur?1:.75})}})}
  else{ink(box(x,ty-13,w,26,4),PAPER,2);txt(`${S.seals.length} weathers`,x+10,ty+1,15,INK,'left');txt(B.bestN?'best '+B.bestN:'',x+w-10,ty+1,14,INK,'right',600)}};
 const portX=i=>W/2+(i-1.5)*(ps+Math.min(16,(W-ps*4)/6));
 const drawPorts=()=>{for(let i=0;i<4;i++){const p=S.who[i],x=portX(i),r=ps/2,wd=want[i]&&!p.up,y=pY-(wd?Math.abs(Math.sin(now*7))*6:0),rest=p.cd/(WHO[p.k].cd*(has(S,'cards')?.8:1)),off=p.up>0;if(wd){g.globalAlpha=.55+.3*Math.sin(now*7);ink(box(x-r-5,y-r-5,ps+10,ps+10,9),'#f3cf74',2.4);g.globalAlpha=1}ink(box(x-r,y-r,ps,ps,6),off?'#a9a28c':PAPER,wd?3.4:2.4);g.save();g.clip(box(x-r+1,y-r+1,ps-2,ps-2,5));g.fillStyle=off?'#8f8a78':['#cfdcd2','#ecc9b4','#d6cde0','#e6d3a0'][i];g.fillRect(x-r,y-r,ps,ps*.72);const q=ps/62;at(x,y+r+(p.k==='dog'?-2:p.k==='baby'?-4:p.k==='poppy'?2:9)*q,q*(p.k==='dog'?.95:p.k==='baby'?1.2:1.05),()=>p.k==='dog'?dog({dir:1,blink:blinkOf(2)}):person(p.k,{i,mood:off?'cross':'',blink:blinkOf(i)}));if(rest>0||off){g.fillStyle='rgba(23,36,59,.5)';g.beginPath();g.moveTo(x,y);g.arc(x,y,ps,-Math.PI/2,-Math.PI/2+TAU*clamp(off?1:rest,0,1));g.closePath();g.fill()}g.restore();ink(box(x-r,y-r,ps,ps,6),null,wd?3.4:2.4);
@@ -616,7 +616,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(B))}catch(e){}};
 try{B=mend(JSON.parse(localStorage.getItem(KEY)))}catch(e){B=fresh()}
 if(!B.plays&&B.seed===1)B.seed=1+Math.floor(Math.random()*9e5);
 const speak=t=>{if(t!==told0){told0=t;live.textContent=t}};
-const begin=(i,f,pl)=>{free=!!f;picI=clamp(i,0,31);S=start(setup(B,picI,free,pl));waiting=true;still=false;panel=null;hint=null;fx=[];toasts=[];idle=0;after=0;naps=0;shake=0;slowmo=0;buttons=[];hotSeat=0;want=[0,0,0,0];safeX=S.b.x;cam=spare()*(S.b.x-HW)/(N-2*HW);layout()};
+const begin=(i,f,pl)=>{free=!!f;picI=clamp(i,0,31);S=start(setup(B,picI,free,pl));waiting=true;still=false;panel=null;hint=null;fx=[];toasts=[];idle=0;after=0;naps=0;shake=0;slowmo=0;buttons=[];hotSeat=0;want=[0,0,0,0];safeX=S.b.x;layout();cam=camAt(S.b.x)};
 const nextOne=()=>B.at>31?begin(0,true):begin(B.at);
 const told=()=>panel?`Between picnics: ${Math.min(32,B.at)} of 32 picnics held, ${seals(B)} seals.`:`${free?'Weather without end':'Picnic '+(picI+1)+', '+PIC[picI][0]}. Trifle ${Math.round(S.tr)}, cups of tea ${S.cups} of 5, weathers over ${S.seals.length}, ${Math.round(S.t)} seconds in.${waiting?' Waiting to start.':''}`;
 const toast=o=>{const D={met:3.1,seal:1.9,name:1.5}[o.k];if(o.k==='name')toasts=toasts.filter(t=>t.k!=='name');toasts.push({t:0,d:D,...o});if(toasts.length>4)toasts.splice(1,1)};
@@ -720,12 +720,12 @@ const tick=dt=>{now+=dt;for(const e of fx)e.t+=dt;if(fx.length)fx=fx.filter(e=>e
  idle+=dt;if(waiting){if((naps-=dt)<0&&!panel){naps=naps<-900?0:3.4;if(idle>.6){for(let i=0;i<3;i++)addFx({k:'napkin',x:S.b.x+(i-1)*6,y:S.y+2,dir:1,p:i*1.7+now,d:2.8,t:-i*.2});}}}
  else if(!still){if(keyL||keyR){S.b.tx=clamp(S.b.x+(keyR-keyL)*9,HW,N-HW)}let d=dt*speed*(slowmo>0?.3:1);slowmo=Math.max(0,slowmo-dt);acc+=d;let n=0;while(acc>=DT&&n++<8*speed){acc-=DT;step(S);if(S.ev.length)heard()}if(acc>DT*8)acc=0;
   if((thinkT-=dt)<0){thinkT=.2;safeX=safest(S);hotSeat=dread(S,S.b.x);want=S.who.map((p,i)=>useful(S,i)?1:0)}if(S.over&&after>0&&(after-=dt)<=0){panel={k:'done',t:0,from:'play'};S.b.hold=0;press=null}}
- const k=spare()*(S.b.x-HW)/(N-2*HW);cam+=(k-cam)*Math.min(1,dt*12);showHint()};
+ const k=camAt(S.b.x);cam+=(k-cam)*Math.min(1,dt*12);showHint()};
 const frame=t=>{raf=0;if(!alive)return;const dt=Math.min(.05,Math.max(0,(t-last)/1000));if(last&&t-last>30&&t-last<200){if(++slowN>70&&lowres>.55){lowres*=.8;slowN=0;layout()}}else slowN=Math.max(0,slowN-1);last=t;if(!only){tick(dt);draw();music()}raf=requestAnimationFrame(frame)};
 const pause=()=>{alive=false;save();if(raf)cancelAnimationFrame(raf);raf=0;keyL=keyR=0;if(AC&&AC.state==='running')AC.suspend()};
 const resume=()=>{if(alive&&raf)return;alive=true;last=0;if(AC&&!B.mute)AC.resume();if(!raf)raf=requestAnimationFrame(frame)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!panel&&!waiting&&!S.over)still=true;pause()}else resume()});
-window.addEventListener('pagehide',save);window.addEventListener('resize',()=>{layout();if(!raf)draw()});window.addEventListener('blur',()=>{keyL=keyR=0;if(press){press=null;S.b.hold=0}});
+window.addEventListener('pagehide',save);window.addEventListener('resize',()=>{layout();cam=camAt(S.b.x);if(!raf)draw()});window.addEventListener('blur',()=>{keyL=keyR=0;if(press){press=null;S.b.hold=0}});
 const mq=window.matchMedia('(prefers-reduced-motion: reduce)');calm=mq.matches;mq.addEventListener&&mq.addEventListener('change',()=>{calm=mq.matches});
 nextOne();if(B.offer){S.over=1;S.win=1;res={win:1,i:Math.max(0,B.at-1),m:B.won[B.at-1]||0,was:0,met:[],join:null,room:0};panel={k:'done',t:5,from:'play'}}
 raf=requestAnimationFrame(frame);
