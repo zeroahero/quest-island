@@ -1,0 +1,13 @@
+{
+ "from": "game-9",
+ "name": "Hollowlight Camp",
+ "about": "One fire, six nights, a dark wood",
+ "order": 11,
+ "color": "#1c2a2c",
+ "card": "Hollowlight Camp: Keep one fire alive through six nights in a dark wood. How it is played: by day, chop wood, explore, rescue campers and build; by night, feed the fire and aim a lantern at what comes out of the dark. A trip is six nights, and it is saved at every dawn.",
+ "uses": [
+  "save",
+  "S",
+  "s"
+ ]
+}

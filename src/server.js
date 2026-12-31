@@ -104,8 +104,8 @@ async function call(env,name,a){name=OLD[name]||name;const typed=a.room_code??a.
  if(name==='open_little_room'){const room=c||newCode();return {...say(`${HOW}\n\nThe game is on screen. room_code: ${room}. It is private to this player: pass it to reply_in_room, unless the game or a later opening gives a different one. Do not greet them with a tool call. Write only: Tap a door, or type here to talk.`),structuredContent:{code:room,since:c?0:Date.now(),...start(a)}}}
  if(['draw_quest','list_quests','game_save','game_edit'].includes(name))return fail('Quest island is now The little room, a talking game with no maps. Call open_little_room, or open_quest_island if that is the only one you have.');
  if(!['reply_in_room','game_sync'].includes(name))return null;
- /* a piece of another game, for somebody who swiped to it. The same for everyone, so it needs no code */
- if(name==='game_sync'&&a.want){const p=Object.hasOwn(PACKS,a.want)&&PACKS[a.want],piece=p&&p.parts[a.part];return typeof piece==='string'?{...say('ok'),structuredContent:{piece,v:p.v,of:p.parts.length}}:fail('No such piece.')}
+ /* a piece of another game, or its picture (-1), for somebody who swiped to it. The same for everyone, so it needs no code */
+ if(name==='game_sync'&&a.want){const p=Object.hasOwn(PACKS,a.want)&&PACKS[a.want],piece=p&&(a.part===-1?p.peek:p.parts[a.part]);return typeof piece==='string'?{...say('ok'),structuredContent:{piece,v:p.v,of:p.parts.length}}:fail('No such piece.')}
  if(!c)return fail('A valid room_code is needed. Use the one from open_little_room, or call that first.');
  if(name==='game_sync'&&a.save)return {...say('ok'),structuredContent:{save:await keepSafe(env,c,a.save)}};
  if(name==='game_sync')return {...say('ok'),structuredContent:await ask(env,c,'sync',{known:a.known,ready:a.ready,spot:one(`${a.at}/${a.who}`,Object.keys(CARDS))})};
