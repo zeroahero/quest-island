@@ -16,32 +16,32 @@
  "patches": [
   {
    "find": "const y=clamp(118,0,vh);",
-   "put": "const y=118+Page.top*400/(stage.clientWidth||400);",
+   "put": "const y=118+Page.top*unit();",
    "why": "what the game draws at the edges of its picture lay under Claude's box or the buttons at the top: the keeper's name and bar"
   },
   {
    "find": "const y=vh-46+",
-   "put": "const y=vh-46-Page.low*400/(stage.clientWidth||400)+",
+   "put": "const y=vh-46-Page.low*unit()+",
    "why": "what the game draws at the edges of its picture lay under Claude's box or the buttons at the top: the way out and the hint to leave"
   },
   {
    "find": "const y=vh-100;",
-   "put": "const y=vh-100-Page.low*400/(stage.clientWidth||400);",
+   "put": "const y=vh-100-Page.low*unit();",
    "why": "what the game draws at the edges of its picture lay under Claude's box or the buttons at the top: the wind"
   },
   {
    "find": "y=78+0;",
-   "put": "y=78+Page.top*400/(stage.clientWidth||400);",
+   "put": "y=78+Page.top*unit();",
    "why": "what the game draws at the edges of its picture lay under Claude's box or the buttons at the top: the dots of the satchel"
   },
   {
    "find": "*.0-dockH())*.5+22",
-   "put": "*.0-dockH()+Page.top*400/(stage.clientWidth||400))*.5+22",
+   "put": "*.0-dockH()+Page.top*unit())*.5+22",
    "why": "what the game draws at the edges of its picture lay under Claude's box or the buttons at the top: the moon at home"
   },
   {
-   "find": "dockH=()=>232*400/stage.clientWidth",
-   "put": "dockH=()=>(232+Page.low)*400/stage.clientWidth",
+   "find": "dockH=()=>232*unit()",
+   "put": "dockH=()=>(232+Page.low)*unit()",
    "why": "what the game draws at the edges of its picture lay under Claude's box or the buttons at the top: the hero and the moonlings at home"
   },
   {

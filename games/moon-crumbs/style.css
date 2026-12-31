@@ -4,7 +4,6 @@
 .the-page{--ink:#1d1843;--ink2:#2b2460;--ink3:#3a3180;--cream:#fff5dc;--gold:#ffd24a;--gold2:#d99a12;--mint:#6fe3b4;--coral:#ff8370;--soft:#b9b2ea}
 .the-page,.the-page{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#120f2e;color:var(--cream);font:600 15px/1.35 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",Nunito,"Trebuchet MS",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #stage{position:relative;height:100%;margin:auto;overflow:hidden;background:#1d1843}
-#side{position:fixed;inset:0;width:100%;height:100%}.wide #stage{box-shadow:0 0 0 3px #4a4096,0 0 70px 10px #07051a}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -53,6 +52,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cell{background:var(--ink2);border-radius:15px;padding:6px 4px 8px;text-align:center;font-size:14px;line-height:1.2}.cell small{display:block;font-size:13px;color:var(--soft);font-weight:500}.cell.r{background:#284a86}.cell.m{background:#6b3a8f}.cell.x{color:#8d85c4}
 .cell canvas{display:block;margin:0 auto}
 .note{font-size:14px;color:var(--soft);font-weight:500;margin:4px 4px 10px}
+
+.wide #top{padding:12px 16px 0}.wide #moonbar{width:min(440px,46cqw);margin:auto;top:12px}.wide #hint{width:min(560px,70cqw);margin:auto}.wide #dock,.wide #card{width:min(480px,94cqw);margin-inline:auto}.wide #sheet{width:min(580px,94cqw);margin-inline:auto}
 @keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes pop{40%{transform:scale(1.12)}}@keyframes nudge{to{box-shadow:0 0 0 4px var(--gold)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 @container page (max-height:680px){.zone p{min-height:34px;font-size:13px}#dock{padding-top:10px}.go{margin:7px 0}.big,.key{min-height:50px}}

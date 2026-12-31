@@ -27,7 +27,7 @@
   },
   {
    "find": "Y=o.y-(o.up===0?0:42)*ease(k);",
-   "put": "Y=Math.max(($('bars').offsetTop+$('bars').offsetHeight+10)*400/(stage.clientWidth||400)+z*.8,o.y-(o.up===0?0:42)*ease(k));",
+   "put": "Y=Math.max(($('bars').offsetTop+$('bars').offsetHeight+10)*vh/(stage.clientHeight||vh)+z*.8,o.y-(o.up===0?0:42)*ease(k));",
    "why": "\"You win!\" and other big words were drawn behind the health bars"
   }
  ]

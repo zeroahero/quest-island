@@ -20,8 +20,8 @@
    "why": "on a short screen the board on the street got a size below nothing, and drawing stopped"
   },
   {
-   "find": "rr(g,W-tw-10,H-118,tw,34,17)",
-   "put": "rr(g,W-tw-10,H-118-Page.low,tw,34,17)",
+   "find": "rr(g,R-tw-10,H-118,tw,34,17)",
+   "put": "rr(g,R-tw-10,H-118-Page.low,tw,34,17)",
    "why": "the coins lay under the Done button while shopping"
   },
   {
@@ -30,8 +30,8 @@
    "why": "the coins lay under the Done button while shopping"
   },
   {
-   "find": "W-tw+22,H-94)",
-   "put": "W-tw+22,H-94-Page.low)",
+   "find": "R-tw+22,H-94)",
+   "put": "R-tw+22,H-94-Page.low)",
    "why": "the coins lay under the Done button while shopping"
   },
   {
@@ -43,11 +43,6 @@
    "find": "av-Math.max(104,Math.min(132,av*.26))",
    "put": "av-Math.max(H<600?84:104,Math.min(132,av*.26))",
    "why": "on a short screen the board was only a few dots wide"
-  },
-  {
-   "find": "W=Math.round(iw>ih*.72?",
-   "put": "W=Math.round(iw>500&&iw>ih*.72?",
-   "why": "on a short phone the picture was a narrow column"
   }
  ]
 }

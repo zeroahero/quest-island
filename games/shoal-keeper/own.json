@@ -14,8 +14,8 @@
  ],
  "patches": [
   {
-   "find": "const NAVH=96;function want(){const w=s.w,p=w.p,k=.22;return{x:clamp(p.x+p.vx*k-vw/2,-46,w.W+46-vw),y:clamp(p.y+p.vy*k*.7-vh*.5,",
-   "put": "function want(){const w=s.w,p=w.p,k=.22,under=Page.low/H*vh,NAVH=88+under;return{x:clamp(p.x+p.vx*k-vw/2,-46,w.W+46-vw),y:clamp(p.y+p.vy*k*.7-(vh-under)*.5,",
+   "find": "k=.22;return{x:vw>w.W+92?(w.W-vw)/2:clamp(p.x+p.vx*k-vw/2,-46,w.W+46-vw),y:clamp(p.y+p.vy*k*.7-vh*.5,",
+   "put": "k=.22,under=Page.low/H*vh,NAVH=88+under;return{x:vw>w.W+92?(w.W-vw)/2:clamp(p.x+p.vx*k-vw/2,-46,w.W+46-vw),y:clamp(p.y+p.vy*k*.7-(vh-under)*.5,",
    "why": "the bell, the horn and the diver lay behind the menu, which stands higher here"
   },
   {
