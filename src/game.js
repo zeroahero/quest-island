@@ -49,12 +49,26 @@ const welcome=(ms=620)=>{const k=spotKey();if(opened!==k)opened='';if(!k||opened
  welcome.t=setTimeout(()=>{if(busy||opened||k!==spotKey()||Link.poster)return;opened=k;$('art').querySelectorAll('[data-door]').forEach(g=>{if(!P(g.dataset.door).soon)setTimeout(()=>{if(!busy&&g.isConnected&&opened===k){Sound.fx('creak');Doors.swing(g,Doors.OPEN,calm?0:420)}},calm?0:g.dataset.i*90)});setTimeout(learnt,calm?0:750)},calm?0:ms)};
 /* the first time a sign has a new name, the printed one turns over */
 const learnt=()=>{if(busy||view!=='room')return;const l=[...$('art').querySelectorAll('[data-sign]')].filter(g=>g.querySelector('.new'));if(!l.length&&!calm)return;l.forEach(g=>g.classList.add('learn'));if(l.length)Sound.fx('scratch');const here=P(at).doors||[];S.pages.forEach(p=>{if(here.includes(p.at))delete p.fresh});save()};
-const roomO=(v=view,env=S.env)=>({open:!!opened&&opened===spotKey()&&v==='room'&&env===S.env,who:at==='hall'?inHall(env):who(at),book:v==='room'&&at==='hall'&&env==='hall'&&guest?P(guest.at).color||'#a58fd0':'',signs:signsNow(),px:roomK(),wide:$('scene').clientWidth/roomK(),scene:v!=='mine'&&at==='hall'?env:'',time:time(),season:seasonNow(),lit:lit(),lamp:lamp(),books:v==='mine'?books():[]});
+const roomO=(v=view,env=S.env)=>({open:!!opened&&opened===spotKey()&&v==='room'&&env===S.env,who:at==='hall'?inHall(env):who(at),book:v==='room'&&at==='hall'&&env==='hall'&&guest?P(guest.at).color||'#a58fd0':'',signs:signsNow(),px:roomK(),wide:$('scene').clientWidth/roomK(),scene:v!=='mine'&&at==='hall'?env:'',time:time(),season:seasonNow(),lit:lit(),lamp:lamp(),books:v==='mine'?books():[],last:v==='mine'?lately():''});
 const roomK=()=>Math.min(($('scene').clientWidth||390)/414,(view==='talk'?496:$('art').clientHeight||496)/496)||1;
 const pane=i=>i?Room('hall',roomO('room',SPOTS[i])):Room('mine',roomO('mine'));
 /* the neighbours wait on either side, ready to be swiped in */
-let stepW=0;const sides=()=>{const on=hub(),i=spot(),w=$('scene').clientWidth,h=$('art').clientHeight;stepW=Math.min(w,Math.max(380,h*.835*1.24));$('scene').style.setProperty('--step',stepW+'px');document.body.classList.toggle('roomy',w>stepW+90);
+let stepW=0;const sides=()=>{const on=hub(),i=spot(),w=$('scene').clientWidth,h=$('art').clientHeight;stepW=Math.min(w,Math.max(380,h*.835*1.24));$('scene').style.setProperty('--step',stepW+'px');document.body.classList.toggle('roomy',w>stepW+90);peekSoon();
  $('sides').innerHTML=on?[-1,1].filter(d=>SPOTS[i+d]).map(d=>`<div class="pane" data-d="${d}" style="--d:${d}">${pane(i+d)}</div>`).join(''):'';for(const [k,d] of [['prev',-1],['next',1]]){const n=on&&SPOTS[i+d];$(k).hidden=!n;if(n)$(k).setAttribute('aria-label','Go to '+(n==='mine'?'my room':HUBS[n].name))}};
+/* On a phone the neighbours are out of sight, so a slice of each peeks in at the edge: a small flat picture, painted once, a step at a time, when nothing has
+   moved for a while, and kept. No names on it: half a word reads badly. It is never wider than the space beside the room and its signs */
+const peeks=new Map();let peekT=0,peekN=0;const unpeek=()=>{clearTimeout(peekT);peekN++;$('peeks').classList.remove('on')},peekSoon=(ms=700)=>{unpeek();if(hub()&&!document.body.classList.contains('roomy'))peekT=setTimeout(()=>peek(peekN).catch(()=>{}),ms)};
+const peek=async me=>{const soon=()=>new Promise(r=>setTimeout(r,30)),ok=()=>me===peekN&&hub()&&!busy&&!document.hidden;if(!ok()||Link.keys||Link.poster||Feed.away)return me===peekN?peekSoon(1500):0;
+ const e=$('scene'),a=$('art'),w=e.clientWidth,h=a.offsetHeight,y0=a.offsetTop,k=Math.min(w/414,h/496),K=k*.8,L=e.getBoundingClientRect().left,i=spot(),out=[];
+ const signs=[...a.querySelectorAll('[data-sign]')].map(g=>g.getBoundingClientRect()),room=d=>Math.min(w/2-196*k,...signs.map(r=>d<0?r.left-L:w-(r.right-L)))-7;
+ for(const d of [-1,1]){const n=SPOTS[i+d],s=Math.floor(Math.min(30,w*.072,room(d)));if(!n||s<11)continue;const o={...roomO(n==='mine'?'mine':'room',n==='mine'?S.env:n),bare:1},key=JSON.stringify([n,d,o,s,w,h]);let c=peeks.get(key);
+  if(!c){await soon();if(!ok())return;const text=Room(n==='mine'?'mine':'hall',o);await soon();if(!ok())return;const doc=new DOMParser().parseFromString(text,'text/html');await soon();if(!ok())return;
+   const g=doc.querySelector('svg');g.setAttribute('width',414*K);g.setAttribute('height',496*K);/* written out as data: Claude refuses pictures from a blob */const u=new XMLSerializer().serializeToString(g);await soon();if(!ok())return;const im=new Image();im.src='data:image/svg+xml,'+encodeURIComponent(u);await im.decode();await soon();if(!ok())return;
+   const q=Math.min(3,devicePixelRatio||1),tall=496*K;c=document.createElement('canvas');c.dataset.d=d;c.width=Math.ceil(s*q);c.height=Math.ceil(tall*q);c.style.cssText=`${d<0?'left':'right'}:0;width:${s}px;height:${tall}px;top:${y0+h*.6+((h-496*k)/2-h*.6)*.8}px`;
+   const x=c.getContext('2d');x.scale(q,q);x.globalAlpha=.5;/* the room is 392 wide in its picture of 414: only its nearest corner shows */x.drawImage(im,d<0?s-(207+196)*K:-(207-196)*K,0,414*K,tall);
+   peeks.set(key,c);if(peeks.size>12)peeks.delete(peeks.keys().next().value)}
+  out.push(c)}
+ if(!ok())return;$('peeks').replaceChildren(...out);$('peeks').classList.add('on')};
 /* the talk picture keeps its size whatever is said: the words sit above the head, the thoughts over the table */
 /* On a wide screen the words can use the space between the corner door and the sound button. On a very small one the person is a little smaller and the thoughts are closer together, so two fit on the table */
 const GAP=18,frame=()=>{const e=$('scene'),w=e.clientWidth||390,v=k=>parseFloat(document.documentElement.style.getPropertyValue(k))||0,sb=v('--sb'),st=v('--st'),full=e.clientHeight||600,hd=document.querySelector('header').offsetHeight||st,al=$('allow').hidden?0:$('allow').offsetHeight,wide=w>=680,top=Link.keys?st:wide?st+(al?al+12:8):hd,H=full-sb-top,tight=!wide&&!Link.keys&&H<430;
@@ -68,6 +82,8 @@ const GAP=18,frame=()=>{const e=$('scene'),w=e.clientWidth||390,v=k=>parseFloat(
 const shelf=id=>P(id).q?id:'hall',topics=()=>[...new Set(S.pages.map(p=>shelf(p.at)))],
 /* there is space for sixteen. After that, topics from one room share a notebook, starting with the room that has the most */
  books=()=>{let l=topics();while(l.filter(id=>id!=='hall').length>16){const n={};let k='';for(const id of l)if(P(id).q){const u=P(id).up;n[u]=(n[u]||0)+1;if(!k||n[u]>n[k])k=u}const i=l.findIndex(id=>id===k||P(id).up===k&&P(id).q);l=l.map((id,j)=>j===i?k:id).filter((id,j)=>j===i||!(id===k||P(id).up===k&&P(id).q))}return l};
+/* the notebook of the last talk. Topics that share one have the room's name on it */
+const lately=()=>{const g=S.pages.at(-1);if(!g||!P(g.at).q)return '';const l=books();return [g.at,P(g.at).up].find(id=>l.includes(id))||''};
 const idle=()=>!['busy','wait'].includes(talk.phase);
 const dress=()=>{const v=view;document.body.className=[v,time(),time()==='night'?'dark':'',talk?'m-'+talk.mood:'',hub()?'hub':'',...['going','paused','reading','spreading'].filter(c=>document.body.classList.contains(c))].join(' ');const s=SKY[time()];document.body.style.setProperty('--top',s.top);document.body.style.setProperty('--low',s.low);document.documentElement.style.setProperty('--sky',s.low);
  $('allow').hidden=!Link.below||!S.in||S.allowed;document.documentElement.classList.toggle('asks',!$('allow').hidden)};
@@ -221,7 +237,7 @@ const show=async(fromDoor,soft)=>{draw();if(calm){if(fromDoor||soft)await $('art
 /* The last door is walked through together (stroll.js). via is the door to use when it isn't the topic's own: the one who waited in the hall takes you straight there */
 const go=async(id,via)=>{const p=P(id),host=who(at),two=!!(p.q||via);if(busy)return;
  if(p.soon){const d=$('art').querySelector(`[data-door="${id}"]`);notice(`${p.name} isn’t open yet.`);if(d){Sound.fx('knock');if(!calm)Doors.rattle(d)}return}
- busy=true;told();clearTimeout(welcome.t);if(Table.on||Table.spread)Table.snap();const from=at,enter=()=>{opened='';at=id;two?sit():(view='room',talk=null,speak(p.say,who(id)))};
+ busy=true;told();unpeek();clearTimeout(welcome.t);if(Table.on||Table.spread)Table.snap();const from=at,enter=()=>{opened='';at=id;two?sit():(view='room',talk=null,speak(p.say,who(id)))};
  if(calm||two&&(host!==who(id)||!Stroll.ok())){enter();busy=false;speak(line,who(at),true);return show(true)}
  Ambient.go(front(id),!!two);const n=S.walks++,quick=walked.has(id);walked.add(id);
  const size=sizeNow(),ready=()=>Travel.softly(draw);
@@ -238,11 +254,11 @@ document.addEventListener('click',e=>{if(e.isTrusted&&e.detail&&(pressed<landed|
 const room=async(id,t)=>{if(talk&&mine())guest=null;const from=at,sat=view==='talk',two=sat&&P(from).q&&who(from)===who(id)&&Stroll.ok(),pic=two&&Stroll.picture(),size=sizeNow(),was=sat||P(at).up?$('art').firstElementChild:null,walk=!calm&&P(id).doors?.includes(from);if(walk)busy=true;opened='';at=id;view='room';talk=null;speak(t||hello1(),who(id));if(!walk)return show(false,sat);const a=was?.getBoundingClientRect();if(!two&&!was)Travel.softly(draw);document.body.classList.add('going');try{await(two?Stroll.back({id:from,who:who(id),from:pic,fx:Sound.fx,ready:prepare,draw:()=>Travel.softly(draw)}):was&&Travel.back({room:id,id:from,was,at:a,ready:prepare,draw}))}catch(e){console.error(e)}finally{busy=false;landed=performance.now();document.body.classList.remove('going');if(size!==sizeNow()){art();panel()}speak(line,who(id),true);welcome(260)}};
 /* swiping sideways */
 const land=i=>{opened='';if(i)S.env=SPOTS[i];view=i?'room':'mine';at='hall';if(i)speak(hello1(),who(at));else notice(S.pages.length?'This one’s all yours. Tap a notebook to look back.':'This one’s all yours. Your notebooks will live here.');draw()};
-const setX=x=>{$('scene').style.setProperty('--x',x+'px');$('scene').classList.toggle('pulled',!!x)};
+const setX=x=>{if(x)unpeek();$('scene').style.setProperty('--x',x+'px');$('scene').classList.toggle('pulled',!!x)};
 const slide=async(to,x=0)=>{const i=spot(),d=Math.sign(to-i);if(busy||!hub())return;S.nudged=true;
  const small=document.body.classList.contains('roomy'),side=$('sides').querySelector(`[data-d="${d}"]`),t={duration:calm?1:260,easing:'cubic-bezier(.2,.75,.3,1)',fill:'forwards'},look=(px,k)=>({transform:`translateX(${px}px) scale(${small?1-.2*k:1})`,opacity:small?1-.5*k:1});
- if(!d||!side){const a=[$('art'),...$('sides').children].map(e=>{const n=+e.dataset.d||0;return e.animate([look(n*stepW+x,n?1:0),look(n*stepW,n?1:0)],t)});setX(0);await Promise.all(a.map(z=>z.finished));a.forEach(z=>z.cancel());return}
- busy=true;told();Sound.fx('whoosh');Ambient.go(SPOTS[to],false);$('bubble').style.opacity=0;
+ if(!d||!side){const a=[$('art'),...$('sides').children].map(e=>{const n=+e.dataset.d||0;return e.animate([look(n*stepW+x,n?1:0),look(n*stepW,n?1:0)],t)});setX(0);await Promise.all(a.map(z=>z.finished));a.forEach(z=>z.cancel());if(!busy)peekSoon(300);return}
+ busy=true;told();unpeek();Sound.fx('whoosh');Ambient.go(SPOTS[to],false);$('bubble').style.opacity=0;
  if(Math.abs(to-i)>1)side.innerHTML=pane(to);
  const a=[$('art').animate([look(x,0),look(-d*stepW,1)],t),side.animate([look(d*stepW+x,1),look(0,0)],t)],o=$('sides').querySelector(`[data-d="${-d}"]`);if(o)a.push(o.animate([look(-d*stepW+x,1),{...look(-2*d*stepW,1),opacity:0}],t));
  await Promise.all(a.map(z=>z.finished));setX(0);busy=false;Travel.softly(()=>land(to));a[0].cancel();$('bubble').style.opacity=''};
@@ -323,6 +339,7 @@ $('art').addEventListener('click',e=>poke(e.target));
  sc.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
  let rest=0,sum=0,last=0;sc.addEventListener('wheel',e=>{if(!hub()||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const n=e.timeStamp;if(n-last>160)sum=0;last=n;if(busy||n<rest)return;sum+=e.deltaX;if(Math.abs(sum)>50){const to=spot()+Math.sign(sum);sum=0;rest=n+650;if(SPOTS[to])slide(to)}},{passive:false});
  $('sides').addEventListener('click',e=>{const d=e.target.closest('.pane');if(d)slide(spot()+ +d.dataset.d)});
+ $('peeks').addEventListener('click',e=>{const d=+e.target.dataset.d;if(d)slide(spot()+d)});
  $('prev').addEventListener('click',()=>slide(spot()-1));$('next').addEventListener('click',()=>slide(spot()+1));
  addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&hub()&&!document.querySelector('dialog[open]')&&!/INPUT|TEXTAREA/.test(e.target.tagName)&&SPOTS[spot()+d]){e.preventDefault();slide(spot()+d)}});
  /* open doors lean a little further when a mouse is over them */
@@ -335,7 +352,7 @@ $('art').addEventListener('click',e=>poke(e.target));
  const end=e=>{if(!p||e.pointerId!==p.id)return;const q=p,x=e.clientX-q.x;p=null;if(!q.on)return;stop=e.timeStamp;home();if(e.type==='pointerup'&&(x>90||x>36&&x/(e.timeStamp-q.t)>.5))back()};let stop=0;
  m.addEventListener('pointerup',end);m.addEventListener('pointercancel',end);m.addEventListener('click',e=>{if(e.isTrusted&&e.timeStamp-stop<60){e.stopPropagation();e.preventDefault()}},true)}
 /* the first time, the row leans over to show there is more */
-const nudge=()=>{if(S.nudged||calm)return;setTimeout(()=>{if(S.nudged||busy||!S.in||!hub()||$('card').open||Link.poster)return;S.nudged=true;save();const k=[0,-58,-58,0];[$('art'),...$('sides').children].forEach(e=>{const n=+e.dataset.d||0,r=getComputedStyle(e).transform,b=r==='none'?'':r;e.animate(k.map(x=>({transform:`translateX(${x}px) ${b}`})),{duration:1000,easing:'ease-in-out'})})},1500)};
+const nudge=()=>{if(S.nudged||calm)return;setTimeout(()=>{if(S.nudged||busy||!S.in||!hub()||$('card').open||Link.poster)return;S.nudged=true;save();unpeek();const k=[0,-58,-58,0];[$('art'),...$('sides').children].forEach(e=>{const n=+e.dataset.d||0,r=getComputedStyle(e).transform,b=r==='none'?'':r;e.animate(k.map(x=>({transform:`translateX(${x}px) ${b}`})),{duration:1000,easing:'ease-in-out'})});peekSoon(1500)},1500)};
 $('art').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke(e.target)}});
 /* a list long enough to scroll also lies over the desk. A finger between the thoughts is for the book or the lamp behind them, and
    must not say the nearest thought, which is where a phone moves a tap that lands on nothing. So: what was really under the finger? */
