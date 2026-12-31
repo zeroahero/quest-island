@@ -16,7 +16,7 @@ Only the builder, with bots and pictures. No reviewer, no person and no real pho
 
 - Rules in Node, for four ways of building. Average player: the ending after about 45 minutes and 28 nights. Skilled: 42. Careless: 60 to 65, with about ten visits that had to be tried again. These bots see everything that is on the screen, so people will need longer.
 - A small tight world really is safer and poorer than a big one: about a fifth fewer loops. A long thin one loses the most.
-- A browser bot with real touches, clock sped up, played from a new save to the ending at 390 x 844 (7 reloads, all in the middle of a night) and at 360 x 640, where it went on for nine nights of the next square. No page errors.
+- A browser bot with real touches, clock sped up, played from a new save to the ending at 390 x 844 (7 reloads, all in the middle of a night) and at 360 x 640, where it went on for nine nights of the next square. At 1280 x 800 with the mouse too, in several stretches. No page errors.
 - In a throwaway copy of the real feed: its own tests for a game passed (phone, small, fold, life, one wander), and a swipe up left at once from eight moments: fresh, patch in hand, night, holding, visitor, bag, ending, small phone. The save was the same after.
 - Damaged, old and blocked saves, reduced motion, keys, strokes that begin as taps, touches that are taken away.
 
