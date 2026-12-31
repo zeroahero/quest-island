@@ -4,7 +4,7 @@ A cosy talking game you play inside Claude. You tap through doors to a topic, si
 
 At the last door, you and the character both get up and walk in together, then sit down to talk. Going back, you walk out the same way. A tap hurries it.
 
-Swipe sideways to change where you are: your own room, the front hall, Bea's kitchen or Wren's garden. Each has its own host and the same four doors. The doors are Work, Health, Money and Relationships, and they swing open after the hello. Pick one and the others slam shut while you flip through it. Behind each are four more doors, and behind each of those four topics: 64 in all. Every room is its own place, from an office after hours to a beach hut. Up and down moves to other games.
+Swipe sideways to change where you are: your own room, the front hall, Bea's kitchen or Wren's garden. On a phone a slice of the places next door peeks in at the edges. Each has its own host and the same four doors. The doors are Work, Health, Money and Relationships, and they swing open after the hello. Pick one and the others slam shut while you flip through it. Behind each are four more doors, and behind each of those four topics: 64 in all. Every room is its own place, from an office after hours to a beach hut. Up and down moves to other games.
 
 It took the place of Quest island, at the same address. The old game is in this repository's history, at commit `d088751`.
 
