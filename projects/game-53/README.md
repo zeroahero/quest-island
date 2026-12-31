@@ -4,7 +4,7 @@ Gardener to one enormous tree
 
 **How it plays:** tap a dead twig, hold on a branch to saw and let go in the gold, slide a young shoot sideways to bend it. What is cut makes the bud below it grow, light falls through the gaps, and weight bends what is left. Everybody wants something else: sun, shade, a level soup, or a branch out of the bedroom.
 
-**In it:** 7 heights of one tree with rules of their own, 34 mornings, 27 villagers, 9 sorts of wood to graft, 12 guests and pests, storms and feasts, 16 things to make from what came down, an ending, and a seedling after it that goes on for ever.
+**In it:** 7 heights of one tree with rules of their own, 34 mornings, 26 villagers, 9 sorts of wood to graft, 12 guests and pests, storms and feasts, 16 things to make from what came down, an ending, and a seedling after it that goes on for ever.
 
 - The whole game is `game/index.html`: one file, no images, no installs, nothing from the internet. Open it in a browser.
 - The rules sit in the first part of the script, from `/* SIM` to `/* END SIM */`, and never touch the screen, so they can be run in Node.
