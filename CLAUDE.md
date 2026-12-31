@@ -62,7 +62,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   British charm is fine, but no words an American wouldn't know.
 - Answers match the moment: short for light things, real depth when it is needed. A long answer
   comes in parts (`fold` and `page` in `src/game.js`), never over the face, never in tiny text,
-  never to scroll. Suggestions wait for the last part.
+  never to scroll. Each part gets a bubble its own size, off the hair when the words leave room (`high`, `few`). Suggestions wait for the last part.
 - As the game opens, Claude may add a hello (`hello`) in the same call. First words for a room (`openings`) are no longer asked
   for. An old chat may still send them, and they work.
   Nothing private in the hall (`HUSH` in `src/game.js`).
@@ -72,6 +72,8 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - Suggestions wait one beat after the last word is written or read out (`BEAT` in
   `src/game.js`), then rise one at a time: one beat after a short one, up to three after a
   long one. "or say it your own way" comes last, in bold. They are gone while the player types.
+- A tap always means the thought that was under the finger when it came down (`aimed` in `src/game.js`). The first ones go straight to their own
+  place. With a finger down nothing moves, and they rest seven beats or more (`REST`) before taking turns. They set off slowly, so a finger already on its way still gets the right one.
 - If there are more suggestions than fit, they take turns. Scrolling up and down over them
   shows the earlier ones. Up and down anywhere else moves between games.
 - The ending question is always bold (`rich` in `src/words.js`). Claude also marks
@@ -110,6 +112,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   not from "my ex-husband" or "my brother's wife".
 - The welcome is one short card that fits a small phone without scrolling: age, that everyone is Claude, an AI, not a therapist,
   and one line about privacy. Everything else is one tap away, in `<template id="small">` in `src/index.html`.
+- On the very first visit "Tap a door, or swipe to look around" shows for a few seconds after the welcome, where the game's name comes next. Once only (`hint` in `src/game.js`).
 - In a talk the wall runs up behind the header, and the topic's name hangs on it like a sign.
 - On a very small phone (`tiny` in `src/style.css`) the header is one line, so the room gets the space.
   Signs grow until they can be read.
@@ -137,7 +140,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   for, but books that have them still load, show and sync. A correction crosses the old line out. A torn line or a
   book taken away never comes back by itself: `cut` and `gone` in `src/books.js` remember, and Claude is told. The character
   checks once before a book goes.
-- On a very small phone the thoughts take turns in one row, so they don't lie over the books or hands. All the covers together lie
+- The thoughts never lie on what can be tapped on the desk: a strip of table under the books stays free (`GAP` in `src/game.js`). On a very small phone they take turns in one row. All the covers together lie
   from the chin down, never over the face.
 - The open book never covers the host's mouth. An answer that arrives while a book is open waits, with a small note.
 - Memory start: the first time only, light things only, never after "Empty everything". `meet` in `src/game.js` checks again.

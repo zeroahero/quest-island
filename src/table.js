@@ -2,7 +2,6 @@
 // desk.js moves things, read.js is one open book, books.js is what is in them. The game calls: init, mount, off, reach, take, pose.
 const Table=(()=>{
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,calm?Math.min(ms,120):ms));
-const UNDER=140;                                          // the picture goes on this far below the screen, so it can move up while a book is open
 let h,cv,fly,laid='',size='',spread=null,peek=0,shown={},signs='',torn=[],last=null,near=[],steps=Promise.resolve();
 const fresh=new Set();                                    // lines nobody has seen yet: they are written in by hand when their page is first open
 const S=()=>h.S(),views=()=>{Books.me(S());const o={};for(const p of Object.values(S().people))o[p.id]={...p,name:p.name||'You',look:Books.looks(p)};return o};
@@ -10,7 +9,7 @@ const label=id=>id==='me'?'your own book':Desk.books[id].name+'’s book';
 
 /* ---- the picture ---- */
 /* what lies in front of the books (arms, cups, light) is lifted out into a picture of its own, over the desk */
-const mount=(who,visit)=>{const F=h.frame(),a=$('art'),s=a.querySelector('svg'),f=s.querySelector('.front'),o=document.createElementNS('http://www.w3.org/2000/svg','svg'),g=f.parentNode.cloneNode(false),full=$('scene').clientHeight-F.over+UNDER,z=[F.W,full,F.k,F.by].map(Math.round).join();
+const mount=(who,visit)=>{const F=h.frame(),a=$('art'),s=a.querySelector('svg'),f=s.querySelector('.front'),o=document.createElementNS('http://www.w3.org/2000/svg','svg'),g=f.parentNode.cloneNode(false),full=$('scene').clientHeight-F.over+F.under,z=[F.W,full,F.k,F.by].map(Math.round).join();
  if(z!==size){if(Read.on)Read.snap();if(spread)flat()}size=z;
  for(const k of['viewBox','preserveAspectRatio'])o.setAttribute(k,s.getAttribute(k));o.setAttribute('class','over');o.setAttribute('aria-hidden','true');g.append(f);o.append(g);if(!cv){[cv,fly]=['desk','fly'].map(i=>{const c=document.createElement('canvas');c.id=i;c.setAttribute('aria-hidden','true');return c})}a.append(cv,o,fly);if(f.querySelector('[data-touch]'))o.removeAttribute('aria-hidden');
  Desk.look(Portrait.look[who]||Portrait.look.robot);const id=visit+'|'+h.at();if(laid!==id){near=[];if(Read.on)Read.snap();if(spread)flat();laid=id;shown={};Desk.put(views(),{order:Books.order(S(),h.at())})}
@@ -23,10 +22,10 @@ const off=()=>{asked++;if(!laid)return;if(Read.on)Read.snap();if(spread)flat();l
 const refresh=()=>{if(laid)Read.then(()=>{if(spread)flat();Desk.renew(views());hits()})};
 
 /* ---- fingers ---- */
-const hit=(z,name,fn,min=44)=>{const b=document.createElement('button'),w=Math.max(min,z.r-z.x),t=Math.max(min,z.b-z.y);b.className='hit';b.setAttribute('aria-label',name);b.style.cssText=`left:${(z.x+z.r)/2-w/2}px;top:${z.up?z.b-t:z.y}px;width:${w}px;height:${t}px`;b.onclick=e=>{e.stopPropagation();if(!h.busy())fn()};return b};
+const hit=(z,name,fn,min=44)=>{const b=document.createElement('button'),w=Math.max(min,z.r-z.x),t=Math.max(z.least??min,z.b-z.y);b.className='hit';b.setAttribute('aria-label',name);b.style.cssText=`left:${(z.x+z.r)/2-w/2}px;top:${z.up?z.b-t:z.y}px;width:${w}px;height:${t}px`;b.onclick=e=>{e.stopPropagation();if(!h.busy())fn()};return b};
 const hits=()=>{const el=$('hits');if(!laid){el.replaceChildren();signs='';return}if(Read.on||spread){if(Read.on){el.replaceChildren();signs=''}return}const z=Desk.zones(),o=[],k=Desk.V.k,add=(z,n,f)=>o.push([z,n,f]);
- if(z.pile.length){const t=z.pile.at(-1),all={x:Math.min(...z.pile.map(p=>p.x)),r:Math.max(...z.pile.map(p=>p.r)),y:t.y,b:Math.max(...z.pile.map(p=>p.b))},cut=Math.max(t.b-6*k,t.y+44);if(z.pile.length>1||z.shelf)add({...all,y:Math.min(cut,all.b-26),b:Math.max(all.b,cut+34)},'All the books',()=>gather());add({...all,b:cut},'Open '+label(t.id),()=>open(t.id))}
- z.front.forEach(f=>add(f,'Open '+label(f.id),()=>open(f.id)));if(z.shelf)add({...z.shelf,up:1},'The books on the shelf',()=>gather());
+ if(z.pile.length){const t=z.pile.at(-1),all={x:Math.min(...z.pile.map(p=>p.x)),r:Math.max(...z.pile.map(p=>p.r)),y:t.y,b:Math.max(...z.pile.map(p=>p.b))},/* the edges under the top cover, and a little of the table: the thoughts keep off it (GAP in game.js). What is too small grows upwards, never under them */low=all.b+12,one=z.pile.length<2&&!z.shelf,cut=one?all.b:Math.max(t.y+(t.b-t.y)*.6,Math.min(t.b-2*k,low-44));if(!one)add({x:all.x-10,r:all.r+6,y:cut,b:low,least:0},'All the books',()=>gather());add({...all,b:cut,up:1},'Open '+label(t.id),()=>open(t.id))}
+ z.front.forEach(f=>add({...f,up:1},'Open '+label(f.id),()=>open(f.id)));if(z.shelf)add({...z.shelf,up:1},'The books on the shelf',()=>gather());
  const key=o.map(([z,n])=>[n,...['x','y','r','b'].map(q=>Math.round(z[q]/3))].join()).join('|');if(key!==signs){signs=key;el.replaceChildren(...o.map(a=>hit(...a)))}};
 /* a book asked for while the hand is still moving opens when it is done, unless something else happened since */
 let asked=0;const open=id=>{if(Read.on||Read.busy)return;const me=++asked;peek++;$('peek').hidden=true;Desk.still();const go=()=>me===asked&&laid&&Desk.books[id]&&Read.open(id);Desk.busy?Desk.finish().then(go):go()};
@@ -66,4 +65,4 @@ const init=o=>{h=o;Read.init({frame:h.frame,fresh,fx:h.fx,mine:()=>S().people.me
 /* for the quiet note: what is open in front of them, and what the player was just reading. */
 const front=()=>{/* whoever was just talked about counts at once, even while the hand is still on its way */
 const l=laid?[...near,...Desk.front.filter(i=>i!=='me'||!last)].filter(i=>S().people[i]):[];if(last&&S().people[last.id]&&(Read.on||Date.now()-last.t<3e5))l.unshift(last.id);return [...new Set(l)].slice(0,2)};
-return{warm,get warming(){return warming},init,mount,off,refresh,reach,take,pose,gather,hits,front,open,UNDER,close:q=>(asked++,spread)?gather(true):Read.close(q),snap:()=>{asked++;if(Read.on)Read.snap();if(spread)flat();peek++;$('peek').hidden=true},get on(){return !!Read.on},get held(){return !!(Read.on||Read.busy||spread||!$('peek').hidden)},get spread(){return !!spread},get reading(){return Read.on?.id||''},get torn(){return torn.map(t=>t.t)},forgive:()=>{torn=[]}}})();
+return{warm,get warming(){return warming},init,mount,off,refresh,reach,take,pose,gather,hits,front,open,close:q=>(asked++,spread)?gather(true):Read.close(q),snap:()=>{asked++;if(Read.on)Read.snap();if(spread)flat();peek++;$('peek').hidden=true},get on(){return !!Read.on},get held(){return !!(Read.on||Read.busy||spread||!$('peek').hidden)},get spread(){return !!spread},get reading(){return Read.on?.id||''},get torn(){return torn.map(t=>t.t)},forgive:()=>{torn=[]}}})();

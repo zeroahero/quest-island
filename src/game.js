@@ -57,12 +57,13 @@ let stepW=0;const sides=()=>{const on=hub(),i=spot(),w=$('scene').clientWidth,h=
  $('sides').innerHTML=on?[-1,1].filter(d=>SPOTS[i+d]).map(d=>`<div class="pane" data-d="${d}" style="--d:${d}">${pane(i+d)}</div>`).join(''):'';for(const [k,d] of [['prev',-1],['next',1]]){const n=on&&SPOTS[i+d];$(k).hidden=!n;if(n)$(k).setAttribute('aria-label','Go to '+(n==='mine'?'my room':HUBS[n].name))}};
 /* the talk picture keeps its size whatever is said: the words sit above the head, the thoughts over the table */
 /* On a wide screen the words can use the space between the corner door and the sound button. On a very small one the person is a little smaller and the thoughts are closer together, so two fit on the table */
-const frame=()=>{const e=$('scene'),w=e.clientWidth||390,v=k=>parseFloat(document.documentElement.style.getPropertyValue(k))||0,sb=v('--sb'),st=v('--st'),full=e.clientHeight||600,hd=document.querySelector('header').offsetHeight||st,al=$('allow').hidden?0:$('allow').offsetHeight,wide=w>=680,top=Link.keys?st:wide?st+(al?al+12:8):hd,H=full-sb-top,tight=!wide&&!Link.keys&&H<430;
- /* a long answer borrows the place of one thought, so it needs fewer parts */
- const pitch=wide?54:tight?48:58,base=tight?40:wide?38:44,lend=talk?.long&&!Link.keys?pitch:0,B=lend+(Link.keys?talk?.long?Math.min(178,H*.6):Math.min(150,H*.46):tight?Math.min(140,Math.max(118,H*.29)):Math.min(190,Math.max(wide?140:146,H*.27))),fit=n=>(H-B-base-n*pitch)/405;
+const GAP=18,frame=()=>{const e=$('scene'),w=e.clientWidth||390,v=k=>parseFloat(document.documentElement.style.getPropertyValue(k))||0,sb=v('--sb'),st=v('--st'),full=e.clientHeight||600,hd=document.querySelector('header').offsetHeight||st,al=$('allow').hidden?0:$('allow').offsetHeight,wide=w>=680,top=Link.keys?st:wide?st+(al?al+12:8):hd,H=full-sb-top,tight=!wide&&!Link.keys&&H<430;
+ /* the books end 385 below the top of the head, in picture pixels. Under them a strip of table stays free (GAP), so the thoughts never lie on what can be tapped there.
+    A long answer borrows the place of one thought, so it needs fewer parts */
+ const pitch=wide?54:tight?48:58,base=tight?44:wide?41:44,lend=talk?.long&&!Link.keys?pitch:0,least=tight?.325:.42,B0=lend+(Link.keys?talk?.long?Math.min(178,H*.6):Math.min(150,H*.46):tight?Math.min(140,Math.max(118,H*.29)):Math.min(190,Math.max(wide?140:146,H*.27))),fit=n=>(H-B0-base-n*pitch-GAP)/385;
  /* on a very small phone a second row would lie over the books and the hands: then they take turns in one */
- const rows=wide?[3,2].find(n=>fit(n)>=.5)||1:Math.max(1,(tight?fit(2)>=.36?2:1:H>=730?3:H>=535?2:1)-(lend?1:0)),T=Link.keys?8:base+rows*pitch,k=Link.keys?Math.max(talk?.long?.35:Math.min(w,500)/850,(H-B-T)/405):tight?Math.max(.36,(H-B-T)/405):Math.max(.42,Math.min(w/520,(H-B-T)/405)),by=top+B+Math.max(0,H-T-B-405*k)*.6,W=wide?Math.min(w-28,840*k):w,over=wide?top:0,x=215-W/k/2,y=228-(by-over)/k;
- return {k,by,W,x,y,rows,H,top,over,pitch,tight,wide,box:`${x.toFixed(1)} ${y.toFixed(1)} ${(W/k).toFixed(1)} ${((full-over+Table.UNDER)/k).toFixed(1)}`}};
+ const rows=wide?[3,2].find(n=>fit(n)>=.46)||1:Math.max(1,(tight?fit(2)>=.36?2:1:H>=730?3:H>=535?2:1)-(lend?1:0)),T=Link.keys?8:base+rows*pitch+GAP,/* the words give way before the books do */B=Link.keys?B0:Math.max(B0-lend,Math.min(B0,H-T-385*least)),k=Link.keys?Math.max(talk?.long?.35:Math.min(w,500)/850,(H-B-T)/405):Math.max(.32,Math.min(tight?9:w/520,(H-B-T)/385)),by=top+B+Math.max(0,H-T-B-(Link.keys?405:385)*k)*.6,/* how far the picture goes on below the screen: as far as it moves up while a book is open (read.js), so the sky never shows under the table */under=Math.max(140,Math.ceil(by-top)+8),W=wide?Math.min(w-28,840*k):w,over=wide?top:0,x=215-W/k/2,y=228-(by-over)/k;
+ return {k,by,W,x,y,rows,H,top,over,pitch,tight,wide,under,box:`${x.toFixed(1)} ${y.toFixed(1)} ${(W/k).toFixed(1)} ${((full-over+under)/k).toFixed(1)}`}};
 /* one notebook for each topic, in the order they were started */
 const shelf=id=>P(id).q?id:'hall',topics=()=>[...new Set(S.pages.map(p=>shelf(p.at)))],
 /* there is space for sixteen. After that, topics from one room share a notebook, starting with the room that has the most */
@@ -71,7 +72,7 @@ const idle=()=>!['busy','wait'].includes(talk.phase);
 const dress=()=>{const v=view;document.body.className=[v,time(),time()==='night'?'dark':'',talk?'m-'+talk.mood:'',hub()?'hub':'',...['going','paused','reading','spreading'].filter(c=>document.body.classList.contains(c))].join(' ');const s=SKY[time()];document.body.style.setProperty('--top',s.top);document.body.style.setProperty('--low',s.low);document.documentElement.style.setProperty('--sky',s.low);
  $('allow').hidden=!Link.below||!S.in||S.allowed;document.documentElement.classList.toggle('asks',!$('allow').hidden)};
 /* the sizes the talk picture gives the words: set before anything is measured */
-const stage=()=>{dress();F=frame();const c=document.body.classList;c.toggle('tight',F.tight);c.toggle('wide',F.wide);for(const [k,n] of [['--by',F.by],['--hd',F.top],['--at',F.over]])$('scene').parentElement.style.setProperty(k,n+'px')};
+const stage=()=>{dress();F=frame();const c=document.body.classList;c.toggle('tight',F.tight);c.toggle('wide',F.wide);for(const [k,n] of [['--by',F.by],['--hd',F.top],['--at',F.over],['--under',F.under]])$('scene').parentElement.style.setProperty(k,n+'px')};
 const art=()=>{const v=view;if(v==='talk')stage();else{dress();drawn=roomK()}
  const h=v==='mine'?Room('mine',roomO()):v==='room'?Room(at,roomO()):TalkScene(at,{set:at==='hall'?HUBS[S.env].set:'',who:who(at),mood:talk.mood,time:time(),season:seasonNow(),lamp:lamp(),box:F.box});/* set before the picture goes in, or all of it would be looked at twice */document.body.style.setProperty('--aw',v==='talk'?F.W+'px':'100vw');$('art').innerHTML=h;$('art').style.width=v==='talk'?F.W+'px':'';if(v==='talk')Table.mount(who(at),talk.visit);else Table.off();sky();
  Travel.later(sides,corner);
@@ -105,7 +106,7 @@ const utter=(els,words,w,silent)=>{let blip=Sound.on;pen?.end();pen=null;Voice.s
 let turn=null;
 const more=()=>!!turn&&!turn.seen;
 const fold=()=>{const T=turn,b=$('bubble'),{L}=T,n=L.s.length,e=b.querySelector('.says');T.parts=[[0,n]];b.classList.remove('parts');e.style.minHeight='';
- const max=view==='talk'?parseFloat(getComputedStyle(e).maxHeight)||1e4:1e4;T.key=[b.clientWidth,max,getComputedStyle(e).fontSize].join();if(view!=='talk')return;
+ const max=view==='talk'?parseFloat(getComputedStyle(e).maxHeight)||1e4:1e4;b.classList.remove('few','high');T.key=[$('scene').clientWidth,max,getComputedStyle(e).fontSize].join();if(view!=='talk')return;
  const size=(a,z)=>{e.innerHTML=paint(L,...trim(a,z));return e.scrollHeight},trim=(a,z)=>{while(a<z&&/\s/.test(L.s[a]))a++;while(z>a&&/\s/.test(L.s[z-1]))z--;return [a,z]},fits=(a,z)=>size(a,z)<=max+1;
  e.style.maxHeight='none';if(!fits(0,n)){b.classList.add('parts');const at=[...cuts(L),[n,2]];
   const go=most=>{const l=[];let a=0;while(a<n){const ok=at.filter(([i])=>i>a&&i-a<=most&&fits(a,i));let z=ok.at(-1)?.[0];if(z&&z<n){const p=ok.findLast(([i,k])=>k===2&&i-a>(z-a)*.5);if(p)z=p[0]}
@@ -113,15 +114,16 @@ const fold=()=>{const T=turn,b=$('bubble'),{L}=T,n=L.s.length,e=b.querySelector(
     if(!z){const far=at.find(([i])=>i>a)[0],w=[...L.s.slice(a,far).matchAll(/\s+/g)].map(m=>a+m.index+m[0].length).filter(i=>i<far);let lo=0,hi=w.length;while(lo<hi){const m=lo+hi+1>>1;fits(a,w[m-1])?lo=m:hi=m-1}const k=w.slice(0,lo),c=k.findLast(i=>/[,;:—–]\s+$/.test(L.s.slice(a,i))&&i-a>(k.at(-1)-a)*.45);z=c||k.at(-1)||far}
     l.push(trim(a,z));a=z}return l};
   /* even parts read better than full ones with a crumb at the end */
-  const l=go(1e9),even=[1,1.12,1.25,1.4,1.6].map(k=>go(n/l.length*k)).find(x=>x.length<=l.length);T.parts=even||l;e.style.minHeight=Math.min(max,Math.max(...T.parts.map(p=>size(...p))))+'px'}
+  const l=go(1e9),even=[1,1.12,1.25,1.4,1.6].map(k=>go(n/l.length*k)).find(x=>x.length<=l.length);T.parts=even||l}
  e.style.maxHeight=''};
 /* if it doesn't fit, the picture makes a little more room for words before it is cut up */
 const lay=()=>{if(view!=='talk')return fold();const was=!!talk.long;talk.long=false;stage();fold();if(turn.parts.length>1){talk.long=true;stage();fold()}if(was!==talk.long)queueMicrotask(()=>{if(view==='talk'&&!busy)art()})};
 const page=(i,quick)=>{const T=turn,b=$('bubble'),e=b.querySelector('.says'),n=T.parts.length,[a,z]=T.parts[T.i=Math.max(0,Math.min(n-1,i))],w=T.L.s.slice(a,z),now=performance.now();e.innerHTML=paint(T.L,a,z);e.scrollTop=0;
+ /* each part gets a bubble its own size, off the hair whenever the words leave room for that */b.classList.toggle('few',n>1&&w.length<90);b.classList.remove('high');b.classList.toggle('high',view==='talk'&&F.by-2-b.offsetHeight>=F.top);
  b.classList.toggle('on1',n-T.i===2);b.classList.toggle('on2',n-T.i>2);const pips=b.querySelector('.pips');if(pips)pips.innerHTML=n>1?T.parts.map((_,k)=>`<u${k===T.i?' class="at"':''}></u>`).join(''):'';
  T.due=now+Math.max(2200,900+w.length*58);T.cap=now+8e3+w.length*130;if(T.i===n-1&&!T.idle)T.seen=true;
  if(!quick)utter([...e.children],w,T.who,T.mute)};
-const refold=()=>{const T=turn,b=$('bubble'),e=b.querySelector('.says');if(!T||!e||b.classList.contains('mull')||b.classList.contains('muse'))return;const max=view==='talk'?parseFloat(getComputedStyle(e).maxHeight)||1e4:1e4;if(T.key===[b.clientWidth,max,getComputedStyle(e).fontSize].join())return;
+const refold=()=>{const T=turn,b=$('bubble'),e=b.querySelector('.says');if(!T||!e||b.classList.contains('mull')||b.classList.contains('muse'))return;const max=view==='talk'?parseFloat(getComputedStyle(e).maxHeight)||1e4:1e4;if(T.key===[$('scene').clientWidth,max,getComputedStyle(e).fontSize].join())return;
  const [a]=T.parts[T.i],last=T.i===T.parts.length-1,young=performance.now()-T.born<700,typing=pen?.on,was=pen;if(pen?.on&&!young){pen=null;was.end()}lay();/* it had all been said: stay at the end, where the question is. If not, carry on from the same place */const end=last&&T.seen&&(a||!typing&&!young);T.seen=false;page(end?1e3:Math.max(0,T.parts.findIndex(p=>p[1]>a)),!young)};
 setInterval(()=>{const T=turn,n=performance.now();if(!T||T.seen||T.idle)return;if(document.hidden||Feed.away||$('card').open||Table.on||Table.spread){T.due+=120;return}if(pen?.on){T.due=Math.max(T.due,n+700);return}if(Voice.on&&n<T.cap){T.due=n+600;return}if(n>=T.due)page(T.i+1)},120);
 const leaf=d=>{const T=turn;if(!T||T.parts.length<2)return;const to=T.i+d;if(to<0||to>=T.parts.length)return;page(to);if(d<0)T.due+=1500};
@@ -159,7 +161,7 @@ const has1=()=>Object.values(S.people).some(p=>p.id!=='me'||p.name||p.own.length
 const front=id=>{while(P(id).up&&P(id).up!=='hall')id=P(id).up;return id==='hall'?S.env:id},air=()=>Ambient.go(view==='mine'?'mine':front(at),view==='talk');
 const panel=()=>{let h='';air();if(view==='talk')talkPanel();else $('panel').dataset.k='';
  if(view==='room'){
-  h=(at==='hall'?dots():'')+`<div class="row">${btn('talk','Sit and talk','b go big')}</div>`+foot(at==='hall'&&!S.pages.length?'Tap a door, or swipe to look around.':'')}
+  h=(at==='hall'?dots():'')+`<div class="row">${btn('talk','Sit and talk','b go big')}</div>`+(hint&&at==='hall'?'<p class="foot hint">Tap a door, or swipe to look around.</p>':foot(''))}
  if(view==='mine')h=dots()+(S.pages.length?'':`<p class="foot">When you talk about something, it gets its own notebook here.${has1()||!Link.on||S.wiped?'':' Had some before? Open the game in an earlier chat and they come back.'}</p>`)+NEWS()+(S.pages.length||S.them||has1()?'<button class="foot plain" data-a="empty"><u>Empty everything</u></button>':'');
  if(view!=='talk'){clearInterval(beat);$('panel').innerHTML=h;$('panel').scrollTop=0}
  $('title').textContent=view==='mine'?'My room':view==='talk'&&P(at).q?P(at).name:placeName();
@@ -175,31 +177,38 @@ const ideas=()=>{const p=P(at),k=talk.phase;
   return [...talk.back?step&&talk.about?[['tried','I tried it'],['go:n0','Not yet']]:[['go:n1','There’s news'],['go:n2','Nothing new']]:step?[['tried',step.length>38?'I tried the small thing':`I tried it: “${step}”`]]:[],...(p.a||[]).map((t,i)=>['go:s'+i,t]),...p.help?[['go:h',p.help]]:[],...k==='open'?[['go:n3','I don’t know where to start']]:[]].filter(x=>!talk.log.some(l=>l[0]==='me'&&l[1]===x[1]))}
  return k==='claude'?talk.choices.length?talk.choices.map((c,i)=>['pick:'+i,c.say]):talk.again?[]:[['think',THINK]]:[]};
 /* One beat. After the last word the game waits one, then the thoughts rise one at a time: the longer a thought is, the longer until the next */
-const BEAT=900,read=t=>BEAT*Math.max(1,Math.min(3,say(t).length/20));
+const BEAT=900,REST=BEAT*7,read=t=>BEAT*Math.max(1,Math.min(3,say(t).length/20));
 let beat=0,zig=0,handled=0;
 const low=b=>b.scrollHeight-b.clientHeight-b.scrollTop<8;
 const edges=()=>{const b=$('th');if(!b)return;b.classList.toggle('more',b.scrollHeight>b.clientHeight+2);b.classList.toggle('hid',b.scrollTop>3);b.classList.toggle('up',!low(b))};
 /* a thought rises at the bottom and the older ones slide up. When all have been shown, the oldest comes round again, so scrolling back shows each one once */
-const float=([a,t])=>{const box=$('th');if(!box)return;const all=[...box.querySelectorAll('.t:not(.gone)')],y=e=>e.offsetTop-box.scrollTop,was=new Map(all.map(e=>[e,y(e)])),old=all.find(e=>e.dataset.a===a);let ghost;
+const float=([a,t],left=-1)=>{const box=$('th');if(!box)return;box.querySelector('.spare')?.remove();const all=[...box.querySelectorAll('.t:not(.gone)')],y=e=>e.offsetTop-box.scrollTop,was=new Map(all.map(e=>[e,y(e)])),old=all.find(e=>e.dataset.a===a);let ghost;
  if(old){if(!calm&&was.get(old)+old.offsetHeight>0){ghost=old.cloneNode(true);ghost.classList.add('gone');ghost.tabIndex=-1;ghost.setAttribute('aria-hidden','true');ghost.style.left=old.offsetLeft+'px';ghost.style.width=old.offsetWidth+'px'}old.remove()}
- const b=document.createElement('button');b.className='t';b.dataset.a=a;b.dataset.r=zig++%4;b.innerHTML=`<span>${esc(say(t))}</span><i></i>`;box.append(b);/* only a finger needs the snapping. Left on, it would pull the list back to the last one */box.style.scrollSnapType='none';box.scrollTop=box.scrollHeight;
+ const b=document.createElement('button');b.className='t';b.dataset.a=a;b.dataset.r=zig++%4;b.innerHTML=`<span>${esc(say(t))}</span><i></i>`;box.append(b);
+  /* the first ones go straight to their own place, with room kept for those still to come, so none of them moves again */if(left>0){const s=document.createElement('i'),g=parseFloat(getComputedStyle(box).rowGap)||0;s.className='spare';s.style.height=left*(b.offsetHeight+g)-g+'px';box.append(s);b.style.setProperty('--up',56+left*(b.offsetHeight+g)+'px')}if(left<0)b.classList.add('late');/* only a finger needs the snapping. Left on, it would pull the list back to the last one */box.style.scrollSnapType='none';box.scrollTop=box.scrollHeight;
  if(ghost){ghost.style.top=was.get(old)+box.scrollTop+'px';box.append(ghost);setTimeout(()=>ghost.remove(),450)}
- if(!calm)all.forEach(e=>{const d=e.isConnected?was.get(e)-y(e):0;if(d)e.animate({translate:[`0 ${d}px`,'0 0']},{duration:650,easing:'cubic-bezier(.22,.9,.3,1)'})});edges()};
+ if(!calm)all.forEach(e=>{const d=e.isConnected?was.get(e)-y(e):0;if(d)e.animate({translate:[`0 ${d}px`,'0 0']},{duration:950,/* hardly any way at first: a finger already on its way still gets the one it was going for */easing:'cubic-bezier(.65,0,.3,1)'})});edges()};
+/* a finger on the screen holds everything still, and a tap means the thought that was under it when it came down */
+let press=null,aim=null,froze=[];const touching=()=>!!press?.isConnected,letGo=()=>{press=null;froze.splice(0).forEach(a=>{if(a.playState==='paused')a.play()})};
+document.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;letGo();press=e.target;const box=$('th');aim={t:e.target.closest?.('.t'),had:new Set(box?.children),mouse:e.pointerType==='mouse'};if(!box||view!=='talk')return;handled=performance.now();froze=box.getAnimations({subtree:true}).filter(a=>a.playState==='running');froze.forEach(a=>a.pause())},true);
+for(const k of ['pointerup','pointercancel','touchend','touchcancel'])document.addEventListener(k,e=>{if(e.isPrimary!==false&&!e.touches?.length)letGo()},true);
+const aimed=e=>{const b=e.target.closest('[data-a]');if(!e.isTrusted||!e.detail||!aim)return b;if(aim.t)return aim.t.isConnected&&!(aim.mouse&&b!==aim.t)?aim.t:null;return b?.classList.contains('t')&&!aim.had.has(b)?null:b};
 const talkPanel=()=>{const el=$('panel'),k=talk.phase,w=who(at),n=nm(w),l=thoughts(),key=[k,at,F.rows,talk.log.length,S.typed<3,Link.on,!!Link.keys,l.map(x=>x[1]).join('|')].join('~');if(el.dataset.k===key)return;el.dataset.k=key;clearInterval(beat);
  if(k==='busy'||k==='wait'){el.innerHTML=`<div id="tail" class="in">${trail}</div>`;return}
  el.innerHTML=`<div id="th" style="--rows:${F.rows};--pitch:${F.pitch}px"></div><div id="tail">${trail}${Link.on?S.typed<3?'<button data-a="below" aria-label="Type or talk in Claude’s text box, just below">or say it your own way<svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M6.500 1.500V13M1.500 8.500L6.500 13.500L11.500 8.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'':Link.wait?'':'<span>Not connected to Claude here</span>'}<span class="heard">${esc(cap(n))} is listening<i class="dot3"><u></u><u></u><u></u></i></span></div>`;
  const box=$('th'),tail=$('tail'),end=performance.now()+3e4+(turn?.L.s.length||0)*90,fits=Math.min(F.rows,l.length);let i=0,own=!tail.querySelector('button'),next=performance.now()+BEAT;zig=0;
- box.addEventListener('scroll',edges,{passive:true});for(const e of ['pointerdown','touchmove','wheel'])box.addEventListener(e,()=>{handled=performance.now();box.style.scrollSnapType=''},{passive:true});
+ box.addEventListener('scroll',edges,{passive:true});let fy=0;for(const n of ['pointerdown','touchmove','wheel'])box.addEventListener(n,e=>{handled=performance.now();const y=e.touches?e.touches[0].clientY:e.clientY;if(n==='pointerdown')fy=y;/* only for a real scroll: a mere tap would pull the list up a row, and then they never take turns again */else if(n==='wheel'||Math.abs(y-fy)>8)box.style.scrollSnapType=''},{passive:true});
  /* leave them be while the player is reading, scrolling or typing */
  const free=t=>low(box)&&t-handled>4000&&!document.body.classList.contains('hearing')&&!box.matches(':focus-within')&&!(matchMedia('(hover:hover)').matches&&box.matches(':hover'));
  beat=setInterval(()=>{const t=performance.now();if(el.dataset.k!==key)return clearInterval(beat);
   /* never while words are being written or read out, or while the keyboard is up. A voice that forgets to say it has finished can't hold them back for ever */
   if(busy||pen?.on||more()||Link.keys||Table.held||Voice.on&&t<end){next=t+BEAT;return}
+  if(touching()){next=Math.max(next,t+BEAT);return}
   if(t<next||document.hidden||Feed.away)return;
-  if(i<fits){float(l[i]);next=t+read(l[i++][1])}
-  else if(!own){own=true;tail.classList.add('own');next=t+BEAT*3}
+  if(i<fits){float(l[i],fits-i-1);next=t+read(l[i++][1])}
+  else if(!own){own=true;tail.classList.add('own');next=t+REST}
   else if(l.length<=fits||calm&&i>=l.length)clearInterval(beat);
-  else if(free(t)){const x=l[i++%l.length];float(x);next=t+BEAT*3+read(x[1])}},100)};
+  else if(free(t)){const x=l[i++%l.length];float(x);next=t+REST+read(x[1])}},100)};
 const trail='<i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i>';
 /* the little door in the corner always shows where it leads */
 const DOOR=()=>view==='talk'?P(at).q?P(at).up:at:view==='mine'?'hall':view!=='room'?'hall':P(at).up||'hall';
@@ -212,7 +221,7 @@ const show=async(fromDoor,soft)=>{draw();if(calm){if(fromDoor||soft)await $('art
 /* The last door is walked through together (stroll.js). via is the door to use when it isn't the topic's own: the one who waited in the hall takes you straight there */
 const go=async(id,via)=>{const p=P(id),host=who(at),two=!!(p.q||via);if(busy)return;
  if(p.soon){const d=$('art').querySelector(`[data-door="${id}"]`);notice(`${p.name} isn’t open yet.`);if(d){Sound.fx('knock');if(!calm)Doors.rattle(d)}return}
- busy=true;clearTimeout(welcome.t);if(Table.on||Table.spread)Table.snap();const from=at,enter=()=>{opened='';at=id;two?sit():(view='room',talk=null,speak(p.say,who(id)))};
+ busy=true;told();clearTimeout(welcome.t);if(Table.on||Table.spread)Table.snap();const from=at,enter=()=>{opened='';at=id;two?sit():(view='room',talk=null,speak(p.say,who(id)))};
  if(calm||two&&(host!==who(id)||!Stroll.ok())){enter();busy=false;speak(line,who(at),true);return show(true)}
  Ambient.go(front(id),!!two);const n=S.walks++,quick=walked.has(id);walked.add(id);
  const size=sizeNow(),ready=()=>Travel.softly(draw);
@@ -233,7 +242,7 @@ const setX=x=>{$('scene').style.setProperty('--x',x+'px');$('scene').classList.t
 const slide=async(to,x=0)=>{const i=spot(),d=Math.sign(to-i);if(busy||!hub())return;S.nudged=true;
  const small=document.body.classList.contains('roomy'),side=$('sides').querySelector(`[data-d="${d}"]`),t={duration:calm?1:260,easing:'cubic-bezier(.2,.75,.3,1)',fill:'forwards'},look=(px,k)=>({transform:`translateX(${px}px) scale(${small?1-.2*k:1})`,opacity:small?1-.5*k:1});
  if(!d||!side){const a=[$('art'),...$('sides').children].map(e=>{const n=+e.dataset.d||0;return e.animate([look(n*stepW+x,n?1:0),look(n*stepW,n?1:0)],t)});setX(0);await Promise.all(a.map(z=>z.finished));a.forEach(z=>z.cancel());return}
- busy=true;Sound.fx('whoosh');Ambient.go(SPOTS[to],false);$('bubble').style.opacity=0;
+ busy=true;told();Sound.fx('whoosh');Ambient.go(SPOTS[to],false);$('bubble').style.opacity=0;
  if(Math.abs(to-i)>1)side.innerHTML=pane(to);
  const a=[$('art').animate([look(x,0),look(-d*stepW,1)],t),side.animate([look(d*stepW+x,1),look(0,0)],t)],o=$('sides').querySelector(`[data-d="${-d}"]`);if(o)a.push(o.animate([look(-d*stepW+x,1),{...look(-2*d*stepW,1),opacity:0}],t));
  await Promise.all(a.map(z=>z.finished));setX(0);busy=false;Travel.softly(()=>land(to));a[0].cancel();$('bubble').style.opacity=''};
@@ -249,7 +258,7 @@ const hello2=()=>{const l=S.pages.filter(p=>p.at===at&&p.hello&&p.who===who(at))
 /* does the hello ask about the small step? Then the answers are about the step too */
 const akin=(a,b)=>{const w=t=>t.toLowerCase().match(/\p{L}{4,}/gu)||[],l=w(a);return w(b).some(x=>l.includes(x))};
 /* The first words: Claude's hello from last time, or what it wrote as the game opened, or else the question on the door */
-const sit=()=>{view='talk';const p=P(at),m=p.q&&S.mem[at],h=hello2(),o=S.starts?.openings.find(x=>x.room===at);talk=blank();talk.phase=p.q?'ask':'open';talk.before=earlier();talk.bring=Math.random()<.6?Books.bring(S,at):'';
+const sit=()=>{view='talk';told();const p=P(at),m=p.q&&S.mem[at],h=hello2(),o=S.starts?.openings.find(x=>x.room===at);talk=blank();talk.phase=p.q?'ask':'open';talk.before=earlier();talk.bring=Math.random()<.6?Books.bring(S,at):'';
  if(h){talk.back=true;talk.about=!!m?.step&&!m.tried&&akin(h,m.step);return tell(h)}
  if(o){S.starts.openings=S.starts.openings.filter(x=>x!==o);talk.choices=o.choices;return tell(o.text,true)}
  tell(p.q||OPEN)};
@@ -330,7 +339,7 @@ $('art').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preve
 /* a list long enough to scroll also lies over the desk. A finger between the thoughts is for the book or the lamp behind them, and
    must not say the nearest thought, which is where a phone moves a tap that lands on nothing. So: what was really under the finger? */
 let behind=null;$('panel').addEventListener('pointerdown',e=>{const l=document.elementsFromPoint(e.clientX,e.clientY);behind=l[0]?.id==='th'?l.find(b=>!$('panel').contains(b))?.closest('.hit,[data-touch]'):null},true);
-$('panel').addEventListener('click',e=>{const u=e.isTrusted&&e.detail?behind:null;behind=null;if(u)return u.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:e.clientX,clientY:e.clientY}));const b=e.target.closest('[data-a]');if(!b)return;if(b.classList.contains('t')&&!busy){if(b.classList.contains('gone'))return;said(b)}run(b.dataset.a,b.textContent)});
+$('panel').addEventListener('click',e=>{const u=e.isTrusted&&e.detail?behind:null;behind=null;if(u)return u.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:e.clientX,clientY:e.clientY}));const b=aimed(e);if(!b)return;if(b.classList.contains('t')&&!busy){if(b.classList.contains('gone'))return;said(b)}run(b.dataset.a,b.textContent)});
 /* a tapped thought flies over to whoever is listening */
 const said=b=>{if(calm)return;const a=b.getBoundingClientRect(),[x,y]=spotAt(215,430),c=b.cloneNode(true);c.style.cssText=`position:fixed;z-index:9;left:${a.left}px;top:${a.top}px;width:${a.width}px;bottom:auto;right:auto;margin:0;animation:none;pointer-events:none`;document.body.append(c);c.animate([{transform:'none',opacity:1},{opacity:1,offset:.6},{transform:`translate(${x-a.left-a.width/2}px,${y-a.top-a.height/2}px) scale(.3)`,opacity:0}],{duration:520,easing:'cubic-bezier(.5,0,.7,.6)'}).finished.finally(()=>c.remove())};
 /* Claude's text box is outside the game, but we can tell when they go to it: the thoughts leave and the host listens.
@@ -351,7 +360,9 @@ $('card').addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let b;
  if(t===$('card')||c('[data-close]'))return $('card').close();
  if(b=c('[data-tear]')){const g=S.pages.find(p=>p.t==b.dataset.tear);if(!g)return;tear(g);draw();book(shelf(g.at))}
  else if(c('[data-wipe]')){const n=S.sent.filter(x=>!x.done&&Date.now()-x.t<3e5).length;S={...fresh(),in:true,met:true,wiped:Date.now(),allowed:S.allowed,skip:n?{n,till:Date.now()+3e5}:null};mail=[];asked=0;talk=null;Safe.wipe(S.wiped);$('card').close();guest=null;notice('All clear. A fresh start.');draw()}});
-const enter=()=>{S.in=true;$('hi').close();save();art();panel();speak(line,who(at),true);welcome();nudge();Feed.hello()};
+/* on the very first visit one line says what to do, where the game's name will be. It stays for a few seconds, or until they do it, and then the name comes */
+let hint=0;{const names=Feed.hello;Feed.hello=()=>{if(!hint)names()}}const told=()=>{if(!hint)return;clearTimeout(hint);hint=0;const l=document.querySelector('#panel .hint'),end=()=>{l?.remove();Feed.hello()};if(!l||calm||busy||view!=='room')return end();l.animate([{opacity:1},{opacity:0}],300).finished.finally(end)};
+const enter=()=>{S.in=true;$('hi').close();save();if(!S.pages.length&&view==='room'&&at==='hall')hint=setTimeout(told,6500);art();panel();speak(line,who(at),true);welcome();nudge();Feed.hello()};
 $('loud').addEventListener('click',enter);$('hi').addEventListener('cancel',e=>e.preventDefault());
 let sized='';new ResizeObserver(()=>{if(view==='room'&&!busy&&Math.abs(roomK()-drawn)>.02)art();const e=$('scene'),k=e.clientWidth+'x'+e.clientHeight;if(k===sized)return;sized=k;if(view==='talk'&&!busy){art();panel()}ending()}).observe($('scene'));
 let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(busy)Travel.skip();else{art();panel()}ending()},200);Link.on?Link.refit():short()});

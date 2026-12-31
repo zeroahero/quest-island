@@ -21,7 +21,7 @@ const PEOPLE={
 const HUBS={
  hall:{name:'Front hall',who:'robot',say:'Hello. Which door today?'},
  kitchen:{name:'Bea’s kitchen',who:'bea',set:'family',say:'Kettle’s on, love. Which door today?'},
- garden:{name:'Wren’s garden',who:'wren',set:'garden',say:'Careful of the beans. Which door today?'}};
+ garden:{name:'Wren’s garden',who:'wren',set:'garden',say:'Don’t mind the beans, they’re nosy. Which door today?'}};
 // soon:1 keeps a door shut and dim. No door needs it now.
 const PLACES={
  hall:{name:'Front hall',who:'robot',say:'Hello. Which door today?',doors:['work','health','money','rel']},
@@ -41,7 +41,7 @@ const PLACES={
  rest:{name:'Sleep and rest',up:'health',color:'#5d6fc0',who:'charlie',say:'No hurry in here. How are the nights?',doors:['cantsleep','tired','break','dreams']},
  unwell:{name:'When I’m not well',up:'health',color:'#4c8fd6',who:'yasmin',say:'Sit wherever’s comfy. You don’t have to be brave. What’s happening?',doors:['waiting','diagnosis','livingwith','seeing']},
  mind:{name:'What’s on my mind',up:'health',color:'#a8568c',who:'charlie',say:'Some days are choppy. What’s it like in there today?',doors:['worry','low','habits','grief']},
- gettingby:{name:'Getting by',up:'money',color:'#3fa7a0',who:'freya',say:'Cheap cookies, best chair. What’s pinching?',doors:['bills','debt','notenough','askinghelp']},
+ gettingby:{name:'Getting by',up:'money',color:'#3fa7a0',who:'freya',say:'Cheap cookies, best chair. What’s tight this month?',doors:['bills','debt','notenough','askinghelp']},
  spending:{name:'Spending',up:'money',color:'#e8674f',who:'marisol',say:'Nobody’s looking in your basket. What have you been buying, or not?',doors:['treats','buying','scared','gambling']},
  moneypeople:{name:'Money and people',up:'money',color:'#a8568c',who:'odell',say:'Money’s simple until there are two of you. Who’s the other one?',doors:['couple','lending','richfriends','inheritance']},
  plans:{name:'Dreams and plans',up:'money',color:'#5d6fc0',who:'freya',say:'Big plans welcome. Silly ones get the good cushion. What’s yours?',doors:['saving','ownhome','later','lottery']},
@@ -60,10 +60,10 @@ const PLACES={
  close:{name:'Feeling close',up:'partner',color:'#a8568c',keep:'candle',q:'When did you last feel like a team?',a:['We live like roommates','I miss how we were at the start','We’re good, and I want to keep it']},
  trust:{name:'Trust',up:'partner',color:'#4c8fd6',keep:'key',q:'Did something happen, or is it a feeling?',a:['Something happened','I check their phone','I broke their trust']},
  next:{name:'Next steps',up:'partner',color:'#58b37c',keep:'suitcase',q:'What’s the step? And who’s more ready?',a:['Moving in together','Marriage or kids','I think it’s over']},
- talking:{name:'Where do I start',up:'sex',color:'#e8674f',keep:'letter',q:'Tell me more...?',a:['I don’t know how to bring it up','It turns into a fight','I’m too embarrassed']},
+ talking:{name:'Where do I start',up:'sex',color:'#e8674f',keep:'letter',q:'What do you wish you could just say?',a:['I don’t know how to bring it up','It turns into a fight','I’m too embarrassed']},
  different:{name:'Different needs',up:'sex',color:'#3fa7a0',keep:'compass',q:'More, less, or just different?',a:['I want it more than they do','I want it less','We like different things']},
  confidence:{name:'Confidence',up:'sex',color:'#f0b93a',keep:'mirror',q:'When you feel unsure, whose voice is in your head?',a:['I don’t like how I look','I’m out of practice','Someone was unkind once']},
- changes:{name:'Expectations',up:'sex',color:'#5d6fc0',wet:1,keep:'moon',q:'Social expectations or expectations in the relationship?',a:['Everyone else seems to do it more','They expect more than I want','I thought it’d stay like the start']},
+ changes:{name:'Expectations',up:'sex',color:'#5d6fc0',wet:1,keep:'moon',q:'Whose expectations are they: yours, theirs or everybody else’s?',a:['Everyone else seems to do it more','They expect more than I want','I thought it’d stay like the start']},
  // Work: people at work
  boss:{name:'My boss',up:'workpeople',color:'#5d6fc0',person:1,keep:'chair',q:'A good one, or the other kind?',a:['The other kind','A good one, actually','Depends on the day']},
  workmates:{name:'Co-workers',up:'workpeople',color:'#3fa7a0',person:1,keep:'biscuits',q:'Who makes the day better? And who doesn’t?',a:['One person keeps me sane','Someone there drives me up the wall','I don’t fit in with them']},
