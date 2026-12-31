@@ -35,7 +35,7 @@ The code ends with `window.Game = {…}`. The feed calls:
 | `save()` | Just before every pause. `localStorage` is the game's own drawer |
 | `stop()` | It is being taken out. Let go of everything |
 
-Extra, if it helps: `quick` is true for a game played to a beat, so a touch in the strip just above Claude's box counts at once. `still()` is true when there is nothing to drag, so a flick anywhere changes games. A game played by holding can say it too: once a finger has rested a quarter of a second a drifting thumb stays the game's, and only a quick flick leaves. `size()` says the screen
+Extra, if it helps: `quick` is true for a game played to a beat, so a touch in the strip just above Claude's box counts at once. `still()` is true when there is nothing to drag, so a flick anywhere changes games. A game played by holding can say it too: once a finger has rested a quarter of a second a drifting thumb stays the game's, and only a quick flick straight from the rest leaves. Once a finger has slid, it is the game's until it is lifted. `size()` says the screen
 changed. `tell()` gives Claude a line on how it is going. `hear({text})` shows Claude's answer.
 
 The game can call `host.ready()`, `host.share()` (what `tell()` says has changed) and `host.sound(on)`.

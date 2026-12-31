@@ -1,7 +1,8 @@
 // Fingers, wheel and keys for moving between games. It watches every touch before the game does and decides whose it is.
 //   still screen (nothing to aim at)   a drag up or down anywhere moves the feed. Taps and sideways drags stay with the game, and a list scrolls first
 //   while playing                      only a drag up from the edge (the strip just above Claude's box) is ours. It calls the bar
-//   a finger that has rested in a game   (a hold, in a game where a flick anywhere changes games) may drift without losing its hold. From then on only a quick flick is the swipe
+//   a finger that has rested in a game   (a hold, in a game where a flick anywhere changes games) may drift without losing its hold. A quick flick straight from the rest is the swipe.
+//                                      Once it has slid or drifted it is the game's until it is lifted, however fast it goes. The next touch is a new one
 //   while the bar shows                a drag up or down anywhere moves the feed
 // In the strip the game is told nothing until we know. A finger that rests or goes sideways there is handed over, so it can still aim.
 const Swipe=f=>{
@@ -15,10 +16,10 @@ const speed=()=>{const l=t.path,z=l.at(-1),a=l.find(p=>z.t-p.t<90)||l[0];return 
 /* how far the finger went in the last moment. It says nothing while it lies still, so the last place from before that moment is where it was */
 const lately=()=>{const l=t.path,z=l.at(-1),a=l.filter(p=>z.t-p.t>=WINDOW).at(-1)||l[0];return {a,dx:z.x-a.x,dy:z.y-a.y}};
 /* it rested before it left its place: it is holding something. On a busy phone many small steps come as one, so each is looked at */
-const holding=e=>{const l=e.getCoalescedEvents?.()||[];for(const c of l.length?l:[e]){t.path.push({t:c.timeStamp,x:c.clientX,y:c.clientY});if(!t.out&&Math.max(Math.abs(c.clientX-t.x),Math.abs(c.clientY-t.y))>=SLOP){t.out=true;t.held=c.timeStamp-t.t0>=HELD}}};
+const holding=e=>{const l=e.getCoalescedEvents?.()||[];for(const c of l.length?l:[e]){t.path.push({t:c.timeStamp,x:c.clientX,y:c.clientY});if(!t.out&&Math.max(Math.abs(c.clientX-t.x),Math.abs(c.clientY-t.y))>=SLOP){t.out=c.timeStamp;t.held=c.timeStamp-t.t0>=HELD}}};
 const mine=e=>{e.stopImmediatePropagation();if(e.cancelable&&e.type!=='pointerdown')e.preventDefault()};
 const down=e=>{if(!e.isTrusted||e.pointerType==='mouse')return;
- /* a finger that holds and steers sideways is the game's. Another one can still swipe */if(t?.side)t=null;
+ /* a finger that holds and steers sideways is the game's. Another one can still swipe */if(t?.side||t?.kept)t=null;
  if(t){/* a second finger: not a swipe */if(ours.has(t.id))mine(e);return}
  const mode=f.mode(e);if(mode==='off')return;const caught=f.hold();
  t={id:e.pointerId,x:e.clientX,y:e.clientY,at:e.composedPath()[0],kind:'maybe',lists:mode==='still'?lists(e):[],keep:mode==='keep',holds:!caught&&(mode==='still'||mode==='quick')&&f.holds(),t0:e.timeStamp,path:[{t:e.timeStamp,x:e.clientX,y:e.clientY}]};
@@ -31,7 +32,7 @@ const down=e=>{if(!e.isTrusted||e.pointerType==='mouse')return;
 const point=e=>({clientX:e.clientX,clientY:e.clientY,pointerId:e.pointerId,pointerType:e.pointerType});
 const move=e=>{if(!e.isTrusted||!t||e.pointerId!==t.id){if(e.isTrusted&&ours.has(e.pointerId))mine(e);return}
  if(t.holds&&t.kind==='maybe')holding(e);else t.path.push({t:e.timeStamp,x:e.clientX,y:e.clientY});while(t.path.length>40)t.path.shift();
- if(t.held&&t.kind==='maybe'){const {a,dx,dy}=lately();if(Math.abs(e.clientX-t.x)>Math.max(SLOP,Math.abs(e.clientY-t.y)))t.side=true;if(Math.abs(dy)<FLICK)return;/* a flick: it is measured from where it began, not from where the finger first came down */if(Math.abs(dy)>=Math.abs(dx)*.95&&!(t.quick&&dy>0)&&!canScroll(t.lists,dy)){t.x=a.x;t.y=a.y}else return}
+ if(t.held&&t.kind==='maybe'){const {a,dx,dy}=lately();if(Math.abs(e.clientX-t.x)>Math.max(SLOP,Math.abs(e.clientY-t.y)))t.side=true;/* it was already on its way before this moment: one long movement, so the game keeps it until it is lifted */if(t.side||a.t>=t.out)t.kept=true;if(t.kept||Math.abs(dy)<FLICK)return;/* a flick: it is measured from where it began, not from where the finger first came down */if(Math.abs(dy)>=Math.abs(dx)*.95&&!(t.quick&&dy>0)&&!canScroll(t.lists,dy)){t.x=a.x;t.y=a.y}else return}
  const dx=e.clientX-t.x,dy=e.clientY-t.y,flat=Math.abs(dx),up=Math.abs(dy);
  if(t.kind==='edge'){mine(e);if(-dy>SLOP&&-dy>=flat*.7){clearTimeout(t.rest);t.kind='pull';/* on a busy phone the whole swipe can come as one step, so it is measured from where it began */t.y-=SLOP;f.pull(0,'start')}else if(flat>SLOP||dy>SLOP)return give(e);else return}
  else if(t.kind==='maybe'){if(Math.max(flat,up)<SLOP){if(ours.has(t.id))mine(e);return}

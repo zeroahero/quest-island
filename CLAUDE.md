@@ -164,7 +164,8 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
   Claude's box is ours, and it calls the names. While they are out a flick anywhere changes games. A drag in play always aims.
   Earlier suggestions and lists scroll first. In the room a long pull from the strip is a normal swipe.
 - In a game being played, a finger that has rested a quarter of a second is holding something, so a drifting thumb doesn't break the hold. From then on
-  only a quick flick (24 px within 90 thousandths of a second, `HELD`, `FLICK` and `WINDOW` in `feed/swipe.js`) changes games, at once. Every other swipe is as it was. The "bring-hold" test checks it.
+  only a quick flick straight from the rest (24 px within 90 thousandths of a second, `HELD`, `FLICK` and `WINDOW` in `feed/swipe.js`) changes games, at once.
+  A finger that has slid or drifted is the game's until it is lifted, however fast it then goes up; lifting and flicking up leaves (the owner's rule, 31 Dec 2026). Every other swipe is as it was. The "bring-hold" test checks it.
 - No bar. Every game fills the screen edge to edge, behind Claude's box too. Over it lie "the names": the game's name and `about` line
   bottom left, and Home, Like and Favorites in a column on the right, white on a soft dark fade. They go when play starts and stay away
   in a talk. Nothing changes size when they come or go. They never cover doors, signs, faces or buttons (the "full" test checks).
