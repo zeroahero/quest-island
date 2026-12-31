@@ -4,7 +4,7 @@ Where it stands on 31 December 2026: finished by its builder and played to its e
 
 # Rooms for Nobody (game-22)
 
-Keep a house for forgotten imaginary friends.
+A boarding house for made-up lodgers.
 
 ## Run it and test it
 

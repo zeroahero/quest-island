@@ -1,6 +1,6 @@
 # Rooms for Nobody
 
-Keep a house for forgotten imaginary friends.
+A boarding house for made-up lodgers.
 
 **How it plays:** somebody knocks, with a drawing from their child. Compare the two, tap what looks odd, and let them in or not: some who knock are not imaginary at all. Then decide who lives beside whom, because what one gives, the next one gets. Mend small things with one movement each, and follow footprints with a lamp at night.
 
