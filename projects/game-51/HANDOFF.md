@@ -56,3 +56,6 @@ The longest lecture in history, day nine. A yawn has got loose, and whoever catc
 - For the feed: `save()`, `pause()`, `resume()`, `mute`, `hang()` (stand still until a touch), `panel`, `s`, `told()`, sound button `#snd`. `still:()=>true` is safe.
 - To stop: `pause()` cancels the one frame loop and suspends the sound. There are no timers.
 - It measures only `innerWidth`, `innerHeight` and the safe-area insets from `#probe`. In the feed (`dataset.feed`) it leaves 6 points below, elsewhere 44.
+
+## Last check in a computer window
+Played with a mouse at 1280x800 and 1920x1080: start, first debate, every card, page and hall, a debate in each hall, the wall, a duel, losing and the ending. It fills the window and nothing is cut off. Mended there: a losing title too wide for its card, a name and the last speech touching the writing round the rim. Phones are drawn as before. A bot then played from nothing to the ending at 390x844, 360x640, 1280x800 and 1920x1080 with reloads, no errors.
