@@ -1,0 +1,69 @@
+{
+ "reviewer": "code-game62",
+ "summary": "Read all of game/index.html (597 lines, about 117 KB): the rules up to /* END SIM */, then the drawing, sound, saving, screens, input and startup. Did not read change.diff, base/, the briefs, tools/look.py or the pictures, and did not play it; traced the code by hand and ran the rules section alone in Node to confirm findings 2 and 3. Not checked: how anything looks or sounds, layout at specific sizes, and timing on a real device. Checked and found sound: every one of the 32 noises can come along (listening can't fail, and its back button still brings the noise along); the queue of what comes after a meeting is saved before it is shown, and reloading resumes it; a finished-but-unshown meeting is resolved after a reload; load and save are wrapped for a blocked localStorage, and a damaged save falls back to a clean start or the hub; the other side's plan is made before your choice and drawn truthfully, including deep breaths and covers; all the quirk and house-part rules match their words, apart from those reported; every move named in a learn list exists; no eval, workers, frames, dialogs, network use, streaks or money.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 481,
+   "title": "The Back button stays live while the last turn plays out, so a won meeting can be thrown away.",
+   "scenario": "The player's tap wins the meeting. The turn is saved with \"over\" set and the end animation starts, about 1.5–3 s of hit, quiet and over. During that time drawBout still draws back(), at the top left, above the tap-to-speed-up area that starts at TOP+46. Escape or Backspace also finds it. Tapping it runs `B=null; V=hub; save()`, which writes M.b=null before finish() has run. What the player sees: the hub, with the meeting not marked done. There is no \"listen\", no gift, no learn screen and no new part opened. The noise they just beat didn't come along, so they have to win again. Same cause the other way round: a lost meeting can be dodged this way, and M.lost never goes up. Closing the page in the same window is handled correctly (start() resumes and calls finish), so only Back loses it."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 377,
+   "title": "Next door, noises start with more teeth than their maximum (also lines 110, 146, 589).",
+   "scenario": "nextDoor sets `s:Math.min(1.1,.92+(n-12)*.02+i*.01)`. unit() sets hp=round(teeth*s) but mx stays the plain teeth count. So from house No. 15 on (the 4th neighbours), and at every house after, some neighbours have hp > mx. Example: Pipe Gurgle at s=1.04 gets 27 of 26. a) Closing the page mid-meeting loses it: start() rejects a saved meeting when `!(u.hp<=u.mx)` (line 589), so the page reopens on the hub and the meeting in progress is gone, which breaks \"comes back at the start of its turn\". b) Mending hurts: in act(), `h=Math.min(x.h,u.mx-u.hp)` is negative, so Settle, Soak In, Warm Up or Purr used by such a noise takes teeth away and shows a \"+-2\" pop-up; Quick Leaver's mend does the same. c) The toothed wheel draws more teeth than the circle has room for."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 125,
+   "title": "From turn 20 on, the numbers on cards and on the other side's drawn plan are too low (lines 125–126, with line 151).",
+   "scenario": "The card's number comes from teeth() using the current s.turn. turn() adds one to s.turn before anything lands, and late() makes hits louder from turn 19. Node check: Creak showed 6 and took 6 on turn 19, showed 6 and took 7 on turn 20, and showed 7 and took 8 on turn 22. This breaks \"the number on a card is what it takes\" in long meetings, especially with mending noises. It also hits the drawn number for their attack and the danger shown on your wheel. The \"It is late. Everything gets louder\" banner also first shows one turn after hits have started getting louder."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 126,
+   "title": "Old Wood, and anything else that \"does more when just hit\", shows a number it won't do (card drawn at line 484).",
+   "scenario": "`u.took` is only reset at the start of the next turn. Between turns it still holds last turn's damage, so the card includes the ×1.5. Node check: Rafter was hit by a Plop. The next turn the other side planned only a breath. Old Wood showed 19 and took 13. The Third Stair, which you start with, can learn Old Wood, so this comes up early."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 578,
+   "title": "A deep breath can't be taken back by swiping (also line 562).",
+   "scenario": "The deep breath fires in step() after 0.57 s while the finger is still down (press.fired, then choose({k:'r'})). A press on your own noise that turns into a swipe up or down after that point is not taken back: the turn has already been played. This breaks \"a swipe up or down must be able to leave at any moment\". Related: on the listen screen ('ear') and behind the last door ('still'), a vertical swipe after 250 ms never cancels the press. The hold keeps filling the bar or bringing it closer."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 141,
+   "title": "The first tap can be a wasted turn (the opening meeting starts at the meet() call on line 588).",
+   "scenario": "In the first meeting, the Third Stair starts at full breath. Tapping your own noise, which the brief names as one of the basic moves, gives a breath that adds nothing. The Tap Drip then gets a free go. Holding instead gives a deep breath that does nothing but leave you open to half as much again. This goes against \"the first tap does something good and cannot go wrong\". The pointing hand only shows up after 1.6 s."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 131,
+   "title": "Stubborn never works for the other side (also line 110).",
+   "scenario": "\"From full, one blow never finishes it\" checks `v.hp===v.mx`. Opponents are scaled down at creation (Dad: 23 of 30), so they are never \"full\". Effect: Dad's Stubborn never fires. A Third Stair met next door has the quirk the notebook describes, but it never works."
+  },
+  {
+   "severity": "nit",
+   "file": "game/index.html",
+   "line": 149,
+   "title": "Good Company only works when it swaps out.",
+   "scenario": "\"Whoever comes in after it swells\" is only set in swap(). If the Rocking Chair goes quiet, the noise that replaces it does not swell."
+  },
+  {
+   "severity": "nit",
+   "file": "game/index.html",
+   "line": 130,
+   "title": "The Cellar's \"the slowest goes first\" doesn't hold for everything.",
+   "scenario": "A breath is ranked 50 and a quick move gets +20, so both still go before any slow noise's plain move. Speed only decides within the same kind of action."
+  }
+ ]
+}

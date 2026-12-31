@@ -1,0 +1,134 @@
+{
+ "reviewer": "visual-game62",
+ "summary": "Played Something Went Creak from a fresh start through the first three Bedroom fights (Tap Drip, Moth at the Lamp including a switch of noise mid-fight, and the start of Night Light), and saw the catch, the \"comes along\" card screen, the \"Instead of which one?\" card swap, the Bedroom map and page 1 of the notebook, pictured on phone (390x844), laptop (1280x800), and stand-ins for a small phone (360x640) and big monitor (1920x1080). The art lives up to the staged pictures; the worst problems are reading the game: one gesture is never shown, and several symbols are never explained.",
+ "notes": "The changes that would lift the look the most:\n1. Make the catch moment say what it wants. Show a press-and-hold hint, such as a ring that fills under the finger, instead of the tapping hand. Also give the catch a title line, so the most important moment after a win looks deliberate.\n2. Give the other noise's next move a proper home. Use a larger chip with a clear space around it that never touches either ring, and add a one-time label for each symbol (the number, the yellow down-arrow, the hourglass). Explain the card marks too: ^^ and v, the dashed border, the grey state. One long-press caption per card would do.\n3. Keep the tutorial hand off the number it points at, and give the noise's name in the fight header real size. It is about 14 px italic on every window and reads like a caption.\n\nScreens I saw: first fight, catch, \"comes along\" card screen, card swap, Bedroom map, notebook page 1, Moth fight with the switch, Night Light fight, and leaving a fight with the back arrow (it drops straight to the map).\n- Phone: all of the above.\n- Laptop: first fight, catch, \"comes along\", card swap, map, notebook, Moth fight.\n- Small phone: first fight, catch, \"comes along\", card swap, map, notebook, Moth fight.\n- Big monitor: first fight, catch, \"comes along\", card swap, map, Moth fight.\n\nScreens I did NOT see:\n- Any room after the Bedroom (Front Room, staged-3/8).\n- Two-against-two fights and the carpet rule (staged-2/7).\n- The Biscuit the cat boss (staged-1).\n- The pick-who-comes-along screen with Murmur (staged-5).\n- The ending (staged-6) and any loss screen. I tried twice to lose and could not get there in time.\n- Notebook pages 2 and 3, and noise detail pages.\n- Sound.\n\nHow I made the pictures: look.py sessions only lasted inside one shell call, so every picture comes from a replay from the start. look.py taps cannot hold, so I pressed and held with a js: pointerdown/pointerup. The small phone and big monitor are stand-ins: I made the page report 360x640 or 1920x1080 and fitted the canvas to that with js:. On those pictures the area outside the game is black and the sound button is out of place; both come from my method and are not faults.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "catch screen, right after winning the first fight",
+   "line": null,
+   "title": "The catch shows a tapping hand, but it only works by pressing and holding",
+   "scenario": "Phone, fresh start. Play Creak twice to win against Tap Drip. A big breathing circle appears over the room with a pointing hand on its lower petal (about 200,390). I tapped once, tapped 24 times in a row, double-tapped, swiped and pressed Space: nothing happened (s6\\007-end, s7\\002-afterTaps). Only holding the finger down for about 5 s makes teeth grow round the outer ring (s10\\004-film-3, s10\\006-film-5), and then \"Tap Drip / Counting something. Won't say what.\" appears. Nothing on screen asks for a hold. This is the first thing a new player must do after their first win, and it looks broken. Laptop is the same (L2\\006-card).",
+   "pictures": [
+    "visual-game62-s6-007-end.png",
+    "visual-game62-s7-002-afterTaps.png",
+    "visual-game62-s10-004-film-3.png",
+    "visual-game62-s10-008-film-7.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "fight screens, the other noise's next move",
+   "line": null,
+   "title": "The next-move chip is small, cramped, and some of its symbols are never explained",
+   "scenario": "- Phone: the chip hangs on a thread under the other noise, for example \"14\" at about 195,330. When the noise changes plan it becomes a yellow circled down-arrow at about 130,275 (s15\\006-swap). Nothing says what that symbol or the hourglass (staged-2) means.\n- Laptop: the chip is a roughly 30 px circle wedged in the gap between two rings about 500 px wide (lp4\\003-fight2, chip at 657,338). The eye goes to the rings, not to the one number that tells you what is coming.\n- Small phone: the chip lands on the top teeth of your own ring (sm1\\007-fight2 at about 170,270; s2\\002-small at about 172,270), so it reads as part of your noise.\nThe white teeth that preview how many teeth you will lose are a good idea, but they are only explained by trial.",
+   "pictures": [
+    "visual-game62-s15-006-swap.png",
+    "visual-game62-lp4-003-fight2.png",
+    "visual-game62-sm1-007-fight2.png",
+    "visual-game62-s2-002-small.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "fight card row",
+   "line": null,
+   "title": "You cannot tell what a card will do: its marks and changing numbers are unexplained",
+   "scenario": "- Creak and Slam read 9 ^^ and 25 ^^ in the first fight, 5 and 14 on the swap screen, and 4 v and 11 v with dashed borders against the Moth (s13\\004-pre, bottom row y 675-795). Nothing says why a number went up or down, or what the dashed border means.\n- In Night Light, Stiff Hinge goes grey after one use (ls2\\003-H7, right card). Sixteen more taps on it gave no feedback and no reason, and the fight sat waiting. There is no visible end of turn and no \"why can't I\" message.\n- The wavy lines under each card and under the noise look like a cost and a supply, but they are never labelled.",
+   "pictures": [
+    "visual-game62-s13-004-pre.png",
+    "visual-game62-ls2-003-H7.png",
+    "visual-game62-s3-003-film-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "first fight, opening view (phone and laptop)",
+   "line": null,
+   "title": "The tutorial hand covers the number on the card it points at",
+   "scenario": "The game opens straight into the fight. The pointing hand sits on Creak's number (phone at about 85,745; laptop at about 455,710), so \"9\" is half hidden at the exact moment the player is learning what a card does.",
+   "pictures": [
+    "visual-game62-shots-001-title.png",
+    "visual-game62-L1-002-first.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "catch screen on laptop and big monitor",
+   "line": null,
+   "title": "The catch ring is pushed to the top edge and leaves the bottom third empty",
+   "scenario": "Laptop: as you hold, the toothed ring reaches y≈45 and touches the header rule, while y 570-800 is empty floor (L2\\006-card). The same happens on the big monitor (lp1\\003-bigcatch). It looks unbalanced at a key moment, and the child sits off to the left, unconnected to it.",
+   "pictures": [
+    "visual-game62-L2-006-card.png",
+    "visual-game62-lp1-003-bigcatch.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "fight header, every window size",
+   "line": null,
+   "title": "The noise's name is a tiny caption",
+   "scenario": "\"Tap Drip\", \"Moth at the Lamp\" and \"Night Light\" are about 14 px italic at the top centre. On laptop and big monitor this is a sliver of text over a 1280 px or wider scene (L1\\002-first at 640,22; lp1\\002-bigfight). The name of who you are fighting does not feel like a moment.",
+   "pictures": [
+    "visual-game62-L1-002-first.png",
+    "visual-game62-lp1-002-bigfight.png",
+    "visual-game62-s17-002-f3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Bedroom map",
+   "line": null,
+   "title": "Noises you have not met are faint, and their status marks are too small to read",
+   "scenario": "The next noises are dim small gears. On phone they sit by the plant (about 262,395), at the foot of the bed (about 190,455) and by the cat (about 285,635). Their coloured glyphs (pink circle, green asterisk, about 6 px) cannot be read (s16\\003-mothswap). On laptop the gears by the rug and the bed nearly vanish into the floor lines (lp3\\002-map at 840,575 and 530,410). The player cannot see at a glance what is left in the room.",
+   "pictures": [
+    "visual-game62-s16-003-mothswap.png",
+    "visual-game62-lp3-002-map.png",
+    "visual-game62-sm1-005-map.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "card swap screen (\"Instead of which one?\")",
+   "line": null,
+   "title": "The lower cards don't look tappable, and the phone layout leaves a big empty band",
+   "scenario": "Phone: the three cards end at y≈525 and \"Keep it in the notebook\" sits at y≈772, with about 220 px of nothing between them (s11\\006-map). The three cards to replace look exactly like the cards in a fight, with no hover, lift or \"swap\" mark. The way out is a quieter button.",
+   "pictures": [
+    "visual-game62-s11-006-map.png",
+    "visual-game62-lp2-002-swapcard.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "laptop fight",
+   "line": null,
+   "title": "The noise waiting to come in is parked in the top-left corner, under the back arrow",
+   "scenario": "The swap-in noise sits at about 50,100 (lp4\\003-fight2), far from your noise at left centre. On phone it sits next to your noise and reads well. On laptop it looks like a stray icon.",
+   "pictures": [
+    "visual-game62-lp4-003-fight2.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "\"comes along\" card screen",
+   "line": null,
+   "title": "Name and tagline sit over furniture lines with nothing behind them",
+   "scenario": "\"Tap Drip / Counting something. Won't say what.\" and the drawing of the noise overlap the chair and window lines (s10\\016 at 195,325-345; lp1\\004-recruit at 640,370-395). The two layers compete. A soft dark disc behind the noise and its text would fix it.",
+   "pictures": [
+    "visual-game62-s10-016.png",
+    "visual-game62-lp1-004-recruit.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "cards on the small phone and laptop",
+   "line": null,
+   "title": "Long card names fill the whole card, and the background motif cuts behind numbers",
+   "scenario": "Small phone: \"Drip on a Tin\" and \"Stiff Hinge\" run edge to edge (sm1\\003-recruit, y≈430). Laptop: the window-pane motif on the right of each card crosses the number and text (lp2\\002-swapcard, right side of each card).",
+   "pictures": [
+    "visual-game62-sm1-003-recruit.png",
+    "visual-game62-lp2-002-swapcard.png"
+   ]
+  }
+ ]
+}
