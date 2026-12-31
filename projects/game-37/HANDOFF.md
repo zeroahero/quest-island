@@ -2,4 +2,48 @@ NOT READY
 
 # No, Not Like That (game-37)
 
-Playable from start to ending. Being tested and polished.
+Teach a tin butler. He learns exactly that.
+
+**How it plays:** press one of three things to hand it to him, slide sideways to show him where it goes, or tap him to nod. Ring the bell and he does a row alone.
+
+**In it:** 7 rooms, 34 lessons, 7 evenings, 14 parts, a family of 10, a rival in 5 lessons, 34 mistakes to collect, 10 dares, 10 coats of paint, a last question with no right answer, and made-up houses after it.
+
+## Run it and test it
+
+- Open `projects/game-37/game/index.html` in a browser. Nothing to install, nothing from the internet.
+- Quick check: `node projects/game-37/test/check.mjs`. It also plays a whole game with the rules alone.
+- `pictures/` has eight staged moments: saying no, a new thing in his hands, against Sterling, two alike, two people who disagree, an evening, the ending, the house.
+
+## How he learns
+
+Ridge regression over the marks he can notice, plus one for "anything at all", with his old habits as the starting point (`learn`, `solve`, `LAM`). The picture over his head shows the real numbers: nothing about it is staged. He acts alone when the sum passes `SURE`.
+
+## What has been tested, and how
+
+- Bots with the rules alone, 60 games of each kind. Well-chosen examples beat many: in lessons with one rule, about 4 chosen examples get 97 of 100 right, 7 random ones about 93. With two people who disagree, chosen ones win by more. All kinds reach the ending, and both answers at the end happen.
+- A bot with real touches played every lesson and the ending, in pieces rather than in one sitting, at 390x844 and 360x640 with faked insets (50 and 140), and the last part at 1280x800. With reloads in some of it. No page errors, no card outside its space.
+- Real swipes in a copy of the feed, in 26 moments (first part, first lesson, a held thing, the bell, timing, a row alone, an evening, every card, the ending, the other house). It left at once every time. One change was found and mended: the very first press stuck after a swipe.
+- About 60,000 damaged saves: none broke the rules.
+- Drawing took about 12 ms a frame at double sharpness without graphics help.
+- No person has played it yet. Never on a real phone, never listened to. No reviewer has looked at it yet.
+
+## What is still weak
+
+- The time to the ending is a guess: 24 to 28 minutes of pure play for bots that never stop to think, so perhaps 45 to 60 for a person.
+- The hardest lessons (`r5` most of all) are failed at first by about half of the middling bots. A fail gives three more examples and keeps what he knows.
+- A reload in the middle of a lesson starts that lesson again.
+
+## What must not change
+
+- The save key `no-not-like-that-1`, `v: 1`, the ids of lessons and parts, and the order of `TR`: saves point at them.
+- The love letter at the end of the first lesson is meant to go wrong: with one eye he can't know. It costs nothing, and the next lesson mends it.
+- What is told at the end is counted from what the player really showed him (`rec`, `verdict`). Never make it up.
+- Nothing uses up or down. No streaks, no goals that count time, no real money.
+
+## Notes for moving it into the app
+
+- Script, in order: rules (`/* SIM */` to `/* END SIM */`), inks and family, things, places, him, sound, scene, cards, ending, loop.
+- Names for the feed: `save()`, `pause()`, `resume()`, `muted`, `card` (a card is open), `M` (what is saved), `s` (the lesson), `V` (the picture), `spoons(M)`. Sound button `#snd`.
+- `still:()=>true` is safe: see the swipe test above. `rest:()=>card?100:0` is fine.
+- To stop: `pause()` cancels the frame loop and suspends the sound. There are no timers. After it, a lesson waits for a touch.
+- It reads `innerWidth` and `innerHeight`, and the safe areas from `#probe`, on every resize.
