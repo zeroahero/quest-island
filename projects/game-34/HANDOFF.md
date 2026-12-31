@@ -2,4 +2,74 @@ NOT READY
 
 # Hill Tide (game-34)
 
-First playable version. Work goes on.
+Surf hills that roll, on a front door.
+
+**How it plays:** hold to press down the slope, let go to fly, slide sideways in the air to turn over, slide and stay for a long look. In a fold, hold sinks and letting go climbs: stay in the bright place, slide to leave. Keys: Space or down (hold), left and right, Enter, Esc, M for sound.
+
+**In it:** 7 countries, 14 things to ride, 15 turns and landings, 42 dares, 5 kinds of weather, 7 other riders (all played by the computer), 7 hills with names, the mountain, an ending, and night tides after it.
+
+## Run it and test it
+
+- Open `projects/game-34/game/index.html` in a browser. Nothing to install, and nothing comes from the internet.
+- Quick check: `node projects/game-34/test/check.mjs`. It also rides every named hill and the mountain with the rules alone.
+- Then play it by hand: a fresh start at 390 x 844 and at 1280 x 800, a reload in the middle, and the sound button.
+
+## Who has looked at it
+
+- Only the builder's bots and pictures so far. Gemini has not seen it yet. Nobody has played it on a real phone or listened to its sound.
+- A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, went on after it, and was reloaded 22 or 23 times in each run. No page errors, nothing bought or won was lost.
+- Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game from the cards, from inside a fold and from the last card. At 390 x 844 also from the opening, seven moments of a ride, the middle of a long hold and the top of the mountain. Coming back, everything stood still until a touch.
+
+## How long it is
+
+Twelve whole games, four by each kind of simulated player, every one reached the ending. Twelve seconds are counted between rides:
+
+| Player | Time to the ending | Longest wait for a reward other than daisies |
+| --- | --- | --- |
+| Skilled | 28 to 35 minutes | 42 seconds |
+| Average | 38 to 50 minutes | 56 seconds |
+| Careless | 55 to 90 minutes | 89 seconds |
+
+These bots know the hills ahead. Real people may take longer.
+
+## What is still weak or broken
+
+- Never tried on a real phone or by ear. Drawing took about 20 to 24 ms a frame without a graphics card.
+- A reload drops the ride in progress. Daisies and dares of that ride are saved every 5 seconds.
+- Beating Cordelia depends a good deal on luck with the hills. She slows down a little after each try.
+
+## What must not change
+
+- The save key, `v: 1`, the ids of things and turns, and the order of countries and dares: saves refer to them.
+- No up or down input, no scrolling. Long lists are pages, turned with buttons or a slide sideways.
+- A finger that moves 8 points up or down in its first quarter of a second is a swipe and is let go. Later a hold stays, however the thumb drifts, and `pointercancel` ends it.
+- A ride whose touch was taken away stands still (`still`) until the next touch. If that touch had only just begun the very first ride, the ride waits at its start again.
+- The mountain stays at one place on the glass until the ending. The horse on it is the progress.
+- The first-time hints are a drawn hand, never sentences.
+- A fall never ends a ride. A named hill that was missed comes back lower in the same ride.
+- Weather odds are in `SKY`.
+
+## Notes for moving it into the app
+
+One HTML file: styles, markup, then one script inside a single function, so nothing is global. No libraries, images or network.
+
+- It came through `games/bring.mjs` in a trial, untouched by hand. Nothing of the trial is on `main`.
+- `own.js`: `Page.own({save, button:'#snd', muted:()=>!!B.mute, mute:()=>setMute(!B.mute), still:()=>true, rest:()=>panel?48:0, tell:told})`. It is safe with `still`.
+- In `own.json`, `uses` was `save`, `setMute`, `B`, `panel` and `told`.
+
+## Layout of the script, in order
+
+1. **Rules**, from `/* SIM` to `/* END SIM */`. No page access, seeded chance, steps of 1/60 s. `start(B, {land, mode, seed})` makes a ride, `go` begins it, `step(S)` moves it on, `flip` turns, `mend(o)` repairs a loaded save. `S.ev` is the list of events, and it must be emptied. `B` is what is saved, `S` the ride.
+2. **Drawing**: letters made of strokes (`GL`), things (`DRAWN`), people (`person`), what stands on the hills, the horse.
+3. **Sound**: `wake`, `SND`, `hum`.
+4. **The picture**: camera (`follow`), `ground`, `tubeDraw`, `hud`, `draw`.
+5. **State, events, cards (`CARD`), the hand (`teach`), touch, keys, the loop.**
+
+## Saving
+
+`hill-tide-1` in `localStorage`, always in try/catch, with `v: 1`. The sound setting is `B.mute`. A damaged save is repaired or starts afresh, and the game also works with storage blocked.
+
+## Putting it away and bringing it back
+
+- `pause()` saves, stops the loop and suspends the sound. `resume()` starts the loop again. Both can be called twice without harm.
+- Listeners outside the game's own elements: pointerdown, pointermove, pointerup, pointercancel, keydown, keyup, blur, resize and pagehide on `window`, visibilitychange on `document`, change on the reduced-motion query.
