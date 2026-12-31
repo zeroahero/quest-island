@@ -1,0 +1,59 @@
+NOT READY
+
+# The Whale's Barber (game-41)
+
+Tidy up whales, one breath at a time.
+
+**How it plays:** tap, hold, or slide sideways. Every sort of thing comes off in its own way. The ripple of the last one lights what comes next: go on with something lit and the breath goes on.
+
+## Run it and test it
+
+- Open `projects/game-41/game/index.html` in a browser. Nothing to install, nothing from the internet.
+- Quick check: `node projects/game-41/test/check.mjs`. It also plays the whole game with the rules alone.
+
+## Who has looked at it
+
+- Only the builder's bots and pictures so far. Gemini has not seen it. Nobody has played it on a real phone or listened to its sound.
+- A bot that sends pointer events to the real page, with the clock sped up, went from nothing past the ending at 390 x 844, 360 x 640 (50 taken at the top, 140 at the bottom) and 1280 x 800, with 8 or 9 reloads each. No page errors.
+- Real touches at 390 x 844: a swipe up from a barnacle, weed, mussels, crab, net and cork gives back what it began; a touch that is taken away never counts as letting go.
+
+## How long it is
+
+Whole games by simulated players, 14 seconds counted between sittings. These bots know every move and see the patch at a glance, so real people will take longer.
+
+| Player | Time to the ending | A sitting, middle |
+| --- | --- | --- |
+| Skilled | about 35 minutes | 36 seconds |
+| Average | about 47 minutes | 50 seconds |
+| Careless | about 57 minutes | 64 seconds |
+
+Skilled ones get three pearls nearly every time, average ones usually two, careless ones often one.
+
+## What is still weak or broken
+
+- Never tried on a real phone or by ear.
+- A reload while the cards after a sitting are up skips the cards. What they announce is kept.
+
+## What must not change
+
+- The save key, `v: 1`, the order of `GUEST`, `FIND_`, `LODG_` and the ids of tools and things: saves refer to them.
+- `lay` walks one good way through before anything else is placed. That is what makes one breath always possible: keep `near` the same in both places.
+- Only the last ripple counts (`light`). Letting older ones count takes the puzzle away.
+- No up or down input. In the first quarter of a second a move up or down takes the touch back (`takeBack`); after that the hold stays, and `pointercancel` only drops it.
+- `B.end` is set when the last sitting is paid, `B.saw` when the ending was watched. A reload in between shows the ending again.
+- The closed eye in the rock is meant to be missed.
+
+## Notes for moving it into the app
+
+One HTML file: styles, markup, then one script inside a single function. No libraries, images or network.
+
+- `own.js`: `Page.own({save, button:'#snd', muted:()=>!!B.mute, mute:()=>setMute(!B.mute), still:()=>true, rest:()=>panel?48:0, tell:told})`. It is safe with `still`.
+- In `own.json`, `uses` is `save`, `setMute`, `B`, `panel` and `told`.
+- Save key `whales-barber-1`, always in try/catch, with `v: 1`. The sound setting is `B.mute`. `B.cur` is the sitting in progress. Damaged saves are repaired by `mend` and `good`.
+- `pause()` saves, stops the loop and the sound; `resume()` starts them. Both can be called twice.
+- Listeners outside its own elements: pointerdown, pointermove, pointerup, pointercancel, keydown, keyup, blur, resize, pagehide on `window`; visibilitychange on `document`; change on the reduced-motion query.
+
+## Layout of the script
+
+1. **Rules** (`/* SIM` to `/* END SIM */`): `begin`, `touch`, `slide`, `letGo`, `step`, `hears`, `path`, `settle`, `mend`. `S` is the sitting, `B` what is kept, `S.ev` the events, which must be emptied.
+2. **Words.** 3. **Drawing** of guests (`guest`), pictures under them (`mark`), things (`thing`). 4. **Sound**, with the tunes. 5. **The picture** (`draw`, `endScene`). 6. **State, events, cards, the hand (`teach`), touch, keys, the loop.**
