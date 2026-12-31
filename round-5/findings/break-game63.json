@@ -1,0 +1,75 @@
+{
+ "reviewer": "break-game63",
+ "summary": "Played on upright phone (390x844, Chromium and WebKit, plus reduced motion) and laptop (1280x800) through Evening 1 (Cushions first) and Evening 2 (Then the bed), including winning, losing and retrying, opening Cupboard (To carry and Habits, unlocking Long arms), Book (Meetings and Things), Evenings (pages 1–2), sound toggle, leave/return, reload, and mid-evening viewport resizes. Did not reach Evening 3 through Evening 35 or later Cupboard tools, Habits, and Book entries.",
+ "notes": "1. On opening on phone, the game dropped straight into Evening 1 with a vase paused mid-fall over a dotted line and a pointing hand at the bottom right; I initially thought I was meant to tap the landing circle under the vase. 2. I became unsure when tapping the landing circle did nothing and the vase remained frozen; only after watching the hand animate horizontally from the waiter toward the circle did I realize the control was a horizontal drag/swipe rather than a tap. 3. Dragging the waiter under the vase unpaused the game, caught the vase for +5, and bumped the top counter from 2 to 7 — that was the first moment I felt I had done well. 4. Soon red XXX cushions fell and stayed on the sidewalk with < and > arrows, which left me unsure whether they were hazards or tools, and I was unsure how to use the parasol icon shown in the top-left HUD until much later. 5. Reaching the end-of-evening card and opening Book revealed the 'Meetings' mechanic (cushion + vase = 'Not a scratch.'), clarifying the cushions' purpose.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Mid-evening viewport resize (laptop <-> phone)",
+   "line": null,
+   "title": "Resizing between laptop and phone sizes mid-evening breaks the playfield layout and scale",
+   "scenario": "Steps: Start Evening 1 in a laptop window (1280x800), move to begin the evening, and resize the window to phone size (390x844); separately, start Evening 1 at phone size (390x844), begin the evening, and resize to laptop size (1280x800). What I saw: Going laptop -> phone keeps all 9 laptop columns squished into 390px, stretches the building to 11 tiny rows of windows, shrinks the waiter, customers, falling items, and 'CAFÉ DOWNSTAIRS' sign to microscopic size, and adds a tall empty dark band below the cellar. Going phone -> laptop zooms the 5-column layout way in so only 2 rows of windows fit and the white sidewalk curb ends short of both left and right edges, leaving brown gaps at the sides. What I expected: Resizing the browser window mid-evening should re-fit the scene cleanly without squishing characters to microscopic size or cutting off the sidewalk edges.",
+   "pictures": [
+    "break-game63-1.png",
+    "break-game63-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Evening 1 onboarding & gameplay controls",
+   "line": null,
+   "title": "Active tool (Parasol) and cushion-pushing controls are never taught to the player",
+   "scenario": "Steps: Start a fresh game on phone (390x844) or laptop (1280x800) and play through Evening 1 and Evening 2. What I saw: The only control hint shown is the horizontal drag hand for moving the waiter. Because standing under vases catches them automatically, a player can complete Evening 1 and play Evening 2 without ever discovering that tapping the screen (phone) or pressing Space (laptop) pops open the Parasol; even Cupboard's Parasol description ('Up it goes. Whatever comes down on it slides off to the side.') never says what input triggers it. Likewise, cushions sit on the sidewalk with < and > arrows, and Book highlights Meetings as a core mechanic, but nothing explains how to move cushions. What I expected: A brief visual hint or prompt teaching how to open the carried tool and how to interact with cushions.",
+   "pictures": [
+    "break-game63-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "End-of-evening summary card",
+   "line": null,
+   "title": "Tip total on the summary card does not add up from the HUD counter and listed bonuses",
+   "scenario": "Steps: Finish Evening 1 on phone or laptop and compare the top HUD tip counter and the listed '+5' cup bonuses against the '+N in tips' total on the summary card. What I saw: The summary total is consistently much higher than the HUD count plus the listed '+5' bonuses, with no breakdown of where the extra tips come from (for example: HUD 17 plus three +5 bonuses = 32, but the card awards '+51 in tips'; in another run, HUD 23 plus two +5 bonuses = 33, but the card awards '+46 in tips'). What I expected: Either a visible line item explaining the remaining tips (e.g., from seated customers) or a total that matches the numbers shown on screen.",
+   "pictures": [
+    "break-game63-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Cupboard (To carry & Habits, page 2 / 2)",
+   "line": null,
+   "title": "Paging to page 2 in Cupboard leaves no tile selected while still showing page 1's unlock text",
+   "scenario": "Steps: Finish Evening 1, open Cupboard, select a locked tile on page 1 (e.g., tile 2 'Tray', which displays 'Not yet / After 3 evenings. 1 so far.'), and press Forward (›) to view page 2 / 2; repeat in the Habits tab. What I saw: None of the tiles on page 2 is highlighted as selected, yet the bottom description panel still shows page 1's unlock text ('After 3 evenings. 1 so far.' in To carry, or 'After 2 evenings. 1 so far.' in Habits), which misleads the player about when page 2 items unlock. What I expected: Switching pages should select the first tile on the new page and update the description panel to match it.",
+   "pictures": [
+    "break-game63-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Evening 1 (Cushions first)",
+   "line": null,
+   "title": "Evening 1 can award all 3 cups by standing still after the initial tutorial swipe",
+   "scenario": "Steps: Start Evening 1 on phone (390x844) or laptop (1280x800), drag or press ArrowRight once to catch the opening vase in column 4, and then do nothing for ~40 seconds until the evening ends. What I saw: Across multiple fresh runs on both phone and laptop, standing completely still after that single move finished Evening 1 and frequently earned all 3 cups ('The evening is over +5', 'Nobody left early +5', 'Catch 5 things +5'). What I expected: Evening 1 should be forgiving, but earning every bonus cup—especially 'Nobody left early' and 'Catch 5 things'—should require at least a little movement across the terrace.",
+   "pictures": [
+    "break-game63-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Cupboard (locked items)",
+   "line": null,
+   "title": "Locked '?' items in Cupboard expose their real names in button accessible labels",
+   "scenario": "Steps: After Evening 1, open Cupboard and inspect the locked silhouette '?' buttons in both To carry (pages 1–2) and Habits (pages 1–2). What I saw: Visually every locked tile is hidden behind a silhouette, '?', and 'Not yet', but their HTML button accessible names reveal all hidden names ('Tray', 'Whistle', 'Broom', 'Bag of slabs', 'Butter', 'Fishing net', 'Hand bell', 'Garden hose', 'Balloons', 'Coffee pot', 'A very large cake', 'Long arms', 'Light feet', 'A thick hat', 'A strong back', 'Quick hands', 'Long legs'). What I expected: Locked mystery items should use a non-spoiler accessible name (such as 'Locked item') until unlocked, matching the visual '?'."
+  },
+  {
+   "severity": "nit",
+   "file": "Gameplay sidewalk edges & adjacent cushions (phone)",
+   "line": null,
+   "title": "Waiter clips slightly off the left edge on hard left swipe, and adjacent cushion arrows overlap",
+   "scenario": "Steps: On phone (390x844), start Evening 1 and swipe far to the left edge; also let two cushions land close together on the sidewalk. What I saw: On the left edge, roughly half of the waiter's body clips past the left border of the screen (on the right edge he stays cleanly inside). When two cushions land side by side, their '<' and '>' arrows overlap each other and draw on top of the neighboring cushion. What I expected: The waiter's horizontal clamp should keep him fully inside both left and right edges, and adjacent cushion arrows should avoid overlapping.",
+   "pictures": [
+    "break-game63-6.png"
+   ]
+  }
+ ]
+}

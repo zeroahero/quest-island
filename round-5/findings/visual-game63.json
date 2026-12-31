@@ -1,0 +1,92 @@
+{
+ "reviewer": "visual-game63",
+ "summary": "Inspected all 8 provided staged screenshots plus live captures on phone (390x844) and laptop (1280x800) covering Evening 1 and Evening 2 gameplay, tutorial overlays, item-intro and meeting banners, end-of-evening summary cards, Cupboard (To carry and Habits), Book (Meetings and Things), Evenings list, and the ending screen. Did not reach a mid-evening loss/empty-terrace screen or later evenings beyond Evening 2 in live play (though later palettes and the ending screen were reviewed via the provided staged pictures), and could not test 360x640 or 1920x1080 because look.py only provides 390x844 and 1280x800 viewports.",
+ "notes": "Three changes would lift the already strong vintage matchbox-print look the most: (1) Fix laptop terrace framing and layering—raise the tutorial hand so it is never clipped at the bottom edge, offset the waiter's spawn from the center patron, and give the CAFÉ DOWNSTAIRS sign a clean architectural band above the awning without overlapping the center window or being crossed by drop lines. (2) Enforce clean z-ordering and bounds for falling items so large props never draw over item-intro banners or bleed into the top HUD bar. (3) Vertically center the icons and text in Book rows and Meeting banners with slightly more bottom padding above row dividers so the scrapbook UI matches the crisp polish of the façade.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Laptop gameplay tutorial (1280x800)",
+   "line": null,
+   "title": "Tutorial hand prompt is clipped off at the bottom edge on laptop",
+   "scenario": "At the bottom center of the 1280x800 window (y=760–800) on the opening swipe tutorial of Evening 1 (visual-game63-1.png) and again on the tap-to-open-parasol tutorial in Evening 2 (visual-game63-2.png), the pointing hand and tap ripple sit too low in the cellar strip and the lower half of the hand is cut off by the bottom viewport edge. Because this is the very first visual instruction a desktop player sees, the clipped graphic immediately feels broken and undermines the framed-print presentation.",
+   "pictures": [
+    "visual-game63-1.png",
+    "visual-game63-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Laptop Evening 1 & 2 start (1280x800)",
+   "line": null,
+   "title": "Waiter spawns directly on top of the center patron on laptop",
+   "scenario": "At the center of the café terrace (x≈640, y≈670) at the start of Evening 1 (visual-game63-1.png) and Evening 2 (visual-game63-3.png) on 1280x800, the waiter stands directly in front of the middle seated patron, hiding almost their entire body and face behind the waiter sprite. At a glance it looks like an unoccupied table with stray clothing behind the waiter, and the player cannot read that patron's face or reactions until moving away.",
+   "pictures": [
+    "visual-game63-1.png",
+    "visual-game63-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Item-intro banner & top HUD bar",
+   "line": null,
+   "title": "Falling items overlap the item-intro banner and the top HUD bar",
+   "scenario": "At the top right of the 'A mattress' intro banner at the start of Evening 2 on phone (visual-game63-4.png), the falling mattress is drawn on top of the card border and corner; in staged-7.png (visual-game63-5.png) on laptop, a tall grandfather clock emerging from the top floor overlaps the bottom border of the top HUD bar and moving-van progress track. Letting active props collide with UI cards and the HUD breaks the clean separation between the playfield and interface.",
+   "pictures": [
+    "visual-game63-4.png",
+    "visual-game63-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Book (Meetings & Things) and Meeting toast banner",
+   "line": null,
+   "title": "Icons and text have mismatched vertical alignment and cramped row dividers",
+   "scenario": "In Book -> Things on phone (visual-game63-6.png) and in Book -> Meetings, item icons and silhouettes are pinned near the bottom divider line while the row text sits higher up, and three-line descriptions ('A cushion', 'A vase') nearly touch the horizontal rule beneath them. The same baseline mismatch appears in the in-game meeting banner (visual-game63-7.png, top card), where the mattress and piano sit against the bottom inner border while 'The piano went home.' floats higher and the red '+' overlaps the piano's left edge. This makes the collection and discovery moments look noticeably less finished than the rest of the card UI.",
+   "pictures": [
+    "visual-game63-6.png",
+    "visual-game63-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "CAFÉ DOWNSTAIRS sign (phone & laptop)",
+   "line": null,
+   "title": "Dashed drop lines cross over the CAFÉ DOWNSTAIRS sign and the sign overlaps a window on laptop",
+   "scenario": "In the center above the awning, dashed drop-lines draw straight through the lettering of 'CAFÉ DOWNSTAIRS' on both phone (visual-game63-8.png) and laptop (visual-game63-3.png). On laptop (visual-game63-3.png), the sign also sits directly over the bottom third of the center ground-above-awning window, creating avoidable visual clutter across the building's focal nameplate.",
+   "pictures": [
+    "visual-game63-8.png",
+    "visual-game63-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Ending screen on laptop (staged-8.png)",
+   "line": null,
+   "title": "Mute button floats off-center in an empty top bar on the ending screen",
+   "scenario": "In the top bar of the laptop ending screen ('The ninth floor is empty', visual-game63-9.png), the progress-bar pill is hidden, but the mute button remains parked at its in-game horizontal offset (~83% across the bar, just left of the sun). That leaves a large empty strip to its left and makes the button look orphaned during the game's final tableau.",
+   "pictures": [
+    "visual-game63-9.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Sidewalk cushions/mattresses on phone",
+   "line": null,
+   "title": "Grounded cushions/mattresses and slide arrows overlap patrons and the viewport edge",
+   "scenario": "At the bottom right of Evening 2 on phone (visual-game63-10.png), a mattress resting on the sidewalk sits directly across the patron's legs and café table, and its white '>' slide-hint arrow touches the right viewport border. On narrow phone screens, this makes the terrace strip feel crowded and obscures patron seating during busy drops.",
+   "pictures": [
+    "visual-game63-10.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Top-floor neighbor cast (phone & laptop)",
+   "line": null,
+   "title": "Top-hat neighbor's dark hat blends into the dark window interior",
+   "scenario": "In the center top-floor window on phone (visual-game63-11.png) and the 3rd/9th top windows on laptop (visual-game63-1.png), the neighbor's dark top hat has almost no contrast or light rim against the black window interior, so it reads as a floating face until inspected closely.",
+   "pictures": [
+    "visual-game63-11.png"
+   ]
+  }
+ ]
+}

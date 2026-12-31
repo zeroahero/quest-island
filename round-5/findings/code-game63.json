@@ -1,0 +1,41 @@
+{
+ "reviewer": "code-game63",
+ "summary": "Read the entirety of game/index.html (all 837 lines, covering CSS, SIM rules, all 32 falling items, 48 meetings, 12 tools, 10 habits, 35 evenings, endless mode, rendering, audio, UI pages, save/mend, ending sequence, and touch/keyboard input); left base/ and change.diff aside as instructed.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 806,
+   "title": "Pressing Escape in the Cupboard buys or equips the selected item instead of going back",
+   "scenario": "On desktop, open the Cupboard (shelf), select an unowned affordable item (or an owned unequipped tool/habit), and press Escape to close the Cupboard. Because the action button inside .info is the only <button> in .info and has class 'main', $('page').querySelector('button.main:last-of-type') matches it before the bottom 'Back' button, spending the player's tips or toggling the item instead of closing. If the selected item is unaffordable (disabled), Escape does nothing at all."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 764,
+   "title": "Try again after losing a replayed evening launches a random endless evening instead",
+   "scenario": "After completing all 35 evenings (B.r >= ROUND.length), open Evenings, replay an earlier campaign evening (e.g. to earn a missed dare cup), and lose it. The end card shows 'Try again', but goOn() checks (curI < 0 || B.r >= ROUND.length) before checking !result.won, so clicking 'Try again' starts a random endless evening (begin(99)) instead of retrying curI."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 818,
+   "title": "Resting a finger on the first evening never clears the slide tutorial freeze",
+   "scenario": "On a fresh save in Evening 1 (curI === 0 && !B.st[0]), when the first vase pauses at y < 330, if the player moves by resting a finger under it without dragging more than 6 px (a supported control via steer() after 150 ms), B.h.slide is never set. Lifting the finger leaves !B.h.slide true, so every subsequent vase in Evening 1 freezes the game in mid-air whenever the screen is not held and runs at 0.4x speed while held."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 803,
+   "title": "Tapping to resume after returning from background immediately fires the carried tool",
+   "scenario": "Switch tabs or background the app during an evening and return; resume() sets frozen = true and shows a hand prompt so the game stands still until the next touch. If the player taps the canvas to resume, up() clears frozen and immediately calls use(cur) on the same tap, wasting the carried tool's cooldown (up to 12 s) and counting against a 'Use what you carry N times at most' dare."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 355,
+   "title": "Books and drawers teleport sideways when splitting in the circus household",
+   "scenario": "In Evening 14 ('Everything in the air', circus household where move === 'arc'), when a parcel of books reaches y < 290 and splits into three book objects via drop(), drop() sets b.path = 1 and line 355 never clears it. On the next frame fly() uses lerp(b.x0, b.tx, (1 - y/TOP)*1.12) instead of b.vx, snapping the side books ~43% of the way to their landing spots instantly. The same happens to drawers spawned from a chest of drawers (line 356) in endless circus evenings."
+  }
+ ]
+}
