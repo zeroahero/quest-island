@@ -19,6 +19,7 @@ Obey the captain. Not the parrot.
 - The builder's bots: 60 simulated players of each kind reached the ending in about 103 minutes (careless, 85 to 121), 51 (average, 47 to 58) and 41 (skilled, 41 to 42). The average one failed about 5 watches on the way, the skilled one none.
 - After the review fixes, a bot with real touches played all 34 watches and the ending on the real page, in four parts: watches 1 to 9 at 390 x 844, 10 to 18 at 360 x 640, 19 to 34 at 1280 x 800, with 20 reloads. No page errors, nothing lost but the watch in progress.
 - Pictures at 1280 x 800, 1366 x 650, 1920 x 1080, 2560 x 1080 and 1024 x 768: the game fills the window and nothing important is cut off.
+- Last check before going live: a mouse went through the first watch, every menu page, the 8 large watches and all 5 endings at 1280 x 800 and 1920 x 1080. On big windows the cards, hearts, flags and story text are now larger, and the little boats in the "sail" ending fill the whole sea. Phones look as before. Watches 26 to 34 at 1920 x 1080 and 1 to 9 at 390 x 844 were played again after this, and the swipes from play were tried again.
 - 8000 broken saves were tried: no errors. In 36,200 orders, two that both count never stood together.
 - Gemini reviewed commit 03f7ff1, once the code and once pictures and a film: 19 findings. 13 were real and are fixed, 5 were partly right, 1 was wrong. The main ones:
   - The crew page could fail to open with nobody chosen.
