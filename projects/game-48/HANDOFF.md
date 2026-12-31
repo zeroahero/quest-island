@@ -2,4 +2,77 @@ NOT READY
 
 # The Sea Wants Its Floor Back (game-48)
 
-First playable version. Still being built.
+Fetch what the sea left. Then run.
+
+**How it plays:** slide sideways (or hold on one side) to run, tap a thing to fetch it, tap yourself to put down the last thing you picked up. Putting something down is also how it is used. Keys: left and right, Space (fetch), Up (climb), Down (put down), Enter, Esc, M for sound.
+
+**In it:** 7 stretches with a rule of their own, 60 finds, 6 great heavy ones, 6 kinds of tide, 5 kinds of refuge, 7 finds with a use, 11 pieces for the beach house, 3 helpers to buy, 6 levels each of boots and straps, folk and rivals all played by the computer, an ending, and a random kind of tide each time after it.
+
+## Run it and test it
+
+- Open `projects/game-48/game/index.html` in a browser. Nothing to install, and nothing comes from the internet.
+- Quick check: `node projects/game-48/test/check.mjs`. It also plays the first tide, a lost tide and the ending with the rules alone.
+- Then play it by hand: a fresh start at 390 x 844 and at 1280 x 800, a reload in the middle, and the sound button.
+
+## Who has looked at it
+
+- Only the builder's bots and pictures so far. Gemini has not seen it yet. Nobody has played it on a real phone or listened to its sound.
+- A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, twice each, and went on after it, with 15 to 20 reloads in each run. No page errors, nothing lost.
+- Real touches in a copy of the feed, at 390 x 844 only: a swipe up left the game from the opening, seven moments out on the sand, the middle of a resting hold, every card, while waiting for the wave, at the plug and from the last card. Coming back, everything stood still until a touch.
+
+## How long it is
+
+Twelve whole games by each kind of simulated player, every one reached the ending. Fourteen seconds are counted between tides.
+
+| Player | Time to the ending | Longest wait for something new in hand |
+| --- | --- | --- |
+| Reads the sea | 24 to 45 minutes | 53 seconds |
+| Average | 24 to 41 minutes | 53 seconds |
+| Careless | 24 to 60 minutes | 59 seconds |
+| Timid, home far too early | 40 to 125 minutes | 46 seconds |
+| Greedy, always too late | 30 to 167 minutes | 51 seconds |
+
+These bots know every rule from the start. Real people should take longer.
+
+## What is still weak or broken
+
+- Never tried on a real phone or by ear.
+- In the feed, a touch that begins as a quick slide sideways belongs to the game until the finger lifts. So somebody running that way lifts the thumb before the swipe that leaves. A finger that rested a quarter of a second first can flick away at once. That is how `feed/swipe.js` works for every game, not something this page can change.
+- A reload drops the tide in progress. What was taken along from the porch is back on the porch.
+- An average player and one who reads the sea well finish in about the same time.
+- The bots never used the boatman's bell on purpose, and seldom a refuge. Those were tried one by one with the rules alone.
+
+## What must not change
+
+- The save key, `v: 1`, the ids of finds, and the order of the great heavy ones: saves refer to them.
+- Tides are fair: when the sea turns (`S.T`), how fast it comes (`S.V`) and the signs before it (line on the horizon 25 s, birds 14 s, puddles 7 s) are the same every time for the same kind of tide.
+- What is left or lost out there drifts nearer to the shore each tide. That is why the great heavy ones can always be brought home in the end.
+- The humming shell can't be sold or lost. The ending needs it.
+- No up or down input, no scrolling. Long lists are pages.
+- `pointercancel` takes back what the touch began and stands the tide still until the next touch.
+- The first-time hints are a drawn hand, never sentences.
+
+## Notes for moving it into the app
+
+One HTML file: styles, markup, then one script inside a single function, so nothing is global. No libraries, images or network.
+
+- It came through `games/bring.mjs` in a trial, untouched by hand. Nothing of the trial is on `main`.
+- `own.js`: `Page.own({save, button:'#snd', muted:()=>!!B.mute, mute:()=>setMute(!B.mute), still:()=>true, rest:()=>panel?48:0, tell:told})`. It is safe with `still`.
+- In `own.json`, `uses` was `save`, `setMute`, `B`, `panel` and `told`.
+
+## Layout of the script, in order
+
+1. **Rules**, from `/* SIM` to `/* END SIM */`. No page access, seeded chance, steps of 1/60 s. `start(B)` makes a tide, `go` begins it, `step(S)` moves it on, `S.run` and `S.goal` are what the player wants, `putDown`, `sell`, `buy`, `mend(o)` repairs a loaded save. `S.ev` is the list of events, and it must be emptied. `B` is what is saved, `S` the tide; `B` changes only in `finish`, `sell` and `buy`.
+2. **Drawing**: `paint` turns a plain drawing into dots. Finds (`DRAWN`), people (`bather`, `FOLK`), what stands out there (`STAND`), the house.
+3. **Sound**: `wake`, `SND`, `air`.
+4. **The picture**: `sky`, `chunk` (the ground, painted ahead in small pieces by `warm`), `water`, `hero`, `veil` (fog and night), `hud`, `draw`.
+5. **State, events, cards (`CARD`), the hand (`teach`), touch, keys, the loop.**
+
+## Saving
+
+`sea-floor-back-1` in `localStorage`, always in try/catch, with `v: 1`. The sound setting is `B.mute`. A damaged save is repaired or starts afresh, and the game also works with storage blocked.
+
+## Putting it away and bringing it back
+
+- `pause()` saves, stops the loop and suspends the sound. `resume()` starts the loop again. Both can be called twice without harm.
+- Listeners outside the game's own elements: pointerdown, pointermove, pointerup, pointercancel, keydown, keyup, blur, resize and pagehide on `window`, visibilitychange on `document`, change on the reduced-motion query.
