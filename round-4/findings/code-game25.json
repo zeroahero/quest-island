@@ -1,0 +1,21 @@
+{
+ "reviewer": "code-game25",
+ "summary": "Read the full change.diff (313 lines) and inspected all modified sections of game/index.html (937 lines) to verify the 10 previous fixes and check for regressions. Did not read files/ or pictures/.",
+ "notes": "Verification of Round 3 items: (1) Growth points deducted before choosing — FIXED: offer() no longer subtracts NEED(m.g) when parts remain, choose() deducts it on selection, step() skips offer() once s.done is set, and newDay()/startDay() re-arm s.grow if the bar is full. (2) Two pairs sharing slots — FIXED: 'The flying saucer' is now wings (back) + many (feet) and 'The rhythm section' is roar (mouth) + rattle (tail); all 12 pairs use distinct slots and match their code checks. (3) Dare 'wall' impossible — FIXED: now checks ['wall1','wall2','wall3'].some(k=>kd(s,k)). (4) Mid-day reload after growing scrambles layout — FIXED: M.cut saves s.g0, mend() keeps it, and startDay() builds the village with cut.g before restoring M.g. (5) Mid-day reload respawns guards / resets visitor nerve — FIXED: mend() now preserves def and boss in m.cut. (6) Steel bands never drawn — FIXED: newDay() now sets p.brace = 1 on every piece of a braced building. (7) Unreachable ending text — FIXED: endCard() now maps EN.kind 0..4 via [1,0,2,2,3], making all 4 texts reachable. (8) Keyboard controls in helping minigame and ending — FIXED: keydown/keyup now forward Space/Enter to viewPress/viewRelease in help and end views, and openCard() focuses the primary button after recent keyboard use. (9) Mirror pair discovery toast suppressed — FIXED: newDay() filters s.ev to keep 'pair' events instead of clearing them. (10) Muted express train warning — FIXED: signalSign() draws a flashing signal lamp, engine icon, and moves remaining.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 869,
+   "title": "Returning to the day from the map via Back ignores part changes made in the mirror",
+   "scenario": "Before taking any move on a new day, tap the moon button (#bed) to open the map via toMap(1), open the mirror ('You, X cm' -> bodyCard), equip, swap, or remove a part (e.g. swap Spring legs for Digging paws, assemble a pair, or toggle Glowing tummy), tap Back to return to the map, and then tap Back (or press Escape / tap the veil) to return to the village via toDay(). Because toDay() never calls wear(s) or updates s.sun/s.sunMax for glow, s.on keeps the old parts from before visiting the mirror; the beast keeps its old appearance and abilities for the entire day even though M.on and the mirror show the new parts."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 821,
+   "title": "press() still activates buttons after a cancelled drag or vertical swipe larger than 16 px",
+   "scenario": "Touch down on any large card button (such as a .pick growth card, .post map postcard, .help evening card, or .go button) and drag or swipe vertically more than 16 px while releasing on the same button. The pointerup handler in press() rejects the gesture (> 16 px) and returns without updating pressed. Because button and #card use touch-action: none and both pointerdown and pointerup occurred on the same button, the browser still fires a click event with e.detail > 0; since pressed was never updated, performance.now() - pressed < 600 is false and the click handler invokes f() anyway, triggering the button on a cancelled drag or vertical swipe."
+  }
+ ]
+}

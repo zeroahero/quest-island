@@ -1,0 +1,18 @@
+{
+ "reviewer": "break-game25",
+ "summary": "Re-tested Sorry About the Town on upright phone (Chromium and WebKit) and laptop (1280x800), verifying all 6 Round 3 fixes and playing through the late-game save including Upper Thimble (all 7 districts unlocked), 118 cm Wardrobe, The Fair (hose visitor), The New Wall (Great Gate collapse), and the interactive 'Look over the hedge' ending cutscene. Did not play through The Railway, The Harbour, or Church Hill streets individually.",
+ "notes": "Round 3 fix checks: 1. (high) Reload during growth part-picker modal: FIXED — the 4 cm ruler stays full until a part is picked, and reloading restores 'Bigger! What will you grow?' with all three cards and no lost progress. 2. (medium) Moon button dead after swiping before first bump: FIXED — after swiping right with 0 moves spent, tapping the moon button immediately opens Upper Thimble. 3. (medium) Part-picker cards referencing 'The big one' before teaching hold: FIXED — the hold ring hand hint appears right after the first tap before first growth, and the cards now clearly say 'Hold and let go: a big leap' / 'Hold and let go: roll and roll'. 4. (low) Reload on THE THIMBLE TIMES or mid-crane discards evening reward: FIXED — reloading on the newspaper or mid-crane restores the exact same newspaper, photograph, and offers, and once helped the offer is consumed. 5. (low) Laptop modals ignore Escape/backdrop and Upper Thimble lacks Back: FIXED — Escape and backdrop clicks step back cleanly (Dares -> Upper Thimble -> street, and closes 'Call it a day?'), and Upper Thimble has Back when opened from the street and omits it in the evening. 6. (nit) '1 more cheers' grammar: FIXED — now reads '1 more cheer and they have a present for you.'.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "Fresh phone load / Moon (Go to bed) button",
+   "line": null,
+   "title": "On a fresh phone load (Chromium and WebKit), the very first tap on the Moon ('Go to bed') button is ignored",
+   "scenario": "Steps: Open Sorry About the Town fresh on an upright phone (390x844, tested in both Chromium and WebKit). Without touching anywhere else on the page first, tap the top-left moon button ('Go to bed'). Saw: Nothing opens on the first tap (break-game25-1.png); tapping the moon button a second time opens Upper Thimble (break-game25-2.png). (On a laptop the first click works, and on a phone if you tap Sound or swipe first, the moon button works on the first tap.) Expected: Tapping the moon button on a phone should open Upper Thimble on the very first tap.",
+   "pictures": [
+    "break-game25-1.png",
+    "break-game25-2.png"
+   ]
+  }
+ ]
+}

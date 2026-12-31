@@ -1,0 +1,29 @@
+{
+ "reviewer": "visual-game25",
+ "summary": "Reviewed all 8 updated staged pictures (staged-1 through staged-8) and played live on phone (390x844) and laptop (1280x800) from a fresh start and with the late-game save across High Street, The Fair, The New Wall, growth part-choice, bedtime confirm, quiet and action editions of 'The Thimble Times', 'Upper Thimble' map (locked and all-unlocked), populated 'What will you wear?' wardrobe, 'I dare you' dares, and 'The best collapses' album. Did not play live through The Allotments, The Railway, The Harbour, Church Hill, or the 'Sorry about the town.' evening finale (saw Harbour, Church Hill, 34 cm High Street, and the finale in the updated staged pictures).",
+ "notes": "Round 3 follow-up check: (1) Map overlapping laptop HUD — RIGHT, sun and tape are now cleanly hidden whenever map, newspaper, dares, album, or wardrobe are open; (2) Phone framing — RIGHT, pulling the camera back ~20% shows the bandstand plus two full lamp posts while keeping sky for towers/umbrellas; (3) Growth choice modal — RIGHT, now has the 'Bigger! What will you grow?' heading, aligned 1- and 2-line titles with comfortable card padding, and visible blue bubbles in the Bubbles portrait; (4) Laptop hedge clipping seam — RIGHT, completely seamless in live play and staged-7/8; (5) Red paw+ badge colliding with Sound button — RIGHT, now a flat small yellow circle well clear of the Sound button; (6) Tutorial hand over eye on ending — RIGHT, gone in staged-6 and hidden behind modals; (7) Quiet-day newspaper grey box & cramped phone cards — RIGHT, visitor now stands in front of the sunny village captioned 'Our visitor' and the three cards have clean side padding; (8) Map locked labels & tiny laptop tape text — RIGHT, all locked districts use consistent dark 'At X cm' pills and the laptop tape text is larger and crisp. Top two changes that would lift the look the most now: (1) Make the populated 'What will you wear?' wardrobe readable at a glance by showing the selected/tapped part's name (and short effect) and giving the preview box slightly more margin so long tails don't touch the left border; (2) Add a little left padding inside the growth tape so 3-digit sizes like '118 cm' don't press against the left border.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "What will you wear? wardrobe (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Populated wardrobe tiles are tiny unlabelled full-body thumbnails that are hard to tell apart, and long tails press against the preview border",
+   "scenario": "In the 6x4 grid of visual-game25-1.png (phone 390x844) and visual-game25-2.png (laptop 1280x800), reached by opening 'You, 118 cm' on Upper Thimble with 14 unlocked parts, each tile draws the entire creature at miniature size (~40 px tall) with no visible part name or effect label anywhere on screen. Subtle parts such as Digging paws (bottom-left yellow), Round tummy (top row, 5th column), Stompers (row 2 col 1), Too many legs (row 3 col 1), and Thick brow (row 3 col 2) are hard to distinguish at a glance, and in the top-left preview square the rope tail touches the left border. Players trying to mix parts or hunt for the 12 pairs have to guess what each tiny icon represents.",
+   "pictures": [
+    "visual-game25-1.png",
+    "visual-game25-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Growth tape HUD at 118 cm (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Three-digit '118 cm' label presses flush against the left inner border of the growth tape",
+   "scenario": "At the top-left end of the growth ruler bar in visual-game25-3.png (phone 390x844) and visual-game25-4.png (laptop 1280x800), seen when the creature is 118 cm tall in The Fair or The New Wall, the leading '1' of '118 cm' sits right up against the left dark border of the tape with almost no inner padding (unlike '4 cm' early on). A minor late-game polish blemish that makes the larger ruler text look slightly crowded against its frame.",
+   "pictures": [
+    "visual-game25-3.png",
+    "visual-game25-4.png"
+   ]
+  }
+ ]
+}
