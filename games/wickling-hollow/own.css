@@ -1,2 +1,2 @@
-/* on a phone the sides are only a few dots wide: the picture just goes on there */
-@container page (max-width:500px){#side{display:none!important}}
+/* the game's own side pictures stop above Claude's box. Here the picture itself goes on to every edge */
+#side{display:none!important}
