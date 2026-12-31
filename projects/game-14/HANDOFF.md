@@ -1,6 +1,6 @@
 NOT READY
 
-Where it stands on 31 December 2026: finished by its builder and tested to its ending. After that, on the owner's wish, every up and down move was taken out and the opening lost its written instructions. Left to do: the fixes from an outside review. Gemini has round 1, which holds the build before these changes (commit 83f6a2a).
+Where it stands on 31 December 2026: finished, and tested to its ending. Gemini's first review (one who played, one who read the code, one who looked) had 15 findings. The real ones are fixed, and round 2 checks the fixes.
 
 # The Odd Sock Cup (game-14)
 
@@ -12,11 +12,14 @@ Where it stands on 31 December 2026: finished by its builder and tested to its e
 
 ## Who has looked at it
 
-Only the builder, with bots and pictures. No reviewer, no person and no real phone yet, and nobody has heard the sound.
+The builder, with bots and pictures, and three Gemini reviewers in round 1. No person on a real phone yet, and nobody has heard the sound.
+
+- From round 1, fixed: a late, low touch wasted the special; the special was announced in the first match, where it has no button; First point was not given for a point in a lost match; the year-two trick was missing on the card of a replayed match; Escape did not close the rest panel; creatures were cut off at the edges of a phone; hints lay over the ring; hard to read numbers on the path; a cramped tea towel; a plain sock find; panel edges cut off on a phone. The touch-only wording and stale tutorial lines went with the drawn hand.
+- Not changed: the sun behind the card on a laptop, and a yellow word over a lit window at night. Both are small.
 
 - Rules in Node, 5 seasons for each kind of player, with 16 seconds counted between matches. Average player: ending after 45 to 55 minutes, 0 to 3 lost matches. Skilled: 32 to 36 minutes, none lost. Careless: 84 to 107 minutes, 11 to 17 lost. These bots know where the sock will land and never get lost in a menu, so people will need longer.
 - A browser bot played from a new save to the ending through the page's own pointer handlers (events made in the page, clock sped up), with reloads. The final build at 390 x 844: 79 minutes of play, 32 rounds, 11 lost, 8 reloads. An earlier build at 1280 x 800: 54 minutes, 9 reloads. An earlier build at 360 x 640: the whole second year. No page errors. The first run found a dead end after choosing a new creature; it is fixed.
-- After the swipe change, three browser bots played from a new save to the ending, with reloads: at 390 x 844, 360 x 640 and 1280 x 800. No page errors. Real touches: strokes up and down on every screen, in a match and on the special button changed nothing, and every panel page was checked for cut-off content.
+- After the swipe change, three browser bots played from a new save to the ending, with reloads: at 390 x 844, 360 x 640 and 1280 x 800. No page errors. A finger that has rested 250 ms is only taken away by the feed itself, so a drifting thumb does not break a hold (tried with the feed of commit 6589769). Real touches: strokes up and down on every screen, in a match and on the special button changed nothing, and every panel page was checked for cut-off content.
 - In a throwaway copy of the real feed, its own tests for a game passed (phone, small, fold, life, two wanders), and a swipe up from seven moments of the first match and from the rest panel left at once, with the score kept.
 - One match was played in real time with real browser touches, flicks included.
 - Damaged and old saves, blocked storage, reduced motion, and faked edges of 50 and 140 pixels were tried.
