@@ -47,6 +47,10 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - The rules for Claude are short, on purpose. `HOW` and every description it reads stay under 600 words together (the "server"
   test counts them). Before adding a rule, try code, or an example in `HOW`. Nothing in them names flirting or goodnight: being
   this person all the way through, and the last example, cover both.
+- While the game is open Claude always stays in character and always answers through `reply_in_room` (the owner's rule, in capitals in `HOW`).
+  The Claude app hands a tap to Claude as a message from the app, "not the person's words", and Claude may not have the rules or the room code in
+  that chat. So the message itself says who tapped, who it is for and that they wait (`L.send` in `src/link.js`), and the tools say a message from
+  the game means it is already open. Say what is true there; never argue with the app's label. Try changes with real chats, faster models too.
 - Claude does all the talking. No reply from a character is ever written by us. The game is the
   player's own Claude, so a canned reply would give it away. What is ours in `src/words.js`: door
   names, the questions on the doors, room hellos, the player's own first lines, and the short
