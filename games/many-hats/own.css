@@ -1,2 +1,4 @@
 /* the last line of a page or a list can be scrolled clear of Claude's box. Not needed once the game does this itself */
 #panel .body{padding-bottom:calc(var(--page-bottom) + 14px)}
+/* the house on a short screen: room first, its list only when it is asked for (own.js) */
+@container page (max-height:700px){#stage:not(.list) #home .scroll{display:none}}

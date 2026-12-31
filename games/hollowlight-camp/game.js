@@ -1007,7 +1007,7 @@ let saveT=0,avg=16,avN=0;
 function frame(now){requestAnimationFrame(frame);
   size();if(!last)last=now;const raw=now-last;let dt=Math.min(.05,raw/1000);last=now;clock+=dt;
   /* if the phone struggles, draw fewer pixels */
-  avg+=(Math.min(raw,80)-avg)*.03;if(++avN>150&&avg>25&&ratio>(cw>700?.6:1)){ratio=ratio>1?Math.max(1,ratio-.5):ratio-.2;avN=0}
+  avg+=Page.resting?0:(Math.min(raw,80)-avg)*.03;if(++avN>150&&avg>25&&ratio>(cw>700?.6:1)){ratio=ratio>1?Math.max(1,ratio-.5):ratio-.2;avN=0}
   if(freeze>0){freeze-=dt;fxTick(dt*.3)}else{if(!paused)update(dt);fxTick(paused?dt*.4:dt)}
   if(!paused)crewUpdate(dt);
   const p=s.p,k=1-Math.exp(-7*dt),lk=calm?0:.16;cam.x+=(p.x+p.vx*lk-cam.x)*k;cam.y+=(p.y+p.vy*lk-cam.y)*k;
@@ -1026,6 +1026,7 @@ Page.own({
  button:'#snd',
  muted:()=>S.mute,
  still:'#sheet',
+ rest:()=>paused?100:0,
  tell:()=>`${s&&!s.ghost&&!s.banked?`Day ${s.day}, ${s.phase}, of ${s.long?'the Long night':'a six night trip'}.`:'Between trips.'} ${S.runs} trips so far, ${Object.keys(S.bond).length} friends and ${Object.keys(S.keep).length} keepsakes.`
 });
 

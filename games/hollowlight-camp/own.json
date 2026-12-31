@@ -8,7 +8,8 @@
  "uses": [
   "save",
   "S",
-  "s"
+  "s",
+  "paused"
  ],
  "patches": [
   {
@@ -20,6 +21,11 @@
    "find": "<button class=\"big\" id=\"ca\">Spend sparks</button><button class=\"alt\" style=\"flex:none\" id=\"ag\">Play again now</button>",
    "put": "<div class=\"row\"><button class=\"big\" style=\"flex:1\" id=\"ca\">Spend sparks</button><button class=\"alt\" id=\"ag\">Play again now</button></div>",
    "why": "on a small phone Play again now lay under Claude's box: side by side both can be seen"
+  },
+  {
+   "find": "avg+=(Math.min(raw,80)-avg)*.03;",
+   "put": "avg+=Page.resting?0:(Math.min(raw,80)-avg)*.03;",
+   "why": "behind an open menu frames are few on purpose, and the picture must not get less sharp for it"
   }
  ]
 }

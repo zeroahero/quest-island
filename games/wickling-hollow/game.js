@@ -966,6 +966,7 @@ Page.own({
  button:'#mute',
  muted:()=>S.mute,
  still:()=>view==='map'||view==='home'&&!arr||['sheet','res'].some(i=>!$(i).hidden),
+ rest:()=>!$('sheet').hidden?48:0,
  tell:()=>`${S.cr.length} creatures at home, ${Object.keys(S.book).length} kinds found, ${S.hatched} eggs hatched.`
 });
 

@@ -15,7 +15,8 @@
   "AREAS",
   "foe",
   "endT",
-  "result"
+  "result",
+  "ui"
  ],
  "clear": "both",
  "patches": [

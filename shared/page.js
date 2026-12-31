@@ -8,6 +8,7 @@
 //   quick      true for a game played to a beat: a touch just above Claude's box counts at once, not when the finger lifts
 //   mirror     true when a wide screen should show the mirror image beside the picture, not its edge drawn on
 //   back()     they are back after being away: a breath before it goes on
+//   rest()     how many thousandths of a second a frame may take now: 100 behind an open menu, 0 or nothing while anything moves that matters
 //   play()     the big play button was tapped                 if the game waits for something
 //   tell()     one or two lines for Claude on how it is going
 const Page=(()=>{
@@ -39,9 +40,13 @@ const listen=(o,add,drop)=>{const kept=new Map();return [(k,f,x)=>{if(!f)return;
   if(!kept.has(f))kept.set(f,{});kept.get(f)[k]=g;add(k,g,x)},(k,f,x)=>{ears[k]?.delete(f);const g=kept.get(f)?.[k];if(g)drop(k,g,x)}]};
 [w.addEventListener,w.removeEventListener]=listen(w,w.addEventListener,w.removeEventListener);[d.addEventListener,d.removeEventListener]=listen(d,d.addEventListener,d.removeEventListener);
 addEventListener=w.addEventListener;removeEventListener=w.removeEventListener;
-/* the frame it waits for is remembered, so a paused game can draw itself once more when the phone turns */
-const raf=w.requestAnimationFrame,unraf=w.cancelAnimationFrame;requestAnimationFrame=w.requestAnimationFrame=f=>{const k=raf(t=>{calls.delete(k);f(t);if(!(++tick%6))spread()});calls.set(k,f);return k};cancelAnimationFrame=w.cancelAnimationFrame=k=>{calls.delete(k);unraf(k)};
-const redraw=()=>{for(const [k,f] of [...calls]){cancelAnimationFrame(k);try{f(performance.now())}catch(e){console.error(e)}}spread()};
+/* the frame it waits for is remembered, so a paused game can draw itself once more when the phone turns.
+   While a menu lies over the picture and nobody touches anything (rest() in own.js), frames come a few times a second instead of sixty: a phone stays cool. A touch or a key ends that at once */
+const raf=w.requestAnimationFrame,unraf=w.cancelAnimationFrame,wait=w.setTimeout,unwait=w.clearTimeout;let nth=0,ran=0,touched=0,resting=0;
+const turn=k=>{const c=calls.get(k);if(!c)return;c.r=raf(t=>{const c=calls.get(k);if(!c)return;if(t!==ran){resting=t-touched>1500&&+own.rest?.()||0;const left=resting-(t-ran)-8;if(left>0){c.z=wait(()=>{c.z=0;turn(k)},left);return}}calls.delete(k);ran=t;c.f(t);if(!(++tick%(resting?3:6)))spread()})};
+requestAnimationFrame=w.requestAnimationFrame=f=>{const k=++nth;calls.set(k,{f});turn(k);return k};cancelAnimationFrame=w.cancelAnimationFrame=k=>{const c=calls.get(k);if(c){unraf(c.r);unwait(c.z);calls.delete(k)}};
+for(const k of ['pointerdown','pointermove','keydown'])w.addEventListener(k,()=>{touched=performance.now();if(resting)for(const [k,c] of calls)if(c.z){unwait(c.z);c.z=0;turn(k)}},{capture:true,passive:true});
+const redraw=()=>{for(const [k,c] of [...calls]){cancelAnimationFrame(k);try{c.f(performance.now())}catch(e){console.error(e)}}spread()};
 /* all its sound goes through one tap. While sound is off it is shut, and asleep */
 const Real=w.AudioContext;if(Real)AudioContext=webkitAudioContext=w.AudioContext=w.webkitAudioContext=class extends Real{
  constructor(...a){super(...a);this.tap=this.createGain();this.tap.gain.value=off?0:1;this.tap.connect(super.destination);songs.add(this);if(off)super.suspend().catch(()=>{})}
@@ -62,7 +67,7 @@ const hear=m=>{const o=say.lastChild;o.replaceChildren(...String(m.text).split(/
 
 const seen=s=>[...root.querySelectorAll(s)].some(e=>e.checkVisibility?.({visibilityProperty:true})??e.offsetParent!==null);
 measure();
-return {get innerWidth(){return W},get innerHeight(){return H},/* how much of its top Claude's buttons cover, for words a game draws there itself */get top(){return top},/* and how much of its bottom, the strip for the swipe included */get low(){return low},root,
+return {/* frames are few now because nothing happens, not because the phone is slow */get resting(){return resting>0},get innerWidth(){return W},get innerHeight(){return H},/* how much of its top Claude's buttons cover, for words a game draws there itself */get top(){return top},/* and how much of its bottom, the strip for the swipe included */get low(){return low},root,
  own(o){own=o;for(const k of ['save','muted'])if(typeof o[k]!=='function')throw Error('own.js needs '+k+'()');if(!button())throw Error('own.js: there is no sound button at '+o.button);was=!!o.muted();
   window.Game={
    start(h){host=h;let n=0;/* the second frame has everything in it */const f=()=>++n<3?raf(f):host.ready();raf(f)},
