@@ -1,0 +1,13 @@
+{
+ "name": "game-18",
+ "round": 4,
+ "made": "2026-12-31T12:07:38Z",
+ "reviewers": [
+  "break-game26",
+  "code-game26",
+  "visual-game26"
+ ],
+ "note": "Stand Perfectly Still: a new game, reviewed for the first time. Base and change.diff mean nothing in this round.",
+ "sent": "dfce0c3584ed3ab7ad4b42e930030ef106ee61da28bed3c788ae16419342f85c",
+ "changed_but_not_text": []
+}
