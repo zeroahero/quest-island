@@ -1,0 +1,69 @@
+{
+ "reviewer": "visual-game20",
+ "summary": "Reviewed Exit, Pursued by a Rook across the author's seven staged pictures and live captures via look.py on phone (390x844) and laptop (1280x800), covering First Rehearsal (all four stars, selection, legal moves, capture banner, wrong-move feedback, prompter hint, and Bravo! victory), Scene 2 (draft tray, speech bubble, active match with threat arrow and undo HUD), and Playbill (Scenes, Cast, and Wardrobe). Did not reach a live defeat/retry screen, live 360x640 viewport (look.py only exposes 390x844 and 1280x800; 360x640 was inspected via author picture staged-4.png), or later acts beyond Act One Scene 2 (inspected via staged-2 through staged-7).",
+ "notes": "Three changes that would lift the look the most: (1) Give the stage pieces slightly shorter proportions or a slightly steeper board pitch so front-rank pieces stop obscuring the bases and torsos of pieces directly behind them, and draw status/warning badges above piece silhouettes. (2) Integrate the top HUD bar into the proscenium arch (or remove/reposition the hanging stage lamps behind the rival pill and speech bubble) and adjust the laptop backdrop framing so the window, moon, and props aren't cropped by the top valence. (3) Add clear board-side placement/swap highlights when a cast-tray card is selected, replace the native OS lock emoji in the Playbill with a custom ink-drawn padlock, and brighten floating clap popups (+12/+10) so celebratory numbers pop cleanly over dark backgrounds.\n\nScreens seen live (390x844 phone & 1280x800 laptop): First Rehearsal Stars 1–4, piece selection and legal-move dots, Yes!/Bravo! capture banners, wrong-move speech bubble, Prompter hand hint, Bravo! victory modal (phone & laptop), Scene 2 opening with draft tray and rival speech bubble, Scene 2 active match with check threat arrow and Undo/Claps/Prompter bar, and Playbill (Scenes pages 1–2, updated Scenes with roses, Cast, and Wardrobe). Screens seen only in author-provided pictures: 360x640 small-phone match with exit door and turntable (staged-4.png), spotlight bonus overlay (staged-3.png), trapdoor warning badges on laptop (staged-5.png, where the Ghost's halo clips the warning triangle), Act One victory with hat drop (staged-6.png), and the crowded finale curtain-call scene (staged-7.png). Screens not seen: live defeat/loss modal, hat-wearing/wardrobe-equipped stage view, and live gameplay in Acts 2+.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "visual-game20-1.png",
+   "line": null,
+   "title": "Selected cast-tray piece gives no visual affordance on the board",
+   "scenario": "Bottom tray (Queen card highlighted in yellow) and the 5x5 stage board above it in Scene 2 ('A game after tea') on 390x844 phone, reached right after winning First Rehearsal and tapping 'A game after tea', then tapping the Queen card. Selecting the Queen lifts and tints her card, but no squares or pieces on the board highlight to show where she can be placed or swapped, and nothing explains the red dot pips; tapping empty back-row squares does nothing and making a board move dismisses the tray entirely, leaving players unsure how to use the tray.",
+   "pictures": [
+    "visual-game20-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-game20-2.png",
+   "line": null,
+   "title": "Tall front-rank pieces obscure pieces directly behind them on the same file",
+   "scenario": "Column 2 in First Rehearsal Star 4 (visual-game20-2.png, where the red Rook's battlements hide the lower two-thirds and blue base of the enemy Knight behind it) and columns 3–4 in Scene 2 (visual-game20-3.png, where the red King and Rook cover most of the Stagehands behind them), on 390x844 phone. Because upright cutouts are tall relative to the foreshortened board rows, vertically adjacent pieces stack tightly enough to hide bases and body silhouettes, slowing tactical reading at a glance.",
+   "pictures": [
+    "visual-game20-2.png",
+    "visual-game20-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-game20-4.png",
+   "line": null,
+   "title": "Top HUD pill and rival speech bubble collide with the hanging stage lamps",
+   "scenario": "Top center of the screen in Scene 2 on 390x844 phone (visual-game20-4.png) and First Rehearsal on 1280x800 laptop (visual-game20-5.png). The rival/goal pill sits directly over the middle hanging lamp(s) so only the bottom trapezoid pokes out beneath the pill, and on phone the rival's speech bubble ('I only came for the biscuits.') overlaps the two flanking lampshades at its upper corners; on laptop the Playbill and Sound buttons also sit directly on top of the proscenium column capitals. This makes the top HUD feel pasted over the stage art rather than built into the theatre frame.",
+   "pictures": [
+    "visual-game20-4.png",
+    "visual-game20-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-game20-5.png",
+   "line": null,
+   "title": "Laptop backdrop is cropped at the top, slicing off the window, moon, and wall props",
+   "scenario": "Upper stage backdrop immediately below the red top curtain valence on 1280x800 laptop (visual-game20-5.png), reached on opening the game. Unlike on 390x844 phone where the night window, full moon, cup shelf, and framed picture sit cleanly inside the proscenium, the laptop framing cuts off the top half of the window (hiding the moon completely) and slices the tops off the cups on the left shelf and the green frame on the right, making the desktop set look unintentionally clipped.",
+   "pictures": [
+    "visual-game20-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-game20-6.png",
+   "line": null,
+   "title": "Floating clap-bonus text (+12) has low contrast against dark stage areas",
+   "scenario": "Upper-center stage directly over the blue night window immediately after capturing the King in First Rehearsal Star 1 on 390x844 phone (visual-game20-6.png). The '+12' popup uses dark grey-brown numerals with a thin outline, reading as muddy and subdued over the blue window (the same issue appears on '+10' at the spotlight edge in staged-3.png), dampening the visual reward of a capture.",
+   "pictures": [
+    "visual-game20-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-game20-7.png",
+   "line": null,
+   "title": "Native OS lock emoji clashes with the paper-theatre art style and Wardrobe tab is tight on phone",
+   "scenario": "Inside the Playbill modal on 390x844 phone (visual-game20-7.png), reached by tapping the top-left Playbill button. The five locked scene cards render a glossy orange/blue system lock emoji that clashes with the flat ink-and-cream hand-drawn illustrations used everywhere else, and the 'Wardrobe' tab label nearly touches the left and right borders of its 93px button.",
+   "pictures": [
+    "visual-game20-7.png"
+   ]
+  }
+ ]
+}

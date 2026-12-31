@@ -1,0 +1,69 @@
+{
+ "reviewer": "code-game20",
+ "summary": "Read all 764 lines of game/index.html (both the SIM rules block and the rendering, audio, save, and input code) and verified all 39 scenes and puzzle solutions in Node.js against SIM. Ignored base/ and change.diff per the brief, and did not inspect pictures/ or tools/look.py.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 591,
+   "title": "Opening the Playbill and reloading, backgrounding, muting, or changing wardrobe wipes the scene in progress",
+   "scenario": "Start any fight or puzzle, make a few moves, and tap the Playbill button (#menu), which sets mode='menu' (line 707). While the Playbill is open, reload the page, switch apps/tabs (triggering pagehide/visibilitychange -> keep() -> save(), lines 749-750), toggle sound (setMute(), line 752), or change/buy a dress or hat (line 714). Because save() sets meta.live = freeze() and freeze() returns null whenever mode !== 'play' (line 591), the saved in-progress board is overwritten with null. Reloading then loses the match in progress and restarts the scene from move 0."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 744,
+   "title": "Keyboard board controls fail whenever a HUD or bench button has focus, preventing keyboard bench swaps",
+   "scenario": "Click or Tab to any persistent button (#hint, #undo, #snd, #menu, or a #bench actor button), then use Arrow keys to move the white board cursor (cur) onto a piece or target square and press Enter or Space. Pressing Arrow keys does not blur document.activeElement, and Enter/Space on the board is gated on document.activeElement === document.body (line 744). Instead of selecting or moving on the board, Enter/Space re-clicks the focused button. For a keyboard-only player, selecting a bench actor via Tab+Enter and arrowing to a glowing stage slot cannot complete the swap because Enter re-clicks and deselects the bench button."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 272,
+   "title": "Scene 24 ('The singer auditions') repeats its first puzzle as its third puzzle",
+   "scenario": "Play Scene 24 ('The singer auditions'), defined as b:[['D',0],['D',2],['D',5]] (line 272). PUZ.D (line 229) only contains 5 puzzles (indices 0-4), so beatOf() wraps index 5 via e[1] % PUZ[e[0]].length (line 294) to index 0. After solving beat 1 and beat 2, the player is given the exact same board from beat 1 again for beat 3."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 128,
+   "title": "Trapdoor countdown dots and wobble warning show the wrong timing in Scene 35 ('Two hats and a bear')",
+   "scenario": "Play Scene 35 ('Two hats and a bear', line 284), which has both doors:[11,18] (4-move cycle) and tom:[12,17] (6-move cycle). until(s) (line 128) checks C.tom before C.doors and always returns 6 - n%6, which drawFloor() (lines 501-502) uses for both the tomato and the trapdoors. At n=3 (one move before trapdoors open at n=4), until(s) returns 3 so the trapdoors show 3 gold dots and do not wobble right before opening; conversely at counts like n=17 they wobble with 3 moves still remaining."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 651,
+   "title": "Move risk warning misses opening trapdoors, tomatoes, waves, and turntable moves on the previewed turn",
+   "scenario": "In a fight with trapdoors, tomatoes, waves, or the turntable, tap one of your actors on the move right before the stage triggers. choose() (line 651) computes me = o.r.b[c] > 0 ? c : i and checks takers(o.r, me). If moving to square c drops the actor into an opening trapdoor or gets it hit by a tomato on that move, o.r.b[c] is 0 so me falls back to the empty origin square i and shows no risk triangle for an immediately fatal move. If a wave or turntable shifts the actor from c to another square, risk checks the wrong square and fails to warn when the actual landing square is under attack."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 669,
+   "title": "Taking a rival Lead's first hat triggers the full 'Curtain!' win fanfare after the rival has already respawned",
+   "scenario": "In any 'second hat' fight (Scenes 11, 35, 38, or a 'hats' tour town), capture the rival Lead for the first time. verdictOn() (line 189) rates the move as {k:'mate', size:5} before settle() calls hat() (line 319) to respawn the Lead. act() (line 669) runs playback(ev) first—so the Lead pops back up and says 'Ha! I brought a second hat.'—and then runs show(j, t, you, foreseen) (line 678), which darkens the stage, plays the drumroll and size-5 fanfare, rains 70 confetti and 22 roses, flashes 'Curtain!' or 'Bring the house down!' while the fight continues, and increments the 'Houses brought down' stat."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 96,
+   "title": "Understudy can swap onto an open trapdoor with the Lead and stand over the hole without falling",
+   "scenario": "In a trapdoor scene (e.g. Scene 11 or 35), place your Lead on a trapdoor square so it survives when trapdoors open (stage(), line 122 skips Leads). While holesOpen(s) is true, swap your Understudy with your Lead. gen() for UNDER (line 96) does not check free(c) on swaps, and stage() only drops pieces when n%4===0, so the Understudy lands on the open trapdoor and floats over the open black pit (drawFloor(), line 501 opens the doors visually once the Lead leaves) without falling."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 660,
+   "title": "Vertical feed swipe starting on a board piece clears an active bench selection instead of restoring it",
+   "scenario": "At the start of a fight with the bench open, tap an actor on the bench so its valid stage slots light up. Then start a vertical swipe (feed scroll gesture) with your finger landing on one of your non-slot pieces on the board (such as the Lead or a Stagehand). down() (line 657) clears bench.k and redraws the bench while storing bk in press (line 656), but letGo() (line 660) never restores p.bk, p.can0, or the bench highlight when cancelling the touch."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 101,
+   "title": "Bear charge that takes both rival Leads at once in a 'twins' fight is blocked if your Lead is in check",
+   "scenario": "In a two-Lead fight where you have the Bear (Act One, or replaying Scene 5 after unlocking Bear), if your Lead is in check and your Bear is lined up to charge through both rival Leads in a single move, gen() (line 101) only sets WIN when hit && last (where last is leads(b,-t)===1). Because WIN is not set, legal() (line 130) tests !falls(r,-t) and rejects the immediately winning move."
+  }
+ ]
+}

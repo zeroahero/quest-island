@@ -1,0 +1,78 @@
+{
+ "reviewer": "break-game20",
+ "summary": "Played Exit, Pursued by a Rook on upright phone (Chromium and WebKit) and laptop (mouse and keyboard), completing Scene 1 (First rehearsal, all 4 puzzles), playing into Scene 2 (A game after tea) against Gran Button, and inspecting Playbill (Scenes, Cast, Wardrobe), Prompter, Undo, Sound, reload, leave/return, and viewport switching. Did not reach Scenes 3–6 of The Kitchen Table, later rivals/acts (such as Baron Grabbit at The Drop Inn), or purchasing Wardrobe costumes.",
+ "notes": "1. Opening screen (phone, no text): Saw a wooden checkerboard puppet stage with a red rook, a frightened teal king, and an animated white gloved hand pointing at the red rook; immediately assumed I should tap the red rook and capture the teal king. 2. Tapping the red rook lit it up in yellow and put a red target ring under the teal king; tapping the teal king captured it directly ('Bravo! +12', first star filled, audience clapped) — this was the first moment I felt I had done well. 3. Puzzle 2 added a knight and pawns and was still a one-move king capture, which felt clear. 4. Puzzle 3 was the first moment I was unsure: nothing could capture the teal king in one move, so I had to deduce that the goal had shifted to checkmate, and when I selected the red rook at row 3 col 4 its tall puppet body completely hid the yellow move dot on the winning square directly behind it (row 2 col 4). 5. Puzzle 4 similarly had the red rook nearly covering the teal knight behind it; solving it finished Scene 1 ('Bravo!', +68 claps, hat drop), though the third rose ('No hints') filled in last after a short animation pause, briefly making me wonder if I had missed it.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "break-game20-1.png",
+   "line": null,
+   "title": "Keyboard play gets trapped on HUD buttons with no keyboard way back to the board",
+   "scenario": "On laptop (1280x800), press Tab (or open Playbill and close it with Escape, or click Sound / Ask the prompter). Then try to play the board with keys: press ArrowUp to move the board cursor onto the red rook, and press Enter or Space. Saw: the white-and-black board cursor moves around the board, but browser focus stays stuck on the HUD button (Playbill, Sound, or Ask the prompter), so Enter/Space activates the HUD button (re-opening Playbill, toggling sound, or firing a hint) instead of selecting or moving the piece. Pressing Tab only cycles between the HUD buttons and never returns focus to the board, trapping a keyboard-only player until they click the canvas with a mouse. Expected: moving the board cursor with arrow keys or closing Playbill with Escape should blur HUD buttons so Enter/Space acts on the board, or Tab should include the board.",
+   "pictures": [
+    "break-game20-1.png",
+    "break-game20-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-game20-3.png",
+   "line": null,
+   "title": "Pre-match bench cards give no explanation, no swap-target highlights, and let you select an unusable Queen with zero feedback",
+   "scenario": "Finish Scene 1 to enter Scene 2 ('A game after tea') on phone or laptop. Before moving on the board, tap the Queen (•••) card at the bottom, then tap empty back-rank squares, your Rook, or your Knight; then tap Bishop (•) and tap your Knight; then make any board move. Saw: tapping Queen or Bishop highlights the card in yellow, but nothing on the board highlights to show these are pre-match swap cards or which pieces are valid swap targets. Queen (•••) can be selected with no error, yet cannot be swapped onto any piece or square (tapping Rook or Knight silently deselects Queen and selects that piece to move instead). Making a single board move makes both cards disappear without explanation. Expected: valid swap targets should highlight on the board when a bench card is selected, an unswappable piece should appear disabled or explain why it cannot be placed, and the pre-first-move swap rule should be communicated.",
+   "pictures": [
+    "break-game20-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-game20-4.png",
+   "line": null,
+   "title": "Stale prompter hint hand persists on the board after Undo in a match",
+   "scenario": "In Scene 2 ('A game after tea'), make one move (e.g., advance the left red pawn) and wait for Gran Button to reply. Tap 'Ask the prompter' (bottom-right) so the animated hint hand appears, then tap 'Take the move back' (Undo, bottom-left). Saw: the board undoes back to Turn 0 and restores the bench cards, but the animated hint hand from the undone turn remains on screen pointing at the old squares. Expected: undoing a move should immediately clear any active prompter hint.",
+   "pictures": [
+    "break-game20-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-game20-5.png",
+   "line": null,
+   "title": "Reloading mid-match wipes the Undo button and undo history",
+   "scenario": "In Scene 2 ('A game after tea'), make one move and wait for Gran Button to reply. Verify the 'Take the move back' (Undo) button appears at the bottom-left, then reload the page. Saw: the Turn 1 board position is restored, but the 'Take the move back' button is gone and the player can no longer undo the move. Expected: reloading an in-progress match should preserve the undo history alongside the board state.",
+   "pictures": [
+    "break-game20-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-game20-6.png",
+   "line": null,
+   "title": "Rival speech bubble overlaps the scene title banner on laptop",
+   "scenario": "Complete Scene 1 ('First rehearsal') on a laptop (1280x800) and select 'A game after tea' to enter Scene 2. Saw: Gran Button's speech bubble ('I only came for the biscuits.') renders directly over the top half of the 'A game after tea' title banner, clipping the title text. Expected: the speech bubble and scene title banner should not overlap.",
+   "pictures": [
+    "break-game20-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-game20-7.png",
+   "line": null,
+   "title": "Dragging pieces does not work even though the tutorial hand slides continuously from piece to target",
+   "scenario": "On Scene 1, Puzzle 1 (on phone or laptop), watch the animated gloved hand glide from the red rook to the teal king, then try dragging/swiping the red rook directly onto the teal king with a finger or mouse. Saw: the rook is neither selected nor moved; only tap-to-select followed by tap-to-move works. Expected: either drag-and-drop should be supported for moving pieces, or the tutorial hand should clearly indicate two discrete taps.",
+   "pictures": [
+    "break-game20-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-game20-8.png",
+   "line": null,
+   "title": "Tall puppets hide move dots and enemy pieces on the square directly behind them",
+   "scenario": "In Scene 1, Puzzle 3 (phone), tap the red rook at row 3 col 4 to view its legal moves; also inspect Puzzle 4 where the red rook at row 2 col 2 stands in front of the teal knight at row 1 col 2. Saw: in Puzzle 3, the red rook's tall sprite completely covers the yellow move dot on row 2 col 4 (the winning checkmate square), making it look as if only row 1 col 4 is reachable above it; in Puzzle 4, the teal knight is nearly hidden behind the red rook's crown. Expected: legal move highlights should remain visible even behind tall pieces, and pieces in the row behind a rook should remain clearly readable.",
+   "pictures": [
+    "break-game20-8.png"
+   ]
+  }
+ ]
+}
