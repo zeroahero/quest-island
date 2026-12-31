@@ -1,0 +1,13 @@
+{
+ "reviewer": "code",
+ "summary": "All 7 round-1 findings are gone (1: req[0].on=1 set in fresh(); 2: BR.dart now checks f.mo==='go' before f.bt<=0; 3: win() uses grade(frac)>1; 4: legCard() calls sail(k+1) before queuing say(7,...); 5: longNext() slices by m.open; 6: render() calls skyThumbs() for map; 7: size() resizes #fin). Checked the entire change.diff, pointercancel/pause/rest handling, and menu pagination/card sizing in round-2/game/index.html; did not inspect pictures/ or run the game in a browser.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 903,
+   "title": "Winding sound keeps playing while a reel is paused in rest state",
+   "scenario": "During an active reel (s.ph === 'fight', f.st === 'go') while the hoop is on the catch (f.on === true), if the touch is taken away (pointercancel, lostpointercapture, window blur, or returning from a tab switch/pause), drop() sets rest = true so step() freezes and waits for the next touch. However, the winding-sound block in tick() at line 903 does not check !rest, so SND.wind() keeps firing ~10 times per second continuously until the player touches the screen to resume."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Round 2 check across all 8 new staged shots and live upright phone (390x844) and laptop (1280x800) sessions. Old findings status: (1) phone tab clipping — GONE; (2) sky/weather banner overlap & contrast — PARTIALLY FIXED (now below the bar/bubble on phone, but still very low-contrast over sky props and slightly touching the reeling bar on laptop); (3) kite covered by bubbles/bar — FIXED on laptop and on phone launch (temporary phone bubbles still cover it as noted); (4) 1px dark bounding-box seams on underwater silhouettes — GONE; (5) missing backdrop dim on Catch and 'What now?' modals — GONE; (6) faint white postage-stamp edges on cream cards — GONE; (7) no title screen / narrow laptop top HUD — unchanged by design; (8) clipped bottom rows in scrollable menus — GONE (replaced by paged menus). Did not check Gear Lines/Baits/Charms on phone (checked on laptop), Gear Baits/Boat page 2 on laptop, populated Letters, rare-mark catch cards, boss victory cards, or post-choice endings.",
+ "notes": "Judgment of the two new features:\n- Hand-only opening: Works very well on both phone (390x844) and laptop (1280x800). The bold-outlined cream hand fits the game's storybook illustration style, reads immediately for cast, bite, and reeling (with pulsing rings beside the hoop during reeling), and keeps the kite completely unobstructed on launch.\n- Paged menus: A clear upgrade over scrolling. All 6 Gear tabs and all 8 Album tabs fit cleanly on both phone and laptop, the '< 1 / 2 >' footer controls are crisp and easy to tap, and nothing clips mid-row against the bottom border. Checked across Stamp Album (p1/p2 on phone and laptop), Gear (Winding, Rods p1/p2, Boat on phone; Winding, Rods, Lines, Baits, Charms, Boat on laptop), Letters (empty on phone), and Chart (p1/p2 on phone and laptop). Only blemish is phone Stamp Album splitting the 'Rare marks' list across pages 1 and 2, leaving page 2 without a section heading.\n\nNot checked: Gear Lines, Baits, and Charms tabs on phone (checked on laptop); page 2 of Gear Baits and Gear Boat on laptop; populated Letters; Rare Mark catch cards; Boss victory/hour-recovered modals; live skies 2-8; post-choice ending screens.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "Sky/weather condition banner during reeling (staged-8, staged-2, staged-1)",
+   "line": null,
+   "title": "Sky/weather condition text remains very low-contrast over busy sky props and still touches the reeling bar on laptop",
+   "scenario": "In the upper-center sky of staged-8.png (visual-look-1.png, laptop), the top of 'Daytime' still touches the bottom edge of the striped reeling progress bar while 'Daytime / Gusts' sits directly behind the blue shirt on the clothesline. In staged-2.png (visual-look-2.png, phone), 'Daytime / Mail winds' sits below the bar now but is drawn in very faint pale grey on pale blue sky, barely readable. In staged-1.png (visual-look-3.png, phone), 'Daytime / Upside down' sits in translucent grey directly over an upside-down house and yellow cloud. To see it, reel a catch during special sky conditions. Players can still miss or squint at active sky/weather modifiers.",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png",
+    "visual-look-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Stamp Album pages 1 and 2 (phone 390x844)",
+   "line": null,
+   "title": "Phone Stamp Album pagination splits the 'Rare marks' section across pages, leaving page 2 with no heading",
+   "scenario": "Open Stamp Album on upright phone (390x844): page 1 (visual-look-4.png) shows all 6 stamps plus the 'Rare marks' heading and the first two entries ('Whopper', 'Sunlit'), then tapping '>' to page 2 (visual-look-5.png) opens abruptly with 'Polka-dotted' and 'Tuesday-touched' with no 'Rare marks' heading above them and ~75% blank cream space below. (On laptop 1280x800, page 1 ends after the stamp legend and page 2 cleanly holds the entire 'Rare marks' section.) Keeping the whole 'Rare marks' block together on page 2 on phone would make both pages read cleanly.",
+   "pictures": [
+    "visual-look-4.png",
+    "visual-look-5.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Tuesday boss reeling hoop (staged-4)",
+   "line": null,
+   "title": "Reeling hoop around Tuesday renders as an open bottom arc with abrupt cut ends",
+   "scenario": "In the lower-right water of staged-4.png (visual-look-6.png), the striped reeling hoop around Tuesday only draws its bottom half-arc, ending abruptly on Tuesday's face and tail with no upper ring or back-arc visible behind the whale. Compared to normal catches (where the full closed hoop ring is clearly readable), this makes the hoop look partially clipped or broken during the game's climactic reel.",
+   "pictures": [
+    "visual-look-6.png"
+   ]
+  }
+ ]
+}
