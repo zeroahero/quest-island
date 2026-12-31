@@ -1,6 +1,6 @@
 READY
 
-Where it stands on 31 December 2026: finished by its builder, with new controls that never use a stroke up or down. Replayed by the bots to the ending. The outside review comes next.
+Where it stands on 31 December 2026: finished by its builder, with new controls that never use a stroke up or down. Replayed by the bots to the ending. Reviewed from outside twice, and every finding is dealt with. A person still has to play it on a real phone and listen to it.
 
 # Flop Works (game-16)
 
