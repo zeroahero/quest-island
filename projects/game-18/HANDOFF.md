@@ -2,31 +2,77 @@ NOT READY
 
 # The Empty Plinth (game-18)
 
-Park statues brawl at midnight for the empty plinth.
+Park statues brawl for the best spot.
 
-**How it plays:** drag to move, tap to strike in a chain, flick to dash, hold to guard, with a special button and a meter that makes you a giant. Keys: arrows, J, K, L, I, U.
+**How it plays:** tap to strike (the statue rushes in by itself), flick sideways to dash or to smash a popped-up foe through the wall, hold to guard, drag sideways to run, one button for the special and one to turn giant. Keys: left and right, Space, K, L, I, U, Esc.
 
-**In it:** statues to play, park places that break, many kinds of foe, bosses, upgrades between bouts, tricks to learn, finds to wear, an ending at dawn and harder nights after it.
+**In it:** 10 statues, 7 places that break, 15 kinds of foe, 6 bosses, 28 bouts, 24 carvings, 16 finds, 30 tricks, an ending at dawn, harder nights with 6 twists, and an endless lawn.
 
-## Where it stands on 31 December 2026
+## Run it and test it
 
-Playable. The builder was stopped while testing. The newest changes (words when leaving an endless run, a flag for blocked storage) were not replayed.
+- Open `projects/game-18/game/index.html` in a browser. Nothing to install, and nothing comes from the internet.
+- Quick check: `node projects/game-18/test/check.mjs`
+- Then play it by hand: a fresh start at 390 x 844 and at 1280 x 800, a reload in the middle, and the sound button.
 
 ## Who has looked at it
 
-- Only the builder's bots, on the page itself. The last two plays had no ending when they were stopped: at 390 x 844 after 19 wins and 6 losses, at 1280 x 800 after 11 wins and none lost. A picture from an earlier version shows the ending being reached at phone size.
-- After the stop: the page opened, took drags and reloaded at 390 x 844 and 1280 x 800 with no page errors.
+- Only the builder's bots and pictures so far. Gemini has not seen it yet, and nobody has played it on a real phone or listened to its sound.
 
-Nobody has played it on a real phone or listened to its sound. Gemini has been sent nothing yet.
+## How hard it is
 
-## Left to do
+Forty whole nights, ten by each kind of simulated player, every one reached the ending:
 
-1. Play this version through to the ending at 390 x 844 and 1280 x 800, and partly at 360 x 640.
-2. Measure win rates and the time to the ending for careless, average and skilled players, and write them down.
-3. Check that test/check.mjs is complete, write README.md with the real counts, and take the staged pictures.
+| Player | Time to the ending | Bouts lost | Longest wait for a reward |
+| --- | --- | --- | --- |
+| Skilled | 28 to 34 minutes | 0 to 4 | 3 minutes |
+| Average | 32 to 47 minutes | 3 to 13 | 3 minutes |
+| Careless | 43 to 64 minutes | 12 to 32 | 5 minutes |
+| Only ever taps | 40 to 81 minutes | 11 to 47 | 11 minutes |
 
-## Notes for whoever goes on
+After every loss from the second in a row on, the next try gives 16% more health and 6% harder hits, up to 20 steps. The game says so each time. Without the harder hits a player who only taps could lose to the last boss for ever.
 
-- `game/index.html` is one file: style, markup, one closed function. The rules are between `/* SIM` and `/* END SIM */` and run alone in Node.
-- Saved under `empty-plinth-1` by `save()`; `mend()` repairs a loaded save.
-- `pause()` and `resume()` are there.
+## What is still weak or broken
+
+- Never tried on a real phone or by ear.
+- Somebody who only taps can need several tries at the last bosses.
+- Leaving or reloading in the middle of a bout starts that bout again. Everything else is kept.
+- On a screen as short as 560 points some panels do not fit. 360 x 640 with the app's own bars does.
+
+## What must not change
+
+- The save key, `v: 1`, the ids of statues, carvings, finds and tricks, and the order of the 28 bouts: saves refer to them.
+- No up or down input and no scrolling, anywhere. Long panels are split into pages (`pages`, `flip`). Moving nearer or further away is worked out by the rules (`danger`, `lean`, `slant`).
+- A finger that turns into an up or down swipe is let go at once, and a guard it held stays up for a moment so that nothing is lost (`held`).
+- It opens in the fight. For somebody coming back it waits for the first touch (`S.wait`).
+- The first-time hints are pictures of a finger or a key, never sentences (`show`, `hint`).
+- The sound and pause buttons act on `click`, not on the finger coming down.
+- Odds and percentages shown are the real ones. Change text and numbers together.
+- It always says that the computer plays the others.
+
+## Notes for moving it into the app
+
+One HTML file: styles, markup, then one script inside a single function, so nothing is global. No libraries, images or network.
+
+- It came through `games/bring.mjs` in a trial, untouched by hand, and passed the feed's own tests for it at phone, small phone and foldable size. Nothing of the trial is on `main`.
+- `own.js` needs `still: () => true`, because no movement up or down belongs to the game: `Page.own({save, button: '#mute', muted, still: () => true, tell: () => …})`.
+- In `own.json`, `uses` was `save`, `meta` and `NIGHT`.
+
+## Layout of the script, in order
+
+1. **Rules**, from `/* SIM` to `/* END SIM */`. No page access, seeded random, steps of 1/60 s. `freshMeta` starts a save, `cfgOf(meta)` makes a bout's settings, `start(cfg)` begins it, `step(s)` moves it on, `settle(meta, s)` pays out, `take` picks a carving, `newNight` starts the next night, `mend` repairs a loaded save. `s.p.c` is what the player asks for; `s.ev` is the list of events, and it must be emptied. `HERO`, `FOE`, `PLACE`, `NIGHT`, `TWIST`, `PERK`, `TOP` and `TRICK` hold the content.
+2. **Drawing the figures**: statues, foes and bosses, drawn in code and kept as pictures.
+3. **The view**: camera, places, props, effects, words and bars.
+4. **Sound**: `wake`, `tone`, `hiss`, `ring`, `SFX`, `music`.
+5. **Touch and keys**: `down`, `move`, `up`, `keydown`, `hands`.
+6. **Panels**: `sheet`, `pages`, `lobby`, `pending`, `over`, hints, the ending.
+7. **Size, the loop, pause and start**: `size`, `fit`, `tick(dt)`, `frame`, `pause()`, `resume()`, `boot()`.
+
+## Saving
+
+`empty-plinth-1` in `localStorage`, always in try/catch, with `v: 1`. `save()` runs after each bout, choice and purchase, on `pause()` and when the page closes. The sound setting is `meta.mute`. A damaged save is repaired or starts afresh, and the game also works with storage blocked.
+
+## Putting it away and bringing it back
+
+- `pause()` saves, shows the pause panel if a bout is on, stops the loop and suspends the sound. `resume()` starts the loop again. Both can be called twice without harm.
+- `muted()` tells whether the sound is off and `setMute(true or false)` changes it.
+- Listeners outside the game's own elements: keydown, keyup, resize, pagehide and blur on `window`, visibilitychange on `document`, change on the reduced-motion query.
