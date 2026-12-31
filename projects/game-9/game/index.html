@@ -38,7 +38,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #reveal{position:absolute;left:12px;right:12px;top:calc(142px + env(safe-area-inset-top,0px));min-height:92px;max-height:150px;background:var(--pan);border:3px solid var(--rc,var(--amber));border-radius:20px;padding:10px 14px;display:flex;gap:12px;align-items:center;animation:pop .35s cubic-bezier(.2,1.6,.4,1);cursor:pointer;box-shadow:0 0 40px -6px var(--rc,var(--amber))}
 #reveal img{width:72px;height:72px;flex:none}#reveal small{display:block;color:var(--rc,var(--amber));font-size:13px}#reveal b{font-size:20px;line-height:1.15;display:block}#reveal p{margin:2px 0 0;font-weight:400;font-size:14px;line-height:1.25}
 #info{max-width:420px;position:absolute;left:12px;right:96px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#1f2549f0;border-radius:18px;padding:10px 14px;pointer-events:none}
-#info b{font-size:17px}#info p b{font-size:14px}#info p{margin:1px 0 5px;font-weight:400;font-size:14px;color:var(--dim)}#info .c{display:flex;gap:10px;flex-wrap:wrap}#info .c span{display:flex;gap:3px;align-items:center}#info img{width:20px;height:20px}.no{color:var(--coral)}.ok{color:var(--mint)}
+#info b{font-size:17px}#info p b{font-size:14px}#info p{margin:1px 0 5px;font-weight:400;font-size:14px;color:var(--dim)}#info .c{display:flex;gap:10px;flex-wrap:wrap}#info .c span{display:flex;gap:3px;align-items:center}#info img{width:20px;height:20px}#info .c span:first-child img{margin-right:4px}.no{color:var(--coral)}.ok{color:var(--mint)}
 #rest{position:absolute;left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));min-height:48px;padding:0 16px;border-radius:16px;background:#1f2549e6;border:2px solid #4a5390}
 #flare{position:absolute;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:72px;height:72px;border-radius:50%;background:#1f2549e6;border:3px solid #4a5390;display:grid;place-items:center;align-content:center;padding:0;font-size:14px;line-height:1.1;color:var(--dim);transition:transform .1s}
 #flare small{font-size:13px;line-height:1;opacity:.75}.wide #flare{width:84px;height:84px}
@@ -89,7 +89,7 @@ const T={
   light:[0,150,170,192,214,238],            /* firelight radius when fully fed */
   grow:[0,7,50,110,190,1e9],                 /* wood needed for the next fire level */
   day1:72,day:60,night:46,bossNight:62,lastNight:80,nights:6,
-  drainDay:.5,drainNight:1.62,woodFuel:4,feed:54,camp:165,padR:126,pad:30,
+  drainDay:.5,drainNight:1.62,woodFuel:4,feed:94,camp:165,padR:126,pad:30,
   speed:152,walk:.55,bag:10,hp:3,chop:.36,reach:42,
   beam:128,cone:.44,charge:100,useHit:8,useDark:2.2,
   lastEmber:11,cap:28,flareCost:10,flareR:140,flareHit:1.5,flareWait:5
@@ -215,11 +215,13 @@ const FEAT=[
   ['trees','Fell %n {tree|trees}',[20,60,150,300,500]],['pops','Pop %n night creatures',[15,50,120,240,400]],['hush','Drive back the Hush %n {time|times}',[3,10,25,50,80]],['rescues','Bring %n lost {camper|campers} home',[1,4,8,14,20]],
   ['boxes','Open %n lost {box|boxes}',[2,7,15,30,45]],['stars','Catch %n falling {star|stars}',[1,4,8,16,25]],['lamps','Light %n old {lamp|lamps} in the ruins',[1,2,3,6,9]],['wins','See %n final {dawn|dawns}',[1,2,3,5,8]],
   ['builds','Build or improve %n {thing|things}',[3,12,30,60,100]],['fire','Grow the fire to level %n',[2,3,4,5]],['boss','Send %n big {visitor|visitors} home',[1,2,3,5,8]],['close','Escape the Hush %n {time|times}',[1,3,6,12,20]],
-  ['tops','Fully improve %n {building|buildings}',[1,4,8,15,25]],['wood','Feed the fire %n wood',[150,500,1200,2400,4000]],['relit','Bring a cold fire back %n {time|times}',[1,4,8,15,25]],['flares','Pop %n creatures with flares',[3,10,25,50,90]]];
-const FSP=[5,8,15,25,40];
+  ['tops','Fully improve %n {building|buildings}',[1,4,8,15,25]],['wood','Feed the fire %n wood',[150,500,1200,2400,4000]],['relit','Bring a cold fire back %n {time|times}',[1,4,8,15,25]],['flares','Pop %n creatures with flares',[3,10,25,50,90]],
+  ['tall','Pop %n {longshade|longshades}',[1,12,35,70,110]],['guard','Chase off %n {creature|creatures} out in the woods',[3,20,50,90,140]],['far','Fell %n {tree|trees} in the far woods',[3,30,80,150,240]],['steady','See dawn %n {time|times} with a fire that never went out',[2,8,16,26,38]],
+  ['wild','Get through %n nights of rain, fog or wind',[2,5,10,16,24]],['best','Make %n best {friend|friends}',[1,2,4,6,9]]];
+const FSP=[4,7,12,18,30];
 
 /* ---------- saved progress ---------- */
-const newSave=()=>({v:1,sp:0,runs:0,up:{},role:'camper',roles:{camper:1},with:[],bond:{},keep:{},kp:0,kr:0,foe:{},ev:{},reg:{},note:{},heart:{},c:{},feat:{},trail:1,open:1,end:0,best:0,mute:0,seen:{},longBest:0});
+const newSave=()=>({v:1,sp:0,runs:0,up:{},role:'camper',roles:{camper:1},with:[],bond:{},keep:{},kp:0,kr:0,foe:{},ev:{},reg:{},note:{},heart:{},c:{},feat:{},trail:1,open:1,end:0,fin:0,best:0,mute:0,seen:{},longBest:0});
 const plural=(t,n)=>t.replace('%n',n).replace(/\{(\w+)\|(\w+)\}/,n===1?'$1':'$2');
 const count=(s,k,n=1)=>{const S=s.m;S.c[k]=k==='fire'?Math.max(S.c[k]||0,n):(S.c[k]||0)+n;feats(s)};
 function feats(s){const S=s.m;for(const [k,txt,ns] of FEAT)for(let i=0;i<ns.length;i++){const id=k+i;if(!S.feat[id]&&(S.c[k]||0)>=ns[i]){S.feat[id]=1;S.sp+=FSP[i];say(s,'feat',{n:plural(txt,ns[i]),sp:FSP[i]})}}}
@@ -231,7 +233,7 @@ const pieces=S=>Object.keys(HEART).filter(k=>S.heart[k]).length;
 /* ---------- a run ---------- */
 /* how hard each trail really is, and how gentle the first one is: full help until the first win, a little after */
 const TLV=[0,1,1.9,2.6,3,3.3],tl=s=>TLV[s.trail]||1;
-const EZ={first:1,later:.55,drain:.08,burn:.1,ember:14,spawn:.08,last:.38};
+const EZ={first:1,later:.7,drain:.08,burn:.1,ember:15.5,spawn:.08,last:.38};
 const ez=s=>(s.ez||0)*(s.phase==='night'&&s.day>=T.nights?EZ.last:1);
 const say=(s,k,o)=>{if(s.ev.length<80)s.ev.push(Object.assign({ev:k},o))};
 function rnd(s){let t=s.rs=(s.rs+0x6D2B79F5)|0;t=Math.imul(t^t>>>15,1|t);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}
@@ -244,7 +246,7 @@ function spot(s,r0,r1,gap=0){for(let i=0;i<60;i++){const a=rnd(s)*TAU,r=Math.sqr
 
 function newRun(S,seed,long){
   const s={v:1,m:S,seed,rs:seed|0,rot:0,mode:'play',long:long?1:0,trail:long?3:S.trail,role:S.role,first:S.runs?0:1,ez:long||S.trail>1?0:S.c.wins?EZ.later:EZ.first,t:0,day:1,phase:'day',pt:T.day1,pd:T.day1,evs:['still'],ev:[],
-    fire:{lv:1,fuel:14,grow:0,out:0},st:[0,0,0],bag:[],p:{x:0,y:86,vx:0,vy:0,f:-Math.PI/2,aim:-Math.PI/2,hp:3,ch:100,inv:0,slow:0,noise:0,chop:0,on:0,heal:0},
+    fire:{lv:1,fuel:14,grow:0,out:0},st:[0,0,0],bag:[],p:{x:0,y:112,vx:0,vy:0,f:-Math.PI/2,aim:-Math.PI/2,hp:3,ch:100,inv:0,slow:0,noise:0,chop:0,on:0,heal:0},
     trees:[],items:[],box:[],lost:[],old:[],ponds:[],rocks:[],en:[],pr:[],cl:[],crew:[],follow:null,pads:{},posts:[],hush:{st:'off',x:0,y:-900,a:0,t:0,seen:0,gust:0},boss:null,
     gifts:{},offer:null,sp:0,log:{},spawn:0,starT:0,combo:0,comboT:0,tick:{},pop:0,rush:0,tut:0,used:[],stat:{faint:0,felled:0,pops:0,hush:0,resc:0,boss:0,blown:0},wind:0,hint:0};
   s.rot=rnd(s)*TAU;GRID=new Map();
@@ -316,7 +318,7 @@ function keepsake(s,g,x,y,sure){const S=s.m;S.kp++;const p=.34+.08*(S.up.charm||
   let r=0,q=rnd(s)*100;while(r<3&&(q-=KW[r])>=0)r++;if(S.kr>=6&&r<2)r=2;if(r>=2)S.kr=0;
   if(g<0)g=rnd(s)*6|0;const id=g*4+r,dup=!!S.keep[id];S.keep[id]=(S.keep[id]||0)+1;if(dup)s.sp+=2+r*3;const set=!dup&&setDone(S,g);if(set)derive(s);say(s,'keep',{id,dup,sp:2+r*3,x,y,set});return id}
 function popFoe(s,e,i,by){s.en.splice(i,1);s.stat.pops++;s.combo=s.comboT>0?s.combo+1:1;s.comboT=3.2;const gl=(e.k==='tall'?3:1)*(isEv(s,'ribbon')?2:1)+(s.combo%5===0?2:0);
-  s.st[2]+=gl;see(s,e.k);say(s,'pop',{x:e.x,y:e.y,t:e.k,c:s.combo,g:gl,by});count(s,'pops');
+  s.st[2]+=gl;see(s,e.k);say(s,'pop',{x:e.x,y:e.y,t:e.k,c:s.combo,g:gl,by});count(s,'pops');if(e.k==='tall')count(s,'tall');if(e.g)count(s,'guard');
   if(e.k==='puff')s.cl.push({x:e.x,y:e.y,t:3,r:46});if(e.k==='echo'){s.p.noise=1.2;s.hush.hx=e.x;s.hush.hy=e.y}}
 
 function endDay(s){s.phase='night';const n=s.day,i=(n-1)%6;let k=s.plan[i];if(s.long&&n>5){k=n%3===0?'boss':pick(s,['rain','fog','swarm','wind','ribbon','stars','moths'])}
@@ -329,7 +331,7 @@ function endDay(s){s.phase='night';const n=s.day,i=(n-1)%6;let k=s.plan[i];if(s.
 function newBoss(s,id){const a=rnd(s)*TAU,h=BOSS[id].hp*(1+.22*(tl(s)-1))*(s.long?1+.12*(s.day-3):1);s.boss={id,x:Math.cos(a)*420,y:Math.sin(a)*420,a,hp:h,mx:h,st:'in',t:0,q:0,carry:0,lit:0,ring:0};s.m.foe[id]=1;say(s,'boss',{id})}
 function dawn(s){
   if(s.due){s.sp+=s.due;s.due=0}
-  s.log.nights=(s.log.nights||0)+1;s.m.best=Math.max(s.m.best,s.day);if(s.long)s.m.longBest=Math.max(s.m.longBest,s.day);
+  s.log.nights=(s.log.nights||0)+1;s.m.best=Math.max(s.m.best,s.day);if(!s.outs)count(s,'steady');if(s.evs.some(e=>e==='rain'||e==='fog'||e==='wind'))count(s,'wild');if(s.long)s.m.longBest=Math.max(s.m.longBest,s.day);
   for(const e of s.en)if(!e.g)say(s,'fade',{x:e.x,y:e.y});s.en=s.en.filter(e=>e.g);giveBack(s,s.boss);s.boss=null;s.pr=[];s.hush.st='off';s.dim=1;
   s.items=s.items.filter(i=>i.k!==4);s.p.hp=Math.min(s.d.hp,s.p.hp+1);s.p.ch=s.d.ch;
   if(!s.long&&s.day>=T.nights)return win(s,0);
@@ -342,7 +344,7 @@ function offer(s){const n=s.m.up.four?4:3,o=[];const rares=Object.keys(GIFT).som
   /* when everything rare or useful is taken there is still something to choose */
   const left=Object.keys(GIFT).filter(k=>GIFT[k].r&&(s.gifts[k]||0)<GIFT[k].m&&!o.includes(k));for(const k of [...(s.dry>=2&&!o.some(k=>GIFT[k].r)?left:[]),'purse','feast','pile','tins'])if(o.length<n&&!o.includes(k))o.push(k);s.dry=o.some(k=>GIFT[k].r)?0:(s.dry||0)+1;s.offer=o}
 function takeGift(s,i){const k=s.offer&&s.offer[i];if(!k||s.mode!=='gift')return;s.gifts[k]=(s.gifts[k]||0)+1;if(k==='pile')s.st[0]+=18;if(k==='tins'){s.st[1]+=7;s.st[2]+=4}if(k==='purse')s.sp+=8;if(k==='feast'){s.p.hp=s.d.hp;s.p.ch=s.d.ch;s.p.dry=0}derive(s);if(k==='sock')s.p.hp=s.d.hp;if(k==='tank')s.p.ch=s.d.ch;s.offer=null;s.mode='play';say(s,'gift',{id:k})}
-function win(s,truth){if(s.mode==='won')return;s.mode='won';s.truth=truth;s.m.c.wins=(s.m.c.wins||0);count(s,'wins');if(truth){s.log.nights=(s.log.nights||0)+1;s.m.end=1;note(s,'truth')}if(s.trail>=s.m.open&&s.trail<5&&!s.long){s.m.open=s.trail+1;s.newTrail=1;s.m.trail=s.m.open}say(s,'won',{truth})}
+function win(s,truth){if(s.mode==='won')return;if(s.due){s.sp+=s.due;s.due=0}s.mode='won';s.truth=truth;s.m.c.wins=(s.m.c.wins||0);count(s,'wins');if(truth){s.log.nights=(s.log.nights||0)+1;s.m.end=1;s.m.fin=1;note(s,'truth')}if(s.trail>=s.m.open&&s.trail<5&&!s.long){s.m.open=s.trail+1;s.newTrail=1;s.m.trail=s.m.open}say(s,'won',{truth})}
 /* what a finished run is worth */
 function tally(s){const n=s.log.nights||0,r=[['Nights lasted',n,n*5],['Campers brought home',s.stat.resc,s.stat.resc*6],['Fire level',s.fire.lv,(s.fire.lv-1)*2],['Hush driven back',s.stat.hush,Math.min(20,s.stat.hush)],['Found on the way','',s.sp]];
   if(s.stat.boss)r.push(['Big visitors',s.stat.boss,s.stat.boss*12]);if(s.mode==='won')r.push([s.truth?'The light returned':'The final dawn','',s.truth?150:25]);const m=1+.25*(s.trail-1);let sum=0;for(const q of r)sum+=q[2];return{rows:r,mult:m,total:Math.round(sum*m)}}
@@ -365,14 +367,14 @@ function step(s,ix,iy,dt){
   p.x+=p.vx*dt;p.y+=p.vy*dt;if(im>.08)p.f=Math.atan2(iy,ix);p.inv=Math.max(0,p.inv-dt);p.slow=Math.max(0,p.slow-dt);
   treesNear(p.x,p.y,26,t=>{if(t.hp<=0)return;const x=p.x-t.x,y=p.y-t.y,q=hyp(x,y)||1;if(q<21){p.x=t.x+x/q*21;p.y=t.y+y/q*21}});
   if(g===4)for(const o of s.rocks){const x=p.x-o.x,y=p.y-o.y,q=hyp(x,y)||1,m=o.r+10;if(q<m){p.x=o.x+x/q*m;p.y=o.y+y/q*m}}
-  {/* the stone ring is solid */const a=35+2.4*f.lv,b=a*.7,q=hyp(p.x/a,p.y/b);if(q<1){if(q<.01){p.x=0;p.y=b}else{p.x/=q;p.y/=q}}}
+  {/* the fire keeps everyone at arm's length, a bit more from below so nobody stands in the flames */const a=50+2*f.lv,b=p.y>0?72+f.lv:54+2*f.lv,q=hyp(p.x/a,p.y/b);if(q<1){if(q<.01){p.x=0;p.y=b}else{p.x/=q;p.y/=q}}}
   const E=T.edge[f.lv]-14,q0=hyp(p.x,p.y);if(q0>E){p.x*=E/q0;p.y*=E/q0;if(s.hint<=0){s.hint=4;say(s,'edge',{})}}s.hint-=dt;
   /* noise only matters in the dark */
   const inLight=lit(s,p.x,p.y);s.safe=inLight;p.noise=Math.max(0,p.noise-dt);if(night&&!inLight&&im>T.walk&&!d.quiet)p.noise=.35;
   /* chop the nearest tree */
   let near1=null,nd=T.reach;if(pd>150&&s.bag.length<d.bag)treesNear(p.x,p.y,T.reach,t=>{if(t.hp>0){const q=hyp(t.x-p.x,t.y-p.y);if(q<nd){nd=q;near1=t}}});
   s.ct=near1?1:0;if(near1){p.tx=near1.x;p.ty=near1.y;p.chop-=dt*d.chop;if(p.chop<=0){p.chop=T.chop;near1.hp--;if(night&&!d.quiet)p.noise=.6;
-    if(near1.hp<=0){near1.hp=0;const G=REG[near1.g];s.stat.felled++;count(s,'trees');say(s,'fell',{x:near1.x,y:near1.y,g:near1.g});gain(s,0,G.v,G.logs,near1.x,near1.y);s.tr=(s.tr||0)+1;if(s.tr>=9||rnd(s)<.09){s.tr=0;let k=rnd(s)*3|0;if(k===1&&p.hp>=d.hp)k=2;if(k===0)s.st[2]+=3;else if(k===1)p.hp++;else s.sp+=1;say(s,'treat',{k,x:near1.x,y:near1.y})}if(s.bag.length>=d.bag)say(s,'full',{})}else say(s,'hit',{x:near1.x,y:near1.y,g:near1.g})}}else p.chop=Math.min(p.chop,.12);
+    if(near1.hp<=0){near1.hp=0;const G=REG[near1.g];s.stat.felled++;count(s,'trees');if(near1.g>2)count(s,'far');say(s,'fell',{x:near1.x,y:near1.y,g:near1.g});gain(s,0,G.v,G.logs,near1.x,near1.y);s.tr=(s.tr||0)+1;if(s.tr>=9||rnd(s)<.09){s.tr=0;let k=rnd(s)*3|0;if(k===1&&p.hp>=d.hp)k=2;if(k===0)s.st[2]+=3;else if(k===1)p.hp++;else s.sp+=1;say(s,'treat',{k,x:near1.x,y:near1.y})}if(s.bag.length>=d.bag)say(s,'full',{})}else say(s,'hit',{x:near1.x,y:near1.y,g:near1.g})}}else p.chop=Math.min(p.chop,.12);
   /* pick things up */
   for(let i=s.items.length-1;i>=0;i--){const o=s.items[i];if(Math.abs(o.x-p.x)>60||Math.abs(o.y-p.y)>60)continue;const q=hyp(o.x-p.x,o.y-p.y);if(q>32)continue;
     if(o.k===1||o.k===2){if(gain(s,o.k,1,o.ring>1?2:1,o.x,o.y))s.items.splice(i,1)}
@@ -387,7 +389,7 @@ function step(s,ix,iy,dt){
   /* rescues */
   if(s.follow==null){for(let i=0;i<s.lost.length;i++){const l=s.lost[i];if(!l.got&&near(l,p,46)){l.p+=dt;if(l.p>1){l.got=1;s.follow=i;say(s,'found',{id:l.id,x:l.x,y:l.y})}break}else if(!l.got)l.p=Math.max(0,l.p-dt)}}
   else{const l=s.lost[s.follow],q=hyp(l.x-p.x,l.y-p.y);l.wx=l.wx??l.x;l.wy=l.wy??l.y;if(q>30){const w=Math.min(1,(q-30)*6*dt/q);l.x+=(p.x-l.x)*w;l.y+=(p.y-l.y)*w}
-    if(inCamp&&pd<150){l.got=2;s.follow=null;s.crew.push({id:l.id,x:l.x,y:l.y});const S=s.m,nw=!S.bond[l.id];S.bond[l.id]=(S.bond[l.id]||0)+1;s.stat.resc++;derive(s);count(s,'rescues');say(s,'rescued',{id:l.id,nw,x:l.x,y:l.y})}}
+    if(inCamp&&pd<150){l.got=2;s.follow=null;s.crew.push({id:l.id,x:l.x,y:l.y});const S=s.m,nw=!S.bond[l.id];const b0=nw?0:bondLv(S,l.id);S.bond[l.id]=(S.bond[l.id]||0)+1;if(b0===2&&bondLv(S,l.id)===3)count(s,'best');s.stat.resc++;derive(s);count(s,'rescues');say(s,'rescued',{id:l.id,nw,x:l.x,y:l.y})}}
   /* bag into the stash */
   if(inCamp&&s.bag.length){s.tick.bag=(s.tick.bag||0)-dt;if(s.tick.bag<=0){s.tick.bag=.045;const [k,v]=s.bag.pop();s.st[k]+=v;say(s,'stash',{k,v,left:s.bag.length})}}
   /* feed the fire */
@@ -423,7 +425,7 @@ function beam(s,dt,night,inLight,g){
   const b=s.boss;if(b){b.lit=0;if(b.st!=='gone'&&on(b)){b.lit=1;hit=true;const m=b.id==='bark'?(b.st==='open'?1.5:.12):1;b.hp-=d.pow*dt*m;b.q+=d.pow*dt;if(b.hp<=0)bossDone(s)}}
   const h=s.hush;h.lit=0;if(night&&hushHere(h)&&on(h)){h.lit=1;hit=true}
   if(p.on)p.ch-=dt*cold*(hit?T.useHit:inLight?0:T.useDark);
-  p.ch+=dt*(pd<78?55:inLight&&pd<T.camp+40?(hit?0:7):night?0:4);if(p.ch<=0){if(p.on)say(s,'dry',{});p.ch=0;p.dry=1}p.ch=Math.min(p.ch,d.ch)}
+  p.ch+=dt*(pd<96?55:inLight&&pd<T.camp+40?(hit?0:7):night?0:4);if(p.ch<=0){if(p.on)say(s,'dry',{});p.ch=0;p.dry=1}p.ch=Math.min(p.ch,d.ch)}
 function foes(s,dt,night,R){
   const p=s.p,slowF=[1,.72,.5][s.pads.fence.lv],TF=(1+.15*(tl(s)-1))*(1+.17*Math.max(0,s.day-2));
   for(let i=s.cl.length-1;i>=0;i--)if((s.cl[i].t-=dt)<=0)s.cl.splice(i,1);
@@ -1040,7 +1042,8 @@ function results(t,was){const w=s.mode==='won',np=pieces(S);let tip='';if(!w&&!s
   <button class="big" id="ca">Spend sparks</button><button class="alt" style="flex:none" id="ag">Play again now</button>`,'low');
   const c0=performance.now();let lastN=-1;(function tick(){const e=$('cnt');if(!e)return;const q=Math.min(1,(performance.now()-c0)/(calm?1:1100)),n=Math.round(t.total*(1-(1-q)**3));if(n!==lastN){e.textContent=n;if(lastN>=0&&n%4===0)A.fx('get',n/4%8);lastN=n}if(q<1)requestAnimationFrame(tick)})();
   on('#ca',()=>openCabin('up'));on('#ag',startRun)}
-function ending(done){A.fx('win');const pg=[['The missing light','The Hush was the first lamp in this forest. Long ago it gave its light away, piece by piece, so lost travellers could get home.'],['Why it was so quiet','It never wanted your fire. It only missed the feeling of being one.'],['Keeper of the woods','Now it walks the edge of camp with a warm face, and nobody here gets lost for long.']];let i=0;const show=()=>{sheet(`<div style="text-align:center"><img alt="The Hush, glowing" src="${hushImg(i?1:0)}" style="width:150px;height:160px"></div><h1>${pg[i][0]}</h1><p style="font-size:17px">${pg[i][1]}</p><button class="big" id="nx">${i<2?'Next':'Good night, Hush'}</button>${i===2?'<p>New: the Long night. It goes on for as long as your fire does.</p>':''}`,'low');on('#nx',()=>{i++;A.fx('keep',i);i<3?show():done()})};show()}
+/* S.fin stays saved until the last page is closed, so a reload can't lose the ending */
+function ending(fin){const done=()=>{S.fin=0;save();fin()};A.fx('win');const pg=[['The missing light','The Hush was the first lamp in this forest. Long ago it gave its light away, piece by piece, so lost travellers could get home.'],['Why it was so quiet','It never wanted your fire. It only missed the feeling of being one.'],['Keeper of the woods','Now it walks the edge of camp with a warm face, and nobody here gets lost for long.']];let i=0;const show=()=>{sheet(`<div style="text-align:center"><img alt="The Hush, glowing" src="${hushImg(i?1:0)}" style="width:150px;height:160px"></div><h1>${pg[i][0]}</h1><p style="font-size:17px">${pg[i][1]}</p><button class="big" id="nx">${i<2?'Next':'Good night, Hush'}</button>${i===2?'<p>New: the Long night. It goes on for as long as your fire does.</p>':''}`,'low');on('#nx',()=>{i++;A.fx('keep',i);i<3?show():done()})};show()}
 
 /* the cabin: between trips */
 let ctab='go';
@@ -1070,9 +1073,11 @@ function openBook(t,back){const tabs=[['friends','Friends'],['keep','Keepsakes']
 /* ===== START AND LOOP ===== */
 function clearView(){for(const k in SPR)if(k.startsWith('rock'))delete SPR[k];EC.clear();TILE.clear();crewV={};bits=[];fly=[];nums=[];rings=[];embers=[];bolts=[];bubbles=[];RV.length=0;rvT=0;$('reveal').hidden=true;$('toast').innerHTML='';TQ.length=0;tqT=0;banner=null;padPop={};cam.x=s.p.x;cam.y=s.p.y;lrS=lightR(s);dark=s.phase==='night'?1:0;for(const k in HC)delete HC[k]}
 function startRun(){S.with=S.with.filter(k=>S.bond[k]);s=newRun(S,Math.random()*2**31|0,S.lg&&S.end);ground();clearView();shut();sndIcon();save();if(S.runs)ban('Day 1',s.long?'The Long night':TRAIL[s.trail-1].n,'#ffcf5a',2)}
-function begin(){if(S.runs)  {if(!s){s=newRun(S,Math.random()*2**31|0);s.ghost=1}ground();clearView();sndIcon();openCabin('go')}else startRun()}
+function begin(){if(S.fin){if(!s){s=newRun(S,Math.random()*2**31|0);s.ghost=1}ground();clearView();sndIcon();ending(()=>openCabin('go'));return}if(S.runs)  {if(!s){s=newRun(S,Math.random()*2**31|0);s.ghost=1}ground();clearView();sndIcon();openCabin('go')}else startRun()}
+/* things nobody should lose to a phone that shuts the page without warning */
+const KEEPNOW={piece:1,keep:1,rescued:1,built:1,level:1,bossdone:1,oldlamp:1,feat:1};
 function update(dt){
-  const [ix,iy]=input();acc+=dt;let n=0;while(acc>=1/60&&n++<4){acc-=1/60;step(s,ix,iy,1/60);if(s.ev.length){const ev=s.ev;s.ev=[];for(const e of ev)EVT[e.ev]&&EVT[e.ev](e)}if(s.mode!=='play'){acc=0;break}}
+  const [ix,iy]=input();acc+=dt;let n=0;while(acc>=1/60&&n++<4){acc-=1/60;step(s,ix,iy,1/60);if(s.ev.length){const ev=s.ev;s.ev=[];for(const e of ev){EVT[e.ev]&&EVT[e.ev](e);if(KEEPNOW[e.ev])saveT=99}}if(s.mode!=='play'){acc=0;break}}
   if(acc>.1)acc=0;pace+=hyp(s.p.vx,s.p.vy)*dt*.095}
 function fxTick(dt){shake=Math.max(0,shake-dt*1.6);flash=Math.max(0,flash-dt);swing=Math.max(0,swing-dt);lvPop=Math.max(0,lvPop-dt*1.3);for(const k in padPop)if((padPop[k]-=dt*1.6)<=0)delete padPop[k];if(hitT&&(hitT.t-=dt)<=0)hitT=null;
   for(let i=bits.length-1;i>=0;i--){const b=bits[i];if((b.t-=dt)<=0){bits[i]=bits[bits.length-1];bits.pop();continue}b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=b.g*dt;b.vx*=1-1.8*dt}
