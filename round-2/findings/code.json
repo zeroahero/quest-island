@@ -1,0 +1,5 @@
+{
+ "reviewer": "code",
+ "summary": "Read all of change.diff and the updated input, rewind, paging, and panel code in game/index.html; verified all three Round 1 findings are fixed and traced film/rewind/takeBack, aimOf/high, bind/leaf/turn, and guide. Did not inspect pictures/, tools/, or briefs/.",
+ "findings": []
+}

@@ -1,0 +1,23 @@
+{
+ "reviewer": "break-play",
+ "summary": "Checked fixes 1–4 (Match 1 special suppression and Match 2 special meter, Escape toggle and focus on Resting, drawn hand and laptop Resting key list, removal of stale Match 1 banners) and the new sideways-paginated sheets (Path, Team, Basket, Towel) on phone and laptop; all four checked fixes are solved, with two new regressions found in the paginated sheets. Did not trigger the Match 2 gap-spotting toast to re-verify fix 5 directly, nor did I test tap-and-hold over a block or matches beyond Match 2.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Your team — Page 2 (Everyone)",
+   "line": null,
+   "title": "Selecting a character on Page 2 of Your team gives no visible feedback and does not flip back to Page 1",
+   "scenario": "After Match 1, open Team on phone or laptop, turn to Page 2 ('Everyone'), and tap/click Thimble. Nothing visibly changes on Page 2 — the view stays on Page 2 with no new selection indicator, while Thimble's bio, stats, and 'Play as Thimble' button silently update off-screen on Page 1. A player trying to inspect or switch to another teammate will think tapping the character did nothing. Expected tapping a character on Page 2 to flip back to Page 1 showing that character's details and 'Play as' button (or clearly indicate selection and how to view them).",
+   "pictures": [
+    "break-play-1.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Paginated hub sheets (Your team, Lost and found)",
+   "line": null,
+   "title": "Off-screen pages in sideways-paginated panels remain focusable/interactive in the tab order",
+   "scenario": "Open Team or Basket on a laptop (1280x800) and turn between Page 1 and Page 2 (with the arrow button or ArrowRight). Buttons on the off-screen page remain live in the accessibility/focus tree at off-screen coordinates (for example, on Team Page 2, Page 1's 'Play as Thimble', 'Share', 'Wall', 'Rug', and 'Quick' buttons remain exposed off-screen to the left; on Basket Page 1, Page 2's sock buttons remain exposed off-screen to the right). Expected off-screen pages to be marked inert/non-focusable so keyboard Tab navigation and assistive tech only reach controls on the visible page."
+  }
+ ]
+}

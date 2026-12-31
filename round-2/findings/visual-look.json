@@ -1,0 +1,37 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Verified all six Round 1 fixes live on phone (390x844) and laptop (1280x800) plus the updated staged pictures (title, Match 1 with drawn-hand cues, pause, match-won, hub, Path, Team, Basket plus sock rummage reveal, Towel, Train, and staged ending)—all six fixes are solved, while the new sideways pagination and drawn hand introduced three minor/medium layout issues. Did not check later gardens, Match 2+, unlocked Training minigames, or pages 3–4 of Basket live.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Lost and found & Your team sheets — Page 1 (Phone 390x844 & Laptop 1280x800)",
+   "line": null,
+   "title": "Sideways pagination leaves huge empty voids on page 1 and hides the sock and team grids behind unlabeled dots",
+   "scenario": "Win Match 1, tap 'On we go', and open 'Basket' (visual-look-1.png) or 'Team' (visual-look-2.png) on phone or laptop. In 'Lost and found' page 1, the bottom ~65% of the card is blank cream linen because 'Your socks' and 'Peg tin' were moved to pages 2–4 with only unlabeled dots at the bottom; in 'Your team' page 1, the bottom ~40% is empty linen because the 'Everyone' character roster was moved to page 2. Opening either sheet looks unfinished and hides the primary grids players came for—and in 'Your team' it forces flipping back and forth between the roster (page 2) and stats/assignment buttons (page 1).",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Garden hub — Phone (390x844) & Laptop (1280x800)",
+   "line": null,
+   "title": "Drawn tutorial hand on the garden hub tucks behind the bottom navigation bar",
+   "scenario": "Win Match 1 and tap 'On we go' to reach the pre-match garden hub for Dew and Drop (visual-look-3.png on phone; same on laptop). At the lower-left above the 'Path' and 'Team' buttons, the drawn pointing hand's wrist and red cuff render behind the bottom button bar and get clipped off, making the cue look jammed into the nav bar.",
+   "pictures": [
+    "visual-look-3.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Match 1 post-match screen (Phone 390x844)",
+   "line": null,
+   "title": "Gnome's 'Well played!' speech bubble clips off the right edge of the phone viewport",
+   "scenario": "Win Match 1 against The Gnomes on a 390x844 phone (visual-look-4.png). At the lower-right above the right gnome, the right rounded edge of the 'Well played!' speech bubble extends past the right side of the screen and is cut off.",
+   "pictures": [
+    "visual-look-4.png"
+   ]
+  }
+ ]
+}
