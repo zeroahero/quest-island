@@ -1,6 +1,6 @@
 NOT READY
 
-Where it stands on 31 December 2026: finished by its builder and played to its ending by bots. Left to do: the outside review and its fixes.
+Where it stands on 31 December 2026: finished, played to its ending by bots, reviewed once from outside and fixed. Left to do: the second look at the fixes.
 
 # That Was Not a Lamp (game-32)
 
@@ -13,11 +13,12 @@ Something in this house is only pretending.
 
 ## Who has looked at it
 
-- Only the builder: pictures of the screens, bots in Node and bots in a browser. No other reviewer, and no person's notes yet.
-- Browser bots with real touches or a mouse went from a new save to the ending with the clock sped up: 390 x 844 and 360 x 640 with faked edges (50 above, 140 below), and 1280 x 800. 18 or 19 evenings, 254 to 260 catches, 3 to 5 reloads each, no page errors. Small repairs were made after those runs; the ending was played again after them only from a late save, at 360 x 640.
+- Its builder, from pictures and with bots in Node and in a browser. No person's notes yet.
+- Gemini, first round, three reviewers (a player, one for the code, one for the look): 18 findings. Fixed: things cut off at the edges, a hint hand that pointed at a thing, a first look in a new room that was too short and too hard, no way out of an evening, the lamp in the mirror counting as a mistake, a hold that could outlive the finger, the storm running on while the game waits, and smaller ones. Not changed, on purpose: no title card (the game must open straight into play), and no separate hint for a laptop.
+- After those fixes, browser bots with real touches or a mouse went from a new save to the ending with the clock sped up at 390 x 844 (faked edges, 50 above and 140 below), and played a new save up to hiding at 1280 x 800. From late saves the ending was played at 390 x 844 and 360 x 640. No page errors.
 - In a private copy of the feed, with `still: () => true`: 18 swipes up at 390 x 844 and at 360 x 640, in play, out of holds, on every card, while hiding and in the ending. All left, and nothing changed.
-- 140 damaged saves in the browser: no page errors.
-- In Node, 60 games each, time to the last evening: careless 41 to 45 minutes, average 35 to 37, skilled 28 to 30. The minutes are an estimate: how fast people notice things is a guess. Evenings that end in the dark: careless 1 to 6, average 0 to 1. Longest wait for something new: usually about 3 minutes, 5.6 at worst.
+- 70 damaged saves in the browser after the fixes, 140 before: no page errors.
+- In Node, 60 games each, time to the last evening: careless 40 to 46 minutes, average 35 to 37, skilled 28 to 30. The minutes are an estimate: how fast people notice things is a guess. Evenings that end in the dark: careless 1 to 7, average 0 to 1. Longest wait for something new: usually about 3 minutes, 5.3 at worst.
 - It does learn. Somebody slow on the right gets 61% of the pretending on the right and 6% on the left; an even player gets 44% and 18%.
 - With the processor slowed four times and no graphics card, a frame took 17 to 27 ms.
 
