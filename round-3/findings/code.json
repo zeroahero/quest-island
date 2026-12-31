@@ -1,0 +1,14 @@
+{
+ "reviewer": "code",
+ "summary": "Read all 169 lines of round-3/change.diff and verified the surrounding code in round-3/game/index.html covering the Hand Bells/Glass Organ audio, post-loss boss rehearsals, reward pool fix, camp leash unstucking, finished-island tram pointer, and wide-screen layout tweaks.",
+ "notes": "Changes since round 2: (1) Hand Bells and Glass Organ combat audio: SETTLED; events() 'hit' now plays VOX.bells (throttled to 0.17 s) and VOX.glass (throttled to 0.3 s) while advancing mel. (2) Quest reward 'undefined' / skipped bonus when G.c.wake < 20: SETTLED; reward() now allows both 'brass' and 'mastery' below 20 wakes so filtering out G.lr always leaves at least one reward. (3) Creatures getting stuck trying to return from calm camp: SETTLED; mobStep() tracks m.ret and warps stuck leashing creatures home after 5 s. (4) Finished island pointing onward: SETTLED; quest() now directs back to the newest unbeaten island even after revisiting an earlier island. (5) Post-loss boss rehearsals: mostly clean (all four kinds, optional boss retry, save mending, and cleanup on boss win work), with one low-severity regression on Encore boss losses reported below. Best thing about the game: how cohesive and forgiving the whole progression loop feels in a single zero-dependency file — every loss still moves you forward (partial brass/mastery, optional rehearsals, gradual boss softening, and a busker helper after three tries) without ever forcing a restart or faking odds. One thing I would still change: guard the rehearsal assignment in down() with !s.rank && !s.G.bk[a] so losing an Encore boss fight never resets an island's in-progress Gig counter.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 423,
+   "title": "Losing an Encore boss fight resets in-progress Gig quest progress on that island",
+   "scenario": "After finishing the main story (G.won === 1), if a player has partial progress on a repeatable Gig on island a (e.g. 9/12 wakes in G.aq[a][1]) and then starts and loses an Encore boss fight on that island (s.rank > 0, !s.stage), down() enters if (!s.stage) without checking !s.rank or !s.G.bk[a]. It writes s.G.re = { a, k: s.G.bl[a] - 1 } (producing k = -1 if the boss was never lost to normally) and zeroes s.G.aq[a][1] = 0, wiping the player's Gig progress on that island."
+  }
+ ]
+}
