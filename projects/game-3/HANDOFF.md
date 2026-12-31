@@ -16,9 +16,9 @@ Hatch creatures, play with them and light a great tree.
 
 ## Who has looked at it
 
-- Gemini, two rounds with three reviewers each: one read the code, one played it, one judged how it looks. Round 1 brought 22 findings, all fixed. Round 2 brought none.
-- After round 2 came a last polish that Gemini has not seen: a star needs a real try, Book pages go back to the Book, warm light and lanterns on the results, and small overlaps on 360-wide phones. It passed the builder's tests and a short hand-driven play on a phone size, with a reload.
-- The later places, the finale and the sleeping keepers were checked by the builder with prepared saves, not reached by the reviewers.
+- Gemini, two rounds with three reviewers each: one read the code, one played it, one judged how it looks. Round 1 brought 22 findings, all fixed. Round 2 brought none. A third round, on the version with the fixes below, was asked for on 31 December.
+- The builder's bot then played the whole game. It found and fixed five faults that both rounds had missed: an ending, a reveal or a keeper's win lost on a reload, a script error with a visitor, and a reward lost when going back as a game ended. After that, three full runs from a new save past the ending, at three sizes with about 30 reloads each, found nothing.
+- The welcome-back present shows only after a few minutes away, so the bot never met it.
 
 Nobody has played it on a real phone or listened to its sound yet. Please do both before it goes live.
 
@@ -33,6 +33,7 @@ Nobody has played it on a real phone or listened to its sound yet. Please do bot
 - The save key, `v: 1`, and the order of kinds, places, eggs, personalities, furniture, rooms, visitors and goals: saves refer to them by number. Add only at the end.
 - `NAMES` index 36 is Everglow, outside the 36 kinds in eggs.
 - Odds shown are the real ones, with their guarantees. Change text and numbers together.
+- Finished saves from before `S.end` existed are marked as having seen the ending in `load()`. Keep that, or old players get it again.
 - Each lead keeps its three cards until a game is played, and triple pay is decided once a round. Rolling again on a switch lets players farm it.
 - An untouched game gives no star and uses nothing up. Any real try gives at least one star.
 - Creatures are never sad, ill or worse off because the player was away.
@@ -60,6 +61,7 @@ One HTML file: styles, markup, then one script inside a single block, so nothing
 ## Saving (localStorage, always in try/catch)
 - One key, `wickling-hollow-save`, with `v: 1`. It also holds mute and calmer pictures.
 - Saved after each game, purchase, hatch and swap, on going home, when hidden and on page close. The game also works with storage blocked.
+- Big moments survive a reload. `S.show` is the id of a new creature whose card has not been seen yet; `S.fin` with no Everglow reopens the finale hatching; `S.fin` with `S.end` 0 reopens the ending until it is closed. The start-up lines at the end of the script pick these up. A win over a keeper is saved the moment it happens.
 - `S.seen` is the time of the last save. At start-up `away()` turns the gap into a small present, capped at 4 hours.
 
 ## What must stop when the game is put away
