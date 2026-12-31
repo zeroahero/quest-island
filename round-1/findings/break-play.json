@@ -1,0 +1,49 @@
+{
+ "reviewer": "break-play",
+ "summary": "Played Flop Works on upright phone (Chromium and WebKit) and laptop (mouse and keyboard), testing onboarding, throwing, mid-air tucking, Build mode (placing, removing, Walls, Set A/B, Reset), Orders/Flop book/Judges, Rooms, Crew, leave/return, reload, and window resizing in the Front Shop up to 3 stamps and ~97 buttons. Did not reach the 8-stamp unlock for Bath House or the later rooms (Mattress Loft, Nap Room, Laundry Yard, Bun Bakery, Upside Parlour) and their crew/inventions.",
+ "notes": "1. On load, I saw three sleeping judges (Spin, High, Mess), a ragdoll room with a ruler, a green doll on a high shelf, a waving HI hand, and a blue-overalls doll standing on a small platform circled by a white dashed oval with a pointing hand. With no text, I assumed I should tap the circled platform. 2. Tapping it woke the judges and launched the doll into a flop, completing my first order ('Launch someone with the Boing Plate +12') and revealing the next order ('Throw a volunteer. Really throw them'). 3. I was briefly unsure how to trigger the rest of the UI or how hard to throw: tapping the HI hand triggered a second show, unlocked the bottom bar (Rooms, Orders, Build, Crew, All up) and Help (?), and earned my first Flop book entry ('The Pancake +20'), which was the first moment I felt I had done well. 4. Throwing the green doll horizontally across the room landed them on the opposite shelf and unlocked 'The Upside Hello +20', though I had to check the Orders/Judges help to learn that holding a volunteer lifts them up and holding empty space mid-air tucks them to spin faster.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Phone vertical swipes (break-play-1.png, break-play-2.png, break-play-3.png)",
+   "line": null,
+   "title": "Vertical swipes up or down trigger gameplay and Build-mode actions on a phone",
+   "scenario": "On a 390x844 touch phone: (1) On a fresh load before touching anything, swipe straight down on empty wallpaper (200,250 to 200,500) or straight up (200,450 to 200,200). Expected: nothing happens so the host feed can handle the vertical swipe. Saw: the judges wake up, the Boing Plate fires, Bodkin launches, and dragging vertically triggers mid-air tucking ('1 flip') and completes orders (break-play-1.png). (2) During normal play, swipe straight up starting on the Boing Plate (148,600 to 148,300). Expected: nothing happens. Saw: the Boing Plate fires and launches Bodkin onto the top shelf (break-play-2.png). (3) Swipe straight down starting on Dumpling on the upper shelf (305,290 to 305,520). Expected: nothing happens. Saw: Dumpling is grabbed/tipped and scores a 5-point show. (4) Open Build mode and swipe straight up starting on the Boing Plate (148,600 to 148,350). Expected: nothing happens. Saw: the Boing Plate is selected and its Turn/Away bar opens (break-play-3.png).",
+   "pictures": [
+    "break-play-1.png",
+    "break-play-2.png",
+    "break-play-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Phone bottom bar after touch swipe (break-play-4.png)",
+   "line": null,
+   "title": "First tap on the Build button is silently ignored after a touch swipe on the canvas",
+   "scenario": "On a 390x844 touch phone: unlock the bottom bar (tap Boing Plate at 148,600, wait 3s, tap Big Hello at 65,560, wait 3.5s). Perform a touch swipe on the canvas (e.g., throw Dumpling horizontally from 305,290 to 60,290). Wait 4-6 seconds until everything settles, then tap the Build button at 195,668. Saw: the first tap lands on the Build icon but does nothing and gives no feedback (break-play-4.png); a second tap at 195,668 opens Build mode. Reproduced 5 out of 5 times after canvas swipes, whereas before any swipe (or after closing Build with no intervening swipe) Build opens on the first tap. Expected: tapping Build should open Build mode on the first tap every time.",
+   "pictures": [
+    "break-play-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Score & toast banners (break-play-5.png)",
+   "line": null,
+   "title": "Order-done and Flop-book banners overlap judge score text and volunteer speech bubbles",
+   "scenario": "Trigger a show that completes an order and/or unlocks a Flop book entry (e.g., tap Boing Plate at 148,600, wait 3s, then throw Dumpling from 305,290 to 60,290). Saw: the green 'Order done' and purple 'New page in the flop book' banners render directly over the score readout ('X points', 'Hm.', 'Fair.') and the right-shelf volunteer's speech bubble, leaving clipped letters peeking out behind and between the banners (break-play-5.png). Expected: toast banners should not obscure score callouts or speech bubbles.",
+   "pictures": [
+    "break-play-5.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Rooms, Crew, and Orders text (break-play-6.png)",
+   "line": null,
+   "title": "Singular/plural slips ('1 stamps', '1 flops') and touch-only phrasing on laptop",
+   "scenario": "Complete 1 order and open Rooms: the header reads 'You have 1 stamps.' (break-play-6.png). Open Crew after Dumpling's first flop: the card reads '1 flops, best 6.' Open Orders on a 1280x800 laptop: order hints still say 'Tap the plate...' and 'Hold a finger on empty space...'. Expected: '1 stamp', '1 flop', and mouse/keyboard-appropriate wording on laptop.",
+   "pictures": [
+    "break-play-6.png"
+   ]
+  }
+ ]
+}

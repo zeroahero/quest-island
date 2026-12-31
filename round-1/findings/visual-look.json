@@ -1,0 +1,91 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Reviewed all 8 developer-sent pictures (staged-1 through staged-8) and played/pictured the game live on phone (390x844) and laptop (1280x800) across the Front Shop opening, launching/scoring, Orders, Flop book, Judges, Rooms (pages 1–2), Crew, Build mode, gadget selection, and Walls. Did not reach locked rooms (Bath House, Mattress Loft, Nap Room, Laundry Yard, Bun Bakery, Upside Parlour, Grand Hall), late-game Act 5/Curtain Call live, or the locked-gadget buy dialog (Bath House, Upside Parlour, Bun Bakery, Grand Hall, and Laundry Yard were seen via the sent staged pictures, while Mattress Loft and Nap Room were only seen as Rooms-menu thumbnails).",
+ "notes": "Three changes would lift the look the most: (1) Give the scoring moment clean layout separation—keep the green Order-done toast from colliding with the floating flop-score total, and give the judges panel enough vertical room (especially on laptop) so score cards never cover the judges' faces or clip the Spin/High/Mess labels. (2) Make Build mode and modal sheets cleanly own the column—hide the regular top header during Build mode, dock the Done button beside (not on top of) the scrollable gadget strip with proper bottom padding on 1280x800, and frame modal sheets over a dimmed backdrop so sliced strips of the coin bar, judges box, and bottom buttons stop peeking out. (3) Polish the small craft details—raise the curtain-call score paddles clear of the dolls' hats, and make the right-edge metre ruler numbers slightly larger and more legible.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Front Shop — scoring with Order complete (phone)",
+   "line": null,
+   "title": "Order-complete banner covers the floating flop score total",
+   "scenario": "Upper-center of the room in visual-look-1.png, right after launching Bodkin on the Boing Plate to finish the first order. The green 'Order done: ★ Launch someone with the Boing Plate +12' toast drops directly over the big floating score headline, leaving only the bottom dark-outlined tips of the digits peeking out above 'Fair. / Two feet x1.25'. Right at the payoff moment of a flop, the player cannot read their total score.",
+   "pictures": [
+    "visual-look-1.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Top judges panel — during scoring (phone & laptop)",
+   "line": null,
+   "title": "Judge score cards cover the judges' faces and clip the Spin/High/Mess labels",
+   "scenario": "Top-center maroon judges box in visual-look-2.png (laptop) and visual-look-3.png (phone), visible after any scored flop. When the three judges hold up their numbered score cards, the cards sit directly over the judges' faces and over the brown Spin/High/Mess pills, leaving tiny severed slivers of letters underneath and only hair tufts above. On laptop the shorter judges box makes the cards fill nearly its entire height, hiding the judges' reactions and making it harder to read at a glance which score belongs to which category.",
+   "pictures": [
+    "visual-look-2.png",
+    "visual-look-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Build mode — top bar and bottom gadget tray (phone & laptop)",
+   "line": null,
+   "title": "Build overlay leaves underlying header peeking out, Done slices gadget cards, and laptop tray clips at bottom",
+   "scenario": "Top and bottom bars in visual-look-4.png (laptop) and visual-look-5.png (phone), and also visible in staged-5.png, whenever Build mode is open. At the top, the beige Build card fails to fully mask the underlying HUD, leaving a stray corner of the coin badge (top-left on phone) and the maroon stitched top edge of the judges box poking out above it. At the bottom, the solid teal 'Done' button overlaps the scrollable tray directly, slicing mid-card through the rightmost visible gadget (e.g., cutting 'Gia...' in staged-5.png, the '70' card on phone, and the '80' card on laptop). On laptop (1280x800), the entire bottom edge of the Build tray and Done button is clipped flush against the bottom of the viewport, making Build mode feel unfinished.",
+   "pictures": [
+    "visual-look-4.png",
+    "visual-look-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Top judges panel — idle/playing (laptop & phone)",
+   "line": null,
+   "title": "Laptop judges box is vertically cramped so Spin/High/Mess labels overflow its bottom border",
+   "scenario": "Top-center maroon judges box in visual-look-6.png (laptop, 1280x800) and staged-8.png. The maroon panel is compressed so short vertically that the three brown label pills ('Spin', 'High', 'Mess') protrude past the bottom edge and dashed stitch line of the box, while the judges' heads shrink very small. On phone (staged-1.png), the rightmost judge's ('Mess') brown pigtail also pokes past the right border of the maroon box and the sleeping 'zzz' overlaps the top stitched edge, slightly breaking the crisp stitched-craft presentation.",
+   "pictures": [
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Modal sheets — Rooms, Orders, Crew, Judges, Walls (laptop)",
+   "line": null,
+   "title": "Modal sheets on laptop leave sliced slivers of underlying HUD and bottom buttons peeking out",
+   "scenario": "Top and bottom edges of the centered modal sheet in visual-look-7.png (Walls) and visual-look-8.png (Rooms) on laptop (1280x800); also seen on Orders, Flop book, Judges, and Crew. Because the modal stops just short of the top and bottom of the center column with no dimmed backdrop, narrow strips of the coin badge and maroon judges box poke out above the rounded top corners, and the bottoms of the 5 nav buttons—or half-sliced 'Boing Plate' / 'Big Hello' labels and button icons from the Build tray in Walls—stick out below the bottom border. On Rooms (visual-look-8.png), the 2x2 grid also leaves a large empty beige void across the lower third of the sheet.",
+   "pictures": [
+    "visual-look-7.png",
+    "visual-look-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Grand Hall — Curtain Call (staged-7.png)",
+   "line": null,
+   "title": "Curtain-call score paddles are overlapped by the dolls' hats and hair",
+   "scenario": "Above the dolls' heads in visual-look-9.png (copied from staged-7.png). Several dolls' hats, hair, and confetti overlap the lower part of the white score paddles ('10', '10', '10', '9½', '11'), partially covering the bottoms of the numerals and slightly dulling the celebratory finale reveal.",
+   "pictures": [
+    "visual-look-9.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Front Shop — opening screen before bottom bar unlocks (laptop)",
+   "line": null,
+   "title": "Empty dark shadow rectangle sits below the room frame on laptop before buttons unlock",
+   "scenario": "Bottom-center directly under the brown room frame in visual-look-6.png (laptop, 1280x800) on first launch before the 5 bottom buttons appear. A plain dark vertical rectangle extends from the bottom of the room to the bottom edge of the screen, breaking the decorative teal quilt background and looking like an empty placeholder.",
+   "pictures": [
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Build tray & room height ruler (phone & laptop)",
+   "line": null,
+   "title": "Unpurchased Build items lack names and the right-edge metre ruler numbers are tiny",
+   "scenario": "Bottom Build tray and right inside edge of the room in visual-look-4.png (laptop) and visual-look-5.png (phone). Owned items show their names ('Boing Plate', 'Big Hello'), whereas buyable items ('40', '70', '80') show only a tiny icon and price with no label, making them hard to identify at a glance. Along the right edge of every room, the metre numbers ('1', '2', '3', '4') on the yellow tape sit very small and tight against the brown frame, making the height scale hard to read even though orders and Professor Loft score by metres.",
+   "pictures": [
+    "visual-look-4.png",
+    "visual-look-5.png"
+   ]
+  }
+ ]
+}

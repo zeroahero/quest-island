@@ -1,0 +1,48 @@
+{
+ "reviewer": "code",
+ "summary": "Read all 1,317 lines of game/index.html (simulation rules, physics, items, orders, flop book, grand demonstration, rendering, audio, save validation, UI, and pointer/keyboard handling); did not run the game or inspect pictures/ or files/.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 1152,
+   "title": "Leaving Acts 1-4 overwrites the player's Grand Hall layout with the act's preset stage",
+   "scenario": "Enter Act 1, 2, 3, or 4 of the Grand Demonstration (which loads preset stage inventions into s.items while s.R.id is 'hall'), then leave via 'Take a break' or by switching rooms in Rooms. goRoom() calls endAct() before arrive(s, id), clearing s.demo to null before arrive() calls keepLay(s) (line 626). Because s.demo is already null, keepLay()'s guard (line 578) does not fire and s.m.lay.hall is overwritten with the act's preset items—wiping any custom Grand Hall / Act 5 machine and leaving unowned act props (e.g. Trampoline, Pillow Mountain, Bubble Trumpet) in the Hall until reload."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 410,
+   "title": "Stomp Button fails to credit standing-volunteer stomps and manual taps",
+   "scenario": "Place a Stomp Button next to another invention and let a standing volunteer walk onto it when no show is running. stomp.step calls tapItem(s, i, 1) while both s.show and d.fl are null, so neither s.show.stomp = 1 (line 411) nor credit(s, d, i) runs (s.stompT is set on line 411 but never read). When the linked machine fires 0.12 s later and starts the show, 'stomp' is missing from S.hits and S.stomp is falsy, so order s9 ('Let someone set off the Stomp Button') does not complete. Likewise, tapping the Stomp Button manually to start a 4-item chain never adds 'stomp' to S.hits, preventing Flop Book page 'One Tap Wonder' (line 554) unless a volunteer already mid-flop lands on it; conversely, tapping the Stomp Button during any active show sets s.show.stomp = 1 and completes s9 without any volunteer touching it."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 585,
+   "title": "Resting or swapping volunteers in Act 5 never removes them from the stage",
+   "scenario": "Start Act 5 ('Everything at Once', where s.demo is truthy and Crew changes are allowed), open Crew, and tap a volunteer to rest them or swap in another. crewSheet updates s.m.crew and calls crew(s) (line 1174), which spawns new volunteers and then runs s.dolls = s.dolls.filter(d => L.includes(d.id) || s.demo). Because s.demo is truthy, rested volunteers are never removed from s.dolls: Crew shows them as 'Resting' and caps the count at 5 of 5, while all previously active volunteers stay on stage, letting the player accumulate every unlocked volunteer on the floor at once."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 588,
+   "title": "Judges discard an active player-run show if it began from an idle tumble after 15 s",
+   "scenario": "Wait more than 15 seconds without touching anything (judges nap with 'z z z') in a room where tumbles can start on their own (e.g. Bath House wet tiles, Nap Room Cuckoo Clock, Bun Bakery belt). When a volunteer slips or gets bumped, startFlop creates s.show with hands frozen to false (s.t - s.hands < 15). If the player immediately joins in—tapping inventions, throwing volunteers, or pulling the Act 5 lever—s.hands updates to s.t, but s.show.hands is never updated. When the show ends, judge(s) hits if(!S.hands){ev(s,'zzz');return} (line 608) and drops the entire show with no score, buttons, orders, tricks, or act progress."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 622,
+   "title": "A newly spawned parcel overwrites an uncollected parcel still on the floor",
+   "scenario": "Score 12+ points to drop a parcel into the room, then run another 12+ point show before tapping the first parcel. If the second show also triggers a parcel (via the 20% roll or the 7-show guarantee), line 622 unconditionally assigns s.parcel = {x:..., y:-30, t:0}, replacing the uncollected parcel and losing its hat or button reward."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 613,
+   "title": "School class visitor bonus can unlock 'Full Marks' without three tens",
+   "scenario": "While the 'A school class looks in' visitor event (kids) is active, line 613 adds one judge's score a second time directly into S.sum (S.sum += v). A show scoring e.g. 8, 8, 8 (+8 class bonus = 32) satisfies S.sum >= 30 (line 559) and unlocks the Flop Book page 'Full Marks' ('30 points. All three tens.') even when no judge gave a 10."
+  }
+ ]
+}
