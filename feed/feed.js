@@ -149,7 +149,7 @@ const swipes={mode,wheel:()=>Link.big||parent===window,moving:()=>!!(glide||drag
 return {get away(){return at!==home},get game(){return GAMES[at].id},get p(){return p},get y(){return y},get moving(){return !!(glide||dragging)},live:i=>live[GAMES.findIndex(g=>g.id===i)],GAMES,
  take,step,bar,fetch:id=>fetchPack(GAMES.findIndex(g=>g.id===id)),
  /* what Claude is told while another game is on screen, and who should get the answer */
- told(){if(at===home)return '';const g=GAMES[at];let t='';try{t=live[at]?.game.tell?.()||''}catch{}return `On screen now: ${g.name}, not the little room.\n${g.card}\nThey may type to you here. Answer as yourself, their own Claude, not as a character, in a sentence or two: it shows in a small bubble in the game. Use reply_in_room with from set to ${g.id}, and leave out mood, choices, note, aside, step and hello. Bring up what was said in the little room only if they do.${t?'\n'+t:''}`},
+ told(){if(at===home)return '';const g=GAMES[at];let t='';try{t=live[at]?.game.tell?.()||''}catch{}return `On screen now: ${g.name} (from: ${g.id}), one of the games in The little room. The talk at the table is on hold, and what was said there stays there.\n${g.card}\nThey hear you through reply_in_room, in a small bubble there.${t?'\n'+t:''}`},
  spot:()=>at===home?null:{at:GAMES[at].id,who:'you'},
  asking:()=>at!==home&&typed&&Date.now()-typed<12e4,
  /* the size changed, or the keyboard came or went */
