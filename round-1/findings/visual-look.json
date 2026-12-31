@@ -1,0 +1,72 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Reviewed the 7 developer reference screenshots and played Mouse O'Clock on phone (390x844) and laptop (1280x800) through onboarding, a full Cook shift, Hour 1 mending, and all four main tabs (Home, Clock, Family, Book). Late-game unlocked rooms (Post Loft through Behind the Dial), their jobs/minigames (such as Polish and Stack seen only in reference shots), neighbour dialogues, and the Hour 12 finale were not reached in live play.",
+ "notes": "Top 3 changes that would lift the look the most:\n1. Clean up HUD/overlay layering and dismissal: immediately hide onboarding banners when entering a minigame (especially Stir), put the Rock pendulum rod behind the UI header, progress bar, caption, and guide sun, and add a subtle top scrim or scroll offset so HUD chips and the Hour banner never collide with locked-room signs.\n2. Remove the blank ~50px footer strip on the Clock, Family, and Book drawers so scrolling lists and the Lost Things grid flow cleanly to the bottom edge (with a gentle bottom padding instead of a hard horizontal rule slicing content in half).\n3. Make progress and status moments read at a glance: add a small rank/star label to the gold bar on the shift summary sheet, add numeric values or a 60% tick mark (and consistent moon icon) on 'How you feel', and give the Hour 1 mending moment cleaner visual framing without rod overlap.\n\nScreens seen live (phone 390x844 and laptop 1280x800):\n- Reference screenshots reviewed: staged-1 through staged-7 (lower/upper tower on phone, Polish, Stack, Hour 12 bell finale, laptop tower in autumn, Clock screen at Hour 9).\n- Opening clock tower (stopped pendulum tutorial, kitchen + bedroom + boarded Post Loft/Workshop) on phone and laptop.\n- 'How you feel' mood/needs modal on phone and laptop.\n- Stir minigame (tutorial version and Cook shift version) on phone and laptop.\n- Feed minigame on phone and laptop.\n- Baby naming modal ('Full, and looking at you') on phone and laptop.\n- Cook shift picker sheet ('Helper, rank 1 of 5') on phone and laptop.\n- Chop minigame (Cook shift) on phone and laptop.\n- Shift completion summary sheet ('Lovely' / 9-star breakdown) on phone and laptop.\n- Unlocked Home tower with bottom navigation bar (Home, Clock, Family, Book) and Hour 1 ready-to-mend state on phone and laptop.\n- The Clock drawer (in-progress and ready-to-mend states) on phone and laptop.\n- The Family drawer ('Who they are becoming' and 'The family album') on phone and laptop.\n- The Book drawer (Neighbours, Jobs, Lost things) on phone and laptop.\n- Hour 1 mend confirmation sheet ('The pendulum wobbles like a goose') on phone and laptop.\n- Rock mending minigame (Hour 1) on phone and laptop.\n\nScreens NOT reached live:\n- Post-mend celebration and unlocked Post Loft, Workshop, Chime Loft, Moon Room, Behind the Dial, and Belfry.\n- Later job minigames (Post Loft, Workshop, Chime Loft, Moon Room, Polish, Stack).\n- Neighbour conversation sheets, furniture/shopping interactions, seasonal changes beyond Day 1 Spring, child growth milestones, and the Hour 12 ending.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "visual-look-1.png",
+   "line": null,
+   "title": "Stale tutorial banner hides the Stir speed meter during the opening supper minigame",
+   "scenario": "Bottom center of the Stir minigame on phone (visual-look-1.png) and laptop (visual-look-2.png). The white tutorial card 'It ticks! Now supper. Tap the stove.' stays on screen after entering Stir. On phone (390x844), it completely covers the speed meter and moving needle, leaving only the word 'Gently' peeking out above the card; on laptop (1280x800), it covers 'Gently' and overlaps the top edge of the bar. Because the top card instructs 'Follow the arrow, stay in the green', a phone player cannot see the green zone or needle at all on their very first minigame.",
+   "pictures": [
+    "visual-look-1.png",
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-look-3.png",
+   "line": null,
+   "title": "Pendulum rod in Rock minigame draws over UI bar, prompt text, guide sun, and header",
+   "scenario": "Vertical centerline from the top edge down to the center of the Rock minigame on phone (visual-look-3.png) and laptop (visual-look-4.png). The golden pendulum rod renders in front of the top progress bar, cuts straight through the 'w' in 'sway with me' (making it read like 'sway v ith me'), runs right across the smaller guide sun's face, and on laptop pokes out above the top instruction card to the top edge of the viewport. This breaks depth hierarchy and legibility during the game's first big clock-mending milestone.",
+   "pictures": [
+    "visual-look-3.png",
+    "visual-look-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-look-5.png",
+   "line": null,
+   "title": "Empty bottom footer bar on Clock, Family, and Book drawers slices content off",
+   "scenario": "Bottom ~50 px of The book (visual-look-5.png) and Family (visual-look-6.png) on phone (and similarly on The clock and on laptop). A blank cream strip with a top divider rule occupies the bottom of the drawer with nothing inside it; in The book, it cuts directly through the top row of 'Lost things, found (0 of 18)' slots so only their curved tops peek above the rule. It wastes vertical space on phone and looks like a missing footer or broken scroll mask.",
+   "pictures": [
+    "visual-look-5.png",
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-look-7.png",
+   "line": null,
+   "title": "Top HUD chips and Hour progress banner collide with locked-room signs",
+   "scenario": "Upper section of the clock tower on laptop (visual-look-7.png) and phone (visual-look-8.png). On laptop, the dark 'Hour 1: 8 of 16 crumbs. Opens the post loft' banner slices across the top half of the 'The post loft / opens at hour 1' placard, clipping the tops of its letters. On phone, the mood pill and Day chip sit directly over 'The workshop / opens at hour 3', hiding most of its title. This creates cluttered text-on-text collisions right on the player's primary view of the clock.",
+   "pictures": [
+    "visual-look-7.png",
+    "visual-look-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-look-9.png",
+   "line": null,
+   "title": "Unlabelled progress bar on shift summary and uncalibrated 60-point threshold on 'How you feel'",
+   "scenario": "Lower half of the shift summary card (visual-look-9.png) and the three meters in 'How you feel' (visual-look-10.png). On the shift summary card, a gold progress bar sits between the crumb payout and 'Lovely' with no label, star icon, or fraction explaining that it tracks job rank progress. On 'How you feel', the note promises a 15% bonus for 'All above 60', yet the bars have no numbers or 60% tick mark, and the Rest icon switches from a crescent moon in the top HUD to 'ZzZ' inside the sheet. Players have to guess what the bar measures and where the 60 threshold lies.",
+   "pictures": [
+    "visual-look-9.png",
+    "visual-look-10.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-look-11.png",
+   "line": null,
+   "title": "Stacked tutorial card and bottom nav bar obscure the kitchen floor on laptop",
+   "scenario": "Lower third of the clock tower on laptop 1280x800 (visual-look-11.png) once the Home/Clock/Family/Book bar unlocks while the Hour 1 tutorial prompt is still shown. The 'Enough crumbs. Tap the red wheel to mend the first hour.' card stacks on top of the nav bar, covering almost the entire lower half of the kitchen so only the mice's ears and stove lid remain visible, making the bottom of the tower feel cramped.",
+   "pictures": [
+    "visual-look-11.png"
+   ]
+  }
+ ]
+}

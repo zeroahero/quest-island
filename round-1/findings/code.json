@@ -1,0 +1,62 @@
+{
+ "reviewer": "code",
+ "summary": "Read all 1008 lines of game/index.html (HTML, CSS, simulation up to /* END SIM */, rendering, audio, input, UI cards/pages, and save/repair logic). Did not read the screenshots in pictures/ or tools/look.py.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 190,
+   "title": "Belt mini-games (chop, stamp, ding, hour) start frozen with no tap prompt and penalize the first tap",
+   "scenario": "Start any shift, neighbour task, or Hour 11 repair that uses the belt engine (chop, stamp, ding, or hour). TK.belt.init leaves t.on at 0 while placing the first item at x=330 (target at x=120), TK.belt.step returns early while !t.on, and TD.belt draws no start hand prompt. Because the instructions say to tap when a mark/letter/bell is under the knife/stamp/hammer, the player sees a motionless board that never moves if they wait; when they finally tap to start, tDown sets t.on=1 and immediately runs TK.belt.down with distance 210 > w, playing a dud sound and adding t.pen += 0.35 to their score penalty."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 245,
+   "title": "Tower mini-game starts frozen at a random offset and drops on the first tap, causing an unavoidable miss ~63% of the time",
+   "scenario": "Play 'Build a tower', Miss Loom's chapter 2, or The Crumb Fair festival. TK.tower.init sets t.ph = t.R() * 6 (random horizontal position between 72 and 288) while leaving t.on = 0, and TK.tower.step only swings the block when t.on is truthy. The block sits motionless at that random offset until the player taps; the first tap immediately invokes TK.tower.down and drops the block from that frozen position before it has ever swung. Whenever |sin(t.ph)| > 57.04/108 (~63% of seeds), the first block misses the base completely (t.lost++, penalizing the score by 0.13)."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 248,
+   "title": "Steps mini-game (walk, dance) starts frozen with no visible rings and penalizes the first tap",
+   "scenario": "Play 'Practise walking', 'Dance in socks', Chimes rank 5, Colonel Clatter chapter 2, or Tolliver chapter 4. TK.steps.init places the first beat at t=1.5s with t.on=0, so tStep never advances t.T. Because TD.steps (line 705) only draws closing rings when n.t - t.T <= 1.3, no ring is visible while waiting despite the instruction 'Tap when the ring closes on the paw.' When the player taps the paw to begin, TK.steps.down immediately evaluates d=1.5 > w, playing a dud sound and adding t.pen += 0.25."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 254,
+   "title": "Squeak mini-game (squeak, lamp, bug) spawns nothing until a blind dud tap",
+   "scenario": "Play any squeak/lamp/bug task (e.g. Post rank 3, Gears rank 3, Moon rank 3, or Wick chapter 1). TK.squeak.init leaves t.on=0 and TK.squeak.step returns early while !t.on, so nothing ever pops up even though the instruction says 'Tap what pops up.' The player must tap blindly on an empty board (triggering a dud sound) before targets begin spawning."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 807,
+   "title": "Pressing Enter on a laptop keyboard gets stuck holding in pour, gears, trace, and polish mini-games",
+   "scenario": "Play pour, gears, trace, or polish using a keyboard and press Enter instead of Space. keyTask (line 811) accepts both Space and Enter to call tDown, but kup (line 807) only calls tUp for Space and keyMove (line 817) only calls tMove while Space is held. In pour, releasing Enter never stops pouring, overflowing the vessel; in gears, trace, and polish, arrow keys move the cursor without dragging/tracing/rubbing and releasing Enter never releases the held piece or tool."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 916,
+   "title": "A 'Kind' grown-up child grants no next-generation heir bonus, unlike the other four traits",
+   "scenario": "Finish a generation whose grown-up child has 'Kind' as their top trait and move a new family in. While Bold (+25% walk speed, line 282), Funny (-30% cheer drop, line 284), Dreamy (+10% keepsake odds, line 293), and Clever (-12% mend cost, line 305) are all wired into heirIs(m, ...), 'kind' is never checked by heirIs anywhere in the simulation, so the new family receives no gameplay perk despite HEIRP.kind being displayed in the unpacking and crown dialogue."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 342,
+   "title": "Moving in a new family fails to reset m.festd and Mr. Dawdle's chapter-3 hour baseline",
+   "scenario": "Move a new family in via nextFam (line 342). (1) m.day resets to 1 but m.festd (set to m.day in festDone, line 338) is not cleared, so when the new family reaches the same day number as the previous family's last festival (e.g. Day 12), isFest(m) && m.festd !== m.day is false and that season's festival is skipped. (2) If Mr. Dawdle's chapter 3 ('Mend one more hour of the clock') was already accepted (m.nb.snail.a === 1) with b.p set to the old family's m.hr (e.g. 5), m.hr resets to 0 while b.p stays 5, forcing the new family to mend 6 hours instead of 1."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 184,
+   "title": "Flip mini-game initializes swipe history timestamp to 0 instead of t.T, dampening upward flicks after the first toss",
+   "scenario": "In the flip mini-game (Cook rank 2+), touch and flick upward after the first second of play. TK.flip.down sets t.h = [[y, 0]] instead of [[y, t.T]]. On the first move event, velocity divides by t.T (elapsed game time) instead of the gesture duration, and on the next move event the initial point is shifted out of t.h, causing short upward flicks to fail to register as a toss (tapping still tosses via up)."
+  }
+ ]
+}

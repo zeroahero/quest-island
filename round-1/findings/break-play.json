@@ -1,0 +1,75 @@
+{
+ "reviewer": "break-play",
+ "summary": "Played Mouse O'Clock on an upright phone (390x844) and a laptop (1280x800) through the intro, Stir, Feed, baby naming, a full 3-task Cook shift (Stir and Chop), mending Hour 1 via the Rock minigame, unlocking the Post Loft, browsing Clock/Family/Book/Home, buying and placing the Patchwork rug, and testing leave/return, reload, virtual keyboard, Escape key, and live resizing. Did not reach playing a Post Loft shift, advancing past Day 1, growing the baby past Newborn, or unlocking Hours 2-12 (Lift, Workshop, Chime Loft, Moon Room, Behind the Dial).",
+ "notes": "First three minutes (phone, newcomer): (1) On opening, I saw a vertical grandfather clock with a clear prompt ('The clock has stopped. Tap the pendulum.') and a pointing hand over the sun pendulum, so I knew immediately to tap it. (2) After tapping, the pendulum swung, the mice cheered, and a big red arrow pointed at the stove pot; I tapped the pot right away and entered the Stir minigame ('Round and round. Follow the arrow, stay in the green.'). (3) First moment of uncertainty: while I was inside Stir, the tower's delayed prompt ('It ticks! Now supper. Tap the stove.') popped up over the bottom of Stir and completely hid the green speed gauge, making me unsure whether I was in the green zone. (4) First moment I felt I had done well: completing two clockwise circles filled the Stir bar, popped up a star with 'That's the way', made the mice smile, and awarded 8 crumbs. (5) Next, the banner told me 'Soup! The baby is hungry. Tap the cradle.' Tapping the cradle opened Feed ('Scoop, then wait for an open mouth.'). I was briefly unsure whether 'Scoop' meant tapping the bowl or dragging from the bowl to the mouth, since the baby's mouth stayed closed for several seconds while I waited. Dragging the spoon from the bowl to the mouth worked, and after 3 scoops the baby naming sheet appeared ('Full, and looking at you / What shall we call the baby?').\n\nHow far I got: Completed the intro (pendulum, Stir, Feed, baby naming), inspected the Needs drawer, big bed, door, and table, completed a 3-task Cook shift (Stir and Chop), unlocked the bottom nav bar (Home, Clock, Family, Book), completed the Hour 1 mending minigame (Rock) to unlock the Post Loft and its snail postman, and bought/entered placement for the Patchwork rug in Home. Also tested reload (progress persisted safely), leave/return, virtual keyboard, Escape key (closes sheets, does not abort minigames), and live phone/laptop resizing (clean). What I did not reach: Post Loft job shifts, talking to neighbours (Nub & Tuck or the snail), sleeping/ending Day 1, baby growth stages beyond Newborn, or Hours 2 through 12.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "break-play-1.png",
+   "line": null,
+   "title": "Tower tutorial banner pops up inside Stir and completely covers the speed gauge",
+   "scenario": "Steps: Start a new game on phone (390x844). Tap the pendulum (215,400), wait ~1s until the red arrow points at the stove pot, and tap the stove (267,600) to enter Stir. Wait ~1-1.5s inside Stir. Saw: The tower banner 'It ticks! Now supper. Tap the stove.' appears at the bottom of the screen on top of the Stir minigame, completely covering the speed bar and green zone beneath 'Gently', and stays visible even over the 'That's the way' win overlay. Expected: Entering a minigame should cancel or hide tower tutorial banners so they never cover active minigame UI.",
+   "pictures": [
+    "break-play-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-play-2.png",
+   "line": null,
+   "title": "Baby-naming sheet frequently ignores the first tap on a name button on phone",
+   "scenario": "Steps: On phone (390x844), finish the intro Stir and Feed minigames so the 'What shall we call the baby?' sheet opens with 6 name buttons. Wait until the buttons are fully visible (even 1+ second after appearing), then tap a name button (e.g. top-left at 79,695). Saw: In 7 of 11 phone runs, the first tap landed directly on the button element but did nothing, leaving the naming sheet open with no visual feedback until a second tap was made. Expected: Tapping any visible name button should select the name and close the sheet on the first tap.",
+   "pictures": [
+    "break-play-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-play-3.png",
+   "line": null,
+   "title": "Top bar 'Hour 1 can be mended. Tap to go there' gives no visible feedback when the red wheel is already in view",
+   "scenario": "Steps: Earn 16+ crumbs from a Cook shift so the top goal bar changes from 'Hour 1: 8 of 16 crumbs...' (which opened The Clock modal when tapped) to 'Hour 1 can be mended. Tap to go there'. With the bedroom and red gear wheel already visible on screen, tap the top bar (195,82). Saw: Nothing visibly happens—no modal opens, the camera does not move, and the red wheel does not pulse or highlight, making the button feel broken. Expected: Tapping the bar should open the Hour 1 mending sheet (or The Clock modal) directly, or visibly highlight the red wheel.",
+   "pictures": [
+    "break-play-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-play-4.png",
+   "line": null,
+   "title": "Hour 1 Clock and mending sheets reference 'Moon painter rank 1' before the Moon Room exists",
+   "scenario": "Steps: After naming the baby, tap the Hour 1 goal bar (or tap the red gear wheel once you have 16+ crumbs) to view Hour 1 details. Saw: Both The Clock modal ('Moon painter rank 1: each rank takes 8% off.') and the Hour 1 mending sheet ('Moon painter rank 1 · every rank takes 8% off the price.') mention a Moon painter rank discount even though only Cook is unlocked and the Moon Room does not open until Hour VII. Expected: Hide the Moon painter discount line until the Moon Room/job is unlocked (or rank > 1) so early players are not confused by an unseen job.",
+   "pictures": [
+    "break-play-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-play-5.png",
+   "line": null,
+   "title": "Feed minigame can be cheesed by parking a full spoon on the baby's closed mouth",
+   "scenario": "Steps: Enter Feed ('Scoop, then wait for an open mouth.'). Drag the spoon from the bowl directly onto the baby's closed mouth (195,505) and release, then wait ~1-2s without moving it. Saw: A red ring flashes and a drop spills on the cheek, but the spoon remains full right over the mouth and automatically feeds the baby as soon as the mouth opens, bypassing the timing mechanic. Expected: Bumping a closed mouth should knock the spoon away or empty it so the player must wait for an open mouth.",
+   "pictures": [
+    "break-play-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Cook shift (Task 3 of 3)",
+   "line": null,
+   "title": "Tapping X during a multi-task shift immediately discards completed tasks without confirmation",
+   "scenario": "Steps: Start a 3-task Cook shift ('Porridge with a hat on — Three small tasks. 3 hours'). Complete Task 1 and Task 2, then on Task 3 of 3 tap the top-right X ('Leave this game') button (359,31). Saw: The shift immediately closes with 'Left it for later. No time was used.', discarding all progress from Tasks 1 and 2 with no confirmation dialog. Expected: Ask for confirmation before abandoning a multi-task shift once at least one task has been completed."
+  },
+  {
+   "severity": "nit",
+   "file": "break-play-6.png",
+   "line": null,
+   "title": "Minor text overlaps in Rock minigame prompt and hungry mouse speech bubble",
+   "scenario": "Steps: (1) Tap 'Mend it' on Hour 1 to enter the Rock minigame and look at the centered 'sway with me' text. (2) Let Food drop low (e.g. 22) and look at the mouse's 'grumble' bubble in the tower. Saw: In Rock, the vertical brass pendulum rod draws directly over the 'w' in 'sway with me'; in the tower, 'grumble' touches the left and right edges of its oval speech bubble. Expected: Keep prompts unobscured by foreground rods and add slight horizontal padding inside speech bubbles.",
+   "pictures": [
+    "break-play-6.png",
+    "break-play-7.png"
+   ]
+  }
+ ]
+}
