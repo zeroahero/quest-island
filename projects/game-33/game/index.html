@@ -34,6 +34,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:1px}
 #price .tr{position:absolute;left:26px;right:26px;top:62%;height:8px;border-radius:4px;background:#cdbf98;border:2px solid var(--ink)}
 #tag{position:absolute;top:50%;width:96px;height:58px;margin:-29px 0 0 -48px;pointer-events:none;background:var(--rose);color:#fff;border:2.4px solid var(--ink);border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:27px;font-weight:700;font-variant-numeric:lining-nums tabular-nums;box-shadow:0 4px 0 #0c221d66}
 #tag:before,#tag:after{content:"";border:7px solid transparent;border-right-color:#ffffffcc}#tag:after{border-color:transparent transparent transparent #ffffffcc}#tag.dn{transform:scale(1.06)}
+#hd{left:0;top:0;width:60px;height:80px;pointer-events:none}
 #back{width:44px;height:44px;border-radius:50%;background:var(--cream);border:2.4px solid var(--ink);font-size:20px;line-height:1}
 .panel{background:var(--cream);border:2.6px solid var(--ink);border-radius:20px;box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 0 5px var(--gold);display:flex;flex-direction:column;overflow:hidden;animation:in .16s;padding:8px}
 #dim{inset:0;background:#0c221db0;pointer-events:auto}
@@ -62,7 +63,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:1px}
 <button id="next" aria-label="Go on" hidden><svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
 <button id="mix" aria-label="Blend two jars" hidden><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v5l-4 3v-8z"/></svg></button>
 <div id="price" hidden role="slider" tabindex="0" aria-label="Price"><div class="tr"></div><div id="tag"></div></div><button id="back" aria-label="Take the jar back" hidden>✕</button>
-<div id="cap" hidden></div><div id="dim" hidden></div><div id="panel" class="panel" hidden></div><div id="news"></div>
+<canvas id="hd" width="120" height="160" hidden></canvas><div id="cap" hidden></div><div id="dim" hidden></div><div id="panel" class="panel" hidden></div><div id="news"></div>
 </div>
 <script>
 (()=>{'use strict';
@@ -583,7 +584,7 @@ function lay(){const u=V.u=W>900?clamp(H/800,1,1.4):1,w=Math.min(W-14,560*u),x=(
  const rows=s>6?2:1,cols=s>6?s/2:Math.max(4,s),big=BB-TT>560;RH=(rows===2?(big?142:118):(big?92:78))*u;RY=BB-RH;const cw=Math.min((w-8)/cols,92*u),ch=(RH-8)/rows;cell=[];for(let i=0;i<s;i++)cell.push([W/2+((i%cols)-(cols-1)/2)*cw,RY+4+ch*(Math.floor(i/cols)+.5),cw,ch]);V.jk=Math.min(cw/42,ch/56,1.6*u);
  const g0=20;Y0=RY-g0*.9;K=clamp(Math.min((Y0-BY-2)/236,W/278),.55,1.7*u);Y0=RY-16*K;K=clamp(Math.min((Y0-BY-2)/236,W/278),.55,1.7*u);CX=W/2;
  const nx=$('next');nx.style.cssText=`left:${Math.min(W-62,CX+150*K)}px;top:${Math.min(Y0-64,RY-116)}px`;$('mix').style.cssText=`left:${Math.min(W-59,CX+150*K+3)}px;top:${RY-55}px`;$('price').style.cssText=`left:${x}px;width:${w}px;top:${RY}px;height:${RH}px`;$('back').style.cssText=`left:${x+w-46}px;top:${RY-50}px`;$('cap').style.bottom=H-BB+6+'px';
- const sw=Math.min(250,W*.5+8);$('say').style.cssText=`left:${W<600?6:CX-13*K-10-sw}px;top:${BY+2}px;width:${sw}px`;newsAt();hud()}
+ const sw=Math.min(250,W*.5+8);$('say').style.cssText=`left:${W<600?6:CX-13*K-10-sw}px;top:${BY+2+(W>900?Math.max(0,Y0-BY-250*K-110):0)}px;width:${sw}px`;newsAt();hud()}
 /* ---- top of the screen */
 const mini=(id,px,o)=>{const c=canv(px*2,px*2),k=g;g=c.getContext('2d');g.scale(px*2/50,px*2/50);g.translate(25,27);g.lineJoin=g.lineCap='round';o?o():at(0,0,.95,()=>jar(id,{}));g=k;c.style.width=c.style.height=px+'px';return c};
 const lookOf=s=>s.t==='r'?WHO[s.r]:s.t==='g'?WHO.gray:s.t==='v'?WHO[RIV[s.r].look]:s.L||(s.t==='p'?(LOOKS[s.s]||(LOOKS[s.s]=randLook(s.s))):null),LOOKS={};
@@ -601,7 +602,7 @@ function day(){const c=$('dc'),r=$('day'),w=r.clientWidth,h=40;if(!w)return;c.wi
 let newsT=0,newsA=0;const nq=[];/* one at a time, never over a page, and under what somebody is saying */
 function news(big,small,t=2.6,now){if(now){nq.unshift([big,small,t]);newsT=0}else nq.push([big,small,t]);if(nq.length>3)nq.shift()}
 function newsTick(dt){const n=$('news'),h=!!(V.panel||V.end);if(n.hidden!==h)n.hidden=h;if(h)return;newsA+=dt;newsT-=dt;if(newsT<=0||nq.length&&newsA>1.4){if(n.firstChild)n.textContent='';if(nq.length){newsUp(...nq.shift());newsA=0}else newsT=0}}
-const newsAt=()=>{const e=$('say');$('news').style.top=(e.hidden?BY+4:Y0-BY<340?BY-56:BY+e.offsetHeight+16)+'px'};
+const newsAt=()=>{const e=$('say');$('news').style.top=(e.hidden?BY+4:Y0-BY<340?BY-56:e.offsetTop+e.offsetHeight+14)+'px'};
 function newsUp(big,small,t){const d=document.createElement('div');const b=document.createElement('strong');b.textContent=big;d.append(b);if(small)d.append(small);$('news').append(d);newsT=t;newsAt()}
 function say(t,who){const e=$('say');if(!t){e.hidden=true;V.say='';newsAt();return}if(V.say===t+who)return;V.say=t+who;e.hidden=true;e.textContent='';e.className=who?'lb by':'lb';if(who){const b=document.createElement('b');b.textContent=who;e.append(b)}e.append(t);void e.offsetWidth;e.hidden=false;newsAt()}
 /* ---- moving along the canal */
@@ -747,9 +748,11 @@ function drawJar(j,x,y,s){at(x,y,s,()=>{jar(j.id,{mud:j.mud,gold:j.g,t:T*.35});i
 const star=(x,y,r)=>{g.beginPath();for(let k=0;k<10;k++){const a=k*TAU/10-1.571,q=k&1?r*.45:r;g.lineTo(x+cos(a)*q,y+sin(a)*q)}g.closePath();both('#ffe08a',1.3)};
 function drawFx(){g.save();g.translate(CX,Y0);g.scale(K,K);for(const f of V.fx){g.globalAlpha=Math.min(1,f.t*2.5);if(f.txt){g.font='700 24px Georgia,serif';g.textAlign='center';g.lineWidth=5;g.strokeStyle=INK;g.strokeText(f.txt,f.x,f.y);g.fillStyle=f.c;g.fillText(f.txt,f.x,f.y)}else if(f.heart){at(f.x,f.y,f.r/10,()=>{P(['M',0,8,'C',-16,-3,-8,-14,0,-5,'C',8,-14,16,-3,0,8,'Z']);both('#d9566b',2.6)})}else if(f.star)star(f.x,f.y,f.r*1.7);else{dot(f.x,f.y,f.r+1.2,f.coin?'#8a6a1c':'#15352f66');dot(f.x,f.y,f.r,f.c)}}g.globalAlpha=1;g.restore()}
 /* a hand shows each new move once, without words, when nobody touches anything for two seconds */
-function hints(){if(V.panel||V.end||V.press||V.mode==='move')return;const s=here(m),U=(x,y)=>[CX+x*K,Y0+y*K],w=V.mode==='catch'?V.c&&V.c.held?.35:(m.tut&2&&m.tut&1?99:1.7):2;if(idle<w)return;
+/* over the price, which lies above the picture, the hand is a small picture of its own */
+let hdDone=0;function handUp(x,y){const e=$('hd');if(!hdDone){hdDone=1;const k=g;g=e.getContext('2d');g.scale(2,2);g.lineJoin=g.lineCap='round';hand(30,17,false);g=k}e.hidden=false;e.style.transform=`translate(${x-30}px,${y-8}px)`}
+function hints(){const hd=$('hd');if(V.mode!=='price'||m.tut&32||idle<2||V.press||ps)hd.hidden=true;if(V.panel||V.end||V.press||V.mode==='move')return;const s=here(m),U=(x,y)=>[CX+x*K,Y0+y*K],w=V.mode==='catch'?V.c&&V.c.held?.35:(m.tut&2&&m.tut&1?99:1.7):2;if(idle<w)return;
  if(V.mode==='catch'&&V.c){const c=V.c,q=c.seg.find(s=>c.d>=s.a-.05&&c.d<s.b-.02);hand(...U(-44,-96),!!q&&q.t!=='b');V.demo=!!q&&q.t!=='b'}
- else if(V.mode==='price'&&!(m.tut&32)){const r=$('price'),x=parseFloat(r.style.left)+parseFloat($('tag').style.left);hand(x+sin(T*2)*34,RY+RH*.62,true)}
+ else if(V.mode==='price'&&!(m.tut&32)){const r=$('price'),x=parseFloat(r.style.left)+parseFloat($('tag').style.left);handUp(x+sin(T*2)*34,RY+RH*.5+14)}
  else if(V.mode==='idle'&&s&&!spent(s)&&(s.t==='g'||s.t==='p'||s.t==='r')&&!(m.tut&4)&&m.jars.length)hand(cell[0][0]+6,cell[0][1]+8,(T%1.2)<.6);
  else if(V.mode==='idle'&&s&&s.t==='f'&&!s.done)hand(...U(58,-40),(T%1.2)<.6)}
 /* the last scene: everybody on the quay, windows coming on one by one */
