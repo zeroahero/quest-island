@@ -1,0 +1,27 @@
+{
+ "reviewer": "break-play",
+ "summary": "Re-tested all 9 Round 1 fixes on portrait phone (390x844) and laptop (1280x800)—all 9 are mended—and pushed further than Round 1 by clearing Floor 1 and Floor 2, picking multiple run cards (Pillow swap, Old embers), buying and using trolley tools (Dust sheet, Woolly socks), and reaching Floor 3 ('Party upstairs') on both phone and laptop. Did not clear Floor 3, open the suitcase or locked helper wardrobe on Floor 3, return a lost item, or reach The Duchess of Duvet boss fight.",
+ "notes": "1. Reloading mid-floor after using a tool: MENDED. Bought Dust sheet (11 tips, leaving 2), entered Floor 2, pressed 1 to use Dust sheet, and reloaded; Floor 2 restarted with Dust sheet restored in pockets and 2 tips intact. 2. Pause and stairs home tips on Floor 1: MENDED. Collected 3 tips walking to Boiler 1 on phone, opened Pause ('Take the stairs home (keep 3 of 3 tips)'), took the stairs ('You keep 3 of your 3 tips.'), and confirmed 3 tips banked at Front Desk. 3. Post-floor HUD counters and double-counting: MENDED. Top HUD counters are hidden behind Pause, Landing lit, and The next landing, and carried tips matched across Landing lit (+13), The next landing (13 tips, then 3 after buying Woolly socks), and Floor 2/3 start. 4. 'The next landing' call-to-action: MENDED. Both Floor 2 ('Quiet landing') and Floor 3 ('Party upstairs' / 'Hasty lift') cards now show a clear yellow 'Go down' strip on phone and laptop. 5. Staff pagination & Hats heading: MENDED. On phone (390x844), 'Staff / 3 tips put away' stays at the top of every page, Page 2 shows '?' + Helpers, and Page 3 keeps the 'Hats' heading together with all 10 '?' slots. 6. Tutorial pointing hand: MENDED. On phone, once at Boiler 1 with the stoke dial open, the hand no longer blinks on the boiler and instead points at the round yellow Stoke button when the needle hits gold (minor cuff-clipping nit noted below). 7. Empty pill in bedtime scene: MENDED. Lit Boiler 1 on phone and got caught by Colonel Nodd; the 'Lights out, soldier!' bedtime scene showed no empty toast pill below the HUD. 8. Pause menu on laptop: MENDED. Launched on laptop (1280x800) and pressed Escape immediately; Pause showed 'Click where to go, twice to run. Or: arrows or WASD walk, Shift runs, Space stokes, 1 2 3 use things.' right away. 9. Wing colour clipping on phone Front Desk: MENDED. On phone (390x844), 'The Velvet Rooms' teal background now clips cleanly inside its yellow rounded border.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "Pause overlay and chase toast on laptop",
+   "line": null,
+   "title": "Chase toast on laptop still uses touch wording ('Tap a wardrobe or a table') and stays dimly visible behind the Pause menu",
+   "scenario": "Steps: On laptop (1280x800), get spotted by Colonel Nodd on Floor 2 so the chase banner appears, then press Pause. Seen: Even though Pause now correctly shows mouse/keyboard controls ('Click where to go...'), the chase toast still reads 'Hide! Tap a wardrobe or a table' and remains dimly visible at the top behind the Pause overlay. Expected: On laptop, the chase toast should use click wording (e.g. 'Click a wardrobe or a table') and hide behind the Pause overlay just as the top HUD counters now do.",
+   "pictures": [
+    "break-play-1.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "First boiler tutorial hand on phone",
+   "line": null,
+   "title": "Tutorial hand pointing at the bottom Stoke button has its cuff slightly clipped by the bottom edge of a 390x844 phone screen",
+   "scenario": "Steps: Start a fresh run on portrait phone (390x844), tap the right-hand boiler, and wait for the needle to hit gold so the tutorial hand points at the bottom Stoke button. Seen: The red cuff at the bottom of the pointing hand touches and clips slightly off the bottom edge of the 844px viewport. Expected: The hand should sit slightly higher or angled to the side of the Stoke button so the full graphic stays inside the viewport.",
+   "pictures": [
+    "break-play-2.png"
+   ]
+  }
+ ]
+}

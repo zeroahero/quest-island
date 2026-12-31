@@ -1,0 +1,38 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Re-reviewed Sleepwalk Hotel in Round 2 across all 8 new staged pictures and live captures on upright phone (390x844) and laptop (1280x800): Floor 1 gameplay (start, patrol, stoking, chase, bedtime cutscene), Pause, Front desk, and Staff (pages 1-3), plus staged Night Kitchens, Deep Library, Landing lit, and multi-guest Pause. Seven of the nine Round 1 items are cleanly mended; one (text showing behind 'Paused') is not mended, one (Staff pagination) is mostly mended with a minor leftover on Night porters, and one tiny new clipping nit appeared on the laptop stoke tutorial hand.",
+ "notes": "Round 1 item-by-item verification:\n1. Staff pagination (title & grouped sections): MOSTLY MENDED (minor leftover). The 'Staff' heading and tips counter now stay pinned across all 3 pages, Helpers stay together on page 2, and Hats stay together with their heading on page 3. One small leftover remains: the 8th Night porter ('? Somebody waits at the very bottom.') still spills onto page 2 in an untitled box with an orphaned top divider line (visual-look-2.png, visual-look-3.png).\n2. Front desk (wallpaper bleed, unlock text overlap, hotel icon crowding Sound, stray pale bar): MENDED. Wallpaper clips cleanly inside the rounded yellow border on phone, 'Calm The Duchess of Duvet first' wraps cleanly before the arches, the little hotel moved away from the Sound button, and the stray pale bar above 'Take the lift down' is gone.\n3. Guest cut in half by foot of a wall: MENDED. Guests standing in front of horizontal wall trim are drawn whole.\n4. Text showing behind 'Paused': NOT MENDED. In the new staged Night Kitchens Pause screenshot (visual-look-1.png), the translucent guest-intro banner ('Goes to the last boiler you lit, and stays there.') is still clearly visible directly behind the 'Paused' heading.\n5. Off-screen boiler flame pointers (behind pocket buttons on phone, floating inside room on laptop): MENDED. Phone pointer sits cleanly left of the Biscuit button (staged-8), and stray interior laptop pointers are gone (staged-6).\n6. Stoke progress dots visibility and sleeping 'z' overlap: MENDED. Pips now sit on a crisp light cream pill strip and the 'z' stops while stoking.\n7. Bedtime cutscene candles off-center: MENDED. The candle row is cleanly centered beneath the bed on both phone and laptop.\n8. Off-screen guest speech bubble and tutorial hand during chase: MENDED. Both are gone on phone and laptop.\n9. Laptop Front desk title and rooftop hotel alignment: MENDED. Both now line up cleanly with the centered hotel building.\n\nScreens seen in Round 2: Floor 1 live (start, patrol film, stoking, chase, bedtime cutscene) on phone and laptop; Pause, Front desk, and Staff pages 1-3 live on phone and laptop; plus staged Night Kitchens (phone & laptop), Deep Library (phone), Landing lit (phone), later-wing Front desk (phone), and multi-guest Pause (phone). Screens not visited in Round 2: Improve, The Book, boss rooms, Sunken Baths/Oldest Floors, 0-candle game over, and laptop Landing lit.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "visual-look-1.png",
+   "line": null,
+   "title": "Not mended (item 4): Guest banner text still shows directly behind the 'Paused' heading",
+   "scenario": "Top-center of the phone Pause overlay in the new Round 2 staged Night Kitchens screenshot (visual-look-1.png; reach by pausing while a guest intro banner is on screen). A pale rounded card containing 'Goes to the last boiler you lit, and stays there.' is still clearly visible behind the yellow 'Paused' title, leaving muddy double text right at the top focal point of the pause screen.",
+   "pictures": [
+    "visual-look-1.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-look-2.png",
+   "line": null,
+   "title": "Partial fix (item 1): 8th Night porter still spills onto Staff page 2 in an untitled box with an orphaned top divider",
+   "scenario": "Top of Staff page 2 on both phone (visual-look-2.png) and laptop (visual-look-3.png; reach via Front desk -> Staff -> Next page). While the 'Staff' title now stays pinned and Helpers and Hats each stay intact, the final Night porter ('? Somebody waits at the very bottom.') still overflows from page 1 into its own untitled box above 'Helpers', with a stray horizontal divider line above it and no 'Night porters' label.",
+   "pictures": [
+    "visual-look-2.png",
+    "visual-look-3.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "visual-look-4.png",
+   "line": null,
+   "title": "New: Tutorial hand pointing at the Stoke button is clipped by the bottom edge on laptop",
+   "scenario": "Bottom-center of the 1280x800 laptop screen while stoking the first boiler on Floor 1 (visual-look-4.png; tap the first boiler). The white tutorial hand now points at the big yellow bottom Stoke button instead of overlapping the bellhop, but its wrist/palm is cut off by the bottom edge of the viewport.",
+   "pictures": [
+    "visual-look-4.png"
+   ]
+  }
+ ]
+}

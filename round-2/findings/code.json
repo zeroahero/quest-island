@@ -1,0 +1,28 @@
+{
+ "reviewer": "code",
+ "summary": "Read the full change.diff and verified all 10 round-1 repairs, the new reload-persistence logic (it0, c0, cg, lg), and the later-game sections (all five big guests, the ending, the Other Lift, and save loading/mending) in round-2/game/index.html.",
+ "notes": "1. Mabel & crate-locked boiler: Mended (line 687 filters unlit boilers with F_[cell(s,q.x,q.y)] >= 0). 2. Sideways drag on #sheet: Mended (line 1057 removed pointer swipe listeners; turn() on line 1054 hides off-page buttons). 3. Current-floor tips on game over/quit: Mended (pausePanel line 1074 and goHome line 1071 now include s.tips). 4. Keyboard knock on crates: Mended (nearCrate/knock lines 635-636, Space handler line 1134). 5. Rare-card odds wording: Mended (line 1064 now says 'Chance of a rare card next time'). 6. Missed-lift note (tuckNote): Mended (line 1008 omits candle text when s.f === 0; startFloor line 1100 clears tuckNote). 7. Pym Twins shared id: Mended (line 537 sets b.id = a.id + 1). 8. Quitting from pause counting as loss: Mended (bank line 459 skips S.fail[w]++ when quit is true; goHome line 1071 passes why === 'quit'). 9. Long noise cutoff: Mended (line 964 sets s.loop = true). 10. Redeal rare-card pity: Mended (line 451 keeps r.pity = 0 when a rare card is dealt). New reload changes: it0 and c0 work as intended (lines 419, 530, 733), but cur.cg is never checked when spawning the suitcase (not mended/broken, see finding 1) and cur.lg resets s.ret to 0 on reload (see finding 2).",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 545,
+   "title": "Opened suitcases still respawn unopened after a page reload because cur.cg is never checked",
+   "scenario": "openCase() sets s.cur.cg = 1 (line 642) and events() calls save() (line 1013), and mendRun() preserves cg (line 420). However, newFloor() on line 545 still checks only `if(cur.case)` without `&& !cur.cg`. If a player opens a suitcase on any landing and reloads the page before finishing the landing, the exact same suitcase spawns again unopened, allowing unlimited postcards, hats, and suitcase counts from a single landing."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 530,
+   "title": "Reloading after returning a lost thing prevents earning the 3rd star on that landing",
+   "scenario": "When a player returns a lost thing to its guest, giveBack() sets s.ret = 1 and s.cur.lg = 1 (line 729). If the page reloads before the landing is completed, newFloor() checks `!cur.lg` (line 544) so the lost thing does not respawn, but initializes `ret: 0` (line 530). When the player then finishes the landing, done() checks `s.ret` (line 627) and does not award the 3rd star ('Gave back a lost thing'), even though the lost thing was already returned and is no longer on the floor."
+  },
+  {
+   "severity": "nit",
+   "file": "game/index.html",
+   "line": 421,
+   "title": "Damaged save with run.ph === 'stop', run.f === 0, and run.last === null crashes stopPanel()",
+   "scenario": "mendRun() validates ph === 'floor', 'lift', and 'card' on line 421, but does not check that ph === 'stop' has q.f >= 1 (or a valid q.last). If a damaged save has `run: { ph: 'stop', f: 0, last: null, who: 'wick', candles: 1 }`, begin() calls stopPanel() (line 1069), which computes `l.f = r.f - 1 = -1` and `w = themeOf(-1) = -1`, throwing a TypeError on `WINGS[w].n`."
+  }
+ ]
+}
