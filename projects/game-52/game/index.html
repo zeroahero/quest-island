@@ -192,9 +192,9 @@ const mend=o=>{const b=fresh();if(!o||typeof o!=='object'||o.v!==1)return b;cons
  for(const k in ob(o.dares))if(+k>=0&&+k<16&&Array.isArray(o.dares[k]))b.dares[k]=[...new Set(o.dares[k].filter(d=>daresOf(+k).includes(d)))];
  for(const k in ob(o.known))if(EM[k])b.known[k]=I(o.known[k],0,3,0);for(const k of['stain','paste','crumb','wet','bump','tuft'])if(ob(o.marks)[k])b.marks[k]=1;for(const k in ob(o.seen))if(BASE[k]||k==='book')b.seen[k]=1;
  b.pocket=[...new Set((Array.isArray(o.pocket)?o.pocket:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<POCKET.length))];b.folk=[...new Set((Array.isArray(o.folk)?o.folk:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<6))];
- try{const r=o.run;if(r&&Array.isArray(r.list)&&r.list.length&&Number.isInteger(r.i)&&r.i>=0&&r.i<r.list.length&&r.br>=1&&r.br<=3&&Number.isInteger(r.z)&&r.list.every(okItem)&&(r.who==='plinth'||FOLK.some(q=>q[1]===r.who))&&r.n>=-1&&r.n<16){b.run={n:r.n,who:r.who,z:r.z,list:r.list,i:r.i,br:r.br,row:I(r.row,0,99,0),top:I(r.top,0,99,0),neat:I(r.neat,0,99,0),lost:I(r.lost,0,99,0),slip:I(r.slip,0,99,0),half:I(r.half,0,99,0),k:I(r.k,0,4,0),rests:I(r.rests,0,99,0)}}}catch(x){}
+ try{const r=o.run;if(r&&Array.isArray(r.list)&&r.list.length&&Number.isInteger(r.i)&&r.i>=0&&r.i<r.list.length&&r.br>=1&&r.br<=3&&Number.isInteger(r.z)&&r.list.every(okItem)&&(r.who==='plinth'||FOLK.some(q=>q[1]===r.who))&&Number.isInteger(r.n)&&r.n>=-1&&r.n<16){b.run={n:r.n,who:r.who,z:r.z,list:r.list,i:r.i,br:r.br,row:I(r.row,0,99,0),top:I(r.top,0,99,0),neat:I(r.neat,0,99,0),lost:I(r.lost,0,99,0),slip:I(r.slip,0,99,0),half:I(r.half,0,r.list.length-1,0),k:I(r.k,0,4,0),rests:I(r.rests,0,99,0)}}}catch(x){}
  return b};
-const okItem=i=>i&&(i.k==='one'?EM[i.id]&&i.f>=0&&i.f<3:i.k==='two'?Array.isArray(i.a)&&i.a.length>1&&i.a.length<4&&i.a.every(([d,f])=>EM[d]&&f>=0&&f<3):i.k==='big'?BIG[i.b]:i.k==='end'||i.k==='tue');
+const okItem=i=>i&&(i.k==='one'?EM[i.id]&&[0,1,2].includes(i.f):i.k==='two'?Array.isArray(i.a)&&i.a.length>1&&i.a.length<4&&i.a.every(([d,f])=>EM[d]&&[0,1,2].includes(f)):i.k==='big'?BIG[i.b]:i.k==='end'||i.k==='tue');
 const stars=B=>Object.values(B.dares).reduce((a,d)=>a+d.length,0);
 const ATONCE={tap:1,mash:1,pick:1,stop:1};
 // puts a part of the day together. n 0 to 7: the first time round, 8 to 15: the other side of the card, -1: any day at all
@@ -665,7 +665,7 @@ const moveAll=(x,y,dx)=>{const R=B.run;if(!R||still||panel||R.fold<FOLD)return;c
 const liftAll=()=>{const R=B.run;if(!R)return;R.dn=0;for(const s of R.cur){const o=s.out;lift(s);if(!o&&s.out)told(R,B,s,R.list[R.i])}heard()};
 // a swipe that leaves was never the game's: put everything back as it was before the finger came down
 const keep=()=>JSON.stringify({run:B.run,known:B.known,marks:B.marks,seen:B.seen,virgin,panel});
-const undo=()=>{if(snap){const o=JSON.parse(snap);Object.assign(B,{run:o.run,known:o.known,marks:o.marks,seen:o.seen});virgin=o.virgin;panel=o.panel;B.run.dn=0;for(const s of B.run.cur)s.dn=0;fx=[]}snap=null;if(!virgin&&!panel)still=true;save()};
+const undo=()=>{if(snap&&!panel){const o=JSON.parse(snap);Object.assign(B,{run:o.run,known:o.known,marks:o.marks,seen:o.seen});virgin=o.virgin;panel=o.panel;B.run.dn=0;for(const s of B.run.cur)s.dn=0;fx=[]}snap=null;if(!virgin&&!panel)still=true;save()};
 const down=e=>{wake();if(ptr||panel||!B.run)return;if(e.pointerType==='mouse'&&e.button)return;try{cv.setPointerCapture(e.pointerId)}catch(x){}ptr={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now(),touch:e.pointerType!=='mouse',go:1};snap=keep();const R=B.run;
  if(still){still=false;const m=R.cur[0].m;if(R.cur.length===1&&(FREE[m]||DRAG[m]||m==='hold'||m==='fill'))pressAt(e.clientX,e.clientY);else R.dn=0;return}pressAt(e.clientX,e.clientY)};
 const moveE=e=>{if(!ptr){if(e.pointerType==='mouse'&&!panel)moveAll(e.clientX,e.clientY,0);return}if(e.pointerId!==ptr.id||!ptr.go)return;const dx=e.clientX-ptr.x;if(ptr.touch&&performance.now()-ptr.t<250){const ax=Math.abs(e.clientX-ptr.x0),ay=Math.abs(e.clientY-ptr.y0);if(ay>=8&&ay>ax){ptr.go=0;undo();return}}ptr.x=e.clientX;ptr.y=e.clientY;moveAll(e.clientX,e.clientY,dx)};
