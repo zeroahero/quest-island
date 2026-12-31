@@ -1,0 +1,15 @@
+{
+ "from": "game-27",
+ "name": "After You, Duck",
+ "about": "Ducks race south in each other's wake",
+ "order": 27,
+ "color": "#d9cfa6",
+ "card": "After You, Duck: ducks race south for the winter over an old hand-tinted map. Slide a thumb sideways to steer, hold to beat hard, let go to glide. Behind another bird's wingtip the air is soft: rest there and get flung past. 24 flights over 6 lands, 12 ducks, 6 rival flocks, postcards from Mrs. Bunn, an ending, and the way home in spring. The other birds are flown by the computer.",
+ "uses": [
+  "save",
+  "mute",
+  "page",
+  "told",
+  "setMute"
+ ]
+}

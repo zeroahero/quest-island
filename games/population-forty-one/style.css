@@ -1,0 +1,32 @@
+/* Made by games/bring.mjs from the finished game. Change the game or the own files, not this one. */
+
+.the-page,.the-page{margin:0;height:100%;overflow:hidden;background:#13302a;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;font-family:Georgia,'Times New Roman',serif}
+#c{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
+#probe{position:absolute;visibility:hidden;pointer-events:none;width:0;height:0;padding-top:var(--page-top);padding-bottom:var(--page-bottom)}
+#say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button{font:inherit;color:var(--a);background:var(--p);border:0;padding:0;margin:0;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.top{position:absolute;width:46px;height:46px;border:2px solid var(--a);border-radius:4px;display:grid;place-items:center}
+.top canvas{width:36px;height:36px;display:block}.top:active{transform:scale(.93)}
+#veil{position:absolute;inset:0;background:rgba(16,28,26,.62)}
+#card{position:absolute;left:50%;width:min(352px,calc(100% - 28px));box-sizing:border-box;background:var(--p);color:var(--a);padding:16px 16px 14px;border:2px solid var(--a);border-radius:2px;text-align:center}
+#card::before{content:'';position:absolute;inset:-14px;z-index:-1;background:var(--p);--h:#0000 4px,#000 4.6px;-webkit-mask:radial-gradient(circle at 0 0,var(--h)) 0 0/12px 12px round,radial-gradient(circle at 100% 0,var(--h)) 0 0/12px 12px round,radial-gradient(circle at 0 100%,var(--h)) 0 0/12px 12px round,radial-gradient(circle at 100% 100%,var(--h)) 0 0/12px 12px round;-webkit-mask-composite:source-in;mask-composite:intersect}
+#card h2{font-size:27px;line-height:1.1;margin:2px 0 6px;font-weight:700}#card p{font-size:16px;line-height:1.38;margin:6px 4px}
+#card .g{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
+#card .s{position:relative;border:1.5px solid var(--a);padding:3px 1px 2px;min-width:0;height:97px;box-sizing:border-box;background:var(--p)}#card .s canvas{width:54px;height:48px;display:block;margin:0 auto}#card .s b{display:block;font-size:13px;line-height:12px;font-weight:400;overflow:hidden;max-height:37px}
+#card .s.no{border-style:dashed;opacity:.6;display:grid;place-items:center;font-size:24px}#card .s.mis{border:3px solid var(--b)}
+#card .row{display:flex;gap:9px;justify-content:center;margin-top:10px}#card .row button{flex:1;min-height:48px;border:2px solid var(--a);border-radius:4px;font-size:17px;font-weight:700;padding:4px 8px}#card .row .go{background:var(--b);color:var(--p);border-color:var(--b);background:var(--go)}
+#card .row button:active{transform:translateY(2px)}#card .row button[disabled]{opacity:.35}
+#card .pic{display:block;margin:4px auto}
+[hidden]{display:none!important}
+
+/* A game that was made as a page: its page, inside the feed. bring.mjs puts this after the game's own style.
+   The game's safe areas are --page-top and --page-bottom: what Claude covers, and the strip for the swipe that calls the names. */
+.the-page.the-page{position:absolute;top:0;left:0;margin:0;overflow:hidden;container:page/size;contain:layout paint;touch-action:none;--page-top:var(--st,0px);--page-bottom:calc(var(--sb,0px) + 46px)}
+:host{isolation:isolate}.the-page.page-on{background:none}.page-back{position:absolute;z-index:-1;inset:0;width:100%;height:100%}.page-back[hidden]{display:none}
+.the-page.the-page[data-clear]{--page-bottom:46px}.the-page.the-page[data-clear=both]{--page-top:0px}
+/* the names lie over the picture, so everything but the picture makes room for them. The same before the first play */
+.the-page>*>:not(canvas:first-child){transition:opacity .2s}:host(.shell:is(.named,.covered)) .the-page>*>:not(canvas:first-child){opacity:0!important;pointer-events:none!important}
+.page-says{position:absolute;z-index:50;left:12px;right:12px;bottom:calc(var(--sb,0px) + 54px);max-width:460px;margin:auto;background:#fff;color:#17111f;border-radius:20px;box-shadow:0 6px 24px #0006;font:500 16px/1.45 Poppins,system-ui,sans-serif;touch-action:pan-y}
+.page-says[hidden]{display:none}.page-says>div{max-height:min(38vh,300px);overflow:auto;overscroll-behavior:contain;padding:14px 52px 14px 18px;user-select:text;-webkit-user-select:text}.page-says p{margin:0 0 9px}.page-says p:last-child{margin:0}
+.page-says>button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:#5b5468;font:600 24px/1 system-ui;cursor:pointer}:host(.shell:is(.named,.covered)) .page-says{visibility:hidden}

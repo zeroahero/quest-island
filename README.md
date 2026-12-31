@@ -48,7 +48,7 @@ A line at the top points up to Claude's own bar and asks the player to allow per
 
 ## Other games
 
-Swipe up or down and the next game fills the screen, like in a video feed. A talk waits exactly as it was left. There are thirty-eight games, in this order:
+Swipe up or down and the next game fills the screen, like in a video feed. A talk waits exactly as it was left. There are fifty-four games, in this order:
 
 | Game | What you do |
 | --- | --- |
@@ -75,21 +75,37 @@ Swipe up or down and the next game fills the screen, like in a video feed. A tal
 | Half Past Cheese | A mouse family moves into a broken clock, raises a little one and mends the clock hour by hour |
 | Terribly Overdue | Run through a library of wild books and carry fallen friends to the lamp |
 | Sorry About the Town | A small beast bumps through a cardboard town, and everybody glues it back together in the evening |
+| Exit, Pursued by a Rook | Chess pieces put on a paper theatre play, and you move them before the scenery falls |
+| Higher, Mr. Flea | A flea circus fires its star up a tower, a little higher each time |
 | Stand Perfectly Still | You are a palace guard. Play tricks on the captain, and stand still when he looks |
+| After You, Duck | Race a duck flock along a painted map on its way south |
 | Looking for Winter | Drive a melting ice-cream van north until there is snow |
 | Smells by Appointment | Catch smells in bottles by a canal and sell them to the people who miss them |
 | Hill Tide | Surf hills that roll like waves, on a front door |
+| One Claw on the Wheel | A crab with one claw steers a ferry and has too much to hold |
+| One Lump Too Many | A polite duel over one full teacup: whoever makes it run over says sorry |
 | The War of the Top Bunk | A shadow battle between two bunk beds after lights out |
 | The Lawn Must Not Know | A mole digs a grand hotel under a perfect lawn, quietly |
+| Population Forty-One | Run a very small country, one question at a time |
+| The Whale's Barber | Tidy up enormous whales, one barnacle at a time |
 | Horses on the Wall | Cave paintings run to the beat of your drum |
 | Wrong Side of the Light | Mend stained glass windows, and the light through them wakes the people below |
+| Fifty Birds, Forty-Nine Chairs | Musical chairs with fifty birds, until one is left |
+| Honey from a Tax Office | Bees collect hums from a sleeping town, and each place makes its own honey |
+| The Sea Wants Its Floor Back | The tide goes out very far. Take what you can carry and be back before it returns |
 | Bury a Teaspoon | Plant junk in a garden and see what grows |
 | Small Emergencies | Be somebody's reflexes for one ordinary day |
 | One Branch Too Many | Gardener to one enormous tree with a village in it |
+| The Parrot Said So | Do what the captain says, and nothing the parrot says |
+| The Moon Has a Cough | A tiny doctor looks after ponds, hills and clouds that feel unwell |
+| Breathe Out Slowly | Blow glass by firelight, with your own breath |
 | Heating Included | A young dragon in the cellar secretly heats a block of flats |
 | Rooms for Nobody | A boarding house for made-up lodgers: choose who comes in and who lives beside whom |
 | No, Not Like That | Teach a tin butler, who learns exactly what you show him |
 | Residents May Whoop | Old people build a roller coaster at night while the train is already rolling |
+| The Picnic Will Go Ahead | A family has its picnic whatever the weather and the end of the world bring |
+| That Was Not a Lamp | Something in the house is only pretending to be furniture. Find out what, or hide as a lamp yourself |
+| Anything That Floats | A flooded family sails to the sea on its own furniture |
 
 Every game fills the whole screen. Its name and one line about it lie over the picture at the bottom left, with Home, Like and Favorites on the right. They fade away when play starts. To bring them back, swipe up from just above Claude's box, or tap the small line there. While they show, a flick anywhere changes games. A game you leave in the middle waits exactly as it was, and "Keep playing" goes on. While playing, every other drag belongs to the game. On a computer, use the wheel, Page Up and Page Down, or the arrows at the side.
 

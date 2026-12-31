@@ -1,0 +1,16 @@
+{
+ "id": "higher-mr-flea",
+ "name": "Higher, Mr. Flea",
+ "about": "Send a flea up the tallest tower in the world",
+ "order": 25,
+ "color": "#7fbcb4",
+ "card": "Higher, Mr. Flea: a flea circus and a very tall tower",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-23 at 4155f30"
+}

@@ -1,0 +1,21 @@
+{
+ "from": "game-47",
+ "name": "Honey from a Tax Office",
+ "about": "Bees that visit anything that hums",
+ "order": 40,
+ "color": "#1b2f60",
+ "card": "Honey from a Tax Office: a swarm of bees gathers from anything that hums (a doorbell, soup, an argument, a tax office), drawn like batik cloth. How it is played: hold on something that hums and the swarm settles there, slide sideways to move on, let go to fly home. At home put hums side by side in the comb: neighbours mix into honeys, and each person in town needs one of them. Things have moments when they hum best. Seven parts of town, six very large visitors, and one house that makes no sound.",
+ "uses": [
+  "save",
+  "setMute",
+  "B",
+  "told"
+ ],
+ "patches": [
+  {
+   "find": "$('#snd').addEventListener('pointerdown',()=>{setMute(!B.mute)});",
+   "put": "$('#snd').addEventListener('pointerdown',()=>{setMute(!B.mute)});$('#snd').addEventListener('click',e=>{if(e.detail===0)setMute(!B.mute)});",
+   "why": "the sound button did nothing for a press that comes without a finger, such as from a screen reader"
+  }
+ ]
+}

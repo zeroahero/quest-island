@@ -1,0 +1,15 @@
+{
+ "from": "game-41",
+ "name": "The Whale's Barber",
+ "about": "Tidy up whales, one breath at a time",
+ "order": 36,
+ "color": "#08204a",
+ "card": "The Whale's Barber: taking barnacles, weed, ropes and corks off whales. How it is played: tap, hold and slide sideways. Each thing that comes off sends a ripple; what it lights carries the breath on. A stretch cleared in one breath is a whole line of the guest's tune.",
+ "uses": [
+  "save",
+  "setMute",
+  "B",
+  "panel",
+  "told"
+ ]
+}

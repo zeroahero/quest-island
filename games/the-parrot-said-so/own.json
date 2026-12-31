@@ -1,0 +1,9 @@
+{
+ "from": "game-55",
+ "name": "The Parrot Said So",
+ "about": "Obey the captain. Not the parrot",
+ "order": 45,
+ "color": "#efcaa6",
+ "card": "The Parrot Said So: a ship whose captain gives good orders and whose parrot gives very similar ones. How it is played: when it is the captain, hold the rope, tap the bell or slide the wheel sideways. When it was the parrot, keep still. Tap a crew mate who falls for it. Later the parrot wears hats and hides, and the captain changes the rules; a flag shows each rule.",
+ "uses": ["save","muted","card","W"]
+}

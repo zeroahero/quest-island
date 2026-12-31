@@ -1,0 +1,9 @@
+{
+ "from": "game-58",
+ "name": "The Moon Has a Cough",
+ "about": "A tiny doctor, and landscapes that feel unwell",
+ "order": 47,
+ "color": "#efe7d6",
+ "card": "The Moon Has a Cough: a tiny country doctor looks after ponds, hills and clouds, drawn in ink on rice paper. How it is played: slide sideways to listen, tap to knock, hold to feel the warmth. Each place shows up to three signs. Wind carries sound, roots carry the knock, water carries warmth, so the one who complains is seldom the one who is ill. Then tap something in the bag, and tap the place it is for.",
+ "uses": ["save","setMute","B","scr","told"]
+}

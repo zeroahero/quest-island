@@ -1,0 +1,15 @@
+{
+ "from": "game-48",
+ "name": "The Sea Wants Its Floor Back",
+ "about": "Fetch what the sea left, then run",
+ "order": 41,
+ "color": "#cfc3e2",
+ "card": "The Sea Wants Its Floor Back: the sea goes out for a minute and leaves teapots, a piano and a street behind. How it is played: slide sideways to run, tap a thing to fetch it, tap yourself to put something down. Heavy things slow you. Be home before the wave. Bring home the great heavy thing at the edge and the sea goes out further next time.",
+ "uses": [
+  "save",
+  "setMute",
+  "B",
+  "panel",
+  "told"
+ ]
+}

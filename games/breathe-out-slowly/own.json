@@ -1,0 +1,9 @@
+{
+ "from": "game-54",
+ "name": "Breathe Out Slowly",
+ "about": "Blow glass that keeps what you breathe",
+ "order": 48,
+ "color": "#160b06",
+ "card": "Breathe Out Slowly: glassblowing by firelight. How it is played: hold to breathe into the glowing glass, slide sideways to turn it (fast makes it wide, slow lets it hang long), tap to put it back in the fire, fill the shadow on the wall, then press the mallet. Eight tools, 14 customers, and a dark lighthouse that needs eight rings of glass.",
+ "uses": ["save","setMute","B","panel","told"]
+}

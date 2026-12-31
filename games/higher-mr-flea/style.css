@@ -1,0 +1,54 @@
+/* Made by games/bring.mjs from the finished game. Change the game or the own files, not this one. */
+
+.the-page{--ink:#241a1f;--paper:#f3e4c3;--cream:#fbf1d9;--red:#b53420;--teal:#1f6764;--gold:#f6b81c;--f:"Superclarendon","Clarendon","Rockwell","Bookman Old Style","Roboto Slab","Noto Serif",Georgia,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.the-page,.the-page{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#7fbcb4;color:var(--ink);font:700 15px/1.3 var(--f);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#probe{position:absolute;visibility:hidden;pointer-events:none;width:0;height:0;padding-top:var(--page-top);padding-bottom:var(--page-bottom)}
+#c,#p{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}#p{pointer-events:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+#ui{position:absolute;left:0;top:0;transform-origin:0 0;width:100%;height:100%;pointer-events:none;touch-action:none}
+#ui>*{position:absolute}#ui button,#sheet,#card{pointer-events:auto}
+.po{background:var(--cream);border:2.5px solid var(--ink);border-radius:5px;box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 0 4.2px var(--ink),2px 3px 0 #241a1f55}
+#purse{height:44px;display:flex;align-items:center;gap:7px;padding:0 13px 0 11px;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}
+.tk{display:inline-block;width:21px;height:14px;flex:none;vertical-align:-1px;background:radial-gradient(circle at 0 50%,#0000 2.6px,var(--red) 3px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 2.6px,var(--red) 3px) 100% 0/51% 100% no-repeat;transform:rotate(-9deg)}
+.pop{animation:pop .3s}@keyframes pop{45%{transform:scale(1.14)}}
+#snd{width:44px;height:44px;display:grid;place-items:center}#snd svg{width:24px;height:24px}
+#bar{display:flex;gap:8px;justify-content:center}
+#bar button{flex:1;max-width:112px;height:56px;font-size:14px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative}#bar svg{width:25px;height:22px}
+#bar button:active,.go:active,.it:active{transform:translateY(2px)}
+#bar i{position:absolute;right:-5px;top:-7px;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font:900 13px/20px var(--f);text-align:center;border:1.5px solid var(--ink);line-height:17px}
+#dare{padding:7px 14px;font-size:14px;line-height:1.2;text-align:center}
+#news{text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none}
+#news div{padding:5px 13px;font-size:14.5px;line-height:1.2;animation:in .25s}@keyframes in{from{transform:scale(.7);opacity:0}}
+#news .g{background:var(--gold)}
+#odds{padding:6px 12px;font-size:13.5px;line-height:1.35;text-align:center}
+#sheet{display:flex;flex-direction:column;padding:12px;background:var(--paper)}
+#sheet header{display:flex;align-items:center;gap:8px;margin-bottom:8px}#sheet h2{margin:0;flex:1;font-size:23px;line-height:1;font-weight:900;letter-spacing:.2px}
+.x{width:44px;height:44px;font-size:24px;font-weight:900;line-height:1}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button{flex:1;height:44px;font-size:14px;font-weight:900;border:2px solid var(--ink);border-radius:4px;background:var(--cream)}.tabs .on{background:var(--red);color:#fff}
+#sheet main{flex:1;min-height:0;overflow:hidden;display:grid;gap:7px;align-content:start}
+#sheet footer{display:flex;align-items:center;justify-content:center;gap:14px;height:50px;padding-top:6px}#sheet footer button{width:64px;height:44px;font-size:21px;font-weight:900}#sheet footer b{min-width:66px;text-align:center}
+.it{position:relative;border:2px solid var(--ink);border-radius:5px;background:var(--cream);text-align:center;overflow:hidden}
+.fl{height:104px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 3px 5px;font-size:13px;line-height:1.05}.fl canvas{margin-bottom:-3px}.fl.in{background:#cfe3d2;box-shadow:inset 0 0 0 3px var(--teal)}.fl.r2{background:linear-gradient(#ffe7a3,var(--cream))}.fl.r2.in{background:linear-gradient(#ffe7a3,#cfe3d2)}.fl em{position:absolute;left:4px;top:4px;font:900 13px/18px var(--f);background:var(--ink);color:#fff;padding:0 5px;border-radius:3px}.fl u{position:absolute;right:4px;top:3px;font-size:13px;text-decoration:none;color:var(--red);letter-spacing:-1px}
+.row{height:72px;display:flex;align-items:center;gap:10px;text-align:left;padding:5px 10px 5px 7px;font-size:13.5px;line-height:1.2;width:100%}.row b{display:block;font-size:15.5px;font-weight:900}.row span{flex:1}.row canvas{flex:none}.row strong{flex:none;font-size:15px;font-weight:900;white-space:nowrap}.row.on{background:#cfe3d2;box-shadow:inset 0 0 0 3px var(--teal)}.row.no{background:#e8d8b6}.row .bt{height:44px;padding:0 13px}
+.bar{height:11px;border:2px solid var(--ink);border-radius:3px;background:#fff;margin-top:4px;overflow:hidden}.bar s{display:block;height:100%;background:var(--red)}
+.note{font-size:14px;line-height:1.3;text-align:center;padding:3px 6px}
+#veil{inset:0;left:0;top:0;width:100%;height:100%;background:rgba(36,26,31,.42);pointer-events:auto;touch-action:none}#ui>#snd{z-index:3}#ui>#sheet{z-index:4}#ui>#card{z-index:6}#ui>#news{z-index:7}#card{padding:16px 16px 14px;text-align:center;background:var(--paper);overflow:hidden}#card h3{margin:2px 0 3px;font-size:27px;line-height:1.04;font-weight:900}#card p{margin:5px 0;font-size:16px;line-height:1.32}#card .big{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;font-weight:900}
+#card.gold{background:radial-gradient(circle at 50% 33%,rgba(255,240,190,0) 20%,var(--paper) 64%),repeating-conic-gradient(from 0deg at 50% 33%,#f9c840 0 10deg,#ffe9ab 10deg 20deg);box-shadow:0 0 0 6px var(--gold),0 0 0 9px var(--ink),0 0 70px 24px rgba(246,184,28,.6)}#card.gold .big{display:inline-block;background:var(--gold);border:2.5px solid var(--ink);border-radius:4px;padding:3px 12px;margin-bottom:4px}#card canvas{display:block;margin:2px auto -2px}#card .say{font-style:italic;font-size:15.5px}#card.t1 p{font-size:14.5px}#card.t1 h3{font-size:22px}#card.t2 canvas{display:none}
+.go{height:48px;padding:0 20px;min-width:116px;font-size:17px;font-weight:900;background:var(--red)!important;color:#fff;box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 4.2px #fff,2px 3px 0 #241a1f55!important}.go.w{background:var(--cream)!important;color:var(--ink);box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 0 4.2px var(--ink),2px 3px 0 #241a1f55!important}
+.two{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.ac{display:inline-block;padding:2px 9px;border:2px solid var(--ink);border-radius:3px;font-size:14px;background:var(--cream)}
+@media (prefers-reduced-motion:reduce){.pop,#news div{animation:none}}
+
+/* A game that was made as a page: its page, inside the feed. bring.mjs puts this after the game's own style.
+   The game's safe areas are --page-top and --page-bottom: what Claude covers, and the strip for the swipe that calls the names. */
+.the-page.the-page{position:absolute;top:0;left:0;margin:0;overflow:hidden;container:page/size;contain:layout paint;touch-action:none;--page-top:var(--st,0px);--page-bottom:calc(var(--sb,0px) + 46px)}
+:host{isolation:isolate}.the-page.page-on{background:none}.page-back{position:absolute;z-index:-1;inset:0;width:100%;height:100%}.page-back[hidden]{display:none}
+.the-page.the-page[data-clear]{--page-bottom:46px}.the-page.the-page[data-clear=both]{--page-top:0px}
+/* the names lie over the picture, so everything but the picture makes room for them. The same before the first play */
+.the-page>*>:not(canvas:first-child){transition:opacity .2s}:host(.shell:is(.named,.covered)) .the-page>*>:not(canvas:first-child){opacity:0!important;pointer-events:none!important}
+.page-says{position:absolute;z-index:50;left:12px;right:12px;bottom:calc(var(--sb,0px) + 54px);max-width:460px;margin:auto;background:#fff;color:#17111f;border-radius:20px;box-shadow:0 6px 24px #0006;font:500 16px/1.45 Poppins,system-ui,sans-serif;touch-action:pan-y}
+.page-says[hidden]{display:none}.page-says>div{max-height:min(38vh,300px);overflow:auto;overscroll-behavior:contain;padding:14px 52px 14px 18px;user-select:text;-webkit-user-select:text}.page-says p{margin:0 0 9px}.page-says p:last-child{margin:0}
+.page-says>button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:#5b5468;font:600 24px/1 system-ui;cursor:pointer}:host(.shell:is(.named,.covered)) .page-says{visibility:hidden}

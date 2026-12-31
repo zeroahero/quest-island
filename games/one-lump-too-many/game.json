@@ -1,0 +1,16 @@
+{
+ "id": "one-lump-too-many",
+ "name": "One Lump Too Many",
+ "about": "A polite duel over one full teacup",
+ "order": 32,
+ "color": "#12307a",
+ "card": "One Lump Too Many: the player and a guest painted on a plate take turns adding tea and stranger things to one cup, and whoever makes it run over apologises. How it is played: hold to pour, let go to stop.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-36 at 573049d"
+}

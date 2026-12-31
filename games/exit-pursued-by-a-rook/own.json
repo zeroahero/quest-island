@@ -1,0 +1,16 @@
+{
+ "from": "game-20",
+ "name": "Exit, Pursued by a Rook",
+ "about": "Tiny chess plays on a paper stage",
+ "color": "#2a1a2c",
+ "card": "Exit, Pursued by a Rook: little chess fights staged in a paper theatre. How it is played: tap one of your actors, then a square that lights up. Each kind moves in its own way, as in chess. The rival actors are played by the computer. Scenes, a playbill, dresses and hats, and an ending.",
+ "uses": [
+  "keep",
+  "setMute",
+  "muted",
+  "mode",
+  "told",
+  "meta"
+ ],
+ "order": 24
+}

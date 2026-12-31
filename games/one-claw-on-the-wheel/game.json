@@ -1,0 +1,16 @@
+{
+ "id": "one-claw-on-the-wheel",
+ "name": "One Claw on the Wheel",
+ "about": "A crab, a ferry, and only one claw",
+ "order": 31,
+ "color": "#4f9a92",
+ "card": "One Claw on the Wheel: a crab steers a small ferry with its only claw. How it is played: touch a thing and the claw holds it; slide sideways to turn the wheel or move a thing along the sill, hold to press the horn or the pump. Only one thing at a time. Nearly everything can be used for something else.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-35 at a2e0e98"
+}

@@ -1,0 +1,55 @@
+/* Made by games/bring.mjs from the finished game. Change the game or the own files, not this one. */
+
+.the-page{--ink:#3a2430;--cream:#fffaf0;--red:#e2492f;--redd:#a02c18;--gold:#ffd35c;--teal:#2f8a80;--it:0px;--ib:0px;--half:195px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.the-page,.the-page{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#4f9a92;color:var(--ink);font:700 15px/1.3 ui-rounded,"Arial Rounded MT Bold","Varela Round","Trebuchet MS",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#probe{position:absolute;visibility:hidden;pointer-events:none;width:0;height:0;padding-top:var(--page-top);padding-bottom:var(--page-bottom)}
+#app{position:relative;height:100%;overflow:hidden;touch-action:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}h2,h3,p{margin:0}
+.ib{position:absolute;z-index:30;top:calc(9px + var(--it));width:44px;height:44px;border-radius:15px;background:#f7d893;box-shadow:inset 0 3px 3px #fff8,inset 0 -5px 5px #b9803f88,0 3px 0 #7a4a2c;display:grid;place-items:center}
+.ib svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#snd{left:calc(50% - var(--half) + 12px)}#quit{right:calc(50% - var(--half) + 12px)}
+#money{position:absolute;z-index:25;top:calc(9px + var(--it));right:calc(50% - var(--half) + 12px);height:44px;border-radius:15px;background:#f7d893;box-shadow:inset 0 3px 3px #fff8,inset 0 -5px 5px #b9803f88,0 3px 0 #7a4a2c;display:flex;align-items:center;gap:6px;padding:0 13px;font-weight:900;font-size:17px;font-variant-numeric:tabular-nums}
+.sh{display:inline-block;width:17px;height:15px;border-radius:50% 50% 40% 40%/62% 62% 38% 38%;background:repeating-linear-gradient(90deg,#f9b8a0 0 3px,#e8896c 3px 4.6px);border:2px solid var(--ink);vertical-align:-2px;flex:none}
+#nav,#res,#fin,#sheet{zoom:var(--z,1)}
+#toast{position:absolute;z-index:60;top:calc(var(--it) + var(--tt,150px));left:0;right:0;display:grid;justify-items:center;gap:6px;pointer-events:none}
+#toast div{background:var(--cream);color:var(--ink);border-radius:18px;padding:9px 17px;max-width:calc(100% - 128px);text-align:center;box-shadow:inset 0 3px 3px #fff,inset 0 -5px 6px #e0c79a,0 4px 0 #7a4a2c;animation:pop .32s cubic-bezier(.3,1.7,.5,1);line-height:1.2}
+#toast .t{background:var(--gold);box-shadow:inset 0 3px 3px #fff9,inset 0 -5px 6px #d99a2a,0 4px 0 #7a4a2c;font-size:14px}#toast .t b{display:block;font-size:19px;font-weight:900}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.big{min-height:56px;width:100%;padding:8px 16px;border-radius:20px;background:var(--red);color:#fff;font-weight:900;font-size:20px;line-height:1.1;box-shadow:inset 0 4px 4px #ff9a80,inset 0 -7px 7px var(--redd),0 4px 0 #6a1c10;transition:transform .07s;text-shadow:0 1px 1px #0005}
+.big small{display:block;font-size:14px;font-weight:800;margin-top:2px}.big:active,.sb:active,.it:active{transform:translateY(2px) scale(.985,.96)}
+.big.alt{background:#f7d893;color:var(--ink);text-shadow:none;box-shadow:inset 0 4px 4px #fff9,inset 0 -7px 7px #cf9a4e,0 4px 0 #7a4a2c;font-size:17px;min-height:48px}
+#nav{position:absolute;z-index:25;left:50%;transform:translateX(-50%);width:min(94cqw,440px);bottom:calc(var(--ib) + 50px);display:grid;gap:10px}
+#nav .row{display:flex;gap:8px}
+.sb{position:relative;flex:1;min-height:66px;border-radius:18px;background:#f7d893;box-shadow:inset 0 4px 4px #fff9,inset 0 -7px 7px #cf9a4e,0 4px 0 #7a4a2c;font-size:14px;font-weight:900;display:grid;place-items:center;align-content:center;padding:3px 0 6px}
+.sb canvas{width:40px;height:36px;display:block}
+.sb i{position:absolute;top:-5px;right:-2px;min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font:900 13px/22px ui-rounded,system-ui,sans-serif;padding:0 5px;box-shadow:inset 0 -3px 3px var(--redd)}
+#veil{position:absolute;inset:0;z-index:40;background:#2a1420a8;display:grid;grid-template-rows:minmax(0,1fr);align-items:end;justify-items:center;padding:calc(58px + var(--it)) 8px calc(var(--ib) + 50px);animation:fade .16s}
+@keyframes fade{from{opacity:0}}
+#sheet{position:relative;width:min(100%,460px);max-height:100%;display:flex;flex-direction:column;background:var(--cream);border-radius:28px;box-shadow:inset 0 5px 5px #fff,inset 0 -9px 9px #e2cba0,0 6px 0 #7a4a2c;padding:16px 15px 16px}
+#sheet h2{font-size:24px;line-height:1.1;font-weight:900;padding-right:52px}#sheet>p{margin:3px 0 6px;font-size:15px;padding-right:46px}#sheet h3{font-size:16px;margin:7px 0 4px}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:#f7d893;box-shadow:inset 0 3px 3px #fff9,inset 0 -5px 5px #cf9a4e;font-weight:900;font-size:20px;z-index:3}
+.pg{display:flex;align-items:center;justify-content:center;gap:16px;flex:none;margin:8px 0 0;font-weight:900}.pg button{width:70px;height:44px;border-radius:15px;background:#f7d893;box-shadow:inset 0 3px 3px #fff9,inset 0 -5px 5px #cf9a4e;font-size:24px;line-height:1}.pg button:disabled{opacity:.35}
+.it{display:flex;width:100%;gap:10px;align-items:center;text-align:left;background:#f9ecd0;border-radius:17px;padding:6px 10px 6px 7px;margin:6px 0;min-height:62px;box-shadow:inset 0 3px 3px #fff,inset 0 -4px 5px #dcc18c}
+.it canvas{width:52px;height:50px;flex:none}.it b{font-weight:900;font-size:16px;display:block;line-height:1.15}.it small{font-size:13.5px;line-height:1.25;display:block;color:#5e4448;font-weight:700}.it>span{flex:1}
+.it em{font-style:normal;font-weight:900;font-size:14px;flex:none;text-align:center;border-radius:12px;padding:8px 10px;background:#e4cb98;white-space:nowrap}.it.on{background:#ffe7a0}.it.on em{background:var(--teal);color:#fff}.it.buy em{background:var(--red);color:#fff}.it.no{opacity:.62}
+.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.gr button,.gr div{background:#f9ecd0;border-radius:17px;min-height:80px;padding:5px 2px;font-size:13px;line-height:1.1;font-weight:800;display:grid;justify-items:center;align-content:center;gap:2px;box-shadow:inset 0 3px 3px #fff,inset 0 -4px 5px #dcc18c;text-align:center}.gr canvas{width:48px;height:44px}.gr .on{background:#ffd35c}.gr .sel{outline:3px solid var(--red)}.gr.three{grid-template-columns:repeat(3,1fr)}.gr.two{grid-template-columns:1fr 1fr}
+.slim .gr button,.slim .gr div{min-height:66px}.slim .it{min-height:52px;margin:4px 0}.slim .it canvas{width:40px;height:38px}
+#res{position:absolute;z-index:26;left:50%;transform:translateX(-50%);width:min(94cqw,440px);bottom:calc(var(--ib) + 50px);display:grid;gap:9px;animation:up .3s cubic-bezier(.2,1.4,.4,1)}@keyframes up{from{transform:translate(-50%,40px);opacity:0}}
+#res .two,#fin .two{display:flex;gap:8px}#res .got{background:var(--cream);border-radius:20px;padding:8px 13px;box-shadow:inset 0 4px 4px #fff,inset 0 -6px 7px #e2cba0,0 4px 0 #7a4a2c;display:flex;gap:10px;align-items:center;min-height:56px}#res .got canvas{width:50px;height:48px;flex:none}#res .got b{display:block;font-size:17px;font-weight:900;line-height:1.1}#res .got small{font-size:14px;line-height:1.2;display:block}
+#fin{position:absolute;z-index:27;left:50%;transform:translateX(-50%);width:min(94cqw,440px);bottom:calc(var(--ib) + 50px);display:grid;gap:9px}#fin p{background:var(--cream);border-radius:20px;padding:12px 16px;font-size:17px;line-height:1.3;box-shadow:inset 0 4px 4px #fff,inset 0 -6px 7px #e2cba0,0 4px 0 #7a4a2c;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* A game that was made as a page: its page, inside the feed. bring.mjs puts this after the game's own style.
+   The game's safe areas are --page-top and --page-bottom: what Claude covers, and the strip for the swipe that calls the names. */
+.the-page.the-page{position:absolute;top:0;left:0;margin:0;overflow:hidden;container:page/size;contain:layout paint;touch-action:none;--page-top:var(--st,0px);--page-bottom:calc(var(--sb,0px) + 46px)}
+:host{isolation:isolate}.the-page.page-on{background:none}.page-back{position:absolute;z-index:-1;inset:0;width:100%;height:100%}.page-back[hidden]{display:none}
+.the-page.the-page[data-clear]{--page-bottom:46px}.the-page.the-page[data-clear=both]{--page-top:0px}
+/* the names lie over the picture, so everything but the picture makes room for them. The same before the first play */
+.the-page>*>:not(canvas:first-child){transition:opacity .2s}:host(.shell:is(.named,.covered)) .the-page>*>:not(canvas:first-child){opacity:0!important;pointer-events:none!important}
+.page-says{position:absolute;z-index:50;left:12px;right:12px;bottom:calc(var(--sb,0px) + 54px);max-width:460px;margin:auto;background:#fff;color:#17111f;border-radius:20px;box-shadow:0 6px 24px #0006;font:500 16px/1.45 Poppins,system-ui,sans-serif;touch-action:pan-y}
+.page-says[hidden]{display:none}.page-says>div{max-height:min(38vh,300px);overflow:auto;overscroll-behavior:contain;padding:14px 52px 14px 18px;user-select:text;-webkit-user-select:text}.page-says p{margin:0 0 9px}.page-says p:last-child{margin:0}
+.page-says>button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:#5b5468;font:600 24px/1 system-ui;cursor:pointer}:host(.shell:is(.named,.covered)) .page-says{visibility:hidden}
