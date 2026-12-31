@@ -1,6 +1,6 @@
 <!-- Written by games/readmes.mjs. Change game.json or the README on the game’s own branch, not this page. -->
 
-# All 68 games
+# All 69 games
 
 The number is the one a game was made under. The place is where it comes up in the feed. Games without a number were not made on a branch of that kind.
 
@@ -71,6 +71,7 @@ The number is the one a game was made under. The place is where it comes up in t
 | 65 | [The Dough Started It](the-dough-started-it/README.md) | It has risen. Knock it back. | 64 | [`game-65`](https://github.com/zeroahero/quest-island/tree/game-65/projects/game-65) |
 | 66 | [Please Do Not Fold](please-do-not-fold/README.md) | Cards that fold themselves into animals | 63 | [`game-66`](https://github.com/zeroahero/quest-island/tree/game-66/projects/game-66) |
 | 67 | [Mind Your Own Floor](mind-your-own-floor/README.md) | Two mosaic floors at war. Send geese | 68 | [`game-67`](https://github.com/zeroahero/quest-island/tree/game-67/projects/game-67) |
+| 68 | [The River Keeps the Change](the-river-keeps-the-change/README.md) | Wash the sand away and keep the gold | 69 | [`game-68`](https://github.com/zeroahero/quest-island/tree/game-68/projects/game-68) |
 |  | [The little room](little-room/README.md) | Pick a door, sit down and talk it over | 1 |  |
 |  | [Snipe the Animals](snipe/README.md) | Aim, let go, and see what hatches | 2 |  |
 |  | [Une fois par an](une-fois-par-an/README.md) | One visit a year. It turns sad. | 13 |  |
