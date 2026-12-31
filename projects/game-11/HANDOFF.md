@@ -1,6 +1,6 @@
 NOT READY
 
-Where it stands on 31 December 2026: finished by its builder and tested to its ending. Left to do: the outside review (Gemini, round 1 was sent at commit 3c1faf3) and its fixes. Since then the opening has no words and a swipe up or down is never the game's.
+Where it stands on 31 December 2026: finished by its builder and tested to its ending. Gemini's round 1 (three reviewers, 22 findings on commit 3c1faf3) is judged and fixed. Left to do: Gemini's round 2 on the fixes.
 
 # Fishing for Tuesday (game-11)
 
@@ -18,14 +18,15 @@ Someone dropped Tuesday. Fish the sky for it.
 
 ## Who has looked at it
 
-- The builder's bots. In Node, eight whole games for each kind of player: skilled 25 to 32 minutes to the ending, average 39 to 53, careless 65 to 100. That is play only; reading cards and shopping comes on top. Lost reels: 2, 7 and 14 in 100.
+- The builder's bots. In Node, eight whole games for each kind of player: skilled 25 to 39 minutes to the ending, average 37 to 54, careless 62 to 84 (after the fixes of round 1). That is play only; reading cards and shopping comes on top. Lost reels: 2, 7 and 12 in 100.
 - The builder's browser bot played through the page itself, with the clock sped up and reloads at awkward moments: 390 x 844 (average player), 1280 x 800 (skilled) and 360 x 640 (careless), each from a new save past the ending, without a page error. Of the last three runs none lost anything but the reel in progress. In an earlier run of about 280 fast reloads the page twice opened as a new game and found the save again at the next reload; the cause was not found and it did not come back. Since then the game looks a second time before it first writes, and takes the longer save (tested with a storage that fails at the start).
 - By real mouse clicks: the panels, calling the first big one, its card, the next sky, and both cards of the ending. The browser bot presses buttons by code, so it cannot see one that is covered.
 - By script: blocked storage, damaged saves, reduced motion, the keyboard, pause and resume, the sound button after a reload.
 - In a copy of the feed with real touches, at 390 x 844 and 360 x 640: a swipe up left the game from the first screen, idle, a button, waiting, a bite, a reel, each of the four menus and beside them, a card and the ending. It came back as it was left. The feed's own two tests of a game (phone and small) passed too. The builder's bot then played the whole game to the ending in the browser once more (390 x 844, no page error).
 - Every page of every menu and the longest cards were measured at the three sizes: nothing is cut off.
 - Pictures of the screens at 390 x 844, 360 x 640 (both with false phone edges of 50 and 140) and 1280 x 800.
-- No person has played it. No reviewer outside the builder has seen it.
+- Gemini, round 1: one played, one read the code, one looked. Real and fixed: a catch lost by a reload on its card, Mr. Crumb's letters missing in the first sky, darts that never paused, a letter that asked for more than it said, a line nobody could read, the long line using a rule too early, a blank chart after key 4, the ending after a resize, tabs cut off, the glow hidden behind a wave, a thin seam beside shadows, weather words behind the bar, no way out of a derby, cards without a dimmed background. Not changed: no title at the start (the feed shows it), and words may lie over the kite for a few seconds on a phone.
+- No person has played it.
 
 ## What is still weak or not known
 
