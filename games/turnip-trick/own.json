@@ -10,5 +10,17 @@
   "v",
   "mode",
   "s"
+ ],
+ "patches": [
+  {
+   "find": "v.ball++;add('finales',1);",
+   "put": "v.ball=v.moon+1;add('finales',1);",
+   "why": "winning the ball twice in a season let them skip the next one, and lose its seals"
+  },
+  {
+   "find": "${v.ball?'Won '+v.ball+(v.ball>1?' times.':' time.'):",
+   "put": "${v.ball?(n=>'Won '+n+(n>1?' times.':' time.'))(Math.max(v.ball,v.tot.finales||0)):",
+   "why": "so the Book still counts every win"
+  }
  ]
 }
