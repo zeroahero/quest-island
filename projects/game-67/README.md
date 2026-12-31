@@ -8,7 +8,7 @@ Two mosaic floors at war. Send geese.
 
 - The whole game is `game/index.html`: one file, no images, no installs, nothing from the internet. Open it in a browser.
 - The rules sit in the first part of the script, from `/* SIM` to `/* END SIM */`, and never touch the screen, so they can be run in Node.
-- On a phone your home is at the bottom. In a wide window the board turns, your home is on the left, and it fills the window. Keys: arrows and Space, 1 to 9 (what is shown), T (tool), M (sound), Enter, Esc.
+- On a phone your home is at the bottom. In a wide window the board turns, your home is on the left, and it fills the window. Keys: arrows and Space, 1 to 9 (what is shown), T (tool), P (pause), M (sound), Enter, Esc.
 - Progress is saved in `localStorage`.
 - Quick checks: `node test/check.mjs`
 

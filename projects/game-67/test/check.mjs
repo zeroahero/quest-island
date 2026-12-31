@@ -28,7 +28,7 @@ else try {
     return S;
   };
   // every floor is fair: the same fountains, holes and gates from both ends
-  for (let i = 0; i < 22; i++) { const S = start(setup(fresh(), i)), N = S.own.length, two = S.rule === 'two', m = j => two ? (S.R - 1 - Math.floor(j / S.C)) * S.C + j % S.C : N - 1 - j; for (let j = 0; j < N; j++) if (S.fo[j] !== S.fo[m(j)] || S.hole[j] !== S.hole[m(j)] || S.gate[j] !== S.gate[m(j)]) { bad.push('an unfair floor: night ' + (i + 1)); break; } if (new Set(daresOf(i)).size !== 2) bad.push('a night without two dares'); }
+  for (let i = 0; i < 22; i++) { const S = start(setup(fresh(), i)), N = S.own.length, two = S.rule === 'two', m = j => two ? (S.R - 1 - Math.floor(j / S.C)) * S.C + j % S.C : N - 1 - j; for (let j = 0; j < N; j++) if (S.fo[j] !== S.fo[m(j)] || S.hole[j] !== S.hole[m(j)] || S.gate[j] !== S.gate[m(j)]) { bad.push('an unfair floor: night ' + (i + 1)); break; } if (new Set(daresOf(i)).size !== (i ? 2 : 0)) bad.push('the first night has no dares, every other has two'); }
   // somebody who plays gets to the ending
   const B = fresh(); B.seed = 5; let k = 0;
   while (B.night < 22 && k++ < 120) { const i = B.night, S = night(setup(B, i), .9); settle(B, S, i); if (B.offer) take(B, B.offer[0]); for (const q of B.box) if (B.gold >= upCost(q)) gild(B, q); }

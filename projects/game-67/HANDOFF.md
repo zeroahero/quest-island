@@ -1,12 +1,12 @@
-NOT READY
+READY
 
 # Mind Your Own Floor (game-67)
 
 Two mosaic floors at war. Send geese.
 
-Finished by its builder and played to the ending by a bot. One outside review is dealt with, a second one is still out.
+Finished by its builder and played to the ending by a bot. Two outside reviews are dealt with.
 
-**How it plays:** tap floor that isn't yours to send everybody there, tap your own floor to build. Keys: arrows and Space, 1 to 9, T (tool), M (sound), Enter, Esc.
+**How it plays:** tap floor that isn't yours to send everybody there, tap your own floor to build. Keys: arrows and Space, 1 to 9, T (tool), P (pause), M (sound), Enter, Esc.
 
 **In it:** 22 nights, 8 houses with a rule each, 9 animals, 4 other buildings, 6 tools, 19 golden improvements, 8 neighbours, an ending, and random floors after it.
 
@@ -19,21 +19,22 @@ Finished by its builder and played to the ending by a bot. One outside review is
 ## Who has looked at it
 
 - One outside review read the code and looked at pictures: 18 findings, 12 real, 4 partly, 2 wrong. Fixed: rams that could not fight, houses with the strength of their animal, the computer seeing hidden buildings in the dark, palace gates that stayed shut, a reward lost when a touch was taken away as a night ended, a keyboard cursor off the board, cement that did not hold, look-alike houses, dark purples.
-- A second review, where somebody plays it, is still out.
+- A second one played it for about 25 minutes, looked at it and read the code: 25 findings, one wrong, six fixed before. Fixed since: one's own sandal on one's own home won the night, no pause, a kind with nobody in it could be picked, the neighbour's card hid their home, life bars under the animals, golden cement that never ran out, a picture that shrank when the window did. Left alone: the sound button in the corner of a wide window. Nobody has checked these last fixes but the builder.
+- That player got to night 2. Everything after it has only been played by programs.
 - Nobody has played it on a real phone or listened to its sound.
-- A bot that sends pointer events to the real page, with the clock sped up and pauses between taps, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom), 844 x 390, 1280 x 800 and 1920 x 1080, and was reloaded 22 to 30 times in each run. No page errors, nothing won was lost.
+- A bot that sends pointer events to the real page, with the clock sped up and pauses between taps, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom), 844 x 390, 1280 x 800 and 1920 x 1080, and was reloaded 18 to 40 times in each run. No page errors, nothing won was lost.
 - Real touches in a copy of the feed: a swipe up left the game as the first touch, from six places in the middle of a night and out of a hold (390 x 844 and 360 x 640), and from the screen after a night, the box, the street and the ending (390 x 844). Coming back, everything stood as it was.
 - The feed's own tests for a computer window and a phone (`every.mjs`) passed in that copy.
 
 ## How long it is
 
-Fifteen whole games, five by each kind of simulated player, with 16 seconds counted between nights. Every one reached the ending:
+Twelve whole games, four by each kind of simulated player, with 16 seconds counted between nights. Every one reached the ending:
 
 | Player | Time to the ending | Most losses in a row |
 | --- | --- | --- |
-| Skilled | 41 to 57 minutes | 4 |
-| Average | 52 to 60 minutes | 3 |
-| Careless | 68 to 80 minutes | 5 |
+| Skilled | 42 to 59 minutes | 4 |
+| Average | 50 to 56 minutes | 5 |
+| Careless | 68 to 81 minutes | 4 |
 
 One kind of animal alone is not enough: the same good player won 70 in 100 nights with a mixed box, and 19 to 48 in 100 with one kind only. These bots think with the same function as the neighbour. Real people may be faster or slower.
 
@@ -43,7 +44,7 @@ One kind of animal alone is not enough: the same good player won 70 in 100 night
 - In a big fight many animals stand close together. From six on a patch there is a number for each side.
 - The Twins begin with four patches against three. The player has the nearer fountain, and each of their homes is weaker.
 - The palace (night 22) and some nights with weeds or gates nearly always last until sunrise.
-- A reload drops the night in progress.
+- A reload drops the night in progress, and so does looking at another night from the pause.
 
 ## What must not change
 
