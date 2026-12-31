@@ -1,0 +1,2 @@
+/* on a phone the sides are only a few dots wide: the picture just goes on there */
+@container page (max-width:500px){#side{display:none!important}}

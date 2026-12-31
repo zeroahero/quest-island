@@ -15,5 +15,12 @@
   "AREAS",
   "foe"
  ],
- "clear": "both"
+ "clear": "both",
+ "patches": [
+  {
+   "find": "text('Duel for Rain',200,ty,'#fff',42,{T:3.2,pop:1,up:0});text('400 dry days. Win duels, win the sky.',200,ty+38,'#ffe9a8',16,{T:3.2,up:0})",
+   "put": "",
+   "why": "the feed shows the name already, so no title at the start"
+  }
+ ]
 }

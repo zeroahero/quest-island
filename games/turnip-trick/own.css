@@ -1,2 +1,4 @@
 /* on a short screen the pause card can be scrolled clear of Claude's box. Not needed once the game does this itself */
 #ui .modal{padding-bottom:calc(var(--page-bottom) + 10px);box-sizing:border-box}
+/* on a short screen the party page fits: its big heading goes, and the tabs stay clear of the strip for the swipe */
+@container page (max-height:700px){#ui .gap h1,#ui .next{display:none}#ui .low{gap:4px}}

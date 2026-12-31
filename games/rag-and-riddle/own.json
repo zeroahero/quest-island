@@ -11,5 +11,12 @@
   "scr",
   "VENUES"
  ],
- "clear": "bottom"
+ "clear": "bottom",
+ "patches": [
+  {
+   "find": "k=Math.min((W*.46)/320,(av-70)/372)",
+   "put": "k=Math.max(.2,Math.min((W*.46)/320,(av-70)/372))",
+   "why": "on a short screen the board on the street got a size below nothing, and drawing stopped"
+  }
+ ]
 }

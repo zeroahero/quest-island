@@ -1,0 +1,4 @@
+/* on a short screen the prompt stands just over the round button, not on it */
+@container page (max-height:600px){#tip{top:auto!important;bottom:calc(var(--page-bottom) + 112px)}}
+/* on a phone the sides are only a few dots wide: the picture just goes on there */
+@container page (max-width:500px){#side{display:none!important}}

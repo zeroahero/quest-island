@@ -45,14 +45,17 @@ export const bring=async({n,file,to=HERE,trial=false,peek=true,draft}={})=>{
  const id=folders.find(x=>JSON.parse(text(new URL(x+'/own.json',HERE))).from===from);if(!id)stop(`no folder in games/ has an own.json that says "from": "${from}". The first time, add --new and a short id`);
  return write({id,mine:new URL(id+'/',HERE),html,to,ref,peek})};
 export const write=async({id,mine,html,to,ref='',peek=true})=>{
- const o=JSON.parse(text(new URL('own.json',mine))),own=text(new URL('own.js',mine)),extra=existsSync(new URL('own.css',mine))?text(new URL('own.css',mine)):'',{css,js,page}=convert(html,o),t=`${id}: `;
+ const o=JSON.parse(text(new URL('own.json',mine))),own=text(new URL('own.js',mine)),extra=existsSync(new URL('own.css',mine))?text(new URL('own.css',mine)):'',{css,js:raw,page}=convert(html,o),t=`${id}: `,missed=[];
  for(const k of ['name','about','order','color','card','uses'])if(!o[k])stop(`${t}own.json needs "${k}"`);if(/TO DO/.test(own+JSON.stringify(o)))stop(t+'own.json or own.js still says TO DO');if(o.about.length>46)stop(t+'“about” is too long for one line');
+ /* small repairs to the game's own words and numbers, until the game does it itself. One that doesn't fit any more is left out and said out loud */
+ const js=(o.patches||[]).reduce((s,p)=>{if(!p.find||p.put===undefined||!p.why)stop(t+'a patch needs "find", "put" and "why"');if(s.split(p.find).length===2)return s.replace(p.find,()=>p.put);missed.push(p.why);return s},raw);
+ if(!runs(inside(js)))stop(t+(runs(inside(raw))?'a patch in own.json breaks the code':'the code of the game itself doesn’t run'));
  const lost=o.uses.filter(n=>!has(js,n));if(lost.length)stop(`${t}own.js uses ${lost.join(', ')}, and the new copy of the game no longer has ${lost.length>1?'them':'it'} at the top of its code. Look at what changed, then put own.js right`);
  for(const [s] of [...own.matchAll(/#[a-z][\w-]*/gi),...extra.matchAll(/#[a-z][\w-]*(?=[^{}]*\{)/gi)])if(!new RegExp(`id\\s*[=:]\\s*\\\\?["'\`]?${s.slice(1)}\\b`).test(page+js))stop(`${t}nothing in the game has the id ${s} any more, and own.js or own.css needs it`);
  const at=new URL(id+'/',to),put=(n,s)=>writeFileSync(new URL(n,at),s),note='Made by games/bring.mjs from the finished game. Change the game or the own files, not this one.';mkdirSync(at,{recursive:true});
  put('page.html',page);put('style.css',`/* ${note} */\n${css}\n${text(new URL('../shared/page.css',HERE))}${extra}`);put('game.js',`/* ${note} */\n${together(js,own)}`);
- const {uses,clear,from,...rest}=o;put('game.json',JSON.stringify({id,...rest,peek:'peek.jpg',page:'page.html',style:'style.css',scripts:['shared/page.js','game.js'],from:from+(ref&&' at '+ref)},null,1)+'\n');
- if(peek||!existsSync(new URL('peek.jpg',at)))await picture(id,at,to);return {id,at,bytes:css.length+js.length+page.length,ref}};
+ const {uses,clear,from,patches,...rest}=o;put('game.json',JSON.stringify({id,...rest,peek:'peek.jpg',page:'page.html',style:'style.css',scripts:['shared/page.js','game.js'],from:from+(ref&&' at '+ref)},null,1)+'\n');
+ if(peek||!existsSync(new URL('peek.jpg',at)))await picture(id,at,to);return {id,at,missed,bytes:css.length+js.length+page.length,ref}};
 
 /* the peek picture is the game itself, just before the first play */
 const DOT='/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAA//EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AR//Z';
@@ -72,5 +75,5 @@ const first=(id,from,html,readme)=>{if(!/^[a-z][a-z0-9-]*$/.test(id))stop('an id
 
 if(process.argv[1]===fileURLToPath(import.meta.url)){const a=process.argv.slice(2),flag=k=>a.includes(k),val=k=>flag(k)?a[a.indexOf(k)+1]:undefined,t=Date.now();
  try{if(!/^\d+$/.test(a[0]||''))stop('which game? For example: node games/bring.mjs 3');const r=await bring({n:a[0],file:val('--file'),trial:flag('--trial'),peek:!flag('--no-peek'),draft:val('--new'),to:val('--to')?pathToFileURL(resolve(val('--to'))+'/'):HERE});
-  console.log(r.draft?`A first draft is in games/${r.id}/. Finish own.json and own.js, then run this again without --new`:`${r.id}${r.ref?' ('+r.ref+')':''}: ${Math.round(r.bytes/1024)} KB, in ${((Date.now()-t)/1000).toFixed(1)} seconds. Now: node build.mjs && npm test`);process.exit(0)}
+  console.log(r.draft?`A first draft is in games/${r.id}/. Finish own.json and own.js, then run this again without --new`:`${r.id}${r.ref?' ('+r.ref+')':''}: ${Math.round(r.bytes/1024)} KB, in ${((Date.now()-t)/1000).toFixed(1)} seconds. Now: node build.mjs && npm test`);for(const m of r.missed||[])console.log(`!! ${r.id}: LOOK HERE. This patch found nothing to patch, so it was left out: “${m}”. If the game does it itself now, take the patch out of own.json. If not, write it again.`);process.exit(0)}
  catch(e){console.error('Not brought in. '+e.message);process.exit(1)}}
