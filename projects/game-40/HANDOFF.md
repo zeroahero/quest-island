@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # Population Forty-One (game-40)
 
@@ -16,10 +16,11 @@ Rule a very small country. The king is out.
 
 ## Who has looked at it
 
-- The builder's bots only, so far. A bot with real touches played the real page from a fresh start to the ending and into the next generation at 390 x 844 (12 reloads), 360 x 640 with the app's insets, and 1280 x 800 (4 reloads). No page errors.
-- 1200 reigns with the rules alone. Votes out of 41: about 21 for somebody who guesses (wins about 6 votes in 10), 33 for somebody who listens first. Somebody who always picks what pleases most but never listens gets 29.
+- The builder's bots. A bot with real touches played the real page from a fresh start to the ending and into the next generation at 390 x 844 (8 reloads), 360 x 640 with the app's insets, and 1280 x 800 (7 reloads). No page errors.
+- 1200 reigns with the rules alone. Votes out of 41: about 21 for somebody who guesses (wins about 6 votes in 10), 32 for somebody who listens first. Somebody who always picks what pleases most but never listens gets 29.
 - 6000 broken saves were tried: no errors. It also runs with saving blocked.
-- Outside reviews have not happened yet. Nobody has played it on a real phone or listened to its sound.
+- One outside review by Gemini, 31 December 2026: code, pictures and video, 20 findings. 15 were right and are fixed, 4 were partly right (the overlaps on small phones, the question that hides while somebody else talks, crowding), 1 was wrong. The worst three: the first vote and the first storm could get stuck, and haggling paid a different sum than it showed. The fixes were checked by the builder's own tests, not by a second review.
+- Nobody has played it on a real phone or listened to its sound.
 
 ## Swiping away
 
@@ -33,6 +34,8 @@ After the page has been away, events that run by themselves wait for a touch.
 - Somebody who listens practically never loses a vote.
 - When very much has been built, the lower steps of the rock are crowded.
 - A reload in a special event starts that event again.
+- On a very small phone (360 x 640 in the app) the lowest step of the rock is still behind the stamps.
+- While somebody you tapped is talking, the question on the desk is hidden for 3 to 7 seconds. A lean or a tap brings it back at once.
 
 ## What must not change
 
