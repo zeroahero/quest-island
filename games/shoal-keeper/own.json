@@ -9,6 +9,29 @@
   "save",
   "s",
   "opt",
-  "AREAS"
+  "AREAS",
+  "fin"
+ ],
+ "patches": [
+  {
+   "find": "const NAVH=96;function want(){const w=s.w,p=w.p,k=.22;return{x:clamp(p.x+p.vx*k-vw/2,-46,w.W+46-vw),y:clamp(p.y+p.vy*k*.7-vh*.5,",
+   "put": "function want(){const w=s.w,p=w.p,k=.22,under=Page.low/H*vh,NAVH=88+under;return{x:clamp(p.x+p.vx*k-vw/2,-46,w.W+46-vw),y:clamp(p.y+p.vy*k*.7-(vh-under)*.5,",
+   "why": "the bell, the horn and the diver lay behind the menu, which stands higher here"
+  },
+  {
+   "find": "(w.a<8&&w.a+1===m.open?', then '",
+   "put": "(!(s.boonT>0)&&w.a<8&&w.a+1===m.open?', then '",
+   "why": "with a gift running the words on the second bar were too long and cut off"
+  },
+  {
+   "find": "nothing is ever lost by leaving.",
+   "put": "nothing is ever lost by leaving, except a boss fight you are in the middle of.",
+   "why": "a boss fight ends when they stay away, and the menu said nothing is lost"
+  },
+  {
+   "find": "worth a quarter more",
+   "put": "worth more",
+   "why": "the charm gives less than the quarter it promised"
+  }
  ]
 }

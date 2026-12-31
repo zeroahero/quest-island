@@ -8,7 +8,8 @@
  "uses": [
   "store",
   "S",
-  "view"
+  "view",
+  "arr"
  ],
  "clear": "bottom",
  "patches": [
@@ -16,6 +17,51 @@
    "find": "x.fillText('Wickling Hollow',200,vh*.2-46)",
    "put": "",
    "why": "the feed shows the name already, so no title over the first egg"
+  },
+  {
+   "find": "o=odds(S,k),sel=k===eggSel",
+   "put": "o=(l=>S.pityL[k]+1>=LEGAT?l.map((_,i)=>i===5?100:0):S.pity[k]+1>=RAREAT?l.map((v,i)=>i>3?v/(l[4]+l[5])*100:0):l)(odds(S,k)),sel=k===eggSel",
+   "why": "the chances on the Eggs page were not the real ones when a rare or a legendary was certain"
+  },
+  {
+   "find": "Your wish doubles that kind’s chance.",
+   "put": "Your wish makes that kind nearly twice as likely.",
+   "why": "the chance is not quite doubled"
+  },
+  {
+   "find": "a kind to wish for it and double its chance.",
+   "put": "a kind to wish for it. That makes it nearly twice as likely.",
+   "why": "the chance is not quite doubled"
+  },
+  {
+   "find": "(doubles its chance)",
+   "put": "(nearly twice as likely)",
+   "why": "the chance is not quite doubled"
+  },
+  {
+   "find": "everything pays ${cosyPct(S)}% more.",
+   "put": "every quick game pays ${cosyPct(S)}% more.",
+   "why": "only the quick games pay more"
+  },
+  {
+   "find": "Every lantern pays 5% more on everything.",
+   "put": "With every lantern the quick games pay 5% more.",
+   "why": "only the quick games pay more"
+  },
+  {
+   "find": "$('leave').hidden=view!=='game';",
+   "put": "$('leave').hidden=view!=='game'&&!(view==='combine'&&CV&&CV.ph==='hold');$('pips').style.visibility=view==='combine'?'hidden':'';",
+   "why": "there was no way back from combining three creatures into one"
+  },
+  {
+   "find": "else if(view==='map')home()}",
+   "put": "else if(view==='map')home();else if(view==='combine'&&CV&&CV.ph==='hold'){CV=null;home()}}",
+   "why": "there was no way back from combining three creatures into one"
+  },
+  {
+   "find": "c.t?'Glowing':",
+   "put": "c.t?(c.t===2?'Aurora':'Glowing'):",
+   "why": "a visitor called an Aurora creature Glowing"
   }
  ]
 }

@@ -83,3 +83,5 @@ input[type=text]{width:100%;min-height:46px;border-radius:14px;border:2px solid 
 .page-says>button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:#5b5468;font:600 24px/1 system-ui;cursor:pointer}:host(.shell:is(.named,.covered)) .page-says{visibility:hidden}
 /* the game's own side pictures stop above Claude's box. Here the picture itself goes on to every edge */
 #side{display:none!important}
+/* three creatures side by side fit on a narrow phone */
+.the-page .grid{grid-template-columns:repeat(3,minmax(0,1fr))}

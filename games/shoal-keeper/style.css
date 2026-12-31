@@ -63,3 +63,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .page-says{position:absolute;z-index:50;left:12px;right:12px;bottom:calc(var(--sb,0px) + 54px);max-width:460px;margin:auto;background:#fff;color:#17111f;border-radius:20px;box-shadow:0 6px 24px #0006;font:500 16px/1.45 Poppins,system-ui,sans-serif;touch-action:pan-y}
 .page-says[hidden]{display:none}.page-says>div{max-height:min(38vh,300px);overflow:auto;overscroll-behavior:contain;padding:14px 52px 14px 18px;user-select:text;-webkit-user-select:text}.page-says p{margin:0 0 9px}.page-says p:last-child{margin:0}
 .page-says>button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:#5b5468;font:600 24px/1 system-ui;cursor:pointer}:host(.shell:is(.named,.covered)) .page-says{visibility:hidden}
+/* the ending and the cards stand clear of Claude's box, and what doesn't fit can be scrolled to */
+.the-page #over.fin{padding-bottom:calc(16px + var(--page-bottom))}
+.the-page #over:not(.fin){padding:calc(8px + var(--page-top)) 20px calc(4px + var(--page-bottom));justify-content:safe center;overflow-y:auto}
+.the-page #over:not(.fin) canvas{flex:none;max-height:min(46cqh,calc(100cqh - var(--page-top) - var(--page-bottom) - 300px));min-height:64px}
+.the-page #hx{min-height:0!important}
+.bar span span{white-space:nowrap}
