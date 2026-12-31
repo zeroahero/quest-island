@@ -13,7 +13,7 @@ Finished from the first evening to the ending, and reviewed once from outside.
 - Swipes with real touches in a copy of the feed at 390x844 and 360x640: before the first touch, while the band plays, in the middle of a hold, in the silence, while running. All left at once and all stood as before afterwards. The card after an evening, the birds, a break and the ending were swiped the same way at 360x640: all left at once.
 - Drawing 50 birds: 7.5 ms a frame with the processor slowed four times.
 
-- Review: one round by Gemini on 31 December 2026, the code and a set of pictures with a sped-up recording, 15 findings. 9 were real and 5 partly real, and these were fixed as far as they were real; 1 was wrong for the feed. The fixed version was checked by the builder only, not reviewed again.
+- Review: one round by Gemini on 31 December 2026, the code and a set of pictures with a sped-up recording, 15 findings. 10 were real and 4 partly real, and these were fixed as far as they were real; 1 was wrong for the feed. The fixed version was checked by the builder only, not reviewed again.
 
 ## Weak
 - The crowd is thick when 49 chairs stand on a small phone: chairs are about 34 px apart, so a tap takes the nearest free one.
