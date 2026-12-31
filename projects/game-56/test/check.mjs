@@ -11,7 +11,7 @@ const a = s.indexOf('/* SIM'), b = s.indexOf('/* END SIM */');
 if (a < 0 || b < a) bad.push('the rules are no longer kept apart from the drawing');
 else try {
   const c = vm.createContext({});
-  vm.runInContext(s.slice(a, b) + ';globalThis.X={TEN,WING,KIND,FOOD,NIGHTS,fresh,mend,evening,press,release,cancel,step,pred,mid,settle,feed,mendHouse,next,flight,fly,landed,theEnd,newEgg}', c);
+  vm.runInContext(s.slice(a, b) + ';globalThis.X={TEN,WING,KIND,FOOD,NIGHTS,fresh,mend,evening,press,release,cancel,step,pred,mid,settle,feed,mendHouse,next,flight,fly,landed,theEnd,newEgg,kindOf,candles,golden}', c);
   const X = c.X;
   if (X.TEN.length !== 24 || X.KIND.length !== 5 || X.WING.reduce((n, w) => n + w.len, 0) !== X.NIGHTS) bad.push('a table has changed size');
   // a steady player gets through every evening to the last
@@ -40,6 +40,14 @@ else try {
   // holding and having it taken away costs nothing
   const S = X.evening(X.fresh()); X.press(S, 0); for (let i = 0; i < 40; i++) X.step(S); X.cancel(S); if (S.breath < S.st.max - .01 || S.balls.length) bad.push('a touch taken away costs breath');
   const F = X.flight(X.fresh()); F.phase = 'play'; for (let i = 0; i < 60 * 60 && F.phase !== 'done'; i++) X.fly(F); if (F.phase !== 'done') bad.push('a flight never ends');
+  // he becomes somebody by eating his eighth supper, not before
+  const K = X.fresh(); while (K.n < 8) { if (!X.settle(K, play(K))) continue; if (K.n < 8) { X.feed(K, K.due.foods[0]); K.due = null; } }
+  const was = X.kindOf(K); X.feed(K, K.due.foods[0]); if (was || !X.kindOf(K)) bad.push('the eighth supper does not show what he is');
+  // evenings after the ending still light candles, and never past three each
+  const M = X.fresh(); M.n = X.NIGHTS + 1; M.end = 1; M.cand = Array(X.NIGHTS).fill(1); const E = X.evening(M); E.phase = 'done'; E.ok = true; E.done = E.all; E.c = 3; const c0 = X.candles(M); X.settle(M, E);
+  if (X.candles(M) !== c0 + 3 || M.cand.some(c => c > 3)) bad.push('later evenings light no candles');
+  // a repair card with nothing on it is passed over
+  if (X.mend({ v: 1, n: 5, due: { k: 'rep', foods: ['tea'], lines: [], rep: ['nothing'] } }).due) bad.push('an empty repair card stays');
   for (const o of [null, 3, {}, { v: 1, n: 'x', pts: 7, due: { k: 'rep' } }, { v: 1, n: 99, ten: { olm: 9 }, find: ['a', 77] }]) X.evening(X.mend(o));
 } catch (e) { bad.push('rules: ' + e.stack); }
 console.log(bad.length ? bad.join('\n') : 'ok'); process.exit(bad.length ? 1 : 0);

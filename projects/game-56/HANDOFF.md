@@ -1,12 +1,12 @@
-NOT READY
+READY
 
 # Heating Included (game-56)
 
 A dragon in the cellar heats the flats.
 
-**How it plays:** hold on somebody who is cold: the dragon breathes in and the warmth climbs. Let go in the stripe of gold. Tap an open window to shut it, tap the dragon when he needs you. On flights, hold to climb, slide sideways to steer. Keys: arrows choose a room, Space (hold and let go), W window, P pat, M sound, Esc.
+**How it plays:** hold on somebody who is cold: the dragon breathes in and the warmth climbs. Let go in the stripe of gold. Tap an open window to shut it, tap the dragon when he needs you. On flights, slide sideways to steer and hold to climb: stars and clouds are high, everything else can be caught at any height. Keys: arrows choose a room, Space (hold and let go), W window, P pat, M sound, Esc.
 
-**In it:** 34 evenings in 8 parts of the house with a rule each, 24 tenants with three lines and a gift, 5 dragons, 7 night flights, 7 repairs, 8 things in the coal, 9 things carried home, an ending, and after it a new egg or more evenings.
+**In it:** 34 evenings in 8 parts of the house with a rule each, 24 tenants with three lines and a gift, 5 dragons, 7 night flights, 7 repairs, 8 things in the coal, 9 things carried home, an ending, and after it a new egg or more evenings. The egg stays in the house book for whoever chose more evenings.
 
 ## Run it and test it
 
@@ -16,7 +16,8 @@ A dragon in the cellar heats the flats.
 
 ## Who has looked at it
 
-- Only the builder's bots and pictures so far. Gemini has not seen it. Nobody has played it on a real phone or listened to its sound.
+- Gemini read the code and looked at pictures and a sped-up recording of commit d5c306d. It did not run the game, and it has not seen it since the fixes. It gave 19 findings: 9 on the code, all real, and 10 on the look, 6 real and 4 partly. All were acted on. The largest: a flight steered with the thumb down could hardly catch anything low, the card that says which dragon he has become never showed, and after "More evenings" there was no way to a new egg.
+- Nobody has played it on a real phone or listened to its sound.
 - A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, chose more evenings after it, and was reloaded about 40 times in each run. No page errors, nothing saved was lost.
 - Real touches in a copy of the feed, at 390 x 844: a swipe up left the game as the first touch, from seven moments of an evening, in the middle of a hold and from the card of an evening that went badly. At 390 x 844 and 360 x 640 also in a flight, from every page of the house book, from the card after an evening, from the mending card and from nine moments of the ending. Coming back, everything stood as it was.
 - Looked at in pictures at 1024 x 600, 1280 x 800, 1440 x 700 and 1920 x 1080: the scene reaches the edges and nothing is cut off.
@@ -31,11 +32,12 @@ A dragon in the cellar heats the flats.
 | Average | 41 to 42 minutes | none | 28 seconds |
 | Careless | 48 to 61 minutes (longest game 80) | 0 to 5 | 42 seconds |
 
-A player who holds at random got to the 10th evening in over two hours, in an earlier tuning. The bots see every temperature exactly; real people will be slower.
+A player who holds at random got to the 10th evening in over two hours, in an earlier tuning. The bots see every temperature exactly; real people will be slower. After the last fixes six more games were played, two of each kind: all reached the ending in 40 to 44 minutes.
 
 ## What is still weak or broken
 
 - Never tried on a real phone or by ear.
+- A look review and a code review, but no second person has played it through.
 - The average bot never fails an evening, so it may be easy for a practised player; the third candle is the harder aim.
 - A reload drops the evening or flight in progress.
 - In one time through, not every tenant tells the third story. More evenings after the ending do it.
