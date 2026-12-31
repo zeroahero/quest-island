@@ -1,0 +1,4 @@
+/* the dark ground under the field stays when the words on it make room */
+:host(.shell:is(.named,.covered)) #bar{opacity:1!important}:host(.shell:is(.named,.covered)) #bar>*{visibility:hidden}
+/* the last line of a page can be scrolled clear of Claude's box. Not needed once the game does this itself */
+#sheet .body{padding-bottom:calc(var(--page-bottom) + 14px)}

@@ -197,11 +197,15 @@ const TENDER=['parents','siblings','exes','single','args','close','trust','next'
  'incharge','toomuch','quitting','losing','retiring','fraud','unnoticed','food','ageing','tired','waiting','diagnosis','livingwith','worry','low','habits','grief',
  'debt','notenough','askinghelp','scared','gambling','couple','lending','inheritance'];
 /* The ending question is always bold. Claude also puts **two stars** round the words that carry the meaning, which come out in bold italics. If nearly everything is marked, none of it is */
-const plain=t=>t.replace(/\*\*/g,''),asks=t=>{const l=[...t.matchAll(/(?:\b(?:Mr|Mrs|Ms|Dr)\.|[^.!?\n]|[.!?](?!["”’).!?]*(?:\s|$)))+[.!?]+["”’)]*/g)],i=l.findLastIndex(x=>/\?["”’).!?]*$/.test(x[0]));if(i<0||i<l.length-2)return [0,0];const x=l[i];return [x.index+x[0].search(/\S/),x.index+x[0].length]};
+const plain=t=>t.replace(/\*\*/g,''),asks=t=>{const l=[...t.matchAll(/(?:\b(?:Mr|Mrs|Ms|Dr)\.|[^.!?。！？؟।\n]|[.!?](?!["”’).!?]*(?:\s|$)))+[.!?。！？؟।]+["”’)」』]*/g)],i=l.findLastIndex(x=>/[?？؟]["”’).!?！？」』]*$/.test(x[0]));if(i<0||i<l.length-2)return [0,0];const x=l[i];return [x.index+x[0].search(/\S/),x.index+x[0].length]};
 /* look reads the marks once. paint draws any stretch of it, so a long answer can come in parts */
 const look=t=>{const p=t.split(/\*\*([^*\n]{1,40})\*\*/),marks=[];let s='',n=0;p.forEach((x,i)=>{const a=s.length;s+=plain(x);if(i%2){marks.push([a,s.length]);n+=s.length-a}});return {s,marks:n>s.length*.45?[]:marks,q:asks(s)}};
 const paint=({s,marks,q:[from,to]},a=0,z=s.length)=>{const on=i=>i>=from&&i<to?1:marks.some(([x,y])=>i>=x&&i<y)?2:0;let h='',i=a;while(i<z){const b=on(i);let j=i;while(j<z&&on(j)===b)j++;h+=b?`<strong${b>1?' class="it"':''}>${esc(s.slice(i,j))}</strong>`:`<em>${esc(s.slice(i,j))}</em>`;i=j}return h};
 const rich=t=>paint(look(t));
 /* where a long answer may be cut: after a paragraph (2) or a sentence (1), and never inside the ending question or after it */
 const SHORT=/\b(?:Mr|Mrs|Ms|Dr|St|vs|e\.g|i\.e)$|(?:^|\n)\d{1,2}$/;
-const cuts=({s,q:[from,to]})=>[...s.matchAll(/\n\s*|[.!?…]+["”’)]*\s+(?=\S)/g)].filter(m=>/^[.!?…]{2}|\n/.test(m[0])||!SHORT.test(s.slice(0,m.index))).map(m=>[m.index+m[0].length,m[0].includes('\n')?2:1]).filter(([i])=>!to||i<=from);
+const cuts=({s,q:[from,to]})=>[...s.matchAll(/\n\s*|[.!?…]+["”’)]*\s+(?=\S)|[。！？؟।]+["”’)」』]*\s*(?=\S)/g)].filter(m=>/^([.!?…]{2}|[。！？؟।])|\n/.test(m[0])||!SHORT.test(s.slice(0,m.index))).map(m=>[m.index+m[0].length,m[0].includes('\n')?2:1]).filter(([i])=>!to||i<=from);
+/* and where one sentence may be cut that is too long by itself: between words, and in writing without spaces (Chinese, Thai, a long address) between its words or letters */
+const stops=(s,a,z)=>{const o=[],seg=k=>{try{return new Intl.Segmenter(undefined,{granularity:k})}catch{}},bits=(t,k)=>{const g=seg(k);return g?[...g.segment(t)].map(x=>x.segment):[...t]};let i=a;
+ for(const m of s.slice(a,z).matchAll(/\S+\s*|\s+/g)){const t=m[0];if(t.length>24){let k=i;for(const w of bits(t,'word'))for(const c of w.length>24?bits(w,'grapheme'):[w]){k+=c.length;if(k<i+t.length&&!/^[\p{Pe}\p{Pf}\p{Po}\s]/u.test(s.slice(k)))o.push(k)}}i+=t.length;o.push(i)}
+ return o.filter(k=>k<z)};

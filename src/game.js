@@ -15,7 +15,7 @@ const nodes=(l,deep=3)=>arr(l).map(x=>typeof x==='string'?{say:x}:obj(x)).filter
 const only=(o,f)=>Object.fromEntries(Object.entries(obj(o)).filter(([k,v])=>f(k,v)));
 const load=t=>{const r=obj(JSON.parse(t||'{}')),s=Object.fromEntries(Object.entries(fresh()).map(([k,v])=>[k,r[k]??v]));
  s.in=s.in===true;s.them=TERMS.includes(s.them)?s.them:'';s.walks=+s.walks||0;s.nudged=s.nudged===true;s.env=has(HUBS,s.env)?s.env:'hall';s.typed=+s.typed||0;s.quiet=+s.quiet||0;s.allowed=s.allowed===true||s.typed>0;
- s.people=Books.load(s.people);s.gone=Books.loadGone(s.gone);s.torn=only(s.torn,(k,v)=>/^\d+$/.test(k)&&Number.isFinite(v));s.wiped=+s.wiped||0;s.met=s.met===true;s.themAt=+s.themAt||0;
+ s.people=Books.load(s.people);s.gone=Books.loadGone(s.gone);Books.pair(s.people,s.gone);s.torn=only(s.torn,(k,v)=>/^\d+$/.test(k)&&Number.isFinite(v));s.wiped=+s.wiped||0;s.met=s.met===true;s.themAt=+s.themAt||0;
  s.lamps=only(s.lamps,(k,v)=>typeof v==='boolean');s.mem=only(s.mem,(k,v)=>has(PLACES,k)&&v&&typeof v==='object');
  s.pages=arr(s.pages).filter(p=>p&&has(PLACES,p.at)&&has(PEOPLE,p.who)&&Number.isFinite(p.t)&&Array.isArray(p.said)).map(p=>({...p,said:words(p.said),asides:words(p.asides),hello:typeof p.hello==='string'?p.hello.slice(0,160):undefined,sign:tagged(p.at)&&NAMED.test(p.sign)?p.sign:undefined,m:Number.isFinite(p.m)?p.m:p.t}));
  s.mused={lines:words(obj(s.mused).lines).slice(-60),acts:words(obj(s.mused).acts).slice(-14)};const o=obj(s.starts);s.starts=typeof o.code==='string'&&Date.now()-o.t<432e5?{code:o.code,t:o.t,hello:typeof o.hello==='string'?o.hello:'',openings:arr(o.openings).filter(x=>x&&has(PLACES,x.room)&&typeof x.text==='string').map(x=>({room:x.room,text:x.text,choices:nodes(x.choices)}))}:null;
@@ -39,7 +39,7 @@ const lower=id=>P(id).name.toLowerCase();
 /* The last person they talked to waits in the front hall, but not for ever */
 const expect=()=>{const g=S.pages.at(-1);guest=g&&Date.now()-g.t<60*DAY&&g.said.length?{at:g.at,who:g.who,t:g.t}:null;return !!guest};
 /* what each door's sign has learned: the newest page that still has a name wins */
-const signsNow=()=>{const o={};for(const p of S.pages)if(p.sign&&tagged(p.at))o[p.at]={t:p.sign,fresh:!!p.fresh&&!calm};return o};
+const left=t=>Object.values(S.gone).some(g=>g.n&&Books.plain(g.n)===Books.plain(t))&&!Books.find(S,t),signsNow=()=>{const o={};for(const p of S.pages)if(p.sign&&tagged(p.at)&&!left(p.sign))o[p.at]={t:p.sign,fresh:!!p.fresh&&!calm};return o};
 
 /* ---- drawing the screen ---- */
 const face=(w,mood)=>`<svg viewBox="20 0 260 290" aria-hidden="true">${Portrait(w,mood||'calm')}</svg>`;
@@ -127,7 +127,7 @@ const fold=()=>{const T=turn,b=$('bubble'),{L}=T,n=L.s.length,e=b.querySelector(
  e.style.maxHeight='none';if(!fits(0,n)){b.classList.add('parts');const at=[...cuts(L),[n,2]];
   const go=most=>{const l=[];let a=0;while(a<n){const ok=at.filter(([i])=>i>a&&i-a<=most&&fits(a,i));let z=ok.at(-1)?.[0];if(z&&z<n){const p=ok.findLast(([i,k])=>k===2&&i-a>(z-a)*.5);if(p)z=p[0]}
     /* one sentence that is too long by itself: cut after a comma, or between words */
-    if(!z){const far=at.find(([i])=>i>a)[0],w=[...L.s.slice(a,far).matchAll(/\s+/g)].map(m=>a+m.index+m[0].length).filter(i=>i<far);let lo=0,hi=w.length;while(lo<hi){const m=lo+hi+1>>1;fits(a,w[m-1])?lo=m:hi=m-1}const k=w.slice(0,lo),c=k.findLast(i=>/[,;:—–]\s+$/.test(L.s.slice(a,i))&&i-a>(k.at(-1)-a)*.45);z=c||k.at(-1)||far}
+    if(!z){const far=at.find(([i])=>i>a)[0],w=stops(L.s,a,far);let lo=0,hi=w.length;while(lo<hi){const m=lo+hi+1>>1;fits(a,w[m-1])?lo=m:hi=m-1}const k=w.slice(0,lo),c=k.findLast(i=>/[,;:—–]\s+$|[，、；：]$/.test(L.s.slice(a,i))&&i-a>(k.at(-1)-a)*.45);z=c||k.at(-1)||far}
     l.push(trim(a,z));a=z}return l};
   /* even parts read better than full ones with a crumb at the end */
   const l=go(1e9),even=[1,1.12,1.25,1.4,1.6].map(k=>go(n/l.length*k)).find(x=>x.length<=l.length);T.parts=even||l}
@@ -295,9 +295,10 @@ const mine=()=>S.pages.find(p=>p.t===talk.page);
 const learn=t=>{if(at==='exes'||SERIOUS.test(t)||/\b(ex|exes|former|late|first|divorc\w*|separated|widow\w*|died|dead|passed away|left me|broke up|used to be)\b/i.test(t))return;
  const l=[...new Set([...t.matchAll(/(?:(\S+\s+)|^|[^“"‘'\p{L}])my\s+(boyfriend|girlfriend|husband|wife|partner)\b(?!\s*[-–]?\s*(?:at work|in crime|to be|in law))/giu)].filter(m=>!/^(not|never|isn.t|wasn.t|aren.t|no|longer|like|call(s|ed)?)\s/i.test(m[1]||'')).map(m=>m[2].toLowerCase()))];
  if(l.length===1&&(l[0]!=='partner'||!S.them)&&S.them!==l[0]){S.them=l[0];S.themAt=Date.now()}};
-/* every talk saves itself, one page a visit, a line at a time */
+/* every talk saves itself, one page a visit, a line at a time. A page has space for this many: after that the first one and the newest stay */
+const LINES=30;
 const keepIt=()=>{const p=P(at);let g=mine();if(!talk.said.length&&!g)return;if(!g){g={at,who:who(at),t:talk.page};S.pages.push(g)}
- g.said=talk.said.slice(-8);g.asides=talk.asides;if(talk.hello)g.hello=talk.hello;if(talk.sign&&tagged(at)&&g.sign!==talk.sign){if(signsNow()[at]?.t!==talk.sign)g.fresh=true;g.sign=talk.sign}if(talk.stepped&&g.step!==talk.stepped){g.step=talk.stepped;g.tried=false}if(p.q){const said=topic()||S.mem[at]?.said||g.said[0];S.mem[at]={said,step:g.step,tried:g.tried,t:g.t}}};
+ g.said=talk.said.length>LINES?[talk.said[0],...talk.said.slice(1-LINES)]:[...talk.said];g.asides=talk.asides;if(talk.hello)g.hello=talk.hello;if(talk.sign&&tagged(at)&&g.sign!==talk.sign){if(signsNow()[at]?.t!==talk.sign)g.fresh=true;g.sign=talk.sign}if(talk.stepped&&g.step!==talk.stepped){g.step=talk.stepped;g.tried=false}if(p.q){const said=topic()||S.mem[at]?.said||g.said[0];S.mem[at]={said,step:g.step,tried:g.tried,t:g.t}}};
 const leave=()=>{const p=P(at);room(p.q?p.up:at)};
 const spotAt=(x,y)=>{const a=$('art').getBoundingClientRect();return [a.left+(x-F.x)*F.k,a.top+(y-F.y)*F.k]};
 
@@ -420,7 +421,7 @@ const ponder=kind=>{clearTimeout(poke2);S.mused??={lines:[],acts:[]};Think.remem
 const waitFor=async text=>{const id=asked=Date.now()+Math.random();S.sent=S.sent.filter(x=>Date.now()-x.t<36e5);S.sent.push({id,at,t:Date.now(),text:talk.mine?talk.said.at(-1):''});save();const mineNow=held1={id};over(id,75e3);
  /* Claude may stop to ask the player first. The game can't see that, only that nothing has been taken yet */
  const ask=setTimeout(()=>{if(asked===id&&held1===mineNow&&talk?.phase==='wait'){Think.stop();clearTimeout(poke2);notice(ASKING);mulled=`${nm(who(at))} is thinking`}},7e3);
- await Link.tell(about());const ok=await Link.send(text,title()+', with '+name(),about());clearTimeout(ask);if(held1===mineNow)held1=null;if(!ok){unsend(id);save()}return [ok,id]};
+ await Link.tell(about());const ok=await Link.send(text,title(),name(),about());clearTimeout(ask);if(held1===mineNow)held1=null;if(!ok){unsend(id);save()}return [ok,id]};
 const sendTo=async(text,filler,w)=>{if(!idle())return;if(!Link.on)return notice(Link.wait?'One moment. Still connecting to Claude.':OFF,true);
  const ids=about1(text,w),body=[...talk.unsent,text].join('\n'),had=talk.unsent,kind=depth(text);talk.unsent=[];talk.could=talk.choices;talk.was=talk.phase;talk.choices=[];talk.again='';talk.last=text;talk.log.push(['me',text]);if(!filler){talk.said.push(text);learn(text)}
  talk.phase='wait';talk.mood='write';talk.told=true;talk.mine=!filler;draw();Table.reach(ids);ponder(kind);return deliver(body,had,kind)};
@@ -440,7 +441,7 @@ const list=(l,n,m)=>(Array.isArray(l)?l:[]).filter(t=>typeof t==='string'&&t.tri
 /* an answer comes while a book is open: it waits, and says so */
 const answered=()=>{const b=$('ans');if(!b.hidden)return;b.textContent=`${nm(who(at))} has an answer`;b.hidden=false;Sound.fx('ding')};
 let looked=0;const lookUp=()=>{if(!Think.on)return false;const n=performance.now();if(!looked){looked=n+Think.finish();setTimeout(pump,looked-n+20)}return n<looked};
-const held=()=>{if(Table.on){answered();return true}return Feed.away||!busy&&lookUp()||busy||$('hi').open||Link.poster||!S.in||$('card').open&&$('card').dataset.hold};
+const held=()=>{if(Table.on){answered();return true}return Safe.arriving||Feed.away||!busy&&lookUp()||busy||$('hi').open||Link.poster||!S.in||$('card').open&&$('card').dataset.hold};
 /* what a visit leaves behind always comes from the newest page that is still there */
 const remem=id=>{const g=P(id).q&&S.pages.findLast(p=>p.at===id);if(g)S.mem[id]={said:g.said.find(t=>!CHECK.includes(t))||g.said[0]||'',step:g.step,tried:g.tried,t:g.t};else delete S.mem[id]};
 /* which message is this an answer to? Claude names the room; otherwise the one we are waiting for, or the latest */
@@ -453,12 +454,12 @@ const pump=()=>{if(mail.length&&(Stroll.busy||Travel.busy)){Stroll.skip();Travel
  const want=has(PLACES,m.go)&&!P(m.go).soon?m.go:e?e.at:view!=='talk'&&box&&Date.now()-box.t<3e5?box.at:'',to=want&&want!==at?want:'';box=null;
  if(to||view!=='talk'){if(talk)keepIt();if(to)at=to;else if(view==='mine')at='hall';view='talk';talk=blank();Feed.clear();$('art').getAnimations().forEach(a=>a.cancel());$('art').animate([{opacity:0},{opacity:1}],calm?0:350);if(to)Sound.fx('door')}
  talk.choices=nodes(arr(m.choices).map((c,i)=>({say:c,reply:arr(m.replies)[i],...obj(arr(m.more)[i])})));talk.unsent=[];talk.told=true;talk.again='';const step=list([m.step],90,1)[0];if(step)talk.stepped=step;
- const note=list([m.note],90,1)[0];if(!waited)S.typed++;const aside=list([m.aside],110,1)[0];if(!waited&&note){talk.said.push(note);S.sent.push({at,t:Date.now(),text:note,done:true})}else if(waited&&talk.mine&&note&&talk.said.at(-1)?.length>90){talk.said[talk.said.length-1]=note;e.text=note}
+ let note=list([m.note],90,1)[0];if(!waited)S.typed++;/* read on another phone first, and already in the notebook that came from there */if(!waited&&note&&S.pages.some(p=>p.t!==talk.page&&p.at===at&&p.said.includes(note)&&Date.now()-(p.m||p.t)<36e5))note='';const aside=list([m.aside],110,1)[0];if(!waited&&note){talk.said.push(note);S.sent.push({at,t:Date.now(),text:note,done:true})}else if(waited&&talk.mine&&note&&talk.said.at(-1)?.length>90){talk.said[talk.said.length-1]=note;e.text=note}
   if(note)learn(note);const hi=list([m.hello],140,1)[0],sign=list([m.sign||Books.sign(S,at,arr(m.people).filter(obj))],12,1)[0];if(hi)talk.hello=clean(hi);if(sign&&NAMED.test(sign)&&!SERIOUS.test(sign)&&tagged(at)&&(!m.from||m.from===at))talk.sign=sign;
   const last=S.sent.findLast(x=>x.done);S.sent=S.sent.filter(x=>!x.done||x===last);
   if(aside)jot(aside);
   talk.phase='claude';talk.mood=MOODS.includes(m.mood)?m.mood:'care';lighten(talk.mood);Sound.fx('ding');talk.log.push(['them',text]);heard();speak(tidy(m.text),who(at),true);
- const yay=talk.cheer;talk.mine=talk.cheer=false;draw();m.people=arr(m.people).filter(e=>Object.keys(obj(e)).length).map(e=>Object.fromEntries(Object.entries(e).filter(([k,v])=>typeof v==='string'||v===true||Array.isArray(v))));if(m.people.length){Table.take(Books.apply(S,m.people,{seed:m.id,wing:wing(at)||''}));save();share()}if(yay)cheer()};
+ const yay=talk.cheer;talk.mine=talk.cheer=false;draw();m.people=arr(m.people).filter(e=>Object.keys(obj(e)).length).map(e=>Object.fromEntries(Object.entries(e).filter(([k,v])=>typeof v==='string'||v===true||Array.isArray(v))));if(m.people.length){const out=Books.apply(S,m.people,{seed:m.id,wing:wing(at)||'',gentle:!Safe.tied});/* a book went away: nothing about them waits for the next visit */for(const p of out.away){if(talk.sign&&Books.about(p,talk.sign))talk.sign='';if(talk.hello&&Books.about(p,talk.hello))talk.hello='';if(S.starts?.hello&&Books.about(p,S.starts.hello))S.starts.hello=''}Table.take(out);save();share()}if(yay)cheer()};
 setInterval(pump,400);
 /* the small print, one tap from the welcome */
 $('about').addEventListener('click',()=>card($('small').innerHTML,1));
@@ -466,9 +467,11 @@ addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{S=load(e.n
 
 /* a hello in the front hall is on show for anyone nearby, so nothing private gets through */
 const GRIM=t=>SERIOUS.test(t)||/\b(hits?|hitting|hurts?|hurting|beats?|beating|threat\w*|unsafe|safe|die|dying)\b/i.test(t);
-const HUSH=/\b(sex\w*|affair|cheat\w*|divorc\w*|break.?up|died|death|depress\w*|therap\w*|medic\w*|diagnos\w*|debt|pregnan\w*|drink\w*|fight\w*|ex|gambl\w*|cancer|chemo|ill|illness|sick|period|periods|menopause|hospital|grie\w+|funeral|anxi\w*|panic\w*|salary|loan\w*|owe\w*|owing|bankrupt\w*|fired|laid off|redundan\w*)\b/i,PAIN=/\b(cancer|ill|sick\w*|hospital|surgery|dement\w*|alzheimer\w*|passed away|funeral|grie\w*|abus\w*|addict\w*|alcohol\w*|rehab|jail|prison|arrest\w*|estranged|miscarr\w*|autis\w*|bipolar|anxi\w*|stroke|disease|fired|laid off|lawsuit|custody|not speaking|cut off|late (mother|father|mom|dad|husband|wife|brother|sister))\b/i;
+const HUSH=/\b(sex\w*|affair|cheat\w*|divorc\w*|break.?up|died|death|depress\w*|therap\w*|medic\w*|diagnos\w*|debt|pregnan\w*|drink\w*|fight\w*|ex|gambl\w*|cancer|chemo|ill|illness|sick|period|periods|menopause|hospital|grie\w+|funeral|anxi\w*|panic\w*|salary|loan\w*|owe\w*|owing|bankrupt\w*|fired|laid off|redundan\w*)\b/i,PAIN=/\b(cancer|ill|sick\w*|hospital|surgery|dement\w*|alzheimer\w*|passed away|funeral|grie\w*|abus\w*|addict\w*|alcohol\w*|rehab|jail|prison|arrest\w*|estranged|miscarr\w*|autis\w*|bipolar|anxi\w*|stroke|disease|fired|laid off|lawsuit|custody|not speaking|cut off|late (mother|father|mom|dad|husband|wife|brother|sister)|abortion\w*|clinic|overdos\w*|hiv|stds?|biops\w*|tumou?r|scan|results?|positive|bed|naked|court)\b/i;
+/* these lists only know English. A hello that isn't plainly English stays out of the hall, and the ordinary one is said */
+const ENGLISH=t=>/\b(the|your?|yours|you['’]\w+|how|what|that|this|with|and|it|good|again|there|did|have|been|where|who)\b/i.test(t)&&!/(^|[^\p{L}])(wie|und|ist|der|das|nicht|le|les|des|est|une|que|los|las|el|del|het|een|hoe|wat|che|il|della|não|como|está)(?!\p{L})/iu.test(t)&&!/[^\p{Script=Latin}\P{L}]/u.test(t),PLAIN=t=>ENGLISH(t)&&!GRIM(t)&&!HUSH.test(t)&&!PAIN.test(t);
 /* pick a talk back up if the screen was reloaded, or file it if it is an old one */
-const ready=(code,first)=>{Link.wait=false;Safe.enter(code,()=>meet(first));if(first&&(first.hello||arr(first.openings).length)){const h=clean(first.hello||'');S.starts={code,t:Date.now(),hello:h&&h.length<=140&&!GRIM(h)&&!HUSH.test(h)?h:'',openings:arr(first.openings).filter(x=>has(PLACES,x.room)&&PLACES[x.room].q&&!GRIM(x.text)).map(x=>({...x,choices:nodes(x.choices)}))}}else if(S.starts?.code!==code)S.starts=null;
+const ready=(code,first,how)=>{Link.wait=false;Safe.enter(code,()=>meet(first),how);if(first&&(first.hello||arr(first.openings).length)){const h=clean(first.hello||'');S.starts={code,t:Date.now(),hello:h&&h.length<=140&&PLAIN(h)?h:'',openings:arr(first.openings).filter(x=>has(PLACES,x.room)&&PLACES[x.room].q&&!GRIM(x.text)).map(x=>({...x,choices:nodes(x.choices)}))}}else if(S.starts?.code!==code)S.starts=null;
  try{resume(code)}catch{S.live=null;at='hall';view='room';talk=null;speak(hello1(),who(at))}
  if((expect()||S.starts?.hello)&&view==='room'&&at==='hall'){if(guest)S.env='hall';speak(hello1(),who(at))}draw();Feed.hello()};
 /* The very first time, Claude may bring the people it already knows about, a light line for each. Only then: books the player emptied or tore up never come back this way */
@@ -485,14 +488,14 @@ const merge=d=>{const r=load(JSON.stringify({people:d.people,gone:d.gone,torn:d.
 const restore=t=>{const {allowed}=S;S=t?load(t):{...fresh(),met:true};S.in=true;S.allowed||=allowed;at='hall';view='room';talk=null;expect();save();speak(hello1(),who(at));draw()};
 /* this chat has books that aren't on this device. The player says whose they are, once the welcome is out of the way */
 let claim=null;setInterval(()=>{const c=claim;if(!c||!S.in||Link.poster||busy||$('hi').open||$('card').open)return;claim=null;let done=false;const d=$('card'),pick=f=>{done=true;d.close();Promise.resolve(f()).catch(e=>{console.error(e);notice('Your books didn’t come through just now. Open this chat again to try once more.')})};
- card(c.mine?'<h2>Two sets of books</h2><p>This chat has books from another device, and there are some here already. Are they all yours?</p><div class="row"><button class="b go" data-own>Yes, put them together</button><button class="b" data-two>No, we share this phone</button></div>':'<h2>Are these your books?</h2><p>This chat has books and notebooks from another device. If they’re yours, they can come here too.</p><div class="row"><button class="b go" data-own>Yes, bring them here</button></div>',1);
+ card(c.here?'<h2>Are these your books?</h2><p>There are books on this device, and this chat hasn’t been here before. If both are yours, they can go together. Anyone who has this chat could then open and change your books.</p><div class="row"><button class="b go" data-own>Yes, they’re mine</button></div>':c.mine?'<h2>Two sets of books</h2><p>This chat has books from another device, and there are some here already. Are they all yours?</p><div class="row"><button class="b go" data-own>Yes, put them together</button><button class="b" data-two>No, we share this phone</button></div>':'<h2>Are these your books?</h2><p>This chat has books and notebooks from another device. If they’re yours, they can come here too.</p><div class="row"><button class="b go" data-own>Yes, bring them here</button></div>',1);
  const no=d.querySelector('[data-close]');no.textContent='Not now';no.classList.remove('go');d.querySelector('[data-own]').onclick=()=>pick(c.yes);const two=d.querySelector('[data-two]');if(two)two.onclick=()=>pick(c.apart);d.addEventListener('close',()=>{if(!done)c.no()},{once:true})},300);
 /* what the feed (feed/feed.js) can ask of this room. While another game is on screen it is quiet and still, and an answer waits here for them */
 const HOST={open:()=>S.in&&!$('hi').open,busy:()=>busy,/* a swipe to another game begins: a walk is over and an open book is back on the desk, so nothing runs on behind it */leave:()=>{Travel.skip();Stroll.skip();Table.snap()},talking:()=>view==='talk',waiting:()=>!!asked||mail.length>0,asking:()=>!!asked,
  grave:()=>view==='talk'&&(Think.kind==='grave'||talk.said.some(t=>SERIOUS.test(t))),share,
  pause:()=>{Sound.on&&Sound.toggle(false);Voice.stop();pen?.end();unhear()},
  resume:loud=>{if(loud!==Sound.on)Sound.toggle(loud);bell();pump()}};
-const boot=d=>{Sound.toggle(Feed.sound);Safe.init({S:()=>S,call:Link.save,codes:Link.codes,merge,restore,dump:()=>JSON.stringify(S),ask:c=>{claim=c},changed:()=>{if(view==='mine'&&!busy)panel()}});if(d?.at&&PLACES[d.at]&&!P(d.at).q)at=d.at;if(expect()&&!(S.live&&Date.now()-S.live.t<36e5))S.env='hall';Link.wait=true;short();speak(hello1(),who(at));draw();hello();
+const boot=d=>{Sound.toggle(Feed.sound);Safe.init({S:()=>S,call:Link.save,codes:Link.codes,own:Link.own,merge,restore,dump:()=>JSON.stringify(S),ask:c=>{claim=c},changed:()=>{if(view==='mine'&&!busy)panel()}});if(d?.at&&PLACES[d.at]&&!P(d.at).q)at=d.at;if(expect()&&!(S.live&&Date.now()-S.live.t<36e5))S.env='hall';Link.wait=true;short();speak(hello1(),who(at));draw();hello();
  Feed.start(HOST);Link.start({ready,mail:m=>{mail.push(...Feed.take(m));$('play').textContent='See the answer';pump()},waiting:()=>!!asked||Feed.asking(),here:()=>S.in&&!Link.poster,spot:()=>Feed.spot()||{at,who:who(at)},alone:()=>{Link.wait=false;panel();Feed.hello()},lost:()=>{if(view==='room')notice('The game can’t reach its server right now. The doors still work.')},fit:()=>{keyed();short();bell();if(!busy)art();ending();hello();Feed.fit()}})};
 const hello=()=>{if(!S.in&&!Link.poster&&!$('hi').open)$('hi').showModal();if(Link.poster&&$('hi').open)$('hi').close()};
 $('full').addEventListener('click',()=>Link.full());$('play').addEventListener('click',()=>Link.full());
