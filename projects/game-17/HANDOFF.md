@@ -26,18 +26,18 @@ The owner's rule: a swipe up must leave at once, whatever is going on. So nothin
 
 | Player | Minutes to the ending | Duels | Longest wait for something new |
 | --- | --- | --- | --- |
-| Careless | 26 to 45 | 20 to 34 | about 5 minutes |
-| Average | 26 to 56 | 20 to 38 | about 5 minutes |
-| Skilled | 32 to 54 | 21 to 32 | about 5 minutes |
+| Careless | 28 to 49 | 24 to 37 | about 5 minutes |
+| Average | 27 to 42 | 20 to 28 | about 4 minutes |
+| Skilled | 27 to 43 | 20 to 29 | about 6 minutes |
 
-14 climbs each, with 14 to 26 seconds added per duel for the cards. Reading and choosing take a person longer. After these climbs Mirror Mo and Captain Plug were made a little easier.
+14 climbs each, with 14 to 26 seconds added per duel for the cards. Reading and choosing take a person longer.
 Against Mirror Mo with the first kit, careless players win about 1 duel in 20, average ones about half and skilled ones 8 in 10. Early rivals fall to everybody.
 
 ## Who has looked at it
 
 - Only the builder's bots so far. One played through real pointer events from a new save to the ending and on to rung 7 of the ladder, at 390 x 844 (39 duels, 24 won, 23 reloads at awkward moments) and at 1280 x 800 (37 duels, 24 won, 17 reloads). No page errors and nothing lost. Small changes to two rivals and one menu were made while it ran.
 - At 360 x 640 the same bot also reached the ending: 41 duels, 24 won, 25 reloads, no page errors, nothing lost.
-- Gemini: round 1 is sent, no findings yet.
+- Gemini, round 1: three reviewers, 23 findings, about 18 different ones. The main ones: the first duel was won without touching it, and standing still beat the first rivals; no spring bar on a laptop; hats never came off; the trick button fired when a swipe up began on it. All real ones are fixed. One was not: WASD already worked. Round 2, to check the fixes, is sent.
 - A thumb that has rested a quarter of a second may drift without breaking the hold. A quick flick still leaves at once.
 
 Nobody has played it on a real phone or listened to its sound yet. Please do both before it goes live.
@@ -47,6 +47,7 @@ Nobody has played it on a real phone or listened to its sound yet. Please do bot
 - Never tried on a real phone or by ear.
 - A reload loses the duel in progress, never anything won before it.
 - Mirror Mo is the hardest for careless players. Every loss after the first lends 15 more tin, up to 75.
+- Standing still still wins some duels where a partner fights along, and often against Jack, Duchess Doily and Miss Moth. A toy that has not moved for 4.5 seconds (`T.SIT`) is aimed at better and hit harder (`T.DUCK`), with a red ring as the warning.
 - The pea tube, the scatter and the rubber band ask for different distances, and the game leaves players to find that out.
 
 ## What must not change

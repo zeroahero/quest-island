@@ -2,7 +2,7 @@
 
 Toy duels in the attic at night.
 
-**How it plays:** tap the floor and your wind-up toy runs there; stand still and it aims and shoots. Running uses up its spring and standing still winds it. Shots bounce off walls, and a line shows the bounce.
+**How it plays:** tap the floor and your wind-up toy runs there; stand still and it aims and shoots. Running uses up its spring and standing still winds it. Shots bounce off walls, and a line shows the bounce. Stay on one spot too long and a red ring closes round your toy: rivals aim better at it and their hits count for more, until you move.
 
 **In it:** 14 rivals and pairs with habits to read, 5 big toys with rules of their own, 12 places, 27 things to carry with 18 changes to fit, 24 dares, 16 hats and 15 paints, duels of two against two, an ending, and a night ladder after it.
 
