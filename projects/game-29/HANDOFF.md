@@ -1,6 +1,6 @@
-NOT READY
+READY
 
-Where it stands on 31 December 2026: finished by its builder and tested to its ending. Left to do: a second look at the fixes from the outside review.
+Where it stands on 31 December 2026: finished, reviewed twice from outside, and the fixes checked.
 
 # One Ball of Wool (game-29)
 
@@ -12,7 +12,7 @@ Where it stands on 31 December 2026: finished by its builder and tested to its e
 
 ## Who has looked at it
 
-One outside review (it played, looked and read the code): 23 findings, nearly all real, fixed. No person and no real phone yet, and nobody has heard the sound.
+An outside review in two rounds (it played, looked and read the code): 23 findings, nearly all real, fixed. The second round found all it had looked at and read gone, and three small things more, fixed too. No person and no real phone yet, and nobody has heard the sound.
 
 - At 1920 x 1000 and 1366 x 620 the picture fills the window and every button is inside it: start, day, night, bag and ending.
 
