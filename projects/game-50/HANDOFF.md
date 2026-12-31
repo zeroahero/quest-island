@@ -19,7 +19,7 @@ One blanket, one trifle, all the weather.
 - Only the builder's bots and pictures so far. Gemini has not seen it yet. Nobody has played it on a real phone or listened to its sound.
 - A bot that sends pointer events to the real page, with the clock sped up, reached the ending from a fresh start at 390 x 844 (once plain, once with 50 points taken at the top and 140 at the bottom). At 360 x 640 it began at picnic 15 and at 1280 x 800 at picnic 25, and reached the ending too. It was reloaded 17 to 31 times in each run. No page errors, nothing won was lost.
 - Real touches in a copy of the feed: a swipe up left the game as the first touch, from six places in the middle of a picnic, and out of a hold, at 390 x 844 and 360 x 640. Also from the page after a picnic and the basket (390 x 844), and the list, the book and the ending (360 x 640). Coming back, everything stood as it was.
-- Pictures were looked at for 390 x 844, 360 x 640, 1280 x 800, 1366 x 640 and 1920 x 940.
+- Window sizes: 390 x 844, 360 x 640, 760 x 900, 800 x 600, 1024 x 768, 1280 x 500, 1280 x 720, 1280 x 800, 1366 x 640, 1440 x 900, 1920 x 1080, 2560 x 1080 and 3440 x 1440. A script checked that buttons, portraits and the blanket stay inside the window in every place; pictures of most were looked at. The one overlap left: in the lava lake of the volcano, where nobody can sit for long, the front of the blanket is behind the portraits.
 
 ## How long it is
 
