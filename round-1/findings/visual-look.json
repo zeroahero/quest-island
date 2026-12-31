@@ -1,0 +1,101 @@
+{
+ "reviewer": "visual-look",
+ "summary": "Saw on phone (390x844), laptop (1280x800), and sent captures: Market Square and surrounding streets (day, night, and riding), story choice cards, Medic/Baker/Gardener minigames, story outcome card, Marvel banner, Hats drawer, Menu, all 6 Scrapbook tabs, Town map, Wardrobe, Things to ride, Your house (all 3 tabs), and Parcel dash. Did not reach live: town level-up/unlock celebration, opened Scrapbook story reader, Parcel dash results screen, late-game districts (Levels 4/7/10), daily town events, or the Reset confirmation dialog.",
+ "notes": "Three changes that would lift the look the most: (1) Let the town canvas fill the 1280x800 laptop viewport (with responsive HUD/modals) instead of boxing the whole game into a 450px portrait strip flanked by blank teal bars. (2) Enforce a clean UI layering rule—clamp/fade NPC speech bubbles below the top HUD and pause/hide ambient speech bubbles during big celebration or mode banners ('The moon pops down', 'Parcel dash') so key moments feel crisp and theatrical instead of cluttered. (3) Fix small legibility/fit rough edges: keep the 'Your house' title inside the laptop viewport, give the Baker hat icon a darker outline or deeper badge tint so it reads as clearly as Reporter/Medic, and offset Town map pins from district labels.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Laptop viewport (1280x800) — town and all modals",
+   "line": null,
+   "title": "Laptop view is trapped in a narrow 450px portrait strip with ~65% blank teal sidebars",
+   "scenario": "Open the game at 1280x800 (visual-look-1.png). The left and right ~415px thirds of the screen are empty solid dark teal, squeezing the town camera, HUD, and every modal (Menu, Scrapbook, Town map, Wardrobe, Your house) into a phone-width center column. To a laptop player, the game looks like an unadapted phone frame rather than a finished browser game.",
+   "pictures": [
+    "visual-look-1.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Your house (laptop 1280x800)",
+   "line": null,
+   "title": "'Your house' screen heading is pushed off the top edge of the laptop viewport",
+   "scenario": "Open Menu -> Your house on laptop (visual-look-2.png). At the top center above the room's wooden frame, the 'Your house' title (which sits cleanly above the room on phone) is completely clipped off the top of the 800px window, leaving the room border jammed flush against the top edge. It immediately looks cropped and unpolished.",
+   "pictures": [
+    "visual-look-2.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Marvel celebration ('The moon pops down') & Parcel dash banner",
+   "line": null,
+   "title": "Major announcement banners crowd the screen edges and overlap live NPC speech bubbles",
+   "scenario": "In visual-look-3.png (panel 3, upper third), 'The moon pops down' touches both left and right edges of the phone screen, overlaps the bottom of the yellow 'New marvel: 1 of 12' pill, and its dark subtitle box covers both the moon's face and an NPC speech bubble behind it. Similarly, in visual-look-4.png (phone Parcel dash, upper third), the 'Parcel dash / Drive past the glowing doors' banner sits directly over two white NPC speech bubbles ('I declare this ... open!' and 'Eat something. No, something bigger.'). Moments that should feel special and clear instead look cluttered.",
+   "pictures": [
+    "visual-look-3.png",
+    "visual-look-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Town street HUD (phone and laptop)",
+   "line": null,
+   "title": "NPC speech bubbles are frequently clipped and buried underneath the top HUD pills",
+   "scenario": "Walk around Market Square or open the Hats drawer on phone (visual-look-5.png, top right: 'I declare this convers...' buried under the buttons/sound/menu/clock pills; visual-look-6.png, top left: speech bubble sliced in half under the '11:30' and '43s 0 delivered' pills). Because ambient dialogue isn't clamped below the HUD safe area, the town's funny lines are regularly unreadable.",
+   "pictures": [
+    "visual-look-5.png",
+    "visual-look-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Top wish pill (staged-1.png panel 2)",
+   "line": null,
+   "title": "Active wish text truncates mid-word ('Help out 2 times as the R...')",
+   "scenario": "In visual-look-7.png (panel 2, top-left pill below Town level), the active goal reads 'Help out 2 times as the R... 0 of 2'. Truncating the role name to a single letter prevents the player from telling at a glance which hat the wish requires without opening the Scrapbook.",
+   "pictures": [
+    "visual-look-7.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Town map (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Map markers overlap the 'Market Square' label and crowd the left border",
+   "scenario": "Open Map from the bottom bar (visual-look-8.png, center-left of the map graphic). The red player ring and the broken-gear trouble icon sit directly over the middle of the 'Market Square' text, obscuring the letters, while the white circular 'Your house' pin kisses the left map edge and the lower third of the screen is blank cream space.",
+   "pictures": [
+    "visual-look-8.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Nighttime street lighting (staged-2.png panel 4)",
+   "line": null,
+   "title": "Streetlamp glow washes out the player character's face and hat at night",
+   "scenario": "In visual-look-3.png (panel 4, center-left sidewalk near the Aquarium), the radial light bloom from the streetlamp overexposes the Medic character into an almost solid white blur. At night, the player loses the crisp silhouette of their character and the hat they are wearing.",
+   "pictures": [
+    "visual-look-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Story choice cards, Moments tab, and Baker minigame header",
+   "line": null,
+   "title": "White Baker hat icon has very low contrast against pale cream/peach badges",
+   "scenario": "Trigger a story choice card (visual-look-9.png, 'Feed the queue / Baker' button on the left; also visible in visual-look-7.png panel 2). The white chef hat sits on a pale cream/peach square with only faint grey lines, making it fade into the background compared to the bold blue Reporter and pink Medic icons.",
+   "pictures": [
+    "visual-look-9.png",
+    "visual-look-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Opening tutorial card & riding HUD (phone 390x844)",
+   "line": null,
+   "title": "Off-screen arrow peeks behind tutorial card, and 'Honk' icon has low contrast",
+   "scenario": "On the opening phone screen (visual-look-10.png, right edge of the white tutorial box), a white off-screen pointer triangle peeks awkwardly from behind the tutorial card. While riding outside your house (visual-look-11.png, bottom right), the coral-red 'Honk' button uses a small orange-yellow bowtie icon that blends into the red fill, and the persistent tutorial box crowds the 'Go inside your house' pill above the bottom bar.",
+   "pictures": [
+    "visual-look-10.png",
+    "visual-look-11.png"
+   ]
+  }
+ ]
+}

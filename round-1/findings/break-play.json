@@ -1,0 +1,94 @@
+{
+ "reviewer": "break-play",
+ "summary": "Played Town of Many Hats on upright phone (Chromium and WebKit) and laptop (1280x800) with touch, mouse, keyboard, leave/return, reload, and window resizing across Market Square, Baker/Medic/Reporter minigames, 2-link story chains, Scrapbook, Hats, Ride/Garage, Wardrobe, Your house (including Sleep until morning), Map, Menu/Reset, and Parcel dash, reaching Town level 1 (28 of 30 cheer, 42 buttons, 1 friend heart, Scrapbook story). Did not reach Town level 2+ hats (Mischief-maker through Mayor for a day), locked Level 4/7/10 map districts, purchasable vehicles/furniture/house expansion, or the Level 14 Grand Hat Parade.",
+ "notes": "1. Opening: Landed in Market Square wearing a Baker hat with a clear bottom prompt ('Tap to throw a bun at Nell, the one with the star. Drag to walk.'), a big red 'Throw a bun' button, top HUD pills (Town level 1, buttons counter '0', goal 'Make a story 2 links long 0 of 2', clock '11:00'), and a top event banner ('Trouble at the clinic: a sticky mess'). 2. First uncertainty: I wasn't sure whether 'Tap to throw a bun at Nell' meant tapping Nell directly on the canvas or tapping the big red 'Throw a bun' button, nor what 'a story 2 links long' or the '0' button icon meant. Tapping Nell directly threw a bun, awarded +1 cheer and 1 button, and opened a 'Crowd at the town hall' choice sheet with Baker, Medic, and Reporter options. 3. Exploring controls: I checked Hats (3 unlocked, 7 locked up to Level 9), Ride (put me on a green scooter and changed the action button to 'Honk', though the opening tutorial card still told me to throw a bun at Nell), Book (6-tab Scrapbook), Map (Market Square plus locked Level 4/7/10 areas), and Menu (Wardrobe, Things to ride, Your house, Parcel dash, How to play, Reset everything). 4. Second uncertainty: In the Medic 'Hand out calm' minigame ('Hold to pour. Let go at the line.'), quick taps did nothing and there was no close/back button or HUD if I wanted to back out or mute sound. Trying the Reporter minigame ('Tap when they are inside the frame.'), the 4-Polaroid timing mechanic was immediately clear. 5. First moment of feeling I had done well: Finishing the 4-shot Reporter minigame—even on an 'Oops!' result, Town level jumped to 14/30 cheer (+13 cheer), I earned +4 buttons and a 'New moment' badge, the goal ticked to '1 of 2', and the game offered 'Follow it to the fire station' to chain the story.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Story chain reload (break-play-1.png, break-play-2.png)",
+   "line": null,
+   "title": "Reloading during an active story chain loses the story, its Scrapbook entry, and completion rewards",
+   "scenario": "On laptop or phone, throw a bun at Nell to start 'Crowd at the town hall', complete Link 1 so the result sheet shows '+13 cheer, +4, New moment' with 'Follow it to the bakery' / 'End the story here' (or follow to Link 2), then reload the page and open Scrapbook -> Stories. I saw cheer (14) and buttons (5) preserved, but the active story chain vanished completely, Scrapbook -> Stories said 'No stories yet', and the story-end bonus (+6 cheer, +6 buttons, +1 friend heart) was lost. I expected—especially given Menu's promise 'You can stop at any time and nothing is lost'—that reloading would either resume the active story chain or save the completed links into the Scrapbook with their rewards.",
+   "pictures": [
+    "break-play-1.png",
+    "break-play-2.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Parcel dash keyboard bypass (break-play-3.png)",
+   "line": null,
+   "title": "Keyboard shortcuts (R, H, B, M) bypass Parcel dash locks, letting players dismount and trigger stories/minigames on top of Parcel dash",
+   "scenario": "On laptop, open Menu -> Parcel dash (50-second driving dash). Press R, then press Space near Nell (or press H, B, or M). Although clicking Hats, Hop out, Book, Map, and Menu is blocked during Parcel dash, all four keyboard shortcuts still fire: pressing R dismounts you from your scooter mid-dash and restores 'Throw a bun'; pressing Space then throws a bun at Nell, opens the 'Crowd at the town hall' story sheet right under the active '48s 0 delivered' Parcel dash banner, and lets you launch a minigame on top of Parcel dash; H, B, and M open Hats, Scrapbook, and Town Map (allowing you to auto-walk to Your house). I expected keyboard shortcuts to obey the same lock as the dock buttons during Parcel dash.",
+   "pictures": [
+    "break-play-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Parcel dash dock/HUD buttons (break-play-4.png)",
+   "line": null,
+   "title": "Five HUD/dock buttons look active during Parcel dash but silently do nothing, with no way to cancel early",
+   "scenario": "On phone (or laptop with mouse), open Menu -> Parcel dash, then tap Menu, Hats, Hop out, Book, and Map. All five buttons stay bright and normal-looking and even receive focus when tapped, yet nothing happens—no disabled styling, no feedback, and no Quit/Stop option, trapping a player who started Parcel dash by mistake for 50 seconds unless they reload. I expected unavailable buttons to be hidden or clearly disabled during Parcel dash, with a visible way to cancel/exit the dash early.",
+   "pictures": [
+    "break-play-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Parcel dash background timer (break-play-5.png, break-play-6.png)",
+   "line": null,
+   "title": "Leaving the app or tab during Parcel dash does not pause the 50-second countdown",
+   "scenario": "On phone, start Menu -> Parcel dash (timer at '49s 0 delivered', clock 7:20), switch away to another app/tab for 6 seconds (leave), then return. On return, the timer had dropped to '42s 0 delivered' (clock 7:50); staying away for 50 seconds expires the entire dash in the background. I expected the timed Parcel dash to pause while the page is hidden so answering a notification or switching apps does not burn the player's time.",
+   "pictures": [
+    "break-play-5.png",
+    "break-play-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Minigame sheet (break-play-7.png)",
+   "line": null,
+   "title": "Minigames hide the HUD and offer no back/cancel or mute control",
+   "scenario": "Start any story event (e.g., 'Crowd at the town hall') and pick a hat action such as Medic ('Hand out calm'). The entire top HUD (including Sound toggle and Menu) disappears and the minigame sheet has no Close/Back button (Escape also does nothing on laptop), so a player who tapped the wrong hat or wants to mute audio must finish the minigame or reload. I expected a way to mute sound or back out of a minigame cleanly.",
+   "pictures": [
+    "break-play-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Opening tutorial card (break-play-8.png, break-play-9.png)",
+   "line": null,
+   "title": "Opening tutorial prompt stays stale and misleading when riding a scooter or standing outside your house",
+   "scenario": "On a fresh game before throwing a bun at Nell, tap Ride (switching the red action button from 'Throw a bun' to 'Honk'), or open Menu -> Your house -> Leave (placing you outside your house near a different starred villager while Nell is off-screen). In both cases the tutorial card still reads 'Tap to throw a bun at Nell, the one with the star. Drag to walk.' even though you cannot throw a bun on the scooter and Nell is not the starred villager in front of you. I expected the tutorial hint to adapt to riding or being away from Market Square.",
+   "pictures": [
+    "break-play-8.png",
+    "break-play-9.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Laptop Hats sheet Escape key",
+   "line": null,
+   "title": "Escape closes full-screen modals (Book, Map, Menu) but does not close bottom sheets (Hats)",
+   "scenario": "On laptop, press B to open Scrapbook, then press Escape (Scrapbook closes). Next, press H to open the Hats sheet ('Who are you today?'), then press Escape. Nothing happens; you must click 'Stay as I am' with the mouse. I expected Escape to consistently dismiss dismissible sheets like Hats just as it closes Scrapbook, Map, and Menu."
+  },
+  {
+   "severity": "nit",
+   "file": "Town map locked districts",
+   "line": null,
+   "title": "Tapping a locked district (Level 4/7/10) on the Town map silently closes the map with no feedback",
+   "scenario": "At Town level 1 on phone or laptop, open Map and tap the greyed-out 'Level 4' district. The map immediately closes and returns to Market Square with no message and no movement. I expected either a brief note ('Unlocks at level 4') or for taps on locked districts not to dismiss the map."
+  },
+  {
+   "severity": "nit",
+   "file": "Speech bubble and event pointer overlap (break-play-10.png)",
+   "line": null,
+   "title": "Floating event-pointer icons can overlap NPC speech bubble text",
+   "scenario": "Stand in Market Square while an off-screen event pointer (such as the pelican icon) is visible on the upper-right edge and Nell or another nearby NPC speaks. The circular pointer icon sits directly over words in the speech bubble (e.g., covering text in 'Hugo says my prices are crumby. I took it as praise.'). I expected speech bubbles and event pointers not to obscure each other's text.",
+   "pictures": [
+    "break-play-10.png"
+   ]
+  }
+ ]
+}
