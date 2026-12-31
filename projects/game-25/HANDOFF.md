@@ -17,8 +17,8 @@ A small beast, a cardboard village, no brakes.
 ## Who has looked at it
 
 - The builder's bots only, so far. One plays the real page with real touches, reloads and swipes; it reached the ending on 390 x 844, 360 x 640 and 1280 x 800, and went on from a new egg. Simulated players (careless, average, skilled) reached the ending in 11 to 28 days, about 27 to 54 minutes.
-- 346 broken saves, blocked storage and five window sizes were tried: no errors.
-- Outside reviews have not happened yet.
+- 416 broken saves, blocked storage and five window sizes were tried: no errors.
+- Gemini, one round with three reviewers: one read the code, one played, one judged how it looks. 24 findings; all were judged against the code, and fixed or answered. A second round has been asked for. The reviewer who played saw the first two days.
 
 Nobody has played it on a real phone or listened to its sound. Please do both before it goes live.
 
@@ -33,7 +33,6 @@ It is safe with `still: () => true`. Real upward touches were tried in a copy of
 
 - Never tried on a real phone or by ear. Drawing took 6 ms a frame on average on a phone size and 14 ms on a laptop size, without graphics acceleration on a busy computer, with single frames far above that.
 - From the middle of the game on, almost everything falls every day, so skill shows mostly in how few moves it takes.
-- Closing the page in the evening skips the helping game of that evening.
 - A reload in the middle of a day puts loose pieces away; what had fallen, the daylight and the visitor's patience stay.
 
 ## What must not change
