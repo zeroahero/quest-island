@@ -48,7 +48,23 @@ A line at the top points up to Claude's own bar and asks the player to allow per
 
 ## Other games
 
-Swipe up or down and the next game fills the screen, like in a video feed. There are thirteen: the little room, Snipe the Animals, Moon crumbs, Duel for Rain, Wickling Hollow, Shoal keeper, Town of Many Hats, Wake the Quiet, Bellfolk and the Hush, Rag and Riddle, Hollowlight Camp, The Turnip Trick and Une fois par an. A talk waits exactly as it was left.
+Swipe up or down and the next game fills the screen, like in a video feed. A talk waits exactly as it was left. There are thirteen games, in this order:
+
+| Game | What you do |
+| --- | --- |
+| The little room | Pick a door, sit down and talk it over |
+| Snipe the Animals | Hit an animal with a dart, and a silly rare one hatches and moves into your zoo |
+| Moon crumbs | Topple crystal spires, carry the crumbs home and feed one little moon |
+| Duel for Rain | One-on-one duels of timing, to win back the rain |
+| Wickling Hollow | Hatch creatures, play with them and light a great tree |
+| Shoal keeper | Lead a shoal of glowing fish and relight nine waters |
+| Town of Many Hats | Change your hat, change who you are, and see what the town does |
+| Wake the Quiet | Wake seven silent islands with the music you carry |
+| Bellfolk and the Hush | Four living bells fight for you, and you choose when each one rings |
+| Rag and Riddle | Dig through piles of clothes and pin an outfit that answers a riddle |
+| Hollowlight Camp | Keep one fire alive through six nights in a dark wood |
+| The Turnip Trick | A garden party where one guest is turning everyone into turnips |
+| Une fois par an | A storybook in 3D that teaches French to beginners. You visit a girl called Léa once a year, on her birthday, and answer by tapping. It turns sad |
 
 Every game fills the whole screen. Its name and one line about it lie over the picture at the bottom left, with Home, Like and Favorites on the right. They fade away when play starts. To bring them back, swipe up from just above Claude's box, or tap the small line there. While they show, a flick anywhere changes games. A game you leave in the middle waits exactly as it was, and "Keep playing" goes on. While playing, every other drag belongs to the game. On a computer, use the wheel, Page Up and Page Down, or the arrows at the side.
 
@@ -58,7 +74,7 @@ To add a game, see `games/README.md`.
 
 ## What Claude is told
 
-The rules for how to talk are sent once, when the game opens. They are short: under 600 words, counting what each part of an answer is for. They ask Claude to be the person across the table, and to sound like itself with this player. After that a quiet note carries only what matters now: a card for the character on screen, a card for the topic, anything said that Claude hasn't seen yet, one short line for each person with a book, and the whole book of whoever is being talked about. It also names people whose books were taken away, so they are not started again. It changes when the player moves. The card also goes back with the first answer in each room, in case the note gets lost.
+The rules for how to talk are sent once, when the game opens. They are short: under 600 words, counting what each part of an answer is for. They ask Claude to be the person across the table, and to sound like itself with this player. At the table, Claude always stays in character. In every game it always answers inside the game, a tap as much as typed words, and leaves only a small dot (·) in the chat. In the other games it speaks as itself. After that a quiet note carries only what matters now: a card for the character on screen, a card for the topic, anything said that Claude hasn't seen yet, one short line for each person with a book, and the whole book of whoever is being talked about. It also names people whose books were taken away, so they are not started again. It changes when the player moves. The card also goes back with the first answer in each room, in case the note gets lost.
 
 ## Taps and permission
 
@@ -108,10 +124,11 @@ Edit the files in `src/`, run `node build.mjs`, and commit `worker.js` too. Clou
 | `feed/` | Swiping between games, the names over the picture, favorites and pausing |
 | `games/` | One folder for each game. The little room's own files stay in `src/` |
 | `shared/` | What every game plugs into |
-| `tests/` | Checks that play the game in a pretend Claude app |
+| `tests/` | Checks that play the games in a pretend Claude app |
+| `.agents/skills/gemini-review/` | A tool for the makers: Gemini reviews a game that a Claude chat is building, and the findings go back through git. Not part of the game |
 
 ## Test it
 
-Build first, then run `npm test`. It plays the finished `worker.js` in a browser, on a pretend phone, and takes about twenty minutes. To run one check, use its name: `node tests/game.mjs claude`, `node tests/books.mjs restore` for the books and the safe copy, or `node tests/feed.mjs title` for swiping. `N=50` before it swipes fifty times. Pictures go in a `little-room-pictures` folder in your computer's temporary files.
+Build first, then run `npm test`. It plays the finished `worker.js` in a browser, on a pretend phone, and takes 25 to 30 minutes. To run one check, use its name: `node tests/game.mjs claude`, `node tests/books.mjs restore` for the books and the safe copy, `node tests/feed.mjs title` for swiping, or `node tests/every.mjs moon-crumbs-phone` for one of the other games. `tests/every.mjs` plays every game it finds in `games/`, on three sizes of screen. Without a name, each file lists its checks. `N=50` before a swiping check swipes fifty times. "Une fois par an" is only played for a short stretch each time. For its first lesson or a whole visit, put `LONG=1` before `node tests/feed.mjs une-fois-par-an-play` or `une-fois-par-an-visit`: 5 to 15 minutes each on their own, longer on a busy computer. Pictures go in a `little-room-pictures` folder in your computer's temporary files.
 
 The tests need Playwright, which isn't installed with the project: `npm install --no-save playwright`, then `npx playwright install chromium`. They can't show how the real Claude app behaves, so try big changes on a phone too.
