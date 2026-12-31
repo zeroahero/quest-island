@@ -1,0 +1,55 @@
+{
+ "reviewer": "code-game61",
+ "summary": "Read the entire 611-line game/index.html (simulation rules, all 30 machines, 7 gossip kinds, 32 papers, dares, drawing, audio, touch/keyboard input, book, ending, and save/load); did not read briefs/, base/, or change.diff.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 205,
+   "title": "Paper 16's dare ('Print a front page about the eagle') is impossible on replay and in normal play without carrying The Telephone across multiple papers",
+   "scenario": "Paper 16 (EDS[15]) only spawns Romance gossip (baker, mayor, mare) and asks for a front page about the eagle. The only way to turn baker into eagle is The Telephone (phone), but EDS[15] has no need:['phone'] and poolAt(15) deterministically omits phone (as does Paper 15's poolAt(14)). Replaying Paper 16 from the Book starts with keep=null, making the dare 100% impossible to complete; on a first run it is also impossible unless the player carried phone all the way from Paper 12 or earlier."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 5,
+   "title": "CSS touch-action: none blocks vertical swipes from leaving the game on a phone",
+   "scenario": "#c (line 5), .rb (line 8), #over (line 12), .mb (line 25), and .tb (line 29) all set touch-action: none. Even though pointermove (line 539) cancels a tap on vertical motion and pointercancel (line 541) freezes the game, touch-action: none tells mobile browsers not to perform native vertical scrolling/panning at all, so a player swiping up or down on a phone cannot leave the game or trigger pointercancel (touch-action: pan-y would allow vertical swipes out while keeping taps and sideways slides on the switch)."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 566,
+   "title": "Cellar dares are never displayed while playing a Cellar",
+   "scenario": "Every generated Cellar assigns a dare (E.dare) and checks/stamps it on the front page when finished, but the Book's Papers tab (line 566) only shows the current dare when mode==='ed'&&E&&E.dare. While playing any Cellar (mode==='cell'), the dare text is blank and nowhere else in the UI shows it, so the player cannot know what dare they are aiming for until after the Cellar ends."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 556,
+   "title": "Finishing a replayed paper asks 'Which one comes along?' and then discards the chosen machine",
+   "scenario": "When the player replays an earlier paper from the Book (N < B.ed) and finishes it, front() (line 556) still prompts 'Which one comes along?' with the machine picker. Clicking a machine calls next(keep) (line 557), which restores the parked frontier run or restarts B.ed with the old B.keep, silently throwing away the machine the player just chose."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 75,
+   "title": "The Whisperer says 'Never tires' but stops working after 9 visits",
+   "scenario": "whisper is defined with u:9 and description 'One more person, and the tale comes down by one. Never tires.' Because visit() enforces (r.u[m.k]||0) >= d.u+(d.once?0:m.p||0) while rumours can loop up to OLD=12 times (13+ visits, or more with The Dog), an un-upgraded Whisperer turns dull on the 10th visit instead of never tiring."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 172,
+   "title": "The Tea Table at a loop exit counts a phantom lap while holding a rumour",
+   "scenario": "Place The Tea Table on the loop exit slot with the loop switch on. When the first rumour is held, step() (line 172) calls route(S, r, i, l) immediately, incrementing r.loops and S.looped, adding +4 to Lost things, and playing the round sound even though the rumour stays held. When a second rumour merges with it, r.loops takes the max (1) and then route() runs again for the merged rumour, giving 2 laps of credit for a single pass."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 83,
+   "title": "The Umbrellas prevents fire for 7 stops instead of 8",
+   "scenario": "brolly says 'it cannot catch fire for eight stops' and sets r.wet = 8 via cool(r, 8). Because visit() decrements r.wet-- before running the machine at each stop, on the 8th stop after The Umbrellas r.wet drops to 0 before the machine acts, so a fire machine (The Keyhole, The Stove, or Romance ×3+) at the 8th stop ignites the rumour."
+  }
+ ]
+}

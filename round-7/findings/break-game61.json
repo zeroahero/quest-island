@@ -1,0 +1,84 @@
+{
+ "reviewer": "break-game61",
+ "summary": "Played Somebody Told Somebody on an upright phone (Chromium and WebKit) and on a 1280x800 laptop, completing Papers 1 and 2 (both with bonus stars) and reaching Paper 3 (filling 2 of 3 stories on the looping track) while stress-testing the Book, rerolling, moving/trashing machines, reloading, leaving/returning, resizing, and keyboard/swipe inputs. Did not reach Papers 4 through 32 or the remaining 26 of 30 machines.",
+ "notes": "1. On opening the game on a phone, I saw a town scene above a dotted pipe snaking past four circles (Fig. 1–4) down to a ticker reading 'The moon lost a hat.' Because a pointing hand hovered directly over Fig. 1's yellow '+' circle, I immediately thought I should tap Fig. 1 to add something to the pipe. 2. Tapping Fig. 1 popped up three cards—The Aunt (+3), The Window (x2), and The Telephone (+5)—so I assumed I was trying to boost the little '1' badges traveling along the pipe up to the '10' people shown in the three boxes at top-left. I was briefly unsure which way the pipe flowed and why +5 would ever be worse than +3, so I picked The Telephone (+5) because it was the biggest number. 3. Watching a '1' blue-hat badge pass Fig. 1, I realized the pipe flows top-to-bottom from the town funnel to the bottom box, saw the '1' become '6' AND mutate from a hat into a bat, and noticed Fig. 4's ink droplet fill up and unlock into a '+' slot. 4. I was still unsure what the mutation meant, so I tapped Fig. 2 and placed The Window (x2), expecting 6 x 2 = 12 to beat the 10-person threshold. 5. When the '12' bat badge hit the bottom box, giant blue bats appeared in the town, the townspeople threw their arms up, the ticker announced 'Two bats grew in the night.', and the first top-left '10' box turned into a gold bat badge—that was the first moment I felt I had done well and understood the game. Seconds later all three boxes filled and 'The Upper Wimble Gazette No. 1' popped up with a red bonus checkmark and a choice of which machine to carry along.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Paper 3 looping track (phone 390x844)",
+   "line": null,
+   "title": "Looping rumors are clipped off the left edge of the phone screen, hiding their count",
+   "scenario": "On a 390x844 phone, advance to Paper 3, place The Telephone in Fig. 1 and The Choir in Fig. 2, and tap the bottom-left loop switch dial (x=26, y=712) so rumors loop upward along the left return pipe. Saw: Every rumor badge traveling up the left pipe is sliced in half by the left viewport edge, cutting off the leading digit of its reach number (e.g., '78' is cut down to '8' and '12' is clipped) and half of the icon; rumors on the right pipe can also touch/clip the right edge. Expected: The return pipe and rumor badges should sit comfortably inside the 390 px viewport so reach numbers remain legible while looping.",
+   "pictures": [
+    "break-game61-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Paper 3 machine info bar (phone 390x844)",
+   "line": null,
+   "title": "Machine info bar overlaps the lower half of the loop switch dial",
+   "scenario": "On Paper 3 on a 390x844 phone, tap any placed machine (e.g., The Choir in Fig. 2) to open its description/trash bar at the bottom. Saw: The info bar covers the lower half of the bottom-left loop switch dial; tapping the exposed top half of the dial flips the switch without closing the info bar, leaving the dial half-obscured while rumors loop. Expected: The info bar should not cover the loop switch dial, or tapping the loop switch should dismiss the machine inspector.",
+   "pictures": [
+    "break-game61-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Book overlay (phone & laptop)",
+   "line": null,
+   "title": "Book modal has an invisible backdrop that blocks top-bar buttons and ignores outside taps",
+   "scenario": "Tap the Book button in the top-right corner, then tap the Book button again, the Sound button, or anywhere outside the Book dialog. Saw: Because the backdrop has no visual dimming and the game keeps animating behind it, the top-right Faster, Book, and Sound buttons look active, yet an invisible full-screen overlay (div#over) swallows all taps without closing the Book or toggling Sound; only the '✕' button (or Escape on laptop) closes it. Expected: Tapping outside the Book card or tapping the Book icon again should close the Book, and dimming the backdrop would clarify when background controls are inactive.",
+   "pictures": [
+    "break-game61-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Machine picker overlay (phone & laptop)",
+   "line": null,
+   "title": "Floating machine bonus popups draw on top of the machine picker cards",
+   "scenario": "With at least one active machine placed on the board (e.g., Window in Fig. 1 and Professor in Fig. 2), tap an empty slot (e.g., Fig. 3) to open the 3-card machine picker while rumors pass through the existing machines. Saw: Floating blue effect numbers ('+5', 'x2', '-3') from machines behind the picker render in front of the white picker cards, overlapping the card illustrations and borders. Expected: The machine picker cards should render above all board animations and floating effect text.",
+   "pictures": [
+    "break-game61-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Book -> Cuttings tab (phone & laptop)",
+   "line": null,
+   "title": "Cuttings counts unprinted ticker rumors as 'have been in the paper'",
+   "scenario": "Start a brand-new game on Paper 1 and, before placing any machines or printing any stories, open Book -> Cuttings (and check page 2). Saw: Cuttings already reports '2 of 24 have been in the paper' (and after Paper 1 reports '4 of 24' including Moon and Cat even though only Spoons and Hats were printed in the Gazette), because ordinary reach-1 ticker rumors unlock Cuttings. Expected: Only subjects that actually make it into a Gazette should count as 'have been in the paper', or the label should reflect that they were merely heard in town.",
+   "pictures": [
+    "break-game61-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Machine picker Reroll button on Paper 2+ (phone 390x844)",
+   "line": null,
+   "title": "Disabled Reroll button is semi-transparent over the ink droplet slot, hurting legibility",
+   "scenario": "On Paper 2 or Paper 3 on a phone, before collecting enough ink to reroll, tap Fig. 2 to open the machine picker. Saw: The disabled reroll button below the cards is semi-transparent directly over the dashed circles and droplet icon of Fig. 3/4, so the dashed circle lines bleed straight through the ink cost ('4', '12'). Expected: Give the disabled reroll button an opaque card background and dim only its foreground icon/number.",
+   "pictures": [
+    "break-game61-6.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Switching Papers via Book / Paper 2 picker",
+   "line": null,
+   "title": "Floating '+5' text lingers over an empty slot after switching Papers, and 'new' tag stays after placing a machine",
+   "scenario": "(a) On Paper 2 with The Telephone in Fig. 1, open Book -> Papers and tap Paper 1 while a '+5' popup is active. Saw: The '+5' text lingers over Paper 1's empty '+' slot. (b) On Paper 2, place The Professor (marked 'new') in Fig. 2, then open Fig. 3's picker. Saw: The Professor card still shows the red 'new' tag. Expected: Clear floating particles when switching Papers, and drop the 'new' badge once a machine has been placed.",
+   "pictures": [
+    "break-game61-7.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Main board on laptop (1280x800)",
+   "line": null,
+   "title": "Keyboard Tab navigation only reaches top-right buttons, not the board or picker",
+   "scenario": "Open the game on a 1280x800 laptop and press Tab repeatedly. Saw: Focus cycles only among Faster, Book, and Sound; the four machine slots, picker cards, trash button, and loop switch are canvas-only with no keyboard navigation (though Escape closes the Book and picker). Expected: On laptop, keyboard-only players should ideally have a way to reach slots and picker cards with keys."
+  }
+ ]
+}

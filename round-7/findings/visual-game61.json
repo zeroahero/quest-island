@@ -1,0 +1,101 @@
+{
+ "reviewer": "visual-game61",
+ "summary": "Reviewed all 6 staged pictures and played live on phone (390x844) and laptop (1280x800), covering the Paper 1 start cellar, machine picker (Paper 1 and Paper 2 with reroll), placed-machine selection/move/inspector state, speed/sound HUD toggles, Book modal (Papers, Machines, Cuttings tabs), Upper Wimble Gazette completion screen, Paper 2, plus staged mid-game 9-slot cellars and the laptop finale. Small phone (360x640) could not be tested because look.py only supports 390x844 and 1280x800, and mid/late-game papers (3-32) and the phone finale were only seen via staged pictures or not reached live.",
+ "notes": "1) Fix canvas layering and alignment in the cellar: match the golden move-target rings to the exact center and radius of each slot, and draw the machine picker (plus an opaque reroll pill) above all floating score popups and slot-ready pulse rings. 2) Integrate the machine inspector bar and return-loop arrow cleanly into the patent-sheet layout—let the inspector replace the ticker box cleanly edge-to-edge without peeking rivets or clipping the bottom pipe, and inset the loop button so it clears both the ticker frame on laptop and the left viewport edge on phone. 3) Polish the finale celebration so the warm tint fills the cellar cleanly edge-to-edge and the cake sits comfortably above the ticker without hiding the characters behind it.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Cellar move-target overlay (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Move-target dashed rings are misaligned with the slot circles and overlap each other on phone",
+   "scenario": "Place a machine and tap it to select/move it. On phone (center/lower cellar, Fig. 3 and Fig. 4 in visual-game61-1-phone-rings.png), the golden-orange dashed target rings are much larger than the black dashed '+' circles, shifted upward off-center, collide in the gap between Fig. 4 and Fig. 3, and cross over the bottom pipe. On laptop (right half, Fig. 2 and Fig. 3 in visual-game61-1-laptop-rings.png), the golden dashed rings are shifted noticeably downward so they hang below the black dashed '+' circles. This makes the cellar look misaligned right as the player is rearranging machines and muddies which hit area belongs to which slot.",
+   "pictures": [
+    "visual-game61-1-phone-rings.png",
+    "visual-game61-1-laptop-rings.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Machine picker overlay (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Slot-ready pulse rings and floating score popups draw on top of the machine picker cards",
+   "scenario": "Open a '+' slot's machine picker while machines are running or another slot finishes filling. On phone (lower-right of the picker in visual-game61-2-phone-picker-z.png), a thick orange pulse ring from Fig. 3 renders directly on top of the 'The Telephone', '▼ 3', and 'The Professor' text and the reroll button below. On laptop (top-right card in visual-game61-2-laptop-picker-z.png), a blue '+3' popup from the machine behind the picker paints over The Telephone's illustration. This obscures machine names and numbers at the moment the player is trying to choose a card and breaks the clean layered-card look.",
+   "pictures": [
+    "visual-game61-2-phone-picker-z.png",
+    "visual-game61-2-laptop-picker-z.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Selected machine inspector bar (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Machine inspector card collides awkwardly with the ticker bar and clips marbles on the lower pipe",
+   "scenario": "Tap any placed machine to open its description and delete button at the bottom of the cellar. On laptop (bottom-right of visual-game61-1-laptop-rings.png), the white inspector card is narrower than the ticker bar, leaving an empty white stub of the ticker sticking out to the left while its top edge cuts across the lower pipe. On phone (bottom of visual-game61-3-phone-inspector.png), slivers of the ticker's left and right rivets peek out from behind the card edges, and the card's top border slices across the number badge of a gossip marble on the bottom pipe. It looks bolted on rather than part of the sheet and cuts off live gossip counts.",
+   "pictures": [
+    "visual-game61-3-phone-inspector.png",
+    "visual-game61-1-laptop-rings.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Mid-game cellar with return loop (staged-3.png laptop and staged-2.png phone)",
+   "line": null,
+   "title": "Return-loop arrow button overlaps the ticker bar on laptop and touches the left edge on phone",
+   "scenario": "View a 9-slot cellar with a return loop. On laptop (bottom-right corner of visual-game61-4-laptop-loop.png), the circular return-arrow button sits on top of the right end of the ticker bar frame, overlapping its hatched border and crowding the right rivet. On phone (mid-left edge between Fig. 6 and Fig. 7 in visual-game61-4-phone-loop.png), the circular return-arrow button sits flush against/clipping the left screen edge with no breathing room. This makes an important interactive control feel cramped and accidentally placed.",
+   "pictures": [
+    "visual-game61-4-laptop-loop.png",
+    "visual-game61-4-phone-loop.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Finale celebration screen (staged-6.png laptop)",
+   "line": null,
+   "title": "Finale tint box leaves uneven margins and the cake overlaps the ticker bar and hides characters",
+   "scenario": "View the laptop ending screen (visual-game61-5-finale.png). The warm yellow celebration tint on the right half stops short of the top, right, and bottom edges of the cellar, leaving an uneven ivory border where the seagull's head sticks out above the yellow box. At the bottom-right, the cake's plate overlaps the top border of the ticker ('Somebody in the cellar could do with some company.'), and the pink bird and goat behind the cake are mostly hidden behind it. This takes polish away from the game's big payoff moment.",
+   "pictures": [
+    "visual-game61-5-finale.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Busy 9-slot cellar (staged-2.png phone)",
+   "line": null,
+   "title": "Floating score numbers and gossip marbles collide and obscure machine readouts on phone",
+   "scenario": "Watch a busy 9-machine cellar on phone (visual-game61-4-phone-loop.png). At Fig. 4 (middle-right), the large blue '1584' floating number sits directly over the red '30' printed on the machine behind it; at Fig. 1 (top-left), two '+3' popups overlap each other and two gossip marbles ('263' and '4') stack on top of one another on the pipe. During exciting high-score chains, players cannot easily read which machine produced which number or distinguish overlapping marbles.",
+   "pictures": [
+    "visual-game61-4-phone-loop.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Book modal — Cuttings tab (phone 390x844)",
+   "line": null,
+   "title": "Cuttings tab shows a full page of '?' placeholders even after stories are unlocked, with no page indicator",
+   "scenario": "Finish Paper 1, open the Book, and tap the Cuttings tab (center of visual-game61-6-cuttings.png). The summary reads '5 of 24 have been in the paper', yet all 12 tiles visible on Page 1 are locked '?' boxes, and there is no '1 / 2' page indicator between the '<' and '>' buttons. Players can easily think their collected stories failed to save or are missing.",
+   "pictures": [
+    "visual-game61-6-cuttings.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Machine picker reroll button (phone 390x844)",
+   "line": null,
+   "title": "Reroll pill is translucent and low-contrast against the dashed cellar slots behind it",
+   "scenario": "Open the machine picker in Paper 2 (directly beneath the middle card in visual-game61-2-phone-picker-z.png). The reroll button ('~ 💧 4') has a translucent fill and sits directly over the black dashed circles and ink-drop icon behind it, making the cost '4' faint and making it hard to tell at a glance whether rerolling is enabled or disabled.",
+   "pictures": [
+    "visual-game61-2-phone-picker-z.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Top-right HUD speed toggle (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Normal-speed button uses a single Play triangle that reads as 'Paused'",
+   "scenario": "Look at the top-right HUD when starting the game (top-right of visual-game61-7-start-hud.png). At normal 1x speed, the 'Faster' button displays a single '▷' play icon, only switching to '▷▷' after being tapped. Because '▷' usually means 'paused, press to play', players may momentarily misread the initial state before discovering it toggles fast-forward.",
+   "pictures": [
+    "visual-game61-7-start-hud.png"
+   ]
+  }
+ ]
+}
