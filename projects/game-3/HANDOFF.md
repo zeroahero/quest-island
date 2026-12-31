@@ -80,6 +80,8 @@ There is no stop function yet; one has to be added. Call `store()` first, then:
 - `wake()` creates the context on the first touch or key. `AC` is null until then. Coming back to a visible page resumes it.
 
 ## Assumes the full window
+
+- **31 Dec 2026: on a computer the game fills the whole window.** The old strip in the middle with scenery beside it is gone (any line below that still says so is out of date). When the window is wider than a phone, the picture is as wide as the window, play stays centred with its places carried on to both sides, and panels keep a comfortable width. Phones are unchanged.
 - `fit()` reads `innerWidth` and `innerHeight` every frame and passes them to `sides()`. Swap them for the host element's size.
 - `#side`, the drawn wood beside the play column, is `position: fixed`.
 - Styles target `html, body`, `button`, `canvas` and plain ids (`c`, `hud`, `goal`, `nav`, `sheet`, `body`, `res` and others), and set variables on `:root`. Prefix them all, and the lookups through `$`, which is `getElementById`.
