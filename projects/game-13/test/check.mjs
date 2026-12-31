@@ -42,6 +42,8 @@ if (!bad.length) try {
   { const S = G.newSave(), r = G.newRun(S, 0, 7); r.tips = 10; G.bank(S, r, 1, true); if (S.fail[0]) bad.push('going home by choice must not count as a loss'); }
   { const S = G.newSave(), r = G.newRun(S, 0, 7); r.f = 4; r.help = 'mabel'; r.cur = { seed: 3, mod: 'plain', g: [], boss: 'duchess', case: 0 }; const f = G.newFloor(S, r), i = { mx: 0, my: 0, run: false, hit: false, use: -1 };
     for (let t = 0; t < 120; t += 1 / 60) { G.step(f, i, 1 / 60); f.ev.length = 0; } if (f.boil[1].on) bad.push('Mabel lit the boiler behind the crates'); if (!f.boil.some(b => b.got)) bad.push('Mabel does nothing with the Duchess'); }
+  { const S = G.newSave(), r = G.newRun(S, 0, 7); r.f = 2; r.cur = { seed: 9, mod: 'plain', g: ['nodd'], boss: '', case: 1, cg: 1, lg: 1 }; const f = G.newFloor(S, r); if (f.case || f.lost || !f.ret) bad.push('a suitcase or a lost thing comes twice after a reload'); }
+  for (const f of [0, 5]) G.mend({ v: 1, run: { ph: 'stop', f, last: null, who: 'wick', candles: 1 } });
   const n = [Object.keys(G.GUEST).length, Object.keys(G.BIG).length].join();
   if (n !== '10,5') bad.push('guests: ' + n);
 } catch (e) { bad.push('rules: ' + (e.stack || e).toString().slice(0, 300)); }

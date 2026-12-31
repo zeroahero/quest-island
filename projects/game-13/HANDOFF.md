@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # Sleepwalk Hotel (game-13)
 
@@ -18,14 +18,17 @@ Relight a sleeping hotel and wake nobody.
 
 - The builder's bot played it from a new save to the ending in a browser, by real touches, at 390 x 844, 360 x 640 and 1280 x 800, with reloads at awkward moments and about 800 swipes up and down in the middle of play. No page errors, and no swipe changed anything in the game.
 - In a copy of the real feed (`bring.mjs 13 --trial`), all six of its tests pass: phone, small phone, foldable, sound and saves, and wandering over every button. Nothing lies under the box, and a swipe up leaves.
-- Gemini, round 1, three reviewers: one played it, one read the code, one judged how it looks. 28 findings. All were real; the bigger ones are mended and held by `test/check.mjs`. The first landing, the menus and the front desk are what they reached: not the later wings, the big guests or the ending.
+- Gemini, two rounds with three reviewers each: one played it, one read the code, one judged how it looks. Round 1 brought 28 findings, round 2 checked the repairs and brought 8 more, mostly small. All were real and all are mended, apart from a landing starting again after a reload, which is on purpose.
+- The repairs after round 2 have not been seen by Gemini. They were checked by hand, by `test/check.mjs`, by the feed's six tests and by short plays at three sizes.
+- The reviewers played up to the third landing. They read the later wings, the big guests and the ending in the code, but only the builder's bot has played them.
+- Saves: 184 reloads during play from a web address, none lost.
 
 Nobody has played it on a real phone or listened to its sound yet. Please do both before it goes live.
 
 ## What is still weak or broken
 
 - Never tried on a real phone or by ear.
-- It is long: bots needed roughly 40 minutes to 2 hours and a half to the ending, depending on how careful they were.
+- It is long: the bot needed about 1 to 3 and a half hours of play in a browser to reach the ending, depending on how careful it was.
 - A reload in the middle of a landing starts that landing again: things used on it come back, candles lost on it do not, and what was picked up on it is there again.
 - On a small phone the guests far away are off the screen; their sounds and the signs at the edge have to be enough.
 
