@@ -1,0 +1,55 @@
+{
+ "reviewer": "code-game30",
+ "summary": "Read all 626 lines of game/index.html (both the SIM rules up to /* END SIM */ and the rendering, audio, save, UI, and input code) and ran the SIM in Node across all 35 deliveries; ignored base/ and change.diff per the brief and did not inspect pictures/ or tools/.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 225,
+   "title": "Spectacles lenses cannot collect gold",
+   "scenario": "In step(), gold pickup checks only ALL (the segments returned by shape(m) plus the cart C) and never checks m.ld.rings. For specs (line 41), shape(m) only contains the two short front temple arms (u = 28 to -50), while the lenses are in m.ld.rings (u = -86, radius 33) and gold/trace are laid along tipOf(m) at u = -134. On jobs 17 and 27 (and washed spectacles runs), sweeping the lenses or the traced tail over gold passes straight through it without picking it up; even the ideal ghost path that spawned the gold collects only 102/216 gold on job 17 (scoring 347 vs 445 needed for the gold seal) and 104/218 on job 27."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 232,
+   "title": "First delivery (Job 0) has only 1 stickable obstacle while its Muddle seal requires 2",
+   "scenario": "goal() clamps the Muddle seal target to a minimum of 2 (clamp(Math.round(n * .27), 2, 7)). On Job 0 (Thimble Vale, spoon, default seed), road() places only 1 stickable thing on the entire road (n = 1). A player on the first delivery can never earn the Muddle seal (the card shows at most '1 of 2 aboard') until they unlock The Twins after 27 deliveries to double a single pickup to 2."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 519,
+   "title": "Vertical swipe between 220 ms and 250 ms fails to release the touch",
+   "scenario": "In tick() (line 542), holding a touch past 220 ms (V.t - T.t0 > .22) sets T.mode = 'brake' and engages the brake. In slide() (line 519), the 250 ms vertical-release check requires !T.mode (if(!T.mode && V.t - T.t0 < .25 && abs(dy) > 8 && abs(dy) >= abs(dx))). If a player starts an 8 px vertical swipe between 220 ms and 250 ms after touching down, !T.mode is already false, so the touch is not released and the cart keeps moving braked instead of standing still."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 192,
+   "title": "Side-road obstacles are not checked against the main-road ghost near forks",
+   "scenario": "In road(), spots() for the side road (line 192) only checks clearance against the side-road ghost H[0], never against the main-road ghost G[0] (unlike house placement on line 197, which checks both). Because step() tests collision against all R.things regardless of which branch they belong to, a side-road obstacle near a fork or join can protrude into G[0]'s path (for example on Job 17, where a side-road hive and ghost hit G[0] on the main road), breaking the guaranteed clear line."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 511,
+   "title": "Damaged save with negative or fractional backN crashes on load after the ending",
+   "scenario": "mend() accepts any finite number for backN without clamping it to a non-negative integer. If a damaged localStorage save has fin: 1 and a negative or non-integer backN (such as -5 or 1.5), startup (line 623: start(1 + meta.backN % 30, ...)) passes an out-of-range or fractional index into JOBS, causing road(undefined) to throw a TypeError and leaving the game blank."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 525,
+   "title": "Keyboard ArrowDown and s are bound to brake despite 'Nothing uses up or down'",
+   "scenario": "During gameplay (mode === 'ride'), keydown listens for ArrowDown and s to brake and calls e.preventDefault() on ArrowDown. If played in a desktop host or feed that uses ArrowDown for navigation, pressing ArrowDown is intercepted by the game instead of being ignored."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 579,
+   "title": "Finishing or replaying Job 34 skips the result card and any unlock cards earned on that run",
+   "scenario": "In finish(), if(i === 34 && !s.back) saves and immediately jumps to endStart() without showing resultCard() or newsCard(news). Any dare or margin drawing earned on Job 34 is saved silently with no notification, and replaying Job 34 from the book after the ending always replays the full ending cutscene instead of showing the delivery's score and seals."
+  }
+ ]
+}

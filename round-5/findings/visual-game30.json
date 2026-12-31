@@ -1,0 +1,61 @@
+{
+ "reviewer": "visual-game30",
+ "summary": "Reviewed the 8 author-sent staged pictures and played Mind the Spoon live via look.py on phone (390x844) and laptop (1280x800), covering the opening lane, active driving (spoon and birthday candle), The Book (Thimble Vale and locked pages), Letters, sound mute state, the giant's doorstep delivery moment, and the post-delivery results letter. Could not reach the locked later villages/feast ending live (only saw them in the staged pictures) and could not test 1920x1080 directly because look.py only exposes 390x844 and 1280x800 viewports.",
+ "notes": "Overall art direction is genuinely standout: the illuminated-manuscript parchment, faux-text columns with coloured drop caps, crisp outlines, and storybook humour give the game an unmistakable look of its own. Full-window check: at 1280x800 the game fills the entire browser window edge-to-edge with floral manuscript side borders, full-width world, and full-width bottom progress bar (no narrow strip, nothing important cut off); 1920x1080 could not be captured directly because look.py only provides 390x844 and 1280x800 viewports.\n\nScreens seen: opening steer-prompt lane (phone & laptop), active driving with spoon and birthday candle including near-misses, passengers, and extinguished flame (phone & laptop), sound muted state (laptop), The Book chapter 1 and locked chapter pages (phone & laptop), Letters modal (phone & laptop), giant's doorstep arrival & hand-pickup delivery moment (phone & laptop), post-delivery results letter (phone & laptop), plus author-sent staged pictures of river/bridge, snow/wedding-cake, fog/zeppelin, picnic/envelope, giant-hand delivery, celebration feast table, and wider laptop villages.\nScreens not seen live: unlocked chapters 2–5 (locked behind 4 deliveries per chapter), the final feast celebration screen (seen only in staged-6.png), and 1920x1080 viewport.\n\nThree changes that would lift the look the most:\n1. Extend the giant's legs all the way past the top of the tallest phone viewport and dress the sides of the delivery porch on wide laptop screens (continuing manuscript text, borders, or doorstep props instead of stopping along a hard horizontal cutoff into blank beige) so the climax of every run feels as finished as the villages.\n2. Give each card in The Book a distinct stage number or recipient cue (so the first two spoons don't look like a duplicate), enlarge/darken the three tiny seal icons inside each card, add a clear close button on Book/Letters, and let the Book/Letters/Results modals scale slightly wider on laptop.\n3. Keep all HUD badges (like the combo multiplier) above weather overlays such as fog, clamp floating world callouts safely inside the viewport edges, and boost contrast on pale near-miss text ('By a hair! +18') over bright snow or parchment.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "visual-game30-1.png",
+   "line": null,
+   "title": "Giant's trouser legs cut off in floating flat rectangles on phone at the delivery porch",
+   "scenario": "Upper third of the screen on phone (390x844), just below the top HUD bar and above the giant's brown boots, reached by completing Thimble Vale delivery 1 (and still visible behind the dimmed post-delivery results modal in visual-game30-2.png). Because the portrait phone screen is taller than the laptop viewport, the two blue trouser legs are too short to reach the top edge and terminate abruptly as flat-topped rectangles floating on blank parchment. This breaks the illusion of a towering giant standing just off the top of the page right at the game's biggest payoff moment.",
+   "pictures": [
+    "visual-game30-1.png",
+    "visual-game30-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-game30-3.png",
+   "line": null,
+   "title": "First two Thimble Vale cards in The Book look like an identical duplicate, with unreadable tiny seal icons and a narrow laptop modal",
+   "scenario": "Center of The Book modal (tap the top-left book button on phone or laptop). The leftmost two of the five Thimble Vale stage cards show the exact same spoon illustration and identical 'New' text with no stage number, recipient name, or visual difference—making them look like a duplicate bug until you open Letters. Above 'New', the three mastery seal circles (~12–14 px) are so tiny and faint that their icons are unreadable at a glance. On laptop (1280x800, visual-game30-4.png), the modal remains stuck at a narrow ~345 px phone width in the middle of the 1280 px screen, leaving huge unused margins while keeping the five stage cards cramped at 57 px wide.",
+   "pictures": [
+    "visual-game30-3.png",
+    "visual-game30-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "visual-game30-5.png",
+   "line": null,
+   "title": "Laptop delivery porch exposes huge empty beige voids and a stark horizontal text cutoff",
+   "scenario": "Upper half of the screen, left and right of the giant's boots and doormat on laptop (1280x800), reached upon arriving at the delivery porch at the end of a level. While the villages fill the entire 1280 px width with rich illuminated-manuscript text columns and houses, the text stops along a sharp horizontal line at the front edge of the doormat, leaving vast blank beige rectangles on both sides of the giant's boots. This makes the climax of the run look unfinished on wide laptop screens compared to the lush village below.",
+   "pictures": [
+    "visual-game30-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-game30-6.png",
+   "line": null,
+   "title": "Floating near-miss text hugs the screen edge with low contrast, and fog washes out the multiplier badge",
+   "scenario": "Observed in the author-sent staged pictures for later villages (right edge of visual-game30-6.png / staged-2.png and top-center of visual-game30-7.png / staged-3.png). In the snowy village, 'By a hair! +18' is rendered in light tan over pale snow/parchment and sits flush against the right border so the '8' is nearly clipped. In the foggy village, the fog layer washes out the top-center 'x3' multiplier pill into a pale, low-contrast grey-green. Both reduce legibility of rewarding score feedback during fast steering.",
+   "pictures": [
+    "visual-game30-6.png",
+    "visual-game30-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "visual-game30-3.png",
+   "line": null,
+   "title": "No close button on Book/Letters modals, and wide drop-cap spacing splits 'It' on the delivery letter",
+   "scenario": "Top-right of The Book modal (visual-game30-3.png, visual-game30-4.png) and Letters modal: there is no visible close ('×') or 'Back' button, so players must intuit that tapping the dimmed top-left book icon or the backdrop dismisses it. On the post-delivery letter (visual-game30-2.png, upper-left of the card), the illuminated drop cap '[I]' has a wide right margin that visually splits the opening word into 'I  t is a good spoon.', causing a brief reading hiccup.",
+   "pictures": [
+    "visual-game30-3.png",
+    "visual-game30-2.png"
+   ]
+  }
+ ]
+}

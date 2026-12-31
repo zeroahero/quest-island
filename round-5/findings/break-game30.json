@@ -1,0 +1,66 @@
+{
+ "reviewer": "break-game30",
+ "summary": "Played Mind the Spoon on upright phone (Chromium and WebKit) and laptop (1280x800 Chromium), completing the first three Thimble Vale deliveries (Aunt Boulder's spoon, Hob of the Hill's spoon, Old Mother Crag's birthday candle), playing the slipper and comb deliveries, and testing the Book, Letters, dares, sound mute, vertical swipes, leave/return, reload persistence, and keyboard controls. Did not unlock or play the later book pages (The Wet Counties, Upper Bolt, The Mumbles, and page 5), which require completing four deliveries per chapter.",
+ "notes": "1. On first load (no title screen or text), I saw an ox pulling a cart with a huge spoon sticking out the back and a cartoon hand over a yellow left-right arrow at the bottom; I immediately thought I was meant to swipe left and right there. 2. Before swiping, I was unsure what the bottom strip (a snail with a flag and three rabbits) and the top bar (yellow diamond 0, green check, 0 badge) meant, or whether the sideways manuscript-style text was meant to be read. 3. Swiping right started the ox moving automatically along the road; I was briefly unsure whether swiping steered the ox or swung the spoon until the first curve made the giant spoon sweep across roadside diamonds and houses. 4. I first felt I had done well when diamonds collected rapidly and the multiplier badge climbed from x1 to x2 and x3 while the top bar filled up. 5. Along the road, cats and a scarecrow showed red '!' marks and the top checkmark cracked into a red zigzag; I was unsure what caused it until Aunt Boulder's completion card showed '178 of 70' gold leaf (earned), '3 touched' (missed), and '1 of 2 aboard' (missed). Even then, the lack of instructions left me lost on how 'aboard' worked (I had picked up 1 passenger without realizing how) and what the three rabbits at the bottom signified. 6. Tapping the top-left book icon opened Thimble Vale's five deliveries and a Letters button, but with no visible close button I was unsure how to dismiss it.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "break-game30-1.png",
+   "line": null,
+   "title": "First tap on 'Go on' on the delivery completion card is silently swallowed shortly after the card appears",
+   "scenario": "Steps: On upright phone (390x844), start Delivery 1 (Aunt Boulder) with a swipe right (140,665 to 260,665), wait ~25s until Aunt Boulder's completion card is fully displayed with 'Again' and 'Go on' visible, then tap 'Go on' once (255,540). Seen: Although 'Go on' looks fully active and clickable, the first tap does nothing and the screen remains on Aunt Boulder's card; tapping 'Go on' a second time 500ms later (or waiting until ~32s before the first tap) advances to 'A dare, done'. Expected: 'Go on' should respond on the first tap as soon as it is shown, or clearly appear disabled/dimmed during any anti-accidental-tap grace period.",
+   "pictures": [
+    "break-game30-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-game30-2.png",
+   "line": null,
+   "title": "Opening The Book before moving traps the player in Book/Letters with no way to dismiss back to the road",
+   "scenario": "Steps: On phone or laptop, load the game and tap/click the top-left 'The book' icon (38,28) before swiping to start moving. Try to close it by pressing Escape, tapping/clicking outside the modal, or tapping/clicking the top-left 'The book' icon (38,28) again. Seen: Unlike mid-run (which shows a 'Back to the road' button and lets the Book icon toggle closed), the pre-start Book modal has no close or 'Back to the road' button; Escape and clicking outside do nothing; and clicking the top-left 'The book' icon a second time switches to 'Two letters came' instead of closing the modal. The player can only toggle between Book and Letters until they pick a delivery card. Expected: Players should always have a clear way to close the Book/Letters modal (a close/'Back to the road' button, Escape, backdrop tap, or toggling the Book icon).",
+   "pictures": [
+    "break-game30-2.png",
+    "break-game30-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-game30-4.png",
+   "line": null,
+   "title": "Top-left 'The book' button on end-of-delivery modals behaves inconsistently (opens Letters, skips Dare, or does nothing)",
+   "scenario": "Steps: Complete Delivery 1 (Aunt Boulder) with a run that triggers the 'Hot streak' dare. Variant A: On Aunt Boulder's completion card, tap the top-left 'The book' icon (38,28). Variant B: Advance to the 'A dare, done' modal, then tap the top-left 'The book' icon (38,28). Seen: In Variant A, tapping 'The book' opens 'Two letters came' (Letters) rather than the Book and skips the 'A dare, done' modal. In Variant B, tapping 'The book' can be completely ignored while the button remains brightly visible and active-looking in the top-left corner. Expected: 'The book' should either consistently open the Book from any screen where it is active, or be hidden/disabled on modal popups where it is not meant to be used.",
+   "pictures": [
+    "break-game30-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-game30-5.png",
+   "line": null,
+   "title": "Early deliveries can be completed—earning gold seals, 'aboard' seals, and dares—with zero steering after the initial swipe",
+   "scenario": "Steps: Start Delivery 1 (Aunt Boulder), Delivery 2 (Hob of the Hill), or Delivery 3 (Old Mother Crag's birthday candle) with a single swipe right, then leave the screen untouched until the delivery ends. Seen: The ox drives automatically to the finish and clears the gold-leaf target every time (214/70 on D1, 524/290 on D2, 259/255 on D3), unlocks dares including 'Hot streak' and 'Both ways (All the gold on a road, or nearly)', and even earns the 'aboard' seal ('4 of 2 aboard' on the candle) without any steering input; only the zero-touch seal is missed. Expected: Hands-off play should not effortlessly clear gold targets, passenger seals, and 'all the gold on a road' dares across multiple deliveries, as it makes the core steering feel low-stakes or dull unless chasing the zero-touch seal.",
+   "pictures": [
+    "break-game30-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-game30-6.png",
+   "line": null,
+   "title": "Closing the Book mid-run or returning from another app leaves the cart stopped with no resume cue for ~2 seconds",
+   "scenario": "Steps: While driving mid-run on phone, tap 'The book' (38,28) to pause and tap 'The book' again to close it, or switch away ('leave') and come back ('return'). Seen: The cart stays completely stopped on the road with no pause indicator and no hand-and-arrow prompt for roughly 2 seconds, making it look frozen until the drag prompt eventually fades in or the player guesses to swipe again. Expected: Pausing safely on return is helpful, but the drag-to-resume hand prompt (or a brief pause cue) should appear immediately so the player knows the game is waiting for them rather than stuck.",
+   "pictures": [
+    "break-game30-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Fresh newcomer play (Delivery 1 & Delivery 3)",
+   "line": null,
+   "title": "Roadside passengers use the same red '!' warning cue as hazards, making the 'aboard' seal confusing without instructions",
+   "scenario": "Steps: Play Delivery 1 (Aunt Boulder) and Delivery 3 (Old Mother Crag) without prior instructions. Seen: Cats, scarecrows, and other creatures next to the road display a red '!' mark (visually reading as hazards to avoid), yet colliding/passing near them places them on the ox's horn or cargo and counts toward '1 of 2 aboard' (or '4 of 2 aboard' on the candle). Similarly, the bottom snail-and-rabbits progress strip does not visually explain what the three rabbits represent. Expected: Even with no text instructions, creatures you are meant to carry 'aboard' should have a welcoming visual cue distinct from red hazard warnings.",
+   "pictures": []
+  }
+ ]
+}
