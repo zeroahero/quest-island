@@ -18,7 +18,8 @@ A dragon in the cellar heats the flats.
 
 - Only the builder's bots and pictures so far. Gemini has not seen it. Nobody has played it on a real phone or listened to its sound.
 - A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, chose more evenings after it, and was reloaded about 40 times in each run. No page errors, nothing saved was lost.
-- Real touches in a copy of the feed, at 390 x 844: a swipe up left the game as the first touch, from seven moments of an evening, in the middle of a hold and from the card after an evening. Coming back, everything stood as it was. Not tried there: a flight, the house book and the ending.
+- Real touches in a copy of the feed, at 390 x 844: a swipe up left the game as the first touch, from seven moments of an evening, in the middle of a hold and from the card of an evening that went badly. At 390 x 844 and 360 x 640 also in a flight, from every page of the house book, from the card after an evening, from the mending card and from nine moments of the ending. Coming back, everything stood as it was.
+- Looked at in pictures at 1024 x 600, 1280 x 800, 1440 x 700 and 1920 x 1080: the scene reaches the edges and nothing is cut off.
 
 ## How long it is
 
