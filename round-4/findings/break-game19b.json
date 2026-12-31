@@ -1,0 +1,55 @@
+{
+ "reviewer": "break-game19b",
+ "summary": "Played Bury a Teaspoon on an upright phone (Chromium and WebKit) and a laptop (mouse and keyboard), testing planting, sweet-spot and puddle watering, Catalogue, Plant book, Mrs Crumb's wishes, hybrid crossbreeding (discovering Sock puppet and spawning a Bell+Teaspoon pod), horizontal scrolling, leave/return, reload, reduced motion, and resizing. Reached all four first-yard items (Teaspoon, Button, Sock, Bell) and the first hybrid (5 of 65 Plant book entries), and did not reach opening the locked gate (5 wishes), the second garden's faucet area, Tier 2+ Catalogue items, or the remaining 60 Plant book entries.",
+ "notes": "First three minutes on an upright phone (390x844, newcomer):\n1. What I thought I was meant to do: The game opened directly on a cozy garden bed with three dirt holes, a teaspoon selected at the bottom, and a pointing hand with a dashed line over the middle hole. It was immediately obvious I should tap the middle hole to bury the teaspoon.\n2. First moment of uncertainty: After burying the teaspoon, a two-leaf sprout popped up with a round water-drop bubble floating above it, and the underground teaspoon appeared sleeping inside a dashed ring. I tapped the water-drop bubble and then tapped the sprout, and nothing happened. Only after pausing for a couple of seconds did a pointing hand with a pulsing red ring appear on the sprout, signalling I needed to press and hold.\n3. Learning the mechanic: Holding the sprout brought out a watering can and spread dark wet soil downward; the underground teaspoon woke up and its ring turned gold. Holding too long created a blue puddle with the word 'puddle' and slowed growth, while releasing too early left the plant thirsty.\n4. When I first felt I had done well: Planting all three visible holes and releasing my hold right as the wet soil met the golden ring earned a gold ribbon on the middle plant, grew three teaspoons quickly, and tapping to harvest made Mrs Crumb pop up over the brick wall smiling with '+8' and 'Teaspoon — Cochlear minimus', lighting up the Button card (cost 8) in the bottom tray.\n\nHow far I got and what I did not reach:\n- Reached: Unlocking and growing Teaspoon, Button, Sock, and Bell; discovering horizontal scrolling (5 holes total in the first yard, sunny window, drainpipe, and the locked gate on the right); opening the Catalogue and Plant book (65 total entries across 4 pages); fulfilling multiple wishes for Mrs Crumb; crossbreeding Button beside Sock via a bee-pollinated pea pod to harvest the Sock puppet hybrid (Pedalis loquax) and spawning a second hybrid pod between Bell and Teaspoon; stress-testing leave/return, pointercancel, multi-touch, drag-while-watering, reload persistence (coins, plants, and uncollected pea pods all persisted cleanly), laptop↔phone resize, WebKit, reduced motion, right-click, and keyboard play (ArrowLeft/ArrowRight, Enter, holding Space to water, Escape closing modals without leaking input behind them).\n- Did not reach: Completing the 5th wish to actually open the gate, planting in the second garden (faucet area) or any areas beyond the second pillar, Tier 2+ Catalogue unlocks, or the remaining ~60 of 65 Plant book entries.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "break-game19b-1.png",
+   "line": null,
+   "title": "On an upright phone, there is no cue that the garden scrolls horizontally, hiding 2 of the 5 plots and the locked gate off-screen",
+   "scenario": "Open the game on an upright phone (390x844) and play through buying Button, Sock, and Bell, then open the Catalogue. On phone, the initial view frames 3 dirt holes symmetrically with no scroll arrow, edge indicator, or hint that you can swipe left/right, so a player naturally assumes there are only 3 holes. Even when the Catalogue says \"That’s all for now. More comes once the gate is open.\", closing it still shows no directional cue toward the locked gate off-screen to the right (nor the sunlit left hole or drainpipe hole). By contrast, on a 1280x800 laptop all 5 holes and the locked gate are visible from the start. Expected: a subtle horizontal scroll cue or edge indicator on narrow phone screens (especially once the gate is mentioned) so players know the bed extends left and right.",
+   "pictures": [
+    "break-game19b-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-game19b-2.png",
+   "line": null,
+   "title": "Hybrid pea pods between wide-leafed plants (such as Button beside Sock) are drawn behind the neighbouring plant's leaves and almost completely hidden",
+   "scenario": "Plant a Button in hole 1 and a Sock in hole 2, water both until ripe, and wait for the bee to crossbreed them into a green pea pod between the two plants (then reload or repeat on a second hybrid so the one-time tutorial hand is not pointing at it). What was seen: the Sock plant's large lower leaves render in front of the pea pod, hiding roughly 80–100% of it behind foliage; without the tutorial hand it is very easy to miss the pod completely or accidentally harvest a parent plant while trying to tap it. Expected: hybrid pea pods should render on top of neighbouring plant leaves (or slightly forward on the soil line) so they remain clearly visible and easy to tap.",
+   "pictures": [
+    "break-game19b-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-game19b-3.png",
+   "line": null,
+   "title": "On a laptop (1280x800), top notification banners are positioned far to the left instead of centered",
+   "scenario": "Open the game on a laptop (1280x800) and trigger any top banner toast—for example, click the locked padlock (\"Locked — Mrs Crumb opens it after 5 more wishes.\"), click an unaffordable seed card (\"Button — 8 more pennies\"), or harvest a new plant (\"Bell — Tintinnabulum rusticum\"). What was seen: the toast appears near the top-left around x=150–300px next to the coin counter instead of centered at x=640px (whereas on a 390x844 phone the same banners are horizontally centered). Expected: top notification banners should be centered horizontally on laptop viewports just as they are on phone.",
+   "pictures": [
+    "break-game19b-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-game19b-4.png",
+   "line": null,
+   "title": "On an upright phone, wide plants in the leftmost visible slot clip past the left edge of the screen",
+   "scenario": "On an upright phone (390x844) at the default camera position, unlock Button, plant Buttons in the three visible holes, and water them until full-grown. What was seen: the leftmost Button plant's left-most blossom extends past the left edge of the 390px viewport and is partially cut off. Expected: full-grown plants in the default centered view should fit cleanly inside the phone screen margins without clipping.",
+   "pictures": [
+    "break-game19b-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "First watering on phone",
+   "line": null,
+   "title": "Tapping the water-drop bubble or briefly tapping a thirsty sprout gives no feedback that a press-and-hold is needed",
+   "scenario": "Start a fresh game on a phone, tap the middle hole to bury the first teaspoon, and immediately tap the floating water-drop icon above the sprout or briefly tap the sprout itself. What was seen: nothing happens—no ripple, bounce, or prompt—until the player stops tapping and waits a couple of seconds for the tutorial hand with the red ring to appear. Expected: a quick tap on the water-drop bubble or thirsty sprout should give immediate feedback (such as a brief pulse of the hold ring or a tiny watering-can tip) so newcomers immediately understand they need to hold.",
+   "pictures": []
+  }
+ ]
+}

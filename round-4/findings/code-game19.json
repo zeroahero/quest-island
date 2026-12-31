@@ -1,0 +1,20 @@
+{
+ "reviewer": "code-game19",
+ "summary": "Read change.diff and the full round-4 game/index.html (830 lines; pictures/ was not inspected). Old findings status: 1 fixed (arch at BACKX, return tab, and keyboard DOOR navigation), 2 intentionally kept per note, 3 fixed (null guard + S.tools sanitization + Number.isFinite(q.got) in mend()), 4 fixed (HABIT.many now says 'Sold in bunches of three.'), 5 fixed (wants() follows the twin rule on S.side), 6 fixed (tap caps waiting pours at deep()), 7 fixed (Space/Enter works on body/cv, arrows step holes/turn sheet pages, 1-9 blocked behind panels), 8 fixed (podCard() factory used in tabs()), 9 fixed (mole checks !safe(i-1)&&!safe(i+1)).",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 799,
+   "title": "Watering with the keyboard plays no pouring sound",
+   "scenario": "In tick() (line 799), pourSound(true, ...) is only driven when T && T.kind === 'pour' (pointer input). When a laptop player holds Space or Enter to water a thirsty plant (keydown line 820 sets keys.w = i with T === null), no rising water pitch plays to help judge when the water reaches the target."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 819,
+   "title": "Keyboard-only play never clears dig, pick, or pod hand-tutorial hints",
+   "scenario": "In keydown (lines 819-820), planting (plant), picking (pick), and harvesting a ripe pod (takePod) with Space or Enter do not set taught.dig, taught.pick, or taught.pod (unlike up() on lines 738 and 744-745). A player using only the keyboard sees the animated tapping-hand tutorial repeatedly reappear after every 1.8 s pause on bare earth, ripe plants, and ripe pods."
+  }
+ ]
+}
