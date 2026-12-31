@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # No, Not Like That (game-37)
 
@@ -12,7 +12,7 @@ Teach a tin butler. He learns exactly that.
 
 - Open `projects/game-37/game/index.html` in a browser. Nothing to install, nothing from the internet.
 - Quick check: `node projects/game-37/test/check.mjs`. It also plays a whole game with the rules alone.
-- `pictures/` has eight staged moments: saying no, a new thing in his hands, against Sterling, two alike, two people who disagree, an evening, the ending, the house.
+- `pictures/` has eight staged moments: saying no, a new thing in his hands, against Sterling, two alike, two people who disagree, an evening (phone), the ending and the house (computer).
 
 ## How he learns
 
@@ -21,11 +21,43 @@ Ridge regression over the marks he can notice, plus one for "anything at all", w
 ## What has been tested, and how
 
 - Bots with the rules alone, 60 games of each kind. Well-chosen examples beat many: in lessons with one rule, about 4 chosen examples get 97 of 100 right, 7 random ones about 93. With two people who disagree, chosen ones win by more. All kinds reach the ending, and both answers at the end happen.
-- A bot with real touches played every lesson and the ending, in pieces rather than in one sitting, at 390x844 and 360x640 with faked insets (50 and 140), and the last part at 1280x800. With reloads in some of it. No page errors, no card outside its space.
+- A bot with real touches played every lesson and the ending, in pieces rather than in one sitting, at 390x844 and 360x640 with faked insets (50 and 140), and every lesson at 1280x800, 1366x640, 1366x768 or 1920x1080. With reloads in some of it. No page errors, no card outside its space.
 - Real swipes in a copy of the feed, in 26 moments (first part, first lesson, a held thing, the bell, timing, a row alone, an evening, every card, the ending, the other house). It left at once every time. One change was found and mended: the very first press stuck after a swipe.
-- About 60,000 damaged saves: none broke the rules.
+- About 60,000 damaged saves, and 43,000 more after the last changes: none broke the rules.
+- Mouse and keys at 1366x768, 1920x1080 and 1100x650, with the window changing size in between, and back to a phone.
+- The app's own tests for a phone, a small phone and a computer window (`tests/every.mjs`), in a copy of the app.
 - Drawing took about 12 ms a frame at double sharpness without graphics help.
-- No person has played it yet. Never on a real phone, never listened to. No reviewer has looked at it yet.
+- No person has played it yet. Never on a real phone, never listened to.
+
+## The review of 31 December 2026
+
+Gemini, through AI Studio, looked at commit f48f842: one look at pictures and film, one read of the code. 17 findings: 13 real, 4 partly right.
+
+Pictures:
+1. "No, not like that!" covered his eyes and the signs: it now lands at his feet.
+2. Pictures in his head overlapped: two clear rows, always apart. On short screens one row.
+3. The last picture cut off the magnet and hats: made taller.
+4. Remarks were drawn over his face: now on a strip of paper at his feet.
+5. A person hung over the edge of a sign: smaller, inside it.
+6. The drawn hand was hidden behind the words at the ending: it now points from above them.
+7. Two cards in the book could read the same: each now carries the mark of its lesson.
+8. and 9. The small butler and his shadow touched the table's edge: moved off it.
+
+Code:
+1. The dare for getting everything wrong could never be won: it can.
+2. The first evening held the pink love letter, which nobody can have taught him: it no longer does.
+3. A press taken away does not make the game wait for a touch: left as it is. Leaving the page or the feed does make it wait, and that was tested.
+4. Changing the spare part in a lesson did nothing until the next: it works at once.
+5. After "wait" the pictures over his head stayed dim: they come back.
+6. A coat already owned could be announced in the other houses: no longer.
+7. The card could blame something blotted out: no longer.
+8. A dare quietly left out the simple lessons: it now asks for two examples or fewer, in any lesson.
+
+`test/check.mjs` now fails on code faults 1 and 2.
+
+## Computer windows
+
+A window at least 1000 wide and wider than it is high counts as a computer (`wide` in `size`). It is laid out as if it were about 760 high and grown from there (`Z`), so everything gets bigger with the window. Places, plates and thoughts spread out, the room goes on to both sides, and the cards are wider. Where a pointer is must be divided by `Z`, and where a thing is on the screen multiplied by it.
 
 ## What is still weak
 
@@ -46,4 +78,4 @@ Ridge regression over the marks he can notice, plus one for "anything at all", w
 - Names for the feed: `save()`, `pause()`, `resume()`, `muted`, `card` (a card is open), `M` (what is saved), `s` (the lesson), `V` (the picture), `spoons(M)`. Sound button `#snd`.
 - `still:()=>true` is safe: see the swipe test above. `rest:()=>card?100:0` is fine.
 - To stop: `pause()` cancels the frame loop and suspends the sound. There are no timers. After it, a lesson waits for a touch.
-- It reads `innerWidth` and `innerHeight`, and the safe areas from `#probe`, on every resize.
+- It reads `innerWidth` and `innerHeight`, and the safe areas from `#probe`, on every resize, and looks again when either has changed since.
