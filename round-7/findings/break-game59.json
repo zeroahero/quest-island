@@ -1,0 +1,61 @@
+{
+ "reviewer": "break-game59",
+ "summary": "Played Storks, Please Hold on upright phone (390x844) and laptop (1280x800) with touch, mouse, keyboard, leave/return, reload, and resize; completed Tower 1 (chimney row), played all 5 shifts of Tower 2 (the roof ponds), and sampled the opening shifts of Towers 3 through 7 (the washing line, fog bank, weathercock hill, night shift, and the big migration). Did not complete the remaining shifts of Towers 3-7 or test the small phone (360x640) viewport because look.py only exposes 390x844 (--phone) and 1280x800 (--laptop).",
+ "notes": "FIRST THREE MINUTES (390x844 phone, fresh): (1) Dropped straight into Tower 1 Shift 1 ('good morning, tower') with no title screen or text instructions; saw 3 orange teacups top-left, 5 hollow dots top-center, 4-square grid + speaker top-right, a Y-shaped dashed flight path to a red-roofed tower, two concentric holding rings, and a hand icon gesturing to tap the stork circling the left ring. (2) Tapped the left stork: both rings turned to red no-entry signs, a red trail lit up down to the tower, the stork landed with 'thank you, tower', and the first dot filled red — this was the first moment I felt I had done well. (3) Uncertainties: was not sure at first what the 3 teacups meant (lives/spills), whether the black circle around a holding stork was a patience timer or just an orbit, when the runway unlocked for the next release, whether the small stork in the upper-right sky was ambient or incoming traffic, and what the top-right 4-square icon did until tapping it opened the 'chimney row' tower menu and 4 bottom tabs ('towers', 'window sill', 'who flies', 'lost & found').\n\nTOWER 2 — THE ROOF PONDS (per-shift notes): Shift 1 ('one way in', 7 birds, 1 pond, shared single stem in & out): took 3 tries. Try 1 lost all 3 teacups to pond collisions ('i was first' / 'your wing is in my eye') because I did not realize landed storks wait in the pond until tapped again to take off upward; understood why immediately once the hand pointer and takeoff ring appeared on the pond. Try 2 lost to another pond collision because I tapped the pond too early (~3s after release, before the stork finished settling) and missed the takeoff window; understood why. Try 3 ran cleanly with zero spills once timed (~4s down, tap pond, ~2.5s up). Shift 2 ('after you', 11 birds, 2 color-coded ponds sharing one central stem): took 2 tries to get into rhythm. Try 1 spilled 2 teacups from pond collisions because I tapped the center instead of the left/right pond rings; understood why. Try 2 managed both ponds cleanly (lost 1 teacup to timing/patience while juggling both ponds and a faster sparrow; clearly understood why). Shift 3 ('the very old pigeon', 13 birds): introduces slow grey pigeons that hog the shared vertical stem; tricky timing because launching a pigeon blocks pond takeoffs for a long stretch, though the cause of bottlenecks is completely clear. Shift 4 ('crowns at the pond', 14 birds): adds impatient crowned bluebirds on top of the two-pond bottleneck; hard and tense, clear priority flags. Shift 5 ('a balloon with no plans', 16 birds): adds drifting pink balloons alongside crowned birds and two ponds; very demanding, helped a lot by the pre-queueing indicator on the pond takeoff ring.\n\nLATER TOWERS DIFFICULTY: Tower 3 ('the washing line' — Shift 1 'three pegs'): moderate-hard and very clever — three pegs in a row require sending far-peg birds ahead of near-peg birds to form clean convoys. Tower 4 ('fog bank' — Shift 1 'who is there'): hard — drifting fog clouds veil incoming birds and cargo shapes near the holding rings. Tower 5 ('weathercock hill' — Shift 1 'mind the weathercock'): hard — adds a tappable weathercock at bottom-center to flip wind direction while juggling kites and two chimneys. Tower 6 ('night shift' — Shift 1 'round and round'): very hard — three holding points (including mid-right), an oval roundabout, three chimneys, and limited lamp drops on a dark sky. Tower 7 ('the big migration' — Shift 1 'fireworks were ordered'): very hard — three holding points (left, top-center, right) feeding a dense three-chimney crossing with 22+ flyers.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "break-game59-1.png",
+   "line": null,
+   "title": "Full-viewport canvas sets touch-action: none, blocking vertical feed swipes",
+   "scenario": "Open the game on a phone (390x844) and inspect getComputedStyle(document.querySelector('canvas')).touchAction, or swipe vertically up/down across the screen (e.g., swipe 195,600 to 195,200). Saw: canvas#cv covers 100% of the viewport with touch-action: none, so vertical swipes are captured by the canvas and pause the shift (showing the pause overlay) instead of allowing native vertical scrolling. Expected: touch-action: pan-y on the canvas so players in a vertical-swipe feed can leave by swiping up or down without being trapped.",
+   "pictures": [
+    "break-game59-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-game59-2.png",
+   "line": null,
+   "title": "Mid-right holding point in Night Shift clips waiting bird and timer off screen",
+   "scenario": "Play Tower 6 ('night shift', Shift 1 'round and round') on an upright phone (390x844) and let a stork arrive at the mid-right holding ring (x≈350, y≈415). Saw: the waiting stork and its circular patience timer are clipped past the right edge of the 390px viewport, obscuring how much patience remains. Expected: inset the mid-right holding point slightly left on portrait phone screens so both the flyer and its patience timer stay fully visible.",
+   "pictures": [
+    "break-game59-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "break-game59-3.png",
+   "line": null,
+   "title": "Sound button icon stays black and nearly invisible on Night Shift tower menu",
+   "scenario": "From any daytime tower (e.g., Tower 1, 2, or 3), tap the top-right 4-square menu icon to open 'towers', then tap the right arrow until 'night shift' is displayed. Saw: the title, arrows, and cards switch to the dark navy theme with cream foregrounds, but the DOM Sound button at top-right stays black on the dark navy background and is barely visible (during Night Shift gameplay itself it properly turns cream). Expected: update the Sound button color to match the currently previewed tower's theme in the towers menu.",
+   "pictures": [
+    "break-game59-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Tower 2 (the roof ponds) loss screen",
+   "line": null,
+   "title": "Roof pond takeoff tap zone overlaps the loss screen's 'again' button",
+   "scenario": "Play Tower 2 Shift 1 ('one way in') on a 390x844 phone and tap the bottom roof pond (around y=710-720) right as the third teacup spills. Saw: the red 'again' button on the loss screen appears at the exact same vertical position (y≈720), so a tap meant for the pond can immediately trigger 'again' and restart the shift before the player sees the loss screen or can tap 'window sill'/'towers'. Expected: add a short (~500ms) input guard before the loss/win screen action buttons accept taps."
+  },
+  {
+   "severity": "low",
+   "file": "break-game59-4.png",
+   "line": null,
+   "title": "Stork beak overflows its card border into the adjacent card in 'who flies'",
+   "scenario": "Open the menu on a 390x844 phone and tap the 'who flies' tab (with at least the stork unlocked). Saw: the stork's red beak extends outside its white card and black selection frame into the gutter and onto the neighboring bluebird card. Expected: clip or slightly scale the bird illustration so it stays cleanly inside its card.",
+   "pictures": [
+    "break-game59-4.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Window sill screen after Shift 3 reward",
+   "line": null,
+   "title": "Post-shift window sill screen labels primary button 'back to the lamps' instead of 'next shift'",
+   "scenario": "Complete Tower 1 Shift 3 ('sparrows count as traffic'), tap 'something for the sill', and choose 'open window'. Saw: the game lands on the 'window sill' screen with subtitle 'from the next shift on.', but the red button at the bottom reads 'back to the lamps' even though no shift is currently in progress. Expected: label the button 'next shift' when arriving between shifts."
+  }
+ ]
+}

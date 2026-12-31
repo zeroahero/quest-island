@@ -1,0 +1,62 @@
+{
+ "reviewer": "code-game59",
+ "summary": "Read all 721 lines of game/index.html and ran the simulation section in Node across all 36 shifts, newSky generation, and chaos/edge-case tests; ignored base/, change.diff, pictures/, and tools/ per brief.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 163,
+   "title": "Roof ponds catch-22: right-of-way flag directs player into a 3-sip tangle, while clearing the pond first spills 1 sip for wrong order",
+   "scenario": "In pond shifts (e.g. Shift 9 'crowns at the pond', Shift 10 'a balloon with no plans', Shift 19 'pond, probably'), rank() only adds +5 for perched flyers while class adds +10. When a cl:1 flyer (rank 15) is perched at q1/q2 ready to leave and a crowned swift (cl:2, rank 20+) is holding at h1/h2 for that same occupied pond—or when a balloon/cloud (cl:0, rank 5) is perched at q1/q2 and any cl:1/cl:2 flyer (rank 10+) is holding at h1/h2 for that pond—flagged() (line 168) puts the red right-of-way flag on the incoming flyer. Obeying the flag sends the incoming flyer to m1 where it blocks zone A and deadlocks with the perched flyer for a 3-sip tangle; letting the perched flyer out first instead triggers wrong-order in tap() (line 230) and spills 1 sip of tea, leaving no spill-free choice."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 508,
+   "title": "Roof pond entry lamps show free and auto-launch promises into an occupied pond",
+   "scenario": "On well (Shift 6) and pond (Shifts 7–10), h1/h2->m1 releases zone A at 86% (A:.86!) before the first flyer even lands on q1/q2. While that flyer is landing, resting (dw > 0), or waiting to exit q1/q2, the entry lamp at h1/h2 checks only zfree() on zone A and displays a white pulsing 'free' lamp for a second flyer heading to the same pond. Worse, if the player promised zone A to that second flyer while the first was still in h1->m1, serve() (line 212) automatically launches the second flyer into A the moment the first passes 86%, creating an automatic 3-sip tangle before the first flyer finishes landing."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 208,
+   "title": "Moth's special habit never triggers on ring maps, including its introduction shift",
+   "scenario": "Moth says 'follows whoever just left. nobody has to tell it.' In leave(), this only checks flyers whose lamp way shares a zone with the leaving flyer's lamp way (if (w.man) ... share(v, w)). On the ring map—used in Shifts 26, 27, 29, and 34, including Shift 26 'round and round' which introduces the moth—the three lamp ways (h1->m1: R1, h2->m2: R2, h3->m3: R3) share no zones with one another and entry ways hold only one flyer at a time. As a result, the moth never follows anyone on its own in 4 of its 6 campaign shifts."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 686,
+   "title": "Cancelling a touch or swiping vertically during play unexpectedly pauses the game",
+   "scenario": "pointerdown sets began0 = true before takeBack() can run, and takeBack() ends with `if (!panel && S && !S.over) still = P.was || began0;`. Because began0 is always true after the first touch, any touch during active play (P.was === false) that becomes an up/down stroke within 250 ms or fires pointercancel/blur reverts the tap as intended, but also sets still = true, freezing the sky behind the pause icon until the player taps again."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 267,
+   "title": "Second kettle fails to pour tea back after six good landings in a row on slower shifts",
+   "scenario": "The second kettle states 'six good landings in a row pour one sip back', but S.beads resets to 1 whenever more than 7.5 seconds pass between landings (`S.t - S.last < 7.5 ? S.beads + 1 : 1`). On slower shifts (Shifts 6, 8, 9, 10, and 19, where gaps are 6.06–7.79 s with wave scaling up to ~11 s), even a flawless 0-spill run of 7 to 15 on-time landings in a row never reaches S.beads === 6, so the kettle never pours a sip back."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 178,
+   "title": "Small cloud ('never late') spawns already late with a yellow clock",
+   "scenario": "plan() assigns `w: FLY[k].w0 || (sh.i > 6 && R() < .12 ? 7 : 0)` without checking whether FLY[k].pa === 0. In Shift 17 ('a cloud wants to land', which introduces the small cloud), the 6th flyer is a small cloud that spawns with w = 7 and carries a yellow lateness clock for its whole flight, contradicting its description 'never late, because it never said when.'"
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 228,
+   "title": "Night shift lamp-oil limit barely applies to holding flyers and miscounts manual taps on moths",
+   "scenario": "Because a holding flyer granted f.go = 1 leaves on the next 1/60 s tick and clears f.go = 0, lit(S) only stays occupied for promised or early-opened flyers; opening lamps one by one as flyers hold never hits the 2-lamp limit. Additionally, lit() (line 214) excludes moths (`!FLY[f.k].after`), but tap() (line 228) only skips the oil check for owls (`!FLY[f.k].dark`), so manually tapping a moth while 2 lamps are lit extinguishes a lit lamp (or refuses with 'no oil left') even though moths do not consume an oil drop."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 716,
+   "title": "Reloading after Shift 0 starts the shift running without waiting for a touch",
+   "scenario": "On startup after Shift 0 (B.at > 0), begin() initializes still = false with began0 = false and resume() starts ticking immediately, so flyers spawn at t = 0.1 and begin getting late before the player touches the screen. If the player switches tabs before tapping, pause() (line 712) skips setting still = true because began0 is still false, so returning to the tab does not wait for a touch either."
+  }
+ ]
+}
