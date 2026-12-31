@@ -3,6 +3,7 @@ Page.own({
  save,
  button:'#mute',
  muted:()=>M.mute,
- still:'#sheet, #card',
+ still:()=>scene==='home'||paused||!$('sheet').hidden||!$('card').hidden,
+ quick:true, // it is played to a beat
  tell:()=>`The moon is level ${M.moon.lv}. ${Object.keys(M.lings).length} moonlings found. ${scene==='run'?'They are out gathering crumbs.':'They are at home with the moon.'}`
 });

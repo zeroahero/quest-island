@@ -35,7 +35,7 @@ The code ends with `window.Game = {…}`. The feed calls:
 | `save()` | Just before every pause. `localStorage` is the game's own drawer |
 | `stop()` | It is being taken out. Let go of everything |
 
-Extra, if it helps: `still()` is true when there is nothing to drag, so a flick anywhere changes games. `size()` says the screen
+Extra, if it helps: `quick` is true for a game played to a beat, so a touch in the strip just above Claude's box counts at once. `still()` is true when there is nothing to drag, so a flick anywhere changes games. `size()` says the screen
 changed. `tell()` gives Claude a line on how it is going. `hear({text})` shows Claude's answer.
 
 The game can call `host.ready()`, `host.share()` (what `tell()` says has changed) and `host.sound(on)`.
@@ -65,6 +65,8 @@ A folder with only the own files is a game that is still being made. It is not i
 `shared/page.js` lets the page think it is still a page: `body`, `:root`, `innerWidth` and `innerHeight`, `vh`, size rules in the style, and listeners on the window.
 Its `env(safe-area-inset-…)` become the space Claude covers, plus the 46 px for the swipe. What `bring.mjs` can't translate stops it, with the reason.
 
+- `patches` in `own.json`: small repairs, `{"find": "…", "put": "…", "why": "…"}`, for a fault the game's own chat hasn't mended yet. `find` must be in the game exactly once.
+  If it isn't, the patch is left out, the game comes in without it, and `bring.mjs` says so with `!!`.
 - `clear`: a picture with things to touch at its very bottom must end above Claude's box: `"bottom"`, or `"both"` to begin under the top buttons as well. The rest of the screen
   is filled by drawing the picture's edge onwards. Leave it out for a picture that can just go on behind the box.
 - Before the first play, and under the names, everything but the picture is hidden by itself.

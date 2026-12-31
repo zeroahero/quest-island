@@ -1,0 +1,4 @@
+/* the longest names of a move fit on their round button */
+.act span{padding:0 3px!important;font-size:min(13px,1em)}
+/* in the wide view the hint stays above Claude's box too */
+.wide #hint{bottom:calc(26px + var(--page-bottom))}

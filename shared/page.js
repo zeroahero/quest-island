@@ -5,20 +5,22 @@
 //   mute()     turns the game's own sound on or off           when a press on that button doesn't always do it
 //   muted()    is the game's own sound off?                   needed
 //   still      what has to be on screen for a flick anywhere to change games: '#sheet, #menu', or a function
+//   quick      true for a game played to a beat: a touch just above Claude's box counts at once, not when the finger lifts
+//   back()     they are back after being away: a breath before it goes on
 //   play()     the big play button was tapped                 if the game waits for something
 //   tell()     one or two lines for Claude on how it is going
 const Page=(()=>{
-const w=window,d=document,root=d.getElementById('page-of-the-game'),shell=d.body,ears={},calls=new Map(),songs=new Set();let host,own={},off=true,away=false,late=false,W=0,H=0;
+const w=window,d=document,root=d.getElementById('page-of-the-game'),shell=d.body,ears={},calls=new Map(),songs=new Set();let host,own={},off=true,away=false,late=false,W=0,H=0,top=0,low=0;
 const now=k=>{for(const f of [...ears[k]||[]])try{f.call(w,new Event(k))}catch(e){console.error(e)}};
 /* the size the game thinks its window has: the whole screen, or with "clear" in own.json only the part Claude leaves free. It keeps that while it is paused,
    so a keyboard coming up squeezes nothing */
 const px=k=>parseFloat(getComputedStyle(root).getPropertyValue(k))||0,clear=root.dataset.clear;/* 'both' or 'bottom' */
-const measure=()=>{const b=shell.getBoundingClientRect(),was=W+'x'+H,gap=clear==='both'?px('--st'):0;W=Math.round(b.width);H=Math.max(200,Math.round(b.height-(clear?gap+px('--sb'):0)));root.style.top=gap+'px';root.style.width=W+'px';root.style.height=H+'px';return was!==W+'x'+H};
+const measure=()=>{const b=shell.getBoundingClientRect(),was=W+'x'+H,gap=clear==='both'?px('--st'):0;W=Math.round(b.width);H=Math.max(200,Math.round(b.height-(clear?gap+px('--sb'):0)));root.style.top=gap+'px';top=clear==='both'?0:px('--st');low=(clear?0:px('--sb'))+46;root.style.width=W+'px';root.style.height=H+'px';return was!==W+'x'+H};
 
 /* Where the game's picture doesn't reach (beside it on an open foldable, behind Claude's box with "clear"), its outermost dots are drawn on to the edge of the screen.
    Small and soft, a few times a second. It costs next to nothing, and nothing at all where the picture fills the screen */
 const back=d.createElement('canvas'),bx=back.getContext('2d'),K=1/5;back.className='page-back';back.setAttribute('aria-hidden','true');back.style.background=getComputedStyle(root).backgroundColor;root.after(back);root.classList.add('page-on');/* the game can see that it is in the feed, which shows its name and a play button already */root.dataset.feed='';
-let tick=0;const spread=()=>{const c=root.querySelector('canvas');if(!c?.width||!c.height)return;const s=shell.getBoundingClientRect(),b=c.getBoundingClientRect(),X=[0,b.left-s.left,b.right-s.left,s.width],Y=[0,b.top-s.top,b.bottom-s.top,s.height],on=X[1]>1||Y[1]>1||X[2]<X[3]-1||Y[2]<Y[3]-1;back.hidden=!on;if(!on||!b.width)return;
+let tick=0;const spread=()=>{const c=root.querySelector(':scope>*>canvas:first-child')||root.querySelector('canvas');/* not a picture the game itself puts beside it */if(!c?.width||!c.height)return;const s=shell.getBoundingClientRect(),b=c.getBoundingClientRect(),X=[0,b.left-s.left,b.right-s.left,s.width],Y=[0,b.top-s.top,b.bottom-s.top,s.height],on=X[1]>1||Y[1]>1||X[2]<X[3]-1||Y[2]<Y[3]-1;back.hidden=!on;if(!on||!b.width)return;
  const w=Math.ceil(s.width*K),h=Math.ceil(s.height*K);if(back.width!==w||back.height!==h){back.width=w;back.height=h}const U=[[0,2],[0,c.width],[c.width-2,2]],V=[[0,2],[0,c.height],[c.height-2,2]];
  try{for(let i=0;i<3;i++)for(let j=0;j<3;j++){const A=X[i+1]-X[i],B=Y[j+1]-Y[j];if((i!==1||j!==1)&&A>0&&B>0)bx.drawImage(c,U[i][0],V[j][0],U[i][1],V[j][1],X[i]*K-(i>1),Y[j]*K-(j>1),A*K+1,B*K+1)}}catch{}};
 
@@ -49,7 +51,7 @@ const button=()=>typeof own.button==='function'?own.button():root.querySelector(
 /* only a change made inside the game counts. A game that couldn't follow just now is asked again later */
 let was;const follow=()=>{if(!!own.muted()!==off){own.mute?own.mute():button().click()}was=!!own.muted()};
 const agree=()=>setTimeout(()=>{if(away||!host)return;if(!!own.muted()!==was)host.sound(!own.muted());else if(was!==off)follow()},0);
-root.addEventListener('click',agree);root.addEventListener('pointerup',agree);addEventListener('keyup',agree);
+/* heard on the way in: a game may keep its clicks to itself */root.addEventListener('click',agree,true);root.addEventListener('pointerup',agree,true);addEventListener('keyup',agree);
 
 /* ---- What Claude says: a small bubble. Its words are only ever shown as words ---- */
 const say=d.createElement('div');say.className='page-says';say.hidden=true;say.setAttribute('role','log');say.innerHTML='<button aria-label="Close what Claude said">×</button><div></div>';root.after(say);say.firstChild.onclick=()=>{say.hidden=true};
@@ -57,14 +59,14 @@ const hear=m=>{const o=say.lastChild;o.replaceChildren(...String(m.text).split(/
 
 const seen=s=>[...root.querySelectorAll(s)].some(e=>e.checkVisibility?.({visibilityProperty:true})??e.offsetParent!==null);
 measure();
-return {get innerWidth(){return W},get innerHeight(){return H},root,
+return {get innerWidth(){return W},get innerHeight(){return H},/* how much of its top Claude's buttons cover, for words a game draws there itself */get top(){return top},/* and how much of its bottom, the strip for the swipe included */get low(){return low},root,
  own(o){own=o;for(const k of ['save','muted'])if(typeof o[k]!=='function')throw Error('own.js needs '+k+'()');if(!button())throw Error('own.js: there is no sound button at '+o.button);was=!!o.muted();
   window.Game={
    start(h){host=h;let n=0;/* the second frame has everything in it */const f=()=>++n<3?raf(f):host.ready();raf(f)},
    play(){own.play?.()},
    /* a finger that was down is let go, as when somebody leaves a page */
-   pause(){now('blur');away=true},resume(){away=false;if(late){late=false;measure();now('resize')}hush(off)},
+   pause(){now('blur');away=true},resume(){away=false;own.back?.();if(late){late=false;measure();now('resize')}hush(off)},
    save(){own.save()},sound(on){hush(!on);follow()},stop(){own.stop?.()},
    size(){if(shell.ownerDocument.documentElement.classList.contains('keys'))return void(late=true);if(!measure())return;now('resize');if(away)redraw()},
    still:()=>typeof own.still==='function'?!!own.still():!!own.still&&seen(own.still),
-   tell:()=>own.tell?.()||'',hear,/* for the tests */get beats(){return tick},get own(){return own},get silent(){return off},get songs(){return [...songs].map(s=>s.state)}}}}})();
+   tell:()=>own.tell?.()||'',hear,/* for the tests */get beats(){return tick},/* a touch low on the screen must count at once */get quick(){return !!own.quick},get own(){return own},get silent(){return off},get songs(){return [...songs].map(s=>s.state)}}}}})();

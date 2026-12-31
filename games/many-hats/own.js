@@ -4,6 +4,6 @@ Page.own({
  button:'#snd',
  mute, // while a card is open the button itself does nothing
  muted:()=>S.mute,
- still:'#panel, #sheet',
- tell:()=>`Town level ${S.lvl}. ${panel?`The ${panel} page is open.`:mode==='home'?'They are in their house.':'They are out in the town.'}`
+ still:()=>!game&&!!(panel||card), // an activity is played by dragging, though it lies in the same sheet as the cards
+ tell:()=>`Town level ${S.lvl}. ${panel?'One of their pages is open.':game?'They are in the middle of a small activity.':mode==='home'?'They are in their house.':'They are out in the town.'}`
 });

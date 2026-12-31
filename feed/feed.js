@@ -130,7 +130,7 @@ const inside=(e,n)=>e.composedPath().includes(n);
 const mode=e=>{if(!ok()||inside(e,faves))return 'off';if(!(Link.big||parent===window))return 'off';
  if(inside(e,over())||glide||y)return 'still';
  const H=innerHeight,sb=px('--sb'),/* the small line is part of the strip it lies in */low=inside(e,grip)||e.clientY>H-sb-STRIP;if(at===home){if(inside(e,document.querySelector('#th.more')||0))return p?'still':'keep';return low&&!p?'pull':'still'}
- if(covered(at)||live[at]?.game?.still?.()&&!p)return 'still';if(!live[at])return 'still';if(p)return 'bar';return low?'edge':'play'};
+ if(covered(at)||live[at]?.game?.still?.()&&!p)return 'still';if(!live[at])return 'still';if(p)return 'bar';return low?live[at].game.quick?'quick':'edge':'play'};
 let from=0,fromP=0;
 const swipes={mode,wheel:()=>Link.big||parent===window,moving:()=>!!(glide||dragging),step,call:()=>p?0:bar(true),
  tap(){bar(false)},keys:ok,

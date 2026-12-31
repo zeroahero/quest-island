@@ -1,0 +1,6 @@
+/* on a short screen the prompt stands just over the round button, not on it */
+@container page (max-height:600px){#tip{top:auto!important;bottom:calc(var(--page-bottom) + 112px)}}
+/* the game's own side pictures stop above Claude's box. Here the picture itself goes on to every edge */
+#side{display:none!important}
+/* on a short screen the row of powers is small and low, clear of the fighters and the ring, and the result has room for what was won */
+@container page (max-height:600px){#fight{bottom:calc(4px + var(--page-bottom));gap:6px}#chips{gap:3px}#chips span{width:22px;height:22px;border-radius:7px}#chips svg{width:15px;height:15px}#art{width:76px;height:76px}#art>span{width:64px;height:64px}#tip{bottom:calc(var(--page-bottom) + 86px)}.res{max-height:74%}}

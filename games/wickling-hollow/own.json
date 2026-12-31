@@ -10,5 +10,12 @@
   "S",
   "view"
  ],
- "clear": "bottom"
+ "clear": "bottom",
+ "patches": [
+  {
+   "find": "x.fillText('Wickling Hollow',200,vh*.2-46)",
+   "put": "",
+   "why": "the feed shows the name already, so no title over the first egg"
+  }
+ ]
 }
