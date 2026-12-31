@@ -23,6 +23,7 @@ Build a grand hotel under a perfect lawn.
 - A bot that sends pointer events to the real page, with the clock sped up and human pauses between taps, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, and went on next door. It was reloaded nine or ten times in each run. No page errors, and nothing was lost by a reload.
 - Real touches in real time dug one whole cell on each of the seven floors.
 - Real touches in a copy of the feed, at 390 x 844: a swipe up left the game from the opening, six places in play, the middle of a hold, the three cards, the evening card, the book, the story cards and the last climb. Coming back, everything stood as it was. At 360 x 640 the same for play, the cards, the evening card, the book and the climb.
+- Computer window, 31 December: at 1280 x 800 and 1920 x 1080 the garden, the sky and the earth now fill the window from side to side. The hotel and the cards stay in the middle, the buttons count and the sound button are in the corners. Every card, the book, the story and the last climb were looked at in pictures at both sizes, and a bot played both to the ending. In-between windows (800 x 800, 1024 x 768, 844 x 390) were looked at too. A phone's picture is the same as before, dot for dot. In a copy of the feed its own tests for this game passed (`desk`, `phone`, `life`, `wander-phone`).
 - Twenty-two damaged or odd saves, and blocked storage: the game opened each time without an error.
 
 ## How long it is
@@ -52,6 +53,7 @@ These bots read the owner's mood as a number; real people will take longer.
 - Being found out costs the room nearest the surface, never the lobby, and that room comes back as it was when it is dug out.
 - The first-time hints are a drawn hand, never sentences.
 - `box` must win over the end of the evening in the same step, or the ending is lost. `step` and `mend` both look after that.
+- On a wide window, people come and go behind the house and the tall hedge (`houses`). Keep those where they are: without them people would appear out of nothing.
 - An evening never starts by itself.
 - In The Drip, water never runs back past a root or stone that was reached.
 - Test bots must wait between lifting and tapping.
