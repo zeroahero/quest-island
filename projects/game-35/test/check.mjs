@@ -39,11 +39,15 @@ else {
   const m = R.fresh(7);
   if (!sail(m, R.TRIPS[0], false).r.ok) bad.push('the first trip can be lost by doing nothing');
   let ok = 0; for (const i of [1, 2, 3, 6]) ok += sail(m, R.TRIPS[i], true).r.ok; if (ok < 3) bad.push('steering round things should be enough on the early trips');
+  // the first trip can't be lost even by hitting every single thing
+  { const S = R.launch(R.fresh(5), R.TRIPS[0]); let n = 0; while (S.ph !== 'done' && n++ < 24000) { const o = S.ob.find(o => !o.hit && !['buoy', 'box'].includes(o.k) && o.z > S.dist); if (o) S.x = o.x; R.step(S); S.ev = []; } if (S.st.bumps < 3 || S.water >= 1) bad.push('the first trip can be sunk'); }
+  for (const q of R.TRIPS) if (!['colour', 'claw'].includes(q.prize) && !R.THINGS[q.prize]) bad.push('no such prize: ' + q.prize);
+  { const f = R.fresh(5); for (let n = 1; n < 400; n++) { const q = R.drawn(f, n), i = q.i.split(' '); if (/spray/.test(q.ev) && !i.includes('wiper')) bad.push('spray and no wiper'); if (i.length > 4 || !i.includes('pump') || !i.includes('horn')) bad.push('a hat trip lacks a tool'); if (/gate/.test(q.ev) && !i.includes('horn') || /rival/.test(q.ev) && !i.includes('speed')) bad.push('a hat trip lacks a lever'); } }
   sail(m, R.TRIPS[R.TRIPS.length - 1], true);
   if (R.TRIPS.length !== 32) bad.push('there should be 32 trips');
   for (const x of [null, 5, [], {}, { v: 9 }, { v: 1, done: 7, kit: [1, 'no'], own: null, pos: { horn: 99 }, use: 77 }]) try { R.mend(x); } catch (e) { bad.push('a damaged save breaks it: ' + e.message); }
   // the hand takes nothing with it when the feed takes the finger
-  const S = R.launch({ ...R.fresh(3), kit: ['sandwich'] }, R.TRIPS[3]); for (let i = 0; i < 300; i++) R.step(S); R.grab(S, 'wheel'); R.move(S, .5); R.cancel(S); if (S.held) bad.push('a finger that was taken away still holds something');
+  const S = R.launch({ ...R.fresh(3), kit: ['sandwich'] }, R.TRIPS[3]); for (let i = 0; i < 300; i++) R.step(S); R.grab(S, 'wheel'); R.move(S, .5); R.cancel(S); if (S.held || S.w > .3) bad.push('a finger that was taken away still holds something');
   R.grab(S, 'sandwich'); const l = S.loose.find(l => l.id === 'sandwich'); if (l) { R.move(S, .5); R.drop(S); R.grab(S, 'wheel'); R.cancel(S); if (!S.wedge) bad.push('a swipe that began on the wheel cost the player the sandwich'); }
 }
 console.log(bad.length ? 'FAILED\n' + [...new Set(bad)].join('\n') : 'ok: ' + s.length + ' characters');

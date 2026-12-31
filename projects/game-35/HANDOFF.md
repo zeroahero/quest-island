@@ -1,21 +1,23 @@
-NOT READY
+READY
 
-Where it stands on 31 December 2026: finished and played to its ending by bots. The outside reviews are still to come.
+Where it stands on 31 December 2026: finished, and played to its ending by bots. Gemini reviewed it once (one read the code, one looked at pictures and a recording) and had 21 findings: 12 real, 4 partly, 5 not faults. The real ones are fixed. The fixes were checked by the builder only: there was no second round, and no outside reviewer has played it.
 
 # One Claw on the Wheel (game-35)
 
 ## Run it and test it
 
 - Open `projects/game-35/game/index.html`. Nothing to install.
-- Quick check: `node projects/game-35/test/check.mjs` (also sails six trips with the rules alone, and tries damaged saves).
+- Quick check: `node projects/game-35/test/check.mjs` (also sails seven trips with the rules alone, and tries 399 trips from the hat and damaged saves).
 - Then by hand: a fresh start at 390 x 844 and at 1280 x 800, a reload in the middle of a trip, the sound button.
 
 ## Who has looked at it
 
-The builder, with bots and pictures. No person on a real phone yet, and nobody has heard the sound.
+The builder, with bots and pictures, and two Gemini reviewers in one round. No person on a real phone yet, and nobody has heard the sound.
 
-- Rules in Node, whole games from a new save to the ending, with 17 seconds counted between trips. Average, careless and skilled players: 45 to 47 minutes, no boat lost, 22 to 25, 17 to 20 and 23 to 27 of 32 dares. A player who only steers and never touches anything else: 97 to 125 minutes, 39 to 58 boats lost, and still gets there. The bots are never lost in a menu, so people will need longer.
-- A browser bot played through the page's own pointer handlers (events made in the page, clock sped up), with reloads: at 390 x 844 and 360 x 640 with faked edges of 50 and 140 pixels, and at 1280 x 800. All three reached the ending and two trips after it. The run at 390 x 844 was made in two halves: a page error in a hint stopped the first at the ending; it was fixed and the second half went through.
+- From that round, fixed: the first trip could be sunk after all; steering keys stuck when let go during a rest; a touch the feed took back left the wheel, a lever or the jam lid changed; one trip gave no prize; the weather glass did not help at night; trips from the hat could bring salt spray and no wiper; one dare could not be done with an empty sill; the cat could not be petted while eating; an odd use found in a trip that was left was never paid; the photo did not stop a sting; Escape opened the rest panel while docking; clouds showed their circles; banners hid the passengers; two numbers lay on each other.
+- Not changed, on purpose: a touch that goes 8 px up or down in its first quarter second lets go (that is the feed's rule); dark rocks at night need the lamp; the blue at the bottom of the cabin is the water that has come in.
+- Rules in Node, whole games from a new save to the ending, with 17 seconds counted between trips. Average, careless and skilled players: 45 to 47 minutes, no boat lost, 22 to 25, 17 to 20 and 23 to 27 of 32 dares. A player who only steers and never touches anything else: 97 to 144 minutes, 39 to 70 boats lost, and still gets there. The bots are never lost in a menu, so people will need longer.
+- A browser bot played through the page's own pointer handlers (events made in the page, clock sped up), with reloads: at 390 x 844 and 360 x 640 with faked edges of 50 and 140 pixels, and at 1280 x 800. All three reached the ending and two trips after it. After the review fixes, two of them (390 x 844 and 360 x 640) sailed all 32 trips again from a new save to the ending, with 10 reloads each. No page errors, nothing lost.
 - In a throwaway copy of the real feed (commit 6589769), its own tests for a game passed: phone, small, fold, life and two wanders. Real touches: a swipe up left at once at seven moments of the first trip, from the rest panel, the harbour, the desk, the stall, the trips, the log, the result cards, the result list and the ending. The trip stood where it was left. A hold that drifts slowly stays, and a quick stroke after a rest leaves.
 - Damaged, old and blocked saves were tried, and reduced motion opened without errors.
 
