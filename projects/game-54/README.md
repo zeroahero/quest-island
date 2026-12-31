@@ -8,7 +8,7 @@ Blow glass that keeps what you breathe.
 
 - The whole game is `game/index.html`: one file, no images, no installs, nothing from the internet. Open it in a browser.
 - The rules sit in the first part of the script, from `/* SIM` to `/* END SIM */`, and never touch the screen, so they can be run in Node.
-- Made for a phone held upright; it also fills a computer window. Keys: Space (breathe), left and right (turn), Enter (fire), T and Y (tools), K (mallet), Esc, M for sound.
+- Made for a phone held upright; it also fills a computer window. Keys: Space (breathe), left and right (turn), Enter (fire), 1 to 6 (tools), K (mallet), Esc, M for sound.
 - Progress is saved in `localStorage`.
 - Quick checks: `node test/check.mjs`
 

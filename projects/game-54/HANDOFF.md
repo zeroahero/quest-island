@@ -1,10 +1,10 @@
-NOT READY
+READY
 
 # Breathe Out Slowly (game-54)
 
 Blow glass that keeps what you breathe.
 
-**How it plays:** hold to breathe out, slide sideways to turn, tap for the fire, press the mallet to knock the glass off. Tools are round buttons at the lower left. Keys: Space, left and right, Enter, T and Y (tools), K (mallet), Esc, M for sound.
+**How it plays:** hold to breathe out, slide sideways to turn, tap for the fire, press the mallet to knock the glass off. Tools are round buttons at the lower left. Keys: Space, left and right, Enter, 1 to 6, or T and Y for the first two (tools), K (mallet), Esc, M for sound.
 
 **In it:** 41 orders, 14 customers, 8 benches, 12 sands, a shelf, free blowing, an ending, strange orders after it.
 
@@ -16,9 +16,11 @@ Blow glass that keeps what you breathe.
 
 ## Who has looked at it
 
-- Only the builder's bots and pictures so far. Gemini has not seen it yet. Nobody has played it on a real phone or listened to its sound.
-- A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, went on after it, and was reloaded 11 to 13 times in each run. No page errors, nothing served was lost.
-- Real touches in a copy of the feed, at 390 x 844: a swipe up left the game from the opening, seven moments of blowing, the middle of a long hold, free blowing with the tools out, the waiting, sand and shelf cards, and the ending. While away, the glass stood still.
+- Gemini, 31 December 2026, one round: the code, and pictures with a sped-up recording. It did not play the game, and it has not seen the fixes. Of 17 findings, 12 were real and 5 partly right. All 17 led to a change; two were only eased (see weak points). The faults in the rules now have a line in `test/check.mjs`.
+- Nobody has played it on a real phone or listened to its sound.
+- A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, went on after it, and was reloaded 7 to 16 times in each run. No page errors, nothing served was lost.
+- Computer windows looked at from 760 x 600 to 2560 x 1080: filled, and nothing important cut off.
+- Real touches in a copy of the feed, at 390 x 844 (the opening, the blowing and the long hold also at 360 x 640): a swipe up left the game from the opening, seven moments of blowing, the middle of a long hold, free blowing with the tools out, the waiting, sand and shelf cards, and the ending. While away, the glass stood still.
 - Damaged saves and blocked storage start a fresh game without errors.
 
 ## How long it is
@@ -27,9 +29,9 @@ One whole game by each kind of simulated player. Four to six seconds are counted
 
 | Player | Time to the ending | Lights, of 123 |
 | --- | --- | --- |
-| Skilled | 28 minutes | 119 |
-| Average | 25 minutes | 88 |
-| Careless | 31 minutes | 74 |
+| Skilled | 18 to 28 minutes | 120 |
+| Average | 25 minutes | 87 |
+| Careless | 31 to 36 minutes | 72 |
 
 These bots know the measurements of the shadow. Real people will probably take longer.
 
@@ -37,6 +39,7 @@ These bots know the measurements of the shadow. Real people will probably take l
 
 - Never tried on a real phone or by ear. Drawing took about 23 ms a frame without a graphics card.
 - Painting the workshop takes 0.3 to 0.8 seconds when the game opens and whenever the window changes size.
+- On a computer the order is written across the front of the fire for its first few seconds. On a phone the person waiting stands partly in front of the fire.
 - A reload drops the glass on the pipe. Everything served is kept.
 - Glass that was kept white hot for a long time runs very long. Turning fast while it is hot brings it back.
 
@@ -45,7 +48,7 @@ These bots know the measurements of the shadow. Real people will probably take l
 - The save key, `v: 1`, the numbers of the orders (`n`) and the ids of the sands: saves refer to them. The shelf keeps outlines of 31 points (`N`).
 - No up or down input, no scrolling. The shelf is pages, turned with buttons or a slide sideways.
 - A finger that moves 8 points up or down in its first quarter of a second is a swipe and is let go. Later a hold stays, however the thumb drifts, and `pointercancel` ends it.
-- A glass whose touch was taken away stands still (`still`) until the next touch. If that touch had only just begun the order, it waits at its beginning again.
+- A glass whose touch was taken away stands still (`still`) until the next touch. If that touch had only just begun the order, it waits at its beginning again, and a touch taken back within 0.4 seconds of waking a still glass leaves no trace (`P.snap`).
 - The numbers in `TUNE` and `softAt` shape the shadows as well as the glass: after a change, look at all 41.
 - The first-time hints are a drawn hand, never sentences.
 
