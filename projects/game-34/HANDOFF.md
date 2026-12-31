@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # Hill Tide (game-34)
 
@@ -16,8 +16,10 @@ Surf hills that roll, on a front door.
 
 ## Who has looked at it
 
-- Only the builder's bots and pictures so far. Gemini has not seen it yet. Nobody has played it on a real phone or listened to its sound.
-- A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, went on after it, and was reloaded 22 or 23 times in each run. No page errors, nothing bought or won was lost.
+- Gemini reviewed it once, on 31 December 2026, by reading the code and looking at pictures and a recording. It did not play it. Of 16 findings 12 were real, 2 partly right and 2 mostly wrong. Everything true in them is fixed, and Gemini has not looked again since.
+- The main fixes: the mountain is offered right after the seventh named hill, a slide leaves a fold while the tide goes out, a hill that ducked no longer takes half a minute to cross, the turning hint stays rare, and a held key stays held.
+- Nobody has played it on a real phone or listened to its sound.
+- A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, went on after it, and was reloaded about 20 times in each run. No page errors, nothing bought or won was lost.
 - Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game from the cards, from inside a fold and from the last card. At 390 x 844 also from the opening, seven moments of a ride, the middle of a long hold and the top of the mountain. Coming back, everything stood still until a touch.
 
 ## How long it is
@@ -26,9 +28,9 @@ Twelve whole games, four by each kind of simulated player, every one reached the
 
 | Player | Time to the ending | Longest wait for a reward other than daisies |
 | --- | --- | --- |
-| Skilled | 28 to 35 minutes | 42 seconds |
-| Average | 38 to 50 minutes | 56 seconds |
-| Careless | 55 to 90 minutes | 89 seconds |
+| Skilled | 29 to 33 minutes | 26 seconds |
+| Average | 39 to 44 minutes | 40 seconds |
+| Careless | 69 to 93 minutes | 56 seconds |
 
 These bots know the hills ahead. Real people may take longer.
 
@@ -42,7 +44,7 @@ These bots know the hills ahead. Real people may take longer.
 
 - The save key, `v: 1`, the ids of things and turns, and the order of countries and dares: saves refer to them.
 - No up or down input, no scrolling. Long lists are pages, turned with buttons or a slide sideways.
-- A finger that moves 8 points up or down in its first quarter of a second is a swipe and is let go. Later a hold stays, however the thumb drifts, and `pointercancel` ends it.
+- A finger that moves 8 points up or down in its first quarter of a second is a swipe and is let go (not for a mouse, which can't swipe the feed). Later a hold stays, however the thumb drifts, and `pointercancel` ends it.
 - A ride whose touch was taken away stands still (`still`) until the next touch. If that touch had only just begun the very first ride, the ride waits at its start again.
 - The mountain stays at one place on the glass until the ending. The horse on it is the progress.
 - The first-time hints are a drawn hand, never sentences.
