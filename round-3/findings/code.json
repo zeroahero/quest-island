@@ -1,0 +1,6 @@
+{
+ "reviewer": "code",
+ "summary": "Read round-3 change.diff and the surrounding code in round-3 game/index.html (lines 363–392, 485–492, 550–558, and 1025–1035).",
+ "notes": "Round-2 findings: (1) touch-action: none on #c: settled by host integration design (the feed handles vertical swipes via pointer events in script rather than native browser scroll, and was tested in the real feed). (2) Charging bosses unable to bonk left/right walls: settled—the new side(f) helper (line 366) is now shared by body() clamping (lines 374, 383), foeAtk charge wall detection (line 554), and Clementine's polished gallop bounce (line 488), so all bosses and quadrupeds align cleanly with the side walls. The drawAll tweak (line 1029) also cleanly avoids duplicating the hero above sheets that already show canvas.hero.",
+ "findings": []
+}
