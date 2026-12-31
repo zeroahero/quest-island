@@ -1,0 +1,26 @@
+{
+ "reviewer": "visual-game29",
+ "summary": "All 8 Round 5 findings are gone: (1) laptop late-game patch label clears the quilt, (2) night HUD caps at 9 circles and frames the giant sheep cleanly below the bar, (3) all 4 Knitting Bag pages share one fixed height with steady pagination arrows at y=504, (4) dusk moths now sit in a top row with direction arrows clear of screen edges and placement slots, (5) the wool ball drops out of sight while choosing patches, (6) the sheep's legs and neck at 'It fits.' are now knitted, (7) tool prices show the red wool loop icon and 'More beside' places its icon inline, and (8) the laptop knitting bag button sits beside the tray. Verified via all Round 6 staged pictures plus live phone (390x844) and laptop (1280x800) runs through start, all 4 Knitting Bag pages, Day 1 placing, and dusk; did not reach a loss screen or live late-game boss nights.",
+ "findings": [
+  {
+   "severity": "nit",
+   "file": "Phone (390x844) dusk moth warning row (staged-13.png)",
+   "line": null,
+   "title": "Top wing tips of the outer dusk moth warnings slightly touch the bottom of the top-corner HUD pills on phone",
+   "scenario": "View dusk on a 390x844 phone when moths arrive from the left or right (visual-game29-1.png, top-left under the '259' score pill and top-right under the Sound button). The upper wing tips of the '→ ×8' and '×5 ←' moths sit a few pixels behind the bottom shadow/edge of the two corner HUD pills. They remain easy to read, but nudging the moth warning row ~10px lower on phone would give crisp separation from the top buttons.",
+   "pictures": [
+    "visual-game29-1.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Wide desktop late-game Day phase (staged-15.png)",
+   "line": null,
+   "title": "Pincushion button slightly overlaps the bottom-right fringe of a tall late-game quilt on wide desktop",
+   "scenario": "View a tall late-game quilt on a wide desktop screen during the Day phase with the pincushion tool unlocked (visual-game29-2.png, bottom-right beside the '+6' clock tower tile). While the 1280x800 laptop framing clears the board cleanly, on this wider viewport the circular pincushion button overlaps the bottom-right corner and fringe of the quilt slightly, making that corner look mildly crowded.",
+   "pictures": [
+    "visual-game29-2.png"
+   ]
+  }
+ ]
+}

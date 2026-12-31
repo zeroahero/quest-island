@@ -1,0 +1,13 @@
+{
+ "reviewer": "code-game29",
+ "summary": "All nine Round 5 findings are fixed in game/index.html (verified via change.diff and surrounding code), with only a small edge case left in #5 for repeated touches during one Unpicker brace window; I did not run the game in a browser or inspect visual screenshots.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 315,
+   "title": "The Unpicker's brace timer does not reset when the finger lifts, so a second touch or swipe in the same brace can still lose progress",
+   "scenario": "During The Unpicker's brace state (1.0-1.7 s), V.b accumulates while H (S.hold) is active and only skips penalties while V.b <= 0.25, but V.b is never reset when H becomes null. If the player taps a moth or starts a cancelled vertical swipe (e.g. 0.15 s) and then starts another vertical swipe within the same brace window, V.b crosses 0.25 s and 0.35 s before the second swipe's 0.25 s cancel threshold, deducting V.got and potentially hurting the patch."
+  }
+ ]
+}
