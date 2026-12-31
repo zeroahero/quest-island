@@ -17,6 +17,8 @@ try {
   for (const k in S.NOISES) for (const t of [...S.NOISES[k][6], ...S.NOISES[k][7].map(x => x[1])]) if (!S.THINGS[t]) bad.push(k + ' has an unknown thing: ' + t);
   let won = 0; const own = ['stair'];
   for (const m of S.MEET[0]) { const s = S.begin({ mine: own.slice(-3).map(k => S.unit(k)), foes: m.t.map(k => S.unit(k, null, m.s)), a: m.a, seed: 5 }); for (let i = 0; i < 90 && !s.over; i++) s.need >= 0 ? S.come(s, S.bench(s, 0)[0]) : S.turn(s, S.best(s)); if (s.over > 0) won++; if (m.give) own.push(m.give); }
+  /* two that both mend must not go on for ever */
+  { const s = S.begin({ mine: ['light', 'pipe'].map(k => S.unit(k)), foes: [S.unit('bed')], part: 3, a: 2, rule: 'carpet', seed: 7 }); let n = 0; while (!s.over && n++ < 120) { if (s.need >= 0) { S.come(s, S.bench(s, 0)[0]); continue; } const u = s.side[0].u[s.side[0].on[0]], h = u.mv.find(x => S.THINGS[x][4].h && S.THINGS[x][2] <= u.br); S.turn(s, [h && u.hp < u.mx - 3 ? { k: 'm', id: h, j: 0 } : S.best(s, 0)[0]]); } if (!s.over) bad.push('a meeting between menders never ends'); }
   if (won < 5) bad.push('a thinking player won only ' + won + ' of the first 6 meetings');
 } catch (e) { bad.push('the rules do not run alone: ' + e.message); }
 console.log(bad.length ? 'FAILED\n' + bad.join('\n') : 'ok: ' + s.length + ' characters');

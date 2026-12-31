@@ -14,17 +14,21 @@ The noises of an old house argue all night. A child who can't sleep listens, and
 
 ## Who has looked at it
 
-- Not reviewed yet. What the builder's bots did is written below; nobody has played it on a real phone or listened to it.
+- Gemini, through AI Studio, on 31 December 2026: the code, and pictures with a sped-up recording. 15 findings: 10 real, 3 partly, 2 wrong. The real parts are fixed: plans stay up in pairs while the second noise is chosen, every key path works, the notebook picture opens it, all learned things can be reached, a late swipe up plays nothing, and the numbers and lines no longer lie on each other.
+- A second review, by reviewers who play it, is on its way.
+- Nobody has played it on a real phone or listened to it.
 
 ## What was tested
 
-- A browser bot played the real page from a new save to the ending, with real touches or a mouse and pauses between taps: 390x844 (57 minutes of game time, 42 meetings, 2 lost, 17 reloads), 1280x800 (50 minutes, 2 lost, 17 reloads), and a player who only takes the biggest number at 360x640 with the feed's edges faked (77 minutes, 24 lost, 28 reloads). No page errors, nothing lost by a reload. After those runs only the 46 px at the bottom inside the feed changed; the 1280x800 and 360x640 runs were also before some furniture was moved.
-- The rules alone, whole stories: a careless player loses about 33 meetings on the way and still gets through, an average one 3, a careful one fewer than 1. Learned on the way: 16 to 18 of 64 things.
-- Even matches between random teams of three, 900 of them: every noise wins between 40 and 61 in 100. Against the cleverest others, random taps win 3 in 100, the biggest number 21, careful play 85.
-- In a copy of the feed at 390x844: a swipe up leaves at once from every kind of screen except "it was louder" and the neighbours, also from a card, in the middle of a turn, during a hold, and in the ending. Coming back, everything is as it was. At 360x640 the same for the first meeting, the room, the notebook and behind the last door.
+- A browser bot played the real page from a new save to the ending, with real touches or a mouse and pauses between taps, reloading as it went. On this version: 1280x800 (39 minutes of game time, 3 lost, 17 reloads), and a player who only takes the biggest number at 360x640 with the feed's edges faked (61 minutes, 24 lost, 28 reloads). Just before the last change to the rules (see "It is late" below): 1920x1080 (56 minutes, 3 lost) and 390x844 (46 minutes, 2 lost). No page errors, nothing lost by a reload.
+- "It is late": the bot once met a meeting that never ended, two noises that both mend. From the 18th turn everything now gets louder for both sides, and the top line says so. The longest between menders is now 49 turns; in 120 ordinary meetings the longest is 28 and the middle one 10. `test/check.mjs` checks it.
+- Computer windows, 1280x800 and 1920x1080: every screen looked at in pictures, all fill the window. Above 1280x720 everything is drawn larger (`Z` in `size()`), not further apart. Phones are drawn as before.
+- The rules alone, whole stories: a careless player loses about 32 meetings on the way and still gets through, an average one 3, a careful one fewer than 1. Learned on the way: 15 to 20 of 64 things.
+- Even matches between random teams of three, 900 of them: every noise wins between 38 and 61 in 100. Against the cleverest others, random taps win 3 in 100, the biggest number 27, careful play 88.
+- In a copy of the feed at 390x844: a swipe up leaves at once from every kind of screen, also from a card, in the middle of a turn, during a hold, in the ending, on "it was louder" and at the neighbours'. Coming back, everything is as it was. At 360x640 the same for the first meeting, the room, the notebook, behind the last door, "it was louder" and the neighbours.
+- With keys only: a meeting, the second noise, who comes next, the notebook, a page and learning. Tab goes round everything with a ring; Enter, 1 to 3, the arrows and Escape work too.
 - Damaged and half-empty saves, blocked storage, reduced movement, a turned phone: no errors. A meeting reloaded in the middle is the same to the last tooth.
 - About 1 ms of script a frame for the busiest meeting on this computer. Not measured on a phone.
-- The bot also played two neighbours' houses through: 11 meetings, 1 lost.
 
 ## What is still weak
 
