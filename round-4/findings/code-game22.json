@@ -1,0 +1,14 @@
+{
+ "reviewer": "code-game22",
+ "summary": "Read the full Round 4 change.diff and verified all changed sections of game/index.html (including a read-only Node check on disguise/WEAK and repair). Did not read base/, briefs/, pictures/, or tools/.",
+ "notes": "Round 3 findings verification: (1) letGo bench/infinite wonders: fixed (line 196 adds m.gone guard and filters m.bench). (2) Cousin Bee missing 'pot' item: fixed (line 295 adds ITEMS.pot). (3) Disguise 'top' hidden behind hats on Mildred/Aunt Tuesday: fixed (lines 95, 156-157 add WEAK filter and post-rewrite check). (4) Right-side aura and drawing-sheet aura not tappable: fixed (lines 574-576 add onAura checking both spots on both visitor and sheet). (5) Switching streets hides caught fakes and trinkets: fixed (lines 214, 635 add share(m, t)). (6) Away friend swappable onto bench: fixed (lines 553, 566 check m.away before pickUp preview and before moveTo). (7) Vertical swipes on #veil close cards: fixed (line 663 requires Math.abs(dx) < 12 && Math.abs(dy) < 12). (8) repair() accepts incomplete look objects and unvalidated knocks: fixed (lines 216, 218, 224 validate all look keys/ranges and knock odd/seen/hint). (9) Inspector lock wording/count: fixed (lines 151, 616 say 'Please the inspector twice' and display (m.insp)). (10) Rare friends let go send nothing in evening: fixed (line 204 sends 'q' when pay === 'w'). (11) Missing renderers for band's bowtie, word's leaf, and coons's mask: fixed (lines 80, 85, 302).",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 619,
+   "title": "The Book caches a fixed grid height from initial pages [0, 4, 5], causing taller pages to overflow onto the pager buttons",
+   "scenario": "Open the Book early in a session (when most entries are 1-line '?' or blank labels): book() (line 619) measures pages [0, 4, 5], caches the max in bookH keyed only by viewport size (bookK), and applies gr.style.height = bookH + 'px' (rather than minHeight). Later in the same session, after discovering friends with multi-line names on unmeasured pages 1-3 (e.g. 'The Last Dinosaur But One', 'Grandfather Weather') or trinkets with 2-3 line names on page 5 ('A dice with one number', 'A bell with no ring'), the CSS grid rows grow taller than the fixed bookH and spill out the bottom of .gr over the pager buttons below it."
+  }
+ ]
+}

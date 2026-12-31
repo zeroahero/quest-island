@@ -1,0 +1,65 @@
+{
+ "reviewer": "break-game22b",
+ "summary": "Played Rooms for Nobody on upright phone (first-3-minutes newcomer run plus room/job/night/reload tests) and on laptop up to Day 11 across careful, careless (lets everyone in), and never-moves-anybody playstyles. Reached letters, friends' stories, the inspector, small footprints at night (with shelf keepsake), room upgrades/building, and 3 of the 8 small jobs (water pump, nail hammering, sawing); did not reach the other 5 small jobs, a flooded house, rare visitors, or unlocking all five padlocks on the YOU door.",
+ "notes": "First 3 minutes on upright phone (in order):\n1. Opening screen: Saw the 'ROOMS FOR NOBODY' house, a locked 'YOU' door with five padlocks upstairs, four unlabeled icon counters at top (smiley 3, blue feather 3, green droplet 3, pink star 0), Book and Sound buttons, and a big pointing hand with 'KNOCK' on the teal front door. Immediately knew I was meant to tap the front door.\n2. Visitor 1 (Mr. Dennis): A brown rabbit with a briefcase appeared beside a notebook sketch ('He is VERY big and he is good at waiting.') and a single green 'Come in' button. Clearly meant to tap 'Come in'.\n3. First moment I felt I had done well: After tapping 'Come in', Mr. Dennis walked into a ground-floor room, purple sleepy moons floated out, and 3 blue feathers drifted into the top bar (3 -> 6). That felt immediately rewarding.\n4. Visitor 2 (impostor Glim): Now saw both 'Not today' and 'Come in'. Briefly unsure whether the bowler hat and mustache on Glim were just a cute outfit or a disguise, and unsure what the three small red pencil icons in the top-left of the doorway meant, until I spotted the striped raccoon tail behind the lantern compared to the clean sketch ('GLIM. Not a bug. NOT A BUG.'). Tapped 'Not today' and felt great when it revealed 'THREE RACCOONS IN A COAT' with a funny line and +2 resources.\n5. Visitor 3 (Captain Broth) & Evening: Let the pirate in, saw a hammer bubble with a pointing hand over Mr. Dennis's room and an 'Evening' button at the bottom. Opened The Book ('Friends 1 of 36. All played by the computer.') and tapped the hammer bubble, which opened a water-pump minigame; was unsure how to work the pump because tapping where the hand pointed made the hand vanish without moving water, and there was no close button.\n\nFull reach summary:\n- Reached Day 11 on laptop (and Day 2+ on phone), testing careful play, careless play (letting everyone in), never-moves-anybody play, and leave/return + reload mid-door, mid-small-job, and mid-night-search (all reload/leave tests preserved state cleanly without losing progress).\n- Reached: front-door inspection & poking visitors for extra lines, impostor reveals, night lantern search & small footprints at night (including finding Captain Broth and placing 'A coat button' on the shelf / Found things 1 of 16), letters on the hall bulletin board (Rhys, Mr. Pell, Class 2B), friends' stories (Mr. Dennis, Captain Broth, Glim), The Inspector (Day 6 & Day 9, counting happy guests), room changing (6 pages of room types), building a new room via scaffolding '+', swapping guests by tap-then-tap, and 3 of the 8 small jobs (water pump, nail hammering, sawing).\n- Did not reach: the remaining 5 small jobs, a flooded house event, rare visitors, completing a friend's story all the way to its end, pleasing the inspector twice, or opening the 'YOU' door.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Small-job minigame overlay (Water Pump / Nail Hammering / Sawing)",
+   "line": null,
+   "title": "Small-job minigames have no exit button and the gesture hint disappears on first tap",
+   "scenario": "Steps: On phone or laptop, finish Day 1 visitors so the hammer bubble appears over Mr. Dennis's room, tap the hammer bubble to open the Water Pump minigame, then tap the red pump where the pointing hand sits (or tap outside the minigame frame). What I saw: There is no Close/Cancel button anywhere on the overlay and tapping outside does nothing. Tapping the pump made the pointing-hand hint vanish immediately without pumping water (it requires pumping/dragging rather than slow taps), leaving no way back to the house except beating the minigame or reloading the page. What I expected: A close/later button (or tap-outside dismiss) so a player who opened a job accidentally or gets stuck is not trapped, plus a gesture cue that returns or clarifies if initial touches have no effect.",
+   "pictures": [
+    "break-game22b-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Night search ('Somebody is up.')",
+   "line": null,
+   "title": "Night-search prompt fades out and leaves the player in a dark house with no persistent cue or Morning button",
+   "scenario": "Steps: On Day 1 (or any day), let an impostor in (e.g. Visitor 2) and press 'Evening'. Wait ~4 seconds for the 'Somebody is up.' toast to fade out, or move the lantern once without catching the intruder. What I saw: Both the 'Somebody is up.' banner and the pointing hand on the lantern disappear, 'The book' is disabled, no 'Morning' button appears, and the screen sits dark indefinitely with no reminder of what to do next. What I expected: A subtle persistent prompt or hint (especially if the player is idle for several seconds) reminding them to sweep the lantern across the house to find who is up.",
+   "pictures": [
+    "break-game22b-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "House view — moving/swapping guests",
+   "line": null,
+   "title": "Moving guests fails on drag and has no explicit swap/move label when a guest is selected",
+   "scenario": "Steps: On Day 2+ (or after the Inspector says 'I'll move some people'), try dragging a guest from one room to another on phone or laptop; then tap a guest's room to select them. What I saw: Dragging a guest does not move them (on phone or panned views it pans the camera instead). Tapping a guest selects their room with a dashed yellow outline and shows only 'About them' and 'Change this room' buttons at the bottom; while small mood-preview faces appear over other occupied rooms, there is no 'Move' button or hint saying 'Tap another room to swap', and empty rooms show no indicator at all. What I expected: Either drag-and-drop guest movement or a clear visual cue/hint when a guest is selected showing that tapping another room swaps or moves them.",
+   "pictures": [
+    "break-game22b-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Full house — accepting an impostor to the bench (Days 8–9)",
+   "line": null,
+   "title": "Impostors sent to wait on the bench still sneak in at night and say 'It was a lovely room'",
+   "scenario": "Steps: Fill all 4 rooms without building a 5th room. On Day 8 or 9, accept an impostor at the front door (e.g. Seven Pigeons or A Draft), observe the message 'No free room yet. They'll wait on the bench.', then press 'Evening' and catch them during the night search. What I saw: Even though no room was free and they were sent to the bench, they still triggered 'Somebody is up.' inside the house and, when caught, said '\"It was a lovely room,\" it adds.' What I expected: Caught dialogue that fits waiting on the bench (or preventing impostors from claiming they stayed in a room they never received).",
+   "pictures": []
+  },
+  {
+   "severity": "low",
+   "file": "House view on laptop — right pan arrow while a room is selected",
+   "line": null,
+   "title": "Selecting a room hides the right pan arrow so clicking it selects the upper-right room instead",
+   "scenario": "Steps: On laptop (1280x800) on Day 2, click the bottom-right room to select it, then click the right edge where the yellow right-arrow button sits to pan over to the scaffolding. What I saw: Selecting a room immediately hides the yellow right-arrow button, so clicking that spot selects the upper-right room instead of panning right. What I expected: The pan arrow should stay visible and usable even while a room is selected.",
+   "pictures": [
+    "break-game22b-4.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Top HUD and front-door inspection screen",
+   "line": null,
+   "title": "Resource pills and the three red doorway pencils have no labels or tooltips on first sight",
+   "scenario": "Steps: Start a new game on phone, let Visitor 1 in, and open the door for Visitor 2. Inspect the four top-bar counters and the three small red pencil icons in the top-left of the doorway. What I saw: None of the four top-bar resource icons or the three red pencils in the doorway have labels or tap-to-explain tooltips, leaving newcomers unsure what the red pencils signify and having to infer resource names later from room/guest cards. What I expected: Optional tap tooltips or brief labels when first encountered.",
+   "pictures": [
+    "break-game22b-5.png"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "reviewer": "visual-game22",
+ "summary": "Re-verified all 7 Round 3 findings across the 8 updated staged pictures and live captures on phone (390x844) and laptop (1280x800), including three doorway visitors and the imposter reveal on the redesigned laptop doorway screen; all 7 Round 3 faults are fixed, with two minor visual issues newly noted. Intermediate window sizes between phone and laptop could not be tested because look.py only exposes --phone (390x844) and --laptop (1280x800), and mid/late-game states (rain-leak bucket, night lantern, 'SOMEBODY IMAGINED YOU', and staged-8) were checked via the updated staged pictures.",
+ "notes": "Round 3 findings verification:\n1. [FIXED] Laptop doorway layout & imposter reveal headline: Tested live on 1280x800 with three visitors (Mr. Dennis, disguised GLIM, Pirate) and the 'THREE RACCOONS IN A COAT' reveal. The redesigned hallway now has a framed child's house drawing on the left wall, a two-hat rack and umbrella stand on the right wall, a compact multi-line speech bubble tucked neatly beside the top-left of the doorway above the notebook paper, and action buttons ('Come in', 'Not today', 'Good night to you') centered cleanly over the doorway and welcome mat (x=813). On the imposter reveal, 'THREE RACCOONS IN A COAT' now sits cleanly on the striped wallpaper above the doorframe with zero collision against the frame or clouds. (Note: intermediate window sizes between 390x844 and 1280x800 could not be captured because look.py only provides --phone and --laptop.)\n2. [FIXED] Tutorial pointing hand covering 'Come in' and 'Morning': Checked in updated staged-1.png ('Come in') and live on phone night ('Morning'). The hand now points at the bottom-right corner of the button so both button labels are 100% unobstructed and legible.\n3. [FIXED] Far-left apple tree and background house roof clipped on laptop opening screen: Checked live on laptop (1280x800). The apple tree's top-left foliage lobe is completely round and all background house roofs behind the bench are intact with no rectangular clipping seam.\n4. [FIXED] Unaffordable room cards low contrast: Checked live on both phone and laptop and in updated staged-4.png. Locked cards now use a dashed border, dim only the room illustration, keep the title and description at full contrast, and show the unaffordable cost in crisp, readable red.\n5. [FIXED] Book modal height jumping & double '?' on pages 5–6: Checked live on both laptop and phone across pages 1, 5, and 6. The modal height is locked so Close and '< N / 6 >' stay at the exact same vertical coordinate on every page (y=584 on laptop, y=606 on phone), and pages 5–6 now display a single clean '?' per undiscovered slot.\n6. [FIXED] Selected-room info pill overly wide on laptop: Checked live on laptop (1280x800). The cream pill now hugs 'Mr. Dennis / gives ... likes ... minds ...' tightly with no empty dead space on the right.\n7. [FIXED] Milestone screen 'SOMEBODY IMAGINED YOU' cropping roof sign and hallway character: Checked in updated staged-7.png. The camera now frames the left side of the house cleanly so 'ROOMS FOR NOBODY', the unlocked 'YOU' door, and both downstairs hallway characters sit completely inside the viewport.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "Laptop night house view (staged-8.png)",
+   "line": null,
+   "title": "Detached blue-grey trapezoid roof floats in mid-air on the right background",
+   "scenario": "Look at the far right side of visual-game22-1.png (updated staged-8.png), behind the wooden scaffolding and just above the rightmost dark-grey house roof (roughly x=1220, y=570). A blue-grey trapezoid roof shape is floating disconnected in the sky with no building walls beneath it, standing out as a stray background art artifact against the twilight sky.",
+   "pictures": [
+    "visual-game22-1.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Night 'Morning' button tutorial hand (phone 390x844)",
+   "line": null,
+   "title": "Offsetting the tutorial hand downward slightly clips its wrist at the bottom edge of the phone screen",
+   "scenario": "Look at the very bottom edge of visual-game22-2.png (phone 390x844, first night when 'Morning' appears; also slightly visible in staged-1.png under 'Come in'). Shifting the hand down-right completely fixed the text legibility, but on a 390x844 phone the hand's red cuff/wrist is now cut off by the bottom edge of the viewport. It does not block gameplay or reading, just looks slightly tight at the screen bottom.",
+   "pictures": [
+    "visual-game22-2.png"
+   ]
+  }
+ ]
+}
