@@ -17,6 +17,7 @@ Rock a pan of river sand until only the gold is left, and give people back what 
 ## Who has looked at it
 
 - Gemini, 31 December 2026, one round and a second opinion on the same version: the code, pictures, and three reviewers of whom one played it for five pans. They sent 31 findings, many of them twice. The real ones are fixed; three were wrong or on purpose. They have not seen the fixes.
+- A first report that the pan hardly moves in Safari's engine was looked at again by the same reviewer, in WebKit on the new version: it was their tool, whose 24 strokes there took under two seconds together. With a pause between strokes 168 of 186 grains were gone after 24, and rocking without lifting cleaned the pan in 6 seconds.
 - Nobody has played it on a real phone or listened to its sound.
 - A bot that sends pointer events to the real page, with the clock sped up, reached the ending at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom), 1280 x 800 and 1920 x 1080, went on after it, and was reloaded 31 to 36 times in each run. No page errors, nothing found was lost.
 - Real touches opened, used and closed every card and washed the last pan. A real mouse and the keys also washed, dug, bought and closed cards.
@@ -39,7 +40,6 @@ The wild player is quicker because wild waves empty the pan sooner. Real people 
 ## What is still weak or broken
 
 - Never tried on a real phone or by ear.
-- A reviewer found that 24 very quick strokes hardly moved the pan in the engine of Safari. The cause is not known: in Chromium the same strokes washed most of it away, before and after the review, also when the browser was slowed down six times. Safari's engine was never tried by the builder. Try an iPhone first.
 - Quick strokes with the finger lifted each time take about 20 seconds for a pan. Rocking without lifting takes about 10.
 - Without a graphics card, a frame took 16 to 20 ms on a phone-sized screen, and 45 to 57 ms at 1920 x 1080 while washing.
 - A finger that is already sliding sideways must be lifted before a swipe up can leave. That is the feed's own rule for every game. A finger that has rested a quarter of a second can flick away at once.
