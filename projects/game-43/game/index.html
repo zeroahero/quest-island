@@ -343,8 +343,8 @@ let humT=2;const hum=(dt,k,lit)=>{if(!ok())return;humT-=dt;if(humT>0)return;humT
 
 /* ---------- where things are on the glass */
 const cv=document.getElementById('glass'),g=cv.getContext('2d'),probe=document.getElementById('probe');
-let W0=390,H0=844,D=2,cap=2,T0=0,B0=844,wide=false,Z={},room=null,panesC=null,lightC=null,clock=0,shake=0,slowF=0;
-const fitScreen=()=>{W0=innerWidth;H0=innerHeight;const s=getComputedStyle(probe);T0=parseFloat(s.paddingTop)||0;const b=parseFloat(s.paddingBottom)||0;B0=H0-b-(b>20?46:12);D=Math.min(cap,window.devicePixelRatio||1);D=Math.max(D,1);cv.width=Math.round(W0*D);cv.height=Math.round(H0*D);wide=W0>=700&&W0>H0;
+let zoom=1,W0=390,H0=844,D=2,cap=2,T0=0,B0=844,wide=false,Z={},room=null,panesC=null,lightC=null,clock=0,shake=0,slowF=0;
+const fitScreen=()=>{/* on a big computer window everything grows together, as if it were 1280 by 800 seen from nearer */const iw=innerWidth,ih=innerHeight;zoom=iw>ih?Math.max(1,Math.min(iw/1280,ih/800)):1;W0=iw/zoom;H0=ih/zoom;const s=getComputedStyle(probe);T0=(parseFloat(s.paddingTop)||0)/zoom;const b=(parseFloat(s.paddingBottom)||0)/zoom;B0=H0-b-(b>20?46:12);D=Math.min(cap,window.devicePixelRatio||1);D=Math.max(D,1)*zoom;cv.width=Math.round(W0*D);cv.height=Math.round(H0*D);wide=W0>=700&&W0>H0;
  const top=T0+58,av=B0-top;if(wide){const fl=clamp(av*.2,70,150);Z={win:{x:W0*.05,y:top,w:W0*.47,h:av-fl-14},floor:{x:0,y:B0-fl,w:W0,h:fl},bench:{x:W0*.55,y:top+4,w:W0*.41,h:av-fl-34}}}
  else{const fl=clamp(av*.155,46,112),wh=(av-fl)*(av<420?.56:.62),w=Math.min(W0,560),x=(W0-w)/2;Z={win:{x:x+16,y:top,w:w-32,h:wh-14},floor:{x:0,y:top+wh,w:W0,h:fl},bench:{x:x+12,y:top+wh+fl+8,w:w-24,h:av-wh-fl-8}}}
  loose.clear();if(G)fitWindow();room=null;townC=null};
@@ -423,7 +423,7 @@ const lines=(q,s,px,w)=>{q.font='700 '+px+'px '+FONT;const o=[];let l='';for(con
 
 /* ---------- the picture, every frame */
 const roseAt=()=>{const h=B0-T0;return wide?{x:W0*.5,y:T0+h*.36,r:h*.17}:{x:W0*.5,y:T0+h*.3,r:Math.min(W0*.19,h*.13)}};
-const houseAt=h=>{const H=B0-T0,s=h%2,r=h>>1;if(wide){const w=Math.min(150,W0*.12);const x=[.08,.92,.2,.8,.1,.9,.26,.74][h]*W0;return{x,y:T0+H*[.5,.5,.72,.72,.96,.96,.99,.99][h],w,h:H*.25}}const w=W0*.3,x=W0*(s?.835-(r&1)*.02:.165+(r&1)*.02);return{x,y:T0+58+(H-62)*[.3,.535,.77,1][r],w,h:Math.min((H-62)*.225,w*1.35)}};
+const houseAt=h=>{const H=B0-T0,s=h%2,r=h>>1;if(wide){const w=Math.min(150,W0*.12);const x=[.08,.92,.2,.8,.1,.9,.26,.74][h]*W0;return{x,y:T0+H*[.5,.5,.72,.72,.96,.96,.99,.99][h],w,h:H*.235}}const w=W0*.3,x=W0*(s?.835-(r&1)*.02:.165+(r&1)*.02);return{x,y:T0+58+(H-62)*[.3,.535,.77,1][r],w,h:Math.min((H-62)*.225,w*1.35)}};
 const doorAt=()=>{const r=roseAt(),b=Math.max(B0,houseAt(6).y)+6;return{x:r.x,y:Math.min(b,B0),w:Math.max(56,r.r*.95),h:Math.max(56,r.r*1.25)}};
 const drawPane=(p,d,o)=>{const A=paneArt(p,V.u,D),k=d.s/V.u;g.save();g.translate(d.x,d.y);g.rotate(d.r);g.scale(k*(o&&o.f!==undefined?o.f:1),k);if(o&&o.lift){g.globalAlpha=.4;g.save();g.rotate(-d.r);g.translate(5,9);g.rotate(d.r);trace(g,A.L,V.u,-A.b.w*V.u/2,-A.b.h*V.u/2);g.fillStyle='#05060c';g.fill();g.restore();g.globalAlpha=1}g.drawImage(A.c,-A.w/2,-A.h/2,A.w,A.h);if(o&&o.glow){trace(g,A.L,V.u,-A.b.w*V.u/2,-A.b.h*V.u/2);g.strokeStyle='#fff';g.lineWidth=2.6/k;g.stroke()}g.restore()};
 const thumb=(h,i)=>{const k=h+'-'+i+(B.lit[h][i]===null?openWin(h,i)?'o':'x':gold(h,i)?'g':'l');let r=thumbs.get(k);if(r)return r;const W=windowOf(h,i),u=Math.min(11,72/W.w,72/W.h),[c,q]=mk(W.w*u+6,W.h*u+6,3);q.translate(3,3);const by=new Map();for(const[c,l]of W.area)(by.get(l)||by.set(l,[]).get(l)).push(c);const lit=B.lit[h][i]!==null;for(const[l,cs]of by)for(const p of parts(sorted(cs))){const S=W.sheets.filter(s=>s.where.has(p[0])).map(s=>s.sorts),s=W.feud&&S[0]&&S[0].length>1?'r':S.length>1?MIXED[S.sort().join('')]:S[0];if(lit)pour(q,p,s,u);else{trace(q,outline(p),u);q.fillStyle=mixc('#262b38',GLASS[s][1],k.endsWith('o')?.3:0);q.fill()}leads(q,outline(p),u,1.4,lit?LEAD:'#0f1118',gold(h,i)&&TOWN[h].w[i].cuts?GOLD:'#4a5060')}
@@ -603,7 +603,7 @@ const win=()=>{spot=null;G.won=true;sel=line=lampA=null;wonT=0;if(G.extra){const
 /* ---------- buttons. Cards take the bench's place, and nothing on them scrolls */
 const keysEl=document.getElementById('keys'),snd=document.getElementById('snd');snd.addEventListener('click',()=>setMute(!B.mute));
 const btn=(x,y,w,h,label,act,o)=>btns.push({x,y,w,h,label,act,...o});
-const syncKeys=()=>{keysEl.textContent='';for(const b of btns){if(b.k==='sound'){snd.style.cssText=`left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`;snd.setAttribute('aria-label',b.label);continue}const e=document.createElement('button');e.textContent=b.label;e.setAttribute('aria-label',b.label);e.style.cssText=`left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`;e.addEventListener('click',()=>b.act());keysEl.appendChild(e)}};
+const syncKeys=()=>{keysEl.textContent='';for(const b of btns){if(b.k==='sound'){snd.style.cssText=`left:${b.x*zoom}px;top:${b.y*zoom}px;width:${b.w*zoom}px;height:${b.h*zoom}px`;snd.setAttribute('aria-label',b.label);continue}const e=document.createElement('button');e.textContent=b.label;e.setAttribute('aria-label',b.label);e.style.cssText=`left:${b.x*zoom}px;top:${b.y*zoom}px;width:${b.w*zoom}px;height:${b.h*zoom}px`;e.addEventListener('click',()=>b.act());keysEl.appendChild(e)}};
 const cardButtons=()=>{btns=[];const y=T0+6;if(mode!=='end')btn(8,y,48,46,mode==='town'?'Back':'The town and its tower',()=>mode==='town'?leaveTown():goTown(),{k:'tower'});btn(W0-54,y,46,46,B.mute?'Sound is off':'Sound is on',()=>setMute(!B.mute),{k:'sound'});
  if(mode==='play'){btn(W0-104,y,46,46,'A place to look at',lamp,{k:'lamp'});btn(W0-154,y,46,46,'Take back',doUndo,{k:'undo'})}
  if(mode==='card'){const z=Z.bench,gap=8,low=z.h<170,talkH=low?0:clamp(z.h*.2,34,54),rose=canRose(home),side=rose&&z.h<250,cw=(z.w-gap*(side?4:3))/(side?5.2:4),bh=rose&&!side?52:0,ch=Math.min((z.h-talkH-gap*2-(bh?bh+gap:0))/2,cw*1.12),y0=z.y+talkH+Math.max(0,(z.h-talkH-ch*2-gap-(bh?bh+gap:0))/2);
@@ -612,7 +612,7 @@ const cardButtons=()=>{btns=[];const y=T0+6;if(mode!=='end')btn(8,y,48,46,mode==
  if(mode==='nightcard'){const z=Z.bench,y=z.y+z.h*.5-10,w=Math.min(190,(z.w-12)/2);btn(z.x+z.w/2-w-6,y,w,60,G.extra==='night'?'Another window':'Break it again',()=>{SND.go();G.extra==='night'?nightly():mineAgain(cur)},{k:'on',t:G.extra==='night'?'Another one':'Break it again'});btn(z.x+z.w/2+6,y,w,60,'Back to the town',()=>{SND.go();goTown()},{k:'on2',t:'To the town'})}
  if(mode==='make')makeButtons();
  if(mode==='rosecard'){const z=Z.bench,n=B.rose.length;btn(z.x+z.w/2-110,z.y+z.h*.5-10,220,60,n<8?'To the next house':'Look',()=>{SND.go();if(n<8){goTown()}else startEnd()},{k:'on'})}
- if(mode==='town')TOWN.forEach((_,h)=>{const p=houseAt(h);btn(p.x-p.w/2,p.y-p.h,p.w,p.h,TITLES[h]+(openTo(h)?'':', still dark'),()=>{if(!openTo(h)){SND.shut();shut=.4;shutH=h;return}SND.go();visit(h)},{k:'house',h})});
+ if(mode==='town')TOWN.forEach((_,h)=>{const p=houseAt(h);btn(p.x-p.w/2,p.y-p.h,p.w,p.h,TITLES[h]+(openTo(h)?'':', still dark'),()=>{if(!openTo(h)){SND.shut();shut=.4;shutH=h;return}SND.go();visit(h)},{k:'house',n:h})});
  if(mode==='town'){const h=B.rose.length;if(h<8&&canRose(h)){const r=roseAt();btn(r.x-r.r,r.y-r.r,r.r*2,r.r*2,'Up to the round window',()=>{SND.go();enter(8,0)},{k:'eye'})}}
  if(mode==='town'){const r=roseAt();if(B.rose.length>0){const d=doorAt();btn(d.x-d.w/2,d.y-d.h,d.w,d.h,'Your own workshop',()=>{SND.go();goMake()},{k:'door'})}if(B.rose.length>7)btn(r.x-r.r,r.y-r.r,r.r*2,r.r*2,'A new window for the tower',()=>{SND.go();nightly()},{k:'eye'})}
  syncKeys()};
@@ -652,14 +652,14 @@ const endOver=()=>{if(endT>7){mode='town';townT=9;cardButtons()}};
 let P=null;const now=()=>performance.now();
 const hitPane=(x,y)=>{let best=null,bd=1e9;for(const p of spares(G)){if(flying.has(p.id))continue;const d=disp.get(p.id);if(!d)continue;const b=bounds(p.c),k=p.ang&3,w=(k===2?b.h:k&1?(b.w+b.h)*.7:b.w)*d.s/2,h=(k===2?b.w:k&1?(b.w+b.h)*.7:b.h)*d.s/2,ex=Math.max(0,Math.abs(x-d.x)-w),ey=Math.max(0,Math.abs(y-d.y)-h);const e=Math.hypot(ex,ey)+(p===sel?-4:0);if(e<16&&e<bd){bd=e;best=p}}return best};
 const hitBtn=(x,y)=>btns.find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h);
-const down=e=>{M.k=spot=null;if(P||e.button>0||e.target!==cv)return;wake();const x=e.clientX,y=e.clientY;P={id:e.pointerId,x,y,t:now(),sel,line,lx:x};try{cv.setPointerCapture(e.pointerId)}catch(z){}idle=0;hint=null;
+const down=e=>{M.k=spot=null;if(P||e.button>0||e.target!==cv)return;wake();const x=e.clientX/zoom,y=e.clientY/zoom;P={id:e.pointerId,x,y,t:now(),sel,line,lx:x};try{cv.setPointerCapture(e.pointerId)}catch(z){}idle=0;hint=null;
  const b=hitBtn(x,y);if(b){P.b=b;return}if(mode!=='play'||G.won)return;if(brew)return;const p=hitPane(x,y);if(p){P.p=p;P.was=sel===p;if(!P.was)choose(p)}};
 const back=()=>{if(!P)return;if(mode==='play'&&!G.won){sel=P.sel&&!P.sel.at&&G.panes.includes(P.sel)?P.sel:null;line=P.line&&P.line.p===sel?P.line:null}P=null};
-const moved=e=>{if(!P||e.pointerId!==P.id)return;const x=e.clientX,dx=x-P.x,dy=e.clientY-P.y;if(!P.slid){if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)&&now()-P.t<250){back();return}if(Math.abs(dy)>16&&Math.abs(dy)>Math.abs(dx)){P.far=1}
+const moved=e=>{if(!P||e.pointerId!==P.id)return;const x=e.clientX/zoom,dx=x-P.x,dy=e.clientY/zoom-P.y;if(!P.slid){if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)&&now()-P.t<250){back();return}if(Math.abs(dy)>16&&Math.abs(dy)>Math.abs(dx)){P.far=1}
    if(Math.abs(dx)>9&&Math.abs(dx)>=Math.abs(dy)&&!P.b){if(mode==='make'){P.slid=1;makeStroke(P.x,x,P.y);return}if(mode!=='play'||G.won||!sel)return;if(home===0&&cur<2&&!B.seen.cut)return;P.slid=1;P.lx=x;/* too narrow to cut this way: it turns by itself */for(let i=0;i<4&&!linesOf(sel).length;i++)turn(G,sel);const d=disp.get(sel.id);P.on=Math.abs(P.x-d.x)<dim(sel)[0]*d.s*.75&&Math.abs(P.y-d.y)<dim(sel)[0]*d.s*.75;P.base=line&&line.p===sel?d.x+line.L[line.i].x*d.s:d.x}}
  if(P.slid&&mode==='make'){makeStroke(P.lx,x,P.y);P.lx=x;return}
  if(P.slid&&sel){aim(P.on?x:P.base+(x-P.lx))}};
-const up=e=>{if(!P||e.pointerId!==P.id)return;const q=P;P=null;if(q.slid||q.far)return;if(q.b){if(q.many)return;const b=hitBtn(e.clientX,e.clientY);if(b===q.b||b&&b.label===q.b.label)b.act();return}
+const up=e=>{if(!P||e.pointerId!==P.id)return;const q=P;P=null;if(q.slid||q.far)return;if(q.b){if(q.many)return;const b=hitBtn(e.clientX/zoom,e.clientY/zoom);if(b===q.b||b&&b.label===q.b.label)b.act();return}
  if(mode==='end'){endOver();return}
  if(mode==='make'){makeTap(q.x,q.y);return}
  if(mode==='play'&&G.won){if(wonT>.5)wonT=Math.max(wonT,99);return}if(mode!=='play')return;
