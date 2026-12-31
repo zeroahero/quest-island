@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 Where it stands on 31 December 2026: finished by its builder, with new controls that never use a stroke up or down. Replayed by the bots to the ending. The outside review comes next.
 
@@ -20,8 +20,9 @@ Brave rag dolls test your silly inventions.
 ## Who has looked at it
 
 - Three Gemini reviewers, first round on 31 December: one played, one read all the code, one looked at the pictures and screens. 18 findings. 16 were real and are fixed, one could not be seen here (first tap on Build after a throw ignored: 12 of 12 taps worked) and one was half fixed (a banner may still cover a speech bubble for a moment). They did not get past the first room by playing.
+- The same three looked again the same day, this time in all eight rooms. The code reader found nothing more. The other two confirmed the fixes, traced the Build tap to their own test browser, and reported five small things, all fixed since: the first tap on a volunteer's shoes, no way to start the Grand Demonstration from the hall, a list opening behind a card, and two of looks. Those last fixes were checked by the builder only. Nobody outside played acts 2 to 5.
 - The builder and the builder's bots:
-- A bot played the page itself through its touch handling and its buttons, on a sped-up clock, from a new save past the ending: once at 390 x 844 (19.9 minutes to the ending, 3 reloads) and once at 1280 x 800 (18.5 minutes, 4 reloads). No page errors. The bot does not see: it knows where things are.
+- A bot played the page itself through its touch handling and its buttons, on a sped-up clock, from a new save past the ending: on the final rules at 390 x 844, and on the version just before the last small fixes at 390 x 844 (ending at 21.9 minutes) and 1280 x 800 (25.1 minutes). Each run was reloaded 3 or 4 times. No page errors. The bot does not see: it knows where things are.
 - Bots on the rules alone, six full games: average 23 and 30 minutes to the ending, skilled 27 and 28, careless 30 and 37. All six reached it. Longest wait between rewards: 2.0 minutes. Bots do not stop to read, so people will be slower.
 - Real touches in a copy of the feed, on a phone size: a swipe up left the game from a doll, a doll held up high, held empty wall, open Orders, open Crew, and building (on an invention and on the tiles). Nothing stayed held afterwards.
 - Every page of every list and every card was measured at 360 x 640 and 390 x 844 with pretend phone edges, and at 1280 x 800: all of it fits without scrolling.
