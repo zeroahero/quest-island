@@ -1,0 +1,13 @@
+{
+ "name": "game-17",
+ "round": 3,
+ "made": "2026-12-31T12:11:23Z",
+ "reviewers": [
+  "break-game22",
+  "code-game22",
+  "visual-game22"
+ ],
+ "note": "First review of this game, Rooms for Nobody. There is no earlier version: leave base/ and change.diff aside.",
+ "sent": "16715a43ca1c74004cdf6882619edf12e5af3f907f1c91dcd42137ec5f037d14",
+ "changed_but_not_text": []
+}
