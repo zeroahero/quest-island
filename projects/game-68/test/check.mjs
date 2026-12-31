@@ -16,4 +16,5 @@ for(let i=0;i<6;i++){const p=wash(i,i,3,6,.7,1);ok(R.PLACES[i].n+' can be washed
 {const p=wash(0,0,2,6,.8,0,{safe:true});ok('the first pan loses nothing',p.lostN===0)}
 {const a=wash(1,1,5,6,.7,1),b=wash(1,1,5,6,.7,1);ok('the same hand gives the same pan',a.t===b.t&&a.g.length===b.g.length)}
 {const p=R.makePan({place:0,pan:0,seed:4,item:'ring'});ok('a lost thing is really in the pan',p.g.some(q=>q.item==='ring'))}
+{const c=[0,1,2,3,4,5].map(i=>{let v=0;for(let j=1;j<7;j++){const p=wash(1,i,j,6,.65);v+=p.g.filter(q=>R.isGold(q.k)).length}return v/6});ok('every pan brings home more than the one before',c.every((v,i)=>!i||v>c[i-1]),c.map(v=>v.toFixed(0)).join(' '))}
 process.exit(bad?1:0);
