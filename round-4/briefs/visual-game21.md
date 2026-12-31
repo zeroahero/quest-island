@@ -1,0 +1,5 @@
+You looked at Terribly Overdue before and reported eight things. The game was changed since. Look at it again on a phone (390 x 844) and a laptop (1280 x 800), with the new pictures, and check your own findings one by one: is each gone, and does anything new look wrong?
+
+What we did: callouts keep below the junction signs and no longer double; the tab says "Bookmarks" on one line; a laptop shows keys low on the carpet, not a hand; sign words fit their board; the hand is hidden while the run is held, and a button leaves the round; a pale veil and fewer lamps behind the top row; a pill behind the helpers; the ending keeps everybody inside the picture, the librarian has legs, and the button says "Go on". The hand now says Tap, Hold or Slide, and a ring fills for Hold.
+
+Report each remaining or new fault with its picture, where on the picture it is, and what it does to the player. Rank them, worst first, and say it plainly if you find nothing. Say which screens you saw and which you did not.
