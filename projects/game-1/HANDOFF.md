@@ -4,9 +4,9 @@ READY
 
 Topple crystal spires, carry the crumbs home and raise one little moon.
 
-**How it plays:** tap as a ring meets a circle to topple crystal spires into each other, pick up the glowing crumbs, leave before the fog, steer and hop home past rivals, then feed the moon.
+**How it plays:** tap as a ring meets a circle to topple crystal spires into each other (gold rings show what will fall with it), pick up the glowing crumbs, leave before the fog, steer and hop home past rivals, then feed the moon what it wishes for. One moonling comes along and helps.
 
-**In it:** 10 places with a keeper each, 30 moonlings, 7 upgrades, 10 hammers, 5 mounts, 8 traits, badges, an ending and a new-moon restart.
+**In it:** 10 places with their own scenery and weather, each with a keeper that has its own trick and wakes up kind, 6 ways the spires can stand, 30 moonlings of which one comes along, the moon's wishes, a souvenir from every keeper, 7 upgrades, 10 hammers, 5 mounts, 8 traits, badges, an ending and a new-moon restart.
 
 ## Run it and test it
 
@@ -21,13 +21,23 @@ Topple crystal spires, carry the crumbs home and raise one little moon.
 - The builder's bot played the whole game from a new save through the ending into a second moon, with every panel opened and reloads at twelve kinds of moment. Two full replays after the last fix found nothing.
 - The reviewers themselves did not reach places 5 to 10 or the later keepers.
 
+- On 1 Jan 2027 it got places, keeper tricks, long falls with a forecast, a moonling that comes along and wishes (see the next part). One reviewer looked at that twice. A bot played the real page from new and from late saves, and the rules alone played whole games: about 65 to 80 minutes to the ending.
+
 Nobody has played it on a real phone or listened to its sound yet. Please do both before it goes live.
 
 ## What is still weak or broken
 
 - Never timed or played on a real phone, and nobody has judged the sound by ear.
 - Home is the heaviest screen: with all 30 moonlings, about 60 ms a frame at full sharpness on a busy computer without graphics help, 27 ms at the lowest. A slow device lowers its own sharpness, then home paints every other frame.
-- Skilled players reach the ending in under 40 minutes and rarely lose to keepers they are ready for. Careless players can wait about 10 minutes between late upgrades.
+- Players rarely lose to keepers they are ready for.
+
+## What came on 1 Jan 2027, and where it is
+- Places: `PROP`, `prop`, `edges`, `tile`, `weather`, `gate`. The soft dark corners are a page layer, `#vg`, because painting them was slow.
+- Keepers: `BODY` and `keeper()` draw them, `KTIP` says the trick, `keeperBlow` and `keeperTrick` do it, `KBYE` is what they say when they wake up. One sleeps at the back of each grove.
+- Falls: `STANDS` and `stand`, `weight` and `under` decide what a falling spire takes along. `foresee` runs the same sums ahead of time for the gold rings: change one and change the other.
+- Moonling along: `FRIENDS` (text and strength), `pal(M,flavor)` in the rules, `M.pal`. Wishes: `WISH`, `newWish`, `M.wish`, worth `T.wish` of a level.
+- Also `GIFTS` (souvenirs in the yard), `face` (keeper portraits), `view` (picture of a new place), `under2` (tune under the combo), `KEYS`.
+- New fields in the save: `pal`, `pn` (its first hello is still to come), `wish`, `fm`, `stats.wishes`. Old saves get them from `sane()`.
 
 ## What must not change
 
