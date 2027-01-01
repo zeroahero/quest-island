@@ -12,7 +12,7 @@ Obey the captain. Not the parrot.
 
 Game number 55. Place 45 in the feed.
 
-- Made on the branch [`game-55`](https://github.com/zeroahero/quest-island/tree/game-55/projects/game-55), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `de78f1d`.
+- Made on the branch [`game-55`](https://github.com/zeroahero/quest-island/tree/game-55/projects/game-55), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
 
 [All games](../INDEX.md)
