@@ -34,7 +34,7 @@ export default ({open,assert,shot,real,step,phone})=>{let x;
   const C=X.start(book(3)).clams[0],S=out(book(3),C.x,Array(8).fill('spoon'));S.clams[0].o=-S.t;S.goal={k:'clam',i:0,x:C.x};run(S,2);assert.equal(S.clams[0].got,0);assert.equal(saw(S,'full').length,1);
   for(let i=0;i<40;i++)assert(!X.start(book(5,{kind:'fish',seed:i*71+2})).things.some(q=>q.id==='fish'&&q.h),'no fish up a mast');
   const F=out(book(3,{kind:'fish'}),800,[],14.1);run(F,6,S=>{S.run=1});assert(F.saved>0);assert.equal(saw(F,'birds').length,1,'the birds say it once');
-  const B=book(4),O=X.start(B).octo,T=out(B,O.x,['bear']);T.goal={k:'octo',x:O.x};run(T,.2);assert.deepEqual([...T.me.stack],['bear'],'there is a moment to take it back');assert(T.me.act)},
+  const B=book(4),O=X.start(B).octo,T=out(B,O.x,['bear']);T.goal={k:'octo',x:O.x};run(T,.2);assert.deepEqual([...T.me.stack],['bear'],'there is a moment to take it back');assert(T.me.act);T.goal={k:'octo',x:O.x};run(T,2);assert.equal(saw(T,'octo').length,1,'two quick taps swap once')},
  // blowholes throw you on and never into the trench. A clam nips. The octopus always gives something
  async things(){let fly=0,clam=0,octo=0;for(let n=2;n<8;n++)for(let i=0;i<24;i++){const B=book(n,{seed:i*53+9,tide:9+i}),S0=X.start(B);
    for(const v of S0.vents)for(const d of[1,-1]){const S=out(plain(B),v.x,['bear'],40);const V=S.vents.find(q=>Math.abs(q.x-v.x)<1);if(!V)continue;S.vents=[V];V.o=X.VENT-.02-S.t%X.VENT;S.me.dir=d;run(S,2.5);assert.equal(saw(S,'fly').length,1);assert(Math.abs(S.me.x-v.x)>60);assert(!(S.n>5&&S.me.x>X.TR[0]&&S.me.x<X.TR[1]),'not in the trench');assert.deepEqual([...S.me.stack],['bear']);fly++}
