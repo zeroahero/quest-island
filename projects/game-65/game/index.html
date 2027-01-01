@@ -256,13 +256,13 @@ function land(S,k,side,again){const p=S.p,f=S.f,m=S.m,w=S.wait;if(S.batch)return
   if(k==='light'&&!again){f.kn=f.kn&&side===f.ks?1:f.kn+1;f.ks=side}const n=f.kn,kn=1+(.055+m.kn)*Math.min(n-1,7);let add=0;
   if(k==='heavy'){if(n>=3){const q=Math.min(n,10);add=q*q*.5*m.fold*(1+m.kn*5);S.st.knead++;say(S,'kneaded',{n,side})}f.kn=0}else if(n>1)say(S,'knead',{n,side});
   hurt(S,d*1.15*(k==='light'?kn:1)+add,k==='heavy'||n>=4,side,'open',big);if(f.st==='open'&&f.hits>=8){f.t=Math.max(f.t,f.T-(f.kn>=4&&!m.twice?1.15:.12));f.hits=0}
-  if(w&&w.k==='hot'&&k==='heavy'){S.know.hot=1;S.wait=null;return}if(w&&w.k==='knead'){if(w.want!=='heavy'){w.side=-side;w.t=0;if(f.kn>=6){w.want='heavy';w.side=0;w.no=0}}else{S.know.knead=1;S.wait=null;f.t=0;f.T=1.2}}if(w&&(w.k==='tap'||w.k==='heavy'&&k==='heavy'))step1(S,k);return}
+  if(w&&w.k==='hot'&&k==='heavy'){S.know.hot=1;S.wait=null;return}if(w&&w.k==='knead'){if(w.want!=='heavy'){w.side=-side;w.t=0;if(f.kn>=6){w.want='heavy';w.side=0;w.no=w.all=0}else if((w.hits=(w.hits||0)+1)>12)unwait(S)}else{S.know.knead=1;S.wait=null;f.t=0;f.T=1.2}}if(w&&(w.k==='tap'||w.k==='heavy'&&k==='heavy'))step1(S,k);return}
  if(f.st==='wind'&&k==='heavy'&&f.k==='jab'){hurt(S,d,true,side,'hit',big);if(f.st==='wind')opens(S,.55);return}
  hurt(S,d*(f.st==='wind'?.4:1),k==='heavy',side,'hit',big)}
 function heat(S,n){const p=S.p,b=p.heat;p.heat=clamp(b+n*S.m.heat,0,100);if(b<100&&p.heat>=100)say(S,'hot')}
 function hurt(S,d,flat,side,how,big){const f=S.f,p=S.p;
  if(f.crust&&is(S,'crust')){if(flat){f.crust=0;f.crT=0;d+=4;say(S,'crack',{side})}else{d*=.35;say(S,'tock',{side})}}
- if(big){p.heat=Math.min(60,S.m.again);S.cast=S.rec;S.st.cast++;say(S,'big',{side,rec:S.rec})}
+ if(big){p.heat=Math.min(60,S.m.again);S.cast=S.rec;S.st.cast++;if(S.lend)S.know.hot=1;say(S,'big',{side,rec:S.rec})}
  f.hp-=d;S.st.hit+=d;if(how==='burn'){f.sT=0}else if(flat){f.soft=0;f.dents.length=0}else{f.soft+=d*.72;f.sT=0;f.dents.push({side,y:S.r(),t:0});if(f.dents.length>7)f.dents.shift()}
  if(how!=='burn'&&how!=='thorn')heat(S,how==='open'&&f.kn&&!big?1.6+(f.kn>=4?1:0):flat?5:1.6);say(S,'hit',{side,flat,d,how,big});
  if(S.first&&f.hp<8&&S.lesson<6)f.hp=8;
@@ -347,7 +347,7 @@ function step(S){if(S.batch)return stepBatch(S);let dt=STEP;const p=S.p,f=S.f,m=
  /* down on the floor: tap to get up */
  if(p.need){p.cnt+=dt;const n=Math.floor(p.cnt);if(n!==p.lastN&&n>0){p.lastN=n;say(S,'count',{n})}if(p.taps>=p.need){p.need=0;p.lastN=0;p.hp=Math.min(p.max,(p.downs===1?66:52)+m.up);p.breath=100;p.guard=100;f.st='idle';f.t=0;f.T=1.1;say(S,'up')}else if(p.cnt>10){S.over='lost';S.how='count';S.ph='over';S.pt=0;say(S,'over',{won:false})}return}
  if(S.first&&S.lesson<6&&lesson(S))return;
- if(S.wait){const w=S.wait;if((w.k==='knead'||w.k==='hot')&&!p.held&&!p.act&&(w.t=(w.t||0)+dt)>9)unwait(S);return}
+ if(S.wait){const w=S.wait;if(w.k==='knead'||w.k==='hot'){w.all=(w.all||0)+dt;if(!p.held&&!p.act&&(w.t=(w.t||0)+dt)>9||w.all>13&&!p.ready)unwait(S)}return}
  /* on the night shift nobody can be kept waiting */
  if(S.shift&&(S.age+=dt)>S.sour){S.sour+=12;f.sp*=1.08;f.dmg*=1.2;say(S,'sour')}
  /* dents rise again, crust comes back */
@@ -825,7 +825,7 @@ function save(){keep(B,cur);try{localStorage.setItem(KEY,JSON.stringify(B))}catc
 const playing=()=>!hidden&&!frozen&&!page;
 function start(i,extra,o={}){keep(B,cur);fin=null;shut();result=null;overT=0;frozen=false;seed=seed*31+7|0;layout();curMitt=B.mitt;cloth=B.cloth;if(o.p!=null)cur=batch(B,{seed,p:o.p,shift:o.shift});else cur=bout(B,{i,extra,seed,old:o.old,shift:o.shift});if(cur.shift){const n={};for(const k of B.run.top)n[k]=(n[k]||0)+1;cur.top=Object.entries(n)}again={i:cur.i,extra,o};props=[];A=newA();bits=[];pops=[];combo=0;ptr=null;HB.f=HB.p=HB.b=1;setCrowd(B,cur);mNext=0;M.fall=0}
 const START=()=>{if(B.at>=FOES.length&&!B.end){B.at=FOES.length;theEnd();return}if(B.end){start(null,B.n+1);frozen=true;if(news())onward();return}start(B.at);if(!cur.first)frozen=true;if(B.due||news())onward()};
-const redo=()=>start(again.i,again.extra,again.o),news=()=>learned(B).length>B.recn||B.got<TRACK.length&&total(B)>=TRACK[B.got][0]||B.at>=4&&!B.know.night||B.brk>0;
+const redo=()=>start(again.i,again.extra,again.o),news=()=>learned(B).length>B.recn||B.got<TRACK.length&&total(B)>=TRACK[B.got][0]||B.at>=5&&!B.know.night||B.brk>0;
 const at=(s,h=-90)=>[V.cx+A.x*V.z+s*36*V.z,V.by+h*V.z];
 const WORDS={snap:['just in time','not today','missed me','too slow'],counter:['POF!','sit down','oh no you don\'t','WHOMP'],heavy:['pof','thud','whump','splat']};let wn=0,foldT=-1;const some=k=>WORDS[k][wn++%WORDS[k].length];
 function heard(S){for(const e of S.ev){const s=e.side||0,[x,y]=at(s||0),z=V.z;switch(e.e){
@@ -872,12 +872,12 @@ const night=()=>cur&&(cur.shift||cur.batch&&cur.batch.shift),waits=()=>{const n=
 $('wait').append(btn('Drawer',()=>drawer(rest)),btn('Shelf',()=>shelfPage(rest)));{const b=btn('Night shift',()=>{if(night()){start(null,B.end?B.n+1:undefined);frozen=true}else nightPage(rest)});b.id='shiftB';$('wait').append(b)}
 function nav(back,night=true){const n=night&&B.at>=4;return put(el('nav',n?'three':''),btn('Drawer',()=>drawer(back)),btn('Shelf',()=>shelfPage(back)),n&&btn('Night shift',()=>nightPage(back)))}
 /* what comes after a card: first what was won, then the break, then whoever is next */
-const onward=()=>{if(B.due)return gift();if(learned(B).length>B.recn)return recipe();if(B.at>=4&&!B.know.night)return nightPage(null);const l=grant(B);if(l.length){save();return prize(l)}if(B.brk)return breakCard();if(B.end)start(null,B.n+1);else start(Math.min(B.at,FOES.length-1))};
+const onward=()=>{if(B.due)return gift();if(learned(B).length>B.recn)return recipe();if(B.at>=5&&!B.know.night)return nightPage(null);const l=grant(B);if(l.length){save();return prize(l)}if(B.brk)return breakCard();if(B.end)start(null,B.n+1);else start(Math.min(B.at,FOES.length-1))};
 /* how far it is to the next thing the small loaves are good for */
 function track(before){const t=total(B),i=TRACK.findIndex(q=>t<q[0]||q[0]>before&&t>=q[0]),q=TRACK[i<0?TRACK.length-1:i],lo=i>0?TRACK[i-1][0]:0,d=el('div','track'),k=n=>clamp((n-lo)/(q[0]-lo),.02,1)*100+'%',bar=el('div','line'),f=el('i');f.style.width=k(before);put(bar,f);setTimeout(()=>{f.style.width=k(t)},450);return put(d,picI(q[1],34),put(el('div'),bar,el('span','',i<0?t+' small loaves. Nothing left to win with them.':Math.min(t,q[0])+' of '+q[0]+' small loaves: '+PRIZE[q[1]].n.toLowerCase())))}
 function ended(){const S=cur,r=result,F=S.F;if(r.end){theEnd();return}if(r.batch)return bunCard(r);if(S.shift)return!r.won?nightOver(r):r.dawn?dawnCard(r):nextTopping();
  if(!r.won){open('lost',c=>{put(c,picOf(F.id,short()?66:96),el('h2','',S.how==='points'?F.n+', on points':S.how==='count'?'You stayed down':'Knocked flat'),el('p','tell',F.id==='mother'?'She borrows from everybody. Look at the label on the jar.':F.tell),!S.old&&S.extra==null&&el('p','sub','They will be a little gentler now.'),btn('Again',redo,'main'),S.old&&btn('Somebody else',onward),nav(ended))});return}
- const pend=TRACK.slice(B.got).filter(q=>total(B)>=q[0]),won=pend.length===1&&CLOTH.includes(pend[0][1])&&S.extra==null?grant(B)[0]:null,on=won&&B.cloth==='plain';if(on)B.cloth=cloth=won;if(won)save();
+ const pend=TRACK.slice(B.got).filter(q=>total(B)>=q[0]),won=pend.length===1&&CLOTH.includes(pend[0][1])&&S.extra==null?grant(B)[0]:r.won2||null,on=r.on||won&&B.cloth==='plain';r.won2=won;r.on=on;if(on)B.cloth=cloth=won;if(won)save();
  open('end',c=>{put(c,bake(F.id,short()?76:S.extra!=null?118:104),el('h2','',(S.old?'Day-old ':'')+F.n+(S.how==='points'?', on points':(F.id==='halves'?' are':' is')+(S.old?' toast':' in the oven'))),el('p','sub',S.extra!=null?B.n+(B.n===1?' night':' nights')+' since the shop opened.':S.old?(r.fresh&8?'A golden loaf for the shelf.':'The golden loaf was yours already.'):F.say),S.old?pic(()=>{g.translate(40,34);g.scale(1.7,1.7);loafIcon('#ffc93c');ink(()=>star4(15,-11,8,.3),P.W,2,P.D,0)},80,64):marks(r.marks,r.fresh,S.extra==null),S.extra==null&&(won?put(el('div','track'),picI(won,34),put(el('div'),el('b','',PRIZE[won].n),el('span','','For '+total(B)+' small loaves. '+(on?'Your mitts are wearing it.':'It is in the drawer.')))):track(r.before)),btn(r.gift?'What\'s this?':S.extra!=null?'Another night':'Next',onward,'main'),nav(ended))})}
 /* ---- what was won */
 const grid=(l,f,h)=>{const d=el('div','won');for(const k of l)put(d,picI(k,h));return d};
