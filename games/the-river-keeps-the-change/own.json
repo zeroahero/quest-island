@@ -4,6 +4,6 @@
  "about": "Wash the sand away and keep the gold",
  "order": 69,
  "color": "#0f3b4a",
- "card": "The River Keeps the Change: gold panning in enamel. How it is played: slide sideways to rock the pan, so the wave takes the sand over the rim and the gold sinks; tap to knock on it; hold on the bank to dig and let go just above the rock. Seven places up a river, six pans, 31 lost things.",
+ "card": "The River Keeps the Change: gold panning in enamel. How it is played: slide sideways to rock the pan, so the wave takes the sand over the rim and the gold sinks; tap to knock on it; hold on the bank to dig and let go just above the rock. Look at the bank first: lost things, a seam of gold, shells or a frog can be seen in it. Sometimes a fish leaps over the pan: knock while it is above, and it drops some gold. Gold buys pans, shovels and gifts for the people on the river. Seven places, seven pans, 31 lost things, 14 gifts.",
  "uses": ["save","setMute","B","panel","told"]
 }
