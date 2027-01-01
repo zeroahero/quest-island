@@ -6,7 +6,18 @@ Fetch what the sea left. Then run.
 
 **How it plays:** slide sideways (or hold on one side) to run, tap a thing to fetch it, tap yourself to put down the last thing you picked up. Putting something down is also how it is used. Keys: left and right, Space (fetch), Up (climb), Down (put down), Enter, Esc, M for sound.
 
-**In it:** 7 stretches with a rule of their own, 60 finds, 6 great heavy ones, 6 kinds of tide, 5 kinds of refuge, 7 finds with a use, 10 pieces for the beach house, 3 helpers to buy, 6 levels each of boots and straps, folk and rivals all played by the computer, an ending, and a random kind of tide each time after it.
+**In it:** 7 stretches with a rule of their own, 64 finds, 6 great heavy ones, 8 kinds of tide, 5 kinds of refuge, 7 finds with a use, 10 pieces for the beach house, 3 helpers to buy, 6 levels each of boots and straps, 9 sets with a lasting present each, 9 hats, 8 letters from the sea, folk and rivals all played by the computer, an ending, and a random kind of tide each time after it.
+
+## Second round of work (January 2027)
+
+- **Nan's wish**: a find she would like, always lying out there somewhere. It pays double and then she thinks of something else.
+- **Sets** (`SETS`): bring home every find of one and somebody turns up with a present that stays (`has(B,'tea')` and so on).
+- **Tips** (`S.tip`, `B.tips`): a big armful, by a whisker, a wish, a set, fish, riding the wave. Added to the money in `sell`, once.
+- **The wave as a ride**: caught with a plank or a door, phase `surf`. `S.run` leans, the meter shows how the board lies. Great heavy things slide off as it starts, or a plank would be the whole game. Whatever was held before the ride does not count: it waits for a fresh press.
+- **On the sand**: blowholes (`vents`) throw you along, a clam opens and shuts, an octopus swaps the top thing, a letterbox for the set of letters.
+- **Two kinds of tide**: fish (run through them and the sea waits longer) and frozen (slippery).
+- **A look at the sea bed**: `BEDS` in front, `MIDS` further off, cobbles on Low Street, tiles by the plug, weather far away for each kind of tide. None of it can be touched.
+- An older save opens as it is. What it had found counts as brought home.
 
 ## Run it and test it
 
@@ -35,7 +46,7 @@ Twelve whole games by each kind of simulated player, every one reached the endin
 | Timid, home far too early | 40 to 125 minutes | 46 seconds |
 | Greedy, always too late | 30 to 167 minutes | 51 seconds |
 
-These bots know every rule from the start. Real people should take longer.
+These bots know every rule from the start. Real people should take longer. That table is from the first round. After the second, with other bots and 10 seconds between tides: a good player 18 to 23 minutes (19 to 20 before), a fair one 20 to 27, a careless one 22 to 26. A very timid one now gets there too, in 69 to 82; before, never. At the ending they have 1 to 9 of the 9 sets.
 
 ## What is still weak or broken
 
@@ -48,7 +59,7 @@ These bots know every rule from the start. Real people should take longer.
 ## What must not change
 
 - The save key, `v: 1`, the ids of finds, and the order of the great heavy ones: saves refer to them.
-- Tides are fair: when the sea turns (`S.T`), how fast it comes (`S.V`) and the signs before it (line on the horizon 25 s, birds 14 s, puddles 7 s) are the same every time for the same kind of tide.
+- Tides are fair: when the sea turns (`S.T`), how fast it comes (`S.V`) and the signs before it (line on the horizon 25 s, birds 14 s, puddles 7 s) are the same every time for the same kind of tide. Only rescued fish move the turn, and only later.
 - What is left or lost out there drifts nearer to the shore each tide. That is why the great heavy ones can always be brought home in the end.
 - The humming shell can't be sold or lost. The ending needs it.
 - No up or down input, no scrolling. Long lists are pages.
