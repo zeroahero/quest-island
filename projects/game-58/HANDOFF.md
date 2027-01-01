@@ -11,11 +11,12 @@ A tiny doctor for landscapes that feel ill.
 - **Turnips** are the pay (`finish`): one for a cure, one for each new flower, up to three for a hunch (cured without a mistake and without asking everything: `hunch`, `S.asked`), more from company.
 - **Lost things go home.** `OWNER` says whose each find is. On the map its owner shows a bubble, pale until it is found. A tap gives it back, and it is worn from then on.
 - **Animals** move into a valley at 5, 9 and 13 flowers (`LIFE_AT`, `HOMES`). One comes by in a visit there, once, and tells about one place (`gossip`).
-- **The pedlar** (the turnips, top left): eight hats, and five companions with a small help each, one along at a time (`HATS`, `PALS`, `helped`).
+- **The pedlar** (the turnips, top left): eight hats, and five companions with a small help each, one along at a time (`HATS`, `PALS`, `helped`). After the second cure the pedlar comes by once with a hat for nothing, a choice of two they don't own yet (`pedlarDue`, `newHats`).
 - **The choir** of a finished valley (the music stand): the five places sing, the player sings it back, one note more each time. Afterwards the map hums that tune, and new tunes go on until a mistake.
 - **The clinic**: sixteen small complaints, one tap each. `B.q` keeps the queue over a reload. Full pay once after each cure, half for more rounds.
-- **Runaways**: after every third cure what came out hops about. Three taps catch it. Left alone for a few seconds it is simply home.
-- Four new illnesses in the last three valleys, so that each of them has something new.
+- **Runaways**: after every third cure what came out runs off, each in its own way: hopping, crawling, flying or lying very still (`WAYS`). Three taps catch it. Left alone for a few seconds it is simply home.
+- Four new illnesses in the last three valleys, so that each of them has something new. The first three patients after the pond have different illnesses from one game to the next (`hot` in `call`).
+- When an animal moves in with the last cure of a valley, the map shows it and then walks on (`arrive`). Whatever the player starts meanwhile goes first.
 - After the ending: an easy and a tricky letter (`HARD`), and stars to hang for the moon, seven pictures of five (`SKYPIC`).
 - Whoever is left half-way waits as they were (`B.half`, `park`).
 
@@ -32,6 +33,9 @@ A tiny doctor for landscapes that feel ill.
 - A bot that sends pointer events to the real page, with the clock sped up and 0.2 to 0.4 seconds between taps, reached the ending and went eight patients past it in every run, at 390 x 844, 360 x 640 (50 points taken at the top, 140 at the bottom) and 1280 x 800, and in one run at 1920 x 950. About 20 reloads in each. No page errors. After the fixes the bot did it again at 390 x 844, 360 x 640 and 1920 x 950, and another bot played the whole game at 1280 x 800 with keys alone. A reload on the map opens the visit that was under way; nothing won was lost.
 - Computer windows: 39 kinds of visit, 8 shuffles each, plus the map, casebook and ending were measured at 1024 x 700, 1280 x 800, 1366 x 650, 1440 x 560, 1920 x 950, 2560 x 1300 and 3440 x 1300. Nothing important is cut off, and a visit uses at least 84% of the width. From 1280 x 760 up, everything grows with the window.
 - Real touches in a copy of the feed, at 390 x 844: a swipe up from five places, a swipe down, and a quick stroke out of a hold left the game from the first patient, a visit, the map, the casebook, the gift and the moon's last scenes. A visit was also tried at 360 x 640. Coming back, everything stood as it was; a hold longer than a quarter of a second keeps the sign it had already found.
+- Second round: the same bot, with reloads of its own choosing, went through everything new to the ending and six letters at 390 x 844, 360 x 640, 738 x 870 and 1366 x 768, no errors. It found the one stuck screen there was, a choir left behind in the wrong valley. A second pair of eyes read the code and tried it in a browser three times: 38 findings, all acted on.
+- Drawing time on a slowed-down picture of a phone: a visit takes as long as before, the map is about a fifth quicker.
+- In the app itself, with the pretend Claude: the cases in `games/the-moon-has-a-cough/test.mjs`, and the ones every game gets.
 - 60 shuffles of every patient: each had exactly one explanation. Someone who reasons needs no wrong remedy. Treating whatever looks ill costs about 7 wrong ones a patient, guessing about 14.
 
 ## How long it is
