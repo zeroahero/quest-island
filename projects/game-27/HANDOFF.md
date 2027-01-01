@@ -1,13 +1,25 @@
 READY
 
-Where it stands on 31 December 2026: finished, reviewed from outside once (code and pictures), and mended.
+Where it stands on 1 January 2027: a second, bigger version. Finished, reviewed, mended, and in the feed.
+
+## New in the second version
+
+- **Visitors** (`happen` lays them, `passing` moves them, `doings` and `guests` draw them): washing, dandelions, post swan, train or whale, gull. They hang on the flight's seed, so every try is different. They are only there for the player, like the aunt; the other birds only meet the washing. None of them carries somebody who does nothing (`S.act`).
+- **Ducklings** (`S.ck`): one is lost on every second pond, and on the special days while any are missing. A hard bump, a sheet or being puffed makes it stumble. Home when it is still with you at the pond.
+- **Just so**: a fling within `JUST` (.6 s) of the third feather filling. A ring closes to show when.
+- **Hats** (`HATS`): 6 from duels, 6 from days, 3 for ducklings, 3 for feathers, 6 for corn. Looks only. A new one shows on its own card (`D.res.gifts`), which survives a reload.
+- **Outings** (`S.out`, `flyOut`, `settleOut`): they never touch `D.at`, `D.max`, `D.feathers` or `D.best`. A duel goes by `goalY`: everybody thinks of the next bell. Winning again makes the leader a little better.
+- Saves from before open with everything kept (`mend`, and `remake` for a flight cut off half way). New fields: `hats, wear, chicks, duel, days, seen, thief, wish, just`.
+- The second review found 14 things, all mended: a swan that never let go (now seven seconds, then it says goodbye), corn from a stroke up, washing in the swan's way, ducklings for nothing, pages that did not lay themselves out again in a new window size, low windows, damaged flights that wedged the game, bubbles over what matters, a clearer sign for "just so", and duel cards that say what counts.
+- Duels, by bots: leaving it alone wins none, holding all the time about a quarter, sprinting for each bell nearly all, going too late about half. Grandmother Gale is still the easiest to beat when you go late.
+- Measured against the version before with the same flights: drawing takes the same time, within a tenth.
 
 # After You, Duck (game-27)
 
 ## Run it and test it
 
 - Open `projects/game-27/game/index.html`. Nothing to install.
-- Quick check: `node projects/game-27/test/check.mjs` (also flies fifteen races with the rules alone).
+- Quick check: `node projects/game-27/test/check.mjs` (also flies sixty races with the rules alone).
 - Then by hand: a fresh start at 390 x 844 and at 1280 x 800, a reload in the middle of a flight, the sound button.
 
 ## Who has looked at it
@@ -32,7 +44,7 @@ The builder, with bots and pictures, and an outside reviewer who read the code a
 
 ## What must not change
 
-- The save key and `v: 1`; the ids of ducks, bag things and food; the order of `STAGES`, `DARES` and `CARDS`. Saves refer to them.
+- The save key and `v: 1`; the ids of ducks, bag things and food; the order of `STAGES`, `DARES`, `CARDS`, `CHICKS`, `LEADERS` and `DAYS`; the ids in `HATS`. Saves refer to them.
 - `step()` moves every bird, yours too, by the same air and breath. No rival's `eng` may be above 1.
 - The odds text on the Post page and `PODDS` are the same numbers.
 - No up or down moves and no scrolling pages, or the feed can no longer be left from anywhere.

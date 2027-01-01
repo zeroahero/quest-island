@@ -24,7 +24,7 @@ else {
   };
   const fly = (n, f, seed) => { const S = R.newFlight(n, 0, { trio: ['pip', 'bertha', 'fenn'], seed, trust: .3 }); let k = 0; while (!S.end && k++ < 60 * 400) { R.step(S, f(S)); S.ev.length = 0; } if (!S.end) bad.push('flight ' + (n + 1) + ' never ended'); if (!isFinite(S.B[0].x + S.B[0].y + S.B[0].br)) bad.push('somebody flew to nowhere'); return S; };
   const sum = { never: 0, always: 0, wise: 0 }, N = [2, 7, 12, 17, 21];
-  for (const n of N) for (const [k, f] of Object.entries({ never, always, wise })) sum[k] += fly(n, f, 3 + n).place;
+  for (const n of N) for (const [k, f] of Object.entries({ never, always, wise })) for (let z = 0; z < 4; z++) sum[k] += fly(n, f, 3 + n + z * 50).place / 4;
   for (const k in sum) sum[k] /= N.length;
   console.log('average place', sum); if (!(sum.wise + 2.5 < sum.always && sum.always < sum.never + .1)) bad.push('resting and timing no longer beat holding all the time');
   /* the same flight twice is the same flight */
