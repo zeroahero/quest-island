@@ -42,7 +42,7 @@ const FOES=[
  {id:'pop',n:'Popover Pete',p:3,hp:100,sp:1.06,gap:.95,ph:[['e','jx hy'],['e hx','jx jy hx'],['e m','hx hy','e jx jy']],trick:'puff',say:'Mostly air. Very proud of it.',tell:'When he puffs up, one heavy blow lets it all out.'},
  {id:'bagel',n:'Boyle',p:3,hp:108,sp:1.05,gap:.95,ph:[['s','jx jy'],['s hx','jx s'],['hx s','s - s','jx hy']],say:'Boiled, then baked. Nothing scares him now.',tell:'Both arms wide: don\'t lean. Hit him first.'},
  {id:'calz',n:'Cal Zone',p:3,hp:104,sp:1.08,gap:.9,ph:[['hx','s'],['hx hy','s jx'],['hx s','m hx']],trick:'shut',say:'Folds under pressure. That is how he likes it.',tell:'Shut tight, and only opens to hit.'},
- {id:'pizza',n:'Margherita',p:3,hp:124,sp:1.06,gap:.95,ph:[['hx hy','m'],['hx hx hy','f hx'],['hx hy hx','m f','hx hy hy']],trick:'spin',say:'Spent her youth being thrown in the air.',tell:'Whichever way she spins, there it comes from.'},
+ {id:'pizza',n:'Margherita',p:3,hp:112,sp:.97,gap:1.05,ph:[['hx hy','m'],['hx hx hy','f hx'],['hx hy hx','m f','hx hy hy']],trick:'spin',say:'Spent her youth being thrown in the air.',tell:'Whichever way she spins, there it comes from.'},
  {id:'cros',n:'Croissant',p:4,hp:104,sp:1.04,gap:.9,ph:[['jx jy','hx'],['jx jy jx','hx jy'],['jx jy jx hy','hx jy hx']],trick:'layers',say:'Eighty-one layers. You will meet most of them.',tell:'Lighter each time, and faster.'},
  {id:'chip',n:'Chip',p:4,hp:112,sp:1.08,gap:.9,ph:[['m','jx jy'],['m m','f jx'],['m hx m','f m']],say:'Refuses to be bread.',tell:'Jumps straight at you. Either side will do.'},
  {id:'claire',n:'Miss Claire',p:4,hp:104,sp:1.12,gap:.95,ph:[['b jx','b hx'],['b hx','b jx jy'],['b hx hy','b m','b jx hy']],trick:'bow',say:'An eclair. Beautiful manners, terrible temper.',tell:'She bows to the side she will hit from.'},
@@ -106,7 +106,7 @@ const TOPPING={
  glaze:{n:'Butter glaze',say:'Leaning is easy, and the last instant is longer.',lcoste:.4,snap:.03},
  flakes:{n:'Salt flakes',say:'Dents hardly rise any more.',rise:.4},
  jam:{n:'Jam',say:'A bit of strength back after every bread.',heal:9},
- crust:{n:'A good crust',say:'You can take more, and feel better at once.',hp:16},
+ crust:{n:'A good crust',say:'You can take more, and feel better at once.',hp:12},
  wool:{n:'Thick wool',say:'Your guard holds a lot longer.',grd:.6},
  chili:{n:'Chili',say:'Hitting the swelling arm hurts a third more.',counter:1.35},
  seeds:{n:'Pumpkin seeds',say:'The flame fills a third faster.',heat:1.35},
@@ -120,14 +120,14 @@ const TOPPING={
  powder:{n:'Baking powder',say:'Hit the swelling arm, and the whole dough goes off.',boom:16,r:1},
  poppy:{n:'Poppy seeds',say:'Every fifth light punch counts three times.',five:1,r:1},
  caramel:{n:'Caramel',say:'Every bread begins with the flame half full.',hot:50,r:1},
- moon:{n:'Moon dust',say:'The longer the night, the harder you hit.',pride:.025,r:1}
+ moon:{n:'Moon dust',say:'The longer the night, the harder you hit.',pride:.02,r:1}
 };
 const GIFTS=['quilt','tea','pins','slippers','long','salt','toast','whisks','elbow','hum','hot','glasses','pans','radio','butter','towels','yeast','grudge','broom'];
 const MOD={light:1,heavy:1,gather:1,open:1,counter:1,grd:1,lcost:1,hcost:1,lcoste:1,rise:1,regen:1,heat:1,fold:1};
 /* two toppings that belong together do something more */
-const PAIR=[{n:'Aioli',of:['garlic','chili'],say:'whoever hits you is twice as sorry',thorn:20},{n:'Everything bagel',of:['sesame','poppy'],say:'the punches that count three times come sooner',five:2},{n:'Butterscotch',of:['caramel','sugar'],say:'a special blow leaves the flame half full',again:50},{n:'Tea and cake',of:['honey','lemon'],say:'last-instant answers give twice the strength',sip:4},{n:'Flapjack',of:['rolled','seeds'],say:'folding the dough counts half more',fold:1.5},{n:'Breakfast',of:['egg','coffee'],say:'two blows slide off every bread',slip:1}];
+const PAIR=[{n:'Aioli',of:['garlic','chili'],say:'whoever hits you is twice as sorry',thorn:20},{n:'Everything bagel',of:['sesame','poppy'],say:'the punches that count three times come sooner',five:2},{n:'Butterscotch',of:['caramel','sugar'],say:'a special blow leaves the flame half full',again:50},{n:'Tea and cake',of:['honey','lemon'],say:'last-instant answers give twice the strength',sip:4,pot:26},{n:'Flapjack',of:['rolled','seeds'],say:'folding the dough counts half more',fold:1.5},{n:'Breakfast',of:['egg','coffee'],say:'your guard holds longer, too',grd:.6}];
 const pairs=top=>PAIR.filter(q=>q.of.every(k=>top.includes(k)));
-const ADD={hp:0,tea:0,snap:0,shine:0,up:0,slip:0,twice:0,bounce:0,quick:0,grudge:0,heal:0,sip:0,again:0,kn:0,revive:0,thorn:0,boom:0,five:0,hot:0,pride:0};
+const ADD={hp:0,tea:0,snap:0,shine:0,up:0,slip:0,twice:0,bounce:0,quick:0,grudge:0,heal:0,sip:0,pot:0,again:0,kn:0,revive:0,thorn:0,boom:0,five:0,hot:0,pride:0};
 const tired=n=>Math.max(.15,1-Math.max(0,n-10)*.045);
 const mods=(B,R)=>{const m={...MOD,...ADD};if(has(B,'apron'))m.hp+=10;if(has(B,'ember'))m.hot+=34;for(const t of[MITTS[B.mitt]||{},...B.on.map(k=>HABITS[k]||{}),...(R?[...R.top.map(k=>TOPPING[k]||{}),...pairs(R.top)]:[])])for(const k in t)if(k in MOD)m[k]*=t[k];else if(k in ADD)m[k]+=t[k];if(R){if(m.pride){const k=1+m.pride*Math.min(R.n,20);m.light*=k;m.heavy*=k}/* a pile of the same must not end the game */m.light=Math.min(m.light,3.2);m.heavy=Math.min(m.heavy,3.2);m.counter=Math.min(m.counter,2.4);m.heat=Math.min(m.heat,1.8)*(R.n>=DAWN?Math.max(.35,1-(R.n-DAWN)*.04):1);m.snap=Math.min(m.snap,.09);m.grd=Math.max(m.grd,.3);m.rise=Math.max(m.rise,.15);m.open=Math.min(m.open,1.6);m.regen=Math.min(m.regen,2.4);m.sip=Math.min(m.sip,8)*tired(R.n);m.heal*=tired(R.n)}return m};
 /* for the nights after the ending */
@@ -140,22 +140,22 @@ const mend=o=>{const B=fresh();if(!o||typeof o!=='object'||o.v!==1)return B;cons
  for(const k of Array.isArray(o.own)?o.own:[])if((Object.hasOwn(MITTS,k)||Object.hasOwn(HABITS,k))&&!B.own.includes(k))B.own.push(k);
  if(typeof o.mitt==='string'&&Object.hasOwn(MITTS,o.mitt)&&B.own.includes(o.mitt))B.mitt=o.mitt;B.got=int(o.got,0,TRACK.length);B.far=int(o.far,0,9999);B.dawn=int(o.dawn,0,9999);B.warm=o.warm?1:0;B.recn=int(o.recn,1,8);B.brk=int(o.brk,0,6);for(let i=0;i<6;i++)B.bun[i]=int((Array.isArray(o.bun)?o.bun:[])[i],0,3);
  if(learned(B).includes(o.rec))B.rec=o.rec;if(CLOTH.includes(o.cloth)&&(o.cloth==='plain'||has(B,o.cloth)))B.cloth=o.cloth;
- const R=o.run;if(R&&typeof R==='object'&&B.at>=4){const tops=a=>(Array.isArray(a)?a:[]).filter(k=>Object.hasOwn(TOPPING,k));B.run={n:int(R.n,0,9999),hp:int(R.hp,1,999),top:tops(R.top).slice(0,400),pick:null,seed:int(R.seed,1,1e9),rev:int(R.rev,0,99),buns:R.buns?1:0};const q=tops(R.pick).slice(0,3);if(q.length)B.run.pick=q;else if(Number.isFinite(R.left)){B.run.left=clamp(R.left,.02,1);B.run.fd=int(R.fd,0,2);B.run.pd=int(R.pd,0,9)}B.run.hp=Math.min(B.run.hp,100+mods(B,B.run).hp)}
+ const R=o.run;if(R&&typeof R==='object'&&B.at>=4){const tops=a=>(Array.isArray(a)?a:[]).filter(k=>Object.hasOwn(TOPPING,k));B.run={n:int(R.n,0,9999),hp:int(R.hp,1,999),top:tops(R.top).slice(0,400),pick:null,seed:int(R.seed,1,1e9),rev:int(R.rev,0,99),buns:R.buns?1:0};const q=tops(R.pick).slice(0,3);if(q.length)B.run.pick=q;else if(Number.isFinite(R.left)){B.run.left=clamp(R.left,.02,1);B.run.fd=int(R.fd,0,2);B.run.pd=int(R.pd,0,9);const k=Array.isArray(R.kept)?R.kept:[];B.run.kept=[int(k[0],0,100),int(k[1],0,5),int(k[2],0,99),int(k[3],0,600)]}B.run.hp=Math.min(B.run.hp,100+mods(B,B.run).hp)}
  B.on=(Array.isArray(o.on)?o.on:[]).filter((k,i,a)=>HABITS[k]&&B.own.includes(k)&&a.indexOf(k)===i).slice(0,slots(B));
  if(Array.isArray(o.due)){const d=o.due.filter(k=>GIFTS.includes(k)&&!B.own.includes(k)).slice(0,2);B.due=d.length?d:null}
- for(const k of['light','lean','heavy','jab','swing','slam','hug','rattle','puff','knead','bun','bigbun','night'])if(o.know&&o.know[k])B.know[k]=1;if(B.run)B.run.hp=Math.min(B.run.hp,100+mods(B,B.run).hp);return B};
+ for(const k of['light','lean','heavy','jab','swing','slam','hug','rattle','puff','knead','hot','bun','bigbun','night'])if(o.know&&o.know[k])B.know[k]=1;if(B.run)B.run.hp=Math.min(B.run.hp,100+mods(B,B.run).hp);return B};
 
 /* ---- the night shift: one small bread after another, with the strength you have left. B.run is kept, so it can be put away at any time */
 const DAWN=20,SHIFT={dmg:.66,more:.032,late:.0034,hp:78,step:10.5,heal:4},RAMP=.15,RISE=.035;
-const shiftHp=(F,n)=>(SHIFT.hp+n*SHIFT.step+n*n*.85)*(.7+F.hp/330)*(n%5===4?.72:1);
+const shiftHp=(F,n)=>(n>=DAWN?1+(n-DAWN)*.06:1)*(SHIFT.hp+n*SHIFT.step+n*n*.85)*(.7+F.hp/330)*(n%5===4?.72:1);
 const whoNext=(B,R)=>{const n=clamp(B.at,4,23),q=rng(R.seed*31+R.n*7919),top=Math.min(n,4+Math.floor(R.n*1.5)),low=Math.min(Math.max(0,top-9),Math.max(0,n-9));const at=m=>{const q=rng(R.seed*31+m*7919);return low+Math.floor(q()*(top-low))};let i=at(R.n);if(R.n&&i===at(R.n-1))i=low+(i-low+1)%(top-low);return i};
-const MOST={egg:1,moon:2,cherry:3,garlic:3,powder:3,poppy:3,caramel:2,lemon:3,glaze:2,flakes:2};
+const MOST={egg:1,moon:2,cherry:2,garlic:3,powder:3,poppy:3,caramel:2,lemon:3,glaze:2,flakes:2};
 const shiftOffer=(R,rare)=>{const q=rng(R.seed*17+R.n*5171+3),l=[],A=Object.keys(TOPPING);while(l.length<3){const want=rare&&!l.length||q()<.16,o=A.filter(k=>!!TOPPING[k].r===want&&!l.includes(k)&&R.top.filter(x=>x===k).length<(MOST[k]||9));if(o.length)l.push(o[Math.floor(q()*o.length)]);else{const e=['jam','crust','honey','chili','coffee'].filter(k=>!l.includes(k));l.push(e[Math.floor(q()*e.length)])}}return l};
 const shiftOn=(B,seed)=>{B.run={n:0,hp:999,top:[],pick:null,seed:1+Math.abs(seed%1e9|0),rev:0,buns:0};if(has(B,'pantry'))B.run.pick=shiftOffer(B.run,true);B.run.hp=100+mods(B,B.run).hp;return B.run};
 const shiftTake=(B,k)=>{const R=B.run;if(!R||!R.pick||!R.pick.includes(k))return false;const a=mods(B,R).hp;R.top.push(k);R.pick=null;const b=mods(B,R).hp;if(b>a)R.hp+=(b-a)+10;R.hp=Math.min(R.hp,100+b);return true};
 
 /* a bread that is left standing stands just so when you come back: the strength you had, the dents it had */
-const keep=(B,S)=>{const R=B.run;if(!R||!S||!S.shift||S.batch||S.run!==R.seed||S.shift!==R.n+1||R.pick||S.ph!=='fight')return;R.hp=Math.max(1,Math.round(S.p.need?30:S.p.hp));R.left=Math.max(.02,S.f.st==='down'?.7:S.f.hp/S.f.max);R.fd=S.f.downs;R.pd=S.p.downs};
+const keep=(B,S)=>{const R=B.run;if(!R||!S||!S.shift||S.batch||S.run!==R.seed||S.shift!==R.n+1||R.pick||S.ph!=='fight')return;R.hp=Math.max(1,Math.round(S.p.need?30:S.p.hp));R.left=Math.max(.02,S.f.st==='down'?.7:S.f.hp/S.f.max);R.fd=S.f.downs;R.pd=S.p.downs;R.kept=[S.p.heat,S.p.slip,S.sipped,S.age].map(v=>Math.round(v*10)/10);B.warm=0};
 /* a bout. o.i: whose turn, or o.extra: a number, for a made-up one after the ending */
 function bout(B,o={}){
  const R=o.shift?B.run:null;if(R)o={...o,seed:R.seed+R.n*131,i:whoNext(B,R)};
@@ -169,8 +169,8 @@ function bout(B,o={}){
   st:{snap:0,counter:0,hit:0,took:0,flat:0,block:0,by:{},knead:0,cast:0,light:0},
   p:{hp:R?Math.min(R.hp,max):max,max,soft:0,breath:100,rest:0,puffed:0,guard:100,gT:0,hold:0,held:false,ready:false,lean:0,lt:9,lcd:0,act:'',aT:0,side:0,stun:0,heat:m.hot,slip:m.slip,grudge:0,downs:0,need:0,taps:0},
   f:{hp:0,max:0,soft:0,sT:0,downs:0,st:'idle',t:0,T:1,q:[],last:'',k:'',side:1,from:1,shut:1,shT:0,mad:0,sp:F.sp*(1-e*.045)*(1+lv)*(tw.includes('fast')?1.12:1)*(R?1+Math.min(1.6,Math.max(0,R.n-9)*.03):1),dmg:(R?SHIFT.dmg+R.n*SHIFT.more+R.n*R.n*SHIFT.late:(1-e*.125)*(1+F.p*RAMP)*(o.old?1.15:1))*(tw.includes('big')?1.15:1),trick:tw.includes('late')&&!F.trick?'late':F.trick||'',trick2:tw.includes('late')?'late':'',crust:0,crT:0,look:0,hits:0,dents:[],mask:i,plan:[],fake:false,n:0,who:0,count:0,kn:0,ks:0,ice:0}};
- const f=S.f;f.max=f.hp=Math.round((R?shiftHp(F,R.n):F.hp*(i?HP:1.25)*(1+F.p*RISE))*(tw.includes('big')?1.2:1)*(R?1:1+lv));S.need=R?(R.n===DAWN-1?3:R.n%5===4?2:1):3;if(R){S.run=R.seed;S.age=0;S.sour=50;S.sipped=0;S.cap=R.n%5===4&&R.n!==DAWN-1;S.sun=R.n===DAWN-1;if(R.n>=DAWN)f.dmg*=1+(R.n-DAWN+1)*.09;if(R.left){f.hp=Math.max(1,Math.round(f.max*R.left));f.downs=Math.min(R.fd,S.need-1);S.p.downs=R.pd}}
- if(S.sun)S.rules=S.rules.filter(t=>t!=='dark'&&t!=='gust');S.nm=S.sun?'Sunrise Roll':F.n;if(B.warm&&i+(B.st[0]||0)>0){S.warm=1;S.p.heat=100}f.crust=S.rules.includes('crust')?1:0;f.T=F.gap;f.shut=F.trick==='thin'||F.trick==='shut'?2:r()<.5?-1:1;
+ const f=S.f;f.max=f.hp=Math.round((R?shiftHp(F,R.n):F.hp*(i?HP:1.25)*(1+F.p*RISE))*(tw.includes('big')?1.2:1)*(R?1:1+lv));S.need=R?(R.n===DAWN-1?3:R.n%5===4?2:1):3;if(R){S.run=R.seed;S.age=0;S.sour=R.n===DAWN-1?95:R.n>=DAWN?64:52;S.sipped=0;S.cap=R.n%5===4&&R.n!==DAWN-1;S.sun=R.n===DAWN-1;if(R.n>=DAWN)f.dmg*=1+(R.n-DAWN+1)*.16;if(R.left){f.hp=Math.max(1,Math.round(f.max*R.left));f.downs=Math.min(R.fd,S.need-1);S.p.downs=R.pd}}
+ if(S.sun)S.rules=S.rules.filter(t=>t!=='dark'&&t!=='gust'),S.tw=tw.filter(t=>t!=='dark'&&t!=='gust');S.nm=S.sun?'Sunrise Roll':F.n;if(B.warm&&i+(B.st[0]||0)>0)S.p.heat=100;if(i===2&&!B.st[2]&&!R&&o.extra==null&&!B.know.hot){S.lend=1;S.rec='tin';S.p.heat=100}if(R&&R.kept){const k=R.kept;S.p.heat=k[0];S.p.slip=k[1];S.sipped=k[2];S.age=k[3];while(S.sour<S.age){S.sour+=12;f.sp*=1.08;f.dmg*=1.2}}f.crust=S.rules.includes('crust')?1:0;f.T=F.gap;f.shut=F.trick==='thin'||F.trick==='shut'?2:r()<.5?-1:1;
  S.first=i===0&&!B.st[0]&&!B.know.lean&&o.extra==null&&!R;if(S.first){f.shut=0;S.lesson=0}
  return S}
 const say=(S,e,o)=>{S.ev.push({e,...o})},is=(S,k)=>S.rules.includes(k)||S.rules[0]==='all'&&S.f.rule===k;
@@ -181,7 +181,10 @@ function hold(S){const p=S.p;if(S.ph!=='fight')return;if(p.need)return;p.held=tr
 function letGo(S,side){const p=S.p,was=p.held,h=p.hold,ready=p.ready;p.held=false;p.hold=0;p.ready=false;
  if(p.need){p.taps++;say(S,'heave');return}
  if(S.ph!=='fight'||!was||!canAct(p))return;
+ const w=S.wait;if(!ready&&w&&w.want==='heavy'&&(w.k==='knead'||w.k==='hot')&&++w.no>5){unwait(S);return}
  if(ready)punch(S,'heavy',side);else if(h<TAP)punch(S,'light',side)}
+/* a lesson that isn't taken up lets go by itself, and comes again another time */
+function unwait(S){const f=S.f;S.noteach=1;S.wait=null;f.t=0;f.T=1}
 function drop(S){const p=S.p;p.held=false;p.hold=0;p.ready=false}
 function lean(S,d){const p=S.p;if(S.ph!=='fight'||!canAct(p)||p.lcd>0||p.act&&p.aT<.05)return false;
  if(p.breath<6&&S.m.lcoste)return false;
@@ -193,13 +196,13 @@ function punch(S,k,side){const p=S.p,w=S.wait;if(p.act&&p.aT<(k==='light'?.13:.2
  p.cool=S.t-(p.last||-9);p.last=S.t;p.act=k;p.aT=0;p.side=side;p.done=false;p.second=false;spend(S,k==='light'?7*S.m.lcost:19*S.m.hcost);say(S,'throw',{k,side});return true}
 
 /* ---- a mitt arrives */
-function sip(S){if(!S.m.sip)return;const p=S.p,n=S.shift?Math.min(S.m.sip,24-S.sipped):S.m.sip;if(n<=0)return;S.sipped=(S.sipped||0)+n;p.hp=Math.min(p.max,p.hp+n)}
+function sip(S){if(!S.m.sip)return;const p=S.p,n=S.shift?Math.min(S.m.sip,24+S.m.pot-S.sipped):S.m.sip;if(n<=0)return;S.sipped=(S.sipped||0)+n;p.hp=Math.min(p.max,p.hp+n)}
 function land(S,k,side,again){const p=S.p,f=S.f,m=S.m,w=S.wait;if(S.batch)return bop(S,k,side);
  if(['down','rise','out','enter'].includes(f.st)){say(S,'air',{side});return}
  let big=k==='heavy'&&p.heat>=100&&!S.first,d=k==='light'?5.2*m.light:(big?S.rec==='big'?36:18:14.5)*m.heavy;if(k==='light'&&m.five&&++S.st.light%Math.max(2,6-m.five)===0){d*=3;say(S,'five',{side})}if(f.ice>0)d*=1.5;if(k==='heavy'&&p.grudge){d*=p.grudge;p.grudge=0}
  const shine=f.st==='wind'&&!f.fake&&f.T-f.t<=SHINE+m.shine,meets=f.k==='hug'||f.k==='slam'||side===f.side;
  if(f.st==='wind'&&shine&&(k==='heavy'||meets)&&f.k!=='rattle'&&p.cool>.42){d=(k==='heavy'?d*1.35:12)*m.counter;hurt(S,d,true,side,'counter',big);S.st.counter++;heat(S,20);sip(S);say(S,'counter',{side,k:f.k});if(m.boom&&f.st==='wind')hurt(S,m.boom,true,0,'boom');if(w){S.know[w.k]=1;S.wait=null}if(f.st==='wind')opens(S,1.35);S.slow=.32;return}
- if(w&&w.k!=='tap'&&w.k!=='heavy'&&w.k!=='puff'&&w.k!=='knead')return;
+ if(w&&w.k!=='tap'&&w.k!=='heavy'&&w.k!=='puff'&&w.k!=='knead'&&w.k!=='hot')return;
  if(f.st==='idle'||f.st==='bow'||f.st==='show'){
   if(f.trick==='sulk'&&f.fakeOpen){say(S,'trap',{side});f.fakeOpen=false;f.q.unshift(side<0?'jL':'jR');f.quick=.5;begin(S);return}
   if(f.shut===2||f.shut===side){
@@ -213,8 +216,8 @@ function land(S,k,side,again){const p=S.p,f=S.f,m=S.m,w=S.wait;if(S.batch)return
   /* changing hands: each punch from the other side counts for more, and from the fourth on the dents stay */
   if(k==='light'&&!again){f.kn=f.kn&&side===f.ks?1:f.kn+1;f.ks=side}const n=f.kn,kn=1+(.055+m.kn)*Math.min(n-1,7);let add=0;
   if(k==='heavy'){if(n>=3){const q=Math.min(n,10);add=q*q*.5*m.fold*(1+m.kn*5);S.st.knead++;say(S,'kneaded',{n,side})}f.kn=0}else if(n>1)say(S,'knead',{n,side});
-  hurt(S,d*1.15*(k==='light'?kn:1)+add,k==='heavy'||n>=4,side,'open',big);if(f.st==='open'&&f.hits>=8){f.t=Math.max(f.t,f.T-(f.kn>=4&&!m.twice?.7:.12));f.hits=0}
-  if(w&&w.k==='knead'){w.side=-side;if(++w.n===4&&k==='light'){w.want='heavy';w.side=0;w.n=3.5}else if(w.want==='heavy'||w.n>=4){S.know.knead=1;S.wait=null;f.t=0;f.T=1.2}}if(w&&(w.k==='tap'||w.k==='heavy'&&k==='heavy'))step1(S,k);return}
+  hurt(S,d*1.15*(k==='light'?kn:1)+add,k==='heavy'||n>=4,side,'open',big);if(f.st==='open'&&f.hits>=8){f.t=Math.max(f.t,f.T-(f.kn>=4&&!m.twice?1.15:.12));f.hits=0}
+  if(w&&w.k==='hot'&&k==='heavy'){S.know.hot=1;S.wait=null;return}if(w&&w.k==='knead'){if(w.want!=='heavy'){w.side=-side;w.t=0;if(f.kn>=6){w.want='heavy';w.side=0;w.no=0}}else{S.know.knead=1;S.wait=null;f.t=0;f.T=1.2}}if(w&&(w.k==='tap'||w.k==='heavy'&&k==='heavy'))step1(S,k);return}
  if(f.st==='wind'&&k==='heavy'&&f.k==='jab'){hurt(S,d,true,side,'hit',big);if(f.st==='wind')opens(S,.55);return}
  hurt(S,d*(f.st==='wind'?.4:1),k==='heavy',side,'hit',big)}
 function heat(S,n){const p=S.p,b=p.heat;p.heat=clamp(b+n*S.m.heat,0,100);if(b<100&&p.heat>=100)say(S,'hot')}
@@ -258,7 +261,7 @@ function begin(S){const f=S.f,t=f.q.shift();f.t=0;f.fake=false;f.fakeOpen=false;
  if(f.trick==='pass'&&c!=='m'&&c!=='s'){f.side=-f.from;T*=1.12}   /* side is where it will come from; from is where the lump is first */
  f.T=Math.max(T,c==='j'?.42:.5);if(S.F.id==='cros')f.T*=[1.08,.95,.86][f.downs]||.86;
  say(S,'wind',{k:f.k,side:f.from})}
-function strike(S){const p=S.p,f=S.f,b=BLOW[f.c],m=S.m,near=p.lean&&p.lt<=LEAN+(is(S,'cold')?.12:0)-.04,away=f.k==='hug'?false:f.k==='swing'?p.lean===-f.side:true,snap=p.lt<=SNAP+m.snap;
+function strike(S){const p=S.p,f=S.f,b=BLOW[f.c],m=S.m,near=p.lean&&p.lt<=LEAN+(is(S,'cold')?.12:0)-.04,away=f.k==='hug'?false:f.k==='swing'?p.lean===-f.side:true,snap=p.lt<=SNAP+m.snap+(S.egg>0?.12:0);
  const last=!f.q.length&&f.k!=='rattle';let res;
  if(near&&away){res=snap?'snap':'miss';if(snap&&f.k!=='rattle'){S.st.snap++;heat(S,17);S.slow=.5;sip(S)}else heat(S,5)}
  else{const dmg=b.dmg*f.dmg*DMG*(p.act?1.2:1);
@@ -305,7 +308,7 @@ function step(S){if(S.batch)return stepBatch(S);let dt=STEP;const p=S.p,f=S.f,m=
  /* down on the floor: tap to get up */
  if(p.need){p.cnt+=dt;const n=Math.floor(p.cnt);if(n!==p.lastN&&n>0){p.lastN=n;say(S,'count',{n})}if(p.taps>=p.need){p.need=0;p.lastN=0;p.hp=Math.min(p.max,(p.downs===1?66:52)+m.up);p.breath=100;p.guard=100;f.st='idle';f.t=0;f.T=1.1;say(S,'up')}else if(p.cnt>10){S.over='lost';S.how='count';S.ph='over';S.pt=0;say(S,'over',{won:false})}return}
  if(S.first&&S.lesson<6&&lesson(S))return;
- if(S.wait)return;
+ if(S.wait){const w=S.wait;if((w.k==='knead'||w.k==='hot')&&!p.held&&!p.act&&(w.t=(w.t||0)+dt)>9)unwait(S);return}
  /* on the night shift nobody can be kept waiting */
  if(S.shift&&(S.age+=dt)>S.sour){S.sour+=12;f.sp*=1.08;f.dmg*=1.2;say(S,'sour')}
  /* dents rise again, crust comes back */
@@ -326,7 +329,8 @@ function step(S){if(S.batch)return stepBatch(S);let dt=STEP;const p=S.p,f=S.f,m=
   if(f.t>=f.T&&!S.toss&&!(S.first&&S.lesson<6)){f.fakeOpen=false;if(f.shut===0&&!S.first)f.shut=1;if(f.q.length||f.mid){f.mid=false;begin(S)}else phrase(S)}break;
  case'show':case'bow':if(f.t>=f.T)begin(S);break;
  case'puff':f.hp=Math.min(f.max,f.hp+dt*9);if(!S.know.puff&&f.t>.8){S.wait={k:'puff',want:'heavy'};}if(f.t>=f.T){say(S,'puffed-up');begin(S)}break;
- case'open':if(!S.know.knead&&S.i>0&&!S.shift&&S.extra==null&&!S.first&&f.T>1&&f.t>.1&&!p.act&&!p.held&&!p.stun&&!p.puffed&&!f.yawnT){S.wait={k:'knead',want:'tap',side:-1,n:0};p.breath=Math.max(p.breath,60);return}
+ case'open':if(S.lend&&!S.know.hot&&!S.noteach&&p.heat>=100&&f.t>.1&&!p.act&&!p.held&&!p.stun&&!p.puffed){S.wait={k:'hot',want:'heavy',side:0,no:0};p.breath=Math.max(p.breath,50);return}
+  if(!S.know.knead&&!S.noteach&&!S.lend&&S.i>0&&!S.shift&&S.extra==null&&!S.first&&f.T>1&&f.t>.1&&!p.act&&!p.held&&!p.stun&&!p.puffed&&!f.yawnT){S.wait={k:'knead',want:'tap',side:-1,no:0};p.breath=Math.max(p.breath,90);return}
   if(f.t>=f.T){f.tinned=0;f.st='idle';f.t=0;f.T=.5;f.shT=0;if(f.q.length||f.mid){f.mid=true}f.shut=f.trick==='thin'||f.trick==='shut'?2:S.r()<.5?-1:1}break;
  case'wind':if(f.fake){if(f.t>=f.T)begin(S);break}
   if(!S.know[f.k]&&f.T-f.t<=SHINE*.5&&S.extra==null&&!p.stun&&!p.puffed&&!(p.lean&&p.lt+f.T-f.t<=LEAN+(is(S,'cold')?.12:0)-.04&&(f.k!=='swing'||p.lean!==f.side)&&f.k!=='hug')&&!(p.held&&(f.k==='rattle'||f.k==='jab'))){S.wait={k:f.k,side:f.side,want:f.k==='hug'?'tap':f.k==='rattle'?'guard':'lean'};p.breath=Math.max(p.breath,40);p.lcd=0;return}
@@ -340,7 +344,7 @@ function bell(S){const p=S.p,f=S.f;drop(S);p.act='';p.lean=0;S.toss=null;say(S,'
 /* what is written down after a bout. Three marks: beaten, never on the floor, five last-instant answers */
 function settle(B,S){if(S.batch)return settleBatch(B,S);const won=S.over==='won',i=S.i,r={won,how:S.how,marks:0,fresh:0,gift:null,place:false,end:false,snaps:S.st.snap+S.st.counter};B.snap+=S.st.snap;B.flat+=S.st.flat;
  if(won)r.marks=1|(S.p.downs?0:2)|(r.snaps>=5?4:0);r.before=total(B);
- B.warm=0;if(S.shift){const R=B.run;r.shift=S.shift;delete R.left;delete R.fd;delete R.pd;if(!won){r.best=R.n>=B.far&&R.n>0;r.n=R.n;r.top=R.top;B.run=null;return r}
+ B.warm=0;if(S.shift){const R=B.run;r.shift=S.shift;delete R.left;delete R.fd;delete R.pd;delete R.kept;if(!won){r.best=R.n>=B.far&&R.n>0;r.n=R.n;r.top=R.top;B.run=null;return r}
   R.n++;R.rev+=S.p.downs;R.hp=Math.round(clamp(S.p.hp+(R.n>=DAWN?0:SHIFT.heal*tired(R.n))+S.m.heal,1,S.p.max));const a=farLoaves(B.far);B.far=Math.max(B.far,R.n);r.more=farLoaves(B.far)-a;R.more=r.more;if(R.n===DAWN){B.dawn++;r.dawn=B.dawn}R.pick=shiftOffer(R,R.n%5===0);R.buns=R.n%5===0?1:0;return r}
  if(S.extra!=null){if(won){B.n++;B.best=Math.max(B.best,B.n)}return r}
  if(!won){B.lose[i]=Math.min(9,(B.lose[i]||0)+1);return r}
@@ -719,7 +723,7 @@ let teachT=0;function teach(S,dt){const w=S.wait;if(S.ph!=='fight'||!w&&!S.p.nee
  if(S.p.need){const s=Math.floor(time*5)%2;cap('X',cx+130*z,y+30*z,s);hand(cx+(s?40:-40),y,1);ring(cx+(s?40:-40),y,(time*5)%1);return}
  if(w.want==='tap'){const s=w.side||(Math.floor(t/1.8)%2?-1:1),own=w.side&&w.k!=='knead'&&w.k!=='bun',x=own?cx+A[w.side<0?'l':'r'].x*z:w.k==='bun'?cx+s*bunX():cx+s*44*z,yy=own?by+A.l.y*z:w.k==='bun'?by-70*z:by-60*z,k=(t*1.7)%1;cap((w.side||(x<cx?-1:1))<0?'Z':'X',cx+(x<cx?-1:1)*130*z,y+30*z,k<.3);hand(x,yy+(k<.3?0:12),k<.3);if(k<.5)ring(x,yy,k*2)}
  else if(w.want==='lean'){const d=w.side?-w.side:1,k=(t*.85)%1,m=ease(clamp((k-.15)/.5,0,1)),x=cx+d*(m*150-60)*Math.min(z,1.3);g.save();g.globalAlpha=.9;stroke(()=>{g.moveTo(cx-d*60*z,y);g.lineTo(x,y)},13,P.W);g.restore();for(let i=0;i<3;i++)stroke(()=>{const X=cx+d*(60+i*26)*Math.min(z,1.3),e=9;g.moveTo(X-d*e,y-e*1.4);g.lineTo(X,y);g.lineTo(X-d*e,y+e*1.4)},i<m*4?8:4,P.W);cap(d<0?'\u2190':'\u2192',cx+d*185*z,y+6*z,k>.12&&k<.75);hand(x,y,k>.12&&k<.75)}
- else{const full=GATHER*S.m.gather+.15,per=w.want==='guard'?2:full+.75,k=t%per,hx=cx+34*z;if(S.p.held&&w.want==='heavy'&&S.p.ready){hand(hx,y-30-abs(sin(time*6))*16,0);return}if(S.p.held&&w.want==='heavy')return;const on=w.want==='guard'?k>.2:k<full;cap('Space',cx-130*z,y+30*z,on);hand(hx,on?y:y-26,on);if(on)stroke(()=>g.arc(hx,y,30,-Math.PI/2,-Math.PI/2+TAU*clamp(w.want==='guard'?1:k/full,0,1)),8,P.W);else if(w.want!=='guard')ring(hx,y,(k-full)*1.6)}}
+ else{const full=GATHER*S.m.gather+.15,per=w.want==='guard'?2:full+.75,k=t%per,hx=cx+34*z;if(S.p.held&&w.want==='heavy'&&S.p.ready){hand(hx,y-30-abs(sin(time*6))*16,0);return}if(S.p.held&&w.want==='heavy'){const q=clamp(S.p.hold/(GATHER*S.m.gather),0,1);hand(hx,y,1);stroke(()=>g.arc(hx,y,30,0,TAU),8,'rgba(56,33,26,.5)');stroke(()=>g.arc(hx,y,30,-Math.PI/2,-Math.PI/2+TAU*q),8,P.W);return}const on=w.want==='guard'?k>.2:k<full;cap('Space',cx-130*z,y+30*z,on);hand(hx,on?y:y-26,on);if(on)stroke(()=>g.arc(hx,y,30,-Math.PI/2,-Math.PI/2+TAU*clamp(w.want==='guard'?1:k/full,0,1)),8,P.W);else if(w.want!=='guard')ring(hx,y,(k-full)*1.6)}}
 
 /* ---------- the shelf: everybody you baked, looking on */
 let crowd=[];function setCrowd(B,S){const n=clamp(B.at,0,23);crowd=[];const max=Math.floor((W-16)/42),own=[];for(let i=n-1;i>=0&&own.length<max;i--)if(FOES[i].id!==S.F.id)own.push(FOES[i].id);own.forEach((id,i)=>{const s=i%2?1:-1,q=Math.ceil(i/2);crowd.push({id,x:V.cx+s*q*42,p:hash(i)*6})})}
@@ -750,7 +754,7 @@ function flour(S){const k=Math.min(1,(2.6-S.gust)*2.2,S.gust*2),{cx,by,z}=V;g.gl
 function dark(S,back){const{cx,by,z}=V,a=sin(S.lamp*1.25)*.62,L=Math.max(by-V.top+40,240),x=cx+sin(a)*L*.62,y=by-L*.9+cos(a)*L*.42,G=g.createRadialGradient(x,y+80*z,20*z,x,y+130*z,250*z);G.addColorStop(0,'rgba(30,16,14,0)');G.addColorStop(.55,'rgba(30,16,14,.42)');G.addColorStop(1,'rgba(30,16,14,.8)');if(back){stroke(()=>{g.moveTo(cx,-40);g.lineTo(x,y-20)},3,P.D);g.save();g.translate(x,y-10);g.rotate(-a*.6);ink(()=>{g.moveTo(-30,8);g.quadraticCurveTo(-22,-20,0,-22);g.quadraticCurveTo(22,-20,30,8);g.closePath()},P.S,3.6);fill(()=>oval(0,11,10,7),'#fff1b8');g.restore();return}
  g.fillStyle=G;g.fillRect(-W,-H,W*3,H*3);const f=S.f;g.save();g.translate(cx+A.x*z,by+A.y*z);g.scale(z,z);if(f.st==='wind'&&!f.fake)for(const s of[-1,1])if(f.k==='slam'||f.k==='hug'||f.k==='rattle'||s===f.side){const q=s<0?A.l:A.r;stroke(()=>oval(q.x,q.y,q.r+2),3,'rgba(255,246,228,.75)');if(A.red>0){stroke(()=>oval(q.x,q.y,q.r+9),5,P.R);ink(()=>star4(q.x+s*q.r*.5,q.y-q.r*.6,20,.24),P.W,2.6,P.D,0)}}g.restore()}
 /* a word on who this is */
-function intro(S){const k=S.pt,a=clamp(k/.16,0,1)*clamp((1.35-k)/.2,0,1),{cx,by,z}=V;if(a<=0)return;g.save();g.globalAlpha=a;const y=by+34*Math.min(z,1.3);word((S.old?'Day-old ':'')+S.F.n,cx,y,Math.min(38,W/(S.old?13:10)),P.W);if(S.tw.length)word(S.tw.map(t=>TWIST[t]).join(' · '),cx,y+36,Math.min(21,W/18),P.G);g.restore()}
+function intro(S){const k=S.pt,a=clamp(k/.16,0,1)*clamp((1.35-k)/.2,0,1),{cx,by,z}=V;if(a<=0)return;g.save();g.globalAlpha=a;const y=by+34*Math.min(z,1.3);word((S.old?'Day-old ':'')+S.nm,cx,y,Math.min(38,W/(S.old?13:10)),P.W);if(S.tw.length)word(S.tw.map(t=>TWIST[t]).join(' · '),cx,y+36,Math.min(21,W/18),P.G);g.restore()}
 /* between rounds: a picture of what hit you most, and what to do about it */
 function corner(S){const{cx,by,z}=V,b=S.st.by,k=Object.keys(b).sort((x,y)=>b[y]-b[x])[0],a=clamp(S.pt/.2,0,1)*clamp((2.6-S.pt)/.2,0,1);g.save();g.globalAlpha=a;const w=Math.min(W-40,300),y=by-176*Math.min(z,1.3),h=k?138:84;fill(()=>rect(cx-w/2,y,w,h,14),P.D);fill(()=>rect(cx-w/2+4,y+4,w-8,h-8,11),P.W);g.font='900 24px '+FONT;g.textAlign='center';g.textBaseline='middle';g.fillStyle=P.D;g.fillText('Round '+(S.round+1),cx,y+(k?27:42));
  if(k){const C=shades('crumb'),X=cx-w*.24,Y=y+88,both=k==='hug'||k==='slam';for(const s of both?[-1,1]:[-1]){g.save();g.translate(X+(both?s*24:-14),Y);g.scale(.62,.62);arm(-s*60,20,0,k==='slam'?-14:0,k==='jab'?26:k==='rattle'?20:37,{C,s,red:1});g.restore()}stroke(()=>{g.moveTo(cx-20,Y);g.lineTo(cx+8,Y);g.moveTo(cx-2,Y-9);g.lineTo(cx+8,Y);g.lineTo(cx-2,Y+9)},5);
@@ -784,15 +788,15 @@ function start(i,extra,o={}){keep(B,cur);fin=null;shut();result=null;overT=0;fro
 const START=()=>{if(B.at>=FOES.length&&!B.end){B.at=FOES.length;theEnd();return}if(B.end){start(null,B.n+1);frozen=true;if(news())onward();return}start(B.at);if(!cur.first)frozen=true;if(B.due||news())onward()};
 const redo=()=>start(again.i,again.extra,again.o),news=()=>learned(B).length>B.recn||B.got<TRACK.length&&total(B)>=TRACK[B.got][0]||B.at>=4&&!B.know.night||B.brk>0;
 const at=(s,h=-90)=>[V.cx+A.x*V.z+s*36*V.z,V.by+h*V.z];
-const WORDS={snap:['just in time','not today','missed me','too slow'],counter:['POF!','sit down','oh no you don\'t','WHOMP'],heavy:['pof','thud','whump','splat']};let wn=0;const some=k=>WORDS[k][wn++%WORDS[k].length];
+const WORDS={snap:['just in time','not today','missed me','too slow'],counter:['POF!','sit down','oh no you don\'t','WHOMP'],heavy:['pof','thud','whump','splat']};let wn=0,foldT=-1;const some=k=>WORDS[k][wn++%WORDS[k].length];
 function heard(S){for(const e of S.ev){const s=e.side||0,[x,y]=at(s||0),z=V.z;switch(e.e){
  case'throw':SND.throw(s*.4);break;case'lean':SND.swish(e.d*.6);break;case'ready':SND.ready();break;case'puffed':SND.puffed();break;
  case'hit':{const big=e.big,h=e.flat;if(e.how==='burn'){puff(V.cx+(Math.random()-.5)*90*z,V.by-40*z,2,{v:60,r:5,c:'G',up:60});noise(.05,{f:3000,v:.05});break}if(e.how==='loaf')props.push({s:e.side,t:0});combo=comboT>0?combo+1:1;comboT=1.1;A.kv+=-s*(h?big?900:560:240);A.sv+=h?big?13:9:4.2;A.dentS=s||1;A.dentT=1;A.dentY=LOOK[S.F.id].face+12;A.hitT=h?.34:.16;const c=at(s,LOOK[S.F.id].face+14);
-  if(h){SND.heavy(s*.4);stopT=big?.13:.065;shake=Math.max(shake,big?1.3:.6);puff(c[0],c[1],big?30:13,{v:big?330:200,r:big?9:6});puff(c[0],c[1],big?12:4,{k:'star',v:300,r:5,c:'G',l:.5});if(e.how!=='counter'&&e.how!=='crush')pop(big?RECIPE[S.rec].n:e.how==='thorn'?'garlic':e.how==='boom'?'BOOM':some('heavy'),big?V.cx:V.cx+s*70*z,c[1]-54*z,big,big?'R':'W')}
+  if(h){SND.heavy(s*.4);stopT=big?.13:.065;shake=Math.max(shake,big?1.3:.6);puff(c[0],c[1],big?30:13,{v:big?330:200,r:big?9:6});puff(c[0],c[1],big?12:4,{k:'star',v:300,r:5,c:'G',l:.5});if(e.how!=='counter'&&e.how!=='crush'&&!(e.how==='open'&&foldT===time&&!big))pop(big?RECIPE[S.rec].n:e.how==='thorn'?'garlic':e.how==='boom'?'BOOM':some('heavy'),big?V.cx:V.cx+s*70*z,c[1]-54*z,big,big?'R':'W')}
   else{SND.light(s*.4,Math.min(combo,12));puff(c[0],c[1],4,{v:120,r:4});stopT=Math.max(stopT,.018)}if(e.how==='open')cheer=Math.min(1,cheer+.08);break}
  case'counter':SND.counter(s*.5);{const q=s<0?A.l:A.r,X=V.cx+(A.x+q.x)*z,Y=V.by+q.y*z;puff(X,Y,14,{k:'star',v:300,r:6,c:'R'});pop(some('counter'),V.cx+s*50*z,Y-50*z,1,'R')}stopT=.1;cheer=Math.min(1,cheer+.5);shake=Math.max(shake,.7);break;
  case'big':SND.big();cheer=1;break;case'cast':SND[e.k]&&SND[e.k]();if(e.k==='spoon'){pop('+40',V.cx,V.F-150*z,1,'G');puff(V.cx,V.F-60*z,26,{k:'star',v:260,r:5,c:'G',up:160,w:160*z})}else if(e.k==='timer'||e.k==='pound')puff(V.cx,V.F-60*z,14,{v:180,r:6,c:e.k==='pound'?'G':'W',w:140*z});else if(e.k==='ice')puff(V.cx,V.by-100*z,24,{k:'bit',v:260,r:7,c:'W'});break;
- case'knead':pops=pops.filter(p=>!p.n);pops.push({txt:String(e.n),x:V.cx+s*104*z,y:V.by-(150+Math.min(e.n,8)*5)*z,t:0,big:1,n:1,s:22+Math.min(e.n,10)*3,c:e.n>=4?'G':'W'});break;case'kneaded':{const q=e.n>=6;SND.counter(0);if(q){SND.fold(Math.min(e.n,10));A.sv+=22;shake=Math.max(shake,1.1);stopT=.13}pop(q?'folded ×'+e.n:'kneaded '+e.n,V.cx,V.by-205*z,1,q?'R':'G');cheer=q?1:Math.min(1,cheer+.5);puff(x,y,q?34:14,{k:'star',v:q?460:320,r:q?8:6,c:'G'});break}case'sour':SND.fake(0);SND.puff();pop('losing patience',V.cx,V.by-215*z,0,'R');for(const k of[-1,1])puff(V.cx+k*40*z,V.by-150*z,9,{v:140,r:7,c:'W',up:120});shake=Math.max(shake,.4);break;case'five':SND.crack();puff(x,y,9,{k:'bit',v:240,c:'D',r:4});break;
+ case'knead':pops=pops.filter(p=>!p.n);pops.push({txt:String(e.n),x:V.cx+s*104*z,y:V.by-(150+Math.min(e.n,8)*5)*z,t:0,big:1,n:1,s:22+Math.min(e.n,10)*3,c:e.n>=4?'G':'W'});break;case'kneaded':{const q=e.n>=6;foldT=time;SND.counter(0);if(q){SND.fold(Math.min(e.n,10));A.sv+=22;shake=Math.max(shake,1.1);stopT=.13}pop(q?'folded ×'+e.n:'kneaded '+e.n,V.cx,V.by-205*z,1,q?'R':'G');cheer=q?1:Math.min(1,cheer+.5);puff(x,y,q?34:14,{k:'star',v:q?460:320,r:q?8:6,c:'G'});break}case'sour':SND.fake(0);SND.puff();pop('losing patience',V.cx,V.by-215*z,0,'R');for(const k of[-1,1])puff(V.cx+k*40*z,V.by-150*z,9,{v:140,r:7,c:'W',up:120});shake=Math.max(shake,.4);break;case'five':SND.crack();puff(x,y,9,{k:'bit',v:240,c:'D',r:4});break;
  case'hop':SND.hop(s);if(e.k==='gold')SND.shine(s*.6);break;case'left':SND.swish(s*.5);break;case'burnt':SND.ouch(s*.4);flashT=.2;shake=.7;puff(V.cx+s*bunX(),V.by-70*z,20,{v:220,r:9,c:'D'});pop('burnt',V.cx+s*bunX(),V.by-130*z,1,'R');break;
  case'bop':{const X=V.cx+(e.k==='big'?0:s*bunX()),n=Math.min(e.n,14);if(e.k==='bun')SND.light(s*.5,n);else{SND.heavy(s*.3);SND.counter(s*.4)}puff(X,V.by-60*z,e.k==='bun'?8:22,{v:210,r:6});if(e.k!=='bun'){puff(X,V.by-80*z,12,{k:'star',v:300,r:6,c:'G'});pop(e.k==='big'?'+4':'+3',X,V.by-140*z,1,'G');shake=.4}cheer=Math.min(1,cheer+.07);stopT=.02;break}
 case'hot':SND.hot();break;case'shut':SND.shut(s*.4);A.kv+=-s*80;puff(...at(s,LOOK[S.F.id].face+18),2,{v:80,r:3});break;
@@ -825,7 +829,7 @@ function bake(id,h){const d=el('div','bake'),a=picOf(id,h,0),b=picOf(id,h,1);b.c
 const MARK=['beaten','never on the floor','five last-instant answers'];
 const marks=(st,fr,all)=>{const r=el('div','marks');[1,2,4].forEach((b,i)=>{const on=st&b;put(r,put(el('div','mark'+(on?' on':'')+(fr&b?' new':'')),pic(()=>{g.translate(17,19);g.scale(.62,.62);if(on){ink(()=>{g.moveTo(-24,10);g.quadraticCurveTo(-24,-16,0,-16);g.quadraticCurveTo(24,-16,24,10);g.quadraticCurveTo(24,16,16,16);g.lineTo(-16,16);g.quadraticCurveTo(-24,16,-24,10)},P.G,4);stroke(()=>{for(const x of[-9,3,15]){g.moveTo(x-5,3);g.lineTo(x,-8)}},3.4)}else stroke(()=>{g.setLineDash([5,6]);g.moveTo(-24,10);g.quadraticCurveTo(-24,-16,0,-16);g.quadraticCurveTo(24,-16,24,10);g.quadraticCurveTo(24,16,16,16);g.lineTo(-16,16);g.quadraticCurveTo(-24,16,-24,10)},3)},34,34),all?el('span','',MARK[i]):null))});return r};
 /* while a bout stands still, the drawer and the shelf are one tap away */
-const night=()=>cur&&(cur.shift||cur.batch&&cur.batch.shift),waits=()=>{const n=$('wait'),on=frozen&&!page&&!fin&&!hidden&&cur&&B.at>0;if(on)$('shiftB').textContent=night()?'Day shift':'Night shift';if(n.hidden===!on)return;n.hidden=!on;if(on){n.style.top=IT+58+'px';n.className=PLACE[cur.F.p].id+(B.at>=4?' three':'');$('shiftB').hidden=B.at<4}},rest=()=>{shut();if(cur.ph==='enter'||cur.batch)redo();else{cur.m=mods(B,cur.shift?B.run:null);cur.rec=B.rec;curMitt=B.mitt;cloth=B.cloth}frozen=true};
+const night=()=>cur&&(cur.shift||cur.batch&&cur.batch.shift),waits=()=>{const n=$('wait'),on=frozen&&!page&&!fin&&!hidden&&cur&&B.at>0;if(on)$('shiftB').textContent=night()?'Day shift':'Night shift';if(n.hidden===!on)return;n.hidden=!on;if(on){n.style.top=IT+58+'px';n.className=PLACE[cur.F.p].id+(B.at>=4?' three':'');$('shiftB').hidden=B.at<4}},rest=()=>{shut();if(cur.ph==='enter'||cur.batch)redo();else{cur.m=mods(B,cur.shift?B.run:null);if(!cur.lend)cur.rec=B.rec;curMitt=B.mitt;cloth=B.cloth}frozen=true};
 $('wait').append(btn('Drawer',()=>drawer(rest)),btn('Shelf',()=>shelfPage(rest)));{const b=btn('Night shift',()=>{if(night()){start(null,B.end?B.n+1:undefined);frozen=true}else nightPage(rest)});b.id='shiftB';$('wait').append(b)}
 function nav(back,night=true){const n=night&&B.at>=4;return put(el('nav',n?'three':''),btn('Drawer',()=>drawer(back)),btn('Shelf',()=>shelfPage(back)),n&&btn('Night shift',()=>nightPage(back)))}
 /* what comes after a card: first what was won, then the break, then whoever is next */
@@ -834,11 +838,12 @@ const onward=()=>{if(B.due)return gift();if(learned(B).length>B.recn)return reci
 function track(before){const t=total(B),i=TRACK.findIndex(q=>t<q[0]||q[0]>before&&t>=q[0]),q=TRACK[i<0?TRACK.length-1:i],lo=i>0?TRACK[i-1][0]:0,d=el('div','track'),k=n=>clamp((n-lo)/(q[0]-lo),.02,1)*100+'%',bar=el('div','line'),f=el('i');f.style.width=k(before);put(bar,f);setTimeout(()=>{f.style.width=k(t)},450);return put(d,picI(q[1],34),put(el('div'),bar,el('span','',i<0?t+' small loaves. Nothing left to win with them.':Math.min(t,q[0])+' of '+q[0]+' small loaves: '+PRIZE[q[1]].n.toLowerCase())))}
 function ended(){const S=cur,r=result,F=S.F;if(r.end){theEnd();return}if(r.batch)return bunCard(r);if(S.shift)return!r.won?nightOver(r):r.dawn?dawnCard(r):nextTopping();
  if(!r.won){open('lost',c=>{put(c,picOf(F.id,short()?66:96),el('h2','',S.how==='points'?F.n+', on points':S.how==='count'?'You stayed down':'Knocked flat'),el('p','tell',F.id==='mother'?'She borrows from everybody. Look at the label on the jar.':F.tell),!S.old&&S.extra==null&&el('p','sub','They will be a little gentler now.'),btn('Again',redo,'main'),S.old&&btn('Somebody else',onward),nav(ended))});return}
- open('end',c=>{put(c,bake(F.id,short()?76:S.extra!=null?118:104),el('h2','',(S.old?'Day-old ':'')+F.n+(S.how==='points'?', on points':(F.id==='halves'?' are':' is')+(S.old?' toast':' in the oven'))),el('p','sub',S.extra!=null?B.n+(B.n===1?' night':' nights')+' since the shop opened.':S.old?(r.fresh&8?'A golden loaf for the shelf.':'The golden loaf was yours already.'):F.say),S.old?pic(()=>{g.translate(40,34);g.scale(1.7,1.7);loafIcon('#ffc93c');ink(()=>star4(15,-11,8,.3),P.W,2,P.D,0)},80,64):marks(r.marks,r.fresh,S.extra==null),S.extra==null&&track(r.before),btn(r.gift?'What\'s this?':S.extra!=null?'Another night':'Next',onward,'main'),nav(ended))})}
+ const pend=TRACK.slice(B.got).filter(q=>total(B)>=q[0]),won=pend.length===1&&CLOTH.includes(pend[0][1])&&S.extra==null?grant(B)[0]:null,on=won&&B.cloth==='plain';if(on)B.cloth=cloth=won;if(won)save();
+ open('end',c=>{put(c,bake(F.id,short()?76:S.extra!=null?118:104),el('h2','',(S.old?'Day-old ':'')+F.n+(S.how==='points'?', on points':(F.id==='halves'?' are':' is')+(S.old?' toast':' in the oven'))),el('p','sub',S.extra!=null?B.n+(B.n===1?' night':' nights')+' since the shop opened.':S.old?(r.fresh&8?'A golden loaf for the shelf.':'The golden loaf was yours already.'):F.say),S.old?pic(()=>{g.translate(40,34);g.scale(1.7,1.7);loafIcon('#ffc93c');ink(()=>star4(15,-11,8,.3),P.W,2,P.D,0)},80,64):marks(r.marks,r.fresh,S.extra==null),S.extra==null&&(won?put(el('div','track'),picI(won,34),put(el('div'),el('b','',PRIZE[won].n),el('span','','For '+total(B)+' small loaves. '+(on?'Your mitts are wearing it.':'It is in the drawer.')))):track(r.before)),btn(r.gift?'What\'s this?':S.extra!=null?'Another night':'Next',onward,'main'),nav(ended))})}
 /* ---- what was won */
 const grid=(l,f,h)=>{const d=el('div','won');for(const k of l)put(d,picI(k,h));return d};
 function recipe(){const L=learned(B),n=L.slice(B.recn),k=n[n.length-1];B.recn=L.length;save();open('gift',c=>{if(n.length>1)put(c,el('h2','','Special blows'),grid(n,0,short()?40:54),el('p','','When the flame by your strength is full, the next heavy blow turns into one of these. Choose which in the drawer.'),btn('To the drawer',()=>drawer(onward,2),'main'),btn('Later',onward));
- else put(c,el('p','sub','A new special blow'),picI(k,short()?70:100),el('h2','',RECIPE[k].n),el('p','',RECIPE[k].say),el('p','sub','Fill the flame, then let a heavy one go.'),btn('Use this one',()=>{B.rec=k;save();onward()},'main'),btn('Keep “'+RECIPE[B.rec].n+'”',onward))})}
+ else put(c,el('p','sub',k==='tin'&&B.know.hot?'The one you borrowed. It is yours now':'A new special blow'),picI(k,short()?70:100),el('h2','',RECIPE[k].n),el('p','',RECIPE[k].say),el('p','sub','Fill the flame, then let a heavy one go.'),btn('Use this one',()=>{B.rec=k;save();onward()},'main'),btn('Keep “'+RECIPE[B.rec].n+'”',onward))})}
 function prize(l){const one=l.length===1,k=l[0],cl=l.filter(x=>CLOTH.includes(x)).pop();open('gift',c=>{put(c,el('p','sub',total(B)+' small loaves'),one?picI(k,short()?70:100):grid(l,0,short()?40:54),el('h2','',one?PRIZE[k].n:'From the baker, with thanks'),el('p','',one?PRIZE[k].say:l.map((x,i)=>i?PRIZE[x].n.toLowerCase():PRIZE[x].n).join(', ')+'.'),cl?btn('Put it on',()=>{B.cloth=cloth=cl;save();onward()},'main'):btn(l.some(x=>x.startsWith('pocket'))?'To the drawer':'Lovely',()=>l.some(x=>x.startsWith('pocket'))?drawer(onward,1):onward(),'main'),cl&&btn('Later',onward));SND.gift()})}
 const RULE={gust:'The wind throws flour in everybody\'s face.',dark:'The lamp swings. Half of it happens in the dark.',crust:'Only a heavy blow cracks a crust.',cold:'Breath comes back slowly, and leaning takes longer.',toss:'Somebody behind the counter throws raisins.',all:'And everything you have met so far.'};
 function breakCard(){const p=clamp(B.brk,1,6),L=PLACE[p];open('gift',c=>put(c,el('p','sub',L.hour[0].toUpperCase()+L.hour.slice(1)),el('h2','',L.n),el('p','',L.say),L.rule&&el('p','sub',RULE[L.rule]),picOf(BUN[p-1],short()?56:84,0),el('p','','The small buns are up as well. Put them in the oven first? Leave the burnt ones.'),btn('Buns!',()=>start(0,null,{p:p-1}),'main'),btn('Straight on',()=>{B.brk=0;save();onward()})))}
@@ -859,7 +864,7 @@ let slid=-999;
 const CLOTHS={plain:{n:'Plain cloth',say:'What they came in.'}};for(const k of CLOTH)if(PRIZE[k])CLOTHS[k]=PRIZE[k];
 function drawer(back,tab=0,sel){open('drawer',c=>{const T=[MITTS,HABITS,RECIPE,CLOTHS][tab],ids=Object.keys(T),L=learned(B),own=k=>tab===3?k==='plain'||has(B,k):tab===2?L.includes(k):B.own.includes(k),used=k=>[B.mitt===k,B.on.includes(k),B.rec===k,B.cloth===k][tab],img=(k,h)=>tab===0?picMitt(k,h):tab===1?picHabit(k,h):picI(tab===3?'cloth-'+k:k,h);let cs=sel||(tab===1?ids.find(own)||ids[0]:[B.mitt,,B.rec,B.cloth][tab]);
  const tabs=el('div','tabs four');['Mitts','Habits','Specials','Cloth'].forEach((n,i)=>put(tabs,btn(n,()=>drawer(back,i),i===tab?'on':'')));put(c,tabs);const box=el('div','info');
- const not=k=>tab===2?'Comes when '+RECIPE[k].at+' are in the oven.':tab===3?'For '+TRACK.find(t=>t[1]===k)[0]+' small loaves. You have '+total(B)+'.':'One of them comes out each time somebody new is beaten.';
+ const not=k=>tab===2?'Comes when '+RECIPE[k].at+' are in the oven.':k==='dawn'?'For a whole night shift, until sunrise.':tab===3?'For '+TRACK.find(t=>t[1]===k)[0]+' small loaves. You have '+total(B)+'.':'One of them comes out each time somebody new is beaten.';
  const tell=()=>{box.textContent='';const h=own(cs);put(box,put(el('div'),el('b','',h||tab>1?T[cs].n:'Still in the cupboard'),el('p','',h?T[cs].say:not(cs))));if(h)box.append(btn(used(cs)?(tab===1?'Leave off':'On'):(tab===1?'Take on':tab===2?'Use':'Wear'),()=>{if(tab===1){if(used(cs))B.on=B.on.filter(k=>k!==cs);else{B.on.push(cs);if(B.on.length>slots(B))B.on.shift()}}else if(tab===2)B.rec=cs;else if(tab===3)B.cloth=cloth=cs;else B.mitt=cs;save();drawer(back,tab,cs)},used(cs)?'':'go'))};
  const per=short()?4:tab===1||tab===3?6:8;let G=pages(c,ids,per,k=>{const h=own(k),b=btn('',()=>{if(performance.now()-slid<80)return;cs=k;tell();G.show()},'tile'+(k===cs?' sel':'')+(used(k)?' used':''),h?T[k].n:'Not found yet');put(b,h?img(k,48):pic(()=>{g.globalAlpha=.3;g.drawImage(img(k,48),0,0,48,48)},48,48),el('span','',h?T[k].n:'?'));return b},Math.floor(ids.indexOf(cs)/per),short()?'g4':tab===1||tab===3?'g3':'g4');c.append(box);tell();if(tab===1)put(c,el('p','sub',B.on.length+' of '+slots(B)+' taken on'));if(tab===2)put(c,el('p','sub','When the flame is full, the next heavy blow is this.'));c.append(btn('Back',back,'main'))})}
 function shelfPage(back,sel){open('shelf',c=>{let cs=sel==null?clamp(B.at-1,0,23):sel;const ids=FOES.map((f,i)=>i),box=el('div','info');put(c,el('h2','',Math.min(B.at,24)+' of 24 baked'),el('p','sub',total(B)+' of 132 small loaves'));const done=i=>i<B.at&&(B.at>=24||FOES[B.at].p>FOES[i].p);
