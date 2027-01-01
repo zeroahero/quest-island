@@ -87,3 +87,6 @@ One HTML file: styles, markup, then one script inside a single function, so noth
 
 - `pause()` saves, stops the loop and suspends the sound. `resume()` starts the loop again. Both can be called twice without harm.
 - Listeners outside the game's own elements: pointerdown, pointermove, pointerup, pointercancel, keydown, keyup, blur, resize and pagehide on `window`, visibilitychange on `document`, change on the reduced-motion query.
+
+## Reviewed for this round
+One reviewer looked twice. 14 things the first time (wishes too hard to meet, the teaching hand on rails, prizes covered by other words, races without an order), 8 small ones the second time. All were changed. The changes after the second look were checked with the tests and by looking at pictures, not by the reviewer. Nobody has tried this round on a real phone or listened to it.

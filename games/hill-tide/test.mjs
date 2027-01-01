@@ -22,6 +22,7 @@ export default ({open,assert,shot,real,step,phone})=>{let x;
   /* they get off soon after they are pleased, a whirlwind is nobody's fault, and nobody stays for ever */
   {const B=book(3,{seen:{flip:5}}),S=X.start(B,{land:3});X.go(S);for(let i=0;i<30;i++)X.step(S);X.board(S,'twins');S.R.turns+=2;S.ev.length=0;let n=0;while(S.fare&&n++<900)X.step(S);assert(n>60&&n<400,'off after '+n);assert(S.ev.some(e=>e.k==='glad'));assert(S.ev.find(e=>e.k==='bye').good)}
   {const B=book(3),S=X.start(B,{land:3});X.go(S);X.board(S,'nan');S.R.turns+=2;S.ev.length=0;X.drop(S,1);assert(S.ev.find(e=>e.k==='bye').good)}
+  /* once they have cheered, a fall can't take it back */{const B=book(3),S=X.start(B,{land:3});X.go(S);X.board(S,'cow');S.fare.glad=.5;S.ev.length=0;X.drop(S,0,1);assert(S.ev.find(e=>e.k==='bye').good);assert(B.hats.includes('horns'))}
   {const B=book(3),S=X.start(B,{land:3});X.go(S);X.board(S,'star');let n=0;while(S.fare&&n++<1500)X.step(S);assert(n<1000,'left after '+n)}
   const B=book(3,{d:160});assert(X.buyHat(B,'bucket'));assert.equal(B.d,10);assert(!X.buyHat(B,'bucket'));assert(!X.buyHat(B,'crown'),'some can only be given');assert(!X.buyHat(B,'beret'))},
  // everybody can be raced, it always ends, nobody is miles off, and losing makes it easier
