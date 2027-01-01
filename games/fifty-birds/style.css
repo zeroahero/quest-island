@@ -14,7 +14,7 @@ button:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
 .big{height:52px;background:var(--ink);color:var(--pa);font-weight:900;font-size:19px;width:100%;box-shadow:5px 5px 0 var(--ac)}
 .big:active,.tabs button:active,.it:active{transform:translate(2px,2px)}
 .card>*{flex:none}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .tabs button{height:46px;background:none;border:2.5px solid var(--ink);font-weight:800;font-size:14px;position:relative}
 .tabs button.new::after{content:"";position:absolute;right:-5px;top:-5px;width:13px;height:13px;border-radius:50%;background:var(--ac)}
 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;height:44px}
@@ -36,6 +36,8 @@ button:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
 .ev:disabled{opacity:.38}.ev small{font-size:13px;display:block;font-weight:600}
 .list{display:grid;gap:8px}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pics figure{margin:0;background:#fffaf0;border:2.5px solid var(--ink);padding:5px 5px 4px;color:#1a1410}.pics canvas{width:100%!important;height:auto!important;display:block}.pics figcaption{font-size:13px;font-weight:800;text-align:center;line-height:1.25;padding-top:3px}.pics .dim{border-style:dashed;background:none;color:inherit}.pics .dim figcaption{font-weight:600}
+.ev .d{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700}.ev .d canvas{display:block}.prize{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:9px;font-size:14px;line-height:1.25}.prize canvas{display:block}.prize b{display:block}
 .talk{display:grid;grid-template-columns:52px 1fr;gap:9px;align-items:center;min-height:46px}.talk canvas{display:block}.talk b{font-size:14px;display:block;line-height:1.1}.talk span{font-size:14px;line-height:1.2;display:block}
 /* A game that was made as a page: its page, inside the feed. bring.mjs puts this after the game's own style.
    The game's safe areas are --page-top and --page-bottom: what Claude covers, and the strip for the swipe that calls the names. */
