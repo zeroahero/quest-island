@@ -36,6 +36,8 @@ Surf hills that roll, on a front door.
 
 ## How long it is
 
+After this round, with new bots: five whole games by one that times its holds well and five by one that often doesn't, all to the ending, in 26 to 31 minutes. Countries go by a little faster than before, because passengers, rails and races give daisies and dares too. The table is from before this round, with other bots, so the two can't be compared line by line.
+
 Twelve whole games, four by each kind of simulated player, every one reached the ending. Twelve seconds are counted between rides:
 
 | Player | Time to the ending | Longest wait for a reward other than daisies |
@@ -48,7 +50,7 @@ These bots know the hills ahead. Real people may take longer.
 
 ## What is still weak or broken
 
-- Never tried on a real phone or by ear. Drawing took about 20 to 24 ms a frame without a graphics card.
+- Never tried on a real phone or by ear. Drawing takes about 19 to 25 ms a frame without a graphics card, about the same as before this round.
 - A reload drops the ride in progress. Daisies and dares of that ride are saved every 5 seconds.
 - Being ahead of Cordelia in an ordinary ride, and beating her in a race, depends a good deal on luck with the hills. She slows down a little after each try.
 
