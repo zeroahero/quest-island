@@ -13,7 +13,7 @@ Fetch what the sea left. Then run.
 - **Nan's wish**: a find she would like, always lying out there somewhere. It pays double and then she thinks of something else.
 - **Sets** (`SETS`): bring home every find of one and somebody turns up with a present that stays (`has(B,'tea')` and so on).
 - **Tips** (`S.tip`, `B.tips`): a big armful, by a whisker, a wish, a set, fish, riding the wave. Added to the money in `sell`, once.
-- **The wave as a ride**: caught with a plank or a door, phase `surf`. `S.run` leans, the meter shows how the board lies.
+- **The wave as a ride**: caught with a plank or a door, phase `surf`. `S.run` leans, the meter shows how the board lies. Great heavy things slide off as it starts, or a plank would be the whole game. Whatever was held before the ride does not count: it waits for a fresh press.
 - **On the sand**: blowholes (`vents`) throw you along, a clam opens and shuts, an octopus swaps the top thing, a letterbox for the set of letters.
 - **Two kinds of tide**: fish (run through them and the sea waits longer) and frozen (slippery).
 - **A look at the sea bed**: `BEDS` in front, `MIDS` further off, cobbles on Low Street, tiles by the plug, weather far away for each kind of tide. None of it can be touched.
@@ -46,7 +46,7 @@ Twelve whole games by each kind of simulated player, every one reached the endin
 | Timid, home far too early | 40 to 125 minutes | 46 seconds |
 | Greedy, always too late | 30 to 167 minutes | 51 seconds |
 
-These bots know every rule from the start. Real people should take longer. That table is from the first round. After the second, with other bots and 10 seconds between tides: a good player 17 to 21 minutes (19 to 20 before), a fair one 22 to 25, a careless one 20 to 27. A very timid one now gets there too, in 100 to 155; before, never. At the ending they have 1 to 8 of the 9 sets.
+These bots know every rule from the start. Real people should take longer. That table is from the first round. After the second, with other bots and 10 seconds between tides: a good player 18 to 23 minutes (19 to 20 before), a fair one 20 to 27, a careless one 22 to 26. A very timid one now gets there too, in 69 to 82; before, never. At the ending they have 1 to 9 of the 9 sets.
 
 ## What is still weak or broken
 
