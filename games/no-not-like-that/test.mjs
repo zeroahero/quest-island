@@ -18,7 +18,7 @@ export default ({open,assert,shot,real,step,phone})=>{let x;
  return {
  // he shows, you do: what he shows leaves only one answer, and it pays for what you got right
  async turn(){for(const D of X.SD.filter(l=>l.kind==='you'))for(let i=0;i<60;i++){const m=X.fresh(i*131+7);m.runs=i;const s=X.begin(m,D.id),L=s.L,seen=s.row.map(q=>[q.x,X.place(L,q)]),T=L.T,W=[];
-   for(const a of T)for(const r of[0,1]){W.push([{k:'one',a},r]);}if(L.two||L.w.k!=='one')for(const a of T)for(const b of T)if(a!==b)for(const k of['and','or','but'])for(const r of[0,1])W.push([{k,a,b},r]);
+   for(const a of T)for(const r of[0,1]){W.push([{k:'one',a},r]);}for(const a of T)for(const b of T)if(a!==b)for(const k of['and','or','but'])for(const r of[0,1])W.push([{k,a,b},r]);
    const ok=W.filter(([w,r])=>seen.every(([x,p])=>(X.wish(w,x)?r:1-r)===p)),all=[];for(let b=0;b<1<<T.length;b++){const x=Array(X.NT).fill(0);T.forEach((t,j)=>x[t]=b>>j&1);all.push(x)}
    const N=[0,0];for(const[,p]of seen)N[p]++;assert(N[0]&&N[1]&&N[0]<4&&N[1]<4,'three a side at most');for(const[w,r]of ok)for(const x of all)assert.equal(X.wish(w,x)?r:1-r,X.wish(L.w,x)?L.s:1-L.s,D.id+' can be worked out');assert(ok.length)}
   /* too quick for a hand: a finger that was already down says nothing */{const s=X.begin(done(),'s3');while(s.ph!=='mine'||!s.cur)X.step(s,.05);assert(!X.mine(s,1));X.step(s,.2);assert(X.mine(s,1))}
