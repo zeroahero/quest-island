@@ -12,7 +12,7 @@ It has risen. Knock it back.
 
 Game number 65. Place 64 in the feed.
 
-- Made on the branch [`game-65`](https://github.com/zeroahero/quest-island/tree/game-65/projects/game-65), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `940db93`.
+- Made on the branch [`game-65`](https://github.com/zeroahero/quest-island/tree/game-65/projects/game-65), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
 
 [All games](../INDEX.md)

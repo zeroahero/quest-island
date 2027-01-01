@@ -9,12 +9,14 @@
 .card{width:min(calc(100cqw - 28px),410px);background:#fff6e4;border:4px solid #38211a;border-radius:18px;padding:16px 18px 15px;box-shadow:-5px 5px 0 var(--S);text-align:center;display:flex;flex-direction:column;align-items:stretch;gap:10px;flex:none;animation:in .3s cubic-bezier(.2,1.4,.5,1);touch-action:none}
 #wait{position:absolute;z-index:1;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:96px 96px;gap:9px;touch-action:none}#wait[hidden]{display:none}#wait button{min-height:44px;border:3px solid #38211a;border-radius:12px;background:#fff6e4;font-weight:800;padding:4px}
 @keyframes in{from{opacity:0;translate:0 24px}}
-.card>canvas,.bake{align-self:center}h2{margin:0;font-size:27px;line-height:1.05;font-weight:900}.card p{margin:0}.sub{font-size:15px;opacity:.85}.tell{font-size:18px}
+.card>canvas,.bake{align-self:center}h2{margin:0;font-size:27px;line-height:1.05;font-weight:900}.card p{margin:0}.sub{font-size:15px;opacity:.85}.track b{display:block;font-size:16px}.pair{display:block;color:#a8250f;font-weight:900}.tell{font-size:18px}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:none}
 .card button{min-height:46px;border:3px solid #38211a;border-radius:12px;background:#fff6e4;padding:6px 10px;font-weight:800}.card button:active{translate:0 2px}.card button:disabled{opacity:.35;cursor:default}
 .card button.main{background:#d9361f;color:#fff;font-size:21px;min-height:54px}.card button.go{background:var(--S);color:#fff;min-width:84px}.cellar button.go{color:#38211a}
 button:focus-visible{outline:3px solid #38211a;outline-offset:3px}
-nav,.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px}.card .tabs .on{background:#38211a;color:#fff6e4}
+nav,.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px}nav.three{grid-template-columns:repeat(3,1fr);gap:7px}nav.three button{padding:6px 2px;font-size:15px}.tabs.four{grid-template-columns:repeat(4,1fr);gap:5px}.tabs.four button{padding:6px 0;font-size:14px}#wait.three{grid-template-columns:repeat(3,96px)}#wait button[hidden]{display:none}
+.track{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:center;text-align:left;font-size:14px;line-height:1.2}.line{height:13px;border:3px solid #38211a;border-radius:8px;background:#ecd3ad;overflow:hidden;margin-bottom:3px}.line i{display:block;height:100%;background:#e3a245;transition:width .8s cubic-bezier(.3,1.2,.5,1)}.line.red i{background:#d9361f}.won{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tops{display:grid;gap:8px}.card .tops .tile{grid-template-columns:50px 1fr;justify-items:start;align-items:center;text-align:left;padding:8px 11px;gap:10px;min-height:66px}.tops b{display:block;font-size:18px}.tops span{font-size:15px;font-weight:600}.card .tile.rare{background:#f6cf62;box-shadow:inset 0 0 0 3px #fff6e4}.has{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 7px}.has span{display:flex;align-items:center;font-size:14px}.twob{display:grid;gap:6px}.twob button{min-height:44px;font-size:15px}.card button.gold{background:#e3a245}.card .tabs .on{background:#38211a;color:#fff6e4}
 .bake{position:relative;display:grid}.bake canvas{grid-area:1/1}.bake .done{animation:brown 1.5s .25s both}@keyframes brown{from{opacity:0}to{opacity:1}}
 .marks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mark{display:grid;justify-items:center;align-content:start;gap:2px;font-size:14px;line-height:1.1}.mark:not(.on) span{opacity:.75}.mark.new canvas{animation:in .5s .9s cubic-bezier(.2,1.8,.5,1) both}
 .two{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}.card .tile{display:grid;justify-items:center;align-content:start;gap:3px;background:#ecd3ad;line-height:1.12;padding:8px 5px}.two .tile{padding:12px 9px 13px;gap:6px}.two b{font-size:18px}.two span{font-size:15px;font-weight:600}
@@ -22,7 +24,7 @@ nav,.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px}.card .tabs .on{bac
 .info{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;text-align:left;min-height:86px;font-size:15px;line-height:1.22}.info b{font-size:18px}
 .bar{display:grid;grid-template-columns:60px 1fr 60px;align-items:center}.arrow{font-size:27px;line-height:1;padding:0!important}
 .short{padding:10px 13px 11px;gap:7px}.short h2{font-size:22px}.short .tell{font-size:16px}.short .sub{font-size:14px}.short button.main{min-height:46px;font-size:19px}.short .info{min-height:74px;font-size:14px}.short .two .tile{padding:7px 6px;gap:3px}.short .two span{font-size:14px}.short .mark{font-size:13px}
-@media (prefers-reduced-motion:reduce){.card,.mark.new canvas,.bake .done{animation-duration:.01s}}
+@media (prefers-reduced-motion:reduce){.card,.mark.new canvas,.bake .done{animation-duration:.01s}.line i{transition:none}}
 
 /* A game that was made as a page: its page, inside the feed. bring.mjs puts this after the game's own style.
    The game's safe areas are --page-top and --page-bottom: what Claude covers, and the strip for the swipe that calls the names. */
