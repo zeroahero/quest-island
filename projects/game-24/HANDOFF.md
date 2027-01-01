@@ -1,13 +1,27 @@
 READY
 
-Where it stands: finished, played to its ending by bots, reviewed twice from outside, and checked in big computer windows (1280 x 800 and 1920 x 1080).
+Where it stands: finished, played to its ending by bots, and live in the app. Made bigger on 1 Jan 2027 (below).
+
+## What came in on 1 Jan 2027
+
+- **Trolley rides** (`ride` in `PLAN`, `t:'cart'`, `R.ride`, `tip`): whoever touches it, all climb in. Twice as fast, nobody can be lost (`lose`), towers, tins and leftovers go over. It ends where the stretch ends, or before the last wall or a big one. In the fights from the bakery on it comes as the move `cart` and rams (`RAM`): 13% of what the big one has.
+- **Signs that swap** (`flip`, `fl`, `op2`, `n2`, `FLIP`): the pair changes places every 0.95 s and stays as it is from 5.5 steps before the crowd (`fl:2`).
+- **Lost peas** (`t:'lost'`, `LOST`, `D.found`): one in every run, in front of the lesser sign of a pair where there is one. Gone from the run once found.
+- **The camp** (`CAMP`, `CAMPAT`, `CAMPART`, `D.home`): all peas ever brought home. Older saves get a guess from their stars (`mend`).
+- **Stars as you go** (`goal`): the badge shows what the crowd would get now, the card says how many the next star takes.
+- **Aisles of their own** (`PROP`: two that stand, one that hangs, one on the floor, one in the air) and a tune each (`MELS`, `LEAD`, `PACE`).
+- **What they say** before a run that is new (`SAYS`).
+- **Offers** before each stocktake shelf (`DEAL`, `dealsFor`, the card `deal`, `D.deal`).
+- The result card shows one thing in full and the rest small when there are three or more, so it is never shrunk.
+
+Measured with one made-up player (rules in Node, 12 seconds counted between runs), old against new: the ending after 51 and 53 runs against 50 and 51, 49 and 50 minutes against 48 and 49. A few runs were made lighter or heavier for what came in (`HEAVY`).
 
 # Peas at Large (game-24)
 
 ## Run it and test it
 
 - Open `projects/game-24/game/index.html`. Nothing to install.
-- Quick check: `node projects/game-24/test/check.mjs` (also stacks all 42 runs and 39 stocktake shelves with the rules alone).
+- Quick check: `node projects/game-24/test/check.mjs` (also stacks all 42 runs and 39 stocktake shelves with the rules alone). In the app: `node tests/feed.mjs peas-at-large-ride`, and `runs`, `lost`, `flip`, `ram`, `camp`, `offers`, `old`, `pick`.
 - Then by hand: a fresh start at 390 x 844 and at 1280 x 800, a reload in the middle of a run, the sound button.
 
 ## Who has looked at it
@@ -35,8 +49,9 @@ The builder, with bots and pictures, and two rounds of outside reviewers (play, 
 
 - A pea never goes through the same label twice (`gz`), and at most one golden tin per run, or the printed odds stop being true.
 - Escape does what the card's own button does. Closing a card in any other way leaves the player stuck.
-- The save key and `v: 1`; the ids of helpers, toppings, upgrades and list items; the order of `PLAN`. Saves refer to them.
-- A label must do what it says to each pea (`cross`).
+- The save key and `v: 1`; the ids of helpers, toppings, upgrades and list items; the order of `PLAN`, of `LOST` and of `CAMP`, and the ids of offers. Saves refer to them.
+- A label must do what it says to each pea (`cross`), so signs that swap must stand still before the first pea gets there.
+- The offers belong to the shelf's number. If they could be drawn again, everybody would wait for the best one.
 - The odds in the toppings panel are the ones in `open` (1 in 3, the third in a row always). Change text and numbers together.
 - No up or down moves and no scrolling panels, or the feed can no longer be left from anywhere.
 - No real money, streaks, timers, loss for staying away, or faked near misses.
