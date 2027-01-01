@@ -5,7 +5,7 @@ Where it stands: finished, played to its ending by bots, and live in the app. Ma
 ## What came in on 1 Jan 2027
 
 - **Trolley rides** (`ride` in `PLAN`, `t:'cart'`, `R.ride`, `tip`): whoever touches it, all climb in. Twice as fast, nobody can be lost (`lose`), towers, tins and leftovers go over. It ends where the stretch ends, or before the last wall or a big one. In the fights from the bakery on it comes as the move `cart` and rams (`RAM`): 13% of what the big one has.
-- **Signs that swap** (`flip`, `fl`, `op2`, `n2`, `FLIP`): the pair changes places every 0.95 s and stays as it is from 5.5 steps before the crowd (`fl:2`).
+- **Signs that swap** (`flip`, `fl`, `op2`, `n2`, `FLIP`): the pair changes places every 0.95 s and stays as it is from 5.5 steps before the crowd (`fl:2`), further out when the run is faster, so there is always the same time to react. After a trolley ride the next things stand at least 20 steps away.
 - **Lost peas** (`t:'lost'`, `LOST`, `D.found`): one in every run, in front of the lesser sign of a pair where there is one. Gone from the run once found.
 - **The camp** (`CAMP`, `CAMPAT`, `CAMPART`, `D.home`): all peas ever brought home. Older saves get a guess from their stars (`mend`).
 - **Stars as you go** (`goal`): the badge shows what the crowd would get now, the card says how many the next star takes.
