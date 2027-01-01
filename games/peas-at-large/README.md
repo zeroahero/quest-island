@@ -12,7 +12,7 @@ Roll an army of peas to the garden door.
 
 Game number 24. Place 60 in the feed.
 
-- Made on the branch [`game-24`](https://github.com/zeroahero/quest-island/tree/game-24/projects/game-24), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `1afd128`.
+- Made on the branch [`game-24`](https://github.com/zeroahero/quest-island/tree/game-24/projects/game-24), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
 
 [All games](../INDEX.md)
