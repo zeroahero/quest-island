@@ -4,7 +4,7 @@
  "about": "Bat a loose yawn about among philosophers",
  "order": 56,
  "color": "#17100d",
- "card": "Whoever Yawns First: a yawn has got loose at the longest lecture in history, and whoever catches it falls asleep. How it is played: tap at the last moment to send it on, hold to bend it, slide sideways or tap somebody to choose who gets it.",
+ "card": "Whoever Yawns First: a yawn has got loose at the longest lecture in history, and whoever catches it falls asleep. How it is played: tap at the last moment to send it on, hold to bend it, slide sideways or tap somebody to choose who gets it. Good answers fill a wreath, and a full wreath held is a Great Yawn. Olives are won in every debate and buy better ideas.",
  "peek": "peek.jpg",
  "page": "page.html",
  "style": "style.css",
@@ -12,5 +12,5 @@
   "shared/page.js",
   "game.js"
  ],
- "from": "game-51 at 7c0ae00"
+ "from": "game-51"
 }

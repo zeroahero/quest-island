@@ -12,7 +12,7 @@ Bat a loose yawn about among philosophers.
 
 Game number 51. Place 56 in the feed.
 
-- Made on the branch [`game-51`](https://github.com/zeroahero/quest-island/tree/game-51/projects/game-51), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `7c0ae00`.
+- Made on the branch [`game-51`](https://github.com/zeroahero/quest-island/tree/game-51/projects/game-51), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
 
 [All games](../INDEX.md)
