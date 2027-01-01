@@ -6,7 +6,22 @@ Teach a tin butler. He learns exactly that.
 
 **How it plays:** press one of three things to hand it to him, slide sideways to show him where it goes, or tap him to nod. Ring the bell and he does a row alone.
 
-**In it:** 7 rooms, 34 lessons, 7 evenings, 14 parts, a family of 10, a rival in 5 lessons, 34 mistakes to collect, 10 dares, 10 coats of paint, a last question with no right answer, and made-up houses after it.
+**In it:** 7 rooms, 34 lessons, 7 evenings, 14 side lessons of three kinds, 14 parts, a family of 10, a rival in 5 lessons, 34 mistakes and 100 mishaps to collect, 20 dares, 13 coats of paint, a catalogue with 26 things, a last question with no right answer, an endless "Your turn", and six odd sorts of made-up houses after it.
+
+## New in January 2027
+
+- **Side lessons** (`SD`), two a room, right after the lesson named in `after`, and on the house card with a yellow edge until done. What is wanted is drawn afresh each time (`wanted`). Each gives a present for the wall, once (`GIFT`).
+  - `you`: he shows four or six, then you do ten against a clock (`watch`, `mine`, `stepMine`, `limit`). What he shows always leaves one answer only (`couldBe`, `shows`), and stays in the two boxes over his head.
+  - `hid`: the signs show "?". A wrong guess is put right, costs one example more, and he learns what is right.
+  - `med`: five wrong examples are in his head already (`meddle`). Every example of yours takes one away (`unteach`).
+- **Your turn without end** (`TURN`): a new rule and room after every six right, three mistakes, `M.best`.
+- **Evenings**: three times you may slide him the right way (`point`), and he remembers it.
+- **Biscuits** (`M.jar`), only after a row that passes and only when you showed him something: one for each thing he had never seen, three for a shiny one, one for each example left over, ten for a present. Also one for every new mishap, five for a dare. An evening watched again pays only for doing better. They buy hats, friends, tablecloths, bells and rugs (`SHOP`).
+- **Mishaps** (`M.mis`): every thing in every wrong place.
+- **Places answer back** (`SND.gag`, `GAGW`), and what was put away lies in a pile in front.
+- **Other houses** (`oddOf`): leaning, dark with a lighthouse lamp, silent, wrapped, upside down, badly taught.
+- A third ink, gold (`GOLD`), is only for treasure.
+- An old save gets a biscuit for every spoon, and its book of mistakes counts as mishaps.
 
 ## Run it and test it
 
@@ -67,7 +82,8 @@ A window at least 1000 wide and wider than it is high counts as a computer (`wid
 
 ## What must not change
 
-- The save key `no-not-like-that-1`, `v: 1`, the ids of lessons and parts, and the order of `TR`: saves point at them.
+- The save key `no-not-like-that-1`, `v: 1`, the ids of lessons, side lessons, parts and catalogue things, and the order of `TR`: saves point at them. New lessons never go into the middle of `LE` (an old save would lose what comes after): that is why side lessons have a list of their own.
+- No biscuits for doing nothing: the `jar` and `kinds` tests check it.
 - The love letter at the end of the first lesson is meant to go wrong: with one eye he can't know. It costs nothing, and the next lesson mends it.
 - What is told at the end is counted from what the player really showed him (`rec`, `verdict`). Never make it up.
 - Nothing uses up or down. No streaks, no goals that count time, no real money.
