@@ -40,6 +40,8 @@ button[disabled]{opacity:.5;cursor:default}.card.two[disabled]{opacity:1}
 @media (prefers-reduced-motion:reduce){#paper,#place.up b{animation:none}}
 
 .tabs{margin-right:54px;gap:6px}.tabs .mid{min-height:44px;padding:4px 3px}.mid.sel{background:var(--green);color:#fff8e8}
+.low .six{grid-template-columns:repeat(6,1fr)}.low .six .card b,.low .six .card small{display:none}.low .six .card{min-height:50px;justify-content:center}.low .six .card canvas{width:42px!important}.low .six .card u{font-size:11px;padding:2px 3px;left:1px;top:1px}
+.card.off.want{opacity:1}.card.off.want b{opacity:.65}
 .tight{padding:10px 11px 11px!important}.tight h2{font-size:21px}.tight .card{min-height:70px;padding:4px 3px 5px}.tight .six .card canvas{width:46px;height:38px}.tight .three .card canvas{width:44px;height:38px}.tight .six .card b{font-size:14px;margin:0}.tight .big{min-height:46px;margin-top:8px}.tight .it{min-height:0!important}.tight .six{margin-top:6px;gap:5px}.tight .dare{margin-top:6px;padding:4px 8px}
 
 /* A game that was made as a page: its page, inside the feed. bring.mjs puts this after the game's own style.

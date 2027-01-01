@@ -10,6 +10,8 @@ Where it stands on 1 January 2027: a second, bigger version. Finished, reviewed,
 - **Hats** (`HATS`): 6 from duels, 6 from days, 3 for ducklings, 3 for feathers, 6 for corn. Looks only. A new one shows on its own card (`D.res.gifts`), which survives a reload.
 - **Outings** (`S.out`, `flyOut`, `settleOut`): they never touch `D.at`, `D.max`, `D.feathers` or `D.best`. A duel goes by `goalY`: everybody thinks of the next bell. Winning again makes the leader a little better.
 - Saves from before open with everything kept (`mend`, and `remake` for a flight cut off half way). New fields: `hats, wear, chicks, duel, days, seen, thief, wish, just`.
+- The second review found 14 things, all mended: a swan that never let go (now seven seconds, then it says goodbye), corn from a stroke up, washing in the swan's way, ducklings for nothing, pages that did not lay themselves out again in a new window size, low windows, damaged flights that wedged the game, bubbles over what matters, a clearer sign for "just so", and duel cards that say what counts.
+- Duels, by bots: leaving it alone wins none, holding all the time about a quarter, sprinting for each bell nearly all, going too late about half. Grandmother Gale is still the easiest to beat when you go late.
 - Measured against the version before with the same flights: drawing takes the same time, within a tenth.
 
 # After You, Duck (game-27)
