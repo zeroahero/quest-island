@@ -12,7 +12,7 @@ Surf hills that roll, on a front door.
 
 Game number 34. Place 30 in the feed.
 
-- Made on the branch [`game-34`](https://github.com/zeroahero/quest-island/tree/game-34/projects/game-34), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `635a371`.
+- Made on the branch [`game-34`](https://github.com/zeroahero/quest-island/tree/game-34/projects/game-34), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
 
 [All games](../INDEX.md)
