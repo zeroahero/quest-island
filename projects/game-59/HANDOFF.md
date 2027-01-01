@@ -10,9 +10,9 @@ Traffic control for storks, one at a time. Finished, played to its ending by pro
 
 ## New on 1 January 2027: stamps, the street, evenings
 
-- **Stamps.** One for every landing. Without ever stopping at a lamp: more, up to five in a chain (`S.ch`, the small yellow dots). Five more for a golden parcel, which melts when it waits (`MELT`). Two more for every fifth in a row. Evenings and the wild sky pay double (`pay`). Nothing takes stamps away: a lost shift and one left halfway keep them (`bank()`).
+- **Stamps.** One for every landing. Without ever stopping at a lamp: more, up to five in a chain (`S.ch`, the small yellow dots). Five more for a golden parcel, which melts when it waits (`MELT`). Two more for every fifth in a row. On the card after a won shift five for everybody on time and ten for nothing spilled. Evenings and the wild sky pay double (`pay`). Nothing takes stamps away: a lost shift and one left halfway keep them (`bank()`).
 - **The street** (`TOWN`, `CARD.town`): the three cheapest missing things can be had. What is built also stands among the roofs in every sky, the newest first. When it is full: lanterns, 50 stamps each.
-- **Passers-by** (`PASS`, `greet`, from the fourth shift on): a tap does something good, no tap does nothing. Greeted three times (`STAY`) they live in the street. Their chance is their own (`S.pq`), so the timetables stay as they were searched for.
+- **Passers-by** (`PASS`, `greet`, from the fourth shift on): a tap does something good, no tap does nothing. Greeted three times (`STAY`) they live in the street and hop when tapped. Their chance is their own (`S.pq`), so the timetables stay as they were searched for.
 - **Evenings** (`EVES`, numbers 200 and up): three in each tower once all its shifts are done. Saved in `eve` and `eart`, apart from `got`.
 - **New skies** (`newSky(n, v)`): a calm one with many passers-by, a wild one that is faster and pays double.
 - **New skies to fly in:** `braid`, `slope`, `neck`.
