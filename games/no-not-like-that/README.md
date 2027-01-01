@@ -12,7 +12,7 @@ Teach a tin butler. He learns exactly that.
 
 Game number 37. Place 52 in the feed.
 
-- Made on the branch [`game-37`](https://github.com/zeroahero/quest-island/tree/game-37/projects/game-37), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `ac4faac`.
+- Made on the branch [`game-37`](https://github.com/zeroahero/quest-island/tree/game-37/projects/game-37), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
 
 [All games](../INDEX.md)

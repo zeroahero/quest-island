@@ -8,7 +8,7 @@ Fetch what the sea left. Then run.
 
 **How it plays:** Slide sideways to run out or home, tap a thing to fetch it, tap yourself to put something down. The further out, the better the finds, and the heavier the way home.
 
-**In it:** 7 stretches of sea bed, 60 finds, 6 great heavy ones, 6 kinds of tide, 9 folk (all played by the computer), a beach house made of what you keep, an ending, and tides that differ every time after it.
+**In it:** 7 stretches of sea bed, 64 finds, 6 great heavy ones, 8 kinds of tide, 9 sets, 9 hats, 9 folk (all played by the computer), a beach house made of what you keep, an ending, and tides that differ every time after it.
 
 Game number 48. Place 41 in the feed.
 
