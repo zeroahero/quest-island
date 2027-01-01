@@ -28,6 +28,15 @@ The longest lecture in history, day nine. A yawn has got loose, and whoever catc
 - Left as it is, on purpose: the white cloud at the end (it is the yawn), and the drawn hand on a laptop.
 - The player beat only the first debate, and the look was judged on later halls from pictures only. Gemini has not seen the mended version.
 
+## Looked at again, 1 January 2027
+
+One reviewer, three looks, each after the faults of the last were mended. Found and mended: a half-way debate lost by playing something else, rewards counted twice after a swipe up or when the phone went away, people stood upon by passers-by, black people in a dark hall, late halls too safe, and an odd evening that could be left and never reached again.
+
+- Rules bots: a good or average player reaches the ending in about 46 to 54 minutes and loses up to 4 debates, a poor one in up to 66 minutes with up to 15 lost. A full hall lasts 2 to 5 minutes. Odd evenings: an average player with plain ideas wins about 83 in 100 at a run of 6 and half at 10. A loss takes two off the run.
+- Damaged saves: 701 full halls and 700 evenings, all mended and played to the end.
+- In the feed: `games/whoever-yawns-first/test.mjs` has the cases for old saves, olives, cards, half-way debates, full halls, evenings and paint.
+- Not tested: a real phone, the sound by ear, real people.
+
 ## What was really tested (31 December 2026)
 
 - Bots with the rules alone, 16 whole games of each kind, 9 seconds counted between debates, and 0.2 to 0.4 seconds between lifting a finger and the next tap. All reached the ending:
@@ -50,7 +59,7 @@ The longest lecture in history, day nine. A yawn has got loose, and whoever catc
 
 - Timing by real people is a guess. The bots' hands spread by 30 (good) to 56 (careless) thousandths of a second.
 - The first three halls are hardly ever lost.
-- A symposium or a duel left half-way starts again. A debate and a full hall go on.
+- A duel left half-way starts again. Everything else goes on.
 - The night is the heaviest picture to draw.
 
 ## What must not change
