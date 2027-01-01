@@ -27,6 +27,12 @@ export default ({open,assert,shot,real,rnd,phone,W,H})=>{let x,worker;
  // left half-way, by a swipe or because the page went: the debate goes on with the same eyes
  async half(){const mid={i:8,e:[2,2,0,1],m:4,l:20,f:0,x:2,b:9,h:3,t:40,c:{great:1,pass:1},d:'glib',w:0};await begin(before(8,{mid}));await x.wait(600);await away('half-way');let b=await save();assert.equal(b.mid.i,8);assert.deepEqual(b.mid.e.slice(1),[2,0,1]);assert.equal(b.mid.x>=2,true);assert.equal(b.mid.c.great,1);
    await x.end();await begin(before(8,{mid:{i:8,e:[9,'x'],c:5}}));await x.wait(400);assert.equal((await save()).won.length,8);clean()},
+ // a debate left half-way waits while something else is played; a full hall is kept too, with its record and its olives
+ async kept(){const mid={i:8,e:[3,1,0,1],m:4,l:20,f:0,x:2,b:9,h:3,t:40,c:{great:1,olive:2},d:'glib',w:0};await begin(before(8,{mid}));await x.wait(500);await book();await press('People');await press('Dozias');await press('Just the two').catch(()=>{});await x.wait(900);let b=await save();assert.deepEqual(b.mid.e.slice(1),[1,0,1],'it waits');
+   await book();await press('Halls');await press('Go in');await x.wait(600);b=await save();assert.equal(b.mid.i,8);assert.deepEqual(b.mid.e.slice(1),[1,0,1]);await x.end();
+   const midc={i:-5,hall:1,ids:['doz','may','hypo'],e:[2,1,1,1],mx:[4,1,1,1],m:4,l:3,f:0,x:2,b:9,h:3,t:90,c:{olive:4},bk:4,n:17,fv:1,sa:10};await begin(before(14,{midc,on:'c',crowd:{1:17},oil:4}));await x.wait(600);await away('from a full hall');b=await save();assert.equal(b.on,'c');assert(b.midc.n>=17);assert.equal(b.crowd[1]>=17,true);assert(b.oil>=4);await shot('full');clean()},
+ // after the end: odd evenings to pick from, and paint for the pot
+ async after(){await begin(before(32,{oil:40}));await book();await press('Halls');for(let i=0;i<8&&!/endless/i.test(await page());i++)await press('Next hall');await fits('symposium');await shot('odd');await press('No ring');await fits('picked');await press('You');await press('Sea pot');await fits('paint');let b=await save();assert.equal(b.clay,'sea');assert.equal(b.spent,12);await shot('paint');await press('Halls');await press('Go in').catch(()=>{});await x.wait(1200);await shot('sea');await away('an odd evening');clean()},
  // a flick up leaves at any moment of play
  async leave(){for(const n of [1,9,20,27]){await x?.end();await begin(before(n));for(let i=0;i<4;i++){await x.tap(W*(i%2?.7:.3),H*.55);await x.wait(rnd(200,500))}for(let i=0;i<3;i++){await away('in play '+i);await x.tap(W*.5,H*.7);await x.wait(rnd(200,900))}clean()}},
  };
