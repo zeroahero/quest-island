@@ -27,7 +27,7 @@ else {
     };
     for (let k = 0; k < 35; k++) { const i = G.CASES.findIndex((c, j) => !B.won[j] && G.openCase(B, j)); if (i < 0) { bad.push('nobody left to visit after ' + k); break; } visit(G.call(B, i)); }
     if (!G.moonOpen(B)) bad.push('the moon stays shut'); else for (let k = 0; k < 3; k++) visit(G.moonCall(B));
-    for (let k = 0; k < 20; k++) visit(G.anyCall(B));
+    for (let k = 0; k < 20; k++) visit(G.anyCall(B, k % 2));
     if (B.finds.length !== 24) bad.push('only ' + B.finds.length + ' finds');
   }
   for (const x of [null, 7, 'x', [], {}, { v: 1, won: 'x', finds: [99, -1, 'a'], gifts: 4, cur: { C: {} } }, { v: 1, cur: 5, offer: [1] }]) try { G.mend(x); } catch (e) { bad.push('a damaged save breaks it: ' + JSON.stringify(x) + ' ' + e.message); }
