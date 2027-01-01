@@ -4,9 +4,18 @@ READY
 
 A mill in the cellar that makes news of gossip.
 
-**How it plays:** tap an empty place, choose one of three machines, and every scrap of gossip grows as it passes. Fill the three columns of the front page. A tale that grows too tall bursts, some catch fire, and each machine only works so often. The round switch sends gossip through again. Tap a machine and then a place to change the order. Keys: 1 to 9, Space for the switch, F for faster, M for sound, Esc.
+**How it plays:** tap an empty place, choose one of three machines, and every scrap of gossip grows as it passes. Fill the three columns of the front page. A tale that grows too tall bursts, some catch fire, and each machine only works so often. The round switch sends gossip through again. Tap a machine and then a place to change the order. Tap a piece of gossip and it grows wings: it flies over the next machine, unchanged, and keeps that machine for later. Tap again and it walks. Now and then a bird brings a parcel; tap it. Keys: 1 to 9, Space for the switch, F for faster, W for wings, B for the bird, M for sound, Esc.
 
 **In it:** 30 machines, 7 kinds of gossip, 32 papers with a dare in each, 24 things to gossip about, 14 things that can happen in town, an ending, then new cellars and a free mill.
+
+**Since 1 January 2027:**
+
+- **Seasons.** Each kind of gossip has its own paper, sky, hills and weather (`LOOK`, `season`).
+- **Something to do while it runs.** Wings (`wing`, `S.wings`), and a bird every 20 to 30 seconds (`gifts`, `gift`, `sendBird`): ink for the next place, oil (a machine works once more), a golden scrap, or twice the people for everything on the belt. Letting it go costs nothing.
+- **Rewards that stay.** Each finished paper paints a part of the town. Each star is a pennant. Twelve deeds put twelve things in the town (`LAND`, `wins`). A machine is painted after helping fill 5, 18 and 45 columns (`PAINT`); gold also works once more.
+- **The Bugle.** In six papers another newspaper fills its own page (`E.race`). Losing takes nothing.
+- **Odd days** (`tw`): low or high ceiling, gold scraps, a draft, a rush. In seven papers and in the cellars, which now come in three shapes.
+- The strip under the press says what is odd today, then what to try, until there is news.
 
 ## Run it and test it
 
@@ -50,6 +59,7 @@ Order matters (measured before the review fixes): the same machines shuffled kee
 
 ## What must not change
 
+- `B.old`: the cellar somebody was in when this version came keeps its old rules and shape.
 - The save key, `v: 1`, the ids of machines and things, and the order of papers and of `DID`: saves refer to them.
 - No up or down input and no scrolling. Only taps, and a sideways slide on the switch.
 - A story that burns or bursts leaves its ink, and a fire machine is never offered for an empty mill. Without both, a first machine that starts fires was a dead end.
@@ -74,7 +84,7 @@ One HTML file: styles, markup, then one script inside a single function. It came
 
 ## Saving
 
-`somebody-told-1` in `localStorage`, always in try/catch, with `v: 1`. The sound setting is `B.mute`.
+`somebody-told-1` in `localStorage`, always in try/catch, with `v: 1`. New fields, all with a default: `mk` (columns each machine helped fill), `won`, `first` (beat the Bugle), `top` (biggest story by paper), `kin`, `signs`, `birds`, `flew`, `old`. The sound setting is `B.mute`.
 
 ## Putting it away and bringing it back
 
