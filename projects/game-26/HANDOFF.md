@@ -14,7 +14,7 @@ Prank the guards, and never be seen moving.
 
 | What | Where in the code |
 | --- | --- |
-| **Dress the watchers.** From the second scene on, a tap on a watcher who looks away moves the trick of a guard beside him (two pips or more) onto him. It counts in the next show, nobody can take it, and being caught loses it. Each glare with it on makes it worth a quarter more, three times (small hearts under his chin); at the fourth he notices and it is gone | `heads`, `giver`, `unaware`, `dress`, `glare`; the dots that show who would give what: `drawLinks`; drawn by `wear`, placed by `headXY` |
+| **Dress the watchers.** From the second scene on, a tap on a watcher who looks away moves the trick of a guard beside him (two pips or more) onto him. It counts in the next show, nobody can take it, and being caught loses it. Each glare with it on makes it worth a quarter more, three times (small hearts beside him); at the fourth he notices and it is gone | `heads`, `giver`, `unaware`, `dress`, `glare`; the arrow over whoever can be dressed right now: `drawLinks`; drawn by `wear`, placed by `headXY` |
 | **The wall.** What the King has seen a watcher in hangs there: 6 x 8, gold from five pips. A full one makes that watcher warn sooner | `meta.gal`, `meta.gold`, `fond`, `wallCard` |
 | **The King's wish.** In scenes from the tenth on without a thought bubble, and on feast days, he has one picture in mind, one that is missing if there is any | `hasWish`, `newWish` |
 | **Flying by:** a gift (a pip more), a candle (ten seconds), a pie (one watcher sees nothing for five seconds), Brenda (sits on a watcher) | `FLY`, `stepFly`, `grab`, `flyXY` |

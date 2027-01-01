@@ -504,8 +504,8 @@ const FLART={gift:t=>{balloon(wig(t,2,3),-34,17,B,0,-4);Q(-15,-6,30,23,2,Y,2.6);
  candle:t=>{wings(t,-4,4);Q(-6,-16,12,30,2,W,2.4);P('M-14 18Q0 7 14 18Z',Y,2.2);P(`M0 -17Q-8 -25 ${wig(t,13,1.5)} -38Q8 -25 0 -17Z`,Y,2.2);P(`M0 -18Q-4 -22 0 -28Q4 -22 0 -18Z`,'#fff',0)},
  pie:t=>{wings(t,-2);P('M-22 -4Q-20 -20 0 -21Q20 -20 22 -4Z',W,2.4);E(0,-22,5,5,R,2);for(const x of[-11,0,11])P(`M${x-5} -9q5 -8 9 0`,null,1.8,'#d9c9a0');P('M-25 -5H25L17 9H-17Z',Y,2.4)},
  goose:t=>at(0,14,()=>{goose(t);P(`M-16 -10Q${-14} ${-36+sin(t*12)*24} 8 ${-30+sin(t*12)*26}Q8 -14 2 -6Z`,'#fff',2.4)},.95)};
-/* who would give what to whom, right now: a row of dots. And how often it has been laughed at already: three, and he will notice */
-const drawLinks=(s,t)=>{if(CP||!canDress(s)||s.pose)return;heads(s).forEach((h,i)=>{const p=headXY(s,i);if(h.o.wear){if(V.give?.o===h.o)return;const n=h.o.wear.more||0;for(let q=0;q<n;q++)suit('h',clamp(p.x,30,370)+(q-(n-1)/2)*15,p.y+34*Zc+(n>2?sin(t*18+q)*2:0),.6,n>2?R:Y,2);return}if(s.hold>=0)return;const a=giver(s,h);if(a<0||!unaware(s,h,a))return;const x0=slotX(a),y0=Yh-62,dx=p.x-x0;for(let q=0;q<4;q++){const k=(q+t*1.6%1)/4;E(x0+dx*k,mix(y0,p.y+6,k)-sin(k*3.14)*16,3.4,3.4,Y,1.8)}})};
+/* an arrow over whoever could be dressed right now. And beside him, how often it has been laughed at already: three, and he will notice */
+const drawLinks=(s,t)=>{if(CP||!canDress(s)||s.pose)return;heads(s).forEach((h,i)=>{const p=headXY(s,i);if(h.o.wear){if(V.give?.o===h.o)return;const n=h.o.wear.more||0,x=clamp(p.x+(p.x>200?-48:48),16,384);for(let q=0;q<n;q++)suit('h',x+(n>2?sin(t*22+q)*2:0),p.y-8-q*19,.85,n>2?R:Y,2.2);return}if(s.hold>=0)return;const a=giver(s,h);if(a<0||!unaware(s,h,a))return;const y=p.y-(h.k==='dog'?62:106)*Zc+Math.abs(sin(t*5))*-7;P(`M${(p.x-10).toFixed(1)} ${(y-13).toFixed(1)}h20l-10 13Z`,Y,2.6)})};
 const drawFly=(s,t)=>{const f=s.fly;if(!f)return;const p=flyXY(f);at(p.x,p.y,()=>{g.globalAlpha=.6;E(0,-6,37,37,'#fffbe6',0);g.globalAlpha=1;if(f.k==='goose'&&f.dir<0)g.scale(-1,1);FLART[f.k](t)},1.15,1.15,sin(f.t*2.6+1)*.1)};
 const eyesOn=s=>s.w.some(w=>w.k==='twin'?w.both.some(b=>b.st==='look'):w.st==='look');
 
