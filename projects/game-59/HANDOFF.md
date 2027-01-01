@@ -2,11 +2,22 @@ READY
 
 # Storks, Please Hold (game-59)
 
-Traffic control for storks, one at a time. Finished, played to its ending by programs, reviewed twice.
+Traffic control for storks, one at a time. Finished, played to its ending by programs, reviewed three times.
 
 **How it plays:** tap a flyer and it flies on. One flyer in each piece of sky. The one with the flag has right of way.
 
-**In it:** 36 shifts, 7 towers, 8 skies, 16 flyers, 12 things for the sill, 20 finds, an ending, new skies after it.
+**In it:** 36 shifts, 21 evening shifts, 7 towers, 11 skies, 16 flyers, 9 passers-by, a street of 24 things, 12 things for the sill, 20 finds, an ending, and after it always two new skies to choose from.
+
+## New on 1 January 2027: stamps, the street, evenings
+
+- **Stamps.** One for every landing. Without ever stopping at a lamp: more, up to five in a chain (`S.ch`, the small yellow dots). Five more for a golden parcel, which melts when it waits (`MELT`). Two more for every fifth in a row. On the card after a won shift five for everybody on time and ten for nothing spilled. Evenings and the wild sky pay double (`pay`). Nothing takes stamps away: a lost shift and one left halfway keep them (`bank()`).
+- **The street** (`TOWN`, `CARD.town`): the three cheapest missing things can be had. What is built also stands among the roofs in every sky, the newest first. When it is full: lanterns, 50 stamps each.
+- **Passers-by** (`PASS`, `greet`, from the fourth shift on): a tap does something good, no tap does nothing. Greeted three times (`STAY`) they live in the street and hop when tapped. Their chance is their own (`S.pq`), so the timetables stay as they were searched for.
+- **Evenings** (`EVES`, numbers 200 and up): three in each tower once all its shifts are done. Saved in `eve` and `eart`, apart from `got`.
+- **New skies** (`newSky(n, v)`): a calm one with many passers-by, a wild one that is faster and pays double.
+- **New skies to fly in:** `braid`, `slope`, `neck`.
+- **Old saves:** every new field has a default. Everybody who ever came down has brought one stamp, 400 at most.
+- Cups, beads and lamps are kept as small pictures and painted again only when they change.
 
 ## Run it and test it
 
@@ -42,13 +53,14 @@ Real people may be faster or slower.
 - The ponds (shifts 6 to 10) are the hardest part, and they come early. Careless simulated players lose there most.
 - Outside the ponds even careless players rarely lose a shift. What they miss is the triangle and the square.
 - After a reload the sky stands still at the first waiting flyer until somebody touches it, so nobody gets late unseen.
-- Closing the game drops the shift in progress.
+- Closing the game drops the shift in progress. Its stamps stay.
+- The program players earn nearly the same number of stamps whether they are good or average. Only careless ones earn less.
 
 ## What must not change
 
 - The save key, `v: 1`, the order of the flyers in `FLY`, of the shifts and of the finds: saves and posters refer to them.
-- `TT` in the rules: the gap and seed of every timetable were searched for by a program. After any change to the rules, run `test/check.mjs`; it says which can no longer be flown.
-- Only taps. No up or down input, no scrolling. The towers are pages, turned with arrows or a slide sideways.
+- `TT` and `TE` in the rules: the gap and seed of every timetable were searched for by a program. After any change to the rules, run `test/check.mjs`; it says which can no longer be flown.
+- Only taps, and no arrow up or down. No up or down input, no scrolling. The towers are pages, turned with arrows or a slide sideways.
 - A tap acts on touch down. If the finger moves 8 points up or down within a quarter of a second, or the feed takes it (`pointercancel`), the state from before the tap is put back (`undo`). Buttons between shifts act when the finger lifts.
 - A lamp turns yellow with an exclamation mark when the pond behind it is taken (`barred`). Sending somebody there anyway is allowed, and ends in a tangle.
 - A promised piece of sky (`go` is 2) is not a free one (`go` is 1).
