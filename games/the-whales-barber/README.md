@@ -8,7 +8,7 @@ Tidy up whales, one breath at a time.
 
 **How it plays:** Tap, hold and slide sideways to take barnacles, weed, rope and corks off a whale. Each one that comes off sends a ripple; what the ripple touches lights up and carries the breath on. Clear a whole stretch in one breath and the guest sings the tune back.
 
-**In it:** 11 guests, 16 sorts of things to take off, 43 sittings, 10 hard spots, 9 tools, 3 shrimps with opinions, 10 lodgers, 20 finds, a picture under every guest, an ending, and a night bay after it.
+**In it:** 24 finishing touches, 6 pieces for the shop, 11 guests, each in a color of its own, 16 sorts of things to take off, 43 sittings, 10 hard spots, 9 tools, 3 shrimps with opinions, 10 lodgers, 20 finds, a picture under every guest, an ending, and a night bay after it.
 
 Game number 41. Place 36 in the feed.
 
