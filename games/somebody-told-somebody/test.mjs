@@ -1,0 +1,36 @@
+// Somebody Told Somebody's own tests. tests/feed.mjs finds this file and hands it the helpers. Run one with: node tests/feed.mjs somebody-told-somebody-touch
+import {build} from '../../build.mjs';import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {pathToFileURL} from 'node:url';import vm from 'node:vm';
+const ID='somebody-told-somebody',KEY=`game-${ID}:somebody-told-1`;let pair;const one=async()=>{const f=join(mkdtempSync(join(tmpdir(),'told-')),'worker.mjs');writeFileSync(f,build({only:[ID]}).worker);return import(pathToFileURL(f).href)};
+/* the game's own rules, run alone */
+const js=readFileSync(new URL('./game.js',import.meta.url),'utf8'),c=vm.createContext({});vm.runInContext(js.slice(js.indexOf('/* SIM'),js.indexOf('/* END SIM */'))+';globalThis.X={MACH,IDS,KIND,EDS,WHO,DARE,begin,step,newRumour,visit,wing,gift,gifts,gild,poolAt,offers,put,scrap,dareMet}',c);const X=c.X;
+const mill=(l,o={})=>{const S=X.begin({rows:2,cols:3,kinds:[0],T:20,...o},X.IDS,null,7);S.open.fill(true);l.forEach((id,i)=>{if(id)S.mill[i]={id,k:S.k++,p:0}});return S};
+const run=(S,s,f=()=>{})=>{const ev=[];for(let i=0;i<s*60;i++){f(S);X.step(S,1/60);ev.push(...S.ev.splice(0))}return ev};
+export default ({open,assert,real,step,shot,phone})=>{let x;
+ const SAVE=(o={})=>({v:1,ed:6,done:Object.fromEntries([0,1,2,3,4,5].map(i=>[i,1])),dare:{1:1,4:1},who:{moon:3,cat:2},did:{sing:2},keep:{id:'aunt',p:1},cur:null,park:{},fin:0,cell:0,mute:false,seen:{put:1,sw:1,swap:1},...o});
+ const kept=()=>x.g.evaluate(a=>JSON.parse(localStorage[a]),KEY),tell=()=>x.g.evaluate(id=>Feed.live(id).game.tell(),ID),at=()=>x.g.evaluate(id=>{const s=document.querySelector(`[data-game="${id}"]`),l=Feed.live(id);return{drawn:s.classList.contains('drawn'),covered:s.classList.contains('covered'),mid:s.classList.contains('mid'),live:!!l,paused:!!l?.paused}},ID);
+ const there=async()=>{await step(1);await x.until(async()=>(await at()).drawn,'the mill is there',30000);for(let i=0;i<8;i++){const s=await at();if(!s.covered&&!s.paused)break;if(s.covered)await x.press(s.mid?`[data-of="${ID}"] [data-t=on]`:`[data-game="${ID}"] .fd-cover`);else await x.g.evaluate(()=>Feed.bar(false));await x.wait(500)}};
+ const away=async()=>{await step(-1);await x.until(async()=>!(await at()).live,'taken out')};
+ const go=async(save,rnd)=>{x=await open({...phone,worker:await(pair??=one())});await x.g.evaluate(([a,s,r])=>{localStorage[a]=JSON.stringify(s);if(r)Math.random=()=>.01;const t=window.setTimeout;window.setTimeout=(f,ms,...a)=>t(f,ms===75e3?100:ms,...a)},[KEY,save,rnd]);await there();await x.wait(600)};
+ return {
+ // wings carry gossip over one machine and no more, a bird's parcel does what it shows, and the Bugle only fills its own page
+ async rules(){
+  {const S=mill(['aunt','window','phone']);X.scrap(S);S.drop=99;const r=S.run[0];let done=0;const ev=run(S,8,()=>{if(!done&&r.at===0){assert(X.wing(S,r));done=1}});assert.equal(ev.filter(e=>e[0]==='over').length,1);assert.equal(S.wings,1);assert.equal(r.t,9,'1+3, not doubled, +5');assert.equal(r.wing,0)}
+  {const S=mill(['aunt','window']);X.scrap(S);S.drop=99;const r=S.run[0];X.wing(S,r);X.wing(S,r);run(S,8);assert.equal(r.t,8,'a second tap puts it down again')}
+  {const S=mill(['key']);S.run=[X.gild(S,X.newRumour(S,0))];S.drop=99;const r=S.run[0];run(S,1.2);assert.equal(r.fire,0,'gold never burns');assert(r.lim>10)}
+  {const S=mill(['aunt']);S.open=S.open.map((v,i)=>i<2);assert.equal(X.gift(S,'ink'),2);assert.equal(S.open[2],true);assert.equal(X.gift(S,'oil'),0);assert.equal(S.mill[0].p,1);assert.equal(X.gift(S,'scoop'),-1);assert(S.run.at(-1).gold);S.run[0].at=0;const a=S.run[0].t;X.gift(S,'crowd');assert.equal(S.run[0].t,a*2);const e=mill([]);assert(!X.gifts(e).includes('ink')&&!X.gifts(e).includes('oil')&&!X.gifts(e).includes('crowd'),'only what is of use')}
+  {const S=mill([],{race:6});const ev=run(S,8);assert.deepEqual(ev.filter(e=>e[0]==='bugle').map(e=>e[1]),[1,2,3]);assert(!S.over,'and the day goes on');assert.equal(S.cols.length,0)}
+  for(const [tw,n] of[['low',-3],['high',6]])assert.equal(X.newRumour(mill([],{tw}),0).lim,10+n);assert(run(mill([],{tw:'rush'}),30).filter(e=>e[0]==='scrap').length>=run(mill([]),30).filter(e=>e[0]==='scrap').length);{const S=mill(['aunt','aunt','aunt'],{tw:'wind'});run(S,60);assert(S.wings>1,'the draft blows')}
+  for(const E of X.EDS)if(E.dare)assert(X.DARE[E.dare[0]](E.dare[1]).length>8);assert(X.KIND.every(k=>k.say.length<52))},
+ // a real finger: gossip gets wings, a bird is caught, and both are still known after the game was taken out
+ async touch(){await go(SAVE(),true);assert.match(await tell(),/Paper 7 of 32/);await shot('paper');
+  const b=await x.g.evaluate(id=>{const c=Feed.live(id).root.querySelector('#c').getBoundingClientRect();return{w:c.width,h:c.height}},ID);
+  let ok=false;for(let i=0;i<60&&!ok;i++){await x.p.touchscreen.tap(b.w*.5,b.h*.2+(i%3)*14);await x.wait(300);if(i%8===7)ok=!!(await x.g.evaluate(id=>{Feed.live(id).game.save()},ID),(await kept()).birds)}assert(ok,'a bird was caught');await shot('bird')},
+ // a save from before all this opens with everything in it: the paper it was in the middle of, the stars, the machine brought along
+ async old(){await go(SAVE({cur:{m:'ed',n:6,mill:[{id:'aunt',p:1,c:0},{id:'window',p:0,c:0},null,null,null,null],open:[true,true,true,false,false,false],offer:{},ink:12,cols:[{t:130,who:'goose',did:2,lv:1,s:'Two geese flew over the roofs.',big:1,c:'#e9a51c'}],sw:true,free:1,scraps:5,burst:0,burnt:0,looped:2,small:0,best:130,seed:5,shown:1,miss:{},over:0,quiet:0}}));
+  assert.match(await tell(),/Paper 7 of 32, 1 of 3 stories on the front page, 2 machines/);await x.g.evaluate(id=>{Feed.live(id).game.save()},ID);const k=await kept();assert.equal(k.ed,6);assert.equal(Object.keys(k.done).length,6);assert.deepEqual(k.dare,{1:1,4:1});assert.equal(k.cur.mill[0].id,'aunt');assert.equal(k.who.moon,3);assert.deepEqual(k.mk,{});await shot('old');
+  await x.press('#book',ID);await x.wait(300);const t=await x.g.evaluate(id=>[...Feed.live(id).root.querySelectorAll('.tb')].map(b=>b.textContent),ID);assert(t.includes('Town'));await shot('book');await away();await there();assert.match(await tell(),/Paper 7 of 32, 1 of 3/);assert.deepEqual(real(),[])},
+ // a cellar somebody was digging stays as it was; the next ones have their own shapes and odd days. Nonsense in a save is put right
+ async cellars(){await go(SAVE({ed:32,fin:1,cell:4,cur:{m:'cell',n:4,mill:[{id:'aunt',p:0,c:0},null,null,null,null,null,null,null,null],open:[true,true,false,false,false,false,false,false,false],offer:{},ink:3,cols:[],sw:true,free:0,scraps:1,seed:5,miss:{}}}));
+  assert.match(await tell(),/Cellar 5/);await x.g.evaluate(id=>{Feed.live(id).game.save()},ID);let k=await kept();assert.equal(k.cur.mill.length,9);assert.equal(k.cur.mill[0].id,'aunt');assert.equal(k.old,4);await shot('cellar');await away();
+  await x.g.evaluate(([a,o])=>{localStorage[a]=JSON.stringify(o)},[KEY,{...SAVE(),mk:[1],won:'x',signs:[{who:'nobody'},7],birds:'many',flew:null,top:{1:'zz'},cur:{m:'ed',n:5,mill:7}}]);await there();assert.match(await tell(),/Paper 7 of 32/);await x.g.evaluate(id=>{Feed.live(id).game.save()},ID);k=await kept();assert.deepEqual(k.signs,[]);assert.equal(k.birds,0);assert.deepEqual(real(),[])}
+}};
