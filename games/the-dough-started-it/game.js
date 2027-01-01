@@ -125,7 +125,8 @@ const TOPPING={
 const GIFTS=['quilt','tea','pins','slippers','long','salt','toast','whisks','elbow','hum','hot','glasses','pans','radio','butter','towels','yeast','grudge','broom'];
 const MOD={light:1,heavy:1,gather:1,open:1,counter:1,grd:1,lcost:1,hcost:1,lcoste:1,rise:1,regen:1,heat:1};
 const ADD={hp:0,tea:0,snap:0,shine:0,up:0,slip:0,twice:0,bounce:0,quick:0,grudge:0,heal:0,sip:0,kn:0,revive:0,thorn:0,boom:0,five:0,hot:0,pride:0};
-const mods=(B,R)=>{const m={...MOD,...ADD};if(has(B,'apron'))m.hp+=10;if(has(B,'ember'))m.hot+=34;for(const t of[MITTS[B.mitt]||{},...B.on.map(k=>HABITS[k]||{}),...(R?R.top.map(k=>TOPPING[k]||{}):[])])for(const k in t)if(k in MOD)m[k]*=t[k];else if(k in ADD)m[k]+=t[k];if(R&&m.pride){const k=1+m.pride*R.n;m.light*=k;m.heavy*=k}return m};
+const tired=n=>Math.max(.15,1-Math.max(0,n-10)*.045);
+const mods=(B,R)=>{const m={...MOD,...ADD};if(has(B,'apron'))m.hp+=10;if(has(B,'ember'))m.hot+=34;for(const t of[MITTS[B.mitt]||{},...B.on.map(k=>HABITS[k]||{}),...(R?R.top.map(k=>TOPPING[k]||{}):[])])for(const k in t)if(k in MOD)m[k]*=t[k];else if(k in ADD)m[k]+=t[k];if(R){if(m.pride){const k=1+m.pride*R.n;m.light*=k;m.heavy*=k}/* a pile of the same must not end the game */m.snap=Math.min(m.snap,.09);m.grd=Math.max(m.grd,.3);m.rise=Math.max(m.rise,.15);m.open=Math.min(m.open,1.6);m.regen=Math.min(m.regen,2.4);m.sip=Math.min(m.sip,7)*tired(R.n);m.heal*=tired(R.n)}return m};
 /* for the nights after the ending */
 const TWIST={gust:'Flour in the air',dark:'Lights out',crust:'Crusty',cold:'Cold feet',toss:'Bad company',late:'In no hurry',fast:'In a hurry',big:'Extra yeast'};
 
@@ -161,7 +162,7 @@ function bout(B,o={}){
  const S={i,F,r,m,e,tw,rules,extra:o.extra,old:!!o.old,shift:R?R.n+1:0,rec:B.rec,revs:R?m.revive-R.rev:0,egg:0,burn:0,butter:0,later:[],cast:'',t:0,clock:ROUND_T,round:1,ph:'enter',pt:0,over:'',ev:[],slow:0,wait:null,know:B.know,gust:0,gustN:6,toss:null,tossN:7,lamp:0,
   st:{snap:0,counter:0,hit:0,took:0,flat:0,block:0,by:{},knead:0,cast:0,light:0},
   p:{hp:R?Math.min(R.hp,max):max,max,soft:0,breath:100,rest:0,puffed:0,guard:100,gT:0,hold:0,held:false,ready:false,lean:0,lt:9,lcd:0,act:'',aT:0,side:0,stun:0,heat:m.hot,slip:m.slip,grudge:0,downs:0,need:0,taps:0},
-  f:{hp:0,max:0,soft:0,sT:0,downs:0,st:'idle',t:0,T:1,q:[],last:'',k:'',side:1,from:1,shut:1,shT:0,mad:0,sp:F.sp*(1-e*.045)*(1+lv)*(tw.includes('fast')?1.12:1),dmg:(R?SHIFT.dmg+R.n*SHIFT.more+R.n*R.n*SHIFT.late:(1-e*.125)*(1+F.p*RAMP)*(o.old?1.15:1))*(tw.includes('big')?1.15:1),trick:tw.includes('late')&&!F.trick?'late':F.trick||'',trick2:tw.includes('late')?'late':'',crust:0,crT:0,look:0,hits:0,dents:[],mask:i,plan:[],fake:false,n:0,who:0,count:0,kn:0,ks:0,ice:0}};
+  f:{hp:0,max:0,soft:0,sT:0,downs:0,st:'idle',t:0,T:1,q:[],last:'',k:'',side:1,from:1,shut:1,shT:0,mad:0,sp:F.sp*(1-e*.045)*(1+lv)*(tw.includes('fast')?1.12:1)*(R?1+Math.min(1.6,Math.max(0,R.n-9)*.03):1),dmg:(R?SHIFT.dmg+R.n*SHIFT.more+R.n*R.n*SHIFT.late:(1-e*.125)*(1+F.p*RAMP)*(o.old?1.15:1))*(tw.includes('big')?1.15:1),trick:tw.includes('late')&&!F.trick?'late':F.trick||'',trick2:tw.includes('late')?'late':'',crust:0,crT:0,look:0,hits:0,dents:[],mask:i,plan:[],fake:false,n:0,who:0,count:0,kn:0,ks:0,ice:0}};
  const f=S.f;f.max=f.hp=Math.round((R?shiftHp(F,R.n):F.hp*(i?HP:1.25)*(1+F.p*RISE))*(tw.includes('big')?1.2:1)*(R?1:1+lv));S.need=R?(R.n%5===4?2:1):3;f.crust=S.rules.includes('crust')?1:0;f.T=F.gap;f.shut=F.trick==='thin'||F.trick==='shut'?2:r()<.5?-1:1;
  S.first=i===0&&!B.st[0]&&!B.know.lean&&o.extra==null&&!R;if(S.first){f.shut=0;S.lesson=0}
  return S}
@@ -330,7 +331,7 @@ function bell(S){const p=S.p,f=S.f;drop(S);p.act='';p.lean=0;S.toss=null;say(S,'
 function settle(B,S){if(S.batch)return settleBatch(B,S);const won=S.over==='won',i=S.i,r={won,how:S.how,marks:0,fresh:0,gift:null,place:false,end:false,snaps:S.st.snap+S.st.counter};B.snap+=S.st.snap;B.flat+=S.st.flat;
  if(won)r.marks=1|(S.p.downs?0:2)|(r.snaps>=5?4:0);r.before=total(B);
  if(S.shift){const R=B.run;r.shift=S.shift;if(!won){r.best=R.n>=B.far&&R.n>0;r.n=R.n;r.top=R.top;B.run=null;return r}
-  R.n++;R.rev+=S.p.downs;R.hp=Math.round(clamp(S.p.hp+SHIFT.heal+S.m.heal,1,S.p.max));const a=farLoaves(B.far);B.far=Math.max(B.far,R.n);r.more=farLoaves(B.far)-a;R.pick=shiftOffer(R,R.n%5===0);R.buns=R.n%5===0?1:0;return r}
+  R.n++;R.rev+=S.p.downs;R.hp=Math.round(clamp(S.p.hp+SHIFT.heal*tired(R.n)+S.m.heal,1,S.p.max));const a=farLoaves(B.far);B.far=Math.max(B.far,R.n);r.more=farLoaves(B.far)-a;R.pick=shiftOffer(R,R.n%5===0);R.buns=R.n%5===0?1:0;return r}
  if(S.extra!=null){if(won){B.n++;B.best=Math.max(B.best,B.n)}return r}
  if(!won){B.lose[i]=Math.min(9,(B.lose[i]||0)+1);return r}
  if(S.old)r.marks|=8;
