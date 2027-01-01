@@ -27,13 +27,16 @@ button:focus-visible{outline:3px solid #2f86c9;outline-offset:1px}
 .mb.none{opacity:.45}
 .tb{border:1.5px solid #2b2622;background:#f2ead6;min-height:44px;min-width:44px;padding:4px 12px;font:700 15px Georgia,serif;color:inherit;cursor:pointer;touch-action:none}
 .tb:disabled{opacity:.35}
+.row.tabs{gap:4px;flex-wrap:nowrap}.tabs .tb{padding:4px 6px;font-size:14px;flex:0 1 auto}.tight .tabs .tb{font-size:13px;padding:4px}
+.row.news{flex-wrap:nowrap}.nw{width:84px;min-width:0;font-size:13px;line-height:1.1}.nw canvas{display:block;margin:0 auto 1px;width:54px;height:54px;animation:pop .5s .25s both cubic-bezier(.3,1.9,.5,1)}.tight .nw canvas{width:40px;height:40px}
+@keyframes pop{from{transform:scale(0) rotate(-25deg)}}
 .row{display:flex;justify-content:center;gap:6px;margin-top:8px;flex-wrap:wrap}
 .stamp{display:inline-block;border:2px solid currentColor;color:#b5402c;padding:2px 8px;font-weight:700;font-size:14px;transform:rotate(-2deg)}
 .grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
 .grid .tb{padding:0;min-width:0;font-size:15px}
 .say{min-height:40px;font-size:15px;line-height:1.25;margin-top:6px}
 .big #card,.big #hud{zoom:1.5}.tight #card{padding:9px 10px}.tight #card h1{font-size:18px}.tight .col canvas{width:44px;height:44px}.tight .mb{width:46px;height:46px}.tight .mb canvas{width:42px;height:42px}.tight .col,.tight .col b{font-size:13px}.tight .grid{gap:3px}.tight .say{min-height:34px;font-size:14px}.tight .row{margin-top:5px}
-@media (prefers-reduced-motion:reduce){#card{animation:none}}
+@media (prefers-reduced-motion:reduce){#card,.nw canvas{animation:none}}
 
 /* A game that was made as a page: its page, inside the feed. bring.mjs puts this after the game's own style.
    The game's safe areas are --page-top and --page-bottom: what Claude covers, and the strip for the swipe that calls the names. */
