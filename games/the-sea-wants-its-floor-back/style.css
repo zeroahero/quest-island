@@ -21,6 +21,10 @@
 .grid{display:grid;gap:6px}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd7a0 0 25%,#d87a34 30%);vertical-align:-1px;margin-right:3px}
 .nav{flex:0 0 50px!important}
+#card .plate .wish{flex:0 0 62px;display:flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.1;text-align:center;color:#b02a50;font-weight:700}
+#card .set{background:#fff;border:2px solid #d8cdf2;border-radius:12px;padding:5px 9px;display:flex;align-items:center;gap:10px;min-height:54px}#card .set.on{border-color:#1f8f74;background:#dff6ea}#card .set .row{flex:0 0 auto;gap:3px}#card .set p{font-size:13px;line-height:1.15}#card .purse{flex:0 0 auto!important;font-weight:800}
+#card .plate>.tabs{flex:none;display:flex;gap:5px}#card .tabs button{width:46px;height:44px;min-height:44px;padding:0;border:2px solid #d8cdf2;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}#card .tabs .on{background:#dff6ea;border-color:#1f8f74}#card .tabs .can{border-color:#e08a3c;background:#fff1da}#card .plate .ttl h2{line-height:1.1}
+#card .tips{display:flex;flex-wrap:wrap;gap:0 12px;justify-content:center;font-size:13px;min-height:34px;color:#a8481c}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* A game that was made as a page: its page, inside the feed. bring.mjs puts this after the game's own style.
    The game's safe areas are --page-top and --page-bottom: what Claude covers, and the strip for the swipe that calls the names. */

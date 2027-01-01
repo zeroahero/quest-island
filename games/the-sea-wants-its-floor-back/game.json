@@ -4,7 +4,7 @@
  "about": "Fetch what the sea left, then run",
  "order": 41,
  "color": "#cfc3e2",
- "card": "The Sea Wants Its Floor Back: the sea goes out for a minute and leaves teapots, a piano and a street behind. How it is played: slide sideways to run, tap a thing to fetch it, tap yourself to put something down. Heavy things slow you. Be home before the wave. Bring home the great heavy thing at the edge and the sea goes out further next time.",
+ "card": "The Sea Wants Its Floor Back: the sea goes out for a minute and leaves teapots, a piano and a street behind. How it is played: slide sideways to run, tap a thing to fetch it, tap yourself to put something down. Heavy things slow you. Be home before the wave. Bring home the great heavy thing at the edge and the sea goes out further next time. Nan wishes for one thing at a time and pays double. A whole set (tea, band, garden and six more) brings somebody who helps for good. Caught with a plank or a door in hand, lean left and right to ride the wave home. An octopus swaps what you hold, blowholes throw you along, a clam opens and shuts. Hats are in the book.",
  "peek": "peek.jpg",
  "page": "page.html",
  "style": "style.css",
@@ -12,5 +12,5 @@
   "shared/page.js",
   "game.js"
  ],
- "from": "game-48 at fb0e315"
+ "from": "game-48"
 }
