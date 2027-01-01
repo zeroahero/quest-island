@@ -173,7 +173,7 @@ function sane(o){const m=newMeta();if(!o||typeof o!=='object'||o.v!==1)return m;
   m.zone=I(o.zone,0,0,9);m.sel=I(o.sel,0,0,m.zone);const q=O(o.moon);m.moon.lv=I(q.lv,1,1,400);m.moon.xp=N(q.xp,0,0,need(m.moon.lv));m.moon.tr=I(q.tr,0,0,255);m.moon.ptr=I(q.ptr,0,0,255);
   if(Array.isArray(q.foods))m.moon.foods=q.foods.filter(i=>Number.isInteger(i)&&i>=0&&i<10).slice(-18);if(Array.isArray(q.mix))m.moon.mix=m.moon.mix.map((_,i)=>N(q.mix[i],0));
   for(let f=0;f<10;f++)for(let t=0;t<3;t++){const l=O(o.lings)[f+'-'+t];if(l&&typeof l==='object')m.lings[f+'-'+t]={s:I(l.s,1,1,9),tr:I(l.tr,0,0,255)};if(m.lings[f+'-'+t]||O(o.book)[f+'-'+t])m.book[f+'-'+t]=1}
-  m.seenTr=I(o.seenTr,0,0,255);if(typeof o.pal==='string'&&m.lings[o.pal])m.pal=o.pal;const wi=O(o.wish);if(WISH[wi.k]&&Number.isInteger(wi.v)&&wi.v>=0&&wi.v<10&&(wi.k!=='t'||wi.v<8)&&(wi.k!=='f'||wi.v<=m.zone))m.wish={k:wi.k,v:wi.v};const p=O(o.pity);m.pity={r:I(p.r,0,0,99),m:I(p.m,0,0,99),t:I(p.t,0,0,99),n:I(p.n,0,0,99)};
+  m.seenTr=I(o.seenTr,0,0,255);if(typeof o.pal==='string'&&m.lings[o.pal])m.pal=o.pal;m.pn=m.pal&&o.pn?1:0;/* its first hello is still to come */const wi=O(o.wish);if(WISH[wi.k]&&Number.isInteger(wi.v)&&wi.v>=0&&wi.v<10&&(wi.k!=='t'||wi.v<8)&&(wi.k!=='f'||wi.v<=m.zone))m.wish={k:wi.k,v:wi.v};const p=O(o.pity);m.pity={r:I(p.r,0,0,99),m:I(p.m,0,0,99),t:I(p.t,0,0,99),n:I(p.n,0,0,99)};
   if(Array.isArray(o.goals))m.goals=o.goals.filter(g=>g&&GOALS[g.k]&&N(g.n,0)>0).slice(0,3).map(g=>({k:g.k,n:g.n,p:N(g.p,0),d:I(g.d,0,0,2)}));
   const s=O(o.stats);for(const k in m.stats)if(k!=='fox')m.stats[k]=N(s[k],0);for(const k of RIDS)m.stats.fox[k]=N(O(s.fox)[k],0);
   m.badges=I(o.badges,0,0,65535);m.fm=I(o.fm,0,0,5);m.evIn=I(o.evIn,3,0,6);m.cycle=I(o.cycle,0,0,99);m.at=N(o.at,0);m.mute=!!o.mute;m.fin=!!o.fin;m.due=m.fin&&!!o.due;return m}
@@ -697,7 +697,7 @@ const KEY='moon-crumbs-save';let M;try{M=sane(JSON.parse(localStorage.getItem(KE
 let noSave=false;function save(){if(noSave)return;M.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}}
 while(M.goals.length<3)newGoal(M);if(!fair(M))newWish(M);
 /* a save from before they came along: the best one is ready to go, and says so on the next trip */
-let palNew=false;if(!M.pal){const l=Object.keys(M.lings).sort((a,b)=>b[2]-a[2]||M.lings[b].s-M.lings[a].s);if(l[0]){M.pal=l[0];palNew=true}}
+if(!M.pal){const l=Object.keys(M.lings).sort((a,b)=>b[2]-a[2]||M.lings[b].s-M.lings[a].s);if(l[0]){M.pal=l[0];M.pn=1}}
 let R=null,scene='home',W=innerWidth,H=innerHeight,sc=1,vh=800,cam=0,camX=0,clock=0,last=0,acc=0,stop=0,shake=0,zoom=0,flash=0,flashC='#fff',wipe=0,wipeTo=null,shown=M.sh,moonShow={lv:M.moon.lv,xp:M.moon.xp},moonSq=0,mouth=0,yard=0,paused=false,endT=0,endRes=null,keyed=false;
 let ptr=null,keys={},want={},pend=null,steps=0,flop=0,swingT=9,queue=[],cur=null,fed=[],bub=[],hintN=0,shardI=0,ready={},reveal=null,fin=null,trail=[];
 const bits=[],floats=[],rings=[],MAXB=calm?90:230;
@@ -717,7 +717,7 @@ size();
 let hintS='';function hint(s,sub){$('hint').style.top=scene==='home'?'calc(126px + env(safe-area-inset-top,0px))':'';const k=s?s+(sub||''):'';if(k===hintS)return;hintS=k;$('hint').hidden=!s;if(s){$('hintt').textContent=s;if(sub){const e=document.createElement('small');e.textContent=sub;$('hintt').append(e)}}}
 let bannerT=0,banner=null;function say(s,sub,t=2.4){banner=[s,sub];bannerT=t}
 /* RUNS */
-function go(z,kind){wake();closeSheet();$('dock').hidden=true;hideCard();queue=[];cur=null;wipeTo=()=>{R=startRun(M,z,kind);scene='run';keyM=Math.pow(2,KEYS[z]/12);$('dock').hidden=true;document.activeElement&&document.activeElement.blur();paused=false;stop=0;endRes=null;keyed=false;bits.length=floats.length=rings.length=0;ptr=null;want={};pend=null;endT=0;fed=[];trail=[];cam=R.p.y-vh*.62;$('moonbar').hidden=true;pet.x=R.p.x-34;pet.y=R.p.y+8;pet.hop=0;bub=[];if(M.pal&&kind!=='keeper'&&(M.stats.runs<5||palNew)){bub=[{o:pet,dy:104,s:palSay(),t:3}];palNew=false}save();
+function go(z,kind){wake();closeSheet();$('dock').hidden=true;hideCard();queue=[];cur=null;wipeTo=()=>{R=startRun(M,z,kind);scene='run';keyM=Math.pow(2,KEYS[z]/12);$('dock').hidden=true;document.activeElement&&document.activeElement.blur();paused=false;stop=0;endRes=null;keyed=false;bits.length=floats.length=rings.length=0;ptr=null;want={};pend=null;endT=0;fed=[];trail=[];cam=R.p.y-vh*.62;$('moonbar').hidden=true;pet.x=R.p.x-34;pet.y=R.p.y+8;pet.hop=0;bub=[];if(M.pal&&kind!=='keeper'&&(M.stats.runs<5||M.pn)){bub=[{o:pet,dy:104,s:palSay(),t:3}];M.pn=0}save();
     if(R.event)say(EVENTS[R.event].n,EVENTS[R.event].d,3.6);else if(kind==='keeper')say(KEEPERS[z],KTIP[z],3.8);else if(!R.tut)say(ZONES[z].n,ZONES[z].tip,3.2)};
   wipe=calm?.01:.001;SFX.hop();tone(200,.35,'sine',.12,500)}
 function backHome(o){wipeTo=()=>{R.home=0;toHome(null);cam=yard;play(o)};wipe=.001}
@@ -828,7 +828,7 @@ const pet={x:0,y:0,hop:0,face:1,mv:0},palName=()=>M.pal?LINGS[+M.pal[0]][+M.pal[
 function stepPet(dt){if(!M.pal||!R)return;const p=R.p,road=R.mode==='road'||R.mode==='home',tx=road?p.x-26*Math.sign(p.vx||1)*Math.min(1,abs(p.vx)/80):p.x,ty=road?p.y-40:p.y,dx=tx-pet.x,dy=ty-pet.y,d=Math.hypot(dx,dy)||1,gap=road?2:36;pet.hop=Math.max(0,pet.hop-dt);pet.mv=d>gap+1;if(d>260){pet.x=tx;pet.y=ty-30}else if(d>gap){const u=(d-gap)*(1-Math.exp(-(road?16:9)*dt));pet.x+=dx/d*u;pet.y+=dy/d*u}if(abs(dx)>4)pet.face=Math.sign(dx)}
 function drawPet(){if(!M.pal||!R)return;const f=+M.pal[0],t=+M.pal[2],l=M.lings[M.pal],z=calm?0:pet.hop>0?sin(pet.hop*6.28)*24:pet.mv?abs(sin(clock*12))*8:0;put(pet.y,()=>{shadow(pet.x,pet.y+1,10);ling(pet.x,pet.y-z,10.5,f,t,l?l.tr:0,clock,{face:pet.face,happy:pet.hop>0,noShadow:1})})}
 /* where to look for it */
-const wishAt=()=>{const w=M.wish,l=w.k==='f'?[w.v]:w.k==='t'?[...Array(M.zone+1).keys()].filter(z=>ZONES[z].native===w.v):[];return l.length?'Look in '+l.map(z=>ZONES[z].n).join(' or ')+'. ':''};
+const wishAt=()=>{const w=M.wish,l=w.k==='f'?[w.v]:w.k==='t'?[...Array(M.zone+1).keys()].filter(z=>ZONES[z].native===w.v):w.k==='h'?[4]:[];return l.length?'Look in '+l.map(z=>ZONES[z].n).join(' or ')+'. ':''};
 const wishSay=()=>{const w=M.wish;return{f:()=>(/^[AE]/.test(ZONES[w.v].f)?'an ':'a ')+ZONES[w.v].f+' crumb',t:()=>'something '+TRAITS[w.v].n.toLowerCase(),b:()=>'one big crumb',c:()=>'a crumb from a double fall',h:()=>'a crumb that is still hot'}[w.k]()};
 function wishPic(X,Y,s,w=M.wish){const z=M.zone;switch(w.k){case'f':crumb(X,Y,w.v,1,0,s,clock);glyph(w.v,X,Y,6*s,'#fff',PAL[w.v].c[2]);break;case't':crumb(X,Y,0,1,1<<w.v,s*.9,clock);break;case'b':crumb(X+4*s,Y-2*s,z,1,0,s*1.25,clock);crumb(X-15*s,Y+9*s,z,0,0,s*.6,clock);break;
   case'c':{const c=PAL[z].c;for(let i=0;i<3;i++){const a=-1.57+.28+i*.34,bx=X-15*s+i*11*s;L(c[2],8*s,bx,Y+11*s,bx+cos(a)*19*s,Y+11*s+sin(a)*19*s);L(c[0],3*s,bx-1,Y+10*s,bx+cos(a)*18*s-1,Y+10*s+sin(a)*18*s)}break}

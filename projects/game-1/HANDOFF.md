@@ -37,7 +37,7 @@ Nobody has played it on a real phone or listened to its sound yet. Please do bot
 - Falls: `STANDS` and `stand`, `weight` and `under` decide what a falling spire takes along. `foresee` runs the same sums ahead of time for the gold rings: change one and change the other.
 - Moonling along: `FRIENDS` (text and strength), `pal(M,flavor)` in the rules, `M.pal`. Wishes: `WISH`, `newWish`, `M.wish`, worth `T.wish` of a level.
 - Also `GIFTS` (souvenirs in the yard), `face` (keeper portraits), `view` (picture of a new place), `under2` (tune under the combo), `KEYS`.
-- New fields in the save: `pal`, `wish`, `fm`, `stats.wishes`. Old saves get them from `sane()`.
+- New fields in the save: `pal`, `pn` (its first hello is still to come), `wish`, `fm`, `stats.wishes`. Old saves get them from `sane()`.
 
 ## What must not change
 
