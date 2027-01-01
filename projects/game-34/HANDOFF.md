@@ -6,7 +6,18 @@ Surf hills that roll, on a front door.
 
 **How it plays:** hold to press down the slope, let go to fly, slide sideways in the air to turn over, slide and stay for a long look. In a fold, hold sinks and letting go climbs: stay in the bright place, slide to leave. Keys: Space or down (hold), left and right, Enter, Esc, M for sound.
 
-**In it:** 7 countries, 14 things to ride, 15 turns and landings, 42 dares, 5 kinds of weather, 7 other riders (all played by the computer), 7 hills with names, the mountain, an ending, and night tides after it.
+**In it:** 7 countries, 15 things to ride, 15 turns and landings, 56 dares, 8 kinds of weather, 7 other riders (all played by the computer), 10 passengers, 17 hats, 7 races, 7 hills with names, the mountain, an ending, and night tides after it.
+
+## Added on 1 January 2027
+
+- **Each country has things of its own** (`FEAT`, placed by `feature`): haystacks throw you up, grape vats splash and make everything slippery, whirlwinds turn you over twice, chimney smoke lifts you, frozen ponds are fast, the wind and the rainbows carry you along when you land on them from the air (`railY`, `offRail`). They help with the hill with a name in their own country too.
+- **Passengers** (`FARE`) wave at the top of a hill with a "Lift?" sign. Ride past and they get on behind you, say what they would like, and get off with a balloon soon after they are pleased (the quiet ones after seven seconds, nobody later than about fourteen). The first time one is pleased, they give you their hat. Only turns you ask for count against Nan, not a whirlwind's. A fall throws them off.
+- **Hats** (`HAT`, `HATD`): 10 given, 6 for daisies. On the pages after the things to ride.
+- **Gold** (`DEED`): one thing to do on each thing to ride. Done once, that thing is gold for good and every ride on it starts with a line of two.
+- **Races** (`RACE`, `asker`, `race`): every few rides one of the seven others asks, in a row on the card. First to the flag. Each one beaten gives a stripe in their own color for the scarf. Whoever lost is asked again, a little slower. While you are in a fold, the other one waits.
+- **The chalk horse** can be ridden after the ending.
+- **Looks:** a sky and ground color for each country, three small scenes under the hills of each (`UNDER`, `below`; two under the mountain), and things on the far hills (`FAR`).
+- New in saves, all safe to be missing: `hats`, `hat`, `met`, `star`, `beat`, `lost`, `raced`. The numbers of the old dares are the same. The new ones are 6 and 7, and `ASKED` says in which order they are asked.
 
 ## Run it and test it
 
@@ -25,6 +36,8 @@ Surf hills that roll, on a front door.
 
 ## How long it is
 
+After this round, with new bots: five whole games by one that times its holds well and five by one that often doesn't, all to the ending, in 26 to 31 minutes. Countries go by a little faster than before, because passengers, rails and races give daisies and dares too. The table is from before this round, with other bots, so the two can't be compared line by line.
+
 Twelve whole games, four by each kind of simulated player, every one reached the ending. Twelve seconds are counted between rides:
 
 | Player | Time to the ending | Longest wait for a reward other than daisies |
@@ -37,9 +50,9 @@ These bots know the hills ahead. Real people may take longer.
 
 ## What is still weak or broken
 
-- Never tried on a real phone or by ear. Drawing took about 20 to 24 ms a frame without a graphics card.
+- Never tried on a real phone or by ear. Drawing takes about 19 to 25 ms a frame without a graphics card, about the same as before this round.
 - A reload drops the ride in progress. Daisies and dares of that ride are saved every 5 seconds.
-- Beating Cordelia depends a good deal on luck with the hills. She slows down a little after each try.
+- Being ahead of Cordelia in an ordinary ride, and beating her in a race, depends a good deal on luck with the hills. She slows down a little after each try.
 
 ## What must not change
 
@@ -76,3 +89,6 @@ One HTML file: styles, markup, then one script inside a single function, so noth
 
 - `pause()` saves, stops the loop and suspends the sound. `resume()` starts the loop again. Both can be called twice without harm.
 - Listeners outside the game's own elements: pointerdown, pointermove, pointerup, pointercancel, keydown, keyup, blur, resize and pagehide on `window`, visibilitychange on `document`, change on the reduced-motion query.
+
+## Reviewed for this round
+One reviewer looked twice. 14 things the first time (wishes too hard to meet, the teaching hand on rails, prizes covered by other words, races without an order), 8 small ones the second time. All were changed. The changes after the second look were checked with the tests and by looking at pictures, not by the reviewer. Nobody has tried this round on a real phone or listened to it.

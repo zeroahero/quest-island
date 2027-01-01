@@ -15,7 +15,7 @@ else try {
   const c = vm.createContext({});
   vm.runInContext(s.slice(a, b) + ';globalThis.X={LAND,THING,DARE,TRICK,start,step,go,flip,pilot,freshBook,mend,buy,ready,band,need}', c);
   const { LAND, THING, DARE, TRICK, start, step, go, flip, pilot, freshBook, mend, buy, ready, band, need } = c.X;
-  if (LAND.length !== 8 || THING.length !== 14 || DARE.length !== 7 || Object.keys(TRICK).length !== 15) bad.push('a table has changed size');
+  if (LAND.length !== 8 || THING.length !== 15 || DARE.some(d => d.length !== 8) || DARE.length !== 7 || Object.keys(TRICK).length !== 15) bad.push('a table has changed size');
   // ride: whoever steers well gets to the end of the ride, and lands clean at least once
   const play = (S, touch) => {
     go(S);
@@ -40,6 +40,10 @@ else try {
   play(start(B, { land: 7, mode: 'big' }), true);
   if (!B.end) bad.push('the mountain does not end the game');
   if (B.own.length < 8) bad.push('the named hills left nothing behind');
+  if (B.thing !== 'horse') bad.push('the horse does not come along after the ending');
+  for (const who of ['tolly', 'plum', 'oram', 'fen', 'meg', 'odd', 'cord']) { // everybody can be raced, and it ends
+    const S = start(B, { land: 2, mode: 'race', who }); play(S, true); if (S.race.won === undefined) bad.push('a race without an end: ' + who);
+  }
   if (buy({ ...freshBook(), d: 0 }, 'tray')) bad.push('something was bought for nothing');
   for (const x of [null, 3, {}, { v: 1, d: 'x', big: [9, -1, 'a'], own: 4, dares: {}, best: [] }, { v: 1, land: 7, big: [6], thing: 'nope' }]) if (mend(x).thing !== 'door') bad.push('a broken save is not repaired');
   if (JSON.stringify(mend(JSON.parse(JSON.stringify(B)))) !== JSON.stringify(B)) bad.push('a good save changes when it is read');
