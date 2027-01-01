@@ -24,8 +24,8 @@ Prank the guards, and never be seen moving.
 | **On duty:** golden ones, medals, and what slips past ends up on the Captain | `capStep`, `MEDAL` |
 
 A won hat, coat or guard waits in `meta.due` until its card has been read. Showing the King happens on lifting the finger, however long he was held.
-Goals from the third scene on went up by 45 to 60 percent, because of all this, and the first heart now comes at 30 percent instead of 42: about the same amount of laughing as before. Somebody who never uses the new things still gets to the end.
-In the rules, by bots: about 25 minutes to the ending for somebody who uses everything well, 36 for a clumsy one, about 40 or more without the new things. With about 20 of the 48 pictures found by then. Bots see and time everything perfectly: people will get fewer hearts.
+Goals from the third scene on went up by 60 to 85 percent, because of all this, and the first heart now comes at 26 percent instead of 42, the second at 55 instead of 70: about the same amount of laughing as before. Somebody who never uses the new things still gets to the end.
+In the rules, by bots: about 27 minutes to the ending for somebody who uses everything well, 38 for a clumsy one, about 40 or more without the new things. With about 20 of the 48 pictures found by then. Bots see and time everything perfectly: people will get fewer hearts.
 Keys: the down arrow dresses whoever can be dressed, or takes what flies by.
 
 ## Run it and test it

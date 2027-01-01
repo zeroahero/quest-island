@@ -40,6 +40,9 @@ export default ({open,assert,shot,real,step,phone})=>{let x;
   s=mk('goose');X.grab(s);assert.deepEqual([s.w[0].wear.id,s.w[0].wear.st],['dot',4]);
   const a=on(book(0),X.SCENES[0],[0,0,0,0,0]);run(a,60);assert(!a.seen_.some(e=>e.k==='fly'));
   for(const i of[1,4,8,14,20]){const q=on(book(i),{...X.SCENES[i],time:200},[0,0,0,0,0]);let most=0;run(q,150,s=>{if(s.fly)most=Math.max(most,Math.abs(s.fly.x))});const n=q.seen_.filter(e=>e.k==='fly').length;assert(n>4&&n<12,`${i}: ${n}`);assert(most<5.2);assert(q.mirth<1,'nothing for doing nothing')}},
+ // what the King has in mind can always be had, also after they changed places; it pays once, and then he thinks of something else
+ async wish(){const OK={lens:[3,4],art:[3,4],gran:[0,1]};let n=0;for(const i of[9,11,12,14,15,17])for(let k=0;k<6;k++){const s=on(book(i,{seed:k*131+7}),{...X.SCENES[i],time:200,mods:['swap']},[0,0,0,0,0]);run(s,150,s=>{if(s.wish){n++;assert((OK[s.wish.k]||[0,1,3,4]).some(a=>s.slots[a].id===s.wish.id),s.wish.k)}})}assert(n>1000);
+  const m=book(9),s=on(m,X.SCENES[9],[0,0,0,3,3]);s.wish={k:'art',id:s.slots[4].id};s.slots[3].st=0;assert(wait(s,0));s.slots[3].st=0;assert(X.dress(s,0));const was=s.mirth,v=X.total(s).v;s.cool=0;X.show(s);assert(s.mirth>=was+v+s.sc.goal*.14);assert.equal(s.wish,null);assert.equal(s.c.wish,1)},
  // the sixth trick is for whoever has shown all five, and only once the day allows five
  async sixth(){const m=book(8);m.tr.pim=15;const s=on(m,X.SCENES[8],[5,0,0,0,0]);assert.equal(X.capFor(s,s.slots[0]),5);X.show(s);assert.equal(m.tr.pim,31);assert.deepEqual([...s.news.grand],['pim']);assert.equal(X.capFor(s,s.slots[0]),6);s.w.forEach(w=>w.pie=1e9);s.slots[0].p=7.4;s.slots[0].st=5;X.press(s,0);run(s,5);assert.equal(s.slots[0].st,6);X.release(s);s.cool=0;X.show(s);assert.equal(m.tr.pim,63);
   const e=on(book(8,{tr:{pim:31}}),X.SCENES[1]);assert.equal(X.capFor(e,e.slots[0]),3,'an early day stays small')},
