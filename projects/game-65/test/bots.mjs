@@ -12,9 +12,9 @@ export const play = (X, S, K, r) => {
     const p = S.p, f = S.f, t = i / 60, w = S.wait, press = d => { X.hold(S); up = t + d };
     if (f.st !== 'wind' || f.fake || f.t < .03) seen = null;
     if (p.held) { if (t >= up && !(w && w.want === 'heavy' && !p.ready)) { const s = w && w.side || (plan && plan.side) || (f.st === 'open' ? (r() < K.knead ? -last : last) : f.shut === 1 ? -1 : 1); X.letGo(S, s); last = s; wait = t + K.tap * (.85 + r() * .4) } }
-    else if (S.batch) { const b = S.batch.buns.find(b => !b.gone && t >= (b.see ??= t + .2 + Math.abs(g()) * K.off * 2)); if (t >= wait && b && (b.k !== 'burnt' || r() < K.wrong * .3)) { plan = { side: b.side || 1 }; press(b.k === 'big' ? .62 : .06); if (b.k === 'burnt') b.see = 1e9 } }
+    else if (S.batch) { const b = S.batch.buns.find(b => !b.gone && !(b.k === 'burnt' && (b.skip ??= r() >= K.wrong * .5)) && t >= (b.see ??= t + .2 + Math.abs(g()) * K.off * 2)); if (t >= wait && b && true) { plan = { side: b.side || 1 }; press(b.k === 'big' ? .62 : .06); if (b.k === 'burnt') b.see = 1e9 } }
     else if (t >= wait) {
-      if (p.need) { press(.07); up = t + .07 }
+      if (p.need) { X.letGo(S, 1); wait = t + K.tap * .8 }
       else if (w) { plan = null; if (w.want === 'lean') { X.hold(S); X.lean(S, w.side ? -w.side : 1); wait = t + .25 } else { plan = { side: w.side }; press(w.want === 'guard' ? .5 : w.want === 'heavy' ? .9 : .07) } }
       else if (f.st === 'wind' && !f.fake) {
         if (!seen) { seen = 1; plan = { at: Math.max(.03, K.react + g() * K.off), blind: r() < K.blind, wrong: r() < K.wrong, guts: r() < K.guts } }
@@ -32,7 +32,7 @@ export const career = (X, kind, seed, o = {}) => {
   const K = KIND[kind], r = (s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 })(seed * 77 + 5), B = X.fresh(), out = { lost: 0, sec: 0, each: [], marks: 0, bouts: 0 };
   while (B.at < 24 && out.bouts < 300) { const i = B.at, S = X.bout(B, { seed: seed * 1000 + out.bouts }); const t = play(X, S, K, r), q = X.settle(B, S); out.bouts++; out.sec += t + 14; (out.each[i] ??= []).push((q.won ? '' : 'L') + Math.round(t)); if (!q.won) out.lost++; if (q.gift) X.take(B, q.gift[r() < .5 || !q.gift[1] ? 0 : 1]);
     if (X.grant) { X.grant(B); const L = X.learned(B); if (L.length) B.rec = L[L.length - 1 - (r() * Math.min(3, L.length) | 0)]; const own = Object.keys(X.HABITS).filter(k => B.own.includes(k)); while (B.on.length < X.slots(B) && B.on.length < own.length) B.on.push(own.find(k => !B.on.includes(k)));
-      if (q.place && o.breaks !== 0) { const Q = X.batch(B, { seed, p: X.FOES[B.at].p - 1 }); out.sec += play(X, Q, K, r) + 8; (out.buns ??= []).push(X.settle(B, Q).score) } } }
+      if (q.place && o.breaks !== 0) { const Q = X.batch(B, { seed, p: X.FOES[B.at].p - 1 }); out.sec += play(X, Q, K, r) + 8; (out.buns ??= []).push(X.settle(B, Q).stars) } } }
   out.B = B; return out };
 /* one night shift, with somebody who has beaten `at` of them already */
 export const night = (X, kind, seed, at = 12, got = 2) => {

@@ -32,5 +32,8 @@ export default ({open,assert,shot,real,rnd,phone,W,H})=>{let x,worker;
  // a flick up leaves at any moment: a bout, a heavy blow being gathered, a shift, buns
  async leave(){for(const s of [now(9),now(9,{brk:1}),now(9,{run:{n:3,hp:60,top:['ice'],pick:0,seed:5,rev:0,buns:0}}),now(14,{run:{n:10,hp:60,top:['ice'],pick:0,seed:5,rev:0,buns:1}})]){await x?.end();await begin(s);if(s.run){await press('Night shift');await through()}else if(s.brk)await through();for(let i=0;i<4;i++){await x.tap(W*(i%2?.7:.3),H*.55);await x.wait(200)}
    for(let i=0;i<3;i++){await away('in play '+i);await x.tap(W*.3,H*.5);await x.wait(rnd(200,900))}clean()}},
+ // sunrise after twenty breads, its cloth, and a tray of buns whose taps never run dry
+ async sunrise(){await begin(now(13,{run:{n:20,hp:80,top:['garlic','jam'],pick:['chili','honey','seeds'],seed:5,rev:0,buns:0},dawn:1,far:20}));await press('Night shift');await press('Go on');await x.until(async()=>/Aioli/.test(await page()),'garlic and chili belong together');await fits('pairs');await shot('pairs');await press('Chili');const b=await save();assert.deepEqual(b.run.top,['garlic','jam','chili']);assert.equal(b.dawn,1);
+   await x.end();await begin(now(13));await press('Shelf');await press('The breaks');await fits('breaks');await press('');await x.wait(400);for(let i=0;i<70&&!await page();i++){await x.tap(W*(i%2?.75:.25),H*.5,30);await x.wait(300)}await x.until(async()=>/ of \d+/.test(await page()),'the tray is counted',40000);await fits('tray');clean()},
  };
 };
