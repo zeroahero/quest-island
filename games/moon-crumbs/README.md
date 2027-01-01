@@ -12,7 +12,7 @@ Topple crystal spires, carry the crumbs home and raise one little moon.
 
 Game number 1. Place 3 in the feed.
 
-- Made on the branch [`game-1`](https://github.com/zeroahero/quest-island/tree/game-1/projects/game-1), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `bd34eb9`.
+- Made on the branch [`game-1`](https://github.com/zeroahero/quest-island/tree/game-1/projects/game-1), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
 
 [All games](../INDEX.md)
