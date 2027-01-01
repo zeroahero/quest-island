@@ -12,7 +12,7 @@ Traffic control for storks, one at a time.
 
 Game number 59. Place 66 in the feed.
 
-- Made on the branch [`game-59`](https://github.com/zeroahero/quest-island/tree/game-59/projects/game-59), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `803de26`.
+- Made on the branch [`game-59`](https://github.com/zeroahero/quest-island/tree/game-59/projects/game-59), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
 
 [All games](../INDEX.md)
