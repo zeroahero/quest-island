@@ -12,7 +12,7 @@ Tidy up whales, one breath at a time.
 
 Game number 41. Place 36 in the feed.
 
-- Made on the branch [`game-41`](https://github.com/zeroahero/quest-island/tree/game-41/projects/game-41), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `df7b466`.
+- Made on the branch [`game-41`](https://github.com/zeroahero/quest-island/tree/game-41/projects/game-41), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
 
 [All games](../INDEX.md)
