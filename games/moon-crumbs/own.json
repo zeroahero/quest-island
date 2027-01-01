@@ -65,6 +65,11 @@
    "find": "Math.max(cam+112,",
    "put": "Math.max(cam+112+Page.top*unit(),",
    "why": "the same, for the number of spires that will fall"
+  },
+  {
+   "find": "Math.max(cam+182,",
+   "put": "Math.max(cam+182+Page.top*unit(),",
+   "why": "the same, for what is called out when a keeper cracks"
   }
  ]
 }
