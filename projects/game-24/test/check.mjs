@@ -13,7 +13,7 @@ const rules = /\/\* SIM([\s\S]*?)\/\* END SIM \*\//.exec(s);
 if (!rules) bad.push('the rules are no longer kept apart from the drawing');
 else {
   const G = new Function('/*' + rules[1] + ';return { LV, newRun, step, shelf, stars, LIST }')();
-  if (G.LV.length !== 42 || G.LIST.length !== 24) bad.push('runs or list items are missing');
+  if (G.LV.length !== 42 || G.LIST.length !== 30) bad.push('runs or list items are missing');
   // every run can be stacked, and goes on for five seconds with nobody steering
   for (let l = 0; l < 42; l++) { const R = G.newRun(l); for (let i = 0; i < 300 && !R.over; i++) G.step(R); if (!R.P.every(p => isFinite(p.x + p.z))) bad.push('run ' + (l + 1) + ' breaks'); }
   for (let n = 1; n < 40; n++) { const R = G.newRun(G.shelf(n)); for (let i = 0; i < 60; i++) G.step(R); if (!R.T.length) bad.push('stocktake shelf ' + n + ' is empty'); }
