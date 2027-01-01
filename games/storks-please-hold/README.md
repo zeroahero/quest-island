@@ -8,7 +8,7 @@ Traffic control for storks, one at a time.
 
 **How it plays:** Everything that flies comes past your tower and circles at a lamp. Tap a flyer and it flies on; tap it before it gets there and it sails straight through. Only one fits in each piece of sky, so somebody always has to wait. Crowns go first, then whoever is latest: the one with the small flag. A wrong order spills a sip of tea, a tangle spills three, and when the tea is gone the shift is over.
 
-**In it:** 36 shifts in 7 towers that each change the game (ponds with one way in and out, a washing line, fog, a weathercock, lamps short of oil, fireworks), 8 skies, 16 flyers with habits, 12 things for the window sill of which three can be used, 20 finds, a poster drawn from every shift, an ending, and new skies after it.
+**In it:** 36 shifts in 7 towers that each change the game (ponds with one way in and out, a washing line, fog, a weathercock, lamps short of oil, fireworks), 8 skies, 16 flyers with habits, 12 things for the window sill of which three can be used, 20 finds, a poster drawn from every shift, an ending, and two new skies to choose from after it. Landings bring stamps, and stamps build a street that stands in every sky. Golden parcels melt when they wait, nine passers-by like a hello, and each tower opens in the evening once its shifts are done.
 
 Game number 59. Place 66 in the feed.
 

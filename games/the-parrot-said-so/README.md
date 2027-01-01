@@ -8,7 +8,7 @@ Obey the captain. Not the parrot.
 
 **How it plays:** Three things lie under your thumb: a rope (hold), a wheel (slide sideways) and a bell (tap). When the captain gives an order, do it. When it was the parrot, keep still, and tap any crew mate who is about to fall for it. The parrot learns: hats, red paint, hiding behind the laundry, saying it again. The captain changes the rules, and a flag shows each one.
 
-**In it:** 34 watches in 7 seas, 8 large scenes, 9 crew mates with a good and a bad side, 24 tattoos, 15 mishaps that stay on deck, 16 bottles, 5 endings, and after that endless water. One Breath ends at the first mistake, and Your Own Watch lets you make rules for somebody else.
+**In it:** 34 watches in 7 seas, 8 large ones that end with everybody at once, long orders of several things, three surprises in the middle of a watch (something heavy on the rope, gulls on every hat, a song to sing back from memory), 16 finds from the deep, crackers for the parrot, gold and 28 things for the ship, a rough version of every watch, 9 crew mates with a good and a bad side, 24 tattoos, 15 mishaps, 16 bottles, 5 endings, and after that endless water. One Breath ends at the first mistake, and Your Own Watch lets you make rules for somebody else.
 
 Game number 55. Place 45 in the feed.
 
