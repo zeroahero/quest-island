@@ -11,6 +11,16 @@ Tidy up whales, one breath at a time.
 - Open `projects/game-41/game/index.html` in a browser. Nothing to install, nothing from the internet.
 - Quick check: `node projects/game-41/test/check.mjs`. It also plays the whole game with the rules alone.
 
+## Added on 1 January 2027
+
+- **Finishing touches** (`TOUCH`, `SITS`, `dress`, `wears`): four places, six each, three offered after a first visit, all six later under Friends. Kept in `B.look[guest] = [top, face, back, tail]`, -1 for nothing. `B.due = [guest, visit]` brings the choice back when the page went away in the middle of it.
+- **Favors** (`S.ask = {i, j, end, half, ok}`): in one stretch of most visits after the fourth, never the first stretch and never from the Rock. Something last (`end` 1, half of them), two in a row (2), or something first (0). `lay`'s own walk does all three, so a favor and one breath always go together (172 sittings checked). `S.wish` counts them, one pearl each. The drawn hand and Dot never point against a favor (`heed`).
+- **Nib** (`S.nib`, `S.nibs`, `S.big`): swims by once in a visit, after the second thing. After a tap (or the N key) he circles the barber, and the first time the breath breaks he lights everything that is left (`hush`). Missing him costs nothing.
+- **The swim past** (`swimOff`, mode `off`): after the card the whole guest swims by in everything it wears. A tap hurries it.
+- **The shop** (`PROP`, `PROPD`): pearls 80 to 180 put six things on the rock. Nothing is saved for it: it follows from `B.pearls`.
+- **A color for each guest** (`PAPER`, `tint`): laid over the finished picture once, never while drawing a frame. Between two stretches the painting is spread over a few frames (`bakes`) while the guest is under water.
+- Saves from before open as they were: every new field may be missing.
+
 ## Who has looked at it
 
 - Gemini, one round: one reviewer read the code, one looked at pictures and a recording. 16 findings: 11 real and 2 partly right, all fixed; 3 were wrong. Neither played the running game, and Gemini has not seen the fixes.
@@ -36,7 +46,7 @@ Skilled ones get three pearls nearly every time, average ones usually two, carel
 
 - Never tried on a real phone or by ear.
 - Three stretches in a sitting were tuned with bots, not people.
-- A reload while the cards after a sitting are up skips the cards. What they announce is kept.
+- A reload while the cards after a sitting are up skips the cards, except the choice of a finishing touch. What they announce is kept.
 
 ## What must not change
 
