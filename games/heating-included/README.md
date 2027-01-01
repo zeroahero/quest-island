@@ -12,7 +12,7 @@ A dragon in the cellar heats the flats.
 
 Game number 56. Place 49 in the feed.
 
-- Made on the branch [`game-56`](https://github.com/zeroahero/quest-island/tree/game-56/projects/game-56), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `d4c34cf`.
+- Made on the branch [`game-56`](https://github.com/zeroahero/quest-island/tree/game-56/projects/game-56), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
 
 [All games](../INDEX.md)
