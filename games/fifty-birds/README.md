@@ -12,7 +12,7 @@ Musical chairs in a jazz club for birds.
 
 Game number 44. Place 39 in the feed.
 
-- Made on the branch [`game-44`](https://github.com/zeroahero/quest-island/tree/game-44/projects/game-44), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `80691cc`.
+- Made on the branch [`game-44`](https://github.com/zeroahero/quest-island/tree/game-44/projects/game-44), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
 
 [All games](../INDEX.md)
