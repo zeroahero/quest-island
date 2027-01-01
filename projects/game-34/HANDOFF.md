@@ -6,7 +6,18 @@ Surf hills that roll, on a front door.
 
 **How it plays:** hold to press down the slope, let go to fly, slide sideways in the air to turn over, slide and stay for a long look. In a fold, hold sinks and letting go climbs: stay in the bright place, slide to leave. Keys: Space or down (hold), left and right, Enter, Esc, M for sound.
 
-**In it:** 7 countries, 14 things to ride, 15 turns and landings, 42 dares, 5 kinds of weather, 7 other riders (all played by the computer), 7 hills with names, the mountain, an ending, and night tides after it.
+**In it:** 7 countries, 15 things to ride, 15 turns and landings, 56 dares, 8 kinds of weather, 7 other riders (all played by the computer), 10 passengers, 17 hats, 7 races, 7 hills with names, the mountain, an ending, and night tides after it.
+
+## Added on 1 January 2027
+
+- **Each country has things of its own** (`FEAT`, placed by `feature`): haystacks throw you up, grape vats splash and make everything slippery, whirlwinds turn you over twice, chimney smoke lifts you, frozen ponds are fast, the wind and the rainbows carry you along when you land on them from the air (`railY`, `offRail`). They help with the hill with a name in their own country too.
+- **Passengers** (`FARE`) wave at the top of a hill with a "Lift?" sign. Ride past and they get on behind you, say what they would like, and get off with a balloon soon after they are pleased (the quiet ones after seven seconds, nobody later than about fourteen). The first time one is pleased, they give you their hat. Only turns you ask for count against Nan, not a whirlwind's. A fall throws them off.
+- **Hats** (`HAT`, `HATD`): 10 given, 6 for daisies. On the pages after the things to ride.
+- **Gold** (`DEED`): one thing to do on each thing to ride. Done once, that thing is gold for good and every ride on it starts with a line of two.
+- **Races** (`RACE`, `asker`, `race`): every few rides one of the seven others asks, in a row on the card. First to the flag. Each one beaten gives a stripe in their own color for the scarf. Whoever lost is asked again, a little slower. While you are in a fold, the other one waits.
+- **The chalk horse** can be ridden after the ending.
+- **Looks:** a sky and ground color for each country, three small scenes under the hills of each (`UNDER`, `below`; two under the mountain), and things on the far hills (`FAR`).
+- New in saves, all safe to be missing: `hats`, `hat`, `met`, `star`, `beat`, `lost`, `raced`. The numbers of the old dares are the same. The new ones are 6 and 7, and `ASKED` says in which order they are asked.
 
 ## Run it and test it
 
@@ -39,7 +50,7 @@ These bots know the hills ahead. Real people may take longer.
 
 - Never tried on a real phone or by ear. Drawing took about 20 to 24 ms a frame without a graphics card.
 - A reload drops the ride in progress. Daisies and dares of that ride are saved every 5 seconds.
-- Beating Cordelia depends a good deal on luck with the hills. She slows down a little after each try.
+- Being ahead of Cordelia in an ordinary ride, and beating her in a race, depends a good deal on luck with the hills. She slows down a little after each try.
 
 ## What must not change
 
