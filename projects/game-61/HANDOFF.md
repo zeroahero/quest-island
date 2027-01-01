@@ -34,6 +34,8 @@ A mill in the cellar that makes news of gossip.
 - Real touches in a copy of the feed, at 390 x 844 and 360 x 640: a swipe up left the game as the first touch, with the three cards open, while the mill ran, in the middle of a long hold, and from the book, the front page, the last paper, the ending and the free mill. Coming back, everything was as it was.
 - Checked too: damaged saves, blocked storage, seven window sizes from 320 x 568 to 2560 x 1080, replaying an old paper and returning, a sideways slide on the switch.
 
+- The version of 1 January 2027 was reviewed once more, in two rounds, and what was found is fixed. The feed's own tests for it are in `games/somebody-told-somebody/test.mjs` on `main`. The times below are from before it; a bot took about as long on both.
+
 ## How long it is
 
 Six whole games by each kind of simulated player, with 12 seconds counted between papers:
@@ -51,6 +53,7 @@ Order matters (measured before the review fixes): the same machines shuffled kee
 ## What is still weak or broken
 
 - On a busy belt, rumours overlap one another.
+- The Bugle may be too easy: a simulated player beat it almost every time. Slow players were not measured.
 - Never tried on a real phone or by ear. Smoothness on a phone is unproven.
 - At 360 x 640 inside the feed the machines are small, about 50 points wide.
 - Careful and average players take about the same time.
