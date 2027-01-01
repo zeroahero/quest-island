@@ -72,7 +72,7 @@ const WALK=[
  {id:'news',hall:4,name:'The Messenger',cry:'They all look away',say:'Has news. Nobody can think of anything else for a while.'},
  {id:'tort',hall:5,name:'The Tortoise',cry:'Slow again',say:'Will get there. Everything is slow again.'}];
 /* symposiums: every one has an odd rule */
-const TWIST=[{id:'dark',name:'Lights out',say:'Somebody has saved on the lamps again.'},{id:'one',name:'One pair each',say:'One pair of eyes for everybody. You too.'},{id:'fast',name:'In a hurry',say:'They want to go home. It starts fast.'},{id:'green',name:'Laurels for all',say:'Every wreath fills twice as fast. His too.'},{id:'busy',name:'Market day',say:'People keep walking through.'},{id:'curl',name:'Crooked air',say:'Nothing flies straight tonight.'},{id:'two',name:'Two at once',say:'There are two yawns tonight.'},{id:'blind',name:'No ring',say:'No white ring. Watch the yawn.'}];
+const TWIST=[{id:'dark',name:'Lights out',say:'Somebody has saved on the lamps again.'},{id:'one',name:'One pair each',say:'Nobody brought a spare pair of eyes.'},{id:'fast',name:'In a hurry',say:'They want to go home. It starts fast.'},{id:'green',name:'Laurels for all',say:'Every wreath fills twice as fast. His too.'},{id:'busy',name:'Market day',say:'People keep walking through.'},{id:'curl',name:'Crooked air',say:'Nothing flies straight tonight.'},{id:'two',name:'Two at once',say:'There are two yawns tonight.'},{id:'blind',name:'No ring',say:'No white ring. Watch the yawn.'}];
 /* what the pot is painted on. PAINT olives each */
 const PAINT=12,CLAYS=[{id:'clay',name:'Clay'},{id:'sea',name:'Sea',bg:'#6fa59c',cut:'#b4dbd3'},{id:'leaf',name:'Olive leaf',bg:'#9fa650',cut:'#d3d891'},{id:'honey',name:'Honey',bg:'#dcb34c',cut:'#f5dc96'},{id:'wine',name:'Wine',bg:'#bb5d5e',cut:'#eba9a4'},{id:'dusk',name:'Dusk',bg:'#9382b4',cut:'#cbbfe2'}];
 /* three olives for every debate: won, won without a miss, and this */
@@ -108,7 +108,7 @@ const has=(s,id)=>s.ideas.includes(id),deep=(s,id)=>s.deep.includes(id),dv=(s,id
 const leaf=(s,n)=>{if(s.wall||!s.grow)return;if(s.tw==='green'&&n>0)n*=2;const a=s.leaf;s.leaf=clamp(a+n,0,LEAVES);if(a<LEAVES&&s.leaf===LEAVES)s.ev.push({k:'full'})};
 const passed=s=>{s.passes++;if(s.passes%10===0&&!s.wall){for(const p of s.p)if(p.id!=='me')p.tire=Math.min(7,p.tire+.8);s.ev.push({k:'ten',n:s.passes})}};
 /* the player's window at this pace */
-const windowOf=(s,y)=>{let w=lerp(.22,.08,eased(y.sp))*(1-Math.min(.2,Math.max(0,s.lv-6)*.009));if(has(s,'post'))w+=dv(s,'post',.018,.032);if(has(s,'last')&&s.p[0].eyes===1)w+=dv(s,'last',.045,.08);if(s.self==='stoi'&&(y.kind==='bent'||y.kind==='feint'||y.kind==='half'))w*=s.gf?1.6:1.3;if(s.calm>0)w*=1.35;if(y.great)w*=.72;if(s.crowd)w*=1/(1+s.down*.06);return w};
+const windowOf=(s,y)=>{let w=lerp(.22,.08,eased(y.sp))*(1-Math.min(s.tw?.4:.2,Math.max(0,s.lv-6)*.009));if(has(s,'post'))w+=dv(s,'post',.018,.032);if(has(s,'last')&&s.p[0].eyes===1)w+=dv(s,'last',.045,.08);if(s.self==='stoi'&&(y.kind==='bent'||y.kind==='feint'||y.kind==='half'))w*=s.gf?1.6:1.3;if(s.calm>0)w*=1.35;if(y.great)w*=.72;if(s.crowd)w*=1/(1+s.down*.06);return w};
 const awake=(s,i)=>i===PASS?!!(s.pass&&!s.pass.got):!!s.p[i]&&s.p[i].eyes>0;
 const others=(s,i)=>{const a=[];for(let j=0;j<s.p.length;j++)if(j!==i&&awake(s,j))a.push(j);return a};
 const debate=(d,o={},seed=1)=>{const h=HALLS[d.h],lv=o.lv||0,s={q:seed|0,t:0,h:d.h,tw:o.tw||'',rule:o.tw==='dark'?'night':o.tw==='two'?'two':o.tw&&h.rule==='night'?'':h.rule,self:o.self||'new',ideas:o.ideas||[],deep:o.deep||[],gf:o.gf?1:0,crowd:o.crowd?1:0,down:o.down||0,from:o.down||0,grow:!d.wall&&!o.first,leaf:0,walk:o.walk||[],pass:null,px:0,pt:5,gawk:0,back:1,fell:'',c:{back:0,great:0,pass:0,bent:0,soft:0,sharp:0,line:0,olive:0},ph:'breath',bt:o.first?.5:1.1,serve:1,aim:1,cd:0,calm:0,run:0,sharp:0,passes:0,best:0,hairs:0,misses:0,free:0,wink:0,lastTo:0,lastN:0,turn:0,spin:0,till:9,first:!!o.first,tut:o.first?3:0,did:{},prev:'line',lv,wall:!!d.wall,y:[],ev:[]};
@@ -126,7 +126,7 @@ const spread=(s,i,y)=>{const p=s.p[i],f=F[p.id];if(s.wall)return 0;let m=f.to[y.
  if(p.id==='up'&&s.rule==='night')m=Math.min(m,.8);if(s.gawk>0)m=Math.max(m,1)*1.9;if(f.twin){const q=s.p.find(z=>z.id===f.twin);if(!q||!q.eyes)m*=1.6}
  if(y.from===0){if(y.kind==='bent'){m=Math.max(m,.7)*(has(s,'curl')?dv(s,'curl',1.35,1.65):1.1)}if(y.kind==='soft'&&has(s,'whis'))m=Math.max(m,1)*dv(s,'whis',1.45,1.8);if(has(s,'stub'))m*=1+dv(s,'stub',.14,.24)*Math.min(5,s.lastN-1)}
  if(y.big)m*=1.75;if(s.rule==='echo')m*=1.3;if(y.bounce)m*=1.12;if(chewing(p))m*=3.2;if(m>1&&y.from===0)m**=1.4;
- return f.hand*Math.max(.34,.66-s.lv*.0125)*m*(1+.15*p.tire)*(1+Math.max(0,s.passes-35)/35)};
+ return f.hand*Math.max(s.tw?.26:.34,.66-s.lv*.0125)*m*(1+.15*p.tire)*(1+Math.max(0,s.passes-35)/35)};
 const between=(s,a,b)=>s.rule==='cols'&&((a===0)!==(b===0)?((a+b+s.turn)%2===1):true);
 /* send yawn y on its way */
 const send=(s,y,from,to,kind,o={})=>{const K=KINDS[kind];let r=K.r;if(has(s,'calm'))r=lerp(r,1,dv(s,'calm',.25,.55));if(s.rule==='two')r=lerp(r,1,.3);y.sp=clamp(y.sp*r,QUICK,SLOW*1.05);
@@ -201,7 +201,7 @@ const step=s=>{const dt=STEP;s.t+=dt;if(s.ph==='over')return;if(s.gawk>0)s.gawk-
    else if(y.e!==null?y.u>=y.D+y.e:y.u>=y.D){const i=y.to;if(y.e===null)caught(s,i,y);else{const g=y.echo?{sp:y.sp,from:y.from,to:i,kind:y.kind,st:'fly',u:y.u,D:y.D+y.echo,ghost:1,side:y.side,bounce:y.bounce,big:false}:null;answer(s,i,y);if(g&&s.ph==='play'){plan(s,g);s.y.push(g)}}}
    if(y.st==='fly'||y.to!==0)y.said=y.st==='fly'&&y.to===0?y.said:0}}};
 /* the long game */
-const fresh=()=>({v:1,won:[],ideas:[],use:[],self:'new',selves:['new'],met:{},sleep:{},help:0,owl:0,end:0,sym:0,symBest:0,wall:0,rally:0,hairs:0,n:0,wins:0,mute:false,seen:{},offer:null,ol:{},oil:0,spent:0,deep:[],pocket:0,pas:{},duel:{},mid:null,gifts:[],crowd:{},midc:null,on:'',tw:{},clay:'clay',clays:['clay']});
+const fresh=()=>({v:1,won:[],ideas:[],use:[],self:'new',selves:['new'],met:{},sleep:{},help:0,owl:0,end:0,sym:0,symBest:0,wall:0,rally:0,hairs:0,n:0,wins:0,mute:false,seen:{},offer:null,ol:{},oil:0,spent:0,deep:[],pocket:0,pas:{},duel:{},mid:null,gifts:[],crowd:{},midc:null,ev:null,mids:{},on:'',tw:{},clay:'clay',clays:['clay']});
 /* olives: one bit each for won, no miss, the dare; oil is what was found elsewhere */
 const bits=n=>(n&1)+(n>>1&1)+(n>>2&1),olives=D=>{let n=D.oil-D.spent;for(const k in D.ol)n+=bits(D.ol[k]);for(const k in D.crowd)n+=CROWD.filter(x=>D.crowd[k]>=x).length;return Math.max(0,n)},room=D=>D.pocket?3:2;
 const buy=(D,id)=>{if(id==='pocket'){if(D.pocket||olives(D)<POCKET)return false;D.pocket=1;D.spent+=POCKET;return true}if(CLAYS.some(c=>c.id===id)){if(D.clays.includes(id)||olives(D)<PAINT)return false;D.clays.push(id);D.clay=id;D.spent+=PAINT;return true}if(D.selves.includes(id)){if(D.gifts.includes(id)||olives(D)<GIFT)return false;D.gifts.push(id);D.spent+=GIFT;return true}if(!D.ideas.includes(id)||D.deep.includes(id)||olives(D)<DEEP)return false;D.deep.push(id);D.spent+=DEEP;return true};
@@ -209,13 +209,13 @@ const nextOf=D=>{for(let i=0;i<DEB.length;i++)if(!D.won.includes(i))return i;ret
 const pieces=D=>DEB.filter((d,i)=>d.w==='p'&&D.won.includes(i)).length+(D.end?1:0);
 const walkers=h=>WALK.filter(w=>w.hall<=h).map(w=>w.id);
 const optsFor=(D,i)=>({self:D.self,ideas:[...D.use],deep:[...D.deep],gf:D.gifts.includes(D.self),walk:i>2?walkers(DEB[i].h):[],help:Math.min(4,D.help),lv:i,first:D.n===0,owl:D.owl>=2});
-const symFor=(D,seed,tw)=>{const s={q:seed},left=TWIST.filter(t=>!D.tw[t.id]),ids=FOLK.map(f=>f.id),n=3+(D.sym>4?1:0),f=[];while(f.length<n){const x=pickOf(s,ids);if(!f.includes(x))f.push(x)}return{d:{h:Math.floor(rnd(s)*7),f},o:{tw:tw||pickOf(s,left.length?left:TWIST).id,self:D.self,ideas:[...D.use],deep:[...D.deep],gf:D.gifts.includes(D.self),walk:walkers(7),lv:Math.min(40,20+D.sym*2),owl:D.owl>=2,more:D.sym>9?1:0}}};
+const symFor=(D,seed,tw)=>{const s={q:seed},left=TWIST.filter(t=>!D.tw[t.id]),ids=FOLK.map(f=>f.id),n=3+(D.sym>3?1:0),f=[];while(f.length<n){const x=pickOf(s,ids);if(!f.includes(x))f.push(x)}const t=tw||pickOf(s,left.length?left:TWIST).id;return{d:{h:t==='dark'?4+Math.floor(rnd(s)*3):Math.floor(rnd(s)*7),f},o:{tw:t,self:D.self,ideas:[...D.use],deep:[...D.deep],gf:D.gifts.includes(D.self),walk:walkers(7),lv:Math.min(60,20+D.sym*3),owl:D.owl>=2,more:D.sym>9?1:0}}};
 /* ideas that were won and not chosen yet: the next two to choose from, or nothing */
 const owedTo=D=>{const l=IDEAS.filter(x=>!D.ideas.includes(x.id)).slice(0,2).map(x=>x.id);return l.length&&D.won.filter(i=>DEB[i].w==='i').length>D.ideas.length?l:null};
 /* what is brought home. Returns what is new */
 const award=(D,s,i)=>{const out=[];D.n++;D.hairs+=s.hairs;if(s.best>D.rally){if(D.rally>0&&!s.wall)out.push({k:'rally',n:s.best});D.rally=Math.max(D.rally,s.wall?0:s.best)}
  if(s.wall){if(s.best>D.wall){D.wall=s.best;out.push({k:'wall',n:s.best})}return out}
- D.oil+=s.c.olive-(s.bank||0);s.bank=s.c.olive;if(s.c.olive)out.push({k:'oil',n:s.c.olive});D.owl=s.hadOwl?0:D.owl+1;for(const p of s.p.slice(1)){if(!D.met[p.id]){D.met[p.id]=1}if(p.eyes<=0&&!D.sleep[p.id]){D.sleep[p.id]=1;out.push({k:'tip',id:p.id})}}
+ D.oil+=Math.max(0,s.c.olive-(s.bank||0));s.bank=s.c.olive;if(s.c.olive)out.push({k:'oil',n:s.c.olive});D.owl=s.hadOwl?0:D.owl+1;for(const p of s.p.slice(1)){if(!D.met[p.id]){D.met[p.id]=1}if(p.eyes<=0&&!D.sleep[p.id]){D.sleep[p.id]=1;out.push({k:'tip',id:p.id})}}
  if(i===-5){const was=s.rec===undefined?D.crowd[s.h]||0:s.rec;D.midc=null;out.push({k:'crowd',n:s.down,was});if(s.down>was)D.crowd[s.h]=s.down;return out}
   if(!s.win){if(i>=0)D.help=Math.min(4,D.help+1);if(i===-2)D.sym=Math.max(0,D.sym-2);return out}
  D.wins++;if(i===-4){const id=s.p[1].id;if(!D.duel[id]){D.duel[id]=1;D.oil++;out.push({k:'duel',id})}return out}
@@ -225,8 +225,8 @@ const award=(D,s,i)=>{const out=[];D.n++;D.hairs+=s.hairs;if(s.best>D.rally){if(
  else if(w==='p')out.push({k:'piece',n:pieces(D)-1});else if(w!=='end'){D.selves.push(w);out.push({k:'self',id:w})}return out};
 const takeIdea=(D,id)=>{if(D.offer&&D.offer.includes(id)&&!D.ideas.includes(id)){D.ideas.push(id);D.offer=owedTo(D);if(D.use.length<room(D))D.use.push(id);return true}return false};
 /* a debate that was left half-way: who has how many eyes left, and what was done so far. It goes on with a new yawn */
-const keepMid=(s,i)=>({i,e:s.p.map(p=>p.eyes),m:s.p[0].max,l:s.leaf,f:s.free,x:s.misses,b:s.best,h:s.hairs,t:Math.round(s.t),c:{...s.c},d:s.fell,w:s.owl||0,o:s.hadOwl?1:0,lf:s.fav?s.p[s.fav].lf:0,...(i===-5?{hall:s.h,ids:s.p.slice(1).map(p=>p.id),mx:s.p.map(p=>p.max),n:s.down,fv:s.fav||0,sa:s.starAt||0,bk:s.bank||0}:{})});
-const midOf=(o,D)=>{if(!o||typeof o!=='object')return null;const C=o.i===-5;if(C?!Number.isInteger(o.hall)||!HALLS[o.hall]||!crowdOpen(D,o.hall)||!Array.isArray(o.ids)||o.ids.length!==3||new Set(o.ids).size!==3||!o.ids.every(x=>F[x]&&x!=='wall'):!Number.isInteger(o.i)||!DEB[o.i]||!(D.won.includes(o.i)||o.i===nextOf(D)))return null;if(!Array.isArray(o.e)||o.e.length!==(C?4:DEB[o.i].f.length+1)||!o.e.every(x=>Number.isInteger(x)&&x>=0&&x<10)||o.e[0]<1||!C&&!o.e.slice(1).some(x=>x>0))return null;const n=(x,m)=>Number.isFinite(x)?clamp(Math.floor(x),0,m):0,c={};for(const k of['back','great','pass','bent','soft','sharp','line','olive'])c[k]=n(o.c&&o.c[k],99);return{i:o.i,e:[...o.e],m:Math.max(o.e[0],n(o.m,9)),l:n(o.l,LEAVES),f:n(o.f,9),x:n(o.x,99),b:n(o.b,999),h:n(o.h,999),t:n(o.t,9999),c,d:F[o.d]?o.d:'',w:o.e[n(o.w,4)]>0?n(o.w,4):0,o:o.o?1:0,lf:n(o.lf,CROWN-1),...(C?{hall:o.hall,ids:[...o.ids],mx:o.e.map((x,j)=>Math.max(x,1,n(Array.isArray(o.mx)?o.mx[j]:1,9))),n:n(o.n,999),fv:n(o.fv,3),sa:n(o.sa,999),bk:Math.min(c.olive,n(o.bk,99))}:{})}};
+const keepMid=(s,i)=>({i,e:s.p.map(p=>p.eyes),m:s.p[0].max,l:s.leaf,f:s.free,x:s.misses,b:s.best,h:s.hairs,t:Math.round(s.t),c:{...s.c},d:s.fell,w:s.owl||0,o:s.hadOwl?1:0,lf:s.fav?s.p[s.fav].lf:0,...(i<0?{tw:s.tw,rec:s.rec||0,lv:s.lv,hall:s.h,ids:s.p.slice(1).map(p=>p.id),mx:s.p.map(p=>p.max),n:s.down,fv:s.fav||0,sa:s.starAt||0,bk:s.bank||0}:{})});
+const midOf=(o,D)=>{if(!o||typeof o!=='object')return null;const S=o.i===-2,C=o.i===-5||S,N=S&&Array.isArray(o.ids)&&o.ids.length===4?4:3;if(C?!Number.isInteger(o.hall)||!HALLS[o.hall]||(S?!D.end||!TWIST.some(t=>t.id===o.tw):!crowdOpen(D,o.hall))||!Array.isArray(o.ids)||o.ids.length!==N||new Set(o.ids).size!==N||!o.ids.every(x=>F[x]&&x!=='wall'):!Number.isInteger(o.i)||!DEB[o.i]||!(D.won.includes(o.i)||o.i===nextOf(D)))return null;if(!Array.isArray(o.e)||o.e.length!==(C?N+1:DEB[o.i].f.length+1)||!o.e.every(x=>Number.isInteger(x)&&x>=0&&x<10)||o.e[0]<1||o.i!==-5&&!o.e.slice(1).some(x=>x>0))return null;const n=(x,m)=>Number.isFinite(x)?clamp(Math.floor(x),0,m):0,c={};for(const k of['back','great','pass','bent','soft','sharp','line','olive'])c[k]=n(o.c&&o.c[k],99);return{i:o.i,e:[...o.e],m:Math.max(o.e[0],n(o.m,9)),l:n(o.l,LEAVES),f:n(o.f,9),x:n(o.x,99),b:n(o.b,999),h:n(o.h,999),t:n(o.t,9999),c,d:F[o.d]?o.d:'',w:o.e[n(o.w,4)]>0?n(o.w,4):0,o:o.o?1:0,lf:n(o.lf,CROWN-1),...(C?{tw:S?o.tw:'',rec:n(o.rec,999),lv:n(o.lv,60),hall:o.hall,ids:[...o.ids],mx:o.e.map((x,j)=>Math.max(x,1,n(Array.isArray(o.mx)?o.mx[j]:1,9))),n:n(o.n,999),fv:n(o.fv,N),sa:n(o.sa,999),bk:Math.min(c.olive,n(o.bk,99))}:{})}};
 const putMid=(s,m)=>{if(m.ids){m.ids.forEach((id,j)=>{s.p[j+1].id=id});m.mx.forEach((x,j)=>{s.p[j].max=x});s.down=m.n;s.fav=m.fv;s.starAt=m.sa;s.bank=m.bk}s.owl=m.w;s.hadOwl=m.o;if(s.fav)s.p[s.fav].lf=m.lf;s.p.forEach((p,i)=>{p.eyes=Math.min(m.e[i],i?p.max:9)});s.p[0].max=m.m;s.leaf=m.l;s.free=m.f;s.misses=m.x;s.best=m.b;s.hairs=m.h;s.t=m.t;s.c=m.c;s.fell=m.d;s.was=1;if(!awake(s,s.serve))s.serve=others(s,0)[0]||0;fixAim(s)};
 /* mend a save that is old or damaged */
 const mend=o=>{const D=fresh();if(!o||typeof o!=='object'||o.v!==1)return D;const list=(a,ok)=>Array.isArray(a)?[...new Set(a)].filter(ok):[],num=(x,m=1e6)=>Number.isFinite(x)?clamp(Math.floor(x),0,m):0,idea=x=>IDEAS.some(i=>i.id===x),self=x=>SELVES.some(i=>i.id===x);
@@ -234,7 +234,7 @@ const mend=o=>{const D=fresh();if(!o||typeof o!=='object'||o.v!==1)return D;cons
  for(const k of['met','sleep','duel'])if(o[k]&&typeof o[k]==='object')for(const f of FOLK)if(o[k][f.id])D[k][f.id]=1;if(o.seen&&typeof o.seen==='object')for(const k of['slide','hold','book','great','pass'])if(o.seen[k])D.seen[k]=1;
  if(o.pas&&typeof o.pas==='object')for(const w of WALK)if(o.pas[w.id])D.pas[w.id]=1;for(const i of D.won)D.ol[i]=1|(o.ol&&typeof o.ol==='object'&&Number.isInteger(o.ol[i])?o.ol[i]&6:0);
   for(const k of['oil','spent','help','owl','sym','symBest','wall','rally','hairs','n','wins'])D[k]=num(o[k]);D.help=Math.min(4,D.help);D.end=o.end&&D.won.includes(DEB.length-1)?1:0;D.mute=o.mute===true;
- D.gifts=list(o.gifts,x=>D.selves.includes(x));if(o.crowd&&typeof o.crowd==='object')for(let h=0;h<7;h++){const n=num(o.crowd[h],999);if(n)D.crowd[h]=n}D.mid=midOf(o.mid,D);if(D.mid&&D.mid.i<0)D.mid=null;D.midc=midOf(o.midc,D);if(D.midc&&D.midc.i!==-5)D.midc=null;D.on=o.on==='c'?'c':'';if(o.tw&&typeof o.tw==='object')for(const t of TWIST)if(o.tw[t.id])D.tw[t.id]=1;D.clays=list(['clay',...(Array.isArray(o.clays)?o.clays:[])],x=>CLAYS.some(c=>c.id===x));D.clay=D.clays.includes(o.clay)?o.clay:'clay';D.offer=owedTo(D);if(D.won.length&&!D.n)D.n=D.won.length;return D};
+ D.gifts=list(o.gifts,x=>D.selves.includes(x));if(o.crowd&&typeof o.crowd==='object')for(let h=0;h<7;h++){const n=num(o.crowd[h],999);if(n)D.crowd[h]=n}D.mid=midOf(o.mid,D);if(D.mid&&D.mid.i<0)D.mid=null;if(o.mids&&typeof o.mids==='object')for(let i=0;i<DEB.length;i++){const m=midOf(o.mids[i],D);if(m&&m.i===i&&!(D.mid&&D.mid.i===i))D.mids[i]=m}D.ev=midOf(o.ev,D);if(D.ev&&D.ev.i!==-2)D.ev=null;D.midc=midOf(o.midc,D);if(D.midc&&D.midc.i!==-5)D.midc=null;D.on=o.on==='c'||o.on==='s'?o.on:'';if(o.tw&&typeof o.tw==='object')for(const t of TWIST)if(o.tw[t.id])D.tw[t.id]=1;D.clays=list(['clay',...(Array.isArray(o.clays)?o.clays:[])],x=>CLAYS.some(c=>c.id===x));D.clay=D.clays.includes(o.clay)?o.clay:'clay';D.offer=owedTo(D);if(D.won.length&&!D.n)D.n=D.won.length;return D};
 /* END SIM */
 
 /* ---------- drawing: helpers */
@@ -400,7 +400,7 @@ const pipeAt=(x,near)=>{if(!pipe)return;const t=AC.currentTime,f=260*2**(x*1.6);
 
 /* ---------- what is kept */
 const KEY='whoever-yawns-first-1';let D=fresh();try{D=mend(JSON.parse(localStorage.getItem(KEY)))}catch(_){}
-mute=D.mute;let asleep=false;const save=()=>{D.mute=mute;if(mode==='play'&&s&&s.ph!=='over'){if(cur<0&&cur!==-3&&s.c.olive>(s.bank||0)){D.oil+=s.c.olive-(s.bank||0);s.bank=s.c.olive}if(cur>=0){D.on='';if(s.was||s.passes||s.misses||s.p.some((p,i)=>i&&p.eyes<p.max))D.mid=keepMid(s,cur)}if(cur===-5){D.on='c';if(s.down>(D.crowd[s.h]||0))D.crowd[s.h]=s.down;if(s.down>s.from||s.misses||s.was)D.midc=keepMid(s,cur)}}try{localStorage.setItem(KEY,JSON.stringify(D))}catch(_){}};
+mute=D.mute;let asleep=false;const save=()=>{D.mute=mute;if(mode==='play'&&s&&s.ph!=='over'){if(cur<0&&cur!==-3&&s.c.olive>(s.bank||0)){D.oil+=s.c.olive-(s.bank||0);s.bank=s.c.olive}if(cur>=0){D.on='';if(s.was||s.passes||s.misses||s.p.some((p,i)=>i&&p.eyes<p.max)){if(D.mid&&D.mid.i!==cur)D.mids[D.mid.i]=D.mid;delete D.mids[cur];D.mid=keepMid(s,cur)}}if(cur===-2){D.on='s';D.ev=s.was||s.passes||s.misses||s.p.some((p,i)=>i&&p.eyes<p.max)?keepMid(s,cur):null}if(cur===-5){D.on='c';if(s.down>(D.crowd[s.h]||0))D.crowd[s.h]=s.down;if(s.down>s.from||s.misses||s.was)D.midc=keepMid(s,cur)}}try{localStorage.setItem(KEY,JSON.stringify(D))}catch(_){}};
 const calmer=(()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(_){return false}})();
 let s=null,cur=0,mode='play',now=0,held=false,ramp=1,gest=null,panel=null,fin=null,shake=0,ringD=0,lecN=0,beat=0;
 const fx={f:[],par:[],idle:0,num:0,say:null,flash:0,hand:0,puff:[],owl:null,jump:0,names:0};
@@ -421,10 +421,11 @@ const yawnPos=(y,back=0)=>{if(y.st==='held'){const m=mouthAt(0),a=y.ht*13+back*9
 /* ---------- starting */
 const PB=()=>({lid:0,mouth:0,nod:0,wave:0,wide:0,lean:0,sleep:0,look:0,dir:1,sq:1,yawnT:0,hitT:9,cross:0});
 const begin=(i,d,o)=>{cur=i;mode='play';fin=null;s=debate(d,o,(Math.random()*2**31)|0);s.hadOwl=!!s.owl;s.waitTouch=!!o.first;fx.f=s.p.map(PB);fx.spin=0;fx.par=[];fx.puff=[];fx.num=0;fx.idle=0;fx.names=i>=0&&i<3&&o.first?0:3.4;ramp=1;gest=null;$('card').hidden=true;$('book').hidden=false;panel=null;$('sheet').hidden=true;bg=null;fx.tilt=0;fx.slides=0;fx.owed=false;if(o.first)s.bt=.25;fx.say=null;fx.did0=0;fx.L0=null;fx.ten=null;fx.tell=null;fx.gold=0;dress(s.self);V.glowK=0;fx.teach=!D.seen.slide&&d.f.length>1&&!o.first?'slide':!D.seen.hold&&i>=5&&i<10?'hold':'';};
-const go=i=>{save();const m=D.mid;begin(i,DEB[i],optsFor(D,i));if(m&&m.i===i){putMid(s,m);fx.f.forEach((f,j)=>{if(j&&!s.p[j].eyes)f.sleep=1})}fx.dare=i>0?3.4:0;save()};
+const go=i=>{save();const m=D.mid&&D.mid.i===i?D.mid:D.mids[i];begin(i,DEB[i],optsFor(D,i));if(m&&m.i===i){putMid(s,m);fx.f.forEach((f,j)=>{if(j&&!s.p[j].eyes)f.sleep=1})}fx.dare=i>0?3.4:0;save()};
 const goNext=()=>{const i=nextOf(D);if(i>=0)go(i);else if(!D.end)finale();else goSym()};
 const goSym=t=>{save();const q=symFor(D,(Math.random()*2**31)|0,t);begin(-2,q.d,q.o);fx.dare=3.4;fx.keepTw=t||''};
-const wakeUp=()=>fx.f.forEach((f,j)=>{if(j&&!s.p[j].eyes)f.sleep=1}),goCrowd=h=>{save();const m=D.midc,q=crowdFor(D,h);begin(-5,q.d,q.o);s.rec=D.crowd[h]||0;if(m&&m.hall===h){putMid(s,m);wakeUp();for(let i=1;i<4;i++)if(s.p[i].eyes<=0)s.bt=.9}fx.dare=3.4;save()};
+const wakeUp=()=>fx.f.forEach((f,j)=>{if(j&&!s.p[j].eyes)f.sleep=1}),goCrowd=h=>{save();const m=D.midc,q=crowdFor(D,h);begin(-5,q.d,q.o);s.rec=D.crowd[h]||0;if(m&&m.hall===h){putMid(s,m);s.rec=m.rec;wakeUp();for(let i=1;i<4;i++)if(s.p[i].eyes<=0)s.bt=.9}fx.dare=3.4;save()};
+const goEv=()=>{const m=D.ev;begin(-2,{h:m.hall,f:m.ids},{...symFor(D,1,m.tw).o,lv:m.lv});putMid(s,m);wakeUp();fx.keepTw='';save()};
 const goWall=()=>save()||begin(-3,{h:0,f:['wall'],wall:1},{self:D.self,ideas:[],lv:0});
 const goDuel=id=>save()||begin(-4,{h:0,f:[id],e:[3]},{self:D.self,gf:D.gifts.includes(D.self),ideas:[...D.use],deep:[...D.deep],lv:Math.min(30,D.won.length)});
 const chips=(x,y,n,v,c)=>{if(calmer)n=Math.ceil(n/3);for(let i=0;i<n;i++){const a=Math.random()*TAU,q=v*(.4+Math.random()*.8);fx.par.push({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q-v*.3,t:0,d:.45+Math.random()*.4,r:2+Math.random()*3.5,c})}};
@@ -446,7 +447,7 @@ const events=()=>{for(const e of s.ev){const m=e.i!==undefined?mouthAt(e.i):null
  else if(e.k==='wake'){fx.f[e.i].sleep=.6;SND.pick();ringFx(m[0],m[1],50*V.kf,Q.cut)}
  else if(e.k==='owl'){fx.owl={x:m[0],y:m[1]-40*V.kf,t:0};SND.owl()}else if(e.k==='back'){SND.owl();const p=mouthAt(0);ringFx(p[0],p[1],70*V.k)}
  else if(e.k==='spin')SND.spin();
- else if(e.k==='over'){if(cur===-5)D.midc=null;else if(D.mid&&D.mid.i===cur)D.mid=null;fx.L0=award(D,s,cur);save();fx.overT=e.win?1.7:2;if(cur>=0&&e.win&&DEB[cur].w==='end')fx.overT=2.2}}s.ev.length=0};
+ else if(e.k==='over'){if(cur===-5)D.midc=null;else if(cur===-2)D.ev=null;else{if(D.mid&&D.mid.i===cur)D.mid=null;delete D.mids[cur]}fx.L0=award(D,s,cur);save();fx.overT=e.win?1.7:2;if(cur>=0&&e.win&&DEB[cur].w==='end')fx.overT=2.2}}s.ev.length=0};
 const pick=a=>a[Math.floor(Math.random()*a.length)],speak=(i,t,at=0)=>{fx.say={i,t,a:-at}};
 const CROWNS=['Here comes a big one.','Mind your head.','This one is for you.','I have been saving this.'];
 const TENS=['Somebody looks up.','A dog has sat down to watch.','They are counting along.','The lecture is losing.','Nobody has ever seen this.'];
@@ -533,7 +534,7 @@ const tapDown=(e,x,y)=>{wake();fx.idle=0;if(mode==='fin'){finDown(e,x);return}if
  if(s.waitTouch)s.waitTouch=false;
  gest={id:e.pointerId,x,y,ax:x,t:performance.now(),snap:JSON.stringify(s)};const a=x===undefined?0:nearest(x,y);if(a&&a!==s.aim&&!s.y.some(q=>q.st==='held')){aimAt(s,a);fx.slides=1;if(fx.teach==='slide'){fx.teach='';D.seen.slide=1}}
  const was=press(s,inch(e));gest.did=was;events()};
-const undo=()=>{const q=gest;gest=null;if(q&&q.snap&&q.did&&q.did!=='free'){s=JSON.parse(q.snap);s.ev=[]}else if(q&&q.snap)s.aim=JSON.parse(q.snap).aim;hang()};
+const undo=()=>{const q=gest;gest=null;if(mode==='play'&&s&&s.ph==='over')return;if(q&&q.snap&&q.did&&q.did!=='free'){const b=s.bank||0;s=JSON.parse(q.snap);s.ev=[];s.bank=Math.max(b,s.bank||0)}else if(q&&q.snap)s.aim=JSON.parse(q.snap).aim;hang()};
 cv.addEventListener('pointerdown',e=>{if(e.button>0||gest)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}tapDown(e,e.clientX,e.clientY)});
 cv.addEventListener('pointermove',e=>{if(!gest||e.pointerId!==gest.id||gest.gone)return;const dx=e.clientX-gest.x,dy=e.clientY-gest.y,age=performance.now()-gest.t;if(e.pointerType!=='mouse'&&age<250&&Math.abs(dy)>=8&&Math.abs(dy)>Math.abs(dx)){const id=gest.id;if(gest.dead||mode==='fin'){if(mode==='fin')finUp(true);hang();gest={id,gone:1};return}undo();gest={id,gone:1,small:1,x:e.clientX,y:e.clientY};return}
  if(mode==='fin'){finMove(e.clientX);return}if(gest.dead)return;const st=Math.max(30,40*V.k);if(Math.abs(e.clientX-gest.ax)>st){const d=e.clientX>gest.ax?1:-1;gest.ax=e.clientX;if(aimBy(s,d)){SND.pick();fx.slides=1;if(fx.teach==='slide'){fx.teach='';D.seen.slide=1}}}});
@@ -550,7 +551,7 @@ const tick=dt=>{now+=dt;if(mode==='fin'){if(!held)finTick(dt);return}if(!s||held
  const y=coming(s),W=y?windowOf(s,y):1,a=y?left(y)*y.D/W:9;pipeAt(y?clamp(1-(a-1)/6,0,1.05):0,y&&s.ph==='play'?clamp(1-(a-1)/6,.0,1)*.075:0);talk(dt,.55+(s.y[0]?eased(s.y[0].sp):0)*1.1);
  if(s.ph==='over'){pipeAt(0,0);if(fx.overT!==undefined){fx.overT-=dt;if(fx.overT<=0){fx.overT=undefined;finish()}}if(Math.random()<dt*.5)SND.snore()}};
 const frame=t=>{raf=0;if(asleep)return;const dt=Math.min(.05,Math.max(.001,(t-lastT)/1000));if(t-lastT>26)slowN++;else slowN=Math.max(0,slowN-.5);if(slowN>90&&V.cap>1){V.cap=V.cap>1.5?1.5:1;slowN=0;size()}lastT=t;tick(dt);draw(dt);raf=requestAnimationFrame(frame)};
-const pause=()=>{if(asleep)return;asleep=true;save();if(gest&&gest.snap&&performance.now()-gest.t<250&&mode==='play')undo();else{if(mode==='fin')finUp(true);hang()}gest=null;cancelAnimationFrame(raf);raf=0;if(AC)AC.suspend().catch(()=>{})};
+const pause=()=>{if(asleep)return;asleep=true;if(gest&&gest.snap&&performance.now()-gest.t<250&&mode==='play')undo();else{if(mode==='fin')finUp(true);hang()}gest=null;save();cancelAnimationFrame(raf);raf=0;if(AC)AC.suspend().catch(()=>{})};
 const resume=()=>{if(!asleep)return;asleep=false;lastT=performance.now();if(!raf)raf=requestAnimationFrame(frame);if(AC&&!mute)AC.resume().catch(()=>{})};
 
 /* ---------- cards and pages */
@@ -632,7 +633,7 @@ const drawMute=()=>{$('snd').classList.toggle('off',mute);$('snd').setAttribute(
 $('book').addEventListener('click',()=>{wake();if(mode==='fin'&&!(fin&&fin.done))return;SND.pick();if(panel)shut();else halls()});
 const told=()=>D.end?'has heard the last sentence, and has won '+D.sym+' symposiums':'has won '+D.won.length+' of 32 debates and found '+pieces(D)+' of 7 pieces of the last sentence';
 document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());addEventListener('pagehide',()=>save());addEventListener('resize',()=>size());
-size();if(D.on==='c'&&D.midc)goCrowd(D.midc.hall);else if(D.mid)go(D.mid.i);else goNext();if(D.n>0)held=true;/* an idea that was won and never chosen */if(D.offer&&mode==='play'){fx.owed=true;fx.rows=[];fx.ols=null;fx.oil=0;fx.line='You had one to choose.';finishRe()}
+size();if(D.on==='c'&&D.midc)goCrowd(D.midc.hall);else if(D.on==='s'&&D.ev)goEv();else if(D.mid)go(D.mid.i);else goNext();if(D.n>0)held=true;/* an idea that was won and never chosen */if(D.offer&&mode==='play'){fx.owed=true;fx.rows=[];fx.ols=null;fx.oil=0;fx.line='You had one to choose.';finishRe()}
 lastT=performance.now();raf=requestAnimationFrame(frame);
 
 

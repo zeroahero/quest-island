@@ -10,6 +10,18 @@ The longest lecture in history, day nine. A yawn has got loose, and whoever catc
 - `node test/check.mjs`: page rules, and all 32 debates played with the rules alone.
 - Then by hand: a fresh start at 390 x 844 and at 1280 x 800, a reload in the middle, the sound button.
 
+## What was added on 1 January 2027
+
+- **The wreath.** Every answer in time adds leaves (`leaf`, 28 halves for 14 painted leaves), last-moment ones more. Full and held: a Great Yawn, which nobody can answer.
+- **The favourite.** From the tenth debate on, the best of the others fills a wreath of seven (`s.fav`, `lf`) and sends a great one at the player. Answered, it goes back big. A miss gives him three leaves.
+- **Passers-by.** `WALK`, `stroll`, `meet`. They have seat number `PASS` (9). A yawn sent to one brings something and is loose again.
+- **Olives.** Three for every debate: won, no miss, and a task of its own (`DARE`, in the order of `DEB`). They think an idea through (`more` in `IDEAS`), make somebody better at being who they are (`more` in `SELVES`), buy a third pocket and paint for the pot (`CLAYS`).
+- **Standing room only.** One in each hall that is finished (`crowdFor`, `sit`). Whoever drops off is carried out, the next sits down, and every tenth is a guest with three pairs of eyes. The next try starts at half the record.
+- **Odd evenings.** Every symposium has one of eight odd rules (`TWIST`), which can be picked.
+- You look like who you are (`dress`), they say something as they drop off (`NAP`), and the rally is noticed at every tenth.
+- Nothing half-way is lost: a debate (`mid`) and a full hall (`midc`) go on with the same eyes after a reload, each in its own place. A win counts at once, before its card.
+- The late halls are harder: less time, one pair of eyes fewer from debate 20 (the help after a loss is as it was).
+
 ## Who has looked at it
 
 - Gemini, one round with three reviewers: one played it, one judged how it looks, one read the code. They reported 19 things. Two were the same (the writing running into the flower on the rim). Mended: a won idea could be skipped, a card stayed alive under the halls, a hidden timing correction that drifted, the Stargazer's gift running out too soon, missing echoes in the cave, eyes shown at the wall that did not count, sounds cut short, a misleading note about Glibbias, a yawn leaving the pot, the lost card covering the player, columns over names, squeezed eyes on a laptop, a night that was too dark, and plain titles.
@@ -38,7 +50,7 @@ The longest lecture in history, day nine. A yawn has got loose, and whoever catc
 
 - Timing by real people is a guess. The bots' hands spread by 30 (good) to 56 (careless) thousandths of a second.
 - The first three halls are hardly ever lost.
-- A reload drops the debate in progress.
+- A symposium or a duel left half-way starts again. A debate and a full hall go on.
 - The night is the heaviest picture to draw.
 
 ## What must not change
