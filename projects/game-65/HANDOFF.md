@@ -6,13 +6,24 @@ Read one opponent, and answer with the right thing. Complete from the first touc
 
 **How it plays:** tap left or right to punch on that side. Hold: mitts up, and a heavy blow gathers; let go to throw it. Slide sideways: lean that way. Keys: left and right arrows (A and D) lean, Z and X (F and J) punch, Space (hold and let go) guards and hits heavy, M sound, Esc stands still.
 
-**In it:** 24 opponents in 7 places with a rule each (flour from the window, a swinging lamp, crusts, cold feet, friends who throw raisins, and all of them at the end), 8 pairs of mitts, 12 habits (two at a time), one gift to choose after each win until the cupboard is empty, 3 marks for each opponent, an ending, and after it nights made new with two twists each.
+**In it:** 24 opponents in 7 places with a rule each, 8 pairs of mitts, 12 habits (two at a time, later four), one gift to choose after each win until the cupboard is empty, an ending, and after it nights made new with two twists each.
+
+**Added in the second version, January 2027:**
+
+- **Kneading.** With the dough open, each change of hands counts for more (`f.kn`), and a heavy blow folds it all in: `n * n / 2`. From 6 on it is "folded", with its own sound and picture. Taught by a drawn hand in the second bout, and again in the next one if it was not taken up (`unwait`).
+- **Special blows** (`RECIPE`): eight, learned on the way. A full flame turns the next heavy blow into the chosen one. In the third bout one is lent, to try (`S.lend`).
+- **Small loaves buy things** (`TRACK`): ten steps from 6 to 125 loaves. Loaves come from marks, day-old rematches, trays of buns and the longest night shift, 132 in all.
+- **Trays of buns** (`batch`) between places. A tray holds a fixed number of points; the three marks are at `TRAY`. A full tray starts the next bout with the flame full (`B.warm`).
+- **Day-old rematches** from the shelf: harder, a golden loaf each.
+- **The night shift** (`B.run`), after four breads: quick bouts with one strength, 21 toppings that pile up, six pairs that do more together (`PAIR`), a nightcap on every fifth, the Sunrise Roll at twenty (`DAWN`), overtime after it. A bread left standing is kept as it was (`keep`). Nobody can wait forever: after 50 seconds the bread loses patience.
 
 ## Run it and test it
 
 - Open `projects/game-65/game/index.html`. Nothing to install, nothing from the internet.
 - `node projects/game-65/test/check.mjs` also plays all 24 with the rules alone.
 - `node projects/game-65/test/rules.mjs` tries the faults that reviewers found, one by one.
+- `node projects/game-65/test/bots.mjs 8` plays whole careers and night shifts with three kinds of simulated players.
+- In the feed: `node tests/feed.mjs the-dough-started-it-old` (also `night`, `cards`, `leave`, `sunrise`).
 - By hand: a fresh start at 390 x 844 and 1280 x 800, a reload in the middle, the sound button.
 
 ## What the reviews changed
@@ -40,23 +51,22 @@ Read one opponent, and answer with the right thing. Complete from the first touc
 
 ## How long it is
 
-12 whole games by each kind of simulated player, with 14 seconds counted between bouts. All reached the ending:
+Whole games by each kind of simulated player, with 14 seconds counted between bouts:
 
-| Player | Time to the ending, shortest, middle, longest | Bouts lost on the way |
-| --- | --- | --- |
-| Skilled | 29, 30, 31 minutes | none |
-| Average | 36, 39, 41 minutes | 0.7 |
-| Careless | 62, 77, 87 minutes | about 21 |
+| Player | Time to the ending, middle | Bouts lost on the way | Breads in a night shift, middle |
+| --- | --- | --- | --- |
+| Skilled | 34 minutes | none | 24 to 67 |
+| Average | 38 minutes | fewer than 1 | 13 to 26 |
+| Careless | 75 minutes | about 15 | 8 to 11 |
 
-After the reviews, 6 games each came out within a few minutes of this, with 0, 0.7 and 23 bouts lost
-
-Against sixteen to forty bouts each: doing nothing never wins, tapping without looking wins 1 in 40, guarding all the time and hitting heavy wins about 1 in 4. In an earlier tuning, leaning all the time won about 1 in 100. A bout takes about 30 to 110 seconds. Real people will be slower than the bots, which see every blow exactly.
+Real people will be slower than the bots, which see every blow exactly. Earlier numbers counted every first knockdown as a loss, because the bot could not get up; that is fixed.
 
 ## What is weak
 
 - Never on a real phone, never by ear, no person yet.
-- The average bot hardly ever loses. If real people find it easy, `DMG` in the rules is the one number to raise.
-- A reload drops the bout in progress, and says nothing about it.
+- The average bot hardly ever loses in the story. `DMG` and `RAMP` (how much harder each place hits) are the numbers to change.
+- A reload drops a story bout in progress, and says nothing about it. Night breads are kept.
+- A reload while a card with a new blow or prize is open does not show that card again. What was won is kept.
 - The names of rounds and the bars at the top are small on very large windows.
 
 ## What must not change
