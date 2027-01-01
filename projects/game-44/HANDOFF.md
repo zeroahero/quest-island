@@ -7,14 +7,22 @@ Finished from the first evening to the ending, and reviewed once from outside.
 ## Run and test
 - Open `game/index.html`. `node test/check.mjs` checks the page and plays the rules of a few evenings in Node.
 
-## Checked so far (by the builder, with bots; no real phone, nobody has listened to the sound)
-- Rules in Node, two careers each: a careful bot reaches the ending in about 47 to 53 minutes, a middling one in 62 to 69, one that only reacts in 96 to 101 (measured before the review fixes). Before the review fixes, one that taps five times a second got there once in 162 minutes and 115 tries, 53 of them at the very last evening; careful listening takes 36 to 40 tries.
-- The whole game in a browser through pointer events, at 390x844 and at 1280x800, to the ending, with six reloads each: no page errors, no lost save.
-- Computer windows at 1280x800, 1366x768 and 1920x1080: every club, the three breaks, every card and menu, the pause sign and the ending were looked at. From 900 px wide the floor, the stage, the words and the cards grow with the window, and the club goes on to both walls. The feed's own computer-window test passes.
-- Swipes with real touches in a copy of the feed at 390x844 and 360x640: before the first touch, while the band plays, in the middle of a hold, in the silence, while running. All left at once and all stood as before afterwards. The card after an evening, the birds, a break and the ending were swiped the same way at 360x640: all left at once.
-- Drawing 50 birds: 7.5 ms a frame with the processor slowed four times.
+## The second version (1 January 2027)
+What was thin: nothing to do while the band plays, every round the same round, whoever was out only watched, and crumbs were the only reward. New:
+- **While the band plays** (`NUMS`, `numOf`, `opening`, `phrase`): a spotlight that wanders along the ring (stay in it and the ring round you fills: full swing, a flying start at the next stop), an about-turn, a cat that the others don't dare to sit with, a waiter who carries a chair away and sets it down gold, and the turning floor, the dark and the slope as guests in other clubs. Each comes first on an evening of its own. Presents stand on a chair every other round.
+- **The back door** (`startDoor`, `doorStep`): once an evening, whoever goes out may step through a revolving door and is in again. Two tries. Not in the last round.
+- **The audience** (`gone`, `spot`, `audience`): whoever is out stays and watches from the near edge of the floor, you too.
+- **Dares** (`DARES`, `dareCheck`): one for each evening, in small print under the crumbs. The four of a club (two in the last) win its hat. Those hats are never for sale.
+- **The wall** (`PHOTOS`, `photo`, `snap`): 24 photographs, each taken by itself the first time it happens, with the bird, the hat and the club of that moment.
+- **Odd evenings** (`ODD`) after the ending: nothing but geese, the gold rush, the cat's own evening and six more.
 
-- Review: one round by Gemini on 31 December 2026, the code and a set of pictures with a sped-up recording, 15 findings. 10 were real and 4 partly real, and these were fixed as far as they were real; 1 was wrong for the feed. The fixed version was checked by the builder only, not reviewed again.
+## Checked so far (by the builder, with bots; no real phone, nobody has listened to the sound)
+- Rules alone, 10 times each evening: a careful bot gets through 97 of 100 evenings, one like an ordinary person 82 to 91, one that only reacts 76 to 78. The careful ones get into full swing about once an evening, the last one a third of that.
+- Whole careers in the real page with reloads in between, at 390x844 and 360x640, one with less movement asked for, and 16 odd evenings: no page errors, no lost save.
+- Pictures of every new thing at 390x844, 360x640, 738x870 and 1366x768, and in a screen with the app's spaces, played in real time with real touches.
+- Drawing, processor slowed four times, compared with the first version: 50 birds 46 to 49 ms (was 51), spotlight 41 to 45 (was 45 to 49), small rounds with an audience 36 to 45 (was 33 to 43). Chairs, audience, room and floor are laid down as ready pictures (`sprite`, `still`).
+
+- Review of this version: two looks by another Claude, 13 findings and then 4. All were mended but one that is left on purpose: evening 27's dare is hard.
 
 ## Weak
 - The crowd is thick when 49 chairs stand on a small phone: chairs are about 34 px apart, so a tap takes the nearest free one.
@@ -23,9 +31,10 @@ Finished from the first evening to the ending, and reviewed once from outside.
 ## Must not change
 - Nothing uses up or down. A press that turns into a stroke is taken back (`undo` in the script).
 - The tune only stops at the end of a phrase, and the bass player never looks up for nothing.
+- New numbers never spoil the honest ending: the turn and the cat only move at the start of a phrase.
 - The yellow (or teal, or orange) of the player belongs to the player only.
 
 ## For the app
-- Script: rules, art, sound, words, picture, breaks and ending, play, menus. Save key `fifty-birds-1` (v:1).
+- Script: rules, art, sound, words, picture, breaks and ending, play, menus. Save key `fifty-birds-1` (v:1). New in it: `dare`, `ph`, `np`, and in `run` `door`, `glow`, `swing`, `log`; older saves get them empty.
 - `save()`, `pause()`, `resume()`, `setMute(on)`, muted is `B.mute`, state in words is `told()`, menu open is `panel`. Sound button `#snd`.
 - Safe with `still:()=>true`.
