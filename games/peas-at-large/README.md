@@ -8,7 +8,7 @@ Roll an army of peas to the garden door.
 
 **How it plays:** Slide sideways to steer. The peas roll and spit pips by themselves. A sign does exactly what it says to every pea that goes under it, and everything past its date shows how many peas or pips it takes.
 
-**In it:** 7 aisles with a rule each, 42 runs, 7 big ones, 7 helpers and the sprouts, 5 sauces, 6 trolley upgrades, 12 toppings, a shopping list of 24, 6 runs with a twist, an ending, and an endless stocktake.
+**In it:** 7 aisles with a rule, a look and a tune each, 42 runs, 7 big ones, 7 helpers and the sprouts, 5 sauces, 6 trolley upgrades, 12 toppings, 42 lost peas to find, a camp with 12 things, a shopping list of 30, 6 runs with a twist, an ending, and an endless stocktake with offers.
 
 Game number 24. Place 60 in the feed.
 

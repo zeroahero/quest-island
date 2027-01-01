@@ -4,7 +4,7 @@
  "about": "Teach a tin butler. He learns exactly that",
  "order": 52,
  "color": "#fbdcd9",
- "card": "No, Not Like That: a tin butler who really learns, and only from what he is shown. How it is played: press one of three things to hand it to him, slide sideways to show him where it goes or tap him to nod, then ring the bell and he does a row alone.",
+ "card": "No, Not Like That: a tin butler who really learns, and only from what he is shown. How it is played: press one of three things to hand it to him, slide sideways to show him where it goes or tap him to nod, then ring the bell and he does a row alone. Sometimes he teaches them instead, somebody will not say what they want, or somebody has taught him wrong. Biscuits buy hats, friends and tablecloths.",
  "peek": "peek.jpg",
  "page": "page.html",
  "style": "style.css",
@@ -12,5 +12,5 @@
   "shared/page.js",
   "game.js"
  ],
- "from": "game-37 at ac4faac"
+ "from": "game-37"
 }
