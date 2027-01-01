@@ -29,6 +29,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .it{border:3px solid var(--ink);border-radius:9px;background:#fff7e6;padding:3px 2px;min-height:44px;font-size:13px;line-height:1.1;font-weight:800;position:relative}
 .it canvas{max-width:100%;height:auto!important}.it.on{background:#f4c95e}.it.no{background:#e9d3b0;border-style:dashed}.it.no canvas{opacity:.28}.say{min-height:40px;margin-top:5px;display:flex;flex-direction:column;justify-content:center;font-size:14px}.say b{font-size:16px}
 .ink{display:inline-flex;align-items:center;gap:3px;font-weight:900}.ink:before{content:"";width:11px;height:11px;background:var(--blue);border:2px solid var(--ink);border-radius:0 50% 50% 50%;transform:rotate(45deg)}
+.gold{display:inline-flex;align-items:center;gap:4px;font-weight:900}.gold:before{content:"";width:12px;height:12px;background:var(--must);border:2px solid var(--ink);border-radius:50%}
+.tabs.six{gap:5px}
 @media (prefers-reduced-motion:reduce){#toast div{animation:none}}
 
 /* A game that was made as a page: its page, inside the feed. bring.mjs puts this after the game's own style.

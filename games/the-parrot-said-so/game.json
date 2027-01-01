@@ -4,7 +4,7 @@
  "about": "Obey the captain. Not the parrot",
  "order": 45,
  "color": "#efcaa6",
- "card": "The Parrot Said So: a ship whose captain gives good orders and whose parrot gives very similar ones. How it is played: when it is the captain, hold the rope, tap the bell or slide the wheel sideways. When it was the parrot, keep still. Tap a crew mate who falls for it. Later the parrot wears hats and hides, and the captain changes the rules; a flag shows each rule.",
+ "card": "The Parrot Said So: a ship whose captain gives good orders and whose parrot gives very similar ones. How it is played: when it is the captain, hold the rope, tap the bell or slide the wheel sideways; a long order is several things in a row. When it was the parrot, keep still. Tap a crew mate who falls for it. In the middle of a watch something heavy is pulled up (hold the rope in her turn, let go in his), gulls land (tap them), or a song is sung back. Gold from crates, gulls and ten right in a row dresses up the ship. A cracker keeps the parrot busy. Later he wears hats, hides, sits on things and moves the bell, and the captain changes the rules; a flag shows each rule.",
  "peek": "peek.jpg",
  "page": "page.html",
  "style": "style.css",
@@ -12,5 +12,5 @@
   "shared/page.js",
   "game.js"
  ],
- "from": "game-55 at de78f1d"
+ "from": "game-55"
 }
