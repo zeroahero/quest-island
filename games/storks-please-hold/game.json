@@ -4,7 +4,7 @@
  "about": "Traffic control for storks, one at a time",
  "order": 66,
  "color": "#f1e8d6",
- "card": "Storks, Please Hold: traffic control for storks, drawn like a Bauhaus poster. How it is played: flyers circle at their lamps. Tap one and it flies on, one at a time in each piece of sky, the one with the flag first. Every wrong order spills tea. 36 shifts in seven towers, then new skies.",
+ "card": "Storks, Please Hold: traffic control for storks, drawn like a Bauhaus poster. How it is played: flyers circle at their lamps. Tap one and it flies on, one at a time in each piece of sky, the one with the flag first. Every wrong order spills tea. Landings bring stamps, more when nobody had to stop, and stamps build a street. Golden parcels melt when they wait. Odd things drift past and like a tap. 36 shifts in seven towers, three evenings in each, then new skies.",
  "peek": "peek.jpg",
  "page": "page.html",
  "style": "style.css",
@@ -12,5 +12,5 @@
   "shared/page.js",
   "game.js"
  ],
- "from": "game-59 at 803de26"
+ "from": "game-59"
 }
