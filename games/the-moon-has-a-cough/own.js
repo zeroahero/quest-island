@@ -5,6 +5,6 @@ Page.own({
  muted:()=>!!B.mute,
  mute:()=>setMute(!B.mute),
  still:()=>true, // taps, holds and slides sideways only: a flick up or down changes games at any moment
- rest:()=>scr==='case'?0:48,
+ rest:()=>busy()?0:48,
  tell:told
 });

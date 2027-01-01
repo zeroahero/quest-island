@@ -3,7 +3,7 @@
  "name": "Stand Perfectly Still",
  "about": "Prank the guards, never be seen moving",
  "color": "#7a2430",
- "card": "Stand Perfectly Still: prank the palace guards and never be seen moving. How it is played: hold a guard to dress him up, let go before anybody looks, and tap the King to show him. Several at once are worth far more. The guards are played by the computer.",
+ "card": "Stand Perfectly Still: prank the palace guards and never be seen moving. How it is played: hold a guard to dress him up, let go before anybody looks, and tap the King to show him. Several at once are worth far more. Tap a watcher who looks the other way, and the trick beside him moves onto him: those pictures fill a wall. Tap what flies by. The guards are played by the computer.",
  "order": 26,
  "peek": "peek.jpg",
  "page": "page.html",
@@ -12,5 +12,5 @@
   "shared/page.js",
   "game.js"
  ],
- "from": "game-26 at 3b0180d"
+ "from": "game-26"
 }
