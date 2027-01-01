@@ -28,7 +28,7 @@ Before, a watch was 25 to 33 single orders that all weighed the same. Nothing wa
 - The save has new fields: `gold`, `hang`, `deep`, `ship`, `up`, `ro`. All have a default, so old saves open with everything in them.
 - In the feed (`FEED`) the free strip is part of the covered space already, so 42 px more go to the sea.
 
-Simulated players: careless about 113 minutes to the ending (before: about 75), average 52 (52), skilled 43 (36), with about as many failed watches as before. Somebody who acts in .65 of a second gets the heavy thing up two times out of three.
+Simulated players: careless about 90 to 110 minutes to the ending (before: about 75), average 53 (52), skilled 42 (36), with about as many failed watches as before. Somebody who acts in .65 of a second gets the heavy thing up two times out of three.
 A bot with real touches played watches 1 to 34 on the page at four sizes, then rough water and 91 orders of Open Water, without an error.
 Drawing one picture took 31 ms before and 30 to 37 ms now on a slow test computer, the most with everything on board.
 
