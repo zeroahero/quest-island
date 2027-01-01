@@ -150,7 +150,7 @@ const trackX=(C,q,y)=>clamp(mid(C,y)+q.s*48+44*Math.sin(y/250),LO+14,HI-14);
 const smoke=(S,b)=>{if(b.i)return null;for(const q of S.ships)if(!q.off&&(q.k==='train'||q.k==='whale')){const d=q.y-b.y;if(!(S.t-(S.act||-9)<5))return null;if(d>5&&d<175&&Math.abs(b.x-trackX(S.C,q,b.y))<31)return q}return null};
 /* the ones that come and go */
 const passing=(S,p,dt)=>{const C=S.C;for(const q of S.ships){if(q.off)continue;if(!q.k){q.y+=q.v*dt;continue}q.t+=dt;
-  if(q.k==='swan'){const me=p.lo<=-2&&S.ships[-2-p.lo]===q&&p.sh>.3;if(me){q.rt+=dt;S.st.ride=(S.st.ride||0)+dt}const v=q.rt>7||q.t>26?V0*1.95:V0*1.36;q.v+=(v-q.v)*dt*1.6;q.y+=q.v*dt;q.x+=(clamp(mid(C,q.y)+q.s*62*Math.sin(q.y/520+1),LO+20,HI-20)-q.x)*dt*1.8}
+  if(q.k==='swan'){const me=p.lo<=-2&&S.ships[-2-p.lo]===q&&p.sh>.3&&S.t-(S.act||-9)<5;if(me){q.rt+=dt;S.st.ride=(S.st.ride||0)+dt}const v=q.rt>7||q.t>26?V0*1.95:V0*1.36;q.v+=(v-q.v)*dt*1.6;q.y+=q.v*dt;q.x+=(clamp(mid(C,q.y)+q.s*62*Math.sin(q.y/520+1),LO+20,HI-20)-q.x)*dt*1.8}
   else{const bye=q.t>12.5,v=bye?V0*1.8:clamp(V0+(p.y+96-q.y)*1.5,V0*.7,V0*1.75);q.v+=(v-q.v)*dt*3;q.y+=q.v*dt;q.x=trackX(C,q,q.y)}
   if(q.y>p.y+760||q.y>S.L+500)q.off=1}
  C.haps.forEach((h,i)=>{if(S.hs[i]===99)return;
@@ -159,7 +159,7 @@ const passing=(S,p,dt)=>{const C=S.C;for(const q of S.ships){if(q.off)continue;i
   if(h.k==='swan')S.ships.push({k:'swan',s:h.s,x:clamp(p.x+h.s*60,LO+20,HI-20),y:p.y-400,v:V0*1.36,t:0,rt:0});
   if(h.k==='train')S.ships.push({k:C.land===5?'whale':'train',s:h.s,x:0,y:p.y-430,v:V0*1.5,t:0,r:0});
   if(h.k==='gull')S.gull={x:h.s>0?-40:440,y:p.y+250,v:V0*1.1,t:0,s:h.s};S.ev.push([h.k])});
- const g=S.gull;if(g){g.t+=dt;const bye=g.t>17||p.fin;g.v+=(V0*(bye?1.5:1+clamp((p.y+112-g.y)*.007,-.3,.3))-g.v)*dt*(p.sl>0?.3:1.5);g.y+=g.v*dt;g.x+=(clamp(mid(C,g.y)+92*Math.sin(g.t*.85+g.s),LO,HI)-g.x)*dt*2;
+ const g=S.gull;if(g){g.t+=dt;const bye=g.t>17||p.fin;g.v+=(V0*(bye?1.5:1+clamp((p.y+112-g.y)*.007,-.3,.15))-g.v)*dt*(p.sl>0?.3:1.5);g.y+=g.v*dt;g.x+=(clamp(mid(C,g.y)+92*Math.sin(g.t*.85+g.s),LO,HI)-g.x)*dt*2;
   if(!bye&&g.t>1&&Math.hypot(g.x-p.x,g.y-p.y)<40&&(p.sl>0||p.e>.6)){S.st.corn+=12;S.st.thief=(S.st.thief||0)+1;S.ev.push(['caught',g.x,g.y]);S.gull=null}else if(g.y>p.y+760||g.t>26)S.gull=null}
  /* somebody small, who was lost */
  const c=S.ck;if(c){if(!c.on){if(!p.fin&&Math.hypot(c.x-p.x,c.y-p.y)<50){c.on=1;c.off=0;S.ev.push(['found'])}}else{c.off=Math.max(0,c.off-dt);c.x+=(p.x+11*Math.sin(S.t*2.6)-c.x)*Math.min(1,dt*(c.off?1:5));c.y+=(c.off?V0*.72:clamp(p.v+(p.y-66-c.y)*3,0,p.v+105))*dt}}};
