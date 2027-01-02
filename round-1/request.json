@@ -1,0 +1,13 @@
+{
+ "name": "game-75",
+ "round": 1,
+ "made": "2027-01-02T11:53:52Z",
+ "reviewers": [
+  "break-game75",
+  "code-game75",
+  "visual-game75"
+ ],
+ "note": "First review. Everything that is planned is built: all 60 evenings, the ending and what comes after it.",
+ "sent": "f6ba1a5347d4d9076d3ffce949a2fabeb4dbac7cf91ed4713a7cbe7d689c2fea",
+ "changed_but_not_text": []
+}
