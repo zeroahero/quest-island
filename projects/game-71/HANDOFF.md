@@ -1,18 +1,35 @@
-NOT READY
+READY
 
 # It Was Funnier at the Other End (game-71)
 
-A seating game: five dinner guests in the right order turn a laugh of 1 into thousands. Finished to its ending. Waiting for its first review, so nobody but its maker has looked at it yet.
+A seating game: five dinner guests in the right order turn a laugh of 1 into thousands. Finished to its ending, reviewed once from outside, and mended after that.
 
 ## Run it and test it
 - Open `projects/game-71/game/index.html`. Nothing comes from the internet.
 - `node projects/game-71/test/check.mjs`: the page's rules, some laughs worked out by hand, and 300 seasons played by chance.
 
+## Who reviewed it
+Gemini, three reviews at once: one played it, one read the code, one looked at the pictures. 26 remarks. The mended version has not been reviewed again.
+
+Mended:
+- A second tapped guest took the first one's chair. Now each goes to the next free chair, and a place "Stand up" shows by the hand for whoever is chosen.
+- Laughs inside laughs were counted wrong, which touched the butler, the cuckoo clock and three guests.
+- Three guests could turn a whole laugh into 0 with the second butler. Judge Poker could be dodged with an empty first chair. Miss Middleton had no middle at six chairs.
+- Words on top of words on the cards for new guests, the big number over the faces, loose words over the faces in the middle of a laugh.
+- A small sign shows who wears a hat. The plates say what was done and what came of it, "+4 = 8". "from 9" shows when a course starts higher than 1.
+- "Tell the joke" is pale while chairs are free and guests stand. The screen after a lost evening has its host and guests. A saved evening always gets a laugh.
+- Four kinds of damaged saves. What a screen reader hears.
+- Hosts made even: five ask for more or less than before.
+
+Left alone, on purpose: no title and no "tap to play" card when it opens, because the feed shows both. Outside the feed the button says "Play" while it plays itself. `touch-action:none` stays, because the feed does its own swiping.
+
+Not seen by the reviewers: evenings 3 to 9, 360 x 640, 1920 x 1080, and nobody listened.
+
 ## What was tested, and how far
-- A bot with real touches or clicks and a sped-up clock reached the ending at 390 x 844 and 360 x 640 (50 points taken at the top, 140 at the bottom), and at 1366 x 768. The newest version again at 390 x 844 and 1280 x 800. Reloaded 2 to 5 times a run, nothing lost. No page errors.
+- After the mending, a bot with real touches or clicks and a sped-up clock reached the ending at 390 x 844 (50 points taken at the top, 140 at the bottom), 360 x 640, 1280 x 800 and 1366 x 768, seating one guest after another as a person does. Reloaded 3 to 14 times a run, nothing lost. No page errors.
 - 37,000 random taps, cancelled touches and keys: no errors, no guest lost or doubled. Empty, broken, older and blocked saves, and 40 saves damaged at random: it opens every time.
 - Swipes up with real touches, 108 of them, at the table, in every choice, in the book and after a lost season: none changed anything.
-- In a copy of the feed on the branch `claude/games-play-themselves`: its tests `show` and `every` pass on phone and desk. It plays itself until the first press, saves nothing meanwhile and makes no sound.
+- In a copy of the newest feed: its tests `show` (phone, desk) and `every` (phone, small, desk) pass. It plays itself until the first press, saves nothing meanwhile and makes no sound.
 - Pictures looked at: 360 x 640, 390 x 844, 740 x 870, 844 x 390, 1280 x 800, 1366 x 768, 1920 x 1080.
 - The voices were only measured (loudness, pitch, mouth shapes). Nobody has listened to them. No real phone.
 
@@ -21,12 +38,12 @@ Rules played by bots. The minutes are an estimate: 38 seconds a course, 35 betwe
 
 | Player | Journeys | Minutes to the ending | Seasons |
 | --- | --- | --- | --- |
-| Tries every swap | 12 | 12 to 40, half under 17 | 1 to 3 |
-| Takes the best of 14 tables | 24 | 19 to 108, half under 43 | 1 to 7 |
-| Takes the best of 5 tables | 16 | 29 to 139, half under 72 | 2 to 9 |
+| Tries every swap | 14 | 12 to 32, half under 17 | 1 to 2 |
+| Takes the best of 14 tables | 30 | 15 to 92, half under 39 | 1 to 6 |
+| Takes the best of 5 tables | 30 | 27 to 130, half under 71 | 2 to 9 |
 
 - The best order of five guests makes a laugh about 2.5 times as big as a random order of the same five.
-- Ten ways to win, 40 seasons each with a bot that always prefers one kind of guest, on slightly easier numbers than now: hats 29, stripes 26, spots 26, laughing again 36, numbers 34, empty chairs 24, holding it in 29, running jokes 28, multiplying 33, adding 30.
+- Ten ways to win, 40 seasons each with a bot that always prefers one kind of guest, before the review, on slightly easier numbers than now: hats 29, stripes 26, spots 26, laughing again 36, numbers 34, empty chairs 24, holding it in 29, running jokes 28, multiplying 33, adding 30.
 - After every lost season every house asks 10% less, up to 70%, until one is won. The page says so.
 
 ## What it is closest to
