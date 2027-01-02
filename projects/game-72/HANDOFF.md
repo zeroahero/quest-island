@@ -4,7 +4,7 @@ NOT READY
 
 Get everybody home dry.
 
-**How it plays:** slide sideways to walk (they keep walking), tap a friend to throw them the umbrella, hold to pull everybody in close. Keys: left and right, 1 to 9, Space, M (sound), Enter, Esc, P (a second person).
+**How it plays:** slide sideways to walk (they keep walking), tap a friend to throw them the umbrella, hold to pull everybody in close. Keys: left and right, 1 to 9, Space, M (sound), Enter, Esc, P (a second person). The round button beside the sound stops the walk and opens the menus.
 
 **In it:** 24 streets in 6 parts of town, 9 friends, 8 umbrellas, 35 moments in the album, an ending, and five storms for all nine friends after it.
 
@@ -34,7 +34,8 @@ This version uses no network. The rules are ready for it:
 - The save key, `v: 1`, the ids of friends, umbrellas and moments, and the order of the streets: saves refer to them.
 - Only slides sideways, holds and taps. No up or down input, no scrolling. Long lists are pages.
 - `cancel` (from `pointercancel`) lets go and does nothing else. In the first 250 ms a touch that goes 8 points up or down is dropped.
-- Coming back, everything stands still (`frozen`) until the next touch.
+- Coming back, everything stands still (`frozen`) and a sign says "Touch to walk on". The next touch counts: a tap on a friend throws.
+- At the water and at the shore the slide starts afresh (`case'boat'` and `case'ashore'` in `heard`), so a walk never turns into a lean.
 - A warning hangs on a string for every bus, goose, gust, hail cloud, sagging awning, wave and bridge. The ring round it is the time left.
 
 ## Notes for moving it into the app
@@ -42,6 +43,7 @@ This version uses no network. The rules are ready for it:
 One HTML file: styles, markup, then one script inside a single function. No libraries, images or network.
 
 - `own.js`: `Page.own({save, button:'#snd', mute:()=>setMute(!B.mute), muted:()=>!!B.mute, still:()=>true, rest:()=>page?48:0, back:()=>resume(), tell:told, show:{start(){demoOn();DM.feed=1},step(){demoStep()},end(){demoOff()}}})`. It is safe with `still`.
+- `own.css` hides `#snd` and `#halt` while the feed shows its own names and play button.
 - In `own.json`, `uses` is `save`, `setMute`, `B`, `page`, `told`, `resume`, `demoOn`, `demoStep`, `demoOff`, `DM`.
 - It plays itself on its own page too (`demoOn`). The real save is put aside in `DM.B` and comes back at the first press.
 - What must stop: `requestAnimationFrame(frame)` and the sound (`AC`). `pause()` and `resume()` do both. There are no timers.
@@ -70,10 +72,20 @@ Measured with test players that see the same warnings a person sees:
 
 That is walking only. Reading the cards and looking around comes on top. After a lost street it rains less, up to half after three in a row.
 
-With real touches on a page (a thumb is slower than the rules alone), the first 20 streets are rarely lost. The last four are lost about half the time at the first try. The ending was reached that way, and its card was seen.
+With real touches on a page (a thumb is slower than the rules alone), the first 20 streets are rarely lost. The last four were lost about half the time at the first try, before the last easing of the rain on the water. The ending was reached that way, and its card was seen.
 
 ## What is weak, or not known
 
 - Nobody has played it on a real phone, and nobody has listened to it.
 - The friends at the two ends of the row are nearly always the wet ones.
 - A full play with real touches was done in parts (streets 1 to 20, and 21 to the ending), not in one sitting.
+
+## Who has looked at it
+
+Gemini, round 1 (2 January 2027): one to play and break it, one to look, one to read the code. Fixed from it: a boat that leaned by itself after a walk, the sound button during the opening, walking back onto the water, a cancelled touch that set the street going, a second player who kept running, no visible way to stop, no title, low houses on a tall phone, hints that covered faces, dark wet faces.
+
+Left as it is, and why:
+
+- Throwing blindly wins the first street. It does (20 of 20), and it is meant to be gentle. On the other streets tried (2, 3, 5, 7, 10, 14, 19 and 23) it never won in 20 walks each.
+- The first press goes on from the picture on the screen, part of the way along the first street, dry and with nothing yet. Every game in the feed starts like that.
+- Friends overlap in a crowd. That is the joke, and the row of heads shows who is wet.
