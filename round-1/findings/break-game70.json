@@ -1,0 +1,54 @@
+{
+ "reviewer": "break-game70",
+ "summary": "Played The Coats Are on the Bed on phone (Chromium and WebKit, plus reduced motion) and laptop (mouse and keyboard), clearing Party 1 Piles 1–2, playing into Pile 3, and inspecting all three tabs of The parties book across all 10 parties. Did not play Piles 4–8 of Party 1 or unlock Parties 2–10.",
+ "notes": "First 3 minutes on phone (ordered): (1) On opening, I saw a bed piled with overlapping coats with patterned linings, a snowy doorway at the top with guests walking out, five round icon buttons across the top, and an animated hand highlighting a fish-lining coat. I immediately understood I was meant to tap matching pairs of unblocked (brightly lit) coats on top of the pile. (2) Unsure moment #1: After watching the auto-demo for a bit and tapping my first coat, the pile suddenly swapped to a completely different layout, so my intended tap didn't select the coat I aimed for; I briefly wondered if tapping had reset the board or if the demo had just ended. (3) Unsure moment #2: I wasn't sure at first what the icon-only lamp and wavy-lines buttons did (no visible labels on touch), or what would happen when tapping a shadowed coat underneath (it did nothing, confirming only top coats can be picked). (4) First felt I had done well: When I tapped my first matching pair (yellow heart-lining coats, then star-lining coats on the real pile) and watched them lift off the bed onto two guests in the doorway with a warm speech bubble (\"Eighty! And those cartwheels!\" / \"I'm taking the balloon.\"), uncovering new coats underneath, and again when clearing the last pair revealed the brightened quilt and brass button end card (\"First Ones Home: all home\"). How far I got / did not reach: Completed Pile 1 (brass button) and Pile 2 (regular button + first pocket note), played into Pile 3 (Cousins), tested replaying Pile 1, flipped through all 10 party pages and 3 linings pages in the book, and tested phone Chromium, phone WebKit, reduced motion, laptop mouse/keyboard, window resize, leave/return, and reload. Did not play Piles 4–8 of Party 1 or unlock Parties 2–10.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Phone gameplay / End card (Chromium touch)",
+   "line": null,
+   "title": "Vertical swipe on phone silently swallows the very next tap on any HUD or card button",
+   "scenario": "Steps: On a phone (Chromium touch, 390x844), perform any vertical swipe on the bed (e.g. swipe from 195,400 to 195,200), wait 0.5–2 seconds, then tap any DOM button such as The parties (28,27), Show me a pair (122,27), Sound (362,27), or Next pile (195,781) on an end card. What I saw: While the vertical swipe itself correctly does not select a coat or scroll, it appears to leave a click-suppression state armed indefinitely until the next DOM click, so the first tap on any button does nothing (e.g. Sound stays muted in break-game70-1.png; only a second tap toggles it in break-game70-2.png). What I expected: A vertical swipe must never have any effect in the game, including never swallowing a subsequent tap on a button.",
+   "pictures": [
+    "break-game70-1.png",
+    "break-game70-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "End card after reload",
+   "line": null,
+   "title": "Reloading on a completed pile's end card re-enables the Undo button visually and interactively, though tapping it does nothing",
+   "scenario": "Steps: Complete a pile (e.g. Pile 2, The Neighbors) so the end card ('The Neighbors: all home' / 'Next pile') is shown and Undo, Show me a pair, and Shake the bed are all greyed out. Reload the page. What I saw: The end card restores properly and Show me a pair and Shake the bed stay greyed out, but the Undo button (75,27) is now rendered active/enabled (cream instead of grey) and accepts focus/taps without doing anything (break-game70-3.png). What I expected: Undo should remain disabled and greyed out on the end card after reload, matching the other play buttons.",
+   "pictures": [
+    "break-game70-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Phone gameplay (Chromium touch)",
+   "line": null,
+   "title": "Horizontal swipe across the bed selects a coat and swallows the next HUD button tap",
+   "scenario": "Steps: On a phone during Pile 2, drag a finger horizontally across the bed (swipe from 100,400 to 300,400), wait 500ms, then tap The parties button (28,27). What I saw: The long horizontal drag selected the coat under the touch ('Kitchen check lining'), and the subsequent tap on The parties button was swallowed. What I expected: A long drag/swipe across the bed should not register as tapping a coat, and should not eat the next button press.",
+   "pictures": []
+  },
+  {
+   "severity": "low",
+   "file": "Gameplay — Pocket notes (Pile 2)",
+   "line": null,
+   "title": "Tapping a fallen pocket note makes it vanish without showing what was written on it until the pile ends",
+   "scenario": "Steps: In Pile 2 (The Neighbors), match the coat that has a white pocket note sticking out so the note drops onto the bed, then tap the fallen note. What I saw: The paper disappears immediately with no popup or speech bubble showing the message ('A train ticket, one way. On the back: \"Talk to somebody tonight.\"'); the player only sees the text later on the end card or by opening The parties -> Pockets. What I expected: Tapping the fallen note should briefly display its text (or clearly show it flying into the book) so the player knows what they just picked up.",
+   "pictures": []
+  },
+  {
+   "severity": "nit",
+   "file": "The parties book — Linings tab",
+   "line": null,
+   "title": "Collection count ('8 of 34') placed between page arrows reads like a page number",
+   "scenario": "Steps: Open The parties book (28,27) and tap the Linings tab (171,44). What I saw: Between the '<' and '>' page-turning buttons at the bottom, the label says '8 of 34' (the number of discovered linings out of 34 total, whereas Parties and Pockets put the page number '1 of 10' in that exact spot; break-game70-4.png). Also, the icon-only lamp and wavy-lines buttons on the main bar have no visible labels on touch, and pressing either forfeits the brass button without a hint beforehand. What I expected: Labeling the Linings footer as '8 of 34 found' (or showing 'Page 1 of 3') avoids confusion for older or first-time players.",
+   "pictures": [
+    "break-game70-4.png"
+   ]
+  }
+ ]
+}

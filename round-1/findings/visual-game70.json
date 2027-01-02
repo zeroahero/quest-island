@@ -1,0 +1,94 @@
+{
+ "reviewer": "visual-game70",
+ "summary": "Reviewed all 8 author reference pictures (staged-1 through staged-8) and played/captured The Coats Are on the Bed live on upright phone (390x844) and laptop (1280x800). Saw the self-playing opening, Pile 1 gameplay (selection, mismatch, match with departing guests, undo, hint lamp, shake, sound mute), Pile 1 completion screen, Pile 2 start, and the Book modal (Parties pages 1-2, Linings empty and populated, Pockets); did not capture small phone (360x640, unavailable in look.py), later parties/special mechanics (3-under-3 badges, cat, folded/closed coats, party-end lone coat), or the final crowd ending live.",
+ "notes": "Game resemblance: Mechanically it is Mahjong Solitaire (layered matching where only uncovered pieces are playable), while its cosy domestic storybook art direction recalls A Little to the Left and Unpacking — yet it achieves a warm, memorable look of its own with the patchwork quilt, patterned coat linings, and snowy doorway. Overall strengths: Coats read cleanly at a glance and remain distinguishable without colour thanks to bold, distinct lining motifs (hearts, anchors, moons, stars, leaves, mushrooms, fish, big spots, stripes, gingham, cherries); free-versus-covered dimming is immediately clear; and the quilt lighting up in full colour when a pile clears is a genuinely rewarding moment. Note on 360x640 small phone: look.py only supports phone (390x844) and laptop (1280x800), so 360x640 could not be captured directly, though the tight top-bar crowding and edge-coat clipping already visible at 390px indicate 360px will be even tighter. Screens seen live: self-playing Pile 1, active Pile 1 (select, mismatch, match, undo, hint, shake, mute), Pile 1 cleared card, Pile 2 start, Book (Parties pages 1-2, Linings before/after clearing Pile 1, Pockets). Screens not reached live (seen only in staged-1..8): later parties, '3' stack badges, cat crossing the bed, folded/closed coats, end-of-party lone coat card, and the final crowd ending. Top three changes that would lift the look the most: (1) Clip the snowy doorway scene cleanly behind the wooden headboard rail so it stops pasting over the headboard bevel, and give the phone top bar/speech bubble breathing room from the open door and bedside lamp. (2) Vertically centre the Book modal on both phone and laptop, tighten its internal vertical spacing, raise contrast on the Pockets placeholder text and disabled page arrow for older eyes, and label the Linings footer with a page number rather than '0 of 34' between page arrows. (3) Centre the pile-cleared reward card on laptop (reserving bottom-right placement for the crowded final ending) and add a little more horizontal bed margin on phone so lifted edge coats never clip off-screen.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Gameplay screen — doorway and headboard (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Snowy doorway rectangle extends down over the wooden headboard rail",
+   "scenario": "Open the game on either phone (390x844) or laptop (1280x800). Look at the upper-right doorway where guests step out into the snow: the cream vertical doorframe stops at the top of the brown wooden headboard moulding, while the blue-and-white snowy path rectangle continues downward across the wooden rail and its shadow. This breaks the spatial depth between the bedroom wall and the bed, making the doorway look like an unclipped cutout pasted on top of the headboard.",
+   "pictures": [
+    "visual-game70-1-doorway-phone.png",
+    "visual-game70-2-doorway-laptop.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Gameplay top bar and speech bubble (phone 390x844)",
+   "line": null,
+   "title": "Top-bar buttons overlap the open door and speech bubbles crowd the lamp and buttons on phone",
+   "scenario": "Open the game on phone (390x844) and match a pair of coats or start Pile 2. In the top bar, the fourth circular button (Shake the bed) sits directly on top of the open brown door and touches the cream doorframe, while the Sound button sits right against the right doorframe. When a guest quote or pile-name speech bubble appears on the left (e.g. 'Eighty! And those cartwheels!' or 'The Neighbors'), it sits directly over the bedside lamp shade and nearly collides with the bottom of the Undo and Lamp buttons. This makes the upper header feel cramped on upright phone and leaves no margin for a 360px small phone.",
+   "pictures": [
+    "visual-game70-1-doorway-phone.png",
+    "visual-game70-3-speech-phone.png",
+    "visual-game70-9-pocket-note-phone.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Book modal — Parties, Linings, and Pockets tabs (laptop 1280x800 and phone 390x844)",
+   "line": null,
+   "title": "Book modal is pinned to the top edge of the viewport with unbalanced internal whitespace",
+   "scenario": "Tap the Book button (top-left) on laptop (1280x800) or phone (390x844), then switch between Parties, Linings, and Pockets. The stitched cream card sits ~8px from the very top edge of the screen, leaving ~360-400px of empty dark backdrop beneath it rather than centring vertically. Inside Linings and Pockets there is also a large empty gap between the tab bar and the content, and in Linings the footer shows the collection count ('0 of 34' / '10 of 34') directly between the '<' and '>' pagination buttons where players expect a page number. This makes the Book feel off-balance and momentarily confusing when flipping pages.",
+   "pictures": [
+    "visual-game70-4-book-laptop.png",
+    "visual-game70-5-linings-laptop.png",
+    "visual-game70-6-pockets-phone.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Book modal — Pockets tab and pagination arrows (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Low-contrast grey text in Pockets and faint disabled previous-page arrow hurt readability for older eyes",
+   "scenario": "Open the Book and tap the Pockets tab on phone or laptop. In the middle of the card, the four lines reading 'A pocket nobody has looked in yet.' are drawn in pale warm grey on a textured cream background, and at the bottom-left the disabled '<' chevron is barely visible against its beige pill. For older eyes or players on a dim phone screen, the Pockets text is straining to read and the disabled button looks washed out.",
+   "pictures": [
+    "visual-game70-6-pockets-phone.png",
+    "visual-game70-5-linings-laptop.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Gameplay — selecting coats near the left/right edges (phone 390x844)",
+   "line": null,
+   "title": "Selected edge coats clip against the right edge of the phone screen",
+   "scenario": "On phone (390x844) in Pile 1, tap the top-right yellow Big Spots coat. When it lifts and scales up with its cream selection outline, the right sleeve cuff and highlight clip off the right edge of the 390px viewport (similarly, the left Hearts coat touches x=0). This makes the bed feel slightly too wide for the phone frame and diminishes the crispness of the lifted-coat feedback.",
+   "pictures": [
+    "visual-game70-7-edge-clip-phone.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Pile 1 completion screen (laptop 1280x800)",
+   "line": null,
+   "title": "Pile-cleared reward card sits stranded in the bottom-right corner on laptop",
+   "scenario": "Clear all coats in Pile 1 on laptop (1280x800) and wait ~4 seconds for the completion card ('First Ones Home: all home' with the brass button and 'Next pile'). On laptop the card is tucked into the bottom-right corner while the left two-thirds of the empty quilt remain bare, whereas on phone it is cleanly centred. While bottom-right placement avoids covering guests on the final crowd ending, on a normal cleared bed it makes the victory moment feel lopsided.",
+   "pictures": [
+    "visual-game70-8-cleared-laptop.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Pile 2 gameplay — pocket note indicator (phone 390x844)",
+   "line": null,
+   "title": "Folded pocket note on a coat is very small and easy to miss",
+   "scenario": "Clear Pile 1 and advance to Pile 2 ('The Neighbors') on phone (390x844). Look at the bottom-middle yellow coat with the green Kitchen check lining: a tiny white folded paper note sticks out of its right edge (~12px wide) right beside the white squares of the lining and light quilt. Older eyes can easily overlook it completely during play.",
+   "pictures": [
+    "visual-game70-9-pocket-note-phone.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Opening self-playing screen (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "No visible game title on the opening self-playing screen",
+   "scenario": "Load the game fresh on phone or laptop and watch the attract mode play itself. Nowhere on the opening screen (or inside the Book) does the title 'The Coats Are on the Bed' appear. Jumping straight onto the bed is calm and inviting, but a soft, unobtrusive title that fades out on first tap would give the opening moment a finished storybook frame.",
+   "pictures": [
+    "visual-game70-1-doorway-phone.png",
+    "visual-game70-2-doorway-laptop.png"
+   ]
+  }
+ ]
+}

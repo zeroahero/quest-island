@@ -1,0 +1,55 @@
+{
+ "reviewer": "code-game70",
+ "summary": "Read all 748 lines of game/index.html (both the SIM rules section and the rendering, audio, save, and input layers) and files/HANDOFF.md; did not read tools/look.py or the screenshots in pictures/.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 135,
+   "title": "A non-coat item can keep a caught scarf, crashing rendering and bricking the saved pile",
+   "scenario": "In deal() (line 131), when placing a single non-coat item (hat, dog, glove, or umbrella), if every currently free slot is involved in a scarf tie the fallback `|| f[0]` assigns `s.k = s.s = k` to a slot that has `s.tie != null`. The cleanup loop on line 135 checks `b.k !== 'c'` but never checks `s.k !== 'c'`. When the pile is drawn, drawCoats() calls scarf() (line 679), which evaluates `SH[A.s].top + 14`; because non-coat items are only in `outline` and not in `SH`, `SH[A.s]` is undefined and throws a TypeError every animation frame (reproduced on Pile 27 at aspect ratio 0.72, seed 26787, where item 15 is `{k:'hat', s:'hat', tie:28}`). Because begin() already called save() and goodPile() accepts the pile, reloading restores the same broken pile and crashes again."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 534,
+   "title": "Damaged localStorage saves can crash startup instead of falling back cleanly",
+   "scenario": "load() (line 534) relies on good(s) (line 533), which only checks truthiness of `s.best`, `s.lin`, and `s.pk`—if `s.lin` is a truthy primitive like a string, `delete s.lin[l]` throws a TypeError in strict mode. In addition, load() validates `s.cur.P` with goodPile() but never validates `s.cur.p` or `s.cur.party` (or `p.hist` entry IDs); a damaged save with an out-of-range `s.cur.p` (or `s.cur.p < 0` with an invalid `party`) causes wake() -> begin() -> wanted() to index `PARTY[...]` as undefined and crash on load."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 728,
+   "title": "A vertical swipe or pointercancel during the opening demo ends the demo, starts audio, and saves to localStorage",
+   "scenario": "While the game is playing itself in demo mode, if a new player puts a finger down to swipe up or down in the feed, the pointerdown handler (line 728) immediately calls sound() and demoEnd() before pointermove (line 729) or pointercancel (line 730) can cancel the gesture. demoEnd() (line 715) sets `demo = false` and calls save(), writing the partially-demoed Pile 0 into `S.cur` in localStorage and starting the band audio. When the swipe or pointercancel fires, calloff() only cancels the coat press; the demo does not resume, audio stays on, and reloading later skips the demo and loads that half-cleared pile."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 739,
+   "title": "Keyboard Enter/Space triggers a previously focused toolbar button instead of the coat highlighted by Arrow keys",
+   "scenario": "After activating any toolbar button (#book, #undo, #lamp, #shake, or #mute) by click or keyboard, `document.activeElement` stays on that `<button>` (`onB === true`, line 734). Pressing Arrow keys (line 738) moves the white keyboard focus ring across coats on the bed without blurring the button. When the player then presses Enter or Space to pick up the highlighted coat, line 739 is skipped because of `&& !onB`, and the browser activates the focused toolbar button again (e.g., spending another lamp hint, shaking the bed, or opening the book)."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 575,
+   "title": "Taking a single item while a coat is lifted lets the cat hop onto the lifted coat, causing the next match to fail silently",
+   "scenario": "On a cat party (Parties 8 and 10), if the player lifts a coat Y (`ups = [Y]`) and then taps a single non-coat item (hat, glove, dog, or umbrella), press() (line 575) sets `hold.kind = 'one'` without clearing `ups`. On release, single() calls take(P, [c.id]); if no moves remain with the cat on its old coat, catMoves() can place `P.cat = Y.id` on the already-lifted coat. When the player then taps Y's partner to complete the pair, goHome() calls take(P, [Y, Y2]), which returns null because `free(P, Y)` is now false, and both coats silently drop back to the bed with no sound or feedback."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 603,
+   "title": "Keyboard Undo and coat taps still fire during Pile 79's fade-out to the ending",
+   "scenario": "On Pile 79, after all guest coats are cleared, step() (line 669) sets `clearT = null` without calling buttons(), leaving `#undo` visually disabled while doUndo() (line 603) is unblocked via the Z/U keys. After tapping the player's own coat twice in mine() (line 633), `walk = T` starts the 1.6-second fade to goOut(). Neither doUndo() nor press() (line 570) checks `walk`, so pressing Z/U during the fade puts the last pair back on the bed and decrements `S.gone` right before goOut() displays the total coat count, and tapping the coat again resets `walk = T` and replays the clear chime."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 623,
+   "title": "The final pocket note on Pile 79 is never displayed when the pile is completed",
+   "scenario": "Pile 79 (`79 % 2 === 1`) places the 40th and final pocket note (\"To whoever sorts the coats: it was you. Every time. Come outside. N. and V.\") on a coat and marks `S.pk[79] = 1` when its pair is taken (line 592). Unlike the other 39 pocket keepsakes shown on the end card by showEnd() (line 627), showEnd() returns early on line 623 (`if (p === 79) return;`), and neither mine() nor speakOut() shows the note, so players miss the ending of the pocket story unless they later inspect Pockets page 10 in the book."
+  }
+ ]
+}
