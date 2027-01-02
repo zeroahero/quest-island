@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # Two Spoons Make a Ladle (game-74)
 
@@ -19,6 +19,7 @@ Put two alike together and refill Grandma's house.
 - 234 swipes up and down with real touches over play, the book and a finished room: none changed anything. 25 reloads at odd moments: nothing lost.
 - In a local copy of the feed, `tests/every.mjs` (all seven cases) and `tests/show.mjs` passed with the own files below.
 - Gemini, round 1 (two players and a reader of the code): 21 findings. 20 were fixed, among them a drawer that lost things after a reload, a hold that could not be taken back by a swipe, and shapes that piled up in the rooms. One was left: the empty green cupboard low on a phone is the place Claude's own box covers.
+- Gemini, round 2: the fixes from round 1 hold; 9 smaller findings. 7 were fixed, among them a button that gave a thing away while it looked as if it kept it, and the rooms were spread out once more. Two were left: the Book and Sound buttons sit lower on a small phone because the feed keeps the top free, and a swipe that begins during the demonstration ends it. Gemini has not seen these last fixes.
 - After that: the whole game again by bots at 390x844 and 1366x768, to the ending and two houses on, and all the tests above again.
 - Nobody has played it on a real phone or listened to its sound yet.
 
