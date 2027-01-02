@@ -1,0 +1,25 @@
+This is the second round on Two Spoons Make a Ladle. You found four things last time. What was done:
+
+1. Reloading removed things from the drawer. Fixed: the drawer comes back exactly as it was left.
+2. A saved game opened on the demonstration, and the first tap went through to the shelves. Fixed on this page: once anything has been put together there is no demonstration, and the press that ends it does nothing else.
+3. The counts in the drawer ran into the next picture. Fixed: each kind has a place of its own, with its number on a dark tag.
+4. A phone had no sign of the whole house and the guests. The book now says how many are coming on its page Who's coming, and how many rooms are full on its last page.
+
+Holding the drawer also changed: a hold that turns into an upward or downward stroke, or that the phone takes away, puts back everything it poured out.
+
+Check each of these yourself, with the steps you gave. Then look for anything these changes broke. Then go on to what you did not reach last time: the later rooms. To get there quickly, run this in the page's console and reload, with one of the lines below as the text:
+
+    localStorage.setItem('two-spoons-make-a-ladle-1', TEXT)
+
+The start of room 4 (the bedroom):
+    "{\"v\":1,\"r\":1609437099,\"room\":3,\"put\":[],\"op\":[0,1,2,3],\"bag\":[32,32,32,32,32,51,51,51,51,51,91,91,53,42],\"fill\":14,\"sh\":[{\"k\":51,\"u\":262},{\"k\":21,\"u\":231},null,null,{\"k\":94,\"u\":266},null,{\"k\":14,\"u\":277},null,null,null,null,null],\"n\":10,\"uid\":294,\"wish\":8,\"vis\":[],\"in\":[0,1,2,3,4],\"seen\":{\"1\":1,\"2\":1,\"3\":1,\"4\":1,\"5\":1,\"11\":1,\"12\":1,\"13\":1,\"14\":1,\"15\":1,\"16\":1,\"17\":1,\"21\":1,\"22\":1,\"23\":1,\"24\":1,\"31\":1,\"32\":1,\"33\":1,\"34\":1,\"35\":1,\"41\":1,\"42\":1,\"43\":1,\"44\":1,\"45\":1,\"51\":1,\"52\":1,\"53\":1,\"54\":1,\"94\":1,\"95\":1,\"103\":1},\"odd\":{\"2\":1,\"8\":1,\"13\":1,\"19\":1},\"luck\":1,\"asked\":0,\"nxt\":51,\"full\":2,\"fin\":0,\"wants\":0,\"merges\":125,\"best\":3,\"gone\":2,\"did\":{},\"done\":0,\"street\":null,\"pets\":[[2,8],[2,19],[2,2],[2,13]]}"
+
+The start of room 6 (the study), where two guests arrive together:
+    "{\"v\":1,\"r\":-1835811239,\"room\":5,\"put\":[],\"op\":[0,1,2,3],\"bag\":[61,61,61,61,61,81,81,111,111,111,111,111,113,5],\"fill\":14,\"sh\":[null,null,{\"k\":63,\"u\":588},null,null,null,null,null,null,null,null,null],\"n\":11,\"uid\":595,\"wish\":11,\"vis\":[],\"in\":[0,1,2,3,4,5,6,7,8],\"seen\":{\"1\":1,\"2\":1,\"3\":1,\"4\":1,\"5\":1,\"11\":1,\"12\":1,\"13\":1,\"14\":1,\"15\":1,\"16\":1,\"17\":1,\"21\":1,\"22\":1,\"23\":1,\"24\":1,\"25\":1,\"31\":1,\"32\":1,\"33\":1,\"34\":1,\"35\":1,\"36\":1,\"41\":1,\"42\":1,\"43\":1,\"44\":1,\"45\":1,\"51\":1,\"52\":1,\"53\":1,\"54\":1,\"55\":1,\"56\":1,\"61\":1,\"62\":1,\"63\":1,\"64\":1,\"65\":1,\"71\":1,\"72\":1,\"73\":1,\"74\":1,\"75\":1,\"91\":1,\"92\":1,\"93\":1,\"94\":1,\"95\":1,\"102\":1,\"103\":1,\"115\":1},\"odd\":{\"0\":1,\"2\":1,\"8\":2,\"13\":1,\"19\":1},\"luck\":9,\"asked\":0,\"nxt\":81,\"full\":10,\"fin\":0,\"wants\":0,\"merges\":256,\"best\":3,\"gone\":6,\"did\":{},\"done\":0,\"street\":null,\"pets\":[[2,8],[2,19],[2,2],[2,13],[3,8],[4,0]]}"
+
+The start of the last room, before the ending:
+    "{\"v\":1,\"r\":-625173999,\"room\":8,\"put\":[],\"op\":[0,1,2,3],\"bag\":[2,2,2,2,2,53,53,63,63,82,82,55,84],\"fill\":13,\"sh\":[null,null,null,null,null,null,null,null,null,null,null,null],\"n\":12,\"uid\":1039,\"wish\":21,\"vis\":[],\"in\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],\"seen\":{\"1\":1,\"2\":1,\"3\":1,\"4\":1,\"5\":1,\"11\":1,\"12\":1,\"13\":1,\"14\":1,\"15\":1,\"16\":1,\"17\":1,\"21\":1,\"22\":1,\"23\":1,\"24\":1,\"25\":1,\"26\":1,\"31\":1,\"32\":1,\"33\":1,\"34\":1,\"35\":1,\"36\":1,\"37\":1,\"41\":1,\"42\":1,\"43\":1,\"44\":1,\"45\":1,\"46\":1,\"47\":1,\"51\":1,\"52\":1,\"53\":1,\"54\":1,\"55\":1,\"56\":1,\"61\":1,\"62\":1,\"63\":1,\"64\":1,\"65\":1,\"66\":1,\"71\":1,\"72\":1,\"73\":1,\"74\":1,\"75\":1,\"76\":1,\"81\":1,\"82\":1,\"83\":1,\"84\":1,\"85\":1,\"91\":1,\"92\":1,\"93\":1,\"94\":1,\"95\":1,\"96\":1,\"97\":1,\"101\":1,\"102\":1,\"103\":1,\"104\":1,\"105\":1,\"111\":1,\"112\":1,\"113\":1,\"114\":1,\"115\":1,\"116\":1},\"odd\":{\"0\":1,\"2\":1,\"7\":1,\"8\":2,\"9\":1,\"10\":1,\"12\":1,\"13\":1,\"16\":1,\"19\":1},\"luck\":4,\"asked\":0,\"nxt\":2,\"full\":12,\"fin\":0,\"wants\":0,\"merges\":452,\"best\":3,\"gone\":21,\"did\":{},\"done\":0,\"street\":null,\"pets\":[[2,8],[2,19],[2,2],[2,13],[3,8],[4,0],[7,10],[7,16],[7,9],[7,7],[7,12]]}"
+
+If the page writes its own save over it as you leave, set it from a blank page of the same address, or before the page's own script runs.
+
+Play at least one whole room from each, and the last one to the ending and one house beyond it. Report anything that stops, misleads, traps or annoys a player, anything that loses progress, and anything unfair, slow or dull, with exact steps, what you saw, what you expected, and a picture when it helps. Rank them, worst first. Say what is fixed, what is not, and what you did not reach.
