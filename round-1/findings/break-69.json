@@ -1,0 +1,55 @@
+{
+ "reviewer": "break-69",
+ "summary": "Played 14+ streets (Market Street 1-11, Stair Lane 1-3, plus Today's street) as a newcomer on upright phone (390x844) and then stress-tested on both phone and laptop (1280x800), plus a WebKit + reduced-motion smoke test. Tested rapid/mid-animation tapping, multi-touch, long hold, drags, swipes in every direction, reloads mid-move/post-street/on modals/on Today's street, resizing, tab hide/return, keyboard-only play, rude-word attempts, and every button and modal.",
+ "notes": "First-play notes: First thing tried was tapping the 'L' in BOWLS where the animated tutorial hand pointed; something went right immediately on the very first tap (~1 second) as L hopped down to the sidewalk and BOWS lit up. Moments I did not know what to do: (1) On Market Street 6 (CARS / BEADS / STINK), I didn't realize at first that every intermediate sign must be a valid English word, so tapping R in CARS silently did nothing until I learned to insert T first (CARTS -> CATS); (2) When holding two letters on the sidewalk and placing one, the remaining letter was not auto-selected, so my next tap on a sign unexpectedly picked up another letter instead of placing the remaining one; (3) On Market Street 8 (STARING / CLAMP / CART), all three signs had extra letters (A, C, T) and no sign needed them, so I paused wondering where they went until the leftover letters formed CAT and a cat walked out on the sidewalk; (4) On Market Street 10 (TABLETS / GOAL / PANTS), I stalled because GOAL -> GOAT had no obvious common-word intermediate step until I tried removing L and discovered 'GOA' was accepted.\n\nWhat was fun: The googly-eyed letters hopping to the sidewalk, the witty customer speech bubbles for wrong signs (e.g., 'A carat. It's for my rabbit.', 'Two pairs of pants. We can't wait long.'), the surprise CAT walking out on Market Street 8, unlocking Silver letters at 40 wrong signs, and the side-by-side street layout on laptop. Where I grew bored: Never grew bored across 14+ streets; the ramp from 2-shop single moves to 3-shop chains, leftover-letter gags, and 4-shop Today's street kept it fresh. Would I play another street: Yes, definitely!\n\nRules verified OK: No page/console errors or internet requests occurred; swipe up (from letters, sidewalk, selected letters, and bottom edge) never moved anything in the game; rapid/mid-animation tapping, double-tapping Next street, long holds, and simultaneous two-finger taps handled cleanly; solved shops never lock and sidewalk fullness politely says 'We are full. Sorry!', so no street got stuck; rude-word attempts (ARSE, ARS, PIS/PISS) were rejected by the dictionary.\n\nHonestly what I did not try: Tested laptop via look.py's built-in --laptop (1280x800) rather than exact 1366x768; did not test on a physical phone or listen to audio; did not unlock 'Round the corner' A-F or neighborhoods beyond Stair Lane; did not exhaustively search all 171 streets for every possible rude word.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "break-69-1.png",
+   "line": null,
+   "title": "Reloading mid-move on Today's street loses all progress and exits Today's street",
+   "scenario": "Open Streets -> Today's street (PLOT, PAINT, PLUME, STARS) and make several moves (e.g. turn them into POT, PANT, PLUMS, STARE with L and I on the sidewalk, as in break-69-1.png), then reload the page. What happened: Reloading drops you back onto your regular street (Stair Lane 3) instead of Today's street, and reopening Today's street from the Streets map resets it to its initial signs (PLOT, PAINT, PLUME, STARS, as in break-69-2.png) with all in-progress moves lost. (Completing Today's street does persist the checkmark.) Expected: Reloading in the middle of Today's street should keep you on Today's street with all moves intact so nothing you did is lost.",
+   "pictures": [
+    "break-69-1.png",
+    "break-69-2.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "break-69-3.png",
+   "line": null,
+   "title": "Reloading mid-street erases undo history and removes the Take back button",
+   "scenario": "On any regular street (e.g. Stair Lane 2: PLANT, WINGS, CORE), remove a letter (tap N in WINGS -> WIGS, putting N on the sidewalk and showing the 'Take back' button at bottom-left), then reload the page. What happened: The modified signs and sidewalk letter are restored (WIGS + N on sidewalk), but the 'Take back' button is completely gone (break-69-3.png) and keyboard undo (Z, Ctrl+Z, Backspace) does nothing. None of the moves made before reloading can be taken back. Expected: Taking back is free and always works, and nothing you did (including undo history for the current street) may be lost on reload.",
+   "pictures": [
+    "break-69-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Keyboard navigation with Book/Streets modal open",
+   "line": null,
+   "title": "Keyboard focus is not moved into or trapped within the Wrong Signs book and Streets modals",
+   "scenario": "Using only the keyboard on laptop (1280x800), press Tab to focus 'The book of wrong signs' (or 'Streets') and press Enter to open the modal, then press Tab repeatedly. What happened: Focus stays on the covered trigger button behind the dimmed overlay, and subsequent Tab presses cycle through covered background buttons (Sound, Take back, Hint) before reaching the modal's own buttons, allowing covered background controls to be activated while the modal is open. (Escape does close the modal cleanly.) Expected: Opening a modal should move keyboard focus into the modal and keep Tab cycling inside it until closed."
+  },
+  {
+   "severity": "low",
+   "file": "break-69-4.png",
+   "line": null,
+   "title": "Unread badge count on The book of wrong signs resets on reload",
+   "scenario": "Play several streets without opening The book of wrong signs until its red unread badge shows 36, finish a street, and reload the page. What happened: While all 39 discovered wrong signs are safely saved inside the book, the red badge count resets from 36 down to 3 (counting only the newly loaded street, break-69-4.png). Expected: The unread badge count should persist across reloads so it does not look like discovered signs were lost.",
+   "pictures": [
+    "break-69-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "break-69-5.png",
+   "line": null,
+   "title": "Market Street 10 relies on obscure intermediate word GOA with generic fallback text",
+   "scenario": "On Market Street 10 (TABLETS, GOAL, PANTS), try to turn GOAL into GOAT using T from TABLETS and moving L to PANTS -> PLANTS. What happened: There is no common-word intermediate step between GOAL and GOAT; the player has to remove L from GOAL to spell 'GOA', which looks like a non-word and triggers the all-caps generic fallback speech bubble 'GOA, please. I think.' (break-69-5.png). Expected: Intermediate steps on early streets should use recognizable common words (or have a curated witty line rather than the generic fallback).",
+   "pictures": [
+    "break-69-5.png"
+   ]
+  }
+ ]
+}

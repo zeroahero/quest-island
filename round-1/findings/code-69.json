@@ -1,0 +1,70 @@
+{
+ "reviewer": "code-69",
+ "summary": "Read all 1,363 lines of game/index.html, files/README.md, files/HANDOFF.md, and files/check.mjs, and ran check.mjs plus read-only Node benchmarks/dictionary checks on the embedded SIM rules, A* solver, and word/profanity lists.",
+ "notes": "Could not check: real phone touch feel, live browser rendering/FPS on a phone, or how the Web Audio synthesis sounds to an ear. Sound parts: (1) SIM puzzle rules are undirected/reversible so no street can get stuck and all 171 streets plus the 9-letter STARTLING finale pass check.mjs; (2) single save key florist-pants-1 with v:1 handles damaged JSON, invalid board states, and blocked localStorage cleanly via mend() and try/catch; (3) zero network calls, eval, workers, frames, imports, or stopPropagation, and pointercancel/lostpointercapture safely discard touches without acting; (4) single persisted sound switch (#snd / M) and demo-mode gating keep autoplay silent and non-saving; (5) caches (paths, sprites, goods, folk capped at 260, fx, act, log capped at 200) are bounded with no long-session memory growth; (6) all 1,922 LEX words and 538 SAY lines are clean and NASTY/NASTYIN hash filters block common profanities/slurs from refusal echoes (only a few niche/slang terms like KYS, MINGE, SPUNK are missed); (7) pause()/resume() idempotently stop and start RAF once and suspend/resume AudioContext.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 1150,
+   "title": "Two open tabs overwrite and destroy each other's saved progress",
+   "scenario": "In save() (line 1150), localStorage.setItem(KEY, JSON.stringify(M)) writes the tab's stale in-memory M without merging from storage, and there is no window 'storage' event listener. Step by step: player opens Tab A and Tab B (both call load() on startup), solves streets and collects book words in Tab A, then switches to Tab B and hides or closes it — visibilitychange -> pause() -> save() (line 1346) and pagehide -> save() (line 1348) immediately overwrite florist-pants-1 with Tab B's old M. The player loses all streets solved, stars, book entries, finale progress, and paint unlocks earned in Tab A."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 1286,
+   "title": "A* solver wayHome() runs inside the render loop (up to every frame), causing severe frame drops",
+   "scenario": "In draw() (line 1286), while hintOn is shown it re-runs hintOn = good() -> wayHome(G) every 0.3s even though G and sel have not changed (on PIES-STRING-AIRS-BEAD, wayHome takes ~67ms on desktop, ~200ms+ on a phone). Worse, in wantHand() (line 1290), `if(G.b.length&&sel>=0&&!M.seen.sit&&idle>5){const h=hand||good();return !!h&&h.k==='sit'}`: if the player has never deselected a bench letter (!M.seen.sit), takes a letter off a sign (sel >= 0), and pauses 5s to think, good() usually returns {k:'put'}, so wantHand() returns false, draw() clears `hand = null`, and on the very next frame wantHand() invokes wayHome(G) again — running full A* at 60 Hz. The player notices severe stuttering/freezing whenever holding a letter for >5s or viewing a hint on multi-shop streets."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 1351,
+   "title": "Reloading mid-way through Today's street loses progress or drops the daily completion mark",
+   "scenario": "save() (line 1150) stores M.cur = {id, s, b, h} without recording G.today. On reload, home() (line 1351) only restores M.cur if openStreet(st) is true. Because DAILY draws from 'op' streets across quarters 0–8 while Today's street unlocks after 3 streets in quarter 0, reloading on a daily street from a locked quarter fails openStreet(st) and drops the player onto another street, losing their mid-street progress. Even when the daily street is in an unlocked quarter, home() calls enter(st, {cur: c}) without {today: 1}, so G.today is false and finishing it never sets M.day, leaving Today's street unmarked."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 273,
+   "title": "Pre-1970 device clock crashes Today's street",
+   "scenario": "todays(y, m, d) (line 273) computes n = Math.floor(Date.UTC(y, m, d) / 864e5) and returns DAILY[o[n % L]]. If the device clock is set before 1970-01-01, n is negative and JavaScript's n % L is negative, so o[n % L] and todays() return undefined. Clicking Today's street in mapPage calls enter(undefined, {today: 1}) -> begin(undefined, ...), throwing an uncaught TypeError and breaking the game."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 1354,
+   "title": "Calling showStart() twice overwrites kept save with an empty save",
+   "scenario": "showStart() (line 1354) does `kept = M; M = fresh(); demo = true; ...` without guarding `if (demo) return;`. If showStart() is called while demo is already true, kept (the player's real save) is overwritten with the temporary fresh() object. When showEnd() later runs `M = kept; home()`, enter() -> save() writes that empty save to localStorage, wiping the player's progress."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 1334,
+   "title": "Keyboard cursor navigation is silent to screen readers and modal dialogs lack focus management",
+   "scenario": "In keydown (line 1335), moving keyAt with Arrow keys never updates #live (aria-live='polite'), nor do bench selection in touch() or undo in takeBack(), leaving screen-reader users with no spoken feedback on which letter or gap is focused. Additionally, openPanel() (line 1304) shows #sheet (role='dialog', missing aria-modal='true' and aria-label) without moving focus into #card or trapping Tab (Tab still visits background buttons behind the backdrop), and turning pages clears c.textContent = '', destroying the focused button and dropping focus to document.body."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 1150,
+   "title": "Reloading mid-street clears the undo history",
+   "scenario": "save() (line 1150) persists G.s, G.b, and hinted in M.cur, but does not persist G.log. After reloading mid-street, enter() starts with an empty G.log and hides the Undo button, so moves made before the reload cannot be taken back with Undo (though the player can still manually move letters back)."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 1206,
+   "title": "Delayed customer speech timer can throw TypeError after switching to a shorter street",
+   "scenario": "changed(i) (line 1206) schedules `setTimeout(() => { if (G && !won && !paused && wordOf(G.s[i]) === w && !right(G, i)) talk(i, n) }, still ? 50 : 430)`. If the player moves a letter on sign i (e.g. sign 4 on a 5-shop street) and switches via the map to a street with fewer shops within 430ms, G.s[i] is undefined and wordOf(undefined) throws an uncaught TypeError."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 1211,
+   "title": "pause() within 350ms of winning still queues the win fanfare on AudioContext",
+   "scenario": "win() (line 1211) schedules `setTimeout(() => { if (won) SND.win() }, 350)` without checking !paused. If pause() is called within 350ms of solving a street, the timer still fires while paused and schedules 16 oscillators onto the suspended AudioContext, so the win fanfare unexpectedly plays when resume() is called later."
+  }
+ ]
+}

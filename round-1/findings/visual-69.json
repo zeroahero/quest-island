@@ -1,0 +1,94 @@
+{
+ "reviewer": "visual-69",
+ "summary": "Reviewed all eight author-sent staged screenshots (staged-1.png through staged-8.png) plus live screenshots captured on an upright phone (390x844) and laptop (1280x800) across initial play, picking up a letter, hints, solved streets, 2- and 3-shop streets, the Streets map, and the Wrong Signs book.",
+ "notes": "Three changes that would do the most for how the game looks: (1) Anchor the shops higher on a 390x844 phone instead of leaving a tall empty sky at the top, so the bottom ~25% stays empty pavement and Undo, Hint, the held letter, and Next street sit safely above Claude's text box. (2) Fix vertical spacing and speech-bubble placement so 5-shop phone layouts never slice off shopkeepers' heads behind signs, and speech bubbles never cover faces, windows, or point into the wrong shop. (3) Give the Next street button its own clear space away from the star/cat/letter mascots and strengthen the non-color difference between right and wrong signs (e.g., bright glowing bulbs or a distinct solved border) while clarifying the hardest window drawings (pearls, tables, beard).",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "phone 390x844 live play (Market Street 1, 5, 8, 10)",
+   "line": null,
+   "title": "Bottom of upright phone is not kept free; shops and bottom controls sit at the very bottom edge",
+   "scenario": "In live 390x844 phone pictures (visual-69-1.png, visual-69-2.png, visual-69-4.png), the lower third of the screen is filled with the bottom shop and controls rather than empty pavement. On 2-shop streets, ~30% empty sky pushes the shops down to y=765; on 3-shop streets they also reach ~y=765. As a result, the Undo button (bottom-left), the held letter-person (bottom-center), the Hint button (bottom-right, y=776-822), and the 'Next street' button (y=772-828) all sit right against the bottom edge where Claude's text box lies over them. This would block phone players from seeing or tapping Hint, Undo, their held letter, and Next street. Anchor the storefront stack higher (reducing the excess top sky on 2-shop streets and scaling 3-shop streets slightly) so the bottom ~25% of a 390x844 phone remains empty cobblestone pavement, matching staged-1.png through staged-4.png.",
+   "pictures": [
+    "visual-69-1.png",
+    "visual-69-2.png",
+    "visual-69-4.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "staged-3.png (Garden Walk 7, 5-shop phone street)",
+   "line": null,
+   "title": "Shopkeepers' heads are cut off behind the sign boards on 5-shop phone streets",
+   "scenario": "In staged-3.png (visual-69-3.png), across all five stacked shops (SOUP, TABLET, PEARS, PILE, RAY), the shopkeepers stand on the left beneath each sign board and their heads and faces are sliced off behind the bottom border of the sign above them (in PEARS, PILE, and RAY only their chins/necks and arms are visible). This bothers every phone player on 5-shop streets and makes the layout look broken. Scale the shopkeepers down to match the shorter row height on 5-shop streets or give the strip beneath each sign a few more pixels of vertical headroom so every character's full head is clearly visible.",
+   "pictures": [
+    "visual-69-3.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "phone Market Street 1, staged-2.png, staged-3.png, laptop Market Street 1, staged-5.png",
+   "line": null,
+   "title": "Speech bubbles cover shopkeepers, customers, and shop windows, and can point into the wrong shop",
+   "scenario": "In phone Market Street 1 (visual-69-1.png), the speech bubble 'Two pairs of pants. We can't wait long.' sits over the shopkeeper's entire face and the speaker's own forehead and eyes. In staged-2.png (Bridge Street F), 'Who ordered BRED? Not me.' hides the BRED shopkeeper and all three customers from the knees up. In staged-3.png (visual-69-3.png), 'Take one tablet. Or is it a screen?' covers the TABLET shopkeeper/customers and its pointer tail points down into the PEARS sign below. On laptop (staged-5.png, visual-69-5.png, and live Market Street 1), speech bubbles sit directly over the shop window goods (potted plants, beard). This bothers players trying to read window clues or enjoy the characters' expressions. Position speech bubbles in a dedicated clearance band (for example, slightly overlapping the sign margin or above/beside the customers without covering faces or window items) and clamp the tail so it always points to the speaking customer.",
+   "pictures": [
+    "visual-69-1.png",
+    "visual-69-3.png",
+    "visual-69-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "staged-3.png, phone Market Street 10, staged-5.png, staged-2.png",
+   "line": null,
+   "title": "Several window items are hard to recognize at the size shown or are obscured by customers",
+   "scenario": "In staged-3.png (visual-69-3.png, middle shop PEARS -> PEARLS), the window shows three plain white spheres on purple ovals, which read like snowballs, crystal balls, or scoops of ice cream rather than pearls. In phone Market Street 10 (visual-69-4.png, top shop TABLETS -> TABLES), three small tables with cloths and cups overlap so tightly they merge into one confusing bench-like shape. In staged-5.png (visual-69-5.png, left shop BED -> BEARD), the customers standing in front of the window plus the speech bubble hide the lower half of the beard, leaving mostly a bald forehead visible. In staged-2.png (4-shop phone view), the squished wide windows make the three tiny beds in BEADS (BEDS) cramped and the three grey rings in CHAINS (CHAIN) look like plain rings/donuts. This bothers any player trying to deduce the right word from the window alone. Draw pearls as a pearl necklace or inside an open oyster shell, space multiple tables apart cleanly, keep customers clear of the lower half of the window (or raise the beard inside the window), and simplify multi-item drawings on compressed 4-shop windows.",
+   "pictures": [
+    "visual-69-3.png",
+    "visual-69-4.png",
+    "visual-69-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "phone solved Market Street 1, staged-4.png, staged-6.png, laptop solved Market Street 1",
+   "line": null,
+   "title": "Next street button overlaps the celebratory star, cat, and letter-person behind it",
+   "scenario": "When a street is solved (visual-69-2.png on phone, staged-4.png, staged-6.png on laptop), the yellow 'Next street ->' button is placed directly on top of the celebratory characters on the pavement: it cuts off the right side of the smiling star in all solved views, covers the left half of the orange cat in staged-4.png, and covers a golden letter-person in staged-6.png so only its eyes peek over the button's top edge. This looks accidental and cluttered to all players. Reserve a clear horizontal lane for the 'Next street ->' button and place the star, cat, and cheering letters beside or above it without overlap.",
+   "pictures": [
+    "visual-69-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "phone Market Street 1 (picked-L), staged-3.png",
+   "line": null,
+   "title": "Difference between a right sign and a wrong sign is subtle on the sign itself without color",
+   "scenario": "In visual-69-1.png (PANTS wrong vs. BOWS right) and visual-69-3.png (SOUP right vs. TABLET/PEARS/PILE/RAY wrong), the only change on the sign board itself is that the tiny 6-7px bulbs along the top bar switch from dark brown to pale cream. While the smiling customers below also signal a solved shop, those customers can be partly hidden on 4- and 5-shop streets or behind speech bubbles. Colorblind players or anyone scanning a 5-shop street quickly may miss which sign is already right. Make lit bulbs noticeably larger with a bright halo/starburst, or add a clear non-color cue on the sign frame (such as glowing corner flourishes or a brighter double border) when a sign is right.",
+   "pictures": [
+    "visual-69-1.png",
+    "visual-69-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "phone solved Market Street 1, staged-4.png",
+   "line": null,
+   "title": "Floating celebration items above cheering customers clip into the sign board above",
+   "scenario": "In visual-69-2.png (PLANTS shop) and staged-4.png (LAMP shop), the small items floating above the cheering customers' heads (potted plants, tiny lamp) rise up and get clipped by the bottom edge of the shop sign right above them. This is a small polish blemish visible to anyone watching the celebration. Lower the peak height of the floating celebration icons slightly so they stay completely within the wall area beneath the sign.",
+   "pictures": [
+    "visual-69-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "phone Wrong Signs book (cover page)",
+   "line": null,
+   "title": "Letter-style swatch tiles misalign on phone because '40 words' stays on one cramped line while others wrap",
+   "scenario": "In the Wrong Signs book on a 390px phone (visual-69-6.png), the five letter-style swatch buttons in the middle of the card look uneven: '40 words' squeezes onto a single line nearly touching the left and right edges of its box, while '100 words', '180 words', and '280 words' wrap onto two lines, pushing the 'A' icon in 'Gold' and '40 words' lower than the 'A' icons in the other three tiles. This is a minor visual polish issue on phone (on laptop all five stay on one line). Force a consistent two-line layout or align all five 'A' icons to the top of their tiles with comfortable horizontal padding.",
+   "pictures": [
+    "visual-69-6.png"
+   ]
+  }
+ ]
+}
