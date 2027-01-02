@@ -1,0 +1,69 @@
+{
+ "reviewer": "code-game76",
+ "summary": "Read all 663 lines of game/index.html (including SIM, LEVELS, ENDING, rendering, audio, persistence, and input) and ran read-only Node.js checks against all 120 built-in rooms, ENDING, Today's Room dates, and FRESH room templates (all 120 built-in rooms and ENDING have unique, logic-solvable answers). Did not open the game in a live browser, inspect the screenshots in pictures/, or listen to the synthesized audio.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 479,
+   "title": "Fierce fresh rooms (and some Today's Room dates) can hang indefinitely on the furniture-moving screen",
+   "scenario": "attempt(lvl, seed, n) chooses a room template once from r0 = rng(seed) and never varies the template as n increments, while makeSome() (line 481) loops q.n++ at 9 ms per frame with no cap or fallback. In FRESH[2] (Fierce, line 476, requiring score 29-70), template 5 (Q(6,6,[4,0,0,0,0],{vac:1,dogs:2,mirrors:1,fill:.12,mess:4})) fails to reach score >= 29 even after 1,500 attempts (and templates 0-3 had 0/100 hits in testing). Once a player has solved 6 fresh rooms (M.free === 6, or 13, 16, 21, 24), tapping 'Fierce rooms' picks template 5 and hangs indefinitely on 'Somebody is moving the furniture'; returning to Plans and tapping 'Fierce rooms' again reuses the exact same seed because M.free has not incremented, locking out Fierce rooms until a Gentle or Tricky room is solved. Similarly, in FRESH[1] (Tricky, line 475, used by Today's room, requiring score 17-29), dates that pick template 2 (e.g. 2026-5-1) can exceed 300 attempts without finding a room, stalling the loading screen for many seconds."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 535,
+   "title": "Lamp hint gives an untrue reason for Gerald and Half-Pint when forced by a cushion or bowl",
+   "scenario": "In hint(), when a logical deduction places a cat (q.put.length), the wording checks v.t === FAT and v.t === KIT before checking q.g.k (cushion, bowl, or sun). In Home 7 Room 2 ('The Play Rug'), tapping the lamp on an empty room highlights cushion (1,1) in gold and cot (0,1) in red, but says 'This is the only cot where Mrs. Pym can keep an eye on Half-Pint.' That is untrue: both cots (0,0) and (0,1) are open, Mrs. Pym is not placed, and she could see (0,0) from (1,0) or (2,0); the real reason is cushion (1,1) wanting 3 looks. This occurs in 10 built-in rooms for Half-Pint (Home 7 Rooms 2, 4, 5, 6, 8, 9, 10, 12, 15; Home 8 Room 10) and 5 built-in rooms for Gerald (Home 2 Rooms 5, 8, 15; Home 3 Room 5; Home 8 Room 3), where 2 armchairs remain open and a bowl/cushion forces Gerald into one, yet the lamp says 'This is the only chair left for Gerald.'"
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 532,
+   "title": "Lamp hint falsely claims 'Somebody else could use this place better' when no cat can sit there",
+   "scenario": "When a player places a cat wrongly and reason(W_0, S) rejects it without a non-type group (such as why === 'dog', why === 'lines', or g.k === 'type'), hint() falls back to 'Somebody else could use this place better than [cat].' In Home 6 Room 1 ('The Dog'), placing Noodle at (0,1) (which cannot see the dog) and tapping the lamp displays 'Somebody else could use this place better than Noodle,' even though no cat can sit at (0,1). The same untrue text appears when Gerald is placed in a wrong armchair (e.g. Home 6 Room 5 'Kevin's Sofa' at (1,4), or Home 6 Room 10 at (3,4)) or Half-Pint in a wrong cot (e.g. Home 7 Room 7 'The Puppet Corner' at (4,1)), even though nobody else can sit in an armchair or cot, as well as on 538 single-cat wrong placements in cells that stay empty in the solution."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 647,
+   "title": "Keyboard Left/Right navigation on the Plans screen stops working after using keyboard controls in a room",
+   "scenario": "Using arrow keys, Space, or Enter in a room sets keys = true (line 649), and keys is only reset to false on pointerdown (line 642). On the Plans screen (scr === 'plan'), ArrowLeft and ArrowRight are gated by if(!keys) turn(...). After playing a room with the keyboard and pressing Escape to open the Plans screen, ArrowLeft and ArrowRight do nothing at all, preventing keyboard players from turning between homes or reaching Across the Street without clicking with a mouse. (In addition, number keys 1-9 only open rooms 1-9, leaving rooms 10-15 and Across the Street cards unreachable by keyboard.)"
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 530,
+   "title": "Lamp hint points to the wrong door in a 2-door room when two correctly placed cats see each other",
+   "scenario": "In Home 3 Room 11 ('Agnes's Side'), both doors begin in the wrong position (G.open = 0, R.o = 3). If the player places two cats in their correct solution cells (2,1) and (2,4), they see each other vertically through door 1 at (2,2). Tapping the lamp picks k = R.dr.findIndex((_,i) => (G.open^R.o)>>i&1), which returns door 0 at (3,0), circling (3,0) and saying 'Both of them are well placed. It is the door.' Toggling door 0 does not block the sightline between (2,1) and (2,4)."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 529,
+   "title": "Lamp hint in The Box Room circles the immovable pre-placed cats instead of wrong cats",
+   "scenario": "In the last room (ENDING), J.lone (line 499) flags any cat whose unseen peers outnumber its seen peers (bad > warm). If the player places three cats that see each other off the main line—for example at (0,2), (1,2), and (2,2)—each wrong cat has warm = 2 and bad = 2 (excluded from J.lone), while the two fixed, immovable pre-placed cats at (5,6) and (6,5) have warm = 1 and bad = 3 (included in J.lone). Tapping the lamp circles only the two fixed cats at (5,6) and (6,5) and says 'From here the others can't be seen. This time they must be,' without pointing to the three misplaced cats."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 523,
+   "title": "'To the top floor' button on the solved card opens an earlier unsolved room instead",
+   "scenario": "If a player unlocks the top floor with 12 (not all 15) rooms solved in Homes 1-7 and then finishes all 15 rooms of Home 8, leadOn() labels the solved card's button 'To the top floor.' Clicking it runs nextRoom() (line 522), which searches Homes 1-8 for any unsolved room before checking if(endOpen() && !M.end), so the player is taken to an earlier unsolved room (e.g. Home 1 Room 13) instead of The Box Room."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 661,
+   "title": "Initial page load writes to localStorage before the first press",
+   "scenario": "On first load with empty localStorage (had === false), startup calls comeBack() before demoStart(). comeBack() calls roomAt(0, 0) -> begin(...) -> save() (line 488) while demo is still false, immediately writing a save record before the player presses anything. If the player watches the self-playing opening without touching the screen and returns later, load() sees the saved entry (had === true) and skips the opening self-play."
+  },
+  {
+   "severity": "nit",
+   "file": "game/index.html",
+   "line": 503,
+   "title": "Undoing a cat placement in a robot room suppresses the robot's animation and sound on the next placement",
+   "scenario": "In any Home 8 room with a robot (R.va.length > 0), placing a cat updates G.vac = G.cats.length in after() (line 505), but undo() restores G.cats without updating G.vac. When the player next places a cat, G.vac !== G.cats.length is false, so the robot snaps to its next spot without animating or playing its move sound."
+  }
+ ]
+}

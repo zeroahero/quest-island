@@ -1,0 +1,83 @@
+{
+ "reviewer": "visual-game76",
+ "summary": "Reviewed all 8 supplied reference pictures (staged-1.png to staged-8.png) and played/pictured the live game via look.py at phone (390x844) and laptop (1280x800) sizes. Saw the opening showcase screen, Level 1 (start, clash, hint spotlight, solved win card), Level 2 (start), the floorplan map (Chapter 1 unsolved/solved and Chapter 2 locked), and Today's room (empty and with placed/clashing cats); did not see the live finale box screen, later chapters' live rooms (except via supplied staged-2/3/4/5/6/7/8), or 360x640 / 1920x1080 viewports because look.py only supports 390x844 and 1280x800.",
+ "notes": "FIRST-ROOM INVENTORY (staged-1.png — 'THE LANDING', Above the Bakery, 1 of 15, assessed before learning the rules): Background is cream architectural graph paper with faint ghosted blueprint outlines of neighbouring rooms (a suitcase, a 4-burner stove, a desk with paper and cup). Inside the active 2x2 room (thick dark navy border, warm tan parquet/diagonal-tiled floor): (1) Bottom-left: a brown leather suitcase/trunk with two vertical straps and a gold center clasp, with a subtle right drop shadow (reads as standing tall, though only slightly). (2) Top-left: a slender, bristling cream-and-tan striped tabby cat with furious eyes and open fanged mouth, overflowing past the top navy wall (reads as standing tall/puffed up). (3) Top-right: a stout, bristling blue-grey cat with a big white handlebar moustache and two rectangular military medals (red and gold) on its coat, also overflowing past the top wall (reads as standing tall/puffed up). (4) Between the two cats: a red zigzag comic clash bolt with cream outline. (5) Bottom-right: empty tan floor with a faint '+' intersection cross at room center and four grey dots running vertically down the right column. (6) Chrome: top-left circular floorplan icon, top-right speaker icon, bottom-left undo icon, bottom-right lightbulb hint icon, plus grey architectural dimension slash-ticks above and clipped along the left edge. UNCERTAINTIES: At first glance, it was unclear whether the suitcase was tall enough to block sightlines or low enough to see over, what the faint floor dots and '+' cross meant, and why the cats extended over the top wall. LOOKS LIKE: Cats Organized Neatly crossed with inbento and an architectural blueprint puzzle (if naming one game: Cats Organized Neatly).\n\nART DIRECTOR & PLAYER JUDGEMENT: Overall the game looks genuinely finished and has a distinctive, cohesive identity — the coloured-in architect's plan, ghosted neighbouring rooms, expressive cat portraits (especially the solved vignettes like the Brigadier frowning at his framed photo and the finale box in staged-6), and crisp golden cushion feedback make the moments that matter feel special. Cats remain clearly distinguishable even when small in 6x5 rooms on phone thanks to strong silhouettes, coat colours, and accessories (pearls, glasses, medals, spiky mane). Every viewport tested (390x844 and 1280x800) fills the window cleanly without dead corners.\n\nSCREENS SEEN VS NOT SEEN: Seen live at 390x844 and 1280x800: opening showcase ('The Marble Bath'), Level 1 ('The Landing' — start, clash, hint, win), Level 2 ('The Front Room' — start), Floorplan Map (Chapter 1 unsolved & 1-solved, Chapter 2 locked), and Today's room (empty & active with cats/clash). Seen only in supplied staged pictures: Chapter 2+ rooms with doors/mirrors/dogs/vacuum (staged-2, staged-3, staged-4, staged-7, staged-8), mid-progress map (staged-5), and finale box ('Nobody Said Sorry', staged-6). Not seen: 360x640 small phone and 1920x1080 large window (unsupported by look.py's two fixed sizes), and live playback of chapters 2–final.\n\nTOP 3 CHANGES THAT WOULD LIFT THE LOOK THE MOST:\n1. Give the opening screen a clear title ('The Cats Are Not Speaking') and an unmistakable 'Play' button (or clearly frame it as a live title screen rather than an unlabelled solved mid-game room with a missing Next button).\n2. Fix room framing & mask alignment: keep the left architectural dimension line cleanly inside the 390px phone viewport (instead of clipping half-slashes at x=0) and clip the hint spotlight dim mask strictly to the interior floor grid so it never bleeds over the dark navy walls.\n3. Add stronger visual height cues (slightly deeper cast shadows or subtle vertical edge bevels on tall blockers) and tame sprite overflow/thought-bubble placement so tall furniture reads instantaneously and adjacent characters' faces aren't covered in dense rooms.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Opening screen (The Marble Bath)",
+   "line": null,
+   "title": "Opening screen shows a solved mid-game room with no game title and no Play/Start button",
+   "scenario": "Open the game fresh on phone (390x844) or laptop (1280x800) and wait 3 seconds. Across the whole screen — specifically the top-left header ('THE MARBLE BATH / The Judge's House, 9 of 15') and the bottom card ('Philippa sings in here because of the echo. The echo claps.') — the game's title ('The Cats Are Not Speaking') never appears, and there is no 'Play' button or 'Tap to start' prompt. A new player thinks the game loaded a finished Chapter 2 level or froze without a 'Next room' button, with no clear sign that tapping anywhere begins Level 1.",
+   "pictures": [
+    "visual-game76-1.png",
+    "visual-game76-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Active room on phone (390x844)",
+   "line": null,
+   "title": "Left architectural dimension line is clipped off the left edge of the phone screen",
+   "scenario": "Open any room (e.g. Level 1 'The Landing' or 'Today's room') on phone (390x844). Along the far left edge of the picture (x = 0, beside the active room), the vertical dimension ruler line sits off-screen and only clipped right halves of the diagonal slash ticks poke into view. On laptop (1280x800) the full vertical ruler is cleanly visible. On phone, the clipped ticks look like stray edge debris rather than an intentional architect's ruler.",
+   "pictures": [
+    "visual-game76-3.png",
+    "visual-game76-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Hint spotlight overlay",
+   "line": null,
+   "title": "Hint dim mask overlaps the inner half of the dark navy room border unevenly",
+   "scenario": "In Level 1 ('The Landing') on phone (390x844) or laptop (1280x800), tap the lightbulb Hint button in the bottom-right corner. Around the inner perimeter of the dark navy wall border, the translucent light dimming overlay extends halfway into the dark navy walls everywhere except next to the highlighted top-right cell, creating a jagged, stepped grey-vs-navy seam inside the room frame. It makes an otherwise crisp hint overlay look slightly misaligned.",
+   "pictures": [
+    "visual-game76-5.png",
+    "visual-game76-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Dense rooms (The Marble Bath, Today's room, staged-7, staged-8)",
+   "line": null,
+   "title": "Cats, props, and thought bubbles overflow room walls and overlap neighbouring characters or furniture",
+   "scenario": "View 'The Marble Bath' on laptop (visual-game76-2.png) or place clashing cats near the right wall in 'Today's room' on phone (visual-game76-7.png). In visual-game76-2.png, the top-right tabby overflows the right navy wall, the top-middle cat overflows the top wall, the Colonel cat's teddy overlaps the food bowl below, and the red folding screen clips into the right wall. In visual-game76-7.png, the bristling brown cat overflows the right wall and overlaps cushion corners. (Similarly in staged-7 and staged-8, cats/thought bubbles cover neighbouring dogs' faces.) This occasionally obscures expressions and muddies tile boundaries in crowded rooms.",
+   "pictures": [
+    "visual-game76-2.png",
+    "visual-game76-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Today's room on phone (390x844)",
+   "line": null,
+   "title": "Four-cat dock sits cramped within a few pixels of the Undo and Hint buttons on phone",
+   "scenario": "Open the floorplan map and tap 'Today's room' on phone (390x844). At the bottom bar (visual-game76-3.png), the pink 4-cat tray nearly touches the circular Undo button on the left and the Hint lightbulb on the right (only ~3–4 px gap on each side). This feels tight on 390px and risks overlap or accidental Undo/Hint taps on narrower phones or 5-cat rooms.",
+   "pictures": [
+    "visual-game76-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Story / win cards",
+   "line": null,
+   "title": "Orphan single-word line wraps on story cards ('claps.', 'at.')",
+   "scenario": "Open the game on laptop (visual-game76-2.png) or solve Level 1 on phone (visual-game76-8.png). In the bottom card of visual-game76-2.png, 'claps.' sits alone on the second line; in the bottom card of visual-game76-8.png, 'at.' sits alone on the third line. Minor typographic blemish that weakens the crispness of the witty captions.",
+   "pictures": [
+    "visual-game76-2.png",
+    "visual-game76-8.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "The Landing & Today's room",
+   "line": null,
+   "title": "Tall sightline blockers and flat floor pieces have very similar shadow weight",
+   "scenario": "Look at Level 1 ('The Landing', visual-game76-4.png) and 'Today's room' (visual-game76-3.png) before learning the rules. The brown suitcase in the bottom-left of visual-game76-4.png has only a faint cast shadow, making it slightly ambiguous at first glance whether it stands tall enough to block a cat's gaze compared to flat floor cushions, food bowls, and sun patches. Stronger cast shadows or a subtle side-wall thickness on tall blockers would make height read immediately.",
+   "pictures": [
+    "visual-game76-4.png",
+    "visual-game76-3.png"
+   ]
+  }
+ ]
+}

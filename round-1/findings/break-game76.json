@@ -1,0 +1,74 @@
+{
+ "reviewer": "break-game76",
+ "summary": "Played The Cats Are Not Speaking for ~19 minutes on upright phone (390x844) and laptop (1280x800), solving Rooms 1–3 of Above the Bakery, exploring and testing Rooms 4–6 and Today's Room (Across the Street), touring all 6 locked/unlocked homes in the House Menu, and running stress, keyboard, swipe, and leave/return/reload tests. Did not unlock Homes 2–6 (each requires 12 rooms in the prior home), Rooms 7–15 of Above the Bakery, or The Top Floor / Gentle / Tricky / Fierce rooms.",
+ "notes": "### First Three Rooms (Phone, Newcomer Journey)\n- **Initial launch:** Opened unexpectedly on a solved showcase of 'THE MARBLE BATH (The Judge's House, 9 of 15)' with 5 happy cats, no game title, and no 'Play' or 'Tap to start' cue. I was unsure why I was on room 9 of 15; tapping the center of the room dismissed it and jumped to Room 1.\n- **Room 1 (The Landing, 2x2 with 1 suitcase, 2 cats):** Saw 2 grumpy cats in the bottom tray and 3 open floor squares. I assumed I should place the cats in the room, probably separated because of the title. Tapping a cat in the tray gave no visible selection highlight (unsure if it registered), so I tapped top-left and the striped cat appeared with grey sightline dots going right (blocked downward by the suitcase). Placing the Brigadier in top-right made both cats puff up angrily with a red glare bolt between them. At that exact moment the core rule clicked: cats cannot see each other along an unobstructed row or column. Placing them in top-left and bottom-right solved Room 1.\n- **Room 2 (The Front Room, 3x2 with 1 glowing table lamp, 3 cats):** Predicted the lamp at (2,1) would block line of sight just like the suitcase, allowing cats at (1,1), (3,1), and (2,2). That worked immediately—dots from (1,1) went down only, confirming diagonal adjacency is allowed and furniture blocks sight.\n- **Room 3 (The Small Kitchen, 4x4 with stove, table, crate, and 2 sunlit patches, 3 cats):** Unsure at first whether sun patches were mandatory. Placed 3 non-conflicting cats outside the sunbeams; the sun patches outlined in red dashes and the game said 'Everybody has a place. Somebody is not happy yet.' Moving cats into (1,2), (3,1), and (4,4) solved it, confirming every sunlit patch needs a cat.\n- **Rule in my own words (written right after Room 3):** Place every cat from the tray onto an empty floor square so that no two cats can see each other along a straight horizontal or vertical line (same row or column). Walls and furniture block sight, so two cats in the same row or column are fine with an obstacle between them, and diagonals do not matter. Every sunlit patch on the floor must also have a cat sitting in it.\n\n### Lamp Tests (5 Rooms, Stuck + Intentional Mistake)\n1. **Room 3 (The Small Kitchen):**\n   - *Stuck (empty board):* Circled (3,1) with ghost cat: 'Somebody must sit in the sun, and only one place in it is left.' — **True & helpful.**\n   - *Intentional mistake (cats outside sunbeams, Bathmat at (2,1)):* Circled Bathmat and highlighted sun at (3,1): 'With Bathmat here, this patch of sun can't get what it wants.' — **True & helpful.**\n2. **Today's Room (Across the Street):**\n   - *Stuck (empty board, door closed):* Circled door and highlighted '2' cushion at (3,1): 'While this door stands like that, this cushion can't get what it wants.' — **True & helpful.**\n   - *Intentional mistake (door open, Philippa at (3,3), black cat at (2,4) in sun causing red-X food bowl):* Circled Philippa and highlighted the sun patch (which already had the black cat in it!) while dimming the red-X food bowl: 'With Philippa here, this patch of sun can't get what it wants.' — **Technically true** under full constraints (no legal cat can sit in the sun while Philippa is at (3,3)), **but misleading/unhelpful** because a cat is visibly sitting in that sun patch and the active red-X bowl error is ignored.\n3. **Room 4 (The Flour Room):**\n   - *Stuck (empty board):* Circled (1,1) with ghost cat: 'Somebody must sit in the sun, and only one place in it is left.' — **True & helpful.**\n   - *Intentional mistake (Deborah at (2,1) blocking (1,1) sun):* 'With Deborah here, this patch of sun can't get what it wants.' — **True & helpful.**\n4. **Room 5 (The Window Side):**\n   - *Stuck (empty board):* Circled (2,5) with paw print, highlighted bowl at (3,4): 'A cat here would spoil it for this bowl.' — **True & helpful** (blocks both remaining spots seeing the bowl).\n   - *Intentional mistake (Brigadier at (2,5)):* 'With the Brigadier here, this bowl can't get what it wants.' — **True & helpful.**\n5. **Room 6 (The Warm Bathroom):**\n   - *Stuck (empty board):* Circled (1,3) with paw print, highlighted right sun patch: 'A cat here would spoil it for this patch of sun.' — **True & helpful.**\n   - *Intentional mistake (Soot at (1,3)):* 'With Soot here, this patch of sun can't get what it wants.' — **True & helpful.**\n(Also tested lamp via 'h' key on laptop in Room 1: 'With a cat here there would not be room for the others.' — True & helpful.)\n\n### New Element Predictions vs Reality\n- **Table lamp (Room 2):** Predicted solid sight-blocking obstacle. **Right.**\n- **Sunlit window patches (Room 3):** Predicted each sunlit patch requires a cat sitting in it. **Right.**\n- **Numbered cushions (0, 1, 2 in Today's Room):** Predicted solid sight-blocking obstacles counting orthogonally adjacent cats. **Wrong** — cushions do NOT block line of sight, and they count how many cats have unobstructed line of sight to the cushion.\n- **Hinged door (Today's Room):** Predicted tapping opens/closes it to change sightlines. **Mostly right** — swinging it open moves the sight barrier from the doorway to the side edge of the swing cell, though you must tap the swing-arc cell rather than the door bar itself.\n- **Food bowl (Today's Room / Room 5):** Predicted it requires exactly 1 adjacent cat. **Partly right** — it requires exactly 1 cat with unobstructed line of sight to it (showing a red X if 2 cats see it, even from across the room through cushions).\n- **Water puddle (Room 4):** Predicted cats cannot sit on it. **Right** (tapping it refuses placement).\n- **Slippers & ball of yarn (Room 5):** Predicted decorative floor clutter (maybe sit-able). **Wrong** — cats cannot sit on either slippers or yarn.\n\n### Feed/Swipe, Laptop, Persistence & Progress\n- **Swipe up/down feed check:** Nothing in the game requires an up or down swipe. Placement, removal (paw marks), doors, menu navigation (< and >), and Across the Street all work via taps/clicks with no vertical scrolling.\n- **Laptop & keyboard:** Layout scales cleanly at 1280x800; arrow keys move a red focus cursor, Enter places/removes, Z undoes, H triggers the lamp, Escape dismisses the lamp.\n- **Leave / return / reload / replay:** Leaving and returning, and full page reload, preserved all placed cats and door state in Today's Room. Replaying an already-solved room starts fresh without losing its solved count in the House Menu. Locked rooms and locked homes cleanly ignore taps.\n- **Progress & time:** Played ~19 minutes (12:09–12:28). Solved Rooms 1–3, tested Rooms 4–6 and Today's Room, and browsed all 6 homes plus Across the Street. Did not reach Rooms 7–15 of Above the Bakery, Homes 2–6 (locked behind 12 solves per home), or the post-home modes in Across the Street.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "House Menu (phone, locked homes 2–6)",
+   "line": null,
+   "title": "Locked-home unlock subtitle overlaps both '<' and '>' arrows on phone",
+   "scenario": "1. Open the game on phone (390x844), tap to enter Room 1, then tap the top-left floorplan icon to open the House Menu.\n2. Tap the top-right '>' arrow to view The Judge's House (or any locked home 2–6).\nWhat I saw: The subtitle 'Opens with 12 more in the home before' is wider than the gap between the '<' and '>' buttons and visibly overlaps the circular borders of both buttons.\nWhat I expected: The subtitle should fit cleanly between the '<' and '>' arrows without overlapping either button.",
+   "pictures": [
+    "break-game76-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Initial launch / attract screen",
+   "line": null,
+   "title": "Game opens on a solved Room 9 of Home 2 with no game title or 'Tap to play' cue",
+   "scenario": "1. Launch the game fresh on phone (390x844) or laptop (1280x800).\nWhat I saw: The game opens on a solved room labeled 'THE MARBLE BATH / The Judge's House, 9 of 15' with 5 happy cats and a bottom story card, with no game title ('The Cats Are Not Speaking'), no Play button, and no prompt to tap. Tapping the top-left floorplan menu icon on this screen also jumps straight into Room 1 rather than opening the menu.\nWhat I expected: Either open directly into Room 1, or clearly present the opening view as a title/preview screen with the game title and an explicit Play / Tap to begin cue.",
+   "pictures": [
+    "break-game76-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Today's Room (lamp with intentional mistake)",
+   "line": null,
+   "title": "Lamp highlights an already-satisfied sun patch while dimming an active red-X food bowl error",
+   "scenario": "1. Open Menu -> Today's Room.\n2. Tap (3,2) to open the door, place Philippa at (3,3), and place the black cat at (2,4) inside the sun patch (which causes the food bowl at (2,3) to show a red X).\n3. Tap the bottom-right lamp button.\nWhat I saw: The lamp circles Philippa at (3,3), highlights the sun patch (which visibly already contains the black cat and has a golden satisfied border), dims the red-X food bowl, and says 'With Philippa here, this patch of sun can't get what it wants.'\nWhat I expected: Even though no legal placement can satisfy both the bowl, cushion, and sun with Philippa at (3,3), the lamp should flag the active violation (the red-X food bowl) first rather than claiming an occupied sun patch cannot be satisfied.",
+   "pictures": [
+    "break-game76-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Today's Room (hinged door)",
+   "line": null,
+   "title": "Tapping directly on a closed door bar places a cat in the adjacent square instead of opening the door",
+   "scenario": "1. Open Today's Room on phone (390x844).\n2. Tap directly on the yellow horizontal door bar on the wall between (3,2) and (3,3) (around x=195, y=361).\nWhat I saw: The door stayed closed and a cat was placed in cell (3,3) below the wall. Toggling the door only worked when tapping inside the empty swing-arc cell (3,2) above the door.\nWhat I expected: Tapping directly on the door bar itself should open or close the door instead of placing a cat in the neighboring cell.",
+   "pictures": [
+    "break-game76-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Room 1 (The Landing) — cat tray",
+   "line": null,
+   "title": "Tapping a cat in the bottom tray gives no visible selection feedback",
+   "scenario": "1. Enter Room 1 on phone (390x844) or laptop (1280x800).\n2. Tap either cat in the bottom tray (e.g., x=135, y=790 on phone).\nWhat I saw: The tray looks completely unchanged—no outline, lift, or highlight indicates the cat was selected, leaving a new player unsure whether tapping the tray did anything.\nWhat I expected: Tapping a cat in the tray should show a clear selection highlight (or gently bounce/lift), making it obvious which cat will be placed next.",
+   "pictures": [
+    "break-game76-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Room 1 (The Landing) — accessibility live text",
+   "line": null,
+   "title": "Screen live-text announcement stays stuck on 'The Marble Bath. 5 cats.' after entering Room 1",
+   "scenario": "1. Launch the game fresh on phone or laptop and inspect screen text via accessibility/live region ('The Marble Bath. 5 cats.').\n2. Tap the canvas to enter Room 1 (The Landing, 2 cats) and inspect screen text again.\nWhat I saw: The live text remained 'The Marble Bath. 5 cats.' instead of updating to 'The Landing. 2 cats.' (It only updated later upon solving Room 1 and moving to Room 2.)\nWhat I expected: Entering Room 1 from the attract screen should immediately update the accessible room announcement to 'The Landing. 2 cats.'."
+  },
+  {
+   "severity": "nit",
+   "file": "House Menu — solved thumbnails (Rooms 1 and 3)",
+   "line": null,
+   "title": "Solved room thumbnails in the House Menu swap cats into different squares than where the player placed them",
+   "scenario": "1. Solve Room 3 (The Small Kitchen) with Bathmat at (1,2) and the calico cat at (3,1) (or Room 1 with the Brigadier at (1,1) and the striped cat at (2,2)).\n2. Tap the top-left floorplan icon to open the House Menu and look at the solved room thumbnail.\nWhat I saw: The thumbnail displays the cats swapped compared to the player's actual placement (calico at (1,2) and Bathmat at (3,1) in Room 3; striped cat at (1,1) and Brigadier at (2,2) in Room 1).\nWhat I expected: The thumbnail should preserve the exact cat-to-square positions from the player's solution.",
+   "pictures": [
+    "break-game76-6.png"
+   ]
+  }
+ ]
+}
