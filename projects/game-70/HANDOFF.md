@@ -2,7 +2,7 @@ NOT READY
 
 # The Coats Are on the Bed (game-70)
 
-A calm matching game. A party, all the coats in one pile on the bed. Two with the same lining belong together. Finished to its ending; waiting for its review.
+A calm matching game. A party, all the coats in one pile on the bed. Two with the same lining belong together. Finished to its ending. Reviewed once; what was found is mended and is being looked at again.
 
 ## Run it and test it
 - Open `projects/game-70/game/index.html`. Nothing comes from the internet.
@@ -20,6 +20,10 @@ A calm matching game. A party, all the coats in one pile on the bed. Two with th
 - In a copy of the feed: its own tests at four sizes, "plays itself" on phone and desk, and 48 real swipes up at 390 x 844 and 360 x 640 (in play, with a coat lifted, with coats flying, in every page of the book, on the card at the end). All left at once, and everything stood as it was.
 - Pictures looked at: 360 x 640 (also in grey), 390 x 844, 738 x 870, 1280 x 800, 1366 x 768.
 - Not done: no real phone, and nobody has listened to the sound.
+
+- After the first review (20 findings, nearly all real): a pile could break when a hat or glove got a scarf; damaged saves could stop the start; a swipe while it plays itself ended that and saved. These and the smaller ones are mended, each tried in the real page with touches or keys. Then again: every pile by the rules, piles 1 to 15, 25 to 38, 49 to 63 and 71 to 80 with the ending in the real page (390, 360, 1280 and 1366 wide), the feed's own tests at four sizes, "plays itself", and 24 real swipes. No faults.
+- Not seen here: that a button's first tap after a swipe does nothing. It could not be made to happen with real touches, but buttons now act when the finger leaves, without waiting for the browser's click.
+- Left as it is: no title on the first screen. The feed shows the name.
 
 ## How long it is
 About 2,750 coats in 80 piles. At an estimated 1.5 seconds a coat that is about 70 minutes, or about 50 for somebody who opens each party after five piles. Nobody has timed it with people. Somebody who takes pairs without thinking gets stuck once in about one pile in three.
