@@ -760,7 +760,7 @@ T(q){let a=0,aim=0,a0=0,t=0,sv=0,lost=0,fin=0;const N=q.n,Bt=[];for(let i=0;i<N;
    /* our rock */const X=lx(),Y=ly();D(`cpM${X-120*U} ${Y+70*U}C${X-100*U} ${Y+18*U} ${X-46*U} ${Y+10*U} ${X-20*U} ${Y}H${X+20*U}C${X+46*U} ${Y+10*U} ${X+100*U} ${Y+18*U} ${X+120*U} ${Y+70*U}Z`,1.6);at(X-142*U,Y-197*U,U,()=>lighthouse());at(X+44*U,Y+22*U,.62*U,()=>person(folk(S)[1].look,{t:T,mood:.6,arm:'wave',lw:3}));[A,B,P]=p;night(false);},
   get aim(){return aim},draw(){const p=[A,B,P];const y=ly()+U*118;text('Every boat needs a light',w/2,inT+96,BW()-60,16,{f:'bold',halo:6});plate(w/2-BW()/2,y-22,BW(),46);for(let i=0;i<N;i++)at(w/2+(i-(N-1)/2)*min(38,(BW()-30)/N),y+11,.72,()=>{const b=Bt[i];g.globalAlpha=b.st===2?1:.35;D(b.st===3?ART.no:ART.boat,2);g.globalAlpha=1})},
   down(){a0=aim},move(x,dx){aim=max(-1,min(1,a0+dx/(w*.36)));done(5)},up(x,y,d){if(d&&!d.free){aim=max(-1,min(1,(x-lx())/(w*.42)));done(5)}},cancel(){aim=a0},key(s){if(s){aim=max(-1,min(1,aim+s*.16));done(5)}},
-  tick(dt){if(!tut(5)&&t>2.2)return;t+=dt;a+=(aim-a)*(1-Math.exp(-dt*12));let open=0;for(const b of Bt){if(b.st===0){if(t>b.at){b.st=1;SND.toot()}else open++}if(b.st===1){open++;const dir=Math.atan2((bx(b)-lx())/1.3,-(by(b)-10-(ly()-62*U)));b.lit=abs(dir-a*1.02)<.23||b.p>.86;if(b.lit){b.p+=dt*.3;if(b.p>=1){b.st=2;sv++;SND.coin(2);SND.pop()}}else{b.w-=dt;if(b.w<=0){b.st=3;lost++;SND.none()}}}}if(!open&&!fin)fin=.001;if(fin){fin+=dt;if(fin>.9)endAff(sv,R=>R.score===1?'Every boat is in! They brought a chest up from the harbor wall.':R.score>.5?`${sv} of ${N} boats came in. The others are having breakfast in Slightly.`:'Most boats went to Slightly. They say it’s very well lit there.')}},
+  tick(dt){if(!tut(5)&&t>2.2)return;t+=dt;a+=(aim-a)*(1-Math.exp(-dt*12));let open=0;for(const b of Bt){if(b.st===0){if(t>b.at){b.st=1;SND.toot()}else open++}if(b.st===1){open++;const dir=Math.atan2((bx(b)-lx())/1.3,-(by(b)-10-(ly()-62*U)));/* close to the rock the lamp can't look down that far: from there the harbor has them */b.lit=abs(dir-a*1.02)<.23||abs(dir)>1.24||b.p>.86;if(b.lit){b.p+=dt*.3;if(b.p>=1){b.st=2;sv++;SND.coin(2);SND.pop()}}else{b.w-=dt;if(b.w<=0){b.st=3;lost++;SND.none()}}}}if(!open&&!fin)fin=.001;if(fin){fin+=dt;if(fin>.9)endAff(sv,R=>R.score===1?'Every boat is in! They brought a chest up from the harbor wall.':R.score>.5?`${sv} of ${N} boats came in. The others are having breakfast in Slightly.`:'Most boats went to Slightly. They say it’s very well lit there.')}},
   hint(t){const u=sin(t*2);hand(w/2+u*80*U,ly()+60*U,1)}}},
 /* the queen of Slightly buys. The more you ask, the less she smiles */
 H(q){let v=.5,v0=.5,held=0,tr=3,fin=0,deal=0,face=.3,no=0;/* v: how much we ask */const cap=()=>1-q.min,X=()=>w/2,Y=()=>uiY+U*152,TX=i=>w/2-U*150+i*U*300;return{draw(){const m=max(-1,min(1,(cap()-v)*4.2+.12));face+=(m-face)*.12;const k=1.68*U;at(X()+(no?sin(no*26)*7:0),uiY+U*150,k,()=>person(QUEEN,{t:T,mood:fin&&deal?1:face,arm:fin&&deal?'up':0,blink:(T+2)%4<.12,lean:0,lw:2}));at(X()-U*128,uiY+U*96,2.1*U,()=>D(ART[q.good],1.2));text('for',X()-U*128,uiY+U*116,60,15,{f:'italic'});
@@ -824,8 +824,8 @@ begin2();
 /* own.js */
 // Population Forty-One: what the feed needs to know (see shared/page.js). Written by hand: bring.mjs only makes sure the names in own.json's "uses" are still in the game.
 let kept=null,plan=[],busy=null,turn=0;
-/* what comes up while it plays itself, one after the other: requests (S), a new building (B) and the affairs of state, with the vote last. Not the night with the boats: it is long and dark */
-const SHOW='SFSBSGSSWSHSSPSBSV'.split('');
+/* what comes up while it plays itself, one after the other: requests (S), a new building (B) and the affairs of state, with the vote last */
+const SHOW='SFSBSTSGSSWSHSSPSBSV'.split('');
 const showNext=()=>{if(!plan.length)plan=SHOW.slice();const c=plan.shift(),q=c==='S'?null:c==='B'?shop(S):affair(S,c);
  if(q){S.now=q;S.last=q.who;S.think=[];S.heard.fill(0)}else{S.now=null;S.at=PLAN[S.term].lastIndexOf('S')-1}go()};
 /* everything drawn afresh for the country that is in S now. The old page turns over it */
@@ -840,6 +840,10 @@ const showAffair={
  P(b,q){if(b.n<2&&mt-b.t>.7){const a=b.n?b.c+.12:.12,to=b.n?q.w[0]+q.w[1]:q.w[0];if(slide(b,(to-a)*w*.95,1.1))b.c=to}},
  // the line-up: along the row, back to the one it must be, and a finger on them
  W(b,q){if(mt-b.t<(b.n?.55:1.2)||b.end)return;b.t=mt;const g=q.line.indexOf(q.guilty);if(b.n>g){AF.key(0);b.end=1}else{AF.key(1);b.n++}},
+ // the boats: the light stays on the one that came first until the harbor has it
+ T(b,q){const N=q.n,hz=inT+(uiY-inT)*.42,ly=uiY+U*70;b.p=b.p||Array(N).fill(0);b.a=b.a||0;const way=i=>{const p=b.p[i],x=((i*2.4+1.3)%5-2)/2.5*(w*.5-26)*(1-p*.72)*(.8+p*.2),y=hz+10+(ly+16*U-hz)*p*.93;return Math.atan2(x/1.3,-(y-10-(ly-62*U)))};
+  const dt=mt-b.t;b.t=mt;b.a+=(AF.aim-b.a)*(1-Math.exp(-dt*12));let on=-1;for(let i=0;i<N;i++){if(mt<1.1+i*(4.3-min(1.4,S.term*.25))||b.p[i]>=1)continue;const d=way(i);if(abs(d-b.a*1.02)<.17||abs(d)>1.18)b.p[i]+=dt*.28;if(on<0&&abs(d)<1.3)on=i}
+  if(on>=0){AF.down(0,0);AF.move(0,max(-.16,min(.16,(way(on)/1.02-AF.aim)*.6))*w*.36)}},
  // the queen: a bit too much first, then just enough
  H(b,q){if(b.n<2&&mt-b.t>1.1){const to=b.n?1-q.min-.03:min(1,1-q.min+.14),from=b.n?b.c:.5;if(slide(b,(to-from)*(BW()-68),.9))b.c=to}},
  F(b){if(b.n<3&&mt-b.t>.55){b.t=mt;if(!b.k){b.k=1+(Math.random()*3|0)}else if(--b.k){AF.key(1)}else{AF.key(1);AF.key(0);b.n++}}},

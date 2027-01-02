@@ -1,7 +1,7 @@
 // Population Forty-One: what the feed needs to know (see shared/page.js). Written by hand: bring.mjs only makes sure the names in own.json's "uses" are still in the game.
 let kept=null,plan=[],busy=null,turn=0;
-/* what comes up while it plays itself, one after the other: requests (S), a new building (B) and the affairs of state, with the vote last. Not the night with the boats: it is long and dark */
-const SHOW='SFSBSGSSWSHSSPSBSV'.split('');
+/* what comes up while it plays itself, one after the other: requests (S), a new building (B) and the affairs of state, with the vote last */
+const SHOW='SFSBSTSGSSWSHSSPSBSV'.split('');
 const showNext=()=>{if(!plan.length)plan=SHOW.slice();const c=plan.shift(),q=c==='S'?null:c==='B'?shop(S):affair(S,c);
  if(q){S.now=q;S.last=q.who;S.think=[];S.heard.fill(0)}else{S.now=null;S.at=PLAN[S.term].lastIndexOf('S')-1}go()};
 /* everything drawn afresh for the country that is in S now. The old page turns over it */
@@ -16,6 +16,10 @@ const showAffair={
  P(b,q){if(b.n<2&&mt-b.t>.7){const a=b.n?b.c+.12:.12,to=b.n?q.w[0]+q.w[1]:q.w[0];if(slide(b,(to-a)*w*.95,1.1))b.c=to}},
  // the line-up: along the row, back to the one it must be, and a finger on them
  W(b,q){if(mt-b.t<(b.n?.55:1.2)||b.end)return;b.t=mt;const g=q.line.indexOf(q.guilty);if(b.n>g){AF.key(0);b.end=1}else{AF.key(1);b.n++}},
+ // the boats: the light stays on the one that came first until the harbor has it
+ T(b,q){const N=q.n,hz=inT+(uiY-inT)*.42,ly=uiY+U*70;b.p=b.p||Array(N).fill(0);b.a=b.a||0;const way=i=>{const p=b.p[i],x=((i*2.4+1.3)%5-2)/2.5*(w*.5-26)*(1-p*.72)*(.8+p*.2),y=hz+10+(ly+16*U-hz)*p*.93;return Math.atan2(x/1.3,-(y-10-(ly-62*U)))};
+  const dt=mt-b.t;b.t=mt;b.a+=(AF.aim-b.a)*(1-Math.exp(-dt*12));let on=-1;for(let i=0;i<N;i++){if(mt<1.1+i*(4.3-min(1.4,S.term*.25))||b.p[i]>=1)continue;const d=way(i);if(abs(d-b.a*1.02)<.17||abs(d)>1.18)b.p[i]+=dt*.28;if(on<0&&abs(d)<1.3)on=i}
+  if(on>=0){AF.down(0,0);AF.move(0,max(-.16,min(.16,(way(on)/1.02-AF.aim)*.6))*w*.36)}},
  // the queen: a bit too much first, then just enough
  H(b,q){if(b.n<2&&mt-b.t>1.1){const to=b.n?1-q.min-.03:min(1,1-q.min+.14),from=b.n?b.c:.5;if(slide(b,(to-from)*(BW()-68),.9))b.c=to}},
  F(b){if(b.n<3&&mt-b.t>.55){b.t=mt;if(!b.k){b.k=1+(Math.random()*3|0)}else if(--b.k){AF.key(1)}else{AF.key(1);AF.key(0);b.n++}}},

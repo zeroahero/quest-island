@@ -12,7 +12,7 @@ Rule a very small country. The king is out.
 
 Game number 40.
 
-- Made on the branch [`game-40`](https://github.com/zeroahero/quest-island/tree/game-40/projects/game-40), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `711f818`.
+- Made on the branch [`game-40`](https://github.com/zeroahero/quest-island/tree/game-40/projects/game-40), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `d5afc4b`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
 
 [All games](../INDEX.md)
