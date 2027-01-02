@@ -4,11 +4,5 @@
  "about": "Build a grand hotel under a perfect lawn",
  "color": "#0b2c23",
  "card": "The Lawn Must Not Know: a mole builds an art deco hotel under the best-kept lawn in the county. How it is played: hold the earth beside a room to dig, let go when the owner walks overhead, tap roots and stones gently, tap the sack to hide the earth in his flower beds, and choose what each room becomes so that the guests who wait get the room they want.",
- "uses": [
-  "save",
-  "setMute",
-  "opt",
-  "panel",
-  "told"
- ]
+ "uses": ["save", "setMute", "opt", "panel", "told", "S", "start", "step", "next", "close", "buy", "choose", "change", "serve", "flatten", "dump", "bestPlace", "ring", "release", "touchCell", "canDig", "pairsAt", "trouble", "near", "tag", "isRoom", "homes", "sackMax", "cellsOpen", "look", "first", "rowOf", "cellX", "cellY", "FROM", "SPOT", "FAN", "parts", "pops", "later", "GUEST", "COL", "CELLS", "EVE", "DT", "RP", "MO", "still", "info", "cam", "camTo", "shown", "idle", "pickT", "page", "book", "toolSay", "shake", "down", "BASE", "BY", "GY", "VH", "B0", "XL", "k", "VW", "RH", "fitD", "clampCam"]
 }
