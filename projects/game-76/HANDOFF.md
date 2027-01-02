@@ -1,8 +1,8 @@
-NOT READY
+READY
 
 # The Cats Are Not Speaking (game-76)
 
-A logic puzzle: give each cat a place where it sees no other cat. Finished to its ending, 120 rooms. Reviewed once by Gemini (code, looks, a newcomer); what was real is fixed and the fixes wait for their second look.
+A logic puzzle: give each cat a place where it sees no other cat. Finished to its ending, 120 rooms. Reviewed by Gemini: code, looks and a newcomer, then a second look at the fixes to code and looks, which found nothing more. The newcomer did not get a second turn.
 
 ## Run it and test it
 - Open `projects/game-76/game/index.html`. Nothing comes from the internet.
@@ -21,6 +21,7 @@ A logic puzzle: give each cat a place where it sees no other cat. Finished to it
 
 ## First review, and what came of it
 - Real and fixed: fierce fresh rooms could hang for ever on one recipe; the lamp gave untrue reasons for Gerald, Half-Pint, wrongly placed cats and the second of two doors; it blamed cats nobody can move in the last room; arrow keys died in the plans; "To the top floor" could lead elsewhere; the page saved before the first press; the robot jumped after an undo; the opening had no name and no button outside the feed; a door did not answer on its leaf; words touching arrows, clipped ruler, veil over the walls, lone words, faint shadows.
+- On the finished version, a last look at 1280 x 800 and 1920 x 1080: some homes played, every kind of screen seen, the ending included. It fills the window.
 - Left as it is: in the plans a solved room may show its cats in each other's places (who sat where is not kept), and cats lean a little over the walls, which is how they are drawn.
 
 ## How long it is, and how hard
