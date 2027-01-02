@@ -9,13 +9,37 @@
   "s",
   "AREAS",
   "paused",
-  "scene"
+  "scene",
+  "freshG",
+  "enter",
+  "arrive",
+  "GOALS",
+  "INST",
+  "equip",
+  "near",
+  "qTarget",
+  "route",
+  "quest",
+  "inTele",
+  "segd",
+  "derive",
+  "live",
+  "nq",
+  "cardQ",
+  "banT",
+  "inq",
+  "stick",
+  "mem",
+  "btnKey",
+  "coinShow",
+  "satOf",
+  "events"
  ],
  "patches": [
   {
    "find": "t=cam.y-vh*.55,",
-   "put": "t=cam.y-vh*(Page.top+.55*(Page.innerHeight-Page.top-Page.low))/Page.innerHeight,",
-   "why": "the hero stood low, behind the buttons on a small phone. Now in the middle of what can be seen"
+   "put": "t=cam.y-vh*(Page.top+(.55+(s.low=(s.low||0)+((Page.showing?.17:0)-(s.low||0))*.06))*(Page.innerHeight-Page.top-Page.low))/Page.innerHeight,",
+   "why": "the hero stood low, behind the buttons on a small phone. Now in the middle of what can be seen. While the game plays itself they stand a little lower still, clear of the big play button"
   },
   {
    "find": "if(isNew){G.own[i]=0;G.seen[i]=0}",
