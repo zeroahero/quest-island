@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # Five People, One Umbrella (game-72)
 
@@ -34,7 +34,7 @@ This version uses no network. The rules are ready for it:
 - The save key, `v: 1`, the ids of friends, umbrellas and moments, and the order of the streets: saves refer to them.
 - Only slides sideways, holds and taps. No up or down input, no scrolling. Long lists are pages.
 - `cancel` (from `pointercancel`) lets go and does nothing else. In the first 250 ms a touch that goes 8 points up or down is dropped.
-- Coming back, everything stands still (`frozen`) and a sign says "Touch to walk on". The next touch counts: a tap on a friend throws.
+- Coming back, everything stands still (`frozen`) and a sign says "Press to walk on". The next touch counts: a tap on a friend throws.
 - At the water and at the shore the slide starts afresh (`case'boat'` and `case'ashore'` in `heard`), so a walk never turns into a lean.
 - A warning hangs on a string for every bus, goose, gust, hail cloud, sagging awning, wave and bridge. The ring round it is the time left.
 
@@ -83,6 +83,8 @@ With real touches on a page (a thumb is slower than the rules alone), the first 
 ## Who has looked at it
 
 Gemini, round 1 (2 January 2027): one to play and break it, one to look, one to read the code. Fixed from it: a boat that leaned by itself after a walk, the sound button during the opening, walking back onto the water, a cancelled touch that set the street going, a second player who kept running, no visible way to stop, no title, low houses on a tall phone, hints that covered faces, dark wet faces.
+
+Gemini, round 2 (same day): the three checked each fix. Fixed from it: after a river the umbrella could blow back out of reach, the slide hint looked like a tap (now a track with an arrow), the title was off centre on a laptop, the umbrella marker lay on the house, a gap where the stop button hides, and "touch" on a laptop. These last changes were checked here, not by Gemini.
 
 Left as it is, and why:
 
