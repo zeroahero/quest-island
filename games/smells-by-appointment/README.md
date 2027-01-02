@@ -10,7 +10,7 @@ Catch smells in jars. Sell people their memories.
 
 **In it:** 7 quarters of a canal town and one that only shows at low water, 46 smells (14 are blends of two), 24 regulars with three wishes each, 4 rival merchants, 8 festivals, a boat with 11 rooms, an ending, and a sea of changing ports after it.
 
-Game number 33. Place 29 in the feed.
+Game number 33.
 
 - Made on the branch [`game-33`](https://github.com/zeroahero/quest-island/tree/game-33/projects/game-33), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `f16873e`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

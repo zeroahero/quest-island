@@ -10,7 +10,7 @@ Wake seven silent islands with the music you carry.
 
 **In it:** 7 islands, 7 bosses, 14 instruments, 5 stats with 15 perks, 21 creatures, 21 lost notes, an ending, encores and an endless stage.
 
-Game number 6. Place 8 in the feed.
+Game number 6.
 
 - Made on the branch [`game-6`](https://github.com/zeroahero/quest-island/tree/game-6/projects/game-6), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `48463ef`.
 - Written by hand here: `own.json`, `own.js` and `own.css`. The rest is made by [`bring.mjs`](../README.md).

@@ -10,7 +10,7 @@ Bat a loose yawn about among philosophers.
 
 **In it:** 7 halls with a rule each, 18 opponents (all played by the computer) with a weakness each, 32 debates with three olives in every one, a Great Yawn to earn, 7 people (and animals) who walk through, 10 people to be, 16 ideas to carry and to think through, a full hall that never empties, duels, a wall, an ending, odd evenings after it, and 6 colors for the pot.
 
-Game number 51. Place 56 in the feed.
+Game number 51.
 
 - Made on the branch [`game-51`](https://github.com/zeroahero/quest-island/tree/game-51/projects/game-51), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

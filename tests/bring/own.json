@@ -2,7 +2,6 @@
  "from": "game-0",
  "name": "Tap the Lamps",
  "about": "Light them one by one",
- "order": 90,
  "color": "#334455",
  "card": "Tap the Lamps: a made-up game for the tests. The player lights lamps by tapping.",
  "uses": ["save", "S", "key"]

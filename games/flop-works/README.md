@@ -10,7 +10,7 @@ Brave rag dolls test your silly inventions.
 
 **In it:** 8 rooms with their own rules, 32 inventions, 70 test orders, 37 pages in the flop book, 11 volunteers, 17 hats, 6 kinds of visitor, a Grand Demonstration in 5 acts, and jobs without end after it.
 
-Game number 16. Place 18 in the feed.
+Game number 16.
 
 - Made on the branch [`game-16`](https://github.com/zeroahero/quest-island/tree/game-16/projects/game-16), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `1fe8854`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

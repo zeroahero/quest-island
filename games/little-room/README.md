@@ -6,8 +6,6 @@ Pick a door, sit down and talk it over.
 
 <img src="peek.jpg" alt="The little room" width="220">
 
-Place 1 in the feed.
-
 Its code is in [`src/`](../../src), and [how it works](../../THE-LITTLE-ROOM.md) has a page of its own.
 
 [All games](../INDEX.md)

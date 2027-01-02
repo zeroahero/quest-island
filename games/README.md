@@ -1,7 +1,7 @@
 # Adding a game
 
-One folder here is one game. There is no list to change anywhere: `node build.mjs` looks in `games/`, and the feed, the
-favorites, the tests and what Claude is told all come from each folder's `game.json`.
+One folder here is one game. There is no list you have to change: `node build.mjs` looks in `games/`, and the feed, the
+favorites, the tests and what Claude is told all come from each folder's `game.json`. Where a game comes up in the feed is not written in the game: it is in `feed/order.json`, a list of ids. A game that isn't in it comes last.
 
 1. Make a folder, for example `games/bubbles/`.
 2. Put in `game.json`, the page, the style, the code and a peek picture (a JPEG, upright, about 25 KB).
@@ -15,7 +15,6 @@ favorites, the tests and what Claude is told all come from each folder's `game.j
 | --- | --- |
 | `id` | Small letters, numbers and dashes. Never change it: saves use it |
 | `name`, `about` | The name people see, and one short line about it (about 40 letters). Both lie over the picture, bottom left |
-| `order` | Its place in the feed, counting up |
 | `peek` | The picture shown until the game is there |
 | `color` | The color behind the picture |
 | `page`, `style`, `scripts` | The game's HTML (no `<html>` or `<body>`), its CSS (`:host` is the whole screen) and its code, in order |
@@ -75,6 +74,22 @@ Its `env(safe-area-inset-…)` become the space Claude covers, plus the 46 px fo
   A game that draws less sharply on a slow phone must not count those frames: `Page.resting` tells it.
 - Before the first play, and under the names, everything but the picture is hidden by itself.
 - The game can tell that it is here: `document.documentElement.dataset.feed` is then not `undefined`. It should leave out its own title there.
+
+## A game plays itself
+
+Until the first press a game plays itself, so somebody who swipes to it sees at once what it is. Nothing of it counts. `own.js` says how, with `show`. See `games/after-you-duck/own.js`.
+
+| `show` | |
+| --- | --- |
+| `start()` | Put the real save aside (`kept=M;M=fresh()`), then begin a good-looking piece of play. No menu, no title, no card, no "how to play" |
+| `step()` | Twenty times a second: be the player. Steer with the game's own functions and variables. Play well enough to look good and never lose. When a run ends, or any card or menu comes up, begin again at once |
+| `end()` | The first press. Let go of everything that was held and put the real save back. Somebody new goes on from the picture on screen, with points and prizes at nothing and a few safe seconds. Anybody who played before is back where they left off, as the game does when it opens |
+
+- What the game saves meanwhile goes into a drawer that is thrown away, and it makes no sound: `shared/page.js` sees to both. What it keeps in variables is yours to put back: copy whatever `start()` changes.
+- `Page.showing` is true meanwhile. With "reduce motion" on the device a game stands still, as before.
+- Something nice happens within 3 seconds, and again every few seconds. It never repeats the same five seconds over and over.
+- Names that `show` uses from the game go into `uses` in `own.json`, so that `bring.mjs` notices when one is gone.
+- After a change: `node games/own.mjs wet-paint`, then `SHOTS=/some/folder node tests/show.mjs wet-paint` and look at the pictures. `LONG=60` watches it for a minute.
 
 ## Rules
 

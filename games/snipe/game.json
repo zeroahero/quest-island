@@ -1,7 +1,6 @@
 {
   "id": "snipe",
   "name": "Snipe the Animals",
-  "order": 2,
   "about": "Aim, let go, and see what hatches",
   "peek": "peek.jpg",
   "color": "#1f979c",

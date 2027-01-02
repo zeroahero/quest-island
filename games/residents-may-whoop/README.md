@@ -10,7 +10,7 @@ Build the roller coaster while you ride it.
 
 **In it:** 32 nights in 7 parts of a garden, 22 pieces of track, 18 residents, 12 small rides, 7 cars, an ending and open nights after it.
 
-Game number 49. Place 53 in the feed.
+Game number 49.
 
 - Made on the branch [`game-49`](https://github.com/zeroahero/quest-island/tree/game-49/projects/game-49), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `2c1a342`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

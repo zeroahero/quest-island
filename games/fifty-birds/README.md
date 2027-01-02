@@ -10,7 +10,7 @@ Musical chairs in a jazz club for birds.
 
 **In it:** 30 evenings in 8 clubs with rules of their own, 14 birds, 15 hats (8 of them won with dares), a band of 9, 10 regulars, 3 small games in the breaks, a dare for each evening, 24 photographs to be in, an ending, and shuffled evenings after it.
 
-Game number 44. Place 39 in the feed.
+Game number 44.
 
 - Made on the branch [`game-44`](https://github.com/zeroahero/quest-island/tree/game-44/projects/game-44), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

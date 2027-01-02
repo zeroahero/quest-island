@@ -10,7 +10,7 @@ Be somebody's reflexes for one ordinary day.
 
 **In it:** 91 small emergencies with 3 forms each, 8 large ones, 8 parts of the day on two sides of the card, 6 other people, 48 stars, 24 things for the pocket, an ending, and a Tuesday that is new each time.
 
-Game number 52. Place 43 in the feed.
+Game number 52.
 
 - Made on the branch [`game-52`](https://github.com/zeroahero/quest-island/tree/game-52/projects/game-52), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `e1a4942`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

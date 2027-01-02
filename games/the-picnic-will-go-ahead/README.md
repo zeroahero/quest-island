@@ -10,7 +10,7 @@ One blanket, one trifle, all the weather.
 
 **In it:** 32 picnics in 8 places, 22 kinds of weather with a fair sign before each, 40 meetings between them to find for the book, 8 guests of whom four come along, 24 things for the basket, a dare for every picnic, an ending, and weather without end after it.
 
-Game number 50. Place 54 in the feed.
+Game number 50.
 
 - Made on the branch [`game-50`](https://github.com/zeroahero/quest-island/tree/game-50/projects/game-50), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `d26f550`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

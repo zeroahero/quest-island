@@ -10,7 +10,7 @@ Blow glass that keeps what you breathe.
 
 **In it:** 41 orders from 14 customers who come back, 8 benches with one new thing each (tongs, a hot rod for handles, a colour pot, pincers that twist, glass in glass, a mould, sand that sings, a second breath), 12 kinds of sand that behave differently, 40 other uses for a glass that came out as something else, a shelf by a window with the light of the real time of day, free blowing, a dark lighthouse that needs eight rings, an ending, and strange orders without end after it.
 
-Game number 54. Place 48 in the feed.
+Game number 54.
 
 - Made on the branch [`game-54`](https://github.com/zeroahero/quest-island/tree/game-54/projects/game-54), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `edbf8f2`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

@@ -10,7 +10,7 @@ Toy duels in the attic at night.
 
 **In it:** 14 rivals and pairs with habits to read, 5 big toys with rules of their own, 12 places, 27 things to carry with 18 changes to fit, 24 dares, 16 hats and 15 paints, duels of two against two, an ending, and a night ladder after it.
 
-Game number 17. Place 19 in the feed.
+Game number 17.
 
 - Made on the branch [`game-17`](https://github.com/zeroahero/quest-island/tree/game-17/projects/game-17), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `8e7a223`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
