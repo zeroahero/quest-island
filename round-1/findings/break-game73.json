@@ -1,0 +1,66 @@
+{
+ "reviewer": "break-game73",
+ "summary": "Played The Glacier Is Running Late on upright phone (Chromium, WebKit, and reduced motion) and laptop (1280x800), including newcomer play, a 3-minute idle watch, vertical-swipe feed tests, keyboard navigation, leave/return, reload, and reset. Reached multiple houses (Net Loft, Left Boot Room, Lost and Found), villager choices, and ~15% across the first region ('The high valley'); did not reach the five undecided regions or 'The sea', nor all 60 items, 25 people, and 30 houses.",
+ "notes": "Ordered first-play notes (phone, newcomer): (1) On opening, I saw a quilted snowy village atop a blue glacier with a pointing hand aimed at a round stitched button with an orange X, plus a caption ('An anchor. That would explain the speed.') and top buttons for a book, a progress bar to the sea, and sound. I immediately thought I was meant to tap the stitched buttons on the ice. (2) Tapping a button cracked the glacier, popped frozen objects up onto the purple village platform, and stitched the crack closed; a new green building ('The Net Loft') appeared, and a signpost with an arrow slowly scrolled across the hills, showing the whole village was drifting rightward. (3) I was briefly unsure whether the frozen items themselves (like the phone booth or bathtub) were tappable—tapping the phone booth did nothing—and unsure what the orange-bordered sign in the village meant until I tapped it and read 'It is going to be the Left Boot Room. 1 more thing. What there is most of decides.' I was also briefly unsure why tapping a newly appearing button spot did nothing until its spawn animation finished. (4) I first felt I had done well when the Left Boot Room actually built itself onto the village skyline with a big boot on the roof, new items logged into 'The book' (Found / People / Houses / The way), and a bouncing yellow '?' button appeared letting me choose who moved into the village. 3-minute idle observation: Leaving the phone completely untouched for 3 full minutes, the glacier kept gliding calmly along by itself—new objects surfaced ('A bathtub. Still warm, somehow.'), villagers threw snowballs, 'Lost and Found' built itself atop the clock-tower house, geese and goats passed across the hills, Captain Frobb woke up from the ice, and an unanswered villager question eventually cycled to a new bathtub question. Yes, I would have looked up—the gentle motion, occasional bright yellow '?' badge, and dry one-line captions naturally draw a glance without ever feeling urgent or stressful. Calmness and readability for older eyes: Very calm pacing, clean contrast, generous button sizes (46x46+ and large choice cards), clear typography, and reduced-motion mode works smoothly. How far reached / not reached: Built several houses, answered multiple villager/event questions, and advanced partway through 'The high valley' on both phone and laptop; did not reach the 2nd–6th regions ('Not decided') or 'The sea', nor complete the 60 Found / 25 People / 30 Houses collections.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Main glacier and village screen (iPhone / WebKit)",
+   "line": null,
+   "title": "Vertical swipes up or down on iPhone WebKit trigger glacier buttons and the village sign",
+   "scenario": "Steps: Open the game on an upright phone using WebKit (--phone --webkit, 390x844) and wait 2 seconds. Perform a 215 px vertical swipe up starting on the orange-bordered village sign (swipe:270,365,270,150). Then perform a 254 px vertical swipe down starting on the upper-right stitched glacier button (swipe:273,446,273,700), or a 302 px vertical swipe up starting on the lower glacier button (swipe:213,602,213,300). What I saw: On WebKit, swiping up from the village sign immediately triggered the sign and showed 'It is going to be the Bell House. 1 more thing. What there is most of decides.' Swiping down or up from a glacier button immediately popped the button, cracked the ice, and unearthed objects into the village. (On Chromium --phone, the same vertical swipes did nothing.) What I expected: Because a vertical swipe up or down in the host feed always means 'next game', vertical strokes on a phone (including iPhone WebKit) must never trigger any in-game interaction regardless of where the stroke starts.",
+   "pictures": [
+    "break-game73-1.png",
+    "break-game73-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Top bar buttons (laptop keyboard)",
+   "line": null,
+   "title": "Pressing Enter on focused top-bar buttons does not activate them and instead triggers the glacier",
+   "scenario": "Steps: Open the game on a laptop (--laptop, 1280x800). Press Tab once so 'The book' button (@1) shows its orange keyboard focus ring (or Tab three times to focus 'Sound is on' @3). Press Enter. What I saw: The focused top-bar button did not activate ('The book' did not open; 'Sound is on' did not toggle). Instead, pressing Enter popped a button on the glacier canvas behind it. (By contrast, pressing Space did open 'The book', and pressing Escape from the main screen unexpectedly opened 'The book'.) What I expected: Pressing Enter while a UI button has keyboard focus should activate that focused button rather than firing a glacier action behind it.",
+   "pictures": [
+    "break-game73-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "The book modal (laptop keyboard)",
+   "line": null,
+   "title": "Opening The book does not move or trap keyboard focus, allowing Tab and Enter to operate covered buttons behind the veil",
+   "scenario": "Steps: On a laptop (--laptop, 1280x800), click 'The book' (383,30) to open the Book modal. Press Tab twice, then press Enter. What I saw: Focus stayed on the covered top-bar buttons behind the modal veil; Tab twice focused the covered 'Sound is on' button (@3), and pressing Enter toggled it to 'Sound is off' while the Book modal remained open and untouched. What I expected: Opening the modal should move keyboard focus into the Book and trap Tab navigation inside the modal until it is closed.",
+   "pictures": [
+    "break-game73-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Sound toggle across reload (phone and laptop)",
+   "line": null,
+   "title": "Muted sound preference is lost when reloading the page",
+   "scenario": "Steps: On phone or laptop, tap/click the Sound button (361,30 on phone or 897,30 on laptop) so it changes to 'Sound is off'. Reload the page. What I saw: Village progress, found items, and pending questions persisted across reload, but the Sound button reset back to 'Sound is on'. What I expected: Turning sound off should be saved and persist across reloads so audio does not unexpectedly turn back on when a player returns.",
+   "pictures": []
+  },
+  {
+   "severity": "low",
+   "file": "Question choice panel (phone)",
+   "line": null,
+   "title": "Top-bar 'The book' button looks active while a Question panel is open but silently ignores taps",
+   "scenario": "Steps: On an upright phone (--phone), play until the yellow 'A question' button (305,30) appears, and tap it to open the bottom 'Who moves in?' panel. While the panel is open, tap 'The book' (29,30) in the top bar, then tap 'Sound is on' (361,30). What I saw: All top-bar buttons look bright and unobstructed (no veil), and 'Sound is on' toggles normally, but tapping 'The book' silently does nothing with no feedback. What I expected: Either 'The book' should open (deferring the question like 'Not now'), or unavailable top-bar buttons should be visually dimmed/disabled while the Question panel is open.",
+   "pictures": [
+    "break-game73-5.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Begin again reset (The way tab)",
+   "line": null,
+   "title": "Previous run's caption banner remains visible on screen after confirming 'Yes, begin again from nothing'",
+   "scenario": "Steps: Play until a discovery caption banner is displayed (e.g. 'A phone booth. It rang. Nobody dared.'), open 'The way' tab, tap 'Begin again', then tap 'Yes, begin again from nothing'. What I saw: The village, glacier, and progress bar cleanly reset to a fresh run, but the previous run's caption banner stayed visible at the top of the screen over the empty starting village. What I expected: Confirming a full reset should clear the old caption banner.",
+   "pictures": [
+    "break-game73-6.png"
+   ]
+  }
+ ]
+}

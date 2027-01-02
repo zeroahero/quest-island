@@ -1,0 +1,70 @@
+{
+ "reviewer": "visual-game73",
+ "summary": "Reviewed the 8 provided staged pictures and played/idled the live game via look.py on phone (390 x 844) and laptop (1280 x 800), covering the main valley, ice tapping, 2.5+ minutes of idle play, the Question modal, sound toggle, and all four Book tabs (Found, People, Houses, The way, and Begin again). Did not directly test 360 x 640 (look.py only supports 390 x 844 and 1280 x 800), and only saw the 'Which way?' fork, nighttime snowfall, and sea arrival in the provided staged pictures rather than live.",
+ "notes": "Overall art direction: The Glacier Is Running Late has a genuinely cohesive, finished-feeling look of its own—a handmade quilted-felt and stitched-paper world with a button sun/moon, running-stitch hills, quilted ice cells, warm cream-and-navy UI cards, and high-contrast warm orange villagers who pop immediately against the cool icy blues. It strongly recalls Yoshi's Woolly World and Kirby's Epic Yarn in its fabric-and-button craft language, paired with the quiet stacked-building diorama charm of Tiny Tower and Townscaper. Silhouettes of both frozen objects and houses (with their playful roof ornaments like boots, bells, pianos, pies, and anchors) read distinctly even without colour, and text on toast banners and modals is large, crisp, and kind to older eyes. Left alone, the game is genuinely worth a glance: villagers wave from distant hills, Bo flies a kite, items drift up, cracks stitch shut, and quirky houses puff into place on their own. Screens seen live (390 x 844 and 1280 x 800): opening valley, idle progression up to ~2.5 minutes, item/button/signpost taps, muted sound state, Question modal ('A phone booth. What is it for?'), and all four Book tabs (Found, People, Houses, The way + 'Yes, begin again from nothing'). Screens seen only in provided staged pictures: 'Which way?' route fork (staged-2), nighttime snowfall (staged-3), late-stage village/calving slump (staged-5, staged-7), and arrival at the sea (staged-4, staged-8). Viewport not reachable: small phone 360 x 640 (not exposed by look.py). Top 3 changes that would lift the look the most: (1) Give the top HUD a few pixels more breathing room (or lower the bobbing amplitude/anchor of the pulsing orange 'A question' button) so its red '?' badge is never clipped by the top edge of the screen. (2) Reposition or scale down the village yard signpost (or keep villagers walking in front of it) and lightly tidy the yard pile so the village centre stops obscuring villagers and turning into a cluttered stack. (3) Give the major moments—especially reaching the sea—a calmer, unmistakable visual punctuation (removing the '?' construction sign, parking the progress-bar boat cleanly beside rather than on top of the waves icon, and adding a gentle arrival visual/banner), and add a subtle cool-navy drop shadow or deeper outline to pale white ice items so older eyes can spot them as easily as dark items.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "shots-phone-play/011-08_idle_140s.png and shots-laptop-2/003-03_laptop_q_btn.png",
+   "line": null,
+   "title": "Pulsing 'A question' button's red '?' badge clips off the top edge of the viewport on both phone and laptop",
+   "scenario": "Open the game on phone (390 x 844) or laptop (1280 x 800), tap an item in the ice (e.g. the phone booth), and wait ~20 seconds for the pulsing orange 'A question' button to appear in the top HUD bar next to the sound button. Top-right of the HUD (around x=305, y=0..30 on phone; x=841, y=0..30 on laptop): as the circular button bobs upward, the red '?' notification badge is sliced off by the top edge of the screen. This makes the most important interactive prompt in the HUD look unfinished and slightly broken right when it tries to catch the player's eye.",
+   "pictures": [
+    "visual-game73-1.png",
+    "visual-game73-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "shots-phone-play/011-08_idle_140s.png and staged-1.png",
+   "line": null,
+   "title": "Village yard signpost covers villagers' faces and overlaps the adjacent house, while the yard pile tangles into visual clutter",
+   "scenario": "Play or idle on phone (390 x 844) as items accumulate on the purple yard mat. Centre-right of the village strip (just right of the purple mat): the large square construction signpost sits in front of the right-hand building's left facade and in front of passing villagers, leaving only disembodied orange coats and legs poking out beneath the sign (visible in visual-game73-1.png). In busy states (visual-game73-3.png), 6+ found objects pile onto the purple mat on top of one another and behind/over villagers, making individual shapes hard to read at a glance.",
+   "pictures": [
+    "visual-game73-1.png",
+    "visual-game73-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "shots-phone-book/002-02_book_tab1.png and shots-phone-ui/004-04_book_houses.png",
+   "line": null,
+   "title": "Book prompts 'Tap one.' even when zero unlocked items exist on the current page or tab",
+   "scenario": "Open the Book (top-left button) early in a run on phone or laptop, and view the 'Found' tab page 1/4 or the 'Houses' tab before any house is built. Lower-centre of the Book card: the caption reads '3 of 60. Tap one.' while all 15 slots on page 1 are locked grey silhouettes (visual-game73-4.png), or '0 of 30. Tap one.' when zero houses are unlocked (visual-game73-5.png). Players—especially older or casual players—tap the grey silhouettes expecting a caption or feedback and get nothing, making the UI feel unresponsive.",
+   "pictures": [
+    "visual-game73-4.png",
+    "visual-game73-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "shots-laptop/001-01_laptop_open.png",
+   "line": null,
+   "title": "Pale white items in the sunlit top row of the glacier have low figure-ground contrast",
+   "scenario": "Open the game on laptop (1280 x 800) or phone (390 x 844) during daytime and scan the upper row of ice cells just below the snowline. Across the upper-left and upper-right glacier face (e.g. the white bathtub, sailboat, chef's hat, baguette, and bust in visual-game73-6.png): pale white-and-light-blue objects with white dashed outlines blend into the bright icy-white top tiles, whereas dark-navy objects (phone booth, drum, boot) pop sharply. For older eyes glancing over from across a desk, these pale items are much harder to notice and distinguish.",
+   "pictures": [
+    "visual-game73-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "shots-phone-ui/005-05_book_way.png",
+   "line": null,
+   "title": "'The way' tab on phone packs its 4-column 'Not decided' labels tightly and stretches the selected card unevenly",
+   "scenario": "Open the Book on phone (390 x 844) and tap the 'The way' tab. Upper half of the Book card (visual-game73-7.png): four stop cards sit side by side, leaving only a sliver of horizontal space between adjacent 'Not decided' labels, while 'The high valley' wraps onto two lines inside its orange-bordered card, making it taller than the rest of the row. This looks cramped on 390 px and risks label collision on narrower 360 px phones.",
+   "pictures": [
+    "visual-game73-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "staged-4.png",
+   "line": null,
+   "title": "Arrival at the sea overlaps the HUD boat onto the waves icon and keeps the '?' construction sign up",
+   "scenario": "View the end-of-journey state when the glacier reaches the sea (visual-game73-8.png). Top HUD progress bar (far right): the little house-on-iceboat marker sits directly on top of the left half of the '≈' sea-waves glyph instead of stopping neatly beside or replacing it. Centre of the village: the large '?' construction signpost and cluttered yard pile remain active in the middle of the ocean with no visual framing that signals the journey has arrived, slightly dampening the payoff of the game's biggest moment.",
+   "pictures": [
+    "visual-game73-8.png"
+   ]
+  }
+ ]
+}

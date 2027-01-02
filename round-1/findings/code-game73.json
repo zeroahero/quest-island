@@ -1,0 +1,76 @@
+{
+ "reviewer": "code-game73",
+ "summary": "Read all 828 lines of game/index.html (both the SIM rules up to /* END SIM */ and the rendering, audio, save, UI, and input code) and verified SIM edge cases in Node; did not inspect pictures/, tools/look.py, or other review briefs.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 826,
+   "title": "Returning players with a save (and newcomers with reduced motion) skip pre-press demo and immediately save before any press",
+   "scenario": "When a player with an existing save opens the page (or scrolls past it in a feed without pressing anything), line 826 calls begin(L.S) directly instead of demoStart(), leaving demo=false (making the !isNew(kept) branch in demoEnd at line 736 unreachable). Their village immediately advances and overwrites localStorage every 5 seconds (line 727) and on pagehide/visibilitychange before any press. Newcomers with prefers-reduced-motion: reduce (calm=true) also skip demoStart() and save after 5 seconds without pressing anything."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 797,
+   "title": "A vertical feed swipe or pointercancel during demo ends demo, starts audio, and writes a save",
+   "scenario": "On touch during the pre-press demo, down(e) at line 797 immediately calls demoEnd() and sound() on pointerdown, before move(e) (line 800) can detect an up/down feed swipe or pointercancel (line 812) can cancel the touch. If a player swipes up or down to leave the game in a feed, or the touch is cancelled, demo mode is permanently ended, AudioContext is started, and demoEnd() (line 736) writes a new save to localStorage."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 141,
+   "title": "Tapping the ice does nothing when the nearest loose button is more than 400 units away",
+   "scenario": "aim(S, x, y) at line 141 returns null whenever the nearest loose button is farther than REACH+70 (400 units). On a laptop screen (where the visible glacier width is up to ~1400 units) or on a phone after panning sideways when only 1 or 2 buttons exist (line 205 only relocates buttons when all 3 are present), tapping a thing in the ice more than 400 units from the nearest loose button plays a dull thud and does nothing instead of popping the button."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 200,
+   "title": "Fork questions (and any question at the sea) are auto-answered and closed while their card is open",
+   "scenario": "While a question card is open, ui(dt) (line 769) resets q.t=0 to pause the 150s timeout, but step() keeps advancing S.pos. If the glacier crosses the end of a leg (line 200) while the player has the 'Which way?' fork card open—or reaches the sea (line 199) while any question card is open—step() immediately auto-answers the question and ui(dt) (line 769) calls closeCard(), closing the card while the player is reading it."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 216,
+   "title": "Damaged saves with seen: null or said: null pass sane() and crash the game",
+   "scenario": "sane(o) at line 216 copies properties whenever typeof o[k]===typeof S[k] && Array.isArray(o[k])===Array.isArray(S[k]). Because typeof null==='object', a damaged save with seen:null or said:null passes validation without being reset to {}. On the next spawn (kindOf at line 121, Object.keys(S.seen)) or random event (happen at line 181, !S.said[h]), the game throws a TypeError and stops ticking."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 222,
+   "title": "Damaged saves with a 3- or 4-entry route at leg 3+ omit the coast leg and crash at leg 5",
+   "scenario": "sane(o) at line 222 repairs S.route with while(S.route.length<=legs||S.route.length===4)S.route.push(...). If a damaged save has pos in leg 3 or 4 and route of length 3 or 4, the loop stops at length 5 ([0, p1, p2, p3, 7]), omitting leg 5 (coast, 8). When the glacier reaches scene 21 (pos>=16400), step() (line 202) reads PLACES[S.route[5]][3] with S.route[5]===undefined and throws a TypeError every tick, freezing the game before the sea."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 144,
+   "title": "A crack can free zero things when no emerged item is within REACH of a loose button",
+   "scenario": "In aim(S, x, y) at line 144, if all items within REACH (330) of the chosen loose button were recently cleared or are still fading in (i.a<1), aim returns {c, ang, hit: []}. crack() (line 147) still removes the button, emits a 90-unit crack that frees 0 things, and returns 0, causing press() (line 804) to also play a failed-tap thud and skip calling onEvents() on that tap."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 819,
+   "title": "Pressing Escape during the pre-press demo opens the book without ending demo mode",
+   "scenario": "On a laptop, pressing Escape before any other input opens the book (line 819) without calling demoEnd(). demoStep() keeps running in the background and will call demoStart()->closeAll() once it builds 2 houses or hits 110s, unexpectedly closing the book while the player is reading it; using 'Begin again' inside the book in this state also fails to save because demo is still true."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 528,
+   "title": "Poking a built house never plays its wobble animation",
+   "scenario": "Tapping a built house sets o.poke=T on S.built[h.i] (line 809), and drawStack() checks b.poke (line 531) to animate a wobble. However, stacks() at line 528 constructs stack items as {h:b.h,at:b.at??-9,i} without copying poke, so b.poke is always undefined and built houses never wobble when tapped."
+  },
+  {
+   "severity": "nit",
+   "file": "game/index.html",
+   "line": 826,
+   "title": "Muted state loaded from localStorage leaves the mute button aria-label saying 'Sound is on'",
+   "scenario": "When a saved game is loaded with mute:1, line 826 sets aria-pressed='true' on #mute but does not update aria-label from 'Sound is on' to 'Sound is off' (unlike setMute at line 631), so screen readers announce the wrong state until toggled."
+  }
+ ]
+}
