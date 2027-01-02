@@ -9,7 +9,7 @@ A seating game: five dinner guests in the right order turn a laugh of 1 into tho
 - `node projects/game-71/test/check.mjs`: the page's rules, some laughs worked out by hand, and 300 seasons played by chance.
 
 ## What was tested, and how far
-- A bot with real touches or clicks and a sped-up clock reached the ending at 390 x 844 and 360 x 640 (50 points taken at the top, 140 at the bottom), and at 1366 x 768. An earlier version also did at 1280 x 800. Reloaded 2 to 5 times a run, nothing lost. No page errors.
+- A bot with real touches or clicks and a sped-up clock reached the ending at 390 x 844 and 360 x 640 (50 points taken at the top, 140 at the bottom), and at 1366 x 768. The newest version again at 390 x 844 and 1280 x 800. Reloaded 2 to 5 times a run, nothing lost. No page errors.
 - 37,000 random taps, cancelled touches and keys: no errors, no guest lost or doubled. Empty, broken, older and blocked saves, and 40 saves damaged at random: it opens every time.
 - Swipes up with real touches, 108 of them, at the table, in every choice, in the book and after a lost season: none changed anything.
 - In a copy of the feed on the branch `claude/games-play-themselves`: its tests `show` and `every` pass on phone and desk. It plays itself until the first press, saves nothing meanwhile and makes no sound.
