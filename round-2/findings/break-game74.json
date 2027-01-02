@@ -1,0 +1,58 @@
+{
+ "reviewer": "break-game74",
+ "summary": "Verified all 4 Round 1 fixes and the new hold-to-pour vertical swipe undo on phone and laptop, then played into Room 4 (The bedroom, placing the Goose and testing Wishbones), Room 6 (The study, placing 4 items, triggering the Rowboat+Tent odd pair and marrying the Lou twins), and Room 9 (The dining room, placing 3 items organically and feeding the baby guest, then triggering the 8/8 Sunday finale, merging the two houses, watching the sunset ending, and continuing into House 2 at Mr. Abernathy's with reload verification). Did not manually grind all 8 items of Rooms 4, 6, and 9 from start to finish (skipped the last 5 tier-7 items of Room 9 via save state to reach and test the Sunday ending and House 2).",
+ "notes": "Round 1 verification: 1) Drawer reload bug — FIXED: Stashing Ladle, Soup tureen, and a merged Ladle, pulling 4 items, and reloading restored the exact bag [1,1,1,41,41,41,3] with all 3 Thimbles intact. 2) Attract demo on saved game & tap passthrough — FIXED: Tapping the drawer handle during the opening demo dismissed it without pulling an item or selecting a shelf slot, and reloading after a merge loaded directly into the saved board with no demo. 3) Drawer count overlap — FIXED: Each item now has its own slot with a dark circular count badge; even 6-7 item types (including wide items like Bathtub, Bunk bed, Double-decker bus, and Pumpkin) fit cleanly on 390px phone with zero overlap. 4) Phone overall house & guest progress — FIXED: Grandma's book now includes 'Who's coming: X of 15' and 'The small print' showing 'X of 9 Rooms that are full' plus stats and drawer rules. 5) Hold-to-pour vertical swipe undo — WORKS: Swiping upward from the drawer handle (195,785 -> 195,600) left shelves and drawer unchanged, keeping vertical feed swipes safe.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "The dining room (Room 9) / Put-away button",
+   "line": null,
+   "title": "Put-back-in-drawer button silently deletes items whose chain is not requested by the room, with the same drawer icon and no feedback",
+   "scenario": "Steps: In Room 9 (The dining room), after placing the Theater (completing the Pincushions/Bus chain for room silhouettes), select a Double-decker bus (or Candle/Cabbage) on the shelf and tap the yellow put-away button at bottom-right of the drawer (352,760). Compare with doing the same on a needed item like the Ferry. Saw: The button displays the exact same '[item] above drawer' icon for both items. On the Ferry, tapping it puts the Ferry into the drawer (bag gains 6). On the Double-decker bus, tapping the exact same button silently deletes the bus forever — it does not enter the drawer (bag unchanged), no message appears, and 'Given to the neighbors' (gone) does not increment. Because the baby guest in Room 9 asks for a Sofa (two wishbone splits down from the Bus), a player stashing the Bus to free shelf space permanently loses it without warning. Expected: Either store every stashed item in the drawer consistently, or use a distinct discard/donate icon and message (and increment 'Given to the neighbors') when an item will be removed instead of stored.",
+   "pictures": [
+    "break-game74-1.png",
+    "break-game74-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "The bedroom (Room 4) / Wishbone banner",
+   "line": null,
+   "title": "Wishbone prompt ('Pick a thing to pull in two') stays stuck in the banner after the wishbone is used",
+   "scenario": "Steps: Load Room 4 (The bedroom), tap the Wishbone button (354,317; count 8, button turns yellow and banner says 'Pick a thing to pull in two. Each half goes back on the shelf.'), tap the Clock (240,535) to split it into two plates (count drops to 7, button returns to green), then pull 4 items from the drawer (195,785). Saw: Even after the wishbone snapped and 4 more items were pulled from the drawer, the banner remained stuck on 'Pick a thing to pull in two. Each half goes back on the shelf.', making it look like Wishbone mode was still active. Expected: Clear the Wishbone prompt back to the room header (or show a brief confirmation) as soon as the wishbone is used or another action occurs.",
+   "pictures": [
+    "break-game74-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Sunday finale ('The last two') on laptop (1280x800)",
+   "line": null,
+   "title": "Laptop house poster still displays '8 of 9 rooms full' during the Sunday finale after all 9 rooms are filled",
+   "scenario": "Steps: Complete Room 9 (The dining room) on laptop (1280x800) so 'The dining room is full.' appears, then click 'It's Sunday' to enter the final two-houses merge ('Sunday. Everybody is here. Two things are left. They look familiar.'). Saw: The right-hand house tracker poster still reads '8 of 9 rooms full' with Grandma standing in the bottom-center room (it only updates to 'The house is full' after merging the two houses and moving next door). Expected: Update the house poster to '9 of 9 rooms full' (or 'The house is full') as soon as the 9th room is completed.",
+   "pictures": [
+    "break-game74-4.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "The dining room (Room 9) / Merge banner",
+   "line": null,
+   "title": "Typo 'Two golden coachs make a palace.' (missing 'e' in 'coaches')",
+   "scenario": "Steps: Merge two Golden coaches (from two Pumpkins) into a Palace. Saw: The banner reads 'Two golden coachs make a palace. We'll never heat it.' Expected: 'Two golden coaches make a palace.'",
+   "pictures": [
+    "break-game74-5.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "The study (Room 6) on phone (390x844)",
+   "line": null,
+   "title": "Three-line banner text touches top/bottom borders on phone, and canvas aria-label stays 'A kitchen...' in every room",
+   "scenario": "Steps: In Room 6 (The study) on phone (390x844), trigger the arrival of the two Lou twins and tap one then the other to marry them; also inspect the canvas aria-label in Rooms 4, 6, 9, and Mr. Abernathy's house. Saw: The 3-line message 'Lou, this is Lou. / They're married now. That's how it works in / this house.' sits flush against the top and bottom borders of the banner next to the Wishbone button. Separately, the canvas aria-label continues to say 'A kitchen with three shelves and a big drawer...' regardless of which room or house you are in. Expected: Slightly more vertical breathing room for 3-line messages on phone, and a room-accurate or room-neutral canvas label.",
+   "pictures": [
+    "break-game74-6.png"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "reviewer": "visual-game74",
+ "summary": "Reviewed all 8 Round 2 staged screenshots (390x844, 360x640, and 1366x768) plus live plays via look.py at 390x844 (--phone) and 1280x800 (--laptop), covering the fresh kitchen start, item selection and stow-in-drawer button, full 3-shelf laptop layout, all Grandma's book pages (Spoons and up, The small print, Who's coming, Odd pairs), mid/late rooms (Hall, Parlor, Study, Garden room, Attic, Bedroom), and the full-house ending on phone and laptop. Did not see 1920x1080 or live 360x640 (look.py only supports 390x844 and 1280x800), nor a live 'Too hard!' floating label in motion.",
+ "notes": "ROUND 1 ITEM-BY-ITEM ASSESSMENT:\n1. Drawer item counts (dark tag + own place): Much better — fixed. Counts now sit in crisp dark circular/pill tags with generous spacing across phone (390x844), small phone (360x640), and laptop (1280x800 and 1366x768 with 7 items + stow button). Nothing made worse.\n2. Yellow up-arrow badge: Much better — fixed. In staged-2, every (up-arrow) sits consistently on the top-right corner of its own item, never touching the shelf bar above. Nothing made worse.\n3. Pale room silhouettes moved apart + darker edge: Much better overall; the darker outline makes silhouettes dramatically easier to read in the Attic, Study, Garden room, and Kitchen. However, The parlor (staged-2) still has its central silhouettes piled together and the trumpet behind the ostrich's head, and minor overlap remains in The hall (staged-1) and The bedroom (staged-8). Nothing made worse.\n4. Empty green cupboard low on phone: Understood and accepted as intentional space for the host app's chat box overlay.\n5. Grandma's book fixed height: Completely fixed. Verified live on phone (390x844: navigation buttons stay locked at y=630 across all four pages) and laptop (1280x800: y=618). Nothing made worse.\n6. Tea towel hangs lower and bottom shelf has air under it: Completely fixed on both phone (390x844, 360x640) and laptop (1280x800, 1366x768); the top tea towel has clean tile space above it and the bottom shelf shows its underside and brackets cleanly. Nothing made worse.\n7. Dinner plate, postage stamp, and stow-in-drawer button: Completely fixed and very charming. The sailboat stamp with perforated edge is instantly recognizable, the dinner plate with fork and knife reads clearly (staged-6), and the stow button showing the actual selected item going into a drawer is immediately intuitive. Nothing made worse.\n8. Floating words staying solid: The faint ghost text behind the tuba in staged-2 is gone; did not observe a live 'Too hard!' float in Round 2 captures to confirm directly, but no fading text artifacts were seen.\n9. Ending button right under the words: Completely fixed. In staged-5 (390x844), 'Ask next door' sits cleanly beneath '...We're one spoon short.' and pairs naturally with the lower chat-box area. Nothing made worse.\n10. Small phone (360x640) fills width with one room: Much better — the clipped slivers of neighboring rooms in staged-7 are completely gone. One minor side effect/remaining tightness on 360x640: the Book and Sound buttons sit nearly halfway down the shorter room band and slightly crowd Grandma/the carriage silhouette and the doorway/speech bubble.\n\nOVERALL ART DIRECTION READ: The game now looks cohesive, finished, and unmistakably its own—warm cream-and-green enamel/lino charm, crisp iconography, readable shelves and drawer, and a strong ending payoff. Only two minor-to-moderate layout issues remain.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "staged-2.png / staged-1.png / staged-8.png",
+   "line": null,
+   "title": "Room silhouettes still overlap heavily in The parlor (and slightly in The hall and The bedroom)",
+   "scenario": "Top room scene in staged-2 (The parlor, 390x844), and to a lesser extent staged-1 (The hall, 390x844) and staged-8 (The bedroom, 1366x768). Even with the helpful new darker silhouette outlines, The parlor's grand piano, rolling cart/bus, tuba, and rectangular book/frame silhouettes still stack directly on top of one another in the center of the room, and the placed trumpet sits right behind the ostrich's head. In The hall, the armchair silhouette overlaps Grandpa's legs and the lamppost base; in The bedroom, the lighthouse, circus tent, and goose silhouettes overlap in the center-right. Makes the remaining room targets in The parlor harder to distinguish at a glance.",
+   "pictures": [
+    "visual-game74-1-staged-2.png",
+    "visual-game74-2-staged-1.png",
+    "visual-game74-3-staged-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "staged-7.png",
+   "line": null,
+   "title": "Book and Sound buttons sit nearly halfway down the room on 360x640, crowding room art",
+   "scenario": "Top room band in staged-7 (The garden room, 360x640). Because the top-inset offset pushes the circular Book (left) and Sound (right) buttons down to roughly 40% of the shorter 360x640 room height, the Book button overlaps the carriage silhouette and sits right over Grandma's bun, while the Sound button sits over the doorway right beside the visitor's bicycle speech bubble. Looks cramped compared to the roomy top-corner placement on 390x844 and laptop.",
+   "pictures": [
+    "visual-game74-4-staged-7.png"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "reviewer": "code-game74",
+ "summary": "Read the complete change.diff (309 lines) and all modified and dependent sections of round-2/game/index.html (686 lines), and verified the SIM fixes in Node; did not inspect pictures/ or tools/.",
+ "notes": "All 7 Round 1 findings are fixed: (1) Drawer hold now waits 420 ms, snapshots `before = pack(S)` before pouring, and `undo()` restores `S` and `localStorage` on vertical stroke or `pointercancel`; `#plate` and `#veil` now act on `click` (with a <12 px move check on `#veil`). Only a minor nit remains: `demoOff()` still runs on `pointerdown` if `data-feed` is absent. (2) `pair()` (line 174) now only swaps `[i,j]` when `!S.merges` (first pair of a new game), with `bestPair()` and `demoStep()` updated accordingly. (3) `ask()` (line 155) now requires `!S.done && free(S).length`, so Stan's pick is no longer wasted on full shelves. (4) `fill()` (line 142) falls back to `Object.keys(roomOf(S).b)` and `baseOf()` (line 136) falls back to `1`, preventing tier-7 Harbors in Room 5 when only Cousin Lou remains. (5) The delayed `done` callback (line 568) now checks `S !== who || S.room !== rm || !S.done || S.fin === 1`. (6) Keyboard Enter/Space (line 635) now checks `sel < 0` to marry Cousin Lou, and keys `1`–`9` trigger Stan's `ask` pick. (7) `mend()` (line 213) now validates `street.w` tuple length/numbers, `street.b` entries, and `n`/`say` strings. New changes checked: `mend()` (line 217) cleanly preserves `S.bag`, `S.fill`, `S.asked`, `S.nxt`, and `S.r` across reloads; `Lx.rs` is applied consistently across `roomX`, `roomY`, `roomPic`, `scene`, `guests`, `flyer`, `ghost`, and `target`; the demo now only auto-starts when `!S.merges && !S.room` (line 677) and the first press after it has moved (`DM.n > 0`) only ends the demo.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 646,
+   "title": "New 'Rooms that are full' counter shows '8 of 9' during the Sunday two-houses finale",
+   "scenario": "After finishing Room 8 (The dining room) and clicking 'It’s Sunday', onward(S) sets S.done = 0 and S.fin = 1 while S.room remains 8. Opening Grandma's book to 'The small print' (line 646) — and the wide-screen wall house plan (line 512) — evaluates `S.room > 8 ? 'all 9' : (S.room + (S.done ? 1 : 0)) + ' of 9'`, displaying '8 of 9' even though all 9 rooms are already full."
+  },
+  {
+   "severity": "nit",
+   "file": "game/index.html",
+   "line": 621,
+   "title": "demoOff() still runs on pointerdown rather than pointerup when the demo is active",
+   "scenario": "When the self-playing demo is running (non-feed pages with !S.merges && !S.room), press() (line 621) and #plate's pointerdown listener (line 631) call demoOff() immediately on pointerdown, stopping the demo and writing fresh() to localStorage even if the touch turns into a swipe and ends in pointercancel. No gameplay progress is lost, and in a feed (data-feed set) demoOn() does not run."
+  }
+ ]
+}
