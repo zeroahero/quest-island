@@ -25,5 +25,20 @@ else try {
     if (!['you', 'king', 'both', 'ducks'].includes(G.ending(st).e)) bad.push('no ending');
   }
 } catch (e) { bad.push('the rules: ' + e.message); }
+/* the night with the boats: somebody who keeps the lamp on the boats gets them all in, and nobody gets in by themselves. At the sizes it has inside the app too */
+const ta = s.indexOf('\nT(q){') + 1, tb = s.indexOf('/* the queen of Slightly buys');
+if (ta < 1 || tb < ta) bad.push('the night with the boats is gone');
+else for (const [w, h, inT, inB] of [[390, 844, 10, 8], [390, 844, 54, 176], [360, 640, 24, 176], [738, 870, 54, 176], [1366, 768, 54, 130], [1280, 800, 10, 8]]) for (const term of [0, 3, 5]) for (const plays of [true, false]) {
+  const U = Math.min(w > 700 ? 1.65 : 1.3, w / 390, (h - inT - inB) / 600), uiY = h - inB - 12 - U * 240, hz = inT + (uiY - inT) * .42, ly = uiY + U * 70;
+  let got = -1; const quiet = new Proxy({}, { get: () => () => {} }), N = 5 + Math.min(3, term), B = [];
+  const night = new Function('w', 'h', 'inT', 'uiY', 'U', 'S', 'SND', 'tut', 'done', 'endAff', 'min', 'max', 'abs', 'sin', 'cos', 'boats', `return ({${s.slice(ta, tb).trim().replace(/,$/, '').replace('Bt=[]', 'Bt=boats')}}).T({n:${N}})`)(w, h, inT, uiY, U, { term }, quiet, () => true, () => {}, v => { got = v; }, Math.min, Math.max, Math.abs, Math.sin, Math.cos, B);
+  const way = b => { const x = b.x * (w * .5 - 26) * (1 - b.p * .72) * (.8 + b.p * .2), y = hz + 10 + (ly + 16 * U - hz) * b.p * .93; return Math.atan2(x / 1.3, -(y - 10 - (ly - 62 * U))) / 1.02; };
+  for (let t = 0; t < 90 && got < 0; t += 1 / 60) {
+    const b = B.find(b => b.st === 1);
+    if (plays && b) { night.down(); night.move(0, Math.max(-.05, Math.min(.05, way(b) - night.aim)) * w * .36); }
+    night.tick(1 / 60);
+  }
+  if (plays ? got !== N : got < 0 || got > N / 2) bad.push(`boats at ${w} x ${h}, term ${term + 1}, ${plays ? 'with' : 'without'} the lamp on them: ${got} of ${N} came in`);
+}
 console.log(bad.length ? 'FAILED\n' + bad.join('\n') : 'ok: ' + s.length + ' characters');
 process.exit(bad.length ? 1 : 0);

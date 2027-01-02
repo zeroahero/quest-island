@@ -21,6 +21,7 @@ Rule a very small country. The king is out.
 - 6000 broken saves were tried: no errors. It also runs with saving blocked.
 - One outside review by Gemini, 31 December 2026: code, pictures and video, 20 findings. 15 were right and are fixed, 4 were partly right (the overlaps on small phones, the question that hides while somebody else talks, crowding), 1 was wrong. The worst three: the first vote and the first storm could get stuck, and haggling paid a different sum than it showed. The fixes were checked by the builder's own tests, not by a second review.
 - Checked in a computer window at 1280 x 800 and 1920 x 1080: opening, talks, results, album, all seven events, vote, postcard and ending, with pictures, a mouse and a whole game played by the bot at both sizes. In a big window the desk, the cards and the words grow along, the sea runs to the bottom and the picture zooms less.
+- The night with the boats, 2 January 2027: the lamp could not look down far enough for the last stretch, so at most sizes every boat stopped just short of the harbor. From there the harbor now has them. `test/check.mjs` plays that night at six sizes.
 - Nobody has played it on a real phone or listened to its sound.
 
 ## Swiping away
