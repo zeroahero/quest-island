@@ -18,6 +18,8 @@ Put two alike together and refill Grandma's house.
 - Its builder's bots. With the rules alone: 450 whole games (careless, average, skilled), none got stuck. In a browser: the whole game to the ending and two houses on with a mouse at 1366x768; with real touches rooms 1 to 7 at 390x844, and room 6 to the ending and beyond at 360x640.
 - 234 swipes up and down with real touches over play, the book and a finished room: none changed anything. 25 reloads at odd moments: nothing lost.
 - In a local copy of the feed, `tests/every.mjs` (all seven cases) and `tests/show.mjs` passed with the own files below.
+- Gemini, round 1 (two players and a reader of the code): 21 findings. 20 were fixed, among them a drawer that lost things after a reload, a hold that could not be taken back by a swipe, and shapes that piled up in the rooms. One was left: the empty green cupboard low on a phone is the place Claude's own box covers.
+- After that: the whole game again by bots at 390x844 and 1366x768, to the ending and two houses on, and all the tests above again.
 - Nobody has played it on a real phone or listened to its sound yet.
 
 ## Which game it is closest to

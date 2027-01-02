@@ -18,7 +18,7 @@ else {
     let S = G.fresh(seed), n = 0, idle = 0;
     while (S.room < 11 && n++ < 30000) {
       S.ev.length = 0;
-      if (n % 97 === 0) { const k = S.sh.map(t => t && t.k).join(); S = G.mend(JSON.parse(G.pack(S))); if (S.sh.map(t => t && t.k).join() !== k) { bad.push('a reload changed the shelves'); break; } }
+      if (n % 97 === 0) { const look = () => S.sh.map(t => t && t.k).join() + ' ' + (S.fin === 2 ? '' : S.bag.join()), k = look(); S = G.mend(JSON.parse(G.pack(S))); if (look() !== k) { bad.push('a reload changed the shelves or the drawer'); break; } }
       if (S.fin === 2) { S.fin = 3; S.done = 1; }
       if (S.done) { G.onward(S); continue; }
       if (S.vis.includes(10)) { G.marry(S); continue; }
