@@ -10,7 +10,7 @@ Bees that visit anything that hums.
 
 **In it:** 7 parts of town with a rule each, 45 things that hum, 25 honeys, 20 townspeople with a small story, 20 bees with a talent and a bad habit, 6 very large visitors, a silent house, an ending and seasons after it.
 
-Game number 47. Place 40 in the feed.
+Game number 47.
 
 - Made on the branch [`game-47`](https://github.com/zeroahero/quest-island/tree/game-47/projects/game-47), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `45db89d`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

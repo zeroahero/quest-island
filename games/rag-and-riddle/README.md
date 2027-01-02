@@ -10,7 +10,7 @@ Dig through clothes piles and pin an outfit that answers the riddle.
 
 **In it:** 6 venues, 176 pieces, 61 themes, 9 rivals, 12 perks, 8 house rules, 57 goals, 5 duels, a final of three boards and open play afterwards.
 
-Game number 8. Place 10 in the feed.
+Game number 8.
 
 - Made on the branch [`game-8`](https://github.com/zeroahero/quest-island/tree/game-8/projects/game-8), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `7119a77`.
 - Written by hand here: `own.json`, `own.js` and `own.css`. The rest is made by [`bring.mjs`](../README.md).

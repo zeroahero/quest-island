@@ -10,7 +10,7 @@ Bury odd things and pick what comes up.
 
 **In it:** 24 things to bury, 41 crosses to find, 5 stretches of flower bed, 5 neighbours with odd requests, 4 visitors, 6 kinds of weather, 8 tools, a locked box, an ending, and a second bed after it.
 
-Game number 19. Place 42 in the feed.
+Game number 19.
 
 - Made on the branch [`game-19`](https://github.com/zeroahero/quest-island/tree/game-19/projects/game-19), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `e9aa915`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

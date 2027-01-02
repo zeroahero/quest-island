@@ -2,7 +2,6 @@
  "from": "game-36",
  "name": "One Lump Too Many",
  "about": "A polite duel over one full teacup",
- "order": 32,
  "color": "#12307a",
  "card": "One Lump Too Many: the player and a guest painted on a plate take turns adding tea and stranger things to one cup, and whoever makes it run over apologises. How it is played: hold to pour, let go to stop.",
  "uses": [
@@ -10,6 +9,29 @@
   "mute",
   "held",
   "told",
-  "asleep"
+  "asleep",
+  "fresh",
+  "GUESTS",
+  "THINGS",
+  "CUPS",
+  "duel",
+  "start",
+  "react",
+  "room",
+  "panel",
+  "mode",
+  "shut",
+  "release",
+  "minOf",
+  "pickTo",
+  "press",
+  "duelFor",
+  "nextGuest",
+  "sipStart",
+  "card",
+  "goHome",
+  "JUG",
+  "gest",
+  "frozen"
  ]
 }

@@ -46,7 +46,7 @@ export const bring=async({n,file,to=HERE,trial=false,peek=true,draft}={})=>{
  return write({id,mine:new URL(id+'/',HERE),html,to,ref,peek})};
 export const write=async({id,mine,html,to,ref='',peek=true})=>{
  const o=JSON.parse(text(new URL('own.json',mine))),own=text(new URL('own.js',mine)),extra=existsSync(new URL('own.css',mine))?text(new URL('own.css',mine)):'',{css,js:raw,page}=convert(html,o),t=`${id}: `,missed=[];
- for(const k of ['name','about','order','color','card','uses'])if(!o[k])stop(`${t}own.json needs "${k}"`);if(/TO DO/.test(own+JSON.stringify(o)))stop(t+'own.json or own.js still says TO DO');if(o.about.length>46)stop(t+'“about” is too long for one line');
+ for(const k of ['name','about','color','card','uses'])if(!o[k])stop(`${t}own.json needs "${k}"`);if(/TO DO/.test(own+JSON.stringify(o)))stop(t+'own.json or own.js still says TO DO');if(o.about.length>46)stop(t+'“about” is too long for one line');
  /* small repairs to the game's own words and numbers, until the game does it itself. One that doesn't fit any more is left out and said out loud */
  const js=(o.patches||[]).reduce((s,p)=>{if(!p.find||p.put===undefined||!p.why)stop(t+'a patch needs "find", "put" and "why"');if(s.split(p.find).length===2)return s.replace(p.find,()=>p.put);missed.push(p.why);return s},raw);
  if(!runs(inside(js)))stop(t+(runs(inside(raw))?'a patch in own.json breaks the code':'the code of the game itself doesn’t run'));
@@ -55,7 +55,7 @@ export const write=async({id,mine,html,to,ref='',peek=true})=>{
  for(const s of new Set([...extra.matchAll(/#[a-z][\w-]*(?=[^{}]*\{)/gi)].map(m=>m[0])))if(!there(s))missed.push(`own.css styles ${s}, and nothing in the game has that id any more`);
  const at=new URL(id+'/',to),put=(n,s)=>writeFileSync(new URL(n,at),s),note='Made by games/bring.mjs from the finished game. Change the game or the own files, not this one.';mkdirSync(at,{recursive:true});
  put('page.html',page);put('style.css',`/* ${note} */\n${css}\n${text(new URL('../shared/page.css',HERE))}${extra}`);put('game.js',`/* ${note} */\n${together(js,own)}`);
- const {uses,clear,from,patches,...rest}=o;put('game.json',JSON.stringify({id,...rest,peek:'peek.jpg',page:'page.html',style:'style.css',scripts:['shared/page.js','game.js'],from:from+(ref&&' at '+ref)},null,1)+'\n');
+ const {uses,clear,from,patches,order,...rest}=o/* order: an older own.json may still have one. Places are in feed/order.json */;put('game.json',JSON.stringify({id,...rest,peek:'peek.jpg',page:'page.html',style:'style.css',scripts:['shared/page.js','game.js'],from:from+(ref&&' at '+ref)},null,1)+'\n');
  if(peek||!existsSync(new URL('peek.jpg',at)))await picture(id,at,to);return {id,at,missed,bytes:css.length+js.length+page.length,ref}};
 
 /* the peek picture is the game itself, just before the first play */
@@ -69,8 +69,8 @@ const picture=async(id,at,to)=>{const {build}=await import('../build.mjs'),{open
 
 /* a first draft of the two files that are written by hand */
 const first=(id,from,html,readme)=>{if(!/^[a-z][a-z0-9-]*$/.test(id))stop('an id has small letters, numbers and dashes');const at=new URL(id+'/',HERE);if(existsSync(new URL('own.json',at)))stop(`games/${id}/own.json is there already`);
- const {title,js,page}=convert(html),line=readme.split('\n').find(l=>l&&!l.startsWith('#'))||'',how=/\*\*How it plays:\*\*\s*(.+)/.exec(readme)?.[1]||'TO DO: how it is played',button=['mute','snd','sound'].find(i=>page.includes(`id="${i}"`)),orders=readdirSync(HERE,{withFileTypes:true}).filter(x=>x.isDirectory()).flatMap(x=>['own.json','game.json'].map(f=>new URL(x.name+'/'+f,HERE)).filter(existsSync).map(f=>JSON.parse(text(f)).order||0));
- mkdirSync(at,{recursive:true});writeFileSync(new URL('own.json',at),JSON.stringify({from,name:title,about:line.replace(/\.$/,'').slice(0,46),order:Math.max(...orders)+1,color:/background:\s*(#[0-9a-f]{6})/i.exec(html)?.[1]||'#2b2238',card:`${title}: ${line} How it is played: ${how}`,uses:['save'].filter(n=>has(js,n))},null,1)+'\n');
+ const {title,js,page}=convert(html),line=readme.split('\n').find(l=>l&&!l.startsWith('#'))||'',how=/\*\*How it plays:\*\*\s*(.+)/.exec(readme)?.[1]||'TO DO: how it is played',button=['mute','snd','sound'].find(i=>page.includes(`id="${i}"`));
+ mkdirSync(at,{recursive:true});writeFileSync(new URL('own.json',at),JSON.stringify({from,name:title,about:line.replace(/\.$/,'').slice(0,46),color:/background:\s*(#[0-9a-f]{6})/i.exec(html)?.[1]||'#2b2238',card:`${title}: ${line} How it is played: ${how}`,uses:['save'].filter(n=>has(js,n))},null,1)+'\n');
  writeFileSync(new URL('own.js',at),`// ${title}: what the feed needs to know (see shared/page.js). Written by hand: bring.mjs only makes sure the names in own.json's "uses" are still in the game.\nPage.own({\n save,\n button:'${button?'#'+button:'TO DO: the sound button'}',\n muted:()=>TO DO,\n still:'${['sheet','card','panel','menu'].filter(i=>page.includes(`id="${i}"`)).map(i=>'#'+i).join(', ')}',\n tell:()=>\`TO DO: how it is going\`\n});\n`);
  return {id,at,draft:true}};
 

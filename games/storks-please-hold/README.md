@@ -10,7 +10,7 @@ Traffic control for storks, one at a time.
 
 **In it:** 36 shifts in 7 towers that each change the game (ponds with one way in and out, a washing line, fog, a weathercock, lamps short of oil, fireworks), 8 skies, 16 flyers with habits, 12 things for the window sill of which three can be used, 20 finds, a poster drawn from every shift, an ending, and two new skies to choose from after it. Landings bring stamps, and stamps build a street that stands in every sky. Golden parcels melt when they wait, nine passers-by like a hello, and each tower opens in the evening once its shifts are done.
 
-Game number 59. Place 66 in the feed.
+Game number 59.
 
 - Made on the branch [`game-59`](https://github.com/zeroahero/quest-island/tree/game-59/projects/game-59), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

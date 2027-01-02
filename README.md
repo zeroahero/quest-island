@@ -14,7 +14,7 @@ A feed of small, odd games that you play inside Claude. Swipe up or down and the
 <td align="center" valign="top" width="25%"><a href="games/stand-perfectly-still/README.md"><img src="games/stand-perfectly-still/peek.jpg" alt="Stand Perfectly Still" width="180"></a><br><b>Stand Perfectly Still</b><br>Prank the guards, never be seen moving</td>
 </tr></table>
 
-**[See all the games](games/INDEX.md)**, with the number, name and place of each. Every game has a page of its own with a picture and how it plays.
+**[See all the games](games/INDEX.md)**, with the number and name of each. Every game has a page of its own with a picture and how it plays.
 
 The first thing in the feed is **The little room**, a cosy talking game where you sit down with a character and Claude answers. [How it works, and what it keeps](THE-LITTLE-ROOM.md).
 

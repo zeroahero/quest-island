@@ -10,7 +10,7 @@ Run off with the luggage that runs.
 
 **In it:** 6 halls with a rule each, 42 cases in 7 families, 10 porters with habits, 5 tag stickers, 56 jobs, 8 hall events, 6 tools, 12 ticket stubs to keep, 12 people who want their case back, an ending in three runs, and round trips after it.
 
-Game number 12. Place 15 in the feed.
+Game number 12.
 
 - Made on the branch [`game-12`](https://github.com/zeroahero/quest-island/tree/game-12/projects/game-12), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `cba7a66`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

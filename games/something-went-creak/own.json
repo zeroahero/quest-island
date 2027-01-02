@@ -2,8 +2,7 @@
  "from": "game-62",
  "name": "Something Went Creak",
  "about": "The noises of an old house argue all night",
- "order": 65,
  "color": "#141c40",
  "card": "Something Went Creak: a child who can't sleep listens to the noises of an old house. How it is played: two noises face each other. Tap one of three things yours can do, tap the noise itself to breathe, hold it to breathe deeply. What the other will do is drawn before you choose. When it is over, hold while it sounds and let go while it is still, and it comes along.",
- "uses": ["save","setMute","muted","V","told"]
+ "uses": ["save", "setMute", "muted", "V", "told", "M", "B", "clean", "bout", "begin", "unit", "press", "now", "fade", "busy", "best", "bench", "at", "come", "play", "choose", "start"]
 }

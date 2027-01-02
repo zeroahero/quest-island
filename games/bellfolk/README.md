@@ -10,7 +10,7 @@ Four living bells fight for you, and you choose when each one rings.
 
 **In it:** 6 areas, 60 stages, 6 captains, 6 bosses, 31 heroes, 10 chords, talents, 40 goals, an ending and an endless stair.
 
-Game number 7. Place 9 in the feed.
+Game number 7.
 
 - Made on the branch [`game-7`](https://github.com/zeroahero/quest-island/tree/game-7/projects/game-7), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `1973e48`.
 - Written by hand here: `own.json`, `own.js` and `own.css`. The rest is made by [`bring.mjs`](../README.md).

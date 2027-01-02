@@ -10,7 +10,7 @@ A hot road, a cold van, and winter is missing.
 
 **In it:** 6 stretches of country, 47 stops with choices that come back later, 9 people, 18 fittings that show on the van, 14 flavors, 5 big ones and a last hill, 18 dares, an ending, and the way home.
 
-Game number 31. Place 28 in the feed.
+Game number 31.
 
 - Made on the branch [`game-31`](https://github.com/zeroahero/quest-island/tree/game-31/projects/game-31), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `d132c2a`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

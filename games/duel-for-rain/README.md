@@ -10,7 +10,7 @@ One-on-one duels of timing, to win back the weather.
 
 **In it:** 6 areas, 30 rivals with 6 bosses, 21 powers, 14 flaws, 18 skills, 30 hats, an ending and an endless Long Storm.
 
-Game number 2. Place 4 in the feed.
+Game number 2.
 
 - Made on the branch [`game-2`](https://github.com/zeroahero/quest-island/tree/game-2/projects/game-2), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `6b215a2`.
 - Written by hand here: `own.json`, `own.js` and `own.css`. The rest is made by [`bring.mjs`](../README.md).

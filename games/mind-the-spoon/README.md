@@ -10,7 +10,7 @@ A giant's spoon, through very small villages.
 
 **In it:** 7 lands, 35 deliveries, 16 loads that each behave their own way, 7 pullers, 6 helpers, 35 letters from giants, 20 drawings for the margin, 16 dares, side roads, an ending, and then the washing-up.
 
-Game number 30. Place 59 in the feed.
+Game number 30.
 
 - Made on the branch [`game-30`](https://github.com/zeroahero/quest-island/tree/game-30/projects/game-30), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `140ecc7`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
