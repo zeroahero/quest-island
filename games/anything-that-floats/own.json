@@ -4,5 +4,5 @@
  "about": "Sail away on the furniture",
  "color": "#12403f",
  "card": "Anything That Floats: a flooded family sails to the sea on its own furniture. How it is played: tap a thing, tap where it goes and it is tied on, then let go. Slide sideways to shift the family's weight, tap bundles to catch them, tap things to use them, hold one to untie it.",
- "uses": ["save","setMute","B","told"]
+ "uses": ["save", "setMute", "B", "told", "freshBook", "toBuild", "go", "lean", "pilot", "step", "hook", "fish", "use", "tie", "tied", "pickUp", "letGo", "level", "snapCam", "startSea", "S", "scr", "view", "held", "ALL"]
 }

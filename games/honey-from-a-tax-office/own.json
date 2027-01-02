@@ -8,7 +8,23 @@
   "save",
   "setMute",
   "B",
-  "told"
+  "told",
+  "fresh",
+  "THINGS",
+  "D",
+  "UI",
+  "start",
+  "newDay",
+  "endDay",
+  "next",
+  "bees",
+  "people",
+  "bits",
+  "pops",
+  "say",
+  "cardT",
+  "hintT",
+  "frozen"
  ],
  "patches": [
   {

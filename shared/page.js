@@ -70,8 +70,9 @@ const hear=m=>{const o=say.lastChild;o.replaceChildren(...String(m.text).split(/
    Nothing counts then: what it saves goes into a drawer of its own that is thrown away, and it makes no sound */
 let drawer=null,clock=0;const real=localStorage,{getItem:take,setItem:lay,removeItem:lose,clear:empty}=real;
 real.getItem=k=>drawer?.has(k)?drawer.get(k):take(k);real.setItem=(k,v)=>drawer?void drawer.set(k,String(v)):lay(k,v);real.removeItem=k=>drawer?void drawer.set(k,null):lose(k);real.clear=()=>{if(!drawer)empty()};
-const show=on=>{if(on===!!drawer)return;if(on){drawer=new Map();try{own.show.start();clock=w.setInterval(()=>{try{own.show.step()}catch(e){console.error(e);show(false)}},50)}catch(e){console.error(e);show(false)}}
- else{w.clearInterval(clock);drawer=null;try{own.show.end()}catch(e){console.error(e)}}};
+/* nor does it buzz the phone: no buzz within a moment of a step. Games share the phone, and only the one on screen steps */const buzz=at=>{const n=navigator,was=n.vibrate;if(!was)return;try{if(!was.calm)Object.defineProperty(n,'vibrate',{configurable:true,writable:true,value:Object.assign(v=>performance.now()-n.vibrate.calm.at<200?false:was.call(n,v),{calm:{at:-1e9}})});n.vibrate.calm.at=at}catch{/* then it may buzz */}};
+const show=on=>{if(on===!!drawer)return;if(on){drawer=new Map();buzz(performance.now());try{own.show.start();clock=w.setInterval(()=>{buzz(performance.now());try{own.show.step()}catch(e){console.error(e);show(false)}},50)}catch(e){console.error(e);show(false)}}
+ else{w.clearInterval(clock);drawer=null;buzz(-1e9);try{own.show.end()}catch(e){console.error(e)}}};
 
 const seen=s=>[...root.querySelectorAll(s)].some(e=>e.checkVisibility?.({visibilityProperty:true})??e.offsetParent!==null);
 measure();
@@ -86,4 +87,4 @@ return {/* frames are few now because nothing happens, not because the phone is 
    save(){own.save()},sound(on){if(drawer)return;hush(!on);follow()},stop(){own.stop?.()},
    size(){if(shell.ownerDocument.documentElement.classList.contains('keys'))return void(late=true);if(!measure())return;now('resize');if(away)redraw()},
    still:()=>typeof own.still==='function'?!!own.still():!!own.still&&seen(own.still),
-   tell:()=>own.tell?.()||'',hear,/* for the tests */get beats(){return tick},/* a touch low on the screen must count at once */get quick(){return !!own.quick},get own(){return own},get silent(){return off},get songs(){return [...songs].map(s=>s.state)}}}}})();
+   /* what it does by itself is no news */tell:()=>drawer?'':own.tell?.()||'',hear,/* for the tests */get beats(){return tick},/* a touch low on the screen must count at once */get quick(){return !!own.quick},get own(){return own},get silent(){return off},get songs(){return [...songs].map(s=>s.state)}}}}})();

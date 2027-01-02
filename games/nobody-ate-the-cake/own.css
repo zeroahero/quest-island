@@ -1,0 +1,3 @@
+
+/* the sound button lies beside the picture, not in a box of its own: under the names its round paper goes too, not only what is drawn on it */
+:host(.shell:is(.named,.covered)) #mute{opacity:0!important;pointer-events:none!important}

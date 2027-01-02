@@ -15,7 +15,20 @@
   "foe",
   "endT",
   "result",
-  "ui"
+  "ui",
+  "newSave",
+  "start",
+  "foeSpeed",
+  "doPress",
+  "doSwipe",
+  "doArt",
+  "boot",
+  "setTitle",
+  "storm",
+  "mode",
+  "tut",
+  "A",
+  "V"
  ],
  "clear": "both",
  "patches": [

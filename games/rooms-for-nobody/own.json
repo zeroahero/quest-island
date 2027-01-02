@@ -4,5 +4,5 @@
  "about": "A boarding house for made-up lodgers",
  "color": "#c79f6d",
  "card": "Rooms for Nobody: a boarding house for made-up lodgers. How it is played: somebody knocks with a drawing from their child; compare the two, tap what looks odd, and let them in or not. Then decide who lives beside whom, because what one gives, the next one gets. Small repairs in the day, footprints with a lamp at night, and a door upstairs that has always been locked.",
- "uses": ["save", "muted", "CARD", "state"]
+ "uses": ["save", "muted", "CARD", "state", "DR", "EV", "FEEL", "HX", "JB", "JO", "MAIL", "MODE", "NW", "PEOPLE", "PV", "RARE", "TM", "YX", "air", "alt", "barShow", "cam", "camGo", "camTo", "cardE", "clamp", "colOf", "doorSay", "dusk", "flood", "fly", "found", "fresh", "home", "idle", "insLeave", "insX", "isF", "jobEv", "met", "mood", "morning", "moveTo", "newDay", "openDoor", "pickUp", "ptr", "refeel", "roomX", "say", "seeSlot", "sel", "shut", "snd", "startEvening", "startJob", "startNight", "swap", "toastE", "toastT", "upOf", "upY", "veil", "vel"]
 }

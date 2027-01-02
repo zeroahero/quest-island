@@ -9,7 +9,22 @@
   "muted",
   "M",
   "s",
-  "card"
+  "card",
+  "fresh",
+  "startDay",
+  "view",
+  "letGo",
+  "bump",
+  "charge",
+  "tapAt",
+  "hint",
+  "load",
+  "opening",
+  "later",
+  "title",
+  "shotImg",
+  "toastT",
+  "wear"
  ],
  "patches": [
   {

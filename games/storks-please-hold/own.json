@@ -4,5 +4,5 @@
  "about": "Traffic control for storks, one at a time",
  "color": "#f1e8d6",
  "card": "Storks, Please Hold: traffic control for storks, drawn like a Bauhaus poster. How it is played: flyers circle at their lamps. Tap one and it flies on, one at a time in each piece of sky, the one with the flag first. Every wrong order spills tea. Landings bring stamps, more when nobody had to stop, and stamps build a street. Golden parcels melt when they wait. Odd things drift past and like a tap. 36 shifts in seven towers, three evenings in each, then new skies.",
- "uses": ["save","setMute","B","panel","told"]
+ "uses": ["save", "setMute", "B", "panel", "told", "fresh", "begin", "step", "helper", "greet", "drain", "rng", "show", "TOWN", "SKY", "S", "E", "P", "still", "began0", "which", "skySet", "skyTwo", "page", "pick"]
 }
