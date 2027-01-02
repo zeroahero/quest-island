@@ -136,7 +136,7 @@ const deal=(fams,ones,mine,F,R,o={})=>{const n=fams.reduce((a,f)=>a+f.m.length,0
 /* a pile: o = {n coats, four: how many linings come four times, three: families of three, kin: how unlike partners are 0..2, ties, down, big, ones, mine, roll, cat, black, hard, lin, cuts, weaves, dyes} */
 const makePile=(o,r,seed)=>{const R=rnd(seed),pick=a=>a[R()*a.length|0],n=o.n,ones=o.ones||[];let best=null;const F=field(n+ones.length+(o.mine?1:0),r),target=o.hard||0;
  for(let t=0;t<(target>0?6:3);t++){/* linings: never two that look alike */
-  const used={},L=[];for(const l of shuf(o.lin.slice(),R))if(!used[l[1]]){used[l[1]]=1;L.push(l[0])}
+  const used={},L=[];const Lo=shuf(o.lin.slice(),R);if(o.first)Lo.sort((a,b)=>o.first.includes(b[0])-o.first.includes(a[0]));for(const l of Lo)if(!used[l[1]]){used[l[1]]=1;L.push(l[0])}
   let three=o.three||0,pairs=(n-three*3)/2;if(pairs%1){three++;pairs=(n-three*3)/2}let kinds=pairs,four=o.four||0;if(pairs-four+three>L.length)four=pairs+three-L.length;kinds=pairs-four;const fams=[],cuts=o.cuts;
   const one=()=>({s:pick(cuts),w:pick(o.weaves),d:pick(o.dyes)}),couple=()=>{const a=one(),k=R()*2<(o.kin||0)?(o.kin>1&&R()<o.kin-.9?2:1):0,b=k===0?{...a}:k===1?{...a,s:pick(cuts.filter(x=>x!==a.s))}:one();if(k===2&&b.s===a.s)b.s=pick(cuts.filter(x=>x!==a.s));return [a,b]};
   let i=0;for(;i<kinds;i++){const m=couple();fams.push({l:L[i],m});if(i<four)fams.push({l:L[i],m:R()<.6&&!(o.kin>1)?m.map(c=>({...c})):couple()})}
@@ -234,7 +234,7 @@ const PARTY=[
  pocket:[['ring','A small box. Empty. Good.'],['note','“Said yes before he asked. Told him to ask anyway. V.”'],['key','Two keys on one ring.'],['note','“To whoever sorts the coats: it was you. Every time. Come outside. N. and V.”']]}];
 const TITLES=PARTY.flatMap(p=>p.piles),at=(v,i)=>Array.isArray(v)?v[i]:v;
 /* pile number 0 to 79 */
-const pileSpec=p=>{const q=p/8|0,i=p%8,A=PARTY[q],k=Math.min(1,p/70);return {n:at(A.n,i)-(0),four:p<2?0:Math.min(9,Math.round(at(A.n,i)*(.06+.15*k))),three:at(A.three,i)||0,kin:A.kin||0,ties:at(A.ties,i)||0,down:at(A.down,i)||0,big:at(A.big,i)||0,ones:at(A.ones,i)||[],mine:i===7,roll:A.roll||0,cat:A.cat||at(A.cats,i)||0,hard:p<3?0:.12+.45*k*(.6+.4*(i/7)),near:p<2,lin:LADDER.slice(0,KNOWN[q]),cuts:A.cuts,weaves:A.weaves,dyes:A.dyes,pocket:i%2}};
+const pileSpec=p=>{const q=p/8|0,i=p%8,A=PARTY[q],k=Math.min(1,p/70);return {n:at(A.n,i)-(0),four:p<2?0:Math.min(9,Math.round(at(A.n,i)*(.06+.15*k))),three:at(A.three,i)||0,kin:A.kin||0,ties:at(A.ties,i)||0,down:at(A.down,i)||0,big:at(A.big,i)||0,ones:at(A.ones,i)||[],mine:i===7,roll:A.roll||0,cat:A.cat||at(A.cats,i)||0,hard:p<3?0:.12+.45*k*(.6+.4*(i/7)),near:p<2,lin:LADDER.slice(0,KNOWN[q]),first:LADDER.slice(q?KNOWN[q-1]:0,KNOWN[q]).map(l=>l[0]),cuts:A.cuts,weaves:A.weaves,dyes:A.dyes,pocket:i%2}};
 /* after the ending: fresh piles for ever, easy or hard, in any of the ten houses */
 const freshSpec=(hard,party,seed)=>{const A=PARTY[party],R=rnd(seed);return {n:hard?50:28,four:hard?9:3,three:hard&&R()<.4?2:0,kin:hard?1.5:.7,ties:hard?4:1,down:hard&&R()<.5?.5:0,big:hard?3:1,ones:R()<.5?['dog']:['hat'],roll:A.roll||0,cat:A.cat||0,hard:hard?.55:.1,lin:LADDER,cuts:A.cuts,weaves:A.weaves,dyes:A.dyes}};
 /* END SIM */
@@ -547,7 +547,7 @@ LIN.patch=['Everybody','#efe4cb','#a33b3a','#a33b3a','-',0];
 
 /* ---- starting a pile ---- */
 const seeThings=(drop)=>{views={};const C=P.c.filter(c=>!c.out).sort((a,b)=>a.z-b.z);C.forEach((c,i)=>{const f=free(P,c,1);views[c.id]={x:c.x,y:c.y,a:c.a,k:1,lift:0,dim:f?0:1,wait:drop?i*(calm?.004:Math.min(.034,1.25/C.length)):0,fall:drop?1:0,wob:0,wt:0}});stale=true;want=C.slice();catV=null};
-const begin=(c,o={})=>{cur=c;const spec=c.p<0?freshSpec(c.hard,c.party,c.seed):pileSpec(c.p);room=c.p<0?c.party:c.p/8|0;V=place();const r=clampN(V.pw/V.ph,.72,1.95),sd=o.seed!=null?o.seed:c.p<0?c.seed:c.p*977+(S.best[c.p]?1+(S.gone%50):0)*31+5;P=o.P||null;for(let i=0;!P&&i<9;i++)P=makePile(spec,r,sd+i*101);P.map=null;
+const begin=(c,o={})=>{cur=c;const spec=c.p<0?freshSpec(c.hard,c.party,c.seed):pileSpec(c.p);if(!demo){const nu=spec.lin.map(l=>l[0]).filter(l=>!S.lin[l]);if(nu.length)spec.first=nu}room=c.p<0?c.party:c.p/8|0;V=place();const r=clampN(V.pw/V.ph,.72,1.95),sd=o.seed!=null?o.seed:c.p<0?c.seed:c.p*977+(S.best[c.p]?1+(S.gone%50):0)*31+5;P=o.P||null;for(let i=0;!P&&i<9;i++)P=makePile(spec,r,sd+i*101);P.map=null;
  total=Math.max(1,P.c.filter(q=>q.k!=='mine').length);ups=[];hold=null;fly=[];door_=[];drift=[];glow=null;clearT=null;bright=0;bubble=null;focus=null;newL=o.P?c.newL||0:0;bank={};scene='bed';walk=null;quiet=0;pairs=0;tilt=0;tiltT=-9;
  $('end').hidden=true;bakeRoom();seeThings(!o.still);buttons();if(!o.P&&!demo){const A=PARTY[room];speak(c.p<0?(c.hard?'A hard pile':'An easy pile'):TITLES[c.p],c.p>=0&&c.p%8===0?A.name+'. '+A.line:'',4.2)}
  if(!left(P)&&!demo)clearT=T+.3;save()};
