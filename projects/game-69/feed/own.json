@@ -1,0 +1,8 @@
+{
+ "from": "game-69",
+ "name": "The Florist Sells Pants",
+ "about": "Put the runaway letters back",
+ "color": "#f6c948",
+ "card": "The Florist Sells Pants: in the night the letters on a street of small shops climbed down and went visiting, and every sign came back a real but wrong word. The florist sells PANTS, the bow shop sells BOWLS. Tap a letter to lift it down, tap a gap in another sign and it hops in. The window shows what the shop really sells. 171 hand-painted streets in ten places, signs seen from behind, letters that travel in pairs, letters left over that spell a visitor, and nine strays that end up with a shop of their own. A wrong word makes the customers ask for the wrong thing, and that goes in a book.",
+ "uses": ["save", "setMute", "kept", "told", "showStart", "showStep", "showEnd"]
+}
