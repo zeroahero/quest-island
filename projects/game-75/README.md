@@ -1,0 +1,9 @@
+# Fourth Floor, Party of Three
+
+Swap two neighbours. Three alike throw a party
+
+**How it plays:** everybody in the block is at home alone. Tap one flat, then the one next door, and the two change places through the wall. Three alike next to each other on one floor open the walls and have a party, then go out on the town, and everybody above moves down. A party is loud: sleepers next to it wake up and dance with anybody, grumps bang on the wall and give in the second time, babies cry. Four or more go on until your next move, and then everybody beside them comes along. Five bring the elevator, which swaps any two flats. Everybody who comes next can be seen on the roof, so one party can be planned to set off another: that turns the clock back. At dawn nothing is lost. Keys: arrows and Enter, E for the elevator, K for the keys, Escape to let go. A slide sideways swaps too.
+
+**In it:** 60 evenings in 6 buildings, each with something new (sleepers, an elevator and grumps, iron stairs and a baby, a power cut, a ghost, a landlord), 60 people who ask for something, 10 things for the caretaker's cupboard, an ending, and after it calm or wild evenings without end.
+
+Run it: open `game/index.html` in a browser. Nothing to install.
