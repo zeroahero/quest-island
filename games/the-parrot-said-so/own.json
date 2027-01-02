@@ -9,6 +9,27 @@
   "muted",
   "card",
   "W",
-  "M"
+  "M",
+  "V",
+  "fresh",
+  "SHIP",
+  "CREW",
+  "DEEP",
+  "setOff",
+  "shut",
+  "hush",
+  "cellOf",
+  "cellX",
+  "cellY",
+  "R3",
+  "steady",
+  "take",
+  "shoo",
+  "feed",
+  "hand",
+  "events",
+  "awake",
+  "LAST",
+  "bakedSea"
  ]
 }
