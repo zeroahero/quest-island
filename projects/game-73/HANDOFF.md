@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # The Glacier Is Running Late (game-73)
 
@@ -16,11 +16,12 @@ A village by mistake, on its way to the sea.
 
 ## Who has looked at it
 
-- Gemini, one round with three reviewers: one read the code, one played it, one judged how it looks. 22 findings. 19 were fixed, among them: keys did not work the top buttons before the first press, a question could be answered for you while you read it, two kinds of damaged save stopped the game, pale things were hard to see on pale ice, and the sea had no flags. A second round has been asked for.
-- Two findings were not faults: on its own page a village that was saved goes straight on by itself, which is meant; and the "swipe" that pressed buttons on one engine was made with a mouse (it does nothing now either). One could not be seen again: the book not opening while a question is open. It opens with real touches and with a mouse.
+- Gemini, two rounds with three reviewers each: one read the code, one played it, one judged how it looks. Round 1 brought 22 findings. 19 were fixed, among them: keys did not work the top buttons before the first press, a question could be answered for you while you read it, two kinds of damaged save stopped the game, pale things were hard to see on pale ice, and the sea had no flags. Round 2 brought five small ones: four were fixed, and the fifth, old words still showing after beginning again, was not to be seen in its picture (they are now cleared at once).
+- Nobody has reviewed the few lines changed after round 2. They passed the builder's programs and the feed's tests.
+- Two findings of round 1 were not faults: on its own page a village that was saved goes straight on by itself, which is meant; and the "swipe" that pressed buttons on one engine was made with a mouse (it does nothing now either). One could not be seen again: the book not opening while a question is open. It opens with real touches and with a mouse.
 - The reviewers played about 15% of the way and did not reach the sea. The rest below was done by the builder's own programs and from pictures.
 - The rules, four runs each: left alone, the sea after 71 to 75 minutes with 18 or 19 houses. An average player, 40 to 43 minutes and 26 houses. A good one, 33 to 36 minutes. The longest wait for something new was 68 seconds.
-- A bot with real touches and clicks, on a sped-up clock, with reloads and swipes at awkward moments: phone sizes 390 x 844 and 360 x 640 and laptops 1366 x 768 and 1280 x 800, through the ending and into the next glacier. No errors, no tap without an effect, no swipe that did anything. Each run began part of the way along; none went from the first minute to the sea in one go. After the review's fixes, shorter runs of the same kind were done again on all four sizes.
+- A bot with real touches and clicks, on a sped-up clock, with reloads and swipes at awkward moments: phone sizes 390 x 844 and 360 x 640 and laptops 1366 x 768 and 1280 x 800, through the ending and into the next glacier. No errors, no tap without an effect, no swipe that did anything. Each run began part of the way along; none went from the first minute to the sea in one go. After the last fixes, shorter runs of the same kind were done again on three of these sizes, to the sea and on to the next glacier on two of them.
 - The page left untouched in a browser on a sped-up clock: the sea after 70 minutes.
 - 17 damaged saves, blocked storage and reduced motion: no errors.
 - The feed's own tests, in a throwaway copy of the feed: all pass on phone, small phone, foldable and desk, and so does the test that it plays itself and saves nothing until the first press.
