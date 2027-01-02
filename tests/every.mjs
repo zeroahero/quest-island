@@ -22,7 +22,7 @@ const saved=()=>x.g.evaluate(id=>Object.fromEntries(Object.entries(localStorage)
 const size=(g,o,top,extra)=>async()=>{id=g.id;await start(o,[id],extra);await x.wait(400);const F=await free(),room=await x.g.evaluate(()=>localStorage['little-room-1']);
  /* in by a real swipe, and there with its name over it and one big play button that nothing covers */
  await x.swipe(W/2,F*.6,0,-200,140);assert.equal((await rest()).at,id,'one flick and it is there');await there();await x.wait(500);assert((await st()).covered);assert(await x.at(`[data-game="${id}"] .fd-cover>i`),'a play button');await shot('1-title');
- await x.until(async()=>(await st()).paused,'it waits for play');if(await flat()){const a=await look();await x.wait(500);assert.equal(await look(),a,'and stands still')}
+ /* it plays itself, or it stands still (tests/show.mjs looks closer) */if(await x.g.evaluate(id=>!!Feed.live(id).game.show,id)){await x.wait(600);assert(!(await st()).paused,'it plays itself')}else{await x.until(async()=>(await st()).paused,'it waits for play');if(await flat()){const a=await look();await x.wait(500);assert.equal(await look(),a,'and stands still')}}
  await play();await x.wait(900);await shot('2-play');await clear('in play',top,F);const b=await look();await x.until(async()=>await look()!==b,'it moves',15000);
  /* a drag in the middle is the game's: it gets every bit of it and the feed doesn't move */
  await x.g.evaluate(id=>{window.got=[];for(const k of ['pointerdown','pointermove','pointerup','pointercancel'])Feed.live(id).root.addEventListener(k,e=>got.push([k,Math.round(e.clientX),Math.round(e.clientY)]),true)},id);let drags=0;const went=[];

@@ -10,7 +10,7 @@ Sail away on the furniture.
 
 **In it:** 8 stretches of river that end in something large, 41 things to sail on, 11 people and animals who come along, 24 pairs that get on with each other, 32 dares, 3 forms to fill in for the lock-keeper, a book of the boats that made it, an ending by the sea, and other people's houses after it.
 
-Game number 45. Place 57 in the feed.
+Game number 45.
 
 - Made on the branch [`game-45`](https://github.com/zeroahero/quest-island/tree/game-45/projects/game-45), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `9de7c79`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

@@ -10,7 +10,7 @@ A dragon in the cellar heats the flats.
 
 **In it:** 34 evenings in 8 parts of the house, each with a rule of its own, blizzards, soot, ice, a cat and strays at the window, a big breath that warms everybody, sparks and a shop, a cellar that fills up, 24 tenants with a story, 5 dragons he can become, 14 night flights of 4 kinds, 7 repairs, 8 things in the coal, 9 things carried home, an ending, and a new egg after it.
 
-Game number 56. Place 49 in the feed.
+Game number 56.
 
 - Made on the branch [`game-56`](https://github.com/zeroahero/quest-island/tree/game-56/projects/game-56), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

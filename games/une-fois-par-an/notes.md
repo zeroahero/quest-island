@@ -15,3 +15,5 @@
 - It is a story that turns sad. `card` asks Claude not to say when or how unless asked.
 - With no 3D it says so plainly, and swiping still works.
 - Its tests `play` and `visit` play a short stretch each. With `LONG=1` they play the first 13 turns and a whole visit (`V=12` chooses which): 5 to 15 minutes each.
+- Until the first press the book plays its first minutes by itself (`Show` at the end of `app.js`, and the two places that look at `showKept`). This was written here, not in the story's
+  own repository: put it there too before running its script again, or it is lost. It stays with the first visit, so it gives nothing of the story away.

@@ -10,7 +10,7 @@ The noises of an old house argue all night.
 
 **In it:** 7 parts of the house with a rule each, 41 meetings, 32 noises, 61 things to do, 20 quirks, 14 people and animals, meetings in pairs, an ending, and the neighbours' houses after it.
 
-Game number 62. Place 65 in the feed.
+Game number 62.
 
 - Made on the branch [`game-62`](https://github.com/zeroahero/quest-island/tree/game-62/projects/game-62), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `b2fc365`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

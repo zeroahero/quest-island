@@ -2,8 +2,7 @@
  "from": "game-32",
  "name": "That Was Not a Lamp",
  "about": "Something in this house is only pretending",
- "order": 55,
  "color": "#ffe08a",
  "card": "That Was Not a Lamp: an ink-drawn house in lamplight. The light goes out for a breath, and a shy creature is then pretending to be something in the room. How it is played: tap what has changed, hold anywhere to look closer, slide sideways to follow it to the next room. It learns from what the player misses.",
- "uses": ["save", "muted", "card", "MODE", "held", "told"]
+ "uses": ["save", "muted", "card", "MODE", "held", "told", "m", "S", "seated", "spr", "minis", "lens", "pressed", "slide", "drag", "back", "P0", "ptr", "black", "iris", "fresh", "startNight", "goHouse", "endCard", "goNext", "tapNight", "under", "midY", "clamp"]
 }

@@ -60,7 +60,7 @@ const land=()=>{stopGlide();if(!near||Math.abs(y)<far()*.5)return;const {i,d}=ne
 const goTo=i=>{shutFaves();if(i===at)return bar(false);const d=i>at?1:-1;if(at===home)room.leave();stopGlide();freeze();beside(0);clearTimeout(hideT);near={i,d};if(GAMES[i].home)html.classList.remove('fd-away');else slides[i].hidden=false;slides[at].style.zIndex=d>0?10:11;slides[i].style.zIndex=d>0?11:10;glideTo(-d*far(),1,0,()=>{commit(i);settle()})};
 /* the bar. It goes away by itself, or as soon as they play */
 const linger=ms=>{clearTimeout(hideT);hideT=setTimeout(()=>{if(!faves.hidden||over().contains(document.activeElement)&&document.activeElement.matches(':focus-visible'))return linger(1500);bar(false)},ms)};
-let greeted=false;const bar=(on,v=0,stay)=>{clearTimeout(hideT);if(on){freeze();label();glideTo(0,1,v,()=>{if(owed)return settle();beside(0);if(!stay||small())linger(LINGER);gripSoon()})}else{shutFaves();glideTo(0,0,v,()=>{if(owed)return settle();beside(0);if(!GAMES[at].home&&!covered(at))unfreeze();gripSoon()})}};
+let greeted=false;const bar=(on,v=0,stay)=>{clearTimeout(hideT);if(on){if(!shows(at))freeze();label();glideTo(0,1,v,()=>{if(owed)return settle();beside(0);if(!stay||small())linger(LINGER);gripSoon()})}else{shutFaves();glideTo(0,0,v,()=>{if(owed)return settle();beside(0);if(!GAMES[at].home&&(!covered(at)||shows(at)))unfreeze();gripSoon()})}};
 /* the bar jumps out of the way at once, for a tap that is about to move the room */
 const barNow=()=>{if(!p&&!glide)return;stopGlide();clearTimeout(hideT);shutFaves();const e=over(),o=p;y=0;p=0;beside(0);draw();gripSoon();if(owed&&!dragging)settle();if(!calm.matches){e.hidden=false;const a=e.animate([{opacity:o},{opacity:0}],180);a.onfinish=a.oncancel=()=>{if(!p&&!glide)e.hidden=true}}};
 
@@ -73,6 +73,8 @@ const fetchPack=i=>{const g=GAMES[i];if(g.home||code[g.id])return Promise.resolv
   try{await Promise.all([one(),one(),one()])}catch(e){if(!/newer/.test(e.message))throw e;n=0;parts=[];await Promise.all([one(),one(),one()])}}
  return code[g.id]=await unpack(parts)})().finally(()=>{delete fetching[g.id]})};
 const covered=i=>slides[i].classList.contains('covered');
+/* a game that plays itself until somebody taps (show in shared/page.js) */
+const shows=i=>!begun.has(i)&&!!live[i]?.game?.show;
 /* the title and its big play button belong to the first scene only. A game they have begun waits just as they left it, and a tap goes on */
 const cover=(i,on)=>{const mid=begun.has(i);slides[i].classList.toggle('covered',on);slides[i].classList.toggle('mid',on&&mid);overs[i].classList.toggle('mid',mid);slides[i].querySelector('.fd-cover').setAttribute('aria-label',(mid?'Keep playing ':'Play ')+GAMES[i].name);live[i]?.shell.classList.toggle('covered',on&&!mid)};
 const note=(i,t)=>{slides[i].querySelector('span').innerHTML=t};
@@ -80,16 +82,16 @@ const drop=i=>{const l=live[i];if(!l)return;clearTimeout(l.bye);delete live[i];b
 /* out of sight: frozen at once, and taken out completely after a while. Two heavy games are never kept together */
 const quiet=i=>{const l=live[i];if(!l)return;l.pause();clearTimeout(l.bye);l.bye=setTimeout(()=>{if(at!==i)drop(i)},KEEP)};
 const freeze=()=>{if(live[at]&&!GAMES[at].home)live[at].pause();for(const [i,l] of Object.entries(live))if(+i!==at)l.pause()},unfreeze=()=>{if(document.hidden||Link.keys||Link.poster)return;live[at]?.resume()};
-const wake=async i=>{const g=GAMES[i];if(at!==i||g.home)return;if(live[i]){clearTimeout(live[i].bye);/* they left before it had drawn anything: it goes on from there */if(!slides[i].classList.contains('drawn'))live[i].resume();flush(i);return}
+const wake=async i=>{const g=GAMES[i];if(at!==i||g.home)return;if(live[i]){clearTimeout(live[i].bye);/* they left before it had drawn anything: it goes on from there */if(!slides[i].classList.contains('drawn')||shows(i))live[i].resume();flush(i);return}
  if(g.heavy)for(const k of Object.keys(live))if(GAMES[k].heavy)drop(+k);
  note(i,'<i class="fd-dots"><u></u><u></u><u></u></i>');let pack;try{pack=await fetchPack(i)}catch{if(at===i)note(i,'It couldn’t load just now. Tap to try again.');slides[i].dataset.state='failed';return}
  if(at!==i||live[i])return;if(dragging||glide)return void(restT=setTimeout(()=>wake(i),150));
- let first=true;const shown=()=>{if(!first)return;first=false;slides[i].classList.add('drawn');slides[i].dataset.state='ready';note(i,'');/* a few frames, so it stands there alive behind its name. Then it waits to be played */setTimeout(()=>{if(at===i&&covered(i))live[i]?.pause()},900)};
+ let first=true;const shown=()=>{if(!first)return;first=false;slides[i].classList.add('drawn');slides[i].dataset.state='ready';note(i,'');/* it plays itself, or it gets a few frames, so it stands there alive behind its name. Then it waits to be played */if(shows(i)){live[i].game.show(true);if(at!==i)live[i].pause();return}setTimeout(()=>{if(at===i&&covered(i))live[i]?.pause()},900)};
  try{const l=Plug.open(g.id,pack,slides[i].querySelector('.fd-live'),{ready:shown,share:()=>room.share(),sound:v=>{setLoud(v);live[i]?.game?.sound(loud)},loud:()=>loud,broke:()=>{},touch:finger.matches});live[i]=l;l.shell.classList.toggle('covered',covered(i));l.shell.classList.toggle('named',p>0);if(slides[i].dataset.want){delete slides[i].dataset.want;play()}flush(i)}
  catch(e){console.error(e);note(i,'This one can’t run here. Swipe up or down for another.');slides[i].dataset.state='failed'}};
 /* they tapped the cover: this is where play starts, and the bar goes */
 const play=()=>{const i=at,l=live[i];if(GAMES[i].home||glide&&near)return;if(Link.poster)return Link.full();if(!l){if(slides[i].dataset.state==='failed'){delete slides[i].dataset.state;wake(i)}slides[i].dataset.want=1;return}
- begun.add(i);cover(i,false);l.resume();l.game.play?.();l.game.sound(loud);clearTimeout(hideT);bar(false)};
+ const showed=shows(i);begun.add(i);cover(i,false);l.resume();if(showed)l.game.show(false);l.game.play?.();l.game.sound(loud);clearTimeout(hideT);bar(false)};
 
 /* ---- Bar buttons and favorites ---- */
 const label=()=>GAMES.forEach((g,i)=>{const b=overs[i].querySelector('[data-t="like"]'),on=box.fav.includes(g.id);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Take out of favorites: ':'Add to favorites: ')+g.name)});
@@ -153,11 +155,11 @@ return {get away(){return at!==home},get game(){return GAMES[at].id},get p(){ret
  spot:()=>at===home?null:{at:GAMES[at].id,who:'you'},
  asking:()=>at!==home&&typed&&Date.now()-typed<12e4,
  /* the size changed, or the keyboard came or went */
- fit(){if(!started)return;const stuck=Link.keys||Link.poster;if(!stuck)Feed.hello();if(stuck){if(p||glide||y)barNow();if(at!==home){freeze();if(Link.poster)cover(at,true)}}else if(at!==home&&!covered(at)&&!p&&!glide&&!dragging)unfreeze();if(!glide&&!dragging)draw();live[at]?.game?.size?.();gripSoon()},
+ fit(){if(!started)return;const stuck=Link.keys||Link.poster;if(!stuck)Feed.hello();if(stuck){if(p||glide||y)barNow();if(at!==home){freeze();if(Link.poster)cover(at,true)}}else if(at!==home&&(!covered(at)&&!p||shows(at))&&!glide&&!dragging)unfreeze();if(!glide&&!dragging)draw();live[at]?.game?.size?.();gripSoon()},
  start(r){room=r;for(const e of [...slides.filter(s=>s!==document.body),...overs,steps,grip,faves])html.append(e);html.classList.add('fd');started=true;Swipe(swipes);label();draw();setTimeout(around,3000);
   /* a tap in the room while the names are out: they are gone before it hears about it */
   document.body.addEventListener('click',()=>{if(at===home&&(p||glide))barNow()},true);
-  document.addEventListener('visibilitychange',()=>{if(at===home)return;if(document.hidden){freeze();clearTimeout(live[at]?.bye);const i=at;if(live[i])live[i].bye=setTimeout(()=>{if(document.hidden){drop(i);cover(i,true)}},KEEP)}else{clearTimeout(live[at]?.bye);if(!live[at])wake(at);else if(!covered(at)&&!p)unfreeze()}});
+  document.addEventListener('visibilitychange',()=>{if(at===home)return;if(document.hidden){freeze();clearTimeout(live[at]?.bye);const i=at;if(live[i])live[i].bye=setTimeout(()=>{if(document.hidden){drop(i);cover(i,true)}},KEEP)}else{clearTimeout(live[at]?.bye);if(!live[at])wake(at);else if(!covered(at)&&!p||shows(at))unfreeze()}});
   /* the size changed in the middle of a slide or a fade: it ends at once, where it was going */
 addEventListener('resize',()=>{glide?.end();draw();setTimeout(()=>live[at]?.game?.size?.(),60)});gripSoon()},
  /* they have just come in: the bar is there for a moment, like in any feed */

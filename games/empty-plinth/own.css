@@ -1,0 +1,2 @@
+/* while the feed shows its names, the game's own round buttons and signs stay away */
+:host(.shell:is(.named,.covered)) :is(#pause,#mute,#spec,#big,#tip,#ban){opacity:0!important;pointer-events:none!important}

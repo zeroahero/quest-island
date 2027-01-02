@@ -10,7 +10,7 @@ A boarding house for made-up lodgers.
 
 **In it:** 36 friends to meet, each with a story in three parts; 10 impostors; 24 kinds of room; 8 small jobs; a door upstairs that has always been locked; an ending; and a second street after it that is built differently.
 
-Game number 22. Place 51 in the feed.
+Game number 22.
 
 - Made on the branch [`game-22`](https://github.com/zeroahero/quest-island/tree/game-22/projects/game-22), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `7008693`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
