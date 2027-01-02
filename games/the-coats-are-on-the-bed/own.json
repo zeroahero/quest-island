@@ -1,0 +1,8 @@
+{
+ "from": "game-70",
+ "name": "The Coats Are on the Bed",
+ "about": "Match the linings and send everybody home",
+ "color": "#3e5a5c",
+ "card": "The Coats Are on the Bed: a calm matching game with no clock and no losing. A party, and all the guests' coats lie in one enormous pile on the bed. How it is played: tap a coat that has nothing lying on it, then tap the one with the same lining, and two people put them on and go out into the night. Undo is free, the lamp shows a pair, and shaking the bed lays out what is left afresh. 80 piles at ten parties, a cat who moves when she wants to, a dog that looks like a coat, 34 linings, 40 things left in pockets, an ending, and fresh piles for ever.",
+ "uses": ["save", "muted", "bookOpen", "story", "demoStart", "demoEnd"]
+}

@@ -1,0 +1,8 @@
+{
+ "from": "game-71",
+ "name": "It Was Funnier at the Other End",
+ "about": "Seat five guests. Start one small laugh",
+ "color": "#14110e",
+ "card": "It Was Funnier at the Other End: a seating game about dinners that are going badly. How it is played: tap a guest and they sit down, tap two who sit to swap them, then tell the joke. A laugh of 1 starts at the near end and runs from guest to guest; one adds, one doubles, one laughs again, so the order is everything. Each evening needs a laugh of a certain size in four courses. Between evenings choose a new guest, something for the house, or send somebody home. Nine evenings are a season, and the last dinner is for Great-Aunt Nought, who has never laughed.",
+ "uses": ["save","mute","muted","story","demoStart","demoStep","demoEnd"]
+}

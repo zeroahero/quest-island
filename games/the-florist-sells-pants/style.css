@@ -1,0 +1,50 @@
+/* Made by games/bring.mjs from the finished game. Change the game or the own files, not this one. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.the-page,.the-page{margin:0;height:100%;overflow:hidden;background:#cdb694;color:#35201a;font:600 16px/1.3 "Avenir Next","Trebuchet MS","Gill Sans",Verdana,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;touch-action:none}
+#probe{position:absolute;visibility:hidden;pointer-events:none;width:0;height:0;padding-top:var(--page-top);padding-bottom:var(--page-bottom)}
+#all{position:absolute;inset:0;overflow:hidden}
+#town{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+button{font:inherit;color:inherit;border:0;padding:0;margin:0;cursor:pointer;touch-action:none;background:none}
+.ic{position:absolute;width:46px;height:46px;border-radius:12px;background:#fff3d6;border:3px solid #35201a;box-shadow:0 3px 0 #35201a;display:grid;place-items:center}
+.ic:active,.go:active,.st:active{transform:translateY(2px);box-shadow:0 1px 0 #35201a}
+.ic svg{width:28px;height:28px;display:block;pointer-events:none}
+.ic[hidden]{display:none}
+.ic i{position:absolute;right:-7px;top:-8px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#d8365a;color:#fff;font:700 13px/22px "Avenir Next","Trebuchet MS",sans-serif;text-align:center;pointer-events:none}
+button:focus-visible{outline:3px solid #2f7fb0;outline-offset:2px}
+.go{position:absolute;height:56px;min-width:150px;padding:0 20px;border-radius:14px;background:linear-gradient(#ffe08a,#f0b038);border:3px solid #35201a;box-shadow:0 4px 0 #35201a;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
+.go[hidden]{display:none}
+.go svg{width:26px;height:26px}
+#sheet{position:absolute;inset:0;background:rgba(40,20,30,.5);display:none}
+#sheet.on{display:block}
+#card{position:absolute;background:#fbecc9;border:4px solid #35201a;border-radius:16px;box-shadow:0 6px 0 #35201a;padding:10px 12px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+#card .hd{display:flex;align-items:center;gap:8px;min-height:46px}
+#card .hd canvas{flex:1;min-width:0;height:44px;object-fit:contain}
+#card .ic{position:relative;flex:none}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.st{position:relative;height:44px;border-radius:10px;background:#fff9e8;border:2.5px solid #35201a;box-shadow:0 2px 0 #35201a;font-size:17px;font-weight:700}
+.st[disabled]{background:#dccba6;color:#8d7a5c;border-color:#a08b68;box-shadow:none;cursor:default}
+.st.ok{background:#ffe08a}.st.now{outline:3px solid #2f7fb0;outline-offset:1px}
+.st svg{position:absolute;right:2px;top:2px;width:15px;height:15px}
+.st canvas{width:34px;height:34px;display:block;margin:auto}
+.lab{font-size:14px;line-height:1.2;display:flex;align-items:center;gap:8px}
+.lab b{font-size:15px}
+.row{display:flex;gap:7px;align-items:center}
+.wide{flex:1;height:46px;border-radius:12px;background:#fff9e8;border:3px solid #35201a;box-shadow:0 3px 0 #35201a;font-size:16px;font-weight:700;padding:0 8px;white-space:nowrap;overflow:hidden}
+.wide[disabled]{background:#dccba6;color:#7d6a4c;border-color:#a08b68;box-shadow:none}
+.say{flex:1 1 0;min-height:0;max-height:74px;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;border-bottom:2px dotted #c7ab7a;font-size:15px;line-height:1.22}
+.say canvas{width:96px;height:26px}
+.grow{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px;justify-content:space-evenly}
+.pots{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.pots .st{height:58px}.pots .st canvas{width:40px;height:40px}
+.pots small{display:block;font-size:13px;line-height:1.1}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* A game that was made as a page: its page, inside the feed. bring.mjs puts this after the game's own style.
+   The game's safe areas are --page-top and --page-bottom: what Claude covers, and the strip for the swipe that calls the names. */
+.the-page.the-page{position:absolute;top:0;left:0;margin:0;overflow:hidden;container:page/size;contain:layout paint;touch-action:none;--page-top:var(--st,0px);--page-bottom:calc(var(--sb,0px) + 46px)}
+:host{isolation:isolate}.the-page.page-on{background:none}.page-back{position:absolute;z-index:-1;inset:0;width:100%;height:100%}.page-back[hidden]{display:none}
+.the-page.the-page[data-clear]{--page-bottom:46px}.the-page.the-page[data-clear=both]{--page-top:0px}
+/* the names lie over the picture, so everything but the picture makes room for them. The same before the first play */
+.the-page>*>:not(canvas:first-child){transition:opacity .2s}:host(.shell:is(.named,.covered)) .the-page>*>:not(canvas:first-child){opacity:0!important;pointer-events:none!important}
+.page-says{position:absolute;z-index:50;left:12px;right:12px;bottom:calc(var(--sb,0px) + 54px);max-width:460px;margin:auto;background:#fff;color:#17111f;border-radius:20px;box-shadow:0 6px 24px #0006;font:500 16px/1.45 Poppins,system-ui,sans-serif;touch-action:pan-y}
+.page-says[hidden]{display:none}.page-says>div{max-height:min(38vh,300px);overflow:auto;overscroll-behavior:contain;padding:14px 52px 14px 18px;user-select:text;-webkit-user-select:text}.page-says p{margin:0 0 9px}.page-says p:last-child{margin:0}
+.page-says>button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:#5b5468;font:600 24px/1 system-ui;cursor:pointer}:host(.shell:is(.named,.covered)) .page-says{visibility:hidden}

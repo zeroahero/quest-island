@@ -1,0 +1,2 @@
+/* while the feed shows the name and the play button, the game's own round buttons step aside */
+:host(.shell:is(.named,.covered)) :is(#snd,#halt){opacity:0!important;pointer-events:none!important}

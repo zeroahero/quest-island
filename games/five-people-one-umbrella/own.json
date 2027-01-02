@@ -1,0 +1,8 @@
+{
+ "from": "game-72",
+ "name": "Five People, One Umbrella",
+ "about": "Get everybody home dry",
+ "color": "#4c6672",
+ "card": "Five People, One Umbrella: five turned wooden toy friends walk home across a toy town while it rains more each street, with one umbrella. Slide sideways to walk, and they keep walking. Tap a friend to throw them the umbrella: now you are that friend. Hold to pull everybody in close. Whoever is left out gets wet, and when most are soaked they vote to turn back. 24 streets in 6 parts of town, 9 friends with habits, 8 umbrellas, buses, gutters, a goose, wind, hail, trams, two weddings and a flooded street where the umbrella is a boat. Afterwards: storms for all nine friends at once. The friends are played by the computer.",
+ "uses": ["save", "setMute", "B", "page", "told", "resume", "demoOn", "demoStep", "demoOff", "DM"]
+}

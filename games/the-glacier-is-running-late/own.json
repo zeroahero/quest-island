@@ -1,0 +1,8 @@
+{
+ "from": "game-73",
+ "name": "The Glacier Is Running Late",
+ "about": "A village by mistake, on its way to the sea",
+ "color": "#8ebbe8",
+ "card": "The Glacier Is Running Late: a calm game that goes on by itself. A village was built on a glacier by mistake, and is creaking along to the sea at a hand's width at a time. Left alone it gets there in about 70 minutes, and nothing is ever lost. How it is played: tap a thing in the ice, and the nearest loose button pops off and a crack runs through that thing and on; aim so that one crack frees three. Slide sideways to look along the glacier. What turns up most decides what the village builds, and what it becomes: a spa, an orchestra, a museum of boots, one long dinner, a harbor with no water. 60 things in the ice, 25 villagers, 30 houses, nine landscapes with 36 scenes beside the way, a mammoth who would like breakfast, and the sea at the end. Then another glacier, with one thing kept.",
+ "uses": ["save", "muted", "pageOpen", "busy", "story", "demoStart", "demoEnd"]
+}

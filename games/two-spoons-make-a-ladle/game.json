@@ -1,0 +1,15 @@
+{
+ "id": "two-spoons-make-a-ladle",
+ "name": "Two Spoons Make a Ladle",
+ "about": "Put two alike together and refill the house",
+ "color": "#a9cdb0",
+ "card": "Two Spoons Make a Ladle: a merging game in an empty house. Grandma gave everything away and the family comes on Sunday. How it is played: tap a thing on the shelf and then its twin, and they become one bigger thing (two spoons a ladle, two ladles a soup tureen, two tureens a bathtub). The drawer gives more. Pale shapes in the room show what is missing; relatives at the door each remember one thing. Some different things go together too.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-74 at 4adcef8"
+}

@@ -1,0 +1,8 @@
+{
+ "from": "game-76",
+ "name": "The Cats Are Not Speaking",
+ "about": "Give each cat a place out of sight",
+ "color": "#f3ebda",
+ "card": "The Cats Are Not Speaking: a logic puzzle about cats who have fallen out. How it is played: tap a place in the room and a cat goes there. It looks along the floor in four straight lines until something blocks the view. No cat may see another. A patch of sun wants a cat, a cushion says how many cats must be able to see it, and a bowl wants exactly one cat watching. Later come doors, mirrors, low tables, a dog, a kitten and a robot. 120 rooms in 8 homes, each with one answer that can be worked out, and a last room where the rule turns round.",
+ "uses": ["save","mute","muted","story","demoStart","demoStep","demoEnd"]
+}

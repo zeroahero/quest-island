@@ -1,6 +1,6 @@
 <!-- Written by games/readmes.mjs. Change game.json or the README on the game’s own branch, not this page. -->
 
-# All 70 games
+# All 77 games
 
 The number is the one a game was made under. Games without a number were not made on a branch of that kind.
 
@@ -72,7 +72,14 @@ The number is the one a game was made under. Games without a number were not mad
 | 66 | [Please Do Not Fold](please-do-not-fold/README.md) | Cards that fold themselves into animals | [`game-66`](https://github.com/zeroahero/quest-island/tree/game-66/projects/game-66) |
 | 67 | [Mind Your Own Floor](mind-your-own-floor/README.md) | Two mosaic floors at war. Send geese | [`game-67`](https://github.com/zeroahero/quest-island/tree/game-67/projects/game-67) |
 | 68 | [The River Keeps the Change](the-river-keeps-the-change/README.md) | Wash the sand away and keep the gold | [`game-68`](https://github.com/zeroahero/quest-island/tree/game-68/projects/game-68) |
+| 69 | [The Florist Sells Pants](the-florist-sells-pants/README.md) | Put the runaway letters back | [`game-69`](https://github.com/zeroahero/quest-island/tree/game-69/projects/game-69) |
+| 70 | [The Coats Are on the Bed](the-coats-are-on-the-bed/README.md) | Match the linings and send everybody home | [`game-70`](https://github.com/zeroahero/quest-island/tree/game-70/projects/game-70) |
+| 71 | [It Was Funnier at the Other End](it-was-funnier-at-the-other-end/README.md) | Seat five guests. Start one small laugh | [`game-71`](https://github.com/zeroahero/quest-island/tree/game-71/projects/game-71) |
+| 72 | [Five People, One Umbrella](five-people-one-umbrella/README.md) | Get everybody home dry | [`game-72`](https://github.com/zeroahero/quest-island/tree/game-72/projects/game-72) |
+| 73 | [The Glacier Is Running Late](the-glacier-is-running-late/README.md) | A village by mistake, on its way to the sea | [`game-73`](https://github.com/zeroahero/quest-island/tree/game-73/projects/game-73) |
+| 74 | [Two Spoons Make a Ladle](two-spoons-make-a-ladle/README.md) | Put two alike together and refill the house | [`game-74`](https://github.com/zeroahero/quest-island/tree/game-74/projects/game-74) |
 | 75 | [Fourth Floor, Party of Three](fourth-floor-party-of-three/README.md) | Swap two neighbors. Three alike: a party | [`game-75`](https://github.com/zeroahero/quest-island/tree/game-75/projects/game-75) |
+| 76 | [The Cats Are Not Speaking](the-cats-are-not-speaking/README.md) | Give each cat a place out of sight | [`game-76`](https://github.com/zeroahero/quest-island/tree/game-76/projects/game-76) |
 |  | [The little room](little-room/README.md) | Pick a door, sit down and talk it over |  |
 |  | [Snipe the Animals](snipe/README.md) | Aim, let go, and see what hatches |  |
 |  | [Une fois par an](une-fois-par-an/README.md) | One visit a year. It turns sad. |  |
