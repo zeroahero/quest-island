@@ -1,0 +1,15 @@
+{
+ "id": "fourth-floor-party-of-three",
+ "name": "Fourth Floor, Party of Three",
+ "about": "Swap two neighbors. Three alike: a party",
+ "color": "#152a4a",
+ "card": "Fourth Floor, Party of Three: a swapping puzzle on the front of a block of flats at night. How it is played: tap one flat, then the one next door, and the two people change places. Three alike next to each other on one floor have a party and go out, and everybody above moves down. Parties are loud: sleepers next door wake up and dance with anybody, grumps bang on the wall and give in the second time. Four go on until the next move and take along whoever stands beside them. Five bring the elevator. A piano, a shy dog and two shy friends move one step for each party. Each of 60 evenings in 6 buildings somebody asks for something, before dawn. At dawn nothing is lost. The last evening is the caretaker's own, whose bell nobody has ever rung.",
+ "peek": "peek.jpg",
+ "page": "page.html",
+ "style": "style.css",
+ "scripts": [
+  "shared/page.js",
+  "game.js"
+ ],
+ "from": "game-75 at 6ef82a2"
+}

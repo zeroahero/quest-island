@@ -1,6 +1,6 @@
 <!-- Written by games/readmes.mjs. Change game.json or the README on the game’s own branch, not this page. -->
 
-# All 69 games
+# All 70 games
 
 The number is the one a game was made under. Games without a number were not made on a branch of that kind.
 
@@ -72,6 +72,7 @@ The number is the one a game was made under. Games without a number were not mad
 | 66 | [Please Do Not Fold](please-do-not-fold/README.md) | Cards that fold themselves into animals | [`game-66`](https://github.com/zeroahero/quest-island/tree/game-66/projects/game-66) |
 | 67 | [Mind Your Own Floor](mind-your-own-floor/README.md) | Two mosaic floors at war. Send geese | [`game-67`](https://github.com/zeroahero/quest-island/tree/game-67/projects/game-67) |
 | 68 | [The River Keeps the Change](the-river-keeps-the-change/README.md) | Wash the sand away and keep the gold | [`game-68`](https://github.com/zeroahero/quest-island/tree/game-68/projects/game-68) |
+| 75 | [Fourth Floor, Party of Three](fourth-floor-party-of-three/README.md) | Swap two neighbors. Three alike: a party | [`game-75`](https://github.com/zeroahero/quest-island/tree/game-75/projects/game-75) |
 |  | [The little room](little-room/README.md) | Pick a door, sit down and talk it over |  |
 |  | [Snipe the Animals](snipe/README.md) | Aim, let go, and see what hatches |  |
 |  | [Une fois par an](une-fois-par-an/README.md) | One visit a year. It turns sad. |  |
