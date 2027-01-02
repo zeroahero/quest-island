@@ -8,9 +8,9 @@ Teach a tin butler. He learns exactly that.
 
 **How it plays:** Pick a thing for him to hold, slide sideways to show him where it goes, or tap him to nod. When you think he has it, ring the bell and he does a whole row alone.
 
-**In it:** 7 rooms, 41 lessons and evenings, a family of 10, 14 parts, a rival butler, 34 mistakes to collect, 10 dares, 10 coats of paint, one last question with no right answer, and other houses after it.
+**In it:** 7 rooms, 41 lessons and evenings, 14 side lessons (your turn, silent wishes, undoing bad teaching), a family of 10, 14 parts, a rival butler, 100 mishaps to collect, 20 dares, 13 coats of paint, hats, friends and tablecloths for biscuits, one last question with no right answer, and six odd sorts of houses after it.
 
-Game number 37. Place 52 in the feed.
+Game number 37.
 
 - Made on the branch [`game-37`](https://github.com/zeroahero/quest-island/tree/game-37/projects/game-37), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

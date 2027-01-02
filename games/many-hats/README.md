@@ -10,7 +10,7 @@ Change your hat, change who you are, and see what the town does.
 
 **In it:** 10 hats with an activity each, 21 residents, 4 districts, 154 story moments, secrets, events, vehicles, a home and a parade.
 
-Game number 5. Place 7 in the feed.
+Game number 5.
 
 - Made on the branch [`game-5`](https://github.com/zeroahero/quest-island/tree/game-5/projects/game-5), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `a601045`.
 - Written by hand here: `own.json`, `own.js` and `own.css`. The rest is made by [`bring.mjs`](../README.md).

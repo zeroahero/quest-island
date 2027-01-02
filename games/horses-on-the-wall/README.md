@@ -10,7 +10,7 @@ Drum the horses off the cave wall.
 
 **In it:** 7 caves, 34 rides, 14 horses and foals without end, 6 other animals, a lion, 24 things to find (earths, marks and charms), an ending, and long nights after it.
 
-Game number 42. Place 37 in the feed.
+Game number 42.
 
 - Made on the branch [`game-42`](https://github.com/zeroahero/quest-island/tree/game-42/projects/game-42), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `c803a77`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

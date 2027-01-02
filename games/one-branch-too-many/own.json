@@ -2,7 +2,6 @@
  "from": "game-53",
  "name": "One Branch Too Many",
  "about": "Gardener to one enormous tree",
- "order": 44,
  "color": "#8a6038",
  "card": "One Branch Too Many: gardener to one enormous tree with a village in it. How it is played: hold on a branch to saw and let go in the gold; what is cut makes the bud below it grow. Slide a young shoot sideways to bend it. Every villager wants sun, shade, or a branch out of the bedroom.",
  "uses": ["save","setMute","B","told"]

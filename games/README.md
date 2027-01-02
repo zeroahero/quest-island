@@ -1,7 +1,7 @@
 # Adding a game
 
-One folder here is one game. There is no list to change anywhere: `node build.mjs` looks in `games/`, and the feed, the
-favorites, the tests and what Claude is told all come from each folder's `game.json`.
+One folder here is one game. There is no list you have to change: `node build.mjs` looks in `games/`, and the feed, the
+favorites, the tests and what Claude is told all come from each folder's `game.json`. Where a game comes up in the feed is not written in the game: it is in `feed/order.json`, a list of ids. A game that isn't in it comes last.
 
 1. Make a folder, for example `games/bubbles/`.
 2. Put in `game.json`, the page, the style, the code and a peek picture (a JPEG, upright, about 25 KB).
@@ -15,7 +15,6 @@ favorites, the tests and what Claude is told all come from each folder's `game.j
 | --- | --- |
 | `id` | Small letters, numbers and dashes. Never change it: saves use it |
 | `name`, `about` | The name people see, and one short line about it (about 40 letters). Both lie over the picture, bottom left |
-| `order` | Its place in the feed, counting up |
 | `peek` | The picture shown until the game is there |
 | `color` | The color behind the picture |
 | `page`, `style`, `scripts` | The game's HTML (no `<html>` or `<body>`), its CSS (`:host` is the whole screen) and its code, in order |

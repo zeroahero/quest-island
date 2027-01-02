@@ -2,7 +2,6 @@
  "from": "game-46",
  "name": "Nobody Ate the Cake",
  "about": "The cake is gone. Somebody fibs.",
- "order": 61,
  "color": "#40343c",
  "card": "Nobody Ate the Cake: a comic mystery made of torn paper. The lights go out at a party, and when they come back somebody has eaten the cake. How it is played: tap guests and things to collect small cards, hold two cards together to find a fib, tap a fibber to hear their secret, and say who ate it. Slide sideways to the next room. Every evening can be worked out without guessing. If they ask, help them think, and don't name the eater unless they want it.",
  "uses": ["save","setMute","muted","page","held","told"]

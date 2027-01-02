@@ -10,7 +10,7 @@ Surf hills that roll, on a front door.
 
 **In it:** 7 countries, each with its own ground, colors and things to run into (haystacks, grape vats, whirlwinds, chimney smoke, wind, ice, rainbows), 15 things to ride, 15 turns and landings to find, 56 dares, 8 kinds of weather, 10 passengers who give their hats, 7 people to race for a stripe on your scarf, small lives going on under the hills, folds to ride inside, 7 hills with names and faces, a mountain that has never moved, an ending, and night tides after it.
 
-Game number 34. Place 30 in the feed.
+Game number 34.
 
 - Made on the branch [`game-34`](https://github.com/zeroahero/quest-island/tree/game-34/projects/game-34), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

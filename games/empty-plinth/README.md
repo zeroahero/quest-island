@@ -10,7 +10,7 @@ Park statues brawl for the best spot.
 
 **In it:** 10 statues to play, 7 park places that break, 15 kinds of foe, 6 bosses, 28 bouts in a night, 24 carvings to pick from, 16 finds to wear, 30 tricks, an ending at dawn, harder nights after it and an endless lawn.
 
-Game number 18. Place 20 in the feed.
+Game number 18.
 
 - Made on the branch [`game-18`](https://github.com/zeroahero/quest-island/tree/game-18/projects/game-18), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `28d40dd`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

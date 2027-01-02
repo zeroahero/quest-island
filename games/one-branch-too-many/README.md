@@ -10,7 +10,7 @@ Gardener to one enormous tree
 
 **In it:** 7 heights of one tree with rules of their own, 34 mornings, 26 villagers, 9 sorts of wood to graft, 12 guests and pests, storms and feasts, 16 things to make from what came down, an ending, and a seedling after it that goes on for ever.
 
-Game number 53. Place 44 in the feed.
+Game number 53.
 
 - Made on the branch [`game-53`](https://github.com/zeroahero/quest-island/tree/game-53/projects/game-53), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `4017021`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

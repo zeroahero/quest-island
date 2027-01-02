@@ -10,7 +10,7 @@ Cards that fold themselves into animals.
 
 **In it:** 60 cards on six kinds of paper, 28 people on seven floors, 10 places that change the rules, 12 things for the desk, an ending, and overtime with everybody again. Cards are chosen openly, never drawn from a pack.
 
-Game number 66. Place 63 in the feed.
+Game number 66.
 
 - Made on the branch [`game-66`](https://github.com/zeroahero/quest-island/tree/game-66/projects/game-66), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `9bb2627`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

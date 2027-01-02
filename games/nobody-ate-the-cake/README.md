@@ -10,7 +10,7 @@ The cake is gone. Somebody fibs.
 
 **In it:** 7 parties, each with a trick of its own, 28 evenings and a last one that joins them, 24 guests with a secret each, 28 finds, 7 evenings with few looks, an ending, and new evenings without end after it. Every evening can be worked out without guessing.
 
-Game number 46. Place 61 in the feed.
+Game number 46.
 
 - Made on the branch [`game-46`](https://github.com/zeroahero/quest-island/tree/game-46/projects/game-46), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `a8fb359`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

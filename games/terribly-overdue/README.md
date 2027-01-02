@@ -10,7 +10,7 @@ Run from wild library books, carry friends out
 
 **In it:** 6 floors, 24 rounds, 12 kinds of wild book, 6 bosses, 11 pages to run as, 25 things to wear, 9 words to spell, 72 stamps, an ending and night shifts without end.
 
-Game number 21. Place 22 in the feed.
+Game number 21.
 
 - Made on the branch [`game-21`](https://github.com/zeroahero/quest-island/tree/game-21/projects/game-21), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `4a879a9`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
