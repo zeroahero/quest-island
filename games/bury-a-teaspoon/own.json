@@ -4,13 +4,5 @@
  "about": "Bury odd things and pick what comes up",
  "color": "#f4ead2",
  "card": "Bury a Teaspoon: a flower bed where anything buried grows. How it is played: tap bare earth to bury what is in hand, hold a plant to water it and let go when the water reaches the sleeping thing, tap it to pick. Two plants side by side may cross into a new one. Neighbours ask for things; each stretch of the bed gives a piece of the label on a locked box.",
- "uses": [
-  "save",
-  "S",
-  "KIND",
-  "ORDER",
-  "WHO",
-  "resting",
-  "setMute"
- ]
+ "uses": ["save", "S", "KIND", "ORDER", "WHO", "resting", "setMute", "CROSS", "FLY", "FX", "LEFT", "NB", "PLACE", "SAY", "VIS", "XS", "acc", "beside", "bolt", "camMax", "camTo", "camV", "camX", "canPlant", "cardOn", "centre", "childOf", "clamp", "deep", "edge", "endSpoon", "ending", "fresh", "ghost", "hold", "hud", "idle", "kb", "keys", "letKey", "need", "newPlant", "noteT", "pairs", "pick", "pickOf", "plant", "podXY", "pour", "shake", "sheetOn", "shoo", "shown", "skyMix", "startEnd", "stop", "sx", "takePod", "taught", "tray", "trayKey", "vis", "waitCards", "washT", "splat", "colsOf"]
 }
