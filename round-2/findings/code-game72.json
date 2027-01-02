@@ -1,0 +1,14 @@
+{
+ "reviewer": "code-game72",
+ "summary": "Read change.diff in full and verified the updated simulation, UI, and input code in round-2/game/index.html. All five round-1 findings are fixed, but the new S.wall boundary behind a crossed flood introduces one soft-lock when a wind gust drops the umbrella behind the wall.",
+ "notes": "1. Touch walking velocity persisting into boat: fixed (case 'flood' line 236 and sail() line 280 clear S.inp[p].v; heard() 'boat'/'ashore' line 602 resets wv, saves/restores bv, and updates active pointers in PT).\n2. Muting during opening demo reverted: fixed (setMute() line 661 now also writes DM.B.mute = B.mute while DM is active).\n3. Walking backwards after crossing a flood re-triggers it: fixed, but made something worse (case 'flood' line 236 marks t.st = 1 and sail() line 280 sets S.wall = b.x1 + 4 to block friends in step() line 173, which prevents re-entry; however, drop() line 160 does not clamp to S.wall, creating an unreachable umbrella soft-lock reported below).\n4. pointercancel unfreezing a resumed game: fixed (cancel() line 652 now restores frozen = true when p.ice && !p.dm).\n5. Hiding tab while Player 2 holds P: fixed (pause() line 685 now sends send('v', 0, 1) when keys.pr is set before clearing keys).",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 160,
+   "title": "Umbrella blown backwards by a wind gust after a flood can land behind S.wall and become permanently unreachable",
+   "scenario": "After crossing a flood (sail(), line 280), S.wall is set to b.x1 + 4 and step() (line 173) clamps every friend to p.x >= S.wall. If a wind gust occurs shortly after the flood (e.g. Storms 3-5, such as Storm 5 seed 7 where a gust spawns 211 units past flood.x1, or Street 22 if the player walks back toward the shore) and the player throws a non-tough umbrella to a non-Pim friend near S.wall while the gust is blowing, fly() (line 213) calls drop(S, clamp(p.x - 66, 40, S.L - 20), 20). Because drop() (line 160) does not clamp u.x to S.wall, the umbrella lands up to 66 units left of S.wall (outside even Pim's 26-unit pickup reach, and with any dog cleared by case 'flood'). No friend can walk past S.wall to retrieve it, and the street cannot be finished without holding the umbrella (line 180), forcing a restart or waiting to get soaked."
+  }
+ ]
+}

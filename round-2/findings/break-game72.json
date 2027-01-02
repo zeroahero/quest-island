@@ -1,0 +1,17 @@
+{
+ "reviewer": "break-game72",
+ "summary": "Re-tested Five People, One Umbrella on both upright phone and laptop, verifying every Round 1 fix, stress-testing the new opening, pause button, and return-from-background flows, and progressing through Streets 1–4 to unlock Pim and District 2 (The High Street).",
+ "notes": "Round 1 finding statuses:\n1. [high] Leaving and returning silently freezes street & swallows first tap: FIXED. On both phone and laptop, returning displays a clear 'Touch to walk on' sign; tapping a friend's portrait on phone or pressing key 3 on laptop both resumes and immediately throws the umbrella to that friend; and tapping the pause button while 'Touch to walk on' is up cleanly opens 'Under a doorway' and clears the sign on 'Walk on'.\n2. [high] Opening attract loop has no title/start cue & drops you mid-street with wet friends: FIXED. The opening now displays 'Five People, One Umbrella' on the top wooden bar instead of the button counter and progress bar. Tapping Sound during the opening toggles audio without starting the game, tapping the title bar starts play cleanly, and friends start completely dry when play begins from the on-screen scene.\n3. [medium] Swipe-to-walk hint over bottom portraits: FIXED. The slide-to-walk hand hint now appears high on the houses, well away from the friends and bottom portraits (while the separate tap-to-throw hint still points at a wet portrait when appropriate).\n4. [medium] Pause/menu hidden behind progress bar: FIXED. A round pause button ('Stop under a doorway') now sits beside the sound button during active play on both phone and laptop, hides cleanly during the opening, door-arrival animation, and open modals, and works reliably at all tested moments.\n5. [low] Spamming 1–5 wins Street 1: Left on purpose (not re-reported; later streets require real management).\n6. [nit] Album moment toast overlaps progress bar on dismiss: FIXED. Filmed 'Warm door' dismissing on phone and checked 'Long Gutter' on laptop; toasts remain below the wooden progress bar and fade out cleanly.\n\nHow far I got in Round 2: Completed Streets 1 ('The Bench to the Baker'), 2 ('Gutter Row'), 3 ('Two Dogs Lane'), and 4 ('Long Gutter'), accumulating 171 buttons, unlocking the 6th friend Pim ('Weighs about as much as a sandwich. Wind takes Pim first.'), and reaching the unlock of District 2 ('The High Street. Buses, strangers and a goose.').",
+ "findings": [
+  {
+   "severity": "nit",
+   "file": "break-game72-1.png",
+   "line": null,
+   "title": "Return-from-background prompt says 'Touch to walk on' on a laptop",
+   "scenario": "Steps: On a laptop (1280x800, mouse/keyboard), start Street 1, drag right to walk, switch away from the tab (leave) for a few seconds, then return. What I saw: The wooden resume sign reads 'Touch to walk on' even on a non-touch laptop (clicking or pressing a key like 3 still resumes and throws as expected). What I expected: Device-appropriate or neutral wording on laptop (such as 'Click or press a key to walk on' or 'Tap or click to walk on').",
+   "pictures": [
+    "break-game72-1.png"
+   ]
+  }
+ ]
+}

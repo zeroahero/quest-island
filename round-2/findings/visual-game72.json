@@ -1,0 +1,39 @@
+{
+ "reviewer": "visual-game72",
+ "summary": "Reviewed Round 2 of Five People, One Umbrella across the updated staged pictures (staged-1 through staged-8) and live captures via look.py on upright phone (390x844) and laptop (1280x800). Most Round 1 fixes landed cleanly and significantly lifted the look (taller phone buildings, round wooden pause button, lighter wet-face water, dashed album frames, wider Umbrellas button with inset dot), but the pointing-hand repositioning broke and now floats hundreds of pixels above the portraits in the building windows, and the new laptop opening title plank is awkwardly left-aligned.",
+ "notes": "Round 1 finding verdicts:\n1. [high] Empty sky on 390x844 phone -> FIXED (looks much better): Houses now gain extra stories on tall screens, filling the upper half of the frame and eliminating the empty sky void.\n2. [high] No visible Pause/Menu button -> FIXED (reads and looks much better): A crisp round wooden pause button (||) matching the Sound button now sits beside it during active play on both phone and laptop.\n3. [medium] Pointing-hand hint covers portrait face -> MADE SOMETHING WORSE (looks much worse): Instead of pointing from below the portrait rim, the hand and tap-ripple circle now float hundreds of pixels up in the middle of the building windows on both phone and laptop.\n4. [medium] Heavily wet/soaked portraits lose contrast -> FIXED (reads and looks better): The lighter, more translucent water fill keeps eyes, glasses, and expressions legible on wet faces.\n5. [medium] No title or opening framing moment -> PARTIALLY FIXED / MADE SOMETHING WORSE ON LAPTOP (looks much better on phone, lopsided on laptop): The wooden 'Five People, One Umbrella' plank looks great on 390x844 phone, but on 1280x800 laptop it is left-aligned with a ~360px blank gap before the Sound button.\n6. [low] Notification dot on Umbrellas & 100% progress collision -> PARTIALLY FIXED (looks better on the button, same on the progress bar): The red dot now sits cleanly inside the wider Umbrellas button, but at 100% progress (staged-6) the umbrella marker still collides directly on top of the brown house icon.\n7. [low] Character silhouettes merge during crowded hazards -> Left on purpose; not re-reported.\n8. [low] Flat placeholder rows in Album/Town -> FIXED (looks better): Dashed wooden frames around empty Album rows give 'What went wrong' a finished scrapbook look.\n9. [nit] Tight bottom button row around 'Umbrellas' on 390px phone -> FIXED (reads and looks better): Wider 'Umbrellas' button (95px on phone, 117px on laptop) gives comfortable breathing room to all four labels.\n\nWhat is still the weakest thing: The misplaced pointing-hand tutorial hint floating in the building windows (an active regression that breaks the onboarding cue), followed by the lopsided left-aligned opening title plank on laptop.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Tutorial & 2-player pointing-hand hint (phone 390x844 and laptop 1280x800)",
+   "line": null,
+   "title": "Pointing-hand hint floats in mid-air over building windows instead of below the portrait rim",
+   "scenario": "On 390x844 phone (center of screen around x=160, y=430, over the red building's second-floor windows) and on 1280x800 laptop in 2-player mode (upper-right around x=850, y=230, over the grey building's third-floor windows), the animated pointing hand and white tap-ripple circle appear completely detached 300–500 pixels above the bottom portrait row. Open Street 1 on --phone and tap once to start (wait ~3s for the tutorial prompt), or press P on --laptop. A new player sees a tapping hand hovering over a background window with no connection to the portraits below, breaking the tutorial cue.",
+   "pictures": [
+    "visual-game72-1.png",
+    "visual-game72-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Opening screen on laptop (1280x800)",
+   "line": null,
+   "title": "Opening 'Five People, One Umbrella' title plank is left-aligned with a huge empty gap before the Sound button",
+   "scenario": "At the top of the 1280x800 laptop viewport on initial load, the wooden title plank reading 'Five People, One Umbrella' sits left-aligned (roughly x=272 to x=602), leaving an awkward ~360px empty gap between the right edge of the title plank and the circular Sound button (x=988) instead of centering in the viewport or spanning the HUD width as it does on phone. Open the game fresh on --laptop without clicking. The very first frame a desktop player sees looks unbalanced and misaligned.",
+   "pictures": [
+    "visual-game72-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Top HUD progress bar on pause/summary modals (staged-6.png and phone pause)",
+   "line": null,
+   "title": "Umbrella progress marker still collides with the house icon at 100%, and hiding the Pause button leaves an uneven HUD gap",
+   "scenario": "At the top-right of the wooden progress bar in staged-6.png, the umbrella icon still overlaps directly on top of the brown house icon at 100% progress, muddying both silhouettes. Additionally, on both staged-6.png and the phone pause screen (Under a doorway), the round Pause button disappears while the progress bar keeps its shortened width, leaving an empty 50px gap between the progress bar and the Sound button. Open Pause or finish a street to see it. Minor polish blemish in the HUD framing behind modals.",
+   "pictures": [
+    "visual-game72-4.png",
+    "visual-game72-5.png"
+   ]
+  }
+ ]
+}
