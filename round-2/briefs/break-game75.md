@@ -1,0 +1,10 @@
+You reviewed Fourth Floor, Party of Three before. This is the version after your findings. Play it again on a phone (390 x 844) and on a laptop (1280 x 800): at least evenings 1 to 11, slowly enough to see every message. Nothing may need an up or down movement. Say for each numbered point whether it is really fixed, with what you did to check it, and whether the change brought anything new that is wrong. Then report anything else you find that is really wrong for a player, ranked, worst first. Say what you did not reach.
+
+1. Evenings 7 and 10 could be won by walking the piano and the friends home without a party. Done: the piano, the dog (evening 16) and the two friends can only change places when there is a step to spend. Every party gives one step, a move of theirs uses one, and a number on them shows how many there are. Tapping one without a step says why. The moves of those evenings were set again. Say whether you understood the number without help, and whether these evenings now feel earned, too slow or unfair.
+2. Nothing showed which floors had already had a party on "every floor" evenings (3 and 9). Done: a ring in the stairwell becomes a green tick, and small lamps hang along the floor.
+3. The opening had no sign that it was playing itself. Done: it shows its name and "Tap to play" in place of the top line until the first press.
+4. "The Elevator House" ran under the arrow on a phone. Done: the title keeps clear of both arrows.
+5. The doorstop was half a thermos. Done: three times a night, a move without a party costs nothing. The thermos still gives two more moves.
+6. Callouts lay on top of each other. Done: a new one replaces or moves below an older one, and none lies over the people on the roof.
+7. Messages covered the roof. Done: they stand in the street below the building where there is room, else over the top line for a few seconds.
+8. The line on a locked house ran over the pegs, the lampshade vanished on a gold card, and "Tap one to look at it" was unclear. Done: the line is in the box below, a chosen card is pale with a red edge, and it says "Tap the one you want".
