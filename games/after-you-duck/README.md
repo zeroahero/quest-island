@@ -12,7 +12,7 @@ Ducks race south for the winter, tucked in behind each other's wings.
 
 Game number 27.
 
-- Made on the branch [`game-27`](https://github.com/zeroahero/quest-island/tree/game-27/projects/game-27), which has the finished game as one file, how to test it, and what is still weak. This copy was taken from there.
+- Made on the branch [`game-27`](https://github.com/zeroahero/quest-island/tree/game-27/projects/game-27), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `450be82`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
 
 [All games](../INDEX.md)

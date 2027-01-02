@@ -13,6 +13,6 @@ Park statues brawl for the best spot.
 Game number 18.
 
 - Made on the branch [`game-18`](https://github.com/zeroahero/quest-island/tree/game-18/projects/game-18), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `28d40dd`.
-- Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
+- Written by hand here: `own.json`, `own.js` and `own.css`. The rest is made by [`bring.mjs`](../README.md).
 
 [All games](../INDEX.md)
