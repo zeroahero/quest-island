@@ -1,0 +1,47 @@
+{
+ "reviewer": "break-game74",
+ "summary": "Played Two Spoons Make a Ladle for about 25 minutes across phone (Chromium, WebKit, and reduced-motion) and laptop (mouse, keyboard, window resize, leave/return, and reload), reaching the first room (The kitchen, placing the Bathtub, chaining merges, managing the drawer, and browsing 7 merge chains in Grandma's book). Did not complete all 6 items of The kitchen, did not reach rooms 2 through 9, and did not reach the 15-guest dinner or live family visits.",
+ "notes": "First three minutes (in order): 1) On load, I saw Uncle Barnaby, Grandma, a bathtub, a candle, an eggcup, and a cartoon hand pointing directly at the red drawer handle, so I immediately thought I was meant to tap the drawer handle to pull items out. 2) When I tapped the drawer handle, I was immediately unsure what had happened because Uncle Barnaby, the bathtub, the candle, and the eggcup all vanished and the board snapped to a nearly empty kitchen with spoons, a ladle, and a soup tureen (I only realized after waiting 2.5s on a fresh load that the opening was an unlabelled attract-mode demo and my first tap had both dismissed it and pulled a thimble from the real drawer). 3) Seeing two spoons on the shelves (matching the title) and a ladle and soup tureen next to them, I tapped one spoon and then the other. 4) I first felt I had done well when that single merge triggered an automatic 'CLATTER! x3' chain (spoon -> ladle -> soup tureen -> bathtub) and the bathtub silhouette in the kitchen lit up yellow so I could tap it into place and watch Grandma throw her arms up. 5) Several moments made me smile: the line 'Thimble. A bucket for a bee.', the punchline 'Two soup tureens make a bathtub. It was always going to be a bathtub.', Grandma's remark 'I never lost anything. I know exactly who has it.', and being able to stuff a whole clawfoot bathtub back into a kitchen drawer. Decisions while playing: You decide how many items to pull before merging, which shelf slots to arrange items into (tapping an item then an empty slot lets you position neighbors to trigger automatic multi-step Clatter chains), when to stash items back into the drawer with the yellow put-away button to avoid filling all 9 shelf slots, and whether to place a completed silhouette immediately or keep merging up the chain. Those decisions made a clear difference in avoiding full-shelf clutter and setting up satisfying chain merges. Nothing in the game required an up or down swipe or drag — all play works cleanly with taps (and arrow keys + Enter + D on laptop), so it is safe inside a vertical swipe feed.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "The kitchen / Drawer on reload",
+   "line": null,
+   "title": "Reloading the page silently deletes drawer items (all Thimbles disappear from the drawer)",
+   "scenario": "Steps: Start a new game on phone (390x844), tap empty shelf space (250,422) to dismiss the attract demo, put the Ladle (145,535) and Soup tureen (240,535) into the drawer via the yellow put-away button (352,760), merge the two Spoons (145,422 -> 52,535) into a Ladle and put it into the drawer, pull 4 items from the drawer (195,785) so the drawer holds Spoon 2, Ladle 2, and Thimble 3, then reload the page and tap to resume. Saw: Before reload, the drawer showed Spoon 2, Ladle 2, Thimble 3 (saved bag [1,1,41,41,41,2,2]). Immediately after reload, all 3 Thimbles (41) were permanently removed from the drawer (bag became [1,1,2,2]), leaving only Spoon 2 and Ladle 2. Expected: Reloading restores the exact drawer contents without deleting items.",
+   "pictures": [
+    "break-game74-1.png",
+    "break-game74-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Opening screen / Reload of a saved game",
+   "line": null,
+   "title": "Reloading a saved game plays an unlabelled attract demo that looks like a wiped save, and the first tap passes through to the real board",
+   "scenario": "Steps: Merge the starting spoons to make and place the Bathtub in The kitchen (1 of 6 dots filled), then reload the page and wait 1-3 seconds without tapping; then tap once on the shelves (e.g. 250,422) or drawer (195,785). Also reproducible on a fresh load by tapping the drawer handle where the demo hand is pointing. Saw: After reloading, the game plays an unlabelled attract demo of a fresh 0/6 kitchen with no bathtub, making a returning player think their save was lost until they tap and their real 1/6 saved kitchen abruptly snaps back. In addition, the tap that dismisses the attract demo is not consumed — it also fires on the real board underneath (selecting a shelf item or pulling from the drawer unexpectedly). Expected: Players with a saved game should load directly into their saved room; on first load, any attract demo should be clearly distinguished from live play and the first tap should only dismiss the demo rather than triggering a board action.",
+   "pictures": [
+    "break-game74-3.png",
+    "break-game74-4.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Drawer preview row on phone (390x844)",
+   "line": null,
+   "title": "Wide items in the drawer cause count numbers to overlap neighboring icons on phone",
+   "scenario": "Steps: On a 390x844 phone, select a wide item such as the Bathtub or Soup tureen and tap the yellow put-away button (352,760) to place it into the drawer alongside Spoons, Ladles, and Thimbles. Saw: The preceding item's count digit collides with the left edge of the wide item (e.g. '4' overlaps the left rim of the Bathtub, and with 4 item types '1' touches the left handle of the Soup tureen). Expected: Sufficient horizontal spacing or padding between each item's count and the next icon so digits never overlap artwork.",
+   "pictures": [
+    "break-game74-5.png",
+    "break-game74-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Main screen & Grandma's book on phone (390x844)",
+   "line": null,
+   "title": "Phone layout omits the overall house and dinner-guest progress trackers shown on laptop",
+   "scenario": "Steps: Open the game on laptop (1280x800) and compare with phone (390x844), including flipping through all pages of Grandma's book. Saw: Laptop displays framed posters for '0 of 15 for dinner' and '0 of 9 rooms full', giving players a clear sense of the wider house and cast. On phone, those trackers do not appear on the main screen or inside Grandma's book (which only shows merge chains). Expected: Phone players can also view their overall room and dinner-guest progress, e.g. as pages in Grandma's book or a compact header indicator."
+  }
+ ]
+}

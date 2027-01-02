@@ -1,0 +1,55 @@
+{
+ "reviewer": "code-game74",
+ "summary": "Read all 684 lines of game/index.html (both the SIM up to line 219 and the renderer, audio, input, book, demo, and persistence code through line 684); did not inspect the pictures/ or tools/ folders. Pacing arithmetic and 20-seed SIM runs confirm the 40–60 minute target holds (940 raw base units across 9 rooms + 15 relatives; ~697 draws, ~445 merges, ~75 puts, ~18 odd pairs = ~1,237 actions, or ~41–52 min at 2.0–2.5 s/action).",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 670,
+   "title": "Touch actions and hold-to-pour mutate state before pointerup, breaking pointercancel safety",
+   "scenario": "In press() (line 621), pointerdown immediately ends the demo via demoOff() (which also writes to localStorage via save()) and arms pourT = 0.26 on the drawer. If a player starts a vertical feed swipe from the drawer after a brief >=260 ms pause before the gesture cancels with pointercancel, frame() (line 670) has already fired pull(), drawn items (possibly triggering rescue()), and saved state; once holding = 1, slide() (line 622) also stops cancelling on movement. Similarly, #plate (line 629) dismisses the current message and #veil (line 648) closes Grandma's book on pointerdown before pointercancel can abort the touch."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 174,
+   "title": "pair() swaps the chosen target slot when the first slot would clatter, overriding player placement",
+   "scenario": "Line 174 runs `if(run(S,i,A.k+1,i,j)>run(S,j,A.k+1,i,j))[i,j]=[j,i]`. If a room wants level k+1 (e.g. Room 0 wants Soup tureen 3 and Bathtub 4) and the player has k+1 at slot 0 and two k items at slots 1 and 2, tapping slot 1 then slot 2 to land the new k+1 at slot 2 (away from slot 0) is silently reversed: the result is placed at slot 1 and forced to clatter with slot 0 into k+2, breaking both 'where the second one stood' and the player's choice of where to merge."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 606,
+   "title": "Stan's drawer pick (ask) is consumed even when the shelves are full and nothing can be drawn",
+   "scenario": "With Grandpa's brother Stan's gift ('Tap a picture on the drawer to get that one. Once a filling'), tapping a picture on the drawer when all shelves are full executes `ask(S, t.q)` (setting S.asked = 1 and S.nxt = t.q) before `pull()` calls `draw(S)`. Because free(S) is empty, draw(S) returns false without giving the item—and if rescue(S) triggers (line 162), it overwrites S.nxt—so the player loses their once-per-filling pick without receiving what they tapped."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 142,
+   "title": "Finishing Room 5's items before marrying Cousin Lou fills the drawer with tier-7 Harbors",
+   "scenario": "In Room 5 (The study), both Cousin Lous (KIN[9], KIN[10]) have k: 0, so wantsNow(S) (line 135) is empty once all 7 room items are placed, while S.done stays 0 until they are married. after(S) (line 192) calls fill(S), where C falls back to [0] (spoons, line 142). Because chain 0 is absent from ROOM[5].b, baseOf(S, 0) (line 136) evaluates Math.max(1, Math.min(9) - 2) = 7, filling the drawer with two tier-7 Harbors (normally built in Room 8) that can be drawn and merged into tier-8 'The sea, with a plug' three rooms early."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 568,
+   "title": "Advancing rooms quickly causes the delayed room-complete callback to fire in the next room",
+   "scenario": "When the final item is placed, its flyer finishes in 0.42 s (0.15 s under prefers-reduced-motion), at which point buttons() shows the #go button ('On to ...' / 'It's Sunday'). However, the 'done' event (line 568) schedules its celebration via at(0.9, ...) without checking the room or clearing tasks on onward(S). Clicking #go between 0.42 s and 0.9 s causes the stale callback to fire in the newly entered empty room, playing the fanfare, bursting confetti, and announcing that the new room is full (or overwriting the Sunday finale prompt in S.fin === 1)."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 633,
+   "title": "Keyboard Enter/Space checks !sel instead of sel < 0 for marrying Cousin Lou, and ask has no key",
+   "scenario": "Line 633 checks `else if(S.vis.includes(10)&&!sel)marry(S),done()`. Because unselected state is sel === -1 (truthy), pressing Enter or Space with nothing selected fails to marry the two Cousin Lous; conversely, when slot 0 is selected (sel === 0, falsy), pressing Enter/Space unexpectedly marries Lou instead of acting on the cursor slot. Separately, Stan's drawer-pick gift (ask) has no keyboard binding (d always draws S.nxt)."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 213,
+   "title": "mend() does not validate street.w coordinates or street.b object shape on damaged saves",
+   "scenario": "In endless street mode (S.room > 8), line 213 only verifies `Array.isArray(w) && good(w[0])` and truthy `s.b`. A damaged save with truncated street.w tuples (e.g. `[4]` without x/foot/size) or a non-object truthy `s.b` passes validation without regenerating S.street, producing NaN coordinates so room silhouettes fail to draw and cannot be tapped."
+  }
+ ]
+}

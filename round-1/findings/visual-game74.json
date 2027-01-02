@@ -1,0 +1,117 @@
+{
+ "reviewer": "visual-game74",
+ "summary": "Reviewed all 8 author-supplied staged screenshots (390x844, 360x640, and 1366x768) plus live plays via look.py at 390x844 (--phone) and 1280x800 (--laptop), covering the attract demo, fresh kitchen gameplay, merging, room placement, drawer pulls, full-shelf prompt, sound mute toggle, Grandma's book pages (Spoons and up, Buttons and up, Who's coming, The small print, Odd pairs), mid/late rooms, and the full-house ending. Did not see 1920x1080 or live 360x640 (look.py only exposes 390x844 and 1280x800), nor live room-transition animations, wishbone splitting in motion, or the Odd pairs book page on phone.",
+ "notes": "FIRST-IMPRESSION READ OF staged-2 (before playing or reading rules): The screen splits into five bands: (1) Top room scene with terracotta wallpaper, green lino floor, afternoon sun through one window, a book icon (top-left, likely recipes/collection), a speaker icon (top-right, sound toggle), Grandma and an ostrich on the left, translucent white silhouettes of missing room items in the middle, and a visitor on the right with a newspaper speech bubble (an order). (2) Cream prompt strip saying 'Pick a thing to pull in two. Each half goes back on the shelf.' with a green wishbone '2' button on the right (an active split/un-merge tool with 2 uses left). (3) Three green-edged tiled shelves holding 11 items and 1 empty slot; yellow up-arrow badges on the two tubas and the newspaper suggest items that can be sent up to the room or visitor. (4) Bottom cream tray showing item counts (moon 1, pincushion 10, bell 2, trumpet 1), a red bar, and a yellow download/tray-arrow button (looks like a dispense/unpack button at first glance). (5) Plain dark-green cupboard doors at the bottom acting as filler. What I would tap: one of the two tubas (to split it as instructed by the prompt) or the newspaper (to answer the visitor's speech bubble). Game it looks like: Merge Mansion (or Love & Pies), combining a merge board with room restoration and visitor orders.\n\nTOP THREE CHANGES TO LIFT THE LOOK THE MOST: (1) Give the bottom drawer items clean pill/slot spacing and consistent corner badges for counts and shelf up-arrows so numbers and badges never collide with icons or shelf bars. (2) Untangle the room-scene silhouettes and placed objects (clearer depth separation, slightly smaller or better-spaced footprints, and a soft contrasting tint/outline on active silhouettes) so target shapes read instantly without piling into white blobs. (3) Tighten vertical layout proportions on phones (eliminate the 20-25% blank cupboard dead space on 360x640 / compact layouts, add breathing room above the top tea towel and below the bottom shelf on laptop, and pin Grandma's book modal to a fixed height so page-turn buttons never jump under the player's thumb).",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "staged-3.png / staged-7.png / staged-8.png",
+   "line": null,
+   "title": "Drawer item counts collide with and overlap neighboring icons",
+   "scenario": "Bottom drawer tray across phone (390x844 in staged-3), small phone (360x640 in staged-7), and laptop (1366x768 in staged-8). In staged-3, the '10' next to the red card/envelope is overlapped by the newspaper icon to its right. In staged-7, the bicycle's front wheel overlaps its own '1' count and crowds the '3' beside the hairpin. In staged-8, with 7 item types in the drawer, counts are wedged directly against adjacent icons and under the yellow highlight circle. Makes remaining drawer stock hard to read at a glance, especially for two-digit counts or fuller drawers.",
+   "pictures": [
+    "visual-game74-1-staged-3.png",
+    "visual-game74-2-staged-7.png",
+    "visual-game74-3-staged-8.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "staged-2.png / staged-7.png",
+   "line": null,
+   "title": "Shelf up-arrow delivery badge sits on the shelf above and uses inconsistent placement",
+   "scenario": "Center shelf grid in staged-2 (390x844) and staged-7 (360x640). In staged-2, the newspaper's yellow (up-arrow) badge is centered above it and lands directly on top of the middle green shelf bar right under the lit candle, making it look like a badge for the candle rather than the newspaper. Meanwhile, the two tubas on the top row place their (up-arrow) badges in the top-right corner instead (and the top-right badge touches the upper border). The same centered-vs-corner inconsistency appears in staged-7 (shed vs carriage). Confuses which shelf item is ready to be delivered or placed.",
+   "pictures": [
+    "visual-game74-4-staged-2.png",
+    "visual-game74-2-staged-7.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "staged-1.png / staged-2.png / staged-4.png",
+   "line": null,
+   "title": "Room silhouettes and placed objects pile on top of each other, obscuring targets",
+   "scenario": "Top room scene in staged-1 (390x844), staged-2 (390x844), and staged-4 (1366x768). In staged-2, the translucent white silhouettes of the grand piano, cart, tuba, and cabinet merge into a single overlapping white mass, while the trumpet sits right behind the ostrich's head like a hat. In staged-1, the lamppost, armchair, ferris wheel, and wagon wheel silhouettes heavily overlap the placed tent, red armchair, and floor figures. In staged-4, the rocket, teapot, shooting star, and house silhouettes stack together in the middle room. Because silhouettes are the player's visual cue for what to craft, overlapping them makes target items difficult to identify.",
+   "pictures": [
+    "visual-game74-5-staged-1.png",
+    "visual-game74-4-staged-2.png",
+    "visual-game74-6-staged-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "staged-7.png / staged-2.png",
+   "line": null,
+   "title": "Large empty dark-green cupboard void occupies 20-26% of phone screens",
+   "scenario": "Bottom fifth to quarter of staged-7 (360x640) and staged-2 (390x844). In staged-7, roughly 165 px of a 640 px screen (over 25%) is blank dark-green cupboard doors while the room, shelves, and drawer above are compressed; staged-2 shows a similar ~170 px dead zone at the bottom compared to the much better-filled 390x844 layout in staged-1 and live phone play. Wastes valuable mobile vertical space and makes the active play area feel cramped.",
+   "pictures": [
+    "visual-game74-2-staged-7.png",
+    "visual-game74-4-staged-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Grandma's book (phone 390x844)",
+   "line": null,
+   "title": "Grandma's book modal changes height between pages, shifting navigation buttons under the thumb",
+   "scenario": "Open Grandma's book on phone (390x844) and page left from 'Spoons and up' (where '<' sits at y=554) to 'The small print' and 'Who's coming' (where the modal grows much taller and pushes '<', 'Close', and '>' down by over 120 px). Repeatedly tapping the same spot to flip pages causes the player's thumb to miss the '<' button and tap the modal body/background instead.",
+   "pictures": [
+    "visual-game74-9-phone-book-p1.png",
+    "visual-game74-10-phone-book-guests.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Laptop 1280x800 and Phone 390x844 shelves",
+   "line": null,
+   "title": "Top-row tea towel is clipped against the banner and bottom shelf underside is cut off on laptop",
+   "scenario": "Top-right locked shelf slot on both 1280x800 laptop and 390x844 phone, and bottom shelf on 1280x800 laptop. The red-striped tea towel's top edge is clipped flush against the bottom border of the cream banner strip. On 1280x800 laptop, the third (bottom) green shelf bar sits directly against the dark-green counter/drawer border, cutting off the shelf brackets seen on shelves 1 and 2. Makes the shelf area look slightly jammed between the banner and drawer.",
+   "pictures": [
+    "visual-game74-7-laptop-shelves.png",
+    "visual-game74-8-phone-start.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "staged-2.png / staged-1.png",
+   "line": null,
+   "title": "Several shelf icons and the stow-in-drawer button are ambiguous at a glance",
+   "scenario": "Shelf items in staged-2 (bottom-left red-and-white card/packet with tiny grey strokes) and staged-1 (top-row second slot green-rimmed white circle with a red dot and four green spokes), plus the yellow circular down-arrow-into-tray button on the right of the drawer in staged-2. The card/packet and circular compass/plate/hubcap are hard to name without tapping them, and the yellow 'download' icon reads at first glance as 'pull from drawer' rather than 'put selected item back in drawer'. Causes hesitation and extra exploratory taps.",
+   "pictures": [
+    "visual-game74-4-staged-2.png",
+    "visual-game74-5-staged-1.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "staged-4.png / staged-2.png",
+   "line": null,
+   "title": "Floating feedback text ('Too hard!', 'Speak') has low contrast and blurs into shelf art",
+   "scenario": "Upper-right shelf in staged-4 (1366x768) where faded grey-blue 'Too hard!' sits across the base of the streetlamp and green shelf edge, and upper-left shelf in staged-2 (390x844) where faint ghost text ('Speak') sits behind the tuba. Unlike the punchy yellow 'Clatter!' burst, these low-contrast labels look like visual smudges and undersell memorable moments like an unexpected tier-skip.",
+   "pictures": [
+    "visual-game74-6-staged-4.png",
+    "visual-game74-4-staged-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "staged-5.png",
+   "line": null,
+   "title": "Ending screen on phone has an awkward empty green gap between the punchline and button",
+   "scenario": "Full-house ending screen on 390x844 phone (staged-5). The 9-room house runs flush to the left and right screen edges, and the quote '...We're one spoon short.' sits near the pink-to-green hill boundary with a large empty dark-green void separating it from the red 'Ask next door' button below. Feels noticeably less balanced than the well-proportioned laptop ending in staged-6.",
+   "pictures": [
+    "visual-game74-11-staged-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "staged-7.png",
+   "line": null,
+   "title": "Small phone (360x640) shows narrow clipped slivers of adjacent rooms at the top edges",
+   "scenario": "Top room band in staged-7 (360x640). Unlike 390x844 (which frames one room cleanly edge-to-edge), 360x640 leaves thin vertical strips of the left and right neighboring rooms visible, slicing the left twin character in half and placing the Book and Sound buttons directly over the vertical room seams. Looks accidental and visually noisy at the top corners.",
+   "pictures": [
+    "visual-game74-2-staged-7.png"
+   ]
+  }
+ ]
+}
