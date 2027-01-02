@@ -1,8 +1,8 @@
-NOT READY
+READY
 
 # The Coats Are on the Bed (game-70)
 
-A calm matching game. A party, all the coats in one pile on the bed. Two with the same lining belong together. Finished to its ending. Reviewed once; what was found is mended and is being looked at again.
+A calm matching game. A party, all the coats in one pile on the bed. Two with the same lining belong together. Finished to its ending. Reviewed three times; the last look found nothing.
 
 ## Run it and test it
 - Open `projects/game-70/game/index.html`. Nothing comes from the internet.
