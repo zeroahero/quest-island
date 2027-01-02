@@ -1,0 +1,13 @@
+{
+ "name": "game-74",
+ "round": 1,
+ "made": "2027-01-02T12:03:02Z",
+ "reviewers": [
+  "break-game74",
+  "code-game74",
+  "visual-game74"
+ ],
+ "note": "Everything is built. Nobody has tried it on a real phone yet.",
+ "sent": "823e990eb077e27b3397bad6c6105bd637ac93a17fb78669caa044a498b83a44",
+ "changed_but_not_text": []
+}
