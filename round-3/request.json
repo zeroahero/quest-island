@@ -1,0 +1,11 @@
+{
+ "name": "game-70",
+ "round": 3,
+ "made": "2027-01-02T12:41:30Z",
+ "reviewers": [
+  "code-game70"
+ ],
+ "note": "The game is complete. Progress is kept in the browser; there are ten parties of eight piles and an ending.",
+ "sent": "07bf9d1e9807c7763dd8f9016689443ae654cb22b6662a1d698f70727922da7e",
+ "changed_but_not_text": []
+}
