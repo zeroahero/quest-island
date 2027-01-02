@@ -1,0 +1,28 @@
+{
+ "reviewer": "visual-game75",
+ "summary": "Verified all six Round 1 fixes and the new Round 2 UI elements across all eight updated author pictures (360x640, 390x844, 1280x800) and live play via look.py on phone (390x844) and laptop (1280x800). All six fixes are cleanly verified, the new elements look cohesive and clear, and only two minor nits were found.",
+ "notes": "POINT-BY-POINT VERIFICATION OF ITEMS 1-6:\n1. Messages covered roof/top floor — FIXED. Checked staged-4.png (360x640) and played through Evening 1 into Evening 2 live on phone (390x844) and laptop (1280x800). On phone 390x844, Mr. Finch's banner stands cleanly in the street below the building; on laptop 1280x800, it sits in the top-left HUD band beside the goal badges; on small phone 360x640 (staged-4.png), it sits over the top HUD bar leaving the Sound button visible and both roof bakers uncovered. Nothing new is broken.\n2. Locked-house line ran over key pegs — FIXED. Opened the Key Rack live on phone (390x844) and laptop (1280x800) and paged right to 'The Elevator House'. 'This house is further down the street.' now sits cleanly centered inside the cream box at the bottom with zero overlap against the key pegs.\n3. Party borders cut off at right edge of phone — FIXED. Checked staged-2.png, staged-5.png (390x844), and live 390x844 play. Both left and right sides now keep a clean 8-point margin, so all six full-width rainbow marquee banners and column-6 party frames show their complete rounded borders and bulbs.\n4. Dark windows too dark (greyscale 360x640 check) — FIXED. Converted pictures-2/sent/pictures/staged-4.png (360x640) to greyscale and checked alongside colour. With the lighter steel-blue glass and frame outlines behind the dark silhouettes, every dark tenant (boxer, astronomer, baker, and plant-person) is clearly identifiable in greyscale at 360x640, and they still unmistakably read as dark/unlit next to the bright cream-framed lit windows.\n5. Top-floor callouts covered the roof — FIXED. Checked live top-floor cascades on phone (390x844) and laptop (1280x800). 'You set that off!' now stays cleanly inside the top floor without touching the roof queue. (The intentional '+1' over the moon is noted; see minor nit below about '+1' appearing during the HUD-less title demo.)\n6. Single Back button half width — FIXED. Checked 'The Elevator House' locked Key Rack page live on phone (390x844) and laptop (1280x800): 'Back' now spans the full width of the card cleanly.\n\nEVALUATION OF NEW ELEMENTS:\n- Stairwell ticks and floor lamps on 'every floor' evenings (checked in staged-1.png and live laptop ?test): Very clear and belongs naturally to the flat cut-paper nighttime style. Completed floors get both a green checkmark disc in the stairwell and a charming string of multicoloured fairy lights along the floor ledge, while incomplete floors show a clean hollow ring. (One tiny nit when an elevator car parks behind a hollow ring; reported below.)\n- Number in a disc on the piano, the dog, and the friends: Saw the piano (staged-3.png) with a bright golden '8' disc and '+1 step' callout—crisp, high contrast, immediately legible, and fits the look. Saw the friends (staged-4.png, staged-8.png) with a slate-blue '0' disc on their top-left corners—clean, fits the style, and readable (suitably calmer contrast than the gold disc to signal zero/waiting). Did not see the dog in the staged pictures or live play.\n- Name ('Fourth Floor, Party of Three') and '▶ Tap to play' while it plays itself (checked live on phone 390x844 and laptop 1280x800): Looks finished, welcoming, and unmistakably part of the game's cut-paper aesthetic. The title sits cleanly in the top sky and the golden pill button anchors neatly in the street below without obscuring the board.\n\nWHAT WAS NOT REACHED:\n- Live 360x640 and 1920x1080 viewports (look.py only exposes --phone 390x844 and --laptop 1280x800; 360x640 was verified via the author's staged-4.png).\n- The dog mechanic (not present in the 8 staged pictures or Evening 1-2).\n- Evenings 3-60 live, the ending after evening 60, and what comes after it.",
+ "findings": [
+  {
+   "severity": "nit",
+   "file": "phone 390x844 & laptop 1280x800 / self-playing title demo during cascade",
+   "line": null,
+   "title": "Floating '+1' move-bonus text still appears in the empty top-right sky during the HUD-less title demo",
+   "scenario": "Watch the self-playing title demo ('Fourth Floor, Party of Three' + 'Tap to play') when a cascade triggers on phone 390x844 (visual-game75-1.png, top right just above the moon) or laptop 1280x800 (visual-game75-2.png, top right to the left of the speaker icon). Because the move-counter circle is hidden during the title demo, the floating '+1' pops up in empty sky with no counter to add to, briefly looking like a stray HUD element.",
+   "pictures": [
+    "visual-game75-1.png",
+    "visual-game75-2.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "laptop 1280x800 / 'every floor' evening with elevator",
+   "line": null,
+   "title": "Stairwell floor-progress ring overlaps the elevator car's top-left indicator dot",
+   "scenario": "On an 'every floor' evening in an elevator building on laptop 1280x800 (visual-game75-2.png, left stairwell at floor 2), the hollow floor-progress circle sits directly over the top-left corner and left indicator light of the elevator car when the elevator is parked on that floor. Both remain readable, so this is purely minor visual clutter.",
+   "pictures": [
+    "visual-game75-2.png"
+   ]
+  }
+ ]
+}
