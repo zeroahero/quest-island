@@ -1,0 +1,12 @@
+{
+ "name": "game-76",
+ "round": 2,
+ "made": "2027-01-02T12:41:00Z",
+ "reviewers": [
+  "code-game76",
+  "visual-game76"
+ ],
+ "note": "Everything that is meant to be in the game is there. The sound has only been measured, not listened to.",
+ "sent": "125c4f7d48ebf3003062ce3e18dc9d00c49a9c79dbcf6f7775d309f601739f34",
+ "changed_but_not_text": []
+}
