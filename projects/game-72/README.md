@@ -1,6 +1,6 @@
 # Five People, One Umbrella
 
-Pass it round. Get everybody home dry.
+Get everybody home dry.
 
 **How it plays:** slide sideways to walk, and they keep walking. Tap a friend to throw them the umbrella: now you are that friend. Hold to pull everybody in close. Whoever is left out gets wet, and when most of them are soaked they vote to turn back.
 
