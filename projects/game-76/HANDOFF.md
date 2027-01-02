@@ -2,11 +2,11 @@ NOT READY
 
 # The Cats Are Not Speaking (game-76)
 
-A logic puzzle: give each cat a place where it sees no other cat. Finished to its ending, 120 rooms. Waiting for its first review, so nobody but its maker has looked at it yet.
+A logic puzzle: give each cat a place where it sees no other cat. Finished to its ending, 120 rooms. Reviewed once by Gemini (code, looks, a newcomer); what was real is fixed and the fixes wait for their second look.
 
 ## Run it and test it
 - Open `projects/game-76/game/index.html`. Nothing comes from the internet.
-- `node projects/game-76/test/check.mjs`: the page's rules; that each of the 120 rooms has exactly one answer, counted by a solver written apart from the game's own; that each can be thought out without guessing; the last room; and 40 fresh rooms.
+- `node projects/game-76/test/check.mjs`: the page's rules; that each of the 120 rooms has exactly one answer, counted by a solver written apart from the game's own; that each can be thought out without guessing; the last room; 40 fresh rooms; and that the room of the day for two months and ten fresh rooms of each strength turn up soon and have one answer.
 
 ## What was tested, and how far
 - A bot with real touches or clicks played every home at least once at 390 x 844 (50 points taken at the top, 140 at the bottom), and some homes each at 360 x 640, 1280 x 800 and 1366 x 768, the ending and a fresh room included. Reloaded on the way, nothing lost. No page errors.
@@ -14,9 +14,14 @@ A logic puzzle: give each cat a place where it sees no other cat. Finished to it
 - 28,000 random taps, cancelled touches and keys: no errors, no cat lost or doubled. 33 damaged saves and blocked saving: it opens every time.
 - 128 swipes with real touches, in rooms, plans, cards and the ending: none changed anything.
 - In a copy of the feed (main 1ab48e9): `show` passes on phone and desk, `every` on phone, small, desk and fold. It plays itself until the first press, saves nothing meanwhile and makes no sound.
-- On a processor slowed four times: about 6 ms a picture in play, 9 ms in the ending, a fresh room made in 37 to 260 ms.
+- On a processor slowed four times: about 6 ms a picture in play, 9 ms in the ending, fresh rooms are measured below.
+- Rooms made on the spot, on a desktop processor: every day of 2027 and 120 of each strength. Half are there within 0.1 s, nine in ten within about 0.5 s, the slowest took 1.7 s. A phone is perhaps four times slower.
 - Pictures looked at: 360 x 640, 390 x 844, 738 x 870, 844 x 390, 1280 x 800, 1920 x 1080.
-- Not done: nobody has listened to the sound, no real phone, and no newcomer has tried the first three rooms. That last one matters most, because the rule is meant to be found, not read.
+- Not done: nobody has listened to the sound, no real phone, and no person new to it has tried the first three rooms. Gemini, playing as a newcomer, found the rule in the first room from the red line.
+
+## First review, and what came of it
+- Real and fixed: fierce fresh rooms could hang for ever on one recipe; the lamp gave untrue reasons for Gerald, Half-Pint, wrongly placed cats and the second of two doors; it blamed cats nobody can move in the last room; arrow keys died in the plans; "To the top floor" could lead elsewhere; the page saved before the first press; the robot jumped after an undo; the opening had no name and no button outside the feed; a door did not answer on its leaf; words touching arrows, clipped ruler, veil over the walls, lone words, faint shadows.
+- Left as it is: in the plans a solved room may show its cats in each other's places (who sat where is not kept), and cats lean a little over the walls, which is how they are drawn.
 
 ## How long it is, and how hard
 - Hardness is the work the reasoning solver needs, averaged for each home: 13, 19, 21, 21, 26, 20, 25, 28. The sixth is lower because its new piece, the dog, settles a lot at once.
