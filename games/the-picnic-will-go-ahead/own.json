@@ -4,5 +4,5 @@
  "about": "One blanket, one trifle, all the weather",
  "color": "#3f7597",
  "card": "The Picnic Will Go Ahead: a family picnic in every disaster, drawn like an old woodblock print. How it is played: slide sideways to pull the blanket to a better place, tap a guest to ask for help. Tea is only poured while the blanket lies still. Keep some of the trifle until the weather is over.",
- "uses": ["save","setMute","B","panel","told"]
+ "uses": ["save","setMute","B","panel","told","fresh","begin","start","act","canAct","step","safest","dread","blanketY","WID","DIS","HW","N","clamp","camAt","sunk","layout","S","res","free","picI","waiting","still","newMet","cam","camy","safeX","hotSeat","want","after","press"]
 }

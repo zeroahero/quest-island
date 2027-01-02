@@ -4,5 +4,5 @@
  "about": "Cards that fold themselves into animals",
  "color": "#2f7377",
  "card": "Please Do Not Fold: a card battle in an office with nothing to do. How it is played: tap a card to lift it, tap again and it folds into an animal. Tap an animal that leans forward and it strikes. Cards cost sheets of paper, which the animals bring each turn; a card in the basket gives sheets too. Done gives the turn away. Beat 28 people on seven floors, take a card from each, and reach the desk by the window.",
- "uses": ["save","mute","muted","story"]
+ "uses": ["save","mute","muted","story","fresh","setup","act","think","openDuel","leave","mine","lift","playHeld","binHeld","strike","giveTurn","G","S","scr","over","held","sel","peek","idle","now","until","talkT","moodT","say2","FOES","lunge","press"]
 }
