@@ -23,6 +23,8 @@ A calm matching game. A party, all the coats in one pile on the bed. Two with th
 
 - After the first review (20 findings, nearly all real): a pile could break when a hat or glove got a scarf; damaged saves could stop the start; a swipe while it plays itself ended that and saved. These and the smaller ones are mended, each tried in the real page with touches or keys. Then again: every pile by the rules, piles 1 to 15, 25 to 38, 49 to 63 and 71 to 80 with the ending in the real page (390, 360, 1280 and 1366 wide), the feed's own tests at four sizes, "plays itself", and 24 real swipes. No faults.
 - Not seen here: that a button's first tap after a swipe does nothing. It could not be made to happen with real touches, but buttons now act when the finger leaves, without waiting for the browser's click.
+- After the second review (the look was found right, and the first round's code faults mended; 7 new things): a mouse let go over a button during the show could stop all taps on the bed; a long drag on a button or behind the book still counted; the first pile now comes back whole when somebody takes over from the show; the book's tabs stay in one place; the first press on the lamp or the shaking only tells what it does and costs; shaking fits the pile to a screen that has been turned. Each tried in the real page, then all tests again, no faults.
+- Left as it is: turning the screen does not lay the pile afresh by itself, because that would take Undo and the player's place away. Coats are small until the bed is shaken or the pile is done.
 - Left as it is: no title on the first screen. The feed shows the name.
 
 ## How long it is
