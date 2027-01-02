@@ -1,8 +1,8 @@
-NOT READY
+READY
 
 # Fourth Floor, Party of Three (game-75)
 
-A swapping puzzle on the front of an apartment block. Finished to its ending. Reviewed once by three readers, and what was real is fixed. Waiting for a second look at those fixes.
+A swapping puzzle on the front of an apartment block. Finished to its ending. Reviewed twice by three readers. The second look found every fix in order and two small things, fixed too.
 
 ## Run it and test it
 - Open `projects/game-75/game/index.html`. Nothing comes from the internet.
@@ -44,6 +44,8 @@ Games in which two things next to each other change places to make three alike. 
 - Three new things to choose from at every cupboard. The doorstop is worth having. A wild night that ends at dawn ends the row.
 - Damaged saves are checked more strictly, the keys can't be opened in the second between winning and the card, and leaving just before the ending no longer skips it.
 - Dark windows are easier to tell apart, and parties keep clear of the right edge.
+
+The second look: no "+1" in the sky while it plays itself, and the ring of a floor hangs on the elevator doors when the elevator stands there.
 
 Left as it is: the "+1" beside the clock still passes in front of the moon for a second.
 
