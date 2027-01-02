@@ -1,0 +1,13 @@
+{
+ "name": "game-70",
+ "round": 1,
+ "made": "2027-01-02T11:24:16Z",
+ "reviewers": [
+  "break-game70",
+  "code-game70",
+  "visual-game70"
+ ],
+ "note": "Everything is built. The game plays itself until the first press; that is meant.",
+ "sent": "98562180ab2551b6c97fb840461e7135ced1c12b3a7f4eead8c19e8c4a4a3808",
+ "changed_but_not_text": []
+}
