@@ -1,0 +1,86 @@
+{
+ "reviewer": "break-game75",
+ "summary": "Played Fourth Floor, Party of Three from a fresh start on an upright phone (390x844) through Evenings 1-12 (completing 1-10, intentionally failing and retrying Evening 11, and inspecting Evening 12), then stress-tested the Key board, leave/return, reload, vertical swipes, sound toggle, keyboard controls, and laptop layout (1280x800).",
+ "notes": "FIRST 3 MINUTES ON PHONE (IN ORDER):\n1. On first load (0:00), I saw a live purple apartment building with HUD counters (5, 2, 25) actively matching tiles and floating 'Quiet!' with no title, no 'Play' button, and no prompt. I was unsure what was happening and assumed the game had already started and was auto-playing or dropping tiles on a timer.\n2. (~0:30) I tapped the top-left window expecting to select a neighbor. Instead, the entire building instantly vanished and switched to a teal building with a new goal (6 Tuba players) and counter (7). That was when I realized the opening screen had been an unlabelled attract demo and I was now in Evening 1.\n3. (~1:00) I tapped Row 1 Col 2 (Tuba). A yellow selection box appeared, with dashed white borders on two orthogonal neighbors and solid yellow borders plus red musical-note badges on the other two. I tapped a note-badged Plant; 3 Plants threw a party, walked out on the street in party hats, and the characters standing on the roof dropped into the top floor. I immediately understood the roof is a preview queue of incoming neighbors.\n4. (~1:30) I tried to make a 4-in-a-row vertically of Bakers and was unsure why the neighbor only had a dashed white border instead of a musical note. I tapped it anyway; it swapped and spent a move without matching! That revealed two core rules at once: only horizontal (same-floor) matches count, and you can swap any two orthogonal neighbors freely even without making an immediate match.\n5. (~2:00-3:00) I tested horizontal swiping (worked) and set up a 3-Tuba party that triggered a Baker cascade below it, flashing 'You set that off!' and '+1' under the move counter. That was the first moment I felt I had done well, followed immediately by clearing the last 3 Tubas with 3 moves to spare to win Evening 1.\n\nRULES FOUND AFTER ~10 EVENINGS (WITH CONFIDENCE):\n1. Swap any two orthogonally adjacent neighbors by tapping both or swiping horizontally; vertical swipes are ignored so they do not conflict with feed scrolling. (Very sure)\n2. Swapping costs 1 move even if no party is formed, allowing multi-move setups. (Very sure)\n3. Only horizontal runs of 3 or more matching neighbors on the same floor throw a party; vertical runs never match. (Very sure)\n4. Characters standing on the roof above each column are the exact next tiles that will drop in when tiles clear below them. (Very sure)\n5. Cascades ('You set that off!', 'and another', 'And that!') award +1 move per cascade step. (Very sure)\n6. A 4-in-a-row (or 5-in-a-row) party stays dancing on the floor until your next move, then leaves along with every orthogonally adjacent neighbor (including neighbors on the floors above and below). (Very sure; 5-in-a-row also seemed to grant bonus moves, moderately sure)\n7. Sleepers cannot be swapped; any party orthogonally adjacent to a sleeper wakes them up and turns them into a Dancer (wildcard). (Very sure)\n8. Dancers (pink lampshade character) can be swapped normally and act as wildcards in horizontal parties. (Very sure)\n9. Building shapes vary (stepped roofs, stair-step roofs); in 'every floor' levels on stepped buildings, only floors wide enough for 3+ windows count toward the goal. (Sure)\n10. Piano (Evening 7) and Reunion friends (Evening 10) can be swapped freely with orthogonal neighbors like regular tiles, winning when the Piano reaches the top row or the two friends become adjacent. (Very sure — and currently an exploit)\n11. Every 5 evenings (seen after Evening 5), you choose one permanent keepsake for your cupboard (e.g. Spare Lampshade starts every evening with a Dancer). (Sure)\n12. Running out of moves brings Dawn: partial progress is kept ('whatever is done stays done'), and you can either take 'One more night here' with fresh moves or move on to 'The next key'. (Very sure)\n13. House 2 introduces an Elevator on the left shaft that swaps any two flats on the board, costs 1 move, and then goes on a 3-dot cooldown. (Sure)\n14. Grumpy neighbors with brooms (Evening 12) cannot be moved and require two adjacent parties to give in. (Sure, from tooltip)\n\nSKILL VS LUCK REFLECTION:\n- Wins that felt like my own doing: Evening 2 (reading the roof to plan a Plant drop), Evening 4 (deliberately setting up a Row 3 Baker party directly above two sleepers to wake both at once), Evening 6 (building a 5-in-a-row Boxer+Dancer party and a 4-in-a-row Stargazer party to sweep adjacent Stargazers), Evening 8 (using awakened Dancers to chain a 4-party and wake sleepers), and Evening 9 (planning a Row 2 Plant clear to drop Roof Tubas into a Row 1 Tuba cascade). Reading the roof preview and using free non-matching swaps to engineer 4-parties and cascades made these wins feel genuinely earned.\n- Wins that felt like luck or unearned: Evening 5 had a couple of unplanned multi-step cascades that flooded the board and handed me +2 moves without me planning them; and Evenings 7 and 10 felt completely unearned because walking the Piano / Old Friends straight to their destinations bypassed the puzzle entirely.\n\nPROGRESS, TIME, AND WHAT WAS NOT REACHED:\n- Reached: Completed Evenings 1-10 (all of House 1, Tuba Street 4), played and intentionally failed/re-entered Evening 11 (The Elevator House), and reached Evening 12. Tested on both upright phone (390x844) and laptop (1280x800) with touch, mouse, and keyboard.\n- Time taken: ~57 minutes total for playing, exploring, and stress-testing.\n- Not reached: Evenings 13-60, Houses 3-6 (Ladder Court and beyond), subsequent keepsake choices, the ending, and post-ending content.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Evening 7 (Piano) and Evening 10 (Reunion)",
+   "line": null,
+   "title": "Piano and Reunion evenings can be trivially beaten with zero matches by walking the objective tile straight to its goal",
+   "scenario": "1. Start Evening 7 ('My piano belongs on the roof', 15 moves). Tap the Piano on Row 4 Col 3; all four orthogonal neighbors show dashed swap borders. Swap the Piano straight upward four times (Row 4 -> 3 -> 2 -> 1 -> 0). 2. Start Evening 10 ('We were at school together', 14 moves). Tap either old friend (Row 0 Col 5 or Row 4 Col 0) and swap them step by step until they are orthogonally adjacent (8 swaps). What was seen: Both evenings were won immediately without making a single party/match — Evening 7 won in 4 moves with 11 moves left, and Evening 10 won in 8 moves with 6 moves left and '0 went out tonight' on the victory card. What was expected: Heavy/special goal tiles should either not be freely swappable without making a match, or should require parties/gravity to move so the puzzle cannot be bypassed by raw Manhattan-distance walking.",
+   "pictures": [
+    "break-game75-1.png",
+    "break-game75-2.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Evening 3 and Evening 9 ('One party on every floor')",
+   "line": null,
+   "title": "No visual indicator shows which floors have already had a party on 'every floor' evenings",
+   "scenario": "1. Play Evening 3 ('One party on every floor', goal 6) or Evening 9 on either upright phone (390x844) or laptop (1280x800). 2. Make parties on one or more floors (especially triggering a cascade that clears multiple floors) so the HUD building counter drops from 6 to 4 or 3. What was seen: The HUD counter decreases, but every floor of the building (stairwells, horizontal ledges, window frames, and the static HUD building icon) looks 100% identical whether that floor is done or not. What was expected: Completed floors should be clearly marked on the building (e.g., lit stairwell lights, bunting/fairy lights, or checkmarks along the floor edge) so the player does not have to memorize which floors have already partied.",
+   "pictures": [
+    "break-game75-3.png",
+    "break-game75-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Opening / attract screen (phone and reload)",
+   "line": null,
+   "title": "Attract demo has no title or 'Tap to play' cue and looks identical to active gameplay",
+   "scenario": "1. Open the game fresh (or reload the page) on an upright phone and wait 2-3 seconds without tapping. 2. Then tap a window to try to select a neighbor. What was seen: The game opens directly onto a live purple apartment building with HUD counters (5, 2, 25) actively making matches and counting down on its own, with no title, no Play button, and no 'Tap to start' prompt. Tapping a window abruptly replaces the entire building with Evening 1 (or the saved evening). What was expected: Some clear visual cue (title, subtle 'Tap to play', or dimmed/un-HUD'd demo state) so a first-time player does not think the game is already playing itself on a timer.",
+   "pictures": [
+    "break-game75-5.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Key board / House 2 ('The Elevator House') on phone",
+   "line": null,
+   "title": "House title 'The Elevator House' is clipped behind the right-arrow button on upright phone",
+   "scenario": "1. Reach Evening 11 (House 2) on an upright phone (390x844). 2. Tap the top-left Key icon to open the Key board. What was seen: The centered header text 'The Elevator House' collides with the yellow right-arrow button on the right, covering the final 'e' so it reads 'The Elevator Hous'. (On laptop 1280x800 it fits cleanly.) What was expected: The house title should fit cleanly between the left and right navigation buttons without overlap on a 390px phone screen.",
+   "pictures": [
+    "break-game75-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Cupboard keepsake choice after Evening 5",
+   "line": null,
+   "title": "'A doorstop' (+1 free first move) is strictly dominated by 'A thermos' (+2 moves) in the same choice",
+   "scenario": "1. Complete Evening 5 to reach the cupboard keepsake selection ('Left at your door, with a note: For the caretaker. Take one.'). What was seen: The three options offered side by side are 'A thermos: Every night is two moves longer' (+2 moves), 'A doorstop: The first move of a night costs nothing' (effectively +1 move), and 'A spare lampshade: Every evening starts with a dancer'. What was expected: All three keepsake choices should offer distinct, meaningfully balanced trade-offs rather than one option being mathematically half of another.",
+   "pictures": [
+    "break-game75-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Multi-step cascades (phone and laptop)",
+   "line": null,
+   "title": "Cascade callout banners overlap each other and become unreadable",
+   "scenario": "1. Trigger a 2+ step cascade or a cascade that forms a 4-in-a-row party (seen in Evening 2, Evening 4, and Evening 3 on laptop). What was seen: Floating callouts such as 'And that!' / 'The party goes on!' and 'You set that off!' / 'and another' render directly on top of each other at nearly the same position, obscuring the earlier text. What was expected: Callouts should replace, offset vertically, or queue cleanly so each phrase is legible.",
+   "pictures": [
+    "break-game75-8.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Gameplay intro/tooltip banner on laptop (1280x800)",
+   "line": null,
+   "title": "Top speech/hint banner covers the roof preview characters on laptop",
+   "scenario": "1. Start an evening with an intro banner (e.g., Evening 3, Evening 11) or tap a non-movable neighbor (e.g., Grumpy neighbor on Evening 12) on a 1280x800 laptop window. What was seen: The beige speech banner is drawn directly across the characters standing on the roof in columns 1-4, hiding the incoming tile preview until the banner disappears. What was expected: The banner should sit above the roof characters (or clear of them) so the player can read the roof preview immediately.",
+   "pictures": [
+    "break-game75-9.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Key board (House 3) and Cupboard selection on phone",
+   "line": null,
+   "title": "Minor visual overlaps/contrast nits: locked house subtitle overlaps key pegs; gold lampshade blends into selected card",
+   "scenario": "1. On phone, open the Key board and tap right to House 3 ('Ladder Court'): 'This house is further down the street.' sits directly on top of the top row of dark key-peg outlines. 2. On the cupboard screen after Evening 5, tap 'A spare lampshade': the prompt says 'Tap one to look at it' (implying more detail will appear, though no extra text is shown), and the yellow lampshade icon blends into the newly highlighted gold card background. What was expected: Clean spacing above the key pegs, distinct icon contrast on the selected card, and a prompt like 'Tap one to choose' if no extra inspection text is shown."
+  }
+ ]
+}

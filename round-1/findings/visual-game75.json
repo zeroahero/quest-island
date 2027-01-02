@@ -1,0 +1,70 @@
+{
+ "reviewer": "visual-game75",
+ "summary": "Reviewed all eight author-supplied pictures (including 360x640, 390x844, and 1280x800) and played Fourth Floor, Party of Three live via look.py on phone (390x844) and laptop (1280x800) across the opening demo, Evening 1 gameplay, selection/party states, Win modal, Dawn/out-of-moves modal, Evening 2, and unlocked/locked Key Rack pages. The cut-paper apartment-block art direction is remarkably cohesive, charming, and readable at a glance, with a few concrete layout-overlap and edge-clipping faults.",
+ "notes": "BEFORE-RULES READ OF GIVEN PICTURES:\n- staged-1.png (390x844): A 6x6 apartment block at night. Each window frames a tenant (plant-lover, boxer, baker, tuba player). On the fourth floor from the bottom, three bakers have merged into a glowing party window with hats, bunting, and confetti. Next tenants wait on the roof above each column. Top HUD: key menu button, goal badge (6 tubas), circular move counter (7), speaker icon.\n- staged-2.png (390x844): A taller U-shaped purple apartment block with a left-side elevator and two new tenants (astronomer with telescope, lady with horse). Four bakers are having a marquee-lit party with a disco ball on floor 3; a white hand taps the bottom row. Two goals (9 boxers, 9 horse-ladies), 18 moves.\n- staged-3.png (390x844): Three astronomers party on floor 4 while an adjacent lampshade character says 'Oh, all right.' and a grumpy broom-wielding neighbor below yells 'Quiet!' with musical notes drifting out. Goals: 2 grumpy neighbors, 7 plant-people, 13 moves.\n- staged-4.png (360x640): A stepped blue block with several unlit dark windows and a dashed diagonal line linking a waving lady (floor 5, col 5) and a whistling gentleman (floor 1, col 1). A top speech banner ('I hear him whistle every night. I have never found the flat.') covers the roof queue and top floor. Goals: unite the pair, light 12 dark windows, clear 2 grumpy neighbors, 20 moves.\n- staged-5.png (390x844): Full-building finale party where all six floors turn into rainbow marquee banners with all six tenant types in party hats, roof fireworks, and a ringing golden bell radiating rings in the center.\n- staged-6.png (1280x800): Widescreen laptop view showing neighboring buildings, streetlamps, and partygoers marching along the sidewalk. Stepped block with a 3-plant party on floor 4 and a sleeping baby in a crib on floor 2 col 6. Goals: 4 babies, 1 lightbulb, 22 moves.\n- staged-7.png (1280x800): Wooden key-rack level select ('Ladder Court') with 10 hanging keys (4 checked off, 1 active in yellow for '25. The poet, top left', 5 locked silhouettes), a trinket shelf below, and Back / Go on buttons.\n- staged-8.png (1280x800): Level-complete modal ('Gus and Lavinia') over a split-tower block with celebratory header art, quote, stats, postcard note, and 'The next key' button.\n\nGREYSCALE SMALL-PHONE LEGIBILITY (360x640):\nTurned staged-4.png (360x640) and staged-3.png (390x844) to greyscale. All six lit tenant types are effortlessly distinguishable without colour because every type pairs a unique window silhouette with a unique interior pattern and prop: plant-person (rectangular window with sill + dark leafy canopy), boxer (chamfered octagon + horizontal blinds + two white gloves), baker (striped awning + checkerboard + tall chef hat), tuba player (rounded arch + vertical stripes + curved tuba), astronomer (dark starry oval porthole + diagonal telescope), and horse-lady (pointed gable + diagonal stripes + white horse head). Only unlit/dark windows—especially dark plant-person windows—drop too low in value and nearly disappear into dark boxes in greyscale.\n\nWHAT GAME IT LOOKS LIKE:\nIf asked what this looks like, I would say Tiny Tower meets Two Dots—a warm, flat cut-paper picture-book apartment facade layered onto a crisp match-3 puzzle.\n\nOVERALL ART-DIRECTOR & PLAYER VERDICT:\nThe game looks finished and genuinely has a voice of its own. Touch affordances are exemplary: tapping a window shows a golden selection outline, dashed outlines on legal swaps, and solid cream frames with a red musical-note badge on swaps that trigger a party; persistent 4-person parties visibly illuminate adjacent windows. Key moments land with real flair—the 4-person marquee party, the full-building rainbow celebration, the purple-pink dawn sunrise when moves hit 0, and the postcard-style win/dawn cards.\n\nTOP THREE CHANGES TO LIFT THE LOOK MOST:\n1. Reserve clean vertical space for speech banners and key-rack subtitles: never let the evening speech banner cover the roof queue or top-floor windows (seen on 360x640 and 1280x800), and push the key-rack rows down so 'This house is further down the street.' never collides with the top row of nails/keys.\n2. Give the apartment block a small right-side margin (6-8 px) on phone viewports so full-width and column-6 party marquee borders/bulbs do not clip off the right edge of the screen.\n3. Increase silhouette/frame contrast on unlit (dark) windows—especially dark plant-person windows—so darkened tenants remain readable at a glance on small phones and in greyscale.\n\nSCREENS SEEN VS NOT SEEN:\n- Seen live via look.py on phone (390x844) and laptop (1280x800): opening auto-demo, Evening 1 gameplay (idle, selected tile with swap/match indicators, party of 4, persistent party adjacency, muted sound icon), Evening 1 Win modal ('Mrs. Alder'), Dawn / out-of-moves modal ('Good morning'), Evening 2 start with speech banner, Key Rack unlocked page ('Tuba Street 4'), Key Rack locked page ('The Elevator House').\n- Seen only in author's staged pictures: 360x640 small-phone layout (staged-4.png), later building shapes/mechanics (U-shape, elevator, grumpy broom-man, dark windows, whistling pair, sleeping baby, postcard win card, full-building finale party, trinket shelf on Ladder Court).\n- Not seen: 360x640 live and 1920x1080 live (look.py only exposes --phone 390x844 and --laptop 1280x800 viewports); evenings 3-60 live; the ending after evening 60 and post-ending content.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "small phone 360x640 / evening intro with speech banner (staged-4.png)",
+   "line": null,
+   "title": "Speech banner completely covers the roof queue and top-floor windows on small phones (and covers the roof queue on laptop)",
+   "scenario": "On a 360x640 small phone when a floor/evening speech banner appears at the top (visual-game75-1.png, upper third below the HUD), the cream speech card ('I hear him whistle every night. I have never found the flat.') sits directly over the entire roof preview queue and the top floor of the pyramid block, hiding both incoming tenants and playable top-row windows. The same vertical collision occurs on laptop 1280x800 at the start of Evening 2 (visual-game75-2.png, top center above the building), where Mr. Finch's banner covers columns 2-4 of the roof queue. Players cannot inspect the incoming queue or top-floor state until the banner clears.",
+   "pictures": [
+    "visual-game75-1.png",
+    "visual-game75-2.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "phone 390x844 & laptop 1280x800 / Key Rack locked building ('The Elevator House')",
+   "line": null,
+   "title": "Locked-building subtitle collides with the top row of key nails/silhouettes on both phone and laptop",
+   "scenario": "Open the Key Rack (tap the top-left key icon) and tap the yellow right-arrow button to view the locked building 'The Elevator House'. On phone 390x844 (visual-game75-3.png, upper band below the title), the subtitle 'This house is further down the street.' runs straight across all five dark nail dots and key rings. On laptop 1280x800 (visual-game75-4.png, top center), the middle nail dot sits directly on top of the letters 'er' in 'further'. This makes the locked-house message look broken and harder to read.",
+   "pictures": [
+    "visual-game75-3.png",
+    "visual-game75-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "phone 390x844 / full-width and right-edge party banners (staged-5.png)",
+   "line": null,
+   "title": "Party marquee banners clip off the right edge of the phone viewport",
+   "scenario": "On a 390x844 phone during a full-building party (visual-game75-5.png, right edge of all six floors) or any party reaching column 6 (also visible in staged-3.png on floor 4), the apartment block sits flush against the right edge of the screen because of the left stairwell/elevator column. When a party banner expands slightly beyond the window frame with its rounded marquee border and bulbs, the entire right border is sliced off by the viewport edge, making the big celebratory moment look uncentered and cropped.",
+   "pictures": [
+    "visual-game75-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "small phone 360x640 / unlit dark windows (greyscale test)",
+   "line": null,
+   "title": "Unlit (dark) windows—especially plant-person windows—have very low contrast on small phones",
+   "scenario": "View staged-4.png at 360x640 in greyscale (visual-game75-6.png, left column rows 2-3 from bottom and right column rows 4-5 from bottom). While all six lit tenants read unmistakably in greyscale, darkened/unlit windows lose their bright frame contrast and the dark plant-person silhouettes almost vanish into near-black rectangles. Players on small phones or in bright light have to squint to tell which tenant is inside a dark window.",
+   "pictures": [
+    "visual-game75-6.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "phone 390x844 / top-floor party callout & move bonus badge",
+   "line": null,
+   "title": "Top-floor floating callout overlaps the roof queue and '+1' bonus overlaps the moon halo",
+   "scenario": "Trigger a cascade party on the top floor on phone 390x844 (visual-game75-7.png, upper middle and top right). The bold floating callout 'You set that off!' sits directly over the boxers waiting on the roof queue, and the '+1' bonus indicator below the circular move counter overlaps the moon's halo and upper rim, creating brief visual clutter in the sky band.",
+   "pictures": [
+    "visual-game75-7.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "phone 390x844 & laptop 1280x800 / Key Rack locked building footer",
+   "line": null,
+   "title": "Lone 'Back' button on locked Key Rack pages stays left-aligned at half width",
+   "scenario": "On the locked building page 'The Elevator House' on both phone 390x844 (visual-game75-3.png, bottom) and laptop 1280x800 (visual-game75-4.png, bottom), removing the 'Go on' button leaves 'Back' sitting in the left half of the card width with an empty gap to its right, instead of centering or spanning the full width cleanly.",
+   "pictures": [
+    "visual-game75-3.png",
+    "visual-game75-4.png"
+   ]
+  }
+ ]
+}

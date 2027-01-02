@@ -1,0 +1,56 @@
+{
+ "reviewer": "code-game75",
+ "summary": "Read all 633 lines of game/index.html in full and verified the simulation block against all 60 evenings and 3,000 generated post-ending evenings in memory; did not inspect pictures/, tools/look.py, or other reviewers' briefs.",
+ "notes": "Pacing and solvability look on target: all 60 evenings start with valid openings, 0 deadlocks occurred across full 60-evening simulations (noise=0, 6, 12 with and without perks), and total moves ranged from ~700 to ~845 (sum of MOVES is 1,070), which at ~3.5–4.5 s per move plus end cards and gift picks lands right around the ~1 hour target. All 10 cupboard items, 13 wish types, and help lines match the rules aside from the findings below; no external URLs, eval, workers, frames, or browser dialogs are present, and blocked localStorage is handled safely.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 219,
+   "title": "Sixth cupboard gift (evening 55) is silently skipped if the player already picked stop, punch, and letter",
+   "scenario": "GIFT[54] offers ['punch','stop','letter'], all three of which were previously offered in GIFT[4] (stop), GIFT[14] (punch), and GIFT[24] (letter). A player who picked Doorstop after evening 5, Bowl of Punch after evening 15, and Letter Opener after evening 25 owns all three by evening 55; dueGift() (line 529) checks GIFT[i].some(p => !M.perks.includes(p)), which returns false, so the 6th gift screen never appears and the player finishes with 5 cupboard items instead of 6 despite 5 other items still being unowned."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 603,
+   "title": "Vertical feed swipe ending in pointercancel still stops the demo and wakes audio on pointerdown",
+   "scenario": "When the game opens in a feed playing its self-running demo, a user who swipes up or down to leave the page triggers pointerdown followed by pointercancel. Line 603 immediately executes demoEnd() and wake() inside pointerdown before swipe direction is known, so even though the touch is cancelled, the demo stops, the screen jumps to the saved/real building, and AudioContext is created/resumed."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 402,
+   "title": "Damaged save validation allows non-integer g.k / s.E.b and non-positive s.moves, causing boot crash or broken rendering",
+   "scenario": "good(s) checks g.k>=0&&g.k<6 (line 402) and s.E.b>=0&&s.E.b<6 (line 403) without Number.isInteger, and checks Number.isInteger(s.moves) without requiring s.moves>=1. A damaged localStorage save with a fractional g.k or s.E.b (e.g. 1.5) passes validation and throws a TypeError on the first draw (ROOM[k] in flatArt or B[house()].w in place), preventing the game from loading; s.moves<=0 makes vl/S.moves NaN/Infinity, breaking sky and clock rendering."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 119,
+   "title": "Ghost spawns facing into a wall or archway gap on evenings 46, 48, 49 (and ~2% of generated nights), so its direction arrow points the wrong way on move 1",
+   "scenario": "build() assigns the ghost a random dir (1 or -1) without checking whether flat(S, c + dir, f) exists. On evening 46 (c=0, f=2, dir=-1), evening 48 (c=0, f=3, dir=-1), and evening 49 (c=3, f=1, dir=-1 next to the gate archway), flatAt() (line 484) draws the ghost's direction arrow pointing into the outer wall/gap, and on the first move move() flips dir so the ghost steps in the opposite direction from what the arrow indicated."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 521,
+   "title": "Opening the Keys board during the 1.5–1.7 s win/dawn celebration gets hijacked back to the end card or finale",
+   "scenario": "When a night ends, settled() schedules after(1500, startFinale) (evening 60) or after(1700, () => showCard()). Because ev and queue are already empty during that delay, tapping the Keys button (line 534) or pressing K (line 610) opens the Keys screen, and openKeys() (line 562) does not clear timers. One second later the pending timer fires and abruptly pulls the player out of the Keys screen into the card or finale."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 554,
+   "title": "Wild mode tracks 'Best: N in a row', but Dawn still offers 'One more night here' without resetting the streak",
+   "scenario": "drawOther() (line 574) describes Wild mode as 'Every night is harder. See how many.' / 'Best: N in a row'. On Dawn in a Wild night, drawCard() (line 554) still shows 'One more night here' (stay() -> again(S)), which refills moves while keeping S.night and goal progress, so a player can extend their 'in a row' count indefinitely across multiple dawns unless they manually choose 'Begin again'."
+  },
+  {
+   "severity": "nit",
+   "file": "game/index.html",
+   "line": 533,
+   "title": "Grump help text still says 'Two parties' even after taking A Slice of Cake (plugs)",
+   "scenario": "After taking 'A slice of cake' ('Grumps give in at once'), hear() (line 64) converts grumps on the first party beside them, but tapping the cheer wish in the top bar (GTXT.cheer, line 533) or tapping a grump (WHY.grump, line 514) still says 'Two parties next to a grump, and he joins in.' / 'Two parties next door, and he joins in.'"
+  }
+ ]
+}
