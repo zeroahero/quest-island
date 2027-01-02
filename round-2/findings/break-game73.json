@@ -1,0 +1,28 @@
+{
+ "reviewer": "break-game73",
+ "summary": "Re-tested The Glacier Is Running Late in Round 2 on upright phone (Chromium and iPhone WebKit) and laptop (1280x800), including newcomer play, a 3-minute idle watch, vertical/horizontal swipes, keyboard navigation, sound persistence, and reset. Reached multiple houses, villager choices, and ~15% through 'The high valley' (did not reach the undecided regions or 'The sea'); almost all Round 1 bugs are cleanly fixed, leaving one WebKit vertical-swipe hover-overlay bug and one minor reset-caption nit.",
+ "notes": "Round 2 verification & play notes: All major Round 1 laptop and UI fixes verified cleanly—'Sound is off' now persists across reload; pressing Enter on a focused top-bar button ('The book') now opens it and moves focus into the modal; Tab stays inside the Book; Escape no longer opens the Book from idle and cleanly closes it while restoring focus; tapping 'The book' while a Question panel is open now defers the question and opens the Book; vertical swipes on iPhone WebKit no longer pop glacier buttons or trigger the village sign (and horizontal swipes smoothly pan the camera across the wider glacier). 3-minute idle observation (Round 2, phone): Left untouched for 3 full minutes after one tap; the village glided steadily along, unearthed a snorkel ('A snorkel. Somebody had high hopes.'), moved Dov in ('Dov has moved in. Collects left boots. Has his reasons.'), and surfaced a gentle pulsing '?' question—calm, readable, and engaging enough to glance up at. Remaining issue: On iPhone WebKit (--phone --webkit), a vertical swipe downward still leaves a white dashed crack-preview line and target circle permanently stuck on the glacier after the finger lifts. How far reached / not reached: Reached multiple houses, 10+ found items, and villager/event questions within 'The high valley'; did not reach the 5 undecided regions or 'The sea'.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Main glacier screen (iPhone / WebKit)",
+   "line": null,
+   "title": "Vertical swipes down on iPhone WebKit leave a white dashed crack-preview line and target circle stuck on screen",
+   "scenario": "Steps: Open the game on an upright phone using WebKit (--phone --webkit, 390x844) and wait 2 seconds. Perform a vertical swipe down starting on a glacier button (swipe:273,446,273,700 or short swipe:273,446,273,500) OR even starting in the empty sky and ending over the glacier (swipe:195,300,195,600). Wait 2 to 5 seconds after the finger lifts. What I saw: Although the vertical swipe no longer pops the glacier button, it activates a white dashed crack-preview line and white target circle on the glacier (e.g. over the bathtub or boot) that remains permanently stuck on screen 5+ seconds later until another touch occurs. (On Chromium --phone, the same vertical swipes leave nothing behind.) What I expected: On a phone (including iPhone WebKit), a vertical swipe up or down must never do anything in the game—including never activating or leaving behind a stuck aiming/hover preview on the glacier.",
+   "pictures": [
+    "break-game73-1.png",
+    "break-game73-2.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Begin again reset (The way tab)",
+   "line": null,
+   "title": "Previous run's caption banner remains visible on screen after confirming 'Yes, begin again from nothing'",
+   "scenario": "Steps: Play until a caption banner is shown (e.g. 'Somebody's tongue is stuck to a lamp post. Again. We will not say whose.'), open 'The way' tab in the Book, tap 'Begin again', then tap 'Yes, begin again from nothing'. What I saw: The village, glacier, and progress reset cleanly, but the previous run's caption banner stays visible at the top over the brand-new starting village. What I expected: Confirming a full reset should clear the old caption banner.",
+   "pictures": [
+    "break-game73-3.png"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "reviewer": "visual-game73",
+ "summary": "Re-reviewed all 8 Round 2 staged pictures and tested the live Round 2 build via look.py on phone (390 x 844) and laptop (1280 x 800), including opening valley, ice tapping, idle play, pulsing Question button and modal, and all four Book tabs. Did not directly test 360 x 640 (not exposed by look.py), and only saw the 'Which way?' fork, snowfall, and sea arrival in the provided staged pictures.",
+ "notes": "Round 2 is a huge polish step—every major Round 1 fault has been cleanly fixed. The pulsing orange 'A question' button and its red '?' badge now fit inside the viewport with clean sky margin on both phone and laptop across every frame of its pulse. Raising the village yard signpost on a taller post completely resolved villager occlusion so characters walk and wave cleanly beneath it. Pale white objects in the sunlit upper glacier (bathtub, sailboat, baguette, teacup, chef's hat, snorkel, bust) now carry a crisp cool-navy drop shadow that makes them read clearly at a glance, including for older eyes and in monochrome. The Book now says 'None of these yet.' instead of 'Tap one.' on empty pages/tabs, and 'Not yet' in 'The way' tab gives generous horizontal breathing room on phone. Best of all, arrival at the sea (staged-4 and staged-8) now feels like a true payoff: stitched bunting stretches across the floating village skyline, the '?' construction signpost is gone, and the progress-bar boat parks cleanly beside the sea-waves icon. The game still strongly evokes Yoshi's Woolly World and Kirby's Epic Yarn in its quilted-felt craft look, paired with the cozy stacked-village charm of Tiny Tower and Townscaper. Screens seen live (390 x 844 and 1280 x 800): opening valley, idle progression, item/button taps, pulsing Question button and modal, and all four Book tabs. Screens seen only in staged pictures: 'Which way?' fork (staged-2), snowfall/mid-journey village (staged-3, staged-5, staged-7), and arrival at the sea (staged-4, staged-8). Viewport not reachable: small phone 360 x 640 (not supported by look.py). Two small polishes that would lift the look even further: (1) Cap or neatly fan out the visible stack on the purple yard mat so heavy late-game piles stay legible rather than tangling into a dense heap. (2) Give all cards in 'The way' tab a consistent min-height so two-line stop names like 'The high valley' align evenly with single-line 'Not yet' cards on phone.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "staged-3.png",
+   "line": null,
+   "title": "Large late-game piles on the purple yard mat tangle into a dense overlapping heap",
+   "scenario": "Allow 6–10 found objects to accumulate in the village yard before a house is built (as seen in visual-game73-1.png). Centre of the village strip on the purple mat: numerous stitched items overlap tightly on top of one another and partially cover nearby villagers' faces, making individual objects hard to distinguish at a glance. Capping the visible pile or fanning items out slightly with clearer spacing would keep the village centre as readable late in the journey as it is at the start.",
+   "pictures": [
+    "visual-game73-1.png"
+   ]
+  }
+ ]
+}

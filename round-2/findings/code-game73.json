@@ -1,0 +1,20 @@
+{
+ "reviewer": "code-game73",
+ "summary": "Read the full round-2 change.diff and all modified sections of game/index.html (839 lines, building on the full read of round 1) and verified the updated SIM logic in Node; did not inspect pictures/, tools/look.py, or other review briefs. All high and medium issues from round 1 are fixed.",
+ "findings": [
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 837,
+   "title": "A newcomer with prefers-reduced-motion: reduce writes a save before any press",
+   "scenario": "On startup at line 837, a newcomer with prefers-reduced-motion: reduce (calm=true) takes the else if(calm){begin(S);starter(S)} branch with demo=false instead of waiting for the first press. After 5 seconds (line 733) or on pagehide/visibilitychange, save() writes a new save to localStorage even if the player never pressed anything."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 772,
+   "title": "A damaged floating save with no built houses, pets, or non-starting villagers cannot start another glacier",
+   "scenario": "If a damaged save in phase 'float' has its built, pets, and non-start folk arrays stripped by sane() (lines 220-221), keepable(S) (line 185) returns []. Clicking 'Another glacier' opens showKeep() (line 772) with an empty option row and only a 'Not yet' button, leaving the player unable to move on to the next glacier without resetting their album via 'Begin again' in the book."
+  }
+ ]
+}
