@@ -1,7 +1,6 @@
 {
   "id": "little-room",
   "name": "The little room",
-  "order": 1,
   "about": "Pick a door, sit down and talk it over",
   "home": "../../src/",
   "peek": "peek.jpg",

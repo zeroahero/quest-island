@@ -2,7 +2,6 @@
  "id": "population-forty-one",
  "name": "Population Forty-One",
  "about": "Rule a very small country. The king is out",
- "order": 35,
  "color": "#f7edd8",
  "card": "Population Forty-One: rule a rock with forty-one people on it while the old king is out for milk. How it is played: somebody asks for something, slide left or right or tap a stamp, and it happens at once. Tap people to hear what they think.",
  "peek": "peek.jpg",
@@ -12,5 +11,5 @@
   "shared/page.js",
   "game.js"
  ],
- "from": "game-40 at 711f818"
+ "from": "game-40 at d5afc4b"
 }

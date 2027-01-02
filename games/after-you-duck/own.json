@@ -2,7 +2,6 @@
  "from": "game-27",
  "name": "After You, Duck",
  "about": "Ducks race south in each other's wake",
- "order": 27,
  "color": "#d9cfa6",
  "card": "After You, Duck: ducks race south for the winter over an old hand-tinted map. Slide a thumb sideways to steer, hold to beat hard, let go to glide. Behind another bird's wingtip the air is soft: rest there and get flung past, best just as the third feather fills. 24 flights over 6 lands and the way home, 12 ducks, 12 lost ducklings to lead home, 24 hats. On the way: washing lines, dandelions, a fast post swan, trains, a whale, a gull with a stolen sandwich. Outings: five bells against a rival leader for their hat, and six special days. The other birds are flown by the computer.",
  "uses": [
@@ -10,6 +9,15 @@
   "mute",
   "page",
   "told",
-  "setMute"
+  "setMute",
+  "fresh",
+  "lift",
+  "softX",
+  "jetX",
+  "clamp",
+  "letGo",
+  "atPond",
+  "showResult",
+  "showNext"
  ]
 }

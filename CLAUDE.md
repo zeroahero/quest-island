@@ -174,7 +174,7 @@ Add a test for each new feature or fixed bug, in `tests/game.mjs`, `tests/books.
 - On a computer every game fills the window from side to side (the owner's choice, 31 Dec 2026), never a phone-shaped strip in the middle. The `-desk` tests check it.
 - The big play button belongs to a game's first scene only. A game they have begun waits just as they left it, with "Keep playing".
 - Behind everything is the sky color (`--sky`), so nothing can flash white. The names hide while a room changes (`going`).
-- Each game is one folder in `games/`, found by its `game.json`. See `games/README.md`. Never keep a list of games by hand: after a game comes in or changes, `node games/readmes.mjs` writes `games/INDEX.md` and each game's README.
+- Each game is one folder in `games/`, found by its `game.json`. See `games/README.md`. Never keep a list of games by hand: after a game comes in or changes, `node games/readmes.mjs` writes `games/INDEX.md` and each game's README. Where a game comes up is only in `feed/order.json`, never in the game or its README (the owner's choice, 2 Jan 2027).
 - A finished one-file game comes in with `node games/bring.mjs N`, and again for each newer copy (`games/README.md`). Only `own.json`, `own.js` and `own.css` in its folder are
   written by hand. Fix a fault in the game itself on its own branch, never in the files that `bring.mjs` writes.
 - Only the picture of the first game after the room travels with the opening page. The others come when they are one swipe away or the favorites open (`picture` in `feed/feed.js`).

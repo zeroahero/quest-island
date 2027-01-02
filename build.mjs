@@ -5,10 +5,11 @@ const put=(s,k,v)=>s.replaceAll(k,()=>v),safe=(s,n)=>{if(/<\/script/i.test(s))th
 /* anything bigger might be put away in a file by Claude's app instead of reaching the game, so a game travels in pieces */
 const PIECE=9e4;
 
-/* every folder in games/ that has a game.json, in the order they come up in */
+/* every folder in games/ that has a game.json. Where each comes up is in feed/order.json and nowhere in the game itself. One that isn't in that list comes after the others, by name */
+const ORDER=JSON.parse(readFileSync(new URL('feed/order.json',import.meta.url),'utf8')),place=g=>(ORDER.indexOf(g.id)+1)||Infinity,inOrder=(a,b)=>{const x=place(a),y=place(b);return x===y?(a.id<b.id?-1:a.id>b.id?1:0):x-y};
 export const findGames=dirs=>dirs.flatMap(d=>readdirSync(d,{withFileTypes:true}).filter(x=>x.isDirectory()&&existsSync(new URL(x.name+'/game.json',d))).map(x=>{const at=new URL(x.name+'/',d),g=JSON.parse(readFileSync(new URL('game.json',at),'utf8'));
- for(const k of ['id','name','order','peek'])if(!g[k])throw Error(`games/${x.name}/game.json needs "${k}"`);if(!/^[a-z][a-z0-9-]*$/.test(g.id))throw Error(`games/${x.name}: the id can only have small letters, numbers and dashes`);
- if(!g.home&&!(g.page&&g.style&&g.scripts?.length&&g.card))throw Error(`games/${x.name}/game.json needs "page", "style", "scripts" and "card"`);return {...g,at}})).sort((a,b)=>a.order-b.order);
+ for(const k of ['id','name','peek'])if(!g[k])throw Error(`games/${x.name}/game.json needs "${k}"`);if(!/^[a-z][a-z0-9-]*$/.test(g.id))throw Error(`games/${x.name}: the id can only have small letters, numbers and dashes`);
+ if(!g.home&&!(g.page&&g.style&&g.scripts?.length&&g.card))throw Error(`games/${x.name}/game.json needs "page", "style", "scripts" and "card"`);return {...g,at}})).sort(inOrder);
 /* one game as one function that is handed its own window, document, clock and so on (shared/plug.js) */
 const GIVEN='window,globalThis,self,document,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval,addEventListener,removeEventListener,localStorage,AudioContext,webkitAudioContext,requestIdleCallback,matchMedia,ResizeObserver';
 const wrap=g=>{/* shared/… is the same for every game, anything else is in the game's folder */const r=n=>readFileSync(n.startsWith('shared/')?new URL(n,import.meta.url):new URL(n,g.at),'utf8'),files=g.scripts.map(n=>[n,safe(r(n),g.id+'/'+n)]),names=new Set();

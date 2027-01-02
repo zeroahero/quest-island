@@ -10,7 +10,7 @@ Small chess, big theatre, on a paper stage.
 
 **In it:** 18 paper actors, 11 of them with moves chess never had; 6 theatres with a stage that joins in (trapdoors, waves, a turntable, fog, tomatoes); 36 scenes: fights, auditions, one-answer posters, last stands and ways out; 7 rival directors, each with a style; an opening night in three acts; an ending; and a tour that goes on with drawn casts.
 
-Game number 20. Place 24 in the feed.
+Game number 20.
 
 - Made on the branch [`game-20`](https://github.com/zeroahero/quest-island/tree/game-20/projects/game-20), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `246a02e`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

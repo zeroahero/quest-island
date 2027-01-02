@@ -9,6 +9,7 @@
 //   mirror     true when a wide screen should show the mirror image beside the picture, not its edge drawn on
 //   back()     they are back after being away: a breath before it goes on
 //   rest()     how many thousandths of a second a frame may take now: 100 behind an open menu, 0 or nothing while anything moves that matters
+//   show       how the game plays itself until the first press: {start(), step(), end()}. See "A game plays itself" in games/README.md
 //   play()     the big play button was tapped                 if the game waits for something
 //   tell()     one or two lines for Claude on how it is going
 const Page=(()=>{
@@ -65,16 +66,25 @@ const agree=()=>setTimeout(()=>{if(away||!host)return;if(!!own.muted()!==was)hos
 const say=d.createElement('div');say.className='page-says';say.hidden=true;say.setAttribute('role','log');say.innerHTML='<button aria-label="Close what Claude said">×</button><div></div>';root.after(say);say.firstChild.onclick=()=>{say.hidden=true};
 const hear=m=>{const o=say.lastChild;o.replaceChildren(...String(m.text).split(/\n{2,}/).map(t=>{const p=d.createElement('p');for(const [i,s] of t.replace(/\[([^\]]+)\]\(https?:[^)]+\)/g,'$1').split(/\*\*([^*]+)\*\*/).entries())p.append(i%2?Object.assign(d.createElement('strong'),{textContent:s}):s);return p}));o.scrollTop=0;say.hidden=false};
 
+/* ---- Before the first press the game plays itself ----
+   Nothing counts then: what it saves goes into a drawer of its own that is thrown away, and it makes no sound */
+let drawer=null,clock=0;const real=localStorage,{getItem:take,setItem:lay,removeItem:lose,clear:empty}=real;
+real.getItem=k=>drawer?.has(k)?drawer.get(k):take(k);real.setItem=(k,v)=>drawer?void drawer.set(k,String(v)):lay(k,v);real.removeItem=k=>drawer?void drawer.set(k,null):lose(k);real.clear=()=>{if(!drawer)empty()};
+/* nor does it buzz the phone: no buzz within a moment of a step. Games share the phone, and only the one on screen steps */const buzz=at=>{const n=navigator,was=n.vibrate;if(!was)return;try{if(!was.calm)Object.defineProperty(n,'vibrate',{configurable:true,writable:true,value:Object.assign(v=>performance.now()-n.vibrate.calm.at<200?false:was.call(n,v),{calm:{at:-1e9}})});n.vibrate.calm.at=at}catch{/* then it may buzz */}};
+const show=on=>{if(on===!!drawer)return;if(on){drawer=new Map();buzz(performance.now());try{own.show.start();clock=w.setInterval(()=>{buzz(performance.now());try{own.show.step()}catch(e){console.error(e);show(false)}},50)}catch(e){console.error(e);show(false)}}
+ else{w.clearInterval(clock);drawer=null;buzz(-1e9);try{own.show.end()}catch(e){console.error(e)}}};
+
 const seen=s=>[...root.querySelectorAll(s)].some(e=>e.checkVisibility?.({visibilityProperty:true})??e.offsetParent!==null);
 measure();
-return {/* frames are few now because nothing happens, not because the phone is slow */get resting(){return resting>0},get innerWidth(){return W},get innerHeight(){return H},/* how much of its top Claude's buttons cover, for words a game draws there itself */get top(){return top},/* and how much of its bottom, the strip for the swipe included */get low(){return low},root,
+return {/* frames are few now because nothing happens, not because the phone is slow */get resting(){return resting>0},get innerWidth(){return W},get innerHeight(){return H},/* how much of its top Claude's buttons cover, for words a game draws there itself */get top(){return top},/* is the game playing itself? */get showing(){return !!drawer},/* and how much of its bottom, the strip for the swipe included */get low(){return low},root,
  own(o){own=o;for(const k of ['save','muted'])if(typeof o[k]!=='function')throw Error('own.js needs '+k+'()');if(!button())throw Error('own.js: there is no sound button at '+o.button);was=!!o.muted();
   window.Game={
    start(h){host=h;let n=0;/* the second frame has everything in it */const f=()=>++n<3?raf(f):host.ready();raf(f)},
+   show:own.show&&!w.matchMedia('(prefers-reduced-motion:reduce)').matches?show:undefined,
    play(){own.play?.()},
    /* a finger that was down is let go, as when somebody leaves a page */
-   pause(){now('blur');away=true},resume(){away=false;own.back?.();if(late){late=false;measure();now('resize')}hush(off)},
-   save(){own.save()},sound(on){hush(!on);follow()},stop(){own.stop?.()},
+   pause(){now('blur');away=true},resume(){away=false;if(!drawer)own.back?.();if(late){late=false;measure();now('resize')}hush(off)},
+   save(){own.save()},sound(on){if(drawer)return;hush(!on);follow()},stop(){own.stop?.()},
    size(){if(shell.ownerDocument.documentElement.classList.contains('keys'))return void(late=true);if(!measure())return;now('resize');if(away)redraw()},
    still:()=>typeof own.still==='function'?!!own.still():!!own.still&&seen(own.still),
-   tell:()=>own.tell?.()||'',hear,/* for the tests */get beats(){return tick},/* a touch low on the screen must count at once */get quick(){return !!own.quick},get own(){return own},get silent(){return off},get songs(){return [...songs].map(s=>s.state)}}}}})();
+   /* what it does by itself is no news */tell:()=>drawer?'':own.tell?.()||'',hear,/* for the tests */get beats(){return tick},/* a touch low on the screen must count at once */get quick(){return !!own.quick},get own(){return own},get silent(){return off},get songs(){return [...songs].map(s=>s.state)}}}}})();

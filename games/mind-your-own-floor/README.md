@@ -10,7 +10,7 @@ Two mosaic floors at war. Send geese.
 
 **In it:** 22 nights of about two minutes in 8 houses that each change the game (a flood, darkness, gates, two homes, weeds, an earthquake), 8 neighbours, 9 kinds of animal, 4 other buildings, 6 tools, a golden improvement for all 19, 7 kinds of small dare, one picture that all the floors make together, an ending, and floors drawn at random after it.
 
-Game number 67. Place 68 in the feed.
+Game number 67.
 
 - Made on the branch [`game-67`](https://github.com/zeroahero/quest-island/tree/game-67/projects/game-67), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `ea879a1`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).

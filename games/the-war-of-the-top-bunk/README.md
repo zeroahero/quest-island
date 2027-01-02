@@ -10,7 +10,7 @@ Two bunk beds, one teddy, steps on the stairs.
 
 **In it:** 28 nights in 7 rooms that each change the game, 10 cousins who always do what they always do, 18 other things for your hand (cushions among them), a patch for every one of the 28, 8 leaders in the other bed with habits, 10 kinds of small dare, 20 finds from under the bed, an ending, and nights with hands drawn at random after it.
 
-Game number 38. Place 33 in the feed.
+Game number 38.
 
 - Made on the branch [`game-38`](https://github.com/zeroahero/quest-island/tree/game-38/projects/game-38), which has the finished game as one file, how to test it, and what is still weak. This copy was taken at `4a3d2a5`.
 - Written by hand here: `own.json`, `own.js`. The rest is made by [`bring.mjs`](../README.md).
