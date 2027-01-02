@@ -97,7 +97,7 @@ const STREET=[
  {p:5,n:'Home',L:3700,rain:.077,sl:1,q:'dog gust bus goose flood up hail awn down pipe warm bus',d:'dry5'}
 ];
 /* longer than written above, with a little more in the middle, and a little kinder */
-STREET.forEach((q,i)=>{q.L=Math.round(q.L*(i<2?1.35:1.62));q.rain*=[.66,.67,.67,.64,.58,.64][q.p];if(i>1){const a=q.q.split(' ');a.splice(Math.floor(a.length/2),0,...[['but','dog'],['pipe','but'],['str','but'],['but','pud']][i%4]);q.q=a.join(' ')}});
+STREET.forEach((q,i)=>{q.L=Math.round(q.L*(i<2?1.35:1.62));q.rain*=[.66,.67,.67,.64,.58,.55][q.p];if(i>1){const a=q.q.split(' ');a.splice(Math.floor(a.length/2),0,...[['but','dog'],['pipe','but'],['str','but'],['but','pud']][i%4]);q.q=a.join(' ')}});
 const DARE={dry3:'Three still dry at the door',dry4:'Four still dry at the door',dry5:'All of them dry at the door',dog:'Pat the dog',dogs:'Pat both dogs',nosplash:'Nobody splashed by the bus',nogoose:'The goose never gets it',str2:'See the stranger home',noflip:'It never turns inside out',few:'No more than eight throws',but:'Pick up ten buttons',wed:'Get the bride there dry',tram:'All of them on the tram',afloat:'Nobody tips the boat',noducks:'Nobody bumps their head'};
 /* ---- what can go wrong, or right. Each is noted in the album the first time */
 const MOM={
@@ -270,11 +270,11 @@ function sail(S){const b=S.boat,u=S.u;b.t+=DT;const c=b.x;S.roof=null;
  if(b.in){for(const p of S.f){p.st='in';const w=b.x+(p.i-(S.f.length-1)/2)*(70/S.f.length);p.x+=(w-p.x)*Math.min(1,DT*5);p.y=S0(clamp(b.t/1.1,0,1))*30;p.v=0}u.x=lerp(u.x,b.x,DT*6);u.y=lerp(u.y,0,DT*5);S.cx=b.x;if(b.t>1.2)b.in=0;return}
  let I=0,hold=0;for(const q of S.inp){I+=q.v;hold=hold||q.hold}b.lean=lerp(b.lean,clamp(I/10,-1,1),DT*8);S.low=!!hold;b.duck=lerp(b.duck||0,hold?1:0,DT*12);
  let f=0;for(const t of S.T){const d=t.x-b.x;if(d>300)break;if(t.k==='wave'&&!t.st&&d<40){t.st=1;t.t=0;ev(S,'wave',{x:t.x,dir:t.dir})}if(t.k==='wave'&&t.st===1){t.t+=DT;if(t.t<1.5)f+=t.dir*4.4*S0(t.t/1.5);else t.st=2}
-  if(t.k==='bridge'){if(abs(d)<46)S.roof={x:t.x,w:46};if(!t.st&&d<24){t.st=1;if(b.duck<.55){S.st.bump++;for(const p of S.f){damp2(S,p,.06);p.shock=.8}b.w+=.1;mom(S,'bump');ev(S,'bump',{x:t.x})}else ev(S,'under',{x:t.x})}}}
+  if(t.k==='bridge'){if(abs(d)<46)S.roof={x:t.x,w:46};if(!t.st&&d<12){t.st=1;if(b.duck<.5){S.st.bump++;for(const p of S.f){damp2(S,p,.04);p.shock=.8}b.w+=.08;mom(S,'bump');ev(S,'bump',{x:t.x})}else ev(S,'under',{x:t.x})}}}
  b.av+=(f+b.lean*3.6-b.a*3.2-b.av*1.5)*DT;b.a=clamp(b.a+b.av*DT,-1,1);b.v=lerp(b.v,hold?70:88,DT*1.5);b.x+=b.v*DT;b.w+=(S.roof?0:S.rain*.55)*DT;if(abs(b.a)>.42){b.w+=(abs(b.a)-.42)*1.1*DT;if(!b.sl||S.t-b.sl>.5){b.sl=S.t;ev(S,'slop',{x:b.x+sgn(b.a)*34})}}
  for(let i=0;i<b.rest.length;i++)if(b.rest[i]>0)b.rest[i]-=DT;
  if(b.w>=1){b.w=.35;b.av=0;S.st.tip++;for(const p of S.f){damp2(S,p,.2);p.shock=1}mom(S,'tip');ev(S,'tip',{x:b.x})}
- for(const p of S.f){p.x=b.x+(p.i-(S.f.length-1)/2)*(70/S.f.length);p.y=0;p.c=S.roof?1:.4;if(p.shock>0)p.shock-=DT;damp2(S,p,(b.w*.028+(S.roof?0:S.rain*.14))*DT)}
+ for(const p of S.f){p.x=b.x+(p.i-(S.f.length-1)/2)*(70/S.f.length);p.y=0;p.c=S.roof?1:.4;if(p.shock>0)p.shock-=DT;damp2(S,p,(b.w*.028+(S.roof?0:S.rain*.11))*DT)}
  u.x=b.x;u.y=0;S.cx=b.x;let n=0;for(const p of S.f)n+=p.soak;if(n>S.f.length/2){S.over='vote';mom(S,'vote');ev(S,'over',{won:0});return}
  if(b.x>b.x1){S.boat=null;S.low=false;for(const p of S.f){p.st='ok';p.x+=40;p.v=60;p.y=1;p.vy=90}const k=mine(S,0);u.st='held';u.h=k;u.me=k;u.inv=0;u.t=0;ev(S,'ashore',{x:b.x})}}
 function damp2(S,p,a){const s=p.st;p.st='ok';damp(S,p,a);p.st=s}
@@ -574,7 +574,7 @@ try{const q=localStorage.getItem(KEY);if(q)B=mend(JSON.parse(q))}catch(e){B=blan
 function save(){if(DM)return;try{localStorage.setItem(KEY,JSON.stringify(B))}catch(e){}}
 const send=(k,v,p=0)=>sent.push([p,k,v]);
 const walkV=v=>{v=clamp(Q.round(v),-10,10);if(v!==wv){wv=v;send('v',v)}},holdV=v=>{if(v!==hv){hv=v;send('hold',v)}};
-function begin(i,street,five){fin=null;curI=i;const q=street||STREET[clamp(i,0,23)];cur=start({street:q,five:five||B.five,um:B.um,seed:(Date.now()^Q.random()*1e9)|0,ease:clamp(B.lost*.25,0,1),safe:i===0&&!B.best[0]?2.5:1.2});cur.fresh=1;sent=[];wv=hv=0;acc=0;streak=0;endT=0;idle=0;bits=[];pops=[];says=[];news=[];teach='';for(const k in HP)delete HP[k];frozen=false;layout();shut();if(two>=0){two=Q.min(two,cur.f.length-1);send('seat',two,1)}
+function begin(i,street,five){fin=null;curI=i;const q=street||STREET[clamp(i,0,23)];cur=start({street:q,five:five||B.five,um:B.um,seed:(Date.now()^Q.random()*1e9)|0,ease:clamp(B.lost*.34,0,1),safe:i===0&&!B.best[0]?2.5:1.2});cur.fresh=1;sent=[];wv=hv=0;acc=0;streak=0;endT=0;idle=0;bits=[];pops=[];says=[];news=[];teach='';for(const k in HP)delete HP[k];frozen=false;layout();shut();if(two>=0){two=Q.min(two,cur.f.length-1);send('seat',two,1)}
  if(!DM&&(i!==0||B.best[0]||street))tell1(q.n,i>=0?PART[q.p].n+'. '+DARE[q.d]+'.':DARE[q.d]+'.',2.6);mNext=0}
 const near=(S,i,icon,to)=>{if(i>=0&&S.f[i])say(i,icon,to==null?{}:{to})};
 const other=(S,i)=>{const a=S.f.filter(p=>p.i!==i&&p.st==='ok');return a.length?a[Q.floor(Q.random()*a.length)].i:-1};
@@ -649,7 +649,7 @@ function move(e){const p=PT.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.cl
 function up(e){const p=PT.get(e.pointerId);if(!p)return;PT.delete(e.pointerId);if(p.held)holdV(0);if(p.b)walkV(0);if(p.mv||p.held||performance.now()-p.t>320||p.ice)return;if(fin){tug(hitWho(p.x,p.y));return}if(!cur||cur.over){endT+=1.2;return}if(p.y<IT+56&&p.y0<IT+56){halt();return}const i=hitWho(p.x,p.y);if(i>=0)throwTo(i)}
 function cancel(e){const p=PT.get(e.pointerId);if(!p)return;PT.delete(e.pointerId);if(p.held)holdV(0);if(p.b)walkV(0);else if(p.mv)walkV(p.v0)}
 cv.addEventListener('pointerdown',down);cv.addEventListener('pointermove',move);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',cancel);cv.addEventListener('contextmenu',e=>e.preventDefault());$('page').addEventListener('pointerdown',()=>{if(DM)demoOff()});
-function holdTick(){const now=performance.now();for(const p of PT.values())if(!p.held&&now-p.t>(p.mv?420:230)&&(!p.mv)){p.held=1;if(cur&&!cur.over&&!fin){holdV(1);B.h.hold=1;if(teach==='hold')teach=''}}if(keys.hold)holdV(1)}
+function holdTick(){const now=performance.now();for(const p of PT.values())if(!p.held&&!p.mv&&now-p.t>(cur&&cur.boat&&hitWho(p.x,p.y)<0?150:230)){p.held=1;if(cur&&!cur.over&&!fin){holdV(1);B.h.hold=1;if(teach==='hold')teach=''}}if(keys.hold)holdV(1)}
 /* keys: arrows or A and D walk, Space holds, 1 to 9 throw. P is the whole keyboard of a second person */
 addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(e.ctrlKey||e.metaKey||e.altKey)return;if(k==='m'){if(!e.repeat)setMute(!B.mute);return}if(DM){if(k==='Tab'||k==='Shift')return;demoOff();wake()}if(page){if(k==='Escape'){const b=[...$('page').querySelectorAll('button')].find(b=>b.textContent==='Back'||b.textContent==='Walk on');if(b)b.click()}else if((k==='Enter'||k===' ')&&!(document.activeElement&&document.activeElement.tagName==='BUTTON')&&!e.repeat){const b=$('page').querySelector(':scope>.card>button.main');if(b){e.preventDefault();b.click()}}return}
  const d=k==='ArrowLeft'||k==='a'?-1:k==='ArrowRight'||k==='d'?1:0;if(d){e.preventDefault();wake();frozen=false;idle=0;keys[d]=1;walkV(((keys[1]||0)-(keys[-1]||0))*10);B.h.slide=1}else if(k==='Escape')halt();else if(k===' '){e.preventDefault();if(e.repeat)return;wake();frozen=false;if(fin){tug(-1);return}keys.hold=1;holdV(1);B.h.hold=1;if(teach==='hold')teach=''}else if(k>='1'&&k<='9'&&!e.repeat){wake();frozen=false;if(cur&&+k<=cur.f.length)fin?tug(+k-1):throwTo(+k-1)}else if(k==='p'&&!e.repeat&&cur&&!fin){wake();frozen=false;if(two<0){two=cur.f.length-1;send('seat',two,1);say(two,'yes');tell1('Second player is '+FR[cur.f[two].id].n,'P: tap to grab or give, hold to run',3)}else{keys.p=performance.now();keys.pr=0}}});
