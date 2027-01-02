@@ -1,0 +1,64 @@
+{
+ "reviewer": "break-game71",
+ "summary": "Played It Was Funnier at the Other End fresh on a portrait phone (Chromium and WebKit, plus reduced motion) and on a 1280x800 laptop with mouse and keyboard, completing Evening 1 (Mrs. Welcome), reaching Evening 2 (host selection for The Misses Same / Captain Aft), and also testing failure/Game Over, Guest Book, Bell, leave/return, reload, and viewport resizing.",
+ "notes": "FIRST 3 MINUTES (PHONE, FRESH):\n1. On first load, I immediately saw a full dinner table of 6 guests laughing ('570 of 720', 'Back to the start!', '...but it was the wrong moon.') with no title screen or 'Tap to play' prompt. I was unsure whether I had somehow loaded a game already in progress or an automated demo, so I waited several seconds and saw it start another high-score table ('0 of 6,300', Captain Aft) and play by itself.\n2. Tapping the middle of the screen abruptly exited the demo into Course 1 (Soup, '0 of 110', Mrs. Welcome, 4 seated guests + 1 empty dashed chair + 3 guests in the bottom tray). After 2 seconds, a pointing hand animated over the '+5' guest in the tray, which made it immediately clear I was meant to seat a guest into the empty chair and press the red 'Tell the joke' button.\n3. Tapping '+5' (Colonel Cone) automatically placed him into the empty chair, and tapping 'Tell the joke' played the joke clockwise along the red arrows (+3 -> +4 -> x2 -> +5 -> x3 = 63). Watching the running yellow '= 4', '= 8', '= 16', '= 21', '= 63' tags pop up and fill over half the progress bar was the first moment I felt I had done well and understood the core loop.\n4. When I advanced to Course 2 (Fish) with 5 empty chairs and 7 guests in the tray, I became genuinely confused and frustrated: having just learned to tap guests in the tray to seat them, I tapped 5 guests in a row expecting them to fill the 5 empty chairs, but every tap silently replaced Chair 1 instead. I accidentally told the joke with only 1 guest seated and got a '3' ('A cough.').\n\nTHREE-LAUGHS EXPLANATION & CHECK:\n- The three different laughs observed were: (1) 63 on Soup (+3, +4, x2, +5, x3), (2) 3 on Fish (Dot '+2 / hat +7' alone in Chair 1), and (3) 2 on Fish (Lady Ruff 'x2 odd' alone in Chair 1).\n- Explanation written before tapping anything else: Every joke starts at a base value of 1 before Chair 1 reacts, and each seated guest transforms the running total in red-arrow order. For 63: 1 + 3 = 4, 4 + 4 = 8, 8 x 2 = 16, 16 + 5 = 21, 21 x 3 = 63. For 3: Dot adds 2 (no hat beside her), so 1 + 2 = 3. For 2: Lady Ruff doubles odd numbers and 1 is odd, so 1 x 2 = 2.\n- Check: Tapping the guests after the laugh confirmed this verbatim ('Aunt Pim. +3: 1 to 4.' and 'Herr Knob. x3: 21 to 63.').\n\nPROGRESS, TIME & UNREACHED CONTENT:\n- Reached: Completed Evening 1 of 9 (The Narrow House, Mrs. Welcome, 116 of 110 in 3 courses with Dessert to spare), drafted a new guest ('Who else shall we ask?', 4 choices with a course to spare), picked a House bonus ('And for the house?', Soup with bubbles), reached Evening 2 of 9 ('Too Many Stairs': host choice between The Misses Same and Captain Aft), and also played through a full 4-course loss into Game Over ('Everybody went home early', 10% easier retry at 0 of 99). Tested Guest Book (Your book / Everybody / House), Bell (2 -> 1 -> 0), Sound toggle, leave/return, reload (progress persisted cleanly on draft, table, and Game Over), mid-laugh taps, double-taps, keyboard controls on laptop, WebKit phone, reduced motion, and live phone<->laptop resizing.\n- Time: ~30 minutes of active testing across phone and laptop.\n- Did not reach: Playing through Evenings 2 through 9 (all 9 evenings / win screen), unlocking the remaining 51 of 63 guests in 'Everybody', or filling 'Your book' beyond 16 guests to test pagination there. Also did not test audio playback directly (headless browser).",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Table / Seating guests (Course 2 Fish onwards, phone & laptop)",
+   "line": null,
+   "title": "Sticky seat selection traps tap-only players from seating multiple guests, with no drag-and-drop fallback",
+   "scenario": "Steps: Complete Course 1 (Soup) and tap 'Fish' to reach Course 2 with 5 empty chairs. Tap a guest in the bottom tray (e.g. Miss Pleat) — they sit in Chair 1 and Chair 1 stays selected (small yellow triangle at the top of the arch). Now try to seat a second guest by either (a) tapping another guest in the tray, (b) tapping empty Chair 2 and then tapping a guest in the tray, or (c) tapping Chair 1 again to deselect it. Also try dragging a guest from the tray up to a chair. What I saw: (a) Tapping another guest in the tray replaces Chair 1 instead of filling Chair 2; (b) tapping empty Chair 2 moves the Chair 1 guest into Chair 2 instead of selecting Chair 2, so the next tray tap replaces them in Chair 2; (c) tapping Chair 1 again does not deselect it; (d) dragging a guest from the tray to a chair does nothing (and an upward swipe on a phone would leave a vertical feed anyway). The only way to seat a second guest by tapping is to first tap Mrs. Welcome or blank dark space beside the tray to clear the selection. What I expected: After seating a guest into a chair, the selection should either clear automatically or advance to the next empty chair so tapping guests (or tapping an empty chair then a guest) fills the table without replacing or moving the previous guest.",
+   "pictures": [
+    "break-game71-1.png",
+    "break-game71-2.png",
+    "break-game71-3.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Opening screen (first load, phone & laptop)",
+   "line": null,
+   "title": "Attract-mode demo looks like an active mid-game session with no title or 'Tap to play' cue",
+   "scenario": "Steps: Load the game fresh on phone or laptop and watch for 1–10 seconds without tapping. What I saw: The game immediately displays a full late-game table ('570 of 720', Course 3, 6 guests laughing, then '0 of 6,300' with Captain Aft) playing itself, with no game title, no 'Demo' indicator, and no 'Tap to play' prompt. Tapping anywhere on the canvas abruptly replaces it with Course 1 ('0 of 110', Mrs. Welcome). What I expected: A brief visual cue (such as the title or a 'Tap anywhere to begin' prompt) so a newcomer knows they are looking at an attract-mode preview rather than an active game they somehow missed starting.",
+   "pictures": [
+    "break-game71-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Table / Unseating guests (phone & laptop)",
+   "line": null,
+   "title": "Unseating a guest back to the tray is undiscoverable",
+   "scenario": "Steps: Seat a guest in Chair 1 on Course 2, then try to return them to the tray so the chair stays empty (which matters for empty-chair guests like The Hermit and Mrs. Elbows). Try single-tapping the seated guest, tapping them twice slowly, or dragging them down toward the tray. What I saw: None of those unseat the guest, and there is no 'Stand up' / remove button or hint. Only a rapid double-tap on the seated guest sends them back to the tray (and dragging down would also conflict with a vertical feed). What I expected: A clear, discoverable single-tap way to unseat a selected guest (for example, tapping the tray area or a visible 'Stand up' control when a seated guest is selected)."
+  },
+  {
+   "severity": "low",
+   "file": "Table / Tell the joke button (Course 2 onwards)",
+   "line": null,
+   "title": "'Tell the joke' activates at full red with only 1 of 5 chairs filled, making accidental 1-guest courses easy",
+   "scenario": "Steps: On Course 2 (Fish, 5 empty chairs), seat 1 guest (or try to tap 5 guests in a row and hit the sticky-selection trap so only 1 is seated) and tap the bright red 'Tell the joke' button. What I saw: The button immediately fires a 1-guest joke (scoring 2 or 3) and consumes the entire course with no confirmation, even though 4 chairs are empty and 6 guests are still standing. What I expected: While empty chairs can be intentional with specific guests (The Hermit, Mrs. Elbows), a softer visual state or one-tap confirmation when most chairs are empty and no empty-chair guest is seated would prevent newcomers from wasting a course.",
+   "pictures": [
+    "break-game71-5.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Table / Next course after Mr. Button ('later +8') or House starting bonuses",
+   "line": null,
+   "title": "Starting-value bonuses from previous courses are not shown on the table before telling the joke",
+   "scenario": "Steps: Seat Mr. Button ('Holds it in. The next course starts 8 bigger.') during Roast, tell the joke, and advance to Pudding. Inspect the table before telling the joke. What I saw: Nothing near the start marker or top bar indicates that this course starts at 9 instead of 1; you only see the effect after telling the joke (e.g. Mr. Oblong '+4' producing '= 13'). What I expected: A small starting-value badge (e.g. '9 ->' or '+8' next to the start icon) whenever the course starts above 1, so players can plan parity-dependent guests like Lady Ruff ('x2 odd') without tracking hidden carryover in their head.",
+   "pictures": [
+    "break-game71-6.png",
+    "break-game71-7.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Accessibility / Live region text & 'Tap a guest to see why' (phone & laptop)",
+   "line": null,
+   "title": "Screen-reader live text remains stale from attract mode, and Cousin Echo's post-laugh explanation omits the math",
+   "scenario": "Steps: (1) Load the game, tap to exit attract mode into Course 1, and open the Guest Book; inspect the accessible live text on the page. (2) Seat Cousin Echo ('again') after another guest, tell the joke, and tap Cousin Echo to 'see why'. What I saw: (1) The live text stays stuck on '194. A good laugh. Tap a guest to see why.' from the attract-mode demo even after entering Course 1 and opening the Guest Book. (2) Tapping Cousin Echo says 'Cousin Echo. Somebody laughed again.' without stating who or what number change occurred (unlike Aunt Pim's '+3: 1 to 4.'). What I expected: Live text should clear or update when exiting attract mode and changing screens, and Cousin Echo's post-laugh explanation should include the numeric step (e.g. '11 to 13')."
+  }
+ ]
+}

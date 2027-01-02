@@ -1,0 +1,102 @@
+{
+ "reviewer": "visual-game71",
+ "summary": "Reviewed all eight provided staged screenshots and played/pictured It Was Funnier at the Other End on phone (390x844) and laptop (1280x800) via look.py across the boot attract loop, Evening 1 (all courses, win, and loss), Guest Book tabs, post-evening invitation/house/host choice screens, and Evening 2.",
+ "notes": "STAGED-2 READING (FROM THE PICTURE ALONE, BEFORE READING RULES): Looking only at staged-2.png, six guests sit in two rows of three, connected by red arrows in a serpentine path: top-left (= 4) -> top-middle (= 8) -> top-right (= 16) -> down to bottom-right (= 21) -> bottom-middle (= 63, face covered by a large tilted '63' card) -> bottom-left (Mrs. Welcome, saying 'Oh no. Oh no no no.', with no number). The top progress bar reads '63 of 110', matching the final plate. Step by step, the arithmetic jumps are: start at 4 (from an unseen base), then +4 or x2 to 8, then x2 to 16, then +5 to 21, then x3 to 63, stopping before Mrs. Welcome. Crucially, from the picture alone you CANNOT tell *why* any guest produced those numbers: each guest's own rule has been replaced by the running total ('= 4', '= 8', '= 16', '= 21', '= 63'), the big '63' plaque hides the bottom-middle guest's head completely, and the banner explicitly confirms you have to 'Tap a guest to see why.'\n\nWHAT GAME THIS LOOKS LIKE: Balatro (a score-chaining roguelike pushing sequential additive/multiplicative triggers and 'again' retriggers toward a round target score with a hand of cards below), dressed in Oskar Schlemmer's Triadic Ballet / 1920s Bauhaus geometric puppet-theater art. It has a genuinely distinctive, cohesive look of its own.\n\nTOP THREE CHANGES THAT WOULD LIFT THE LOOK THE MOST:\n1. Frame the opening, defeat, and modest-win moments with real theatrical staging: put a proper title overlay ('It Was Funnier at the Other End' + 'Tap to sit down') over the opening attract loop, give the 'Everybody went home early' screen a centered host/coat-rack vignette and run summary instead of 70% empty wallpaper, and trigger a clear win reaction/celebration whenever the evening target is met even on a small final course.\n2. Keep scoring legible at a glance and clarify hats: show each guest's operation alongside the running total (or keep a small tag above '= 63'), move the big final score plaque off the guests' faces, and add a crisp hat emblem/indicator wherever headwear counts as a hat so hat-synergy rules never require guessing.\n3. Fix phone typography and animation overlap: prevent 4-line rules from colliding with flavor quotes on the 'Who else shall we ask?' cards (and darken flavor text on selected yellow cards), raise contrast on the dark-grey mid-laugh '+4' popups over black arches, and keep stacked 'again'/'HA' text from overflowing narrow phone arches.\n\nSCREENS SEEN VS. NOT SEEN:\n- Seen (phone 390x844, laptop 1280x800, and staged-1..8): opening attract loop, Evening 1 table across all four courses (Soup, Fish, Roast, Pudding), guest inspector banner, mid-laugh animations, post-course score breakdown ('Tap a guest to see why'), Evening 1 win, 'Who else shall we ask?' guest invitation screen, 'And for the house?' item choice screen, 'Where do we dine tonight?' host choice screen, Evening 2 table (Professor Fair with a house relic), Guest Book ('Your book', 'Everybody', 'House' tabs), and 'Everybody went home early' loss screen.\n- Not seen: 360x640 small phone and 1920x1080 large window (look.py only supports --phone 390x844 and --laptop 1280x800), the 'Send somebody home' removal sub-screen, the Evening 9 / full-season victory screen, and playable tables beyond Evening 2 (beyond what appears in staged-3, staged-5, staged-7, staged-8, and the boot attract loop).",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "Who else shall we ask? (phone)",
+   "line": null,
+   "title": "Rule text collides with flavor quote on 4-line invitation cards, and selected-card flavor text has poor contrast",
+   "scenario": "On phone (390x844) after winning Evening 1, on the 'Who else shall we ask?' screen, look at the 3rd card ('Anna Mirror', lower right of the card): the 4th line of the rule ('Otherwise adds 6.') prints directly on top of the grey flavor quote ('Same coming as going.'), making both lines unreadable. In the second picture (4th card 'Mrs. Moss', selected in bright yellow), the muted grey flavor text ('Starts small. Is on everything by Friday.') loses contrast against the yellow fill. Players trying to read a new guest's rule before inviting them hit a garbled line right at the fallback condition.",
+   "pictures": [
+    "visual-game71-1.png",
+    "visual-game71-2.png"
+   ]
+  },
+  {
+   "severity": "high",
+   "file": "Opening / boot screen (phone & laptop)",
+   "line": null,
+   "title": "No title screen or demo label on launch — game opens into an unlabeled, self-playing late-game table",
+   "scenario": "Immediately upon loading on both laptop (1280x800) and phone (390x844), the full viewport shows an active late-game table ('570 of 720', then '0 of 6,250' Captain Aft) playing by itself with no game title, no 'Demo' badge, and no 'Tap to play' prompt — even showing an active red 'Tell the joke' button on phone. Tapping anywhere silently wipes the table and starts Evening 1 ('0 of 110'). A fresh player cannot tell whether the game is already mid-run, glitching, or waiting for input, and never sees the title.",
+   "pictures": [
+    "visual-game71-3.png",
+    "visual-game71-4.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "staged-2.png / staged-7.png (post-course score)",
+   "line": null,
+   "title": "Seated guests' rules vanish into '= N' totals and the giant score plaque covers guests' faces and hats",
+   "scenario": "After a joke finishes, look across the yellow table plates in staged-2.png (phone) and staged-7.png (laptop): every guest's operation ('+3', '+4', 'x2', '+5', 'x3') is overwritten by only the running total ('= 4', '= 8', '= 16', '= 21', '= 63'), so you cannot read why the score grew without tapping guests one by one. At the same time, the tilted score card ('63' in the center of staged-2.png; '23,588' across the upper center of staged-7.png) sits directly over the middle guests' heads, completely hiding Herr Knob's face/hat on phone and obscuring the hats of three guests on laptop.",
+   "pictures": [
+    "visual-game71-5.png",
+    "visual-game71-6.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Your guest book / table (phone & laptop)",
+   "line": null,
+   "title": "Who counts as wearing a hat is visually ambiguous despite hats being a core scoring rule",
+   "scenario": "In the Guest Book ('Your book', 3x4 grid) and at the table, patterns are unmistakable (red stripes, blue polka dots, yellow zigzags, echoed by colored top strips on every card). Headwear, however, is ambiguous: Colonel Cone, Tante Bobbin, Mr. Button, and Lady Ruff clearly wear hats, but Aunt Pim (black cap with yellow pom-pom), Mr. Oblong and Little Otto (small 3-point red crown), Herr Knob (vertical blue knob), Miss Pleat (blue spikes), and Dot (two yellow side-buns) sit in a grey area between hats, crowns, and hair, with no icon or text indicator on the card or inspector. Players placing hat-synergy guests ('Dot', 'Tante Bobbin', 'Miss Tower') are forced to guess.",
+   "pictures": [
+    "visual-game71-7.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Mid-laugh animation on phone (boot demo & staged-3.png)",
+   "line": null,
+   "title": "Retrigger text, 'HA' particles, and the red laughing badge pile up and clip on narrow phone arches",
+   "scenario": "During multi-trigger chains on phone (top-right and middle arches in visual-game71-8.png; right-hand column in staged-3.png), stacked 'again again', '+4 again', 'x3', 'x2', '+4', 'HA' text, and the bouncing red laughing badge collide on top of each other over guests' faces. 'again again' overflows past the right edge of the top-right arch, and in staged-3.png the red badge covers the top-right guest's own rule plate, making fast chains hard to follow visually.",
+   "pictures": [
+    "visual-game71-8.png",
+    "visual-game71-9.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "Everybody went home early (loss) & modest Evening 1 win",
+   "line": null,
+   "title": "Loss screen is ~70% empty dimmed wallpaper, and small-course evening wins feel visually flat",
+   "scenario": "On the 'Everybody went home early' loss screen (shown on laptop in visual-game71-10.png; same on phone), two lines of text sit cramped at the very top and a single 'Begin a new season' button sits at the bottom, leaving the entire middle of the screen blank dimmed wallpaper with no portrait, summary card, or staging. Likewise, when clearing Evening 1 on a modest final course ('110 of 110' in visual-game71-11.png), the banner declares 'The evening is saved!' while Mrs. Welcome still says 'Is that the end?' with a neutral face and no confetti, so a major win feels underwhelming.",
+   "pictures": [
+    "visual-game71-10.png",
+    "visual-game71-11.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Evening 2 / Fish course hand on phone",
+   "line": null,
+   "title": "7-card hand on phone crowds rule labels against card edges and clips tall hats into the top bar",
+   "scenario": "At the bottom of the phone screen (390x844) when holding 7 guests (visual-game71-12.png), each card narrows to ~54 px: guest names disappear (unlike laptop), rule labels like '+5 each' (2nd card) touch both left and right card edges, and tall hats like Tante Bobbin's (6th card) touch/clip against the colored pattern strip at the top of the card.",
+   "pictures": [
+    "visual-game71-12.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Guest Book Everybody/House tabs (laptop)",
+   "line": null,
+   "title": "Pagination arrows sit stranded at the far outer edges on laptop",
+   "scenario": "On laptop (1280x800) in the Guest Book's 'Everybody' and 'House' tabs (visual-game71-13.png, bottom-left and bottom-right corners), the blue '<' and '>' page buttons are pinned to the far viewport edges (~35 px from left/right) far away from the centered description card, whereas on phone they sit cleanly flanking the card. It makes the controls feel detached on wider screens.",
+   "pictures": [
+    "visual-game71-13.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "staged-6.png / staged-3.png (mid-laugh popup)",
+   "line": null,
+   "title": "Floating '+4' popup renders in dark grey over the black arch interior",
+   "scenario": "In staged-6.png (2nd arch from left, just above Mr. Oblong's red crown) and staged-3.png (4th arch, top-right beside the guest's glasses), the floating '+4' value is drawn in dark charcoal grey directly against the solid black arch background, making it nearly invisible at a glance.",
+   "pictures": [
+    "visual-game71-14.png"
+   ]
+  }
+ ]
+}

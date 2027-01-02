@@ -1,0 +1,84 @@
+{
+ "reviewer": "code-game71",
+ "summary": "Read all 661 lines of game/index.html (all 63 guests, 40 house things, 13 hosts, 7 odd rules, SIM engine, persistence, rendering, sound synthesis, and pointer/keyboard handling) and verified SIM edge cases and season balance in Node. Did not run the game in a browser, listen to the synthesized audio, or inspect pictures/ or tools/look.py.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 512,
+   "title": "Tapping a second guest in hand replaces Chair 1 instead of sitting in the next empty chair",
+   "scenario": "On any course with multiple empty chairs (starting on Course 2, Fish, of Evening 1), tap a guest in your hand: tapHand seats them in Chair 1 and sets sel = {u, i: 0, auto: true} (line 513). Tap a second guest in your hand to seat them in Chair 2: tapHand checks if (sel && sel.i !== undefined) without checking !sel.auto (unlike tapSeat on lines 516-517), so the second guest kicks the first guest out of Chair 1 and replaces them. Every subsequent tap on a hand card keeps replacing Chair 1 (and the onboarding hint hand keeps pointing at hand[0]), forcing the player to tap an empty chair manually before seating each guest."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 210,
+   "title": "Laugh counter rewinds after 'again' triggers, breaking Butler, Cuckoo Clock, Little Otto, Tally Marks, and Miss Cork",
+   "scenario": "In fire(i, by), laughs is incremented, saved to const before = laughs, decremented for who(i).f(c), and then overwritten with laughs = before after who(i).f(c) returns. When a guest calls c.again(...) (Cousin Echo, Gran Pardon, Dame Ditto, or Hall Mirror), the recursive fire() increments laughs, and the outer fire() rewinds laughs back to before, erasing the inner laughs. Example: seating [Aunt Pim, Dame Ditto, Mr. Oblong, Little Otto, Aunt Pim] with Butler with hiccups (every 3rd laugh) and Nosy cuckoo clock (every 5th laugh): Pim is #1, Ditto triggers Pim (#2) and Oblong (#3, Butler fires +10), then Ditto rewinds laughs to 2; Oblong's own turn hits #3 again (Butler fires +10 twice in a row), Little Otto sees only 3 prior laughs (+6 instead of +10 for 5 laughs), and Cuckoo fires late on the 7th laugh."
+  },
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 47,
+   "title": "Second butler triggering Lady Deckchair, Sir Domino, or Madame Bolt wipes the course score to 0",
+   "scenario": "Lady Deckchair (line 47), Sir Domino (line 48), and Madame Bolt (line 49) call c.mul(c.all(c.pat(...))) without Math.max(1, ...) (unlike Miss Tower on line 40). If the player owns Second butler (valet) and the first standing guest in hand is one of those three while nobody seated at the table wears their pattern, c.all(c.pat(...)) returns 0 and c.mul(0) multiplies the entire course's accumulated laugh by 0n. Example: [Mr. Oblong, Mrs. Hoop, Mrs. Hoop, Mrs. Hoop, empty] with valet and Lady Deckchair first in hand builds to 40, then valet triggers Lady Deckchair for x0, reducing the course total to 0."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 102,
+   "title": "Miss Middleton can never trigger x3 on a 6-chair table",
+   "scenario": "Miss Middleton checks c.i === (c.n - 1) / 2. When the table has 6 chairs (from Borrowed chair or the Always six odd rule), (6 - 1) / 2 is 2.5, which never equals any integer chair index c.i (unlike Squeaky chair on line 213 and Count Middling on line 183, which treat chair 4 / index 3 as the middle on 6-chair tables). On any 6-chair table, Miss Middleton only ever adds 4 regardless of where she sits."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 209,
+   "title": "Judge Poker's rule is bypassed by leaving the first chair empty",
+   "scenario": "Judge Poker says 'The first guest to hear it must keep a straight face.' However, mute(i) checks if (host === 'judge' && i === path[0]). If the player leaves Chair 1 (path[0]) empty and seats guests in Chairs 2-5, Chair 2 is the first guest to hear the joke, yet i === path[0] is false so nobody is muted. The player gets Judge Poker's 26% target discount (k = 0.74) with zero penalty while also activating empty-chair synergies (Lonely candle, The Hermit, Nobody's Uncle, Mrs. Elbows, The Coat)."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 7,
+   "title": "touch-action: none on body, #cv, and #mute blocks native vertical swipe-to-leave in a feed",
+   "scenario": "The game uses no drag or swipe gestures (only taps), yet CSS lines 7-9 set touch-action: none on body, #cv, and #mute. When embedded in a feed that relies on native vertical touch scrolling to swipe up or down to leave the page, touch-action: none prevents the browser from scrolling on vertical swipes (using touch-action: pan-y would allow vertical swipes to pass through and cancel the pointer via pointercancel)."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 500,
+   "title": "Tapping the score bar or host after a laugh shows nothing on screen, hiding the exact big number",
+   "scenario": "Line 495 binds tapping the top score bar to note(exact(sum) + ...) so players can inspect exact large numbers (commented 'the exact one is a tap away' on line 380). However, drawInfo() checks if (play) { ... } before else if (now - sayAt < 5200) { t = say }. While play is active (including play.done after a laugh finishes), note() updates say/sayAt but drawInfo() never displays it. If that laugh won the evening, tapping 'And then?' leaves the table screen immediately, so the player can never view the exact final score."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 397,
+   "title": "Damaged saves with target '0', empty invite offers, or prototype-key host crash or soft-lock",
+   "scenario": "In goodSeason(s): (1) !H[s.host] does not use Object.hasOwn, so a damaged save with host: 'toString' passes validation and crashes when rendering H[s.host].n; (2) digitsOk('0') accepts target: '0', causing sum * 1000n / tg in drawBar() (line 491) to throw RangeError: Division by zero every frame; (3) phase: 'invite' with offers: [] passes validation and soft-locks on 'Where do we dine tonight?' because drawBetween() (line 581) has no skip button; (4) non-array s.seen crashes next() (line 269)."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 440,
+   "title": "Seated guest preview label omits permanent growth (g.x) from Word-of-Mouth May",
+   "scenario": "preview() only reads the first {k: 'g', by: undefined} step for each chair and ignores the {k: 'x'} step added by g.x (permanent growth granted by Word-of-Mouth May). A seated guest who has grown by +6 still shows e.g. '+3' or 'x2' on their place card instead of reflecting the extra +6, so the label under the seated guest does not fully match what the next laugh will do there."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 523,
+   "title": "sizeOf(v) overflows to Infinity above 308 digits, breaking the laugh ball drawing",
+   "scenario": "sizeOf(v) computes Math.log10(Number(v) + 1). While BigInt arithmetic and digitsOk (up to 400 digits, line 396) support numbers past 1.8e308, converting v via Number(v) yields Infinity at 309+ digits, making the laugh ball radius r = Infinity in drawBall() (line 556). Using (''+v).length - 1 avoids float overflow."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 202,
+   "title": "Minor words-vs-code mismatches with Second butler, Hall mirror summary, and Slow Hand Lowe + Folding screen",
+   "scenario": "(1) Old Boomer via Second butler (cur === 99, line 202) returns c.add(4) instead of +2 (his card says 'Then he adds 2.'). (2) Running Gus and Mr. Balloon do not grow when laughing via Second butler because c.grow checks if (cur !== 99) (line 200). (3) finish() (line 549) prints 'Hall mirror: the first guest laughed once more.' whenever mirror is owned, even if Chair 1 was empty and Hall mirror did nothing; and Second butler's summary only says 'somebody standing laughed too' without stating who or what they did (standing guests have no 'why' tap target). (4) Slow Hand Lowe (line 82) caps 2**Math.min(4, 1+c.waited) at 4, so waiting 3 courses with Folding screen (+1 wait = 4 waits, 1+4 = 5) silently caps at x16 instead of x32, making Folding screen do nothing for him on Pudding."
+  }
+ ],
+ "notes": "Pacing & Balance Analysis (verified via Node simulation of 90 seasons):\n- Pacing: With optimal hill-climbed seating, a multiplier-favoring drafter wins 5/30 (17%, avg evening 5.1, ~16 courses) on Season 1 (ease=0), 6/30 (20%, avg evening 5.6) on Season 2 (ease=1, -10%), and 14/30 (47%, avg evening 6.9, ~18 courses) on Season 3 (ease=2, -20%). Reaching the ending over 2-4 seasons takes roughly 40-60 minutes, matching the brief's target.\n- Archetype viability: Targets scale exponentially (110 -> 220 -> 400 -> 740 -> 1,350 -> 2,500 -> 4,500 -> 8,200 -> 13,000, ~1.85x per evening). Pure additive builds cannot win: a full table of top adders ([Miss Pleat, Doctor Tickle, The Twins, Old Mrs. Steeple, Tally Marks] + Wobbly table) scores only 62 per course (248 over 4 courses, <2% of Evening 9's 13,000). Every winning strategy must stack multiplicative engines (hats, patterns, empty chairs, echo/repeat, wait, or number-shape), using adders only in Chair 1.\n- Far too strong guests: (1) Slow Hand Lowe (tier 2) reaches x16 after waiting 3 courses; paired with starter Cousin Echo, [Miss Pleat (+8), Slow Hand Lowe (x16), Cousin Echo (x16), Mrs. Hoop (x2), Herr Knob (x3)] scores 13,824 in one course, one-shotting Evening 9 alone. (2) Nobody's Uncle (tier 3) with 2 empty chairs + Echo gives x9 * x9 = x81 (729 with 3 guests); with Borrowed chair (6 chairs, 3 empty), [Pleat, Uncle, Echo] scores 9 * 27 * 27 = 6,561 in one course. (3) Old Boomer (tier 1, available Evening 1) repeats the entire prefix, squaring early multipliers (e.g. [Pleat, Hoop, Boomer, Dame Ditto, Knob] = 504). (4) Mr. Grump (tier 3) halves once then adds +2 to every subsequent x (turning x2, x2, x3 into x4, x4, x5 -> 320 vs 144).\n- Weak/useless guests: Count Figures (+8/digit) adds +8 at 1 digit (same as starter Miss Pleat) and only +24 at 400 (+6%); Mr. Button (holds +8) and Miss Cork (holds +5/laugh) sacrifice a multiplier seat and do nothing on Pudding unless paired with Bursting Bernard + Jar for later.\n- Far too strong vs weak things: Squeaky chair, Rude cushion, Hall mirror, Borrowed chair, and Very long pudding (last course x3, +50% evening output or far more when saving waiters) vastly outperform late-game end-of-course flat adders: Generous abacus (adds 0-99 after multipliers, <1% of Evening 9), Chair nobody uses (+15/empty after multipliers vs Lonely candle's +12 at start before multipliers), Matching napkins (+12/pair after multipliers, max +48), and Fat visitors' book / Short guest list (both give +0 on Evening 2 with 13 guests).\n- Hosts: Miss Quietly (k=1.0, half on courses 1-3, x4 on Pudding) totals 5.5x a single course vs normal 4x (+37.5% easier than Mrs. Welcome at the same target). Judge Poker (k=0.74) is a free 26% discount due to the empty Chair 1 bypass. The Wobblers (k=0.72, broken Chair 4) cuts a 5-chair multiplier chain by 50%-75% for only a 28% target reduction."
+}
