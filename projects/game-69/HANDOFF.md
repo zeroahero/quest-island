@@ -1,4 +1,4 @@
-NOT READY
+READY
 
 # The Florist Sells Pants: handing over
 
@@ -12,6 +12,7 @@ NOT READY
 - Swipes: a quick and a slow swipe up that start on a letter do nothing in the game. A touch that is taken away does nothing.
 - Ten damaged saves, no storage at all, and less motion. Today's street, take back and the red number after a reload; two tabs at once; the keyboard in the open pages.
 - Gemini, round 1, 2 January 2027: one played it, one read the code, one looked at pictures. 22 findings; the real ones are fixed. Not taken over: that the buttons stand at the bottom edge of a phone. That is only so where the page is told nothing of Claude's box. In the feed they stand above it.
+- Gemini, round 2, the same day: all fixes in saving, take back, keyboard and words confirmed, 9 more streets played, nothing found while playing. Five small things from the code and the pictures: four fixed after that round and checked by program and in pictures, not by Gemini again. The fifth, a cat cut off at the edge, is a cat that is just walking in.
 - **Not checked:** a real phone, real fingers, how it sounds to an ear, and a ten-year-old on street one.
 
 ## Weak points
