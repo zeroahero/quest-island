@@ -1,0 +1,21 @@
+{
+ "reviewer": "code-69",
+ "summary": "Read round-2/change.diff and the updated saving, solver, dialog, keyboard, and demo code in round-2/game/index.html, and ran round-2/files/check.mjs plus Node checks on the new NASTY hashes and leftover-letter lineup.",
+ "notes": "Round 1 items: (1) Two tabs — gone: share() (line 1169) reads localStorage before save() writes and merges done/stars, book, fin, mid, seen, and day. (2) wayHome() in draw loop — gone: way() (line 1236) caches wayHome(G) by G.st.id and snap(G.s, G.b), and good() uses it. (3) Today's street on reload — gone: keep() saves M.cur.t, home() (line 1377) re-enters even when the quarter is locked and preserves G.today on the same day, and win() writes M.day = G.today. (4) Pre-1970 clock — gone: todays() (line 273) indexes o[(n % L + L) % L]. (5) showStart() twice — gone: line 1380 now guards `if (demo) return;`. (6) Keyboard & screen reader — gone: touch() (line 1214), takeBack() (line 1235), and Arrow keys (line 1361) update #live; #card is role='dialog' aria-modal='true', openPanel() (line 1329) sets inert on background controls and preserves focus on page turns, and shut() (line 1331) clears inert and restores focus (one low-severity omission on the first Arrow press, and one new inert bug in showStart() reported below). (7) Undo lost on reload — gone: keep() stores up to 24 half-done streets with 40 undo snapshots in M.mid, mend() sanitizes them, and enter() (lines 1187-1188) validates every piece, word, and bench cap before restoring G.log. (8) Late timer on shorter street — gone: changed() (line 1227) captures `was = G` and checks `G === was`. (9) Win sound after pause() — gone: win() (line 1232) checks `if (won && !paused) SND.win()`. Also verified: saving/merging/validation handles damaged or blocked storage cleanly, check.mjs passes with the two replaced streets and new SAY lines, the new NASTY hashes block KYS/MINGE/SPUNK, auto-picking in putAt() is safe, and no 's'/'p' street has paired letters so the leftover lineup in win() never misses.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 1380,
+   "title": "showStart() while a panel is open leaves the canvas and all buttons permanently inert",
+   "scenario": "openPanel() (line 1329) sets `$(q).inert = true` on all seven background controls (`behind = ['town','map','book','snd','undo','hint','next']`). If showStart() (line 1380) is called while the Streets or Book panel is open, it clears `panel = ''` and hides `#sheet` directly without calling shut() or resetting `inert = false`. After showEnd() runs, `#sheet` is closed and `panel` is `''` (so shut() can never run), while `#town` and every button stay `inert = true`. The player cannot tap, click, or focus the canvas or any button until reloading the page."
+  },
+  {
+   "severity": "low",
+   "file": "game/index.html",
+   "line": 1361,
+   "title": "First Arrow key press on the canvas does not announce the focused item to screen readers",
+   "scenario": "In the keydown handler (line 1361), when `keyAt < 0 || !a[keyAt]`, it sets `keyAt = 0` and immediately returns before updating `$('live').textContent`. A screen-reader user pressing an Arrow key to start navigating the street hears nothing on the first press and only gets spoken feedback starting on the second press."
+  }
+ ]
+}

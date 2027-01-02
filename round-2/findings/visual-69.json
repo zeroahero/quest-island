@@ -1,0 +1,37 @@
+{
+ "reviewer": "visual-69",
+ "summary": "Reviewed all eight updated staged screenshots (staged-1.png through staged-8.png) plus fresh Round 2 live screenshots on upright phone (390x844) and laptop (1280x800). Most Round 1 issues are cleanly solved and the game looks much sharper, with a few small remaining overlaps/crops.",
+ "notes": "Round 1 checklist: (1) Bottom of phone — solved by design (staged-1.png to staged-4.png confirm the bottom ~25-30% stays clear when the host reports the text box inset; standalone browser has no box). (2) Shopkeepers' heads cut off with five shops — solved (staged-3.png: all five shopkeepers are smaller and completely whole). (3) Speech bubbles — partly solved (solved on laptop in staged-5.png and on 5-shop phone in staged-3.png; on 4-shop phone in staged-2.png the bubble still covers the shop's people as noted AND its downward tail still points into the CHAINS sign below; on 2-shop phone in live Market Street 1 it still grazes the top of the shopkeeper's and speaker's heads). (4) Hard to recognize — partly solved (PEARLS necklace in staged-3.png, BEARD in staged-5.png, and two-bed BEDS on laptop in staged-6.png are all clear now; however, on 4-shop phone in staged-2.png the BEADS window still shows three cramped beds side-by-side). (5) Next street button over star, cat, and letter — partly solved (the star is now clearly separated on phone and laptop in staged-6.png and live shots, but in staged-6.png a golden letter-person is still hidden behind the top edge of the Next street button, and in staged-4.png the orange cat moved to the far left edge where it is cropped). (6) Right and wrong signs too alike — solved (staged-3.png, staged-4.png, staged-6.png, live phone/laptop: bright thick frame, large lit bulbs, and two corner suns make right signs unmistakable even without color). (7) Floating items clipped by signs — solved (live Market Street 1, staged-4.png, staged-6.png: all celebration icons stay cleanly below the sign). (8) Uneven tiles in the book — solved (live phone Wrong Signs book: all four word-count tiles wrap to two lines and all five A icons align cleanly).",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "staged-6.png (Bridge Street F solved, laptop)",
+   "line": null,
+   "title": "A letter-person is still hidden behind the top edge of the Next street button",
+   "scenario": "In staged-6.png (visual-69-1.png), at the bottom-center of the pavement, the smiling star is now cleanly to the left of 'Next street ->', but a golden letter-person still stands directly behind the top edge of the 'Next street ->' button so only its eyes and top serif peek out. This looks like an accidental overlap to laptop players when completing a street. Move the letter-person horizontally to the right of the 'Next street ->' button (or up onto the curb clear of the button).",
+   "pictures": [
+    "visual-69-1.png"
+   ]
+  },
+  {
+   "severity": "medium",
+   "file": "staged-4.png (Market Street 8 solved, phone)",
+   "line": null,
+   "title": "Orange cat mascot is cropped at the left edge of the phone screen",
+   "scenario": "In staged-4.png (visual-69-2.png), at the bottom-left of the CAR shop, the orange cat now sits flush against x=0 so the left side of its face and left ear are cut off by the edge of the screen. This is a new crop introduced when moving the cat clear of the Next street button, and is noticeable to phone players celebrating a solved street. Shift the cat slightly inward (e.g. 12-16 px right) or place it on the pavement beside the Next street button with full margin from the screen edge.",
+   "pictures": [
+    "visual-69-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "staged-2.png (Bridge Street F, 4-shop phone street)",
+   "line": null,
+   "title": "4-shop phone speech bubble tail still points into the sign below, and BEADS window still shows three cramped beds",
+   "scenario": "In staged-2.png (visual-69-3.png), the speech bubble 'Well bred, please. And toasted.' on the top BRED shop still has a downward pointer tail that touches the top border of the CHAINS sign below (making it look like it points at CHAINS); removing the tail on 4-shop phone streets just as was done for 5-shop phone streets in staged-3.png would keep it cleanly tied to BRED. Also in the bottom BEADS shop window of staged-2.png, three tiny beds are still squeezed side-by-side in the narrow horizontal window (unlike the clearer two-bed layout in staged-6.png); using two beds with air between them on 4-shop phone windows too would make them easier to recognize.",
+   "pictures": [
+    "visual-69-3.png"
+   ]
+  }
+ ]
+}
