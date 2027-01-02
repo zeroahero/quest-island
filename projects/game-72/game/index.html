@@ -638,7 +638,7 @@ function endTick(dt){const f=fin,S=cur,h=S.f[S.u.h];f.t+=dt;for(const p of S.f)p
  if(f.ph===0){if(!f.all){/* they fold it, and stand in it together */S.u.st=f.t>1.1?'ground':'held';if(f.t>1.1){S.u.x=h.x+6;S.u.y=6;for(const p of S.f){p.c=0;damp(S,p,dt*.5)}S.ev.length=0}}if(f.t>(f.all?1.6:5)){f.ph=1;f.t=0;SND.sun();S.u.st='held'}}
  else if(f.ph===1){S.sun=Q.min(1,f.t/2.6);for(const p of S.f){p.c=1;if(f.t>1)p.wet=Q.max(0,p.wet-dt*.22)}if(f.t>3.4){f.ph=2;f.t=0;idle=0}}
  else if(f.ph===2){f.pull=Q.max(0,(f.pull||0)-dt*2.4);S.low=f.pull>0;if(f.tug>=4&&f.t>1.4&&!page){f.ph=3;B.fin=2;save();SND.win();puff('curl',S.cx,90,50,{v:300,up:1,c:['#ffe08a','#d6503f','#fff','#5aa7b8'],l:2,r:5});open('fin',c=>put(c,umPic(S.um,96),el('h2','',f.all?'All of them, dry':'All of them, or none'),el('p','',f.all?'Twenty-four streets. The sun is out, the door is open, and it has not rained for a minute and a half.':'Somebody was wet. So they folded the umbrella and stood in it together, all five, until it stopped.'),el('p','','Nobody has let go of the umbrella.'),btn('Put the kettle on',()=>{shut();town(null)},'main')))}}}
-function tug(i){const f=fin,S=cur;if(f.ph!==2)return;f.tug++;f.t=0;f.pull=1;SND.hug();const p=S.f[i]||pick2(S.f);S.u.h=S.u.me=p.i;say(p.i,f.tug%2?'um':'heart');voice(p.id,1);UV.sq=1;puff('dot',p.x,80,8,{v:120,up:1,c:['#ffe08a']})}
+function tug(i){const f=fin,S=cur;if(f.ph!==2)return;if(++f.tug<5)f.t=0;f.pull=1;SND.hug();const p=S.f[i]||pick2(S.f);S.u.h=S.u.me=p.i;say(p.i,f.tug%2?'um':'heart');voice(p.id,1);UV.sq=1;puff('dot',p.x,80,8,{v:120,up:1,c:['#ffe08a']})}
 
 /* ---- touch: slide sideways to walk, and they keep walking. Tap a head, or a friend, to throw. Hold to pull everybody in. Never up or down */
 const PT=new Map();

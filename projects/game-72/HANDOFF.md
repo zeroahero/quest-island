@@ -57,3 +57,23 @@ One HTML file: styles, markup, then one script inside a single function. No libr
 ## Saving
 
 `five-people-one-umbrella-1` in `localStorage`, always in try/catch, with `v: 1`. The sound setting is `B.mute`.
+
+## How hard it is, and how long it takes
+
+Measured with test players that see the same warnings a person sees:
+
+| Test player | To the ending | Streets walked | Worst run of losses |
+| --- | --- | --- | --- |
+| Careless | 35 to 49 minutes | 34 to 46 | 3 |
+| Average | 34 to 38 minutes | 25 to 29 | 2 |
+| Skilled | 36 minutes | 25 to 26 | 1 |
+
+That is walking only. Reading the cards and looking around comes on top. After a lost street it rains less, up to half after three in a row.
+
+With real touches on a page (a thumb is slower than the rules alone), the first 20 streets are rarely lost. The last four are lost about half the time at the first try. The ending was reached that way, and its card was seen.
+
+## What is weak, or not known
+
+- Nobody has played it on a real phone, and nobody has listened to it.
+- The friends at the two ends of the row are nearly always the wet ones.
+- A full play with real touches was done in parts (streets 1 to 20, and 21 to the ending), not in one sitting.
