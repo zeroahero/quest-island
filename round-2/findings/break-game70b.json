@@ -1,0 +1,56 @@
+{
+ "reviewer": "break-game70b",
+ "summary": "Played on an upright phone (Chromium, WebKit, and reduced-motion) and on a 1280x800 laptop with touch, mouse, and keyboard, clearing Pile 1 (both with help and cleanly for a Brass button), playing midway through Pile 2 including discovering a pocket note, and inspecting all three Book tabs and all 10 party pages. Did not reach Piles 3–8 of Party 1, Parties 2–10 (which unlock after five piles of the prior party), or the game's ending.",
+ "notes": "First 3 minutes on upright phone (newcomer): (1) What I thought I was meant to do: The game opens straight onto a bed piled with open coats showing patterned linings (hearts, fish, moons, leaves, polka dots, etc.) with bright coats on top and dimmed coats underneath, plus a snowy window at the top and five icon buttons. I immediately read it as a Mahjong-solitaire coat-matching game: tap two uncovered matching coats. (2) When I was unsure: First, an animated white pointing hand happened to be drifting past the bottom-right leaf coat when the screen appeared, so I briefly tapped that coat expecting a forced tutorial step (it just selected it with a yellow outline). Second, the four top-left icon buttons (book, undo, lamp, wavy lines) had no visible text labels on screen, so I was unsure what the lamp and wavy lines did until I tried them. Third, tapping a dimmed coat underneath gave no visible explanation (it simply didn't select). (3) When I first felt I had done well: Tapping the two yellow heart-lining coats lifted them off the bed, uncovered two green-plaid coats underneath, and showed two guests in the snowy window wearing those exact heart coats and walking home together; clearing the last pair warmed up the quilt and awarded a button plus 10 linings for the book. How far I got / did not reach: Completed Pile 1 ('First Ones Home') multiple times (pewter and Brass), played through most of Pile 2 ('The Neighbors') including uncovering and collecting a pocket item ('A train ticket, one way'), tested vertical swipes in Chromium and WebKit (all cleanly ignored, no vertical scrolling needed anywhere), tested leave/return, reload, rapid tapping, Shake/Undo spam, laptop keyboard play, and live resizing. Did not play Piles 3–8 of Party 1, unlock Parties 2–10, or reach the ending.",
+ "findings": [
+  {
+   "severity": "medium",
+   "file": "Pile 1 (First Ones Home) on first load",
+   "line": null,
+   "title": "Attract-mode demo hand permanently clears pairs from Pile 1 and skips their linings",
+   "scenario": "Steps: Open a fresh game on phone and wait 18.5 seconds without touching the screen, then tap anywhere on the canvas to start playing and match the remaining 3 pairs (Moons, Cherries, Stars). What I saw: While waiting, the animated pointing hand actively matches and removes 7 of the 10 pairs from the real Pile 1 board. When you finally tap, Pile 1 does NOT reset to a full pile—only 3 pairs remain, Undo is disabled, and reloading keeps the half-eaten pile saved. Finishing those last 3 pairs completes Pile 1 and awards 'A brass button. You needed no help at all.' but only adds '3 new linings for your book' (the 7 linings cleared by the demo hand are skipped). What I expected: Either the attract hand should run on a non-destructive preview that resets Pile 1 to all 10 pairs on the player's first tap, or it should only point/highlight without removing coats from the player's actual pile.",
+   "pictures": [
+    "break-game70b-1.png",
+    "break-game70b-2.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "Active pile on window resize (laptop to phone)",
+   "line": null,
+   "title": "Narrowing from landscape to portrait shrinks coats into a cramped horizontal band",
+   "scenario": "Steps: Start Pile 1 in a laptop window (1280x800), then resize the window to upright phone dimensions (390x844). What I saw: The coats stay in their wide horizontal landscape arrangement and scale down into a small strip across the middle of the bed, leaving large empty quilt bands above and below and making coats much smaller and harder to tap. What I expected: Resizing across aspect ratios should reflow or better fit the pile to the vertical bed space so coats stay large and comfortable to tap.",
+   "pictures": [
+    "break-game70b-3.png"
+   ]
+  },
+  {
+   "severity": "low",
+   "file": "The Book modal (Parties / Linings / Pockets)",
+   "line": null,
+   "title": "Book modal resizes vertically per tab, making the tab bar and Close button jump",
+   "scenario": "Steps: On phone, tap the Book button (top-left), then tap 'Linings', then tap 'Pockets'. What I saw: Each tab changes the modal's height while re-centering it vertically, so the top row of buttons (Parties, Linings, Pockets, ×) jumps from y=276 on Parties to y=231 on Linings to y=251 on Pockets. Tapping across tabs at the previous y-position misses the next tab. What I expected: Keep a consistent modal height (or fixed top position) across tabs so the tab bar and Close button never jump under the player's thumb.",
+   "pictures": [
+    "break-game70b-4.png",
+    "break-game70b-5.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "The Book -> Pockets tab",
+   "line": null,
+   "title": "Unfound pocket placeholders have faint contrast on patterned beige background",
+   "scenario": "Steps: Open the Book on phone and switch to the Pockets tab before finding all pockets in a party. What I saw: Unfound slots display 'A pocket nobody has looked in yet.' in light grey italic text over the beige gingham background, which is noticeably faint compared to the dark ink used for found pocket notes and headings. What I expected: Darker ink or slightly higher contrast so older eyes can read the placeholder lines effortlessly.",
+   "pictures": [
+    "break-game70b-6.png"
+   ]
+  },
+  {
+   "severity": "nit",
+   "file": "Top toolbar (phone and laptop)",
+   "line": null,
+   "title": "Lamp and Shake buttons have no visible labels before tapping forfeits a Brass button",
+   "scenario": "Steps: Start Pile 1 fresh on phone or laptop and look at the top-left icon buttons (Book, Undo, Lamp, Wavy lines). Tap the Lamp or Wavy lines icon to find out what it does, then finish Pile 1. What I saw: None of the icons show visible labels on screen, and tapping Lamp or Shake out of curiosity immediately forfeits the Brass button for that pile—even though the rule ('Brass: no lamp, no shaking') is only revealed after clearing a pile or opening the Book. What I expected: Brief visible labels or tooltips (or a subtle cue) so newcomers and older players know what Lamp and Shake do before accidentally giving up a Brass button."
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "reviewer": "code-game70",
+ "summary": "Read change.diff and the updated sections of game/index.html; all seven Round 1 findings are mended, but the new pointer handling in Round 2 introduced two input bugs.",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "game/index.html",
+   "line": 741,
+   "title": "pointerdown sets fin without pointer capture during the demo or ending screen, allowing a drag off the canvas to freeze the demo and lock all bed input",
+   "scenario": "On line 741, `fin` is assigned before both `if (demo) { ... return }` and `if (!P || bookOpen || scene !== 'bed') return`, and `cv.setPointerCapture(e.pointerId)` is only called after those early returns. If a player presses down on the canvas during the opening demo near a toolbar button or viewport edge (or on the `scene === 'out'` ending screen near the `#end` card), slides less than 26 px onto that button/card or outside the canvas, and releases, `cv` never receives `pointerup`, `pointercancel`, or `lostpointercapture`. `fin` remains stuck non-null with that `pointerId`, which permanently freezes `demoStep()` (`if (... || fin) return`, line 721) and causes `pointerdown` (`if (fin || e.button > 0) return`) to ignore all subsequent taps or clicks on the bed until window blur or reload."
+  },
+  {
+   "severity": "medium",
+   "file": "game/index.html",
+   "line": 611,
+   "title": "tapped() falls through to the click handler after a >24 px swipe or drag that starts and ends on the same element",
+   "scenario": "In `tapped()` (line 611), when a pointer moves more than 24 px between `pointerdown` and `pointerup` while remaining on the same element (such as a vertical swipe on the full-screen `#veil` behind the book, a drag across a wide `.go` button or book tab, or a corner-to-corner drag across a 44x44 toolbar button), `pointerup` rejects the tap and returns before updating `upAt`. The browser then dispatches `click` with `e.detail >= 1`; because `performance.now() - upAt >= 700`, the `click` listener calls `f()` anyway, closing the book on a swipe over `#veil` or activating a button after a cancelled drag."
+  }
+ ]
+}
